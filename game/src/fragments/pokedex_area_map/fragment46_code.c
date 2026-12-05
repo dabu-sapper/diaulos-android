@@ -16,8 +16,8 @@ s32 func_8004C4B0(s32);
 s32 func_8004C8C0(s32);
 s32 func_8005ED78(s32);
 s32 func_80064C88(void);
-void func_8AC0695C(void*, s32, s16, s16, s16, s16, s16, s16, s32, s32, s32);
-void func_8AC069C4(void*, s32, s16, s16, s16, s16, s16, s16, s32, s32, s32);
+// PORT: func_8AC0695C is declared in fragment43.h
+// PORT: func_8AC069C4 is declared in fragment43.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: StageContext_Allocate is declared in port_types.h
@@ -230,7 +230,7 @@ void Fragment46_BuildLookupMatrices(void) {
 
 extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
+/* PORT: func_8004EB58 is declared in 4EE50.h */ // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -1114,11 +1114,11 @@ extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 // PORT: func_8004C54C is declared in port_types.h
 extern void func_8004C8A0(void *, s32, s32, s32);
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_8004E308(void *, s32 (*)(s32, void *), void *); // PORT: void * where the definition takes a pointer
+/* PORT: func_8004E308 is declared in 4EE50.h */ // PORT: void * where the definition takes a pointer
 extern void func_8005053C(void *, u8 *);
 extern void func_80050578(void *, void *); // PORT: the second argument is a pointer (unk_func_800505AC *)
-extern void func_8AC027D0(s32, s32, void *, s32);
-extern s32 func_8AC06D8C(s32, s32);
+// PORT: func_8AC027D0 is declared in fragment43.h
+// PORT: func_8AC06D8C is declared in fragment43.h
 extern s32 func_8AE00C1C(s32);
 extern s32 func_8AE00CC8(s32);
 extern void Fragment46_InitializeSelection();
@@ -1488,7 +1488,7 @@ const u8 D_8AE0840C[8] = "ERR!";
 extern void func_800498C4(void);
 extern void func_80049668(s32);
 extern void func_800496A4(s32, s32);
-void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
+extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_800499EC(void);
 extern void *func_8AE01564(s16, s16);

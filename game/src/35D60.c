@@ -61,8 +61,12 @@ s32 Audio_StopProcessing(void) {
 s32 Audio_WaitForPendingTasks(void) {
     s32 completed = 0;
 
+    if (!Port_AudioEnabled()) { // PORT: sound engine off (PORT_AUDIO=0): func_80025D44 reports music forever
+        return 0;
+    }
     while (func_80025D44() != 0) {
         completed++;
+        Port_SpinWait(); // PORT: the audio thread releases the notes; on the N64 it preempted this loop
     }
     return completed;
 }

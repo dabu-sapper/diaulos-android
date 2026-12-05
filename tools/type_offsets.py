@@ -18,7 +18,7 @@ def opt(name, multi=False):
         i = argv.index(name); vals.append(argv[i + 1]); del argv[i:i + 2]
     return vals if multi else (vals[0] if vals else None)
 funcs = opt('--func', True); header = opt('--header'); dry = '--dry' in argv
-argv = [a for a in argv if a not in ('--dry', '--index')]
+argv = [a for a in argv if a not in ('--dry', '--index', '--bare')]
 path, base, stype = argv
 lay = subprocess.run([sys.executable, '-I', str(root / 'tools/n64_layout.py'), stype] + ([header] if header else []),
                      capture_output=True, text=True)
@@ -51,6 +51,10 @@ def lookup(off, ctype):
     # a pointer access needs a pointer field, an integer access an integer one
     exact = [f for f in good if (kind(f[2]) == 'ptr') == (k == 'ptr')]
     return (exact or good)[-1]
+def outer(off):
+    """The innermost struct field starting at off (the object a whole-struct access copies)."""
+    hits = [f for f in fields if f[0] == off and f[2].startswith(('struct', 'union'))]
+    return max(hits, key=lambda f: f[3].count('.'))[3] if hits else None
 def field_start(off):
     hits = [f for f in fields if f[0] == off]
     return hits[-1] if hits else None
@@ -82,7 +86,7 @@ else:
 B = re.escape(base)
 bx = r'(?:\(\s*%s\s*\)|%s)' % (B, B)                       # base or (base)
 cast = r'\(\s*(?:u8|s8|char|void)\s*\*\s*\)'
-basep = r'(?:%s\s*\(\s*(?:\(\s*void\s*\*\s*\)\s*)?%s\s*\)|%s\s*%s|%s)' % (cast, bx, cast, bx, bx)
+basep = r'(?:\(\s*%s\s*%s\s*\)|%s\s*\(\s*(?:\(\s*void\s*\*\s*\)\s*)?%s\s*\)|%s\s*%s|%s)' % (cast, bx, cast, bx, cast, bx, bx)
 num = r'(?:\(\s*(?P<n1>0x[0-9A-Fa-f]+|\d+)\s*\)|(?P<n2>0x[0-9A-Fa-f]+|\d+))'
 ty = r'([A-Za-z_]\w*(?:\s*\*)*)'
 # *(T *)(BASE + OFF), with optional extra parentheses
@@ -98,6 +102,13 @@ for a, b in spans:
         global done
         t = re.sub(r'\s+', ' ', m.group(1)).strip(); off = int(m.group('n1') or m.group('n2'), 0)
         f = lookup(off, t)
+        if not f and t not in SIZES and not t.endswith('*'):
+            # a whole-struct access (*(Vec3f *)(base + 0x48)): through the address of the field that starts there,
+            # keeping the access's own type (the struct's members hold no pointers, or it would not be copied so)
+            g = outer(off)
+            if g:
+                done += 1
+                return '*(%s *)&%s->%s' % (t, P, g)
         if not f:
             missed.append('*(%s *)(+0x%X)' % (t, off)); return m.group(0)
         done += 1
@@ -111,8 +122,9 @@ for a, b in spans:
         if not f:
             missed.append('&(+0x%X)' % off); return m.group(0)
         done += 1
-        c = m.group(1) or '(u8 *)'
-        return '%s&%s->%s' % (c, P, f[3])
+        if m.group(1):
+            return '%s&%s->%s' % (m.group(1), P, f[3])
+        return '((u8 *)&%s->%s)' % (P, f[3])  # keeps the parentheses it matched (they may be a call's)
     body2 = addr.sub(ad, body2)
     if '--index' in sys.argv:
         def ix(m):
@@ -123,6 +135,17 @@ for a, b in spans:
             done += 1
             return '%s->%s' % (P, f[3])
         body2 = index.sub(ix, body2)
+    if '--bare' in sys.argv:
+        bare = re.compile(r'(?:\(\s*%s\s*%s\s*\)|%s\s*%s|(?<![\w>.])%s)\s*\+\s*(?P<n2>0x[0-9A-Fa-f]+|\d+)(?![\w\[]|\s*[*/])' % (cast, bx, cast, bx, B))
+        def bd(m):
+            global done
+            off = int(m.group('n2'), 0)
+            f = field_start(off)
+            if not f:
+                missed.append('bare +0x%X' % off); return m.group(0)
+            done += 1
+            return '((u8 *)&%s->%s)' % (P, f[3])
+        body2 = bare.sub(bd, body2)
     out.append(body2); pos = b
 out.append(src[pos:])
 res = ''.join(out)

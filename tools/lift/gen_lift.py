@@ -488,7 +488,13 @@ def main():
             # a symbol the C code declares on its own, past the end of what the earlier one declares, gets its own
             # storage: the earlier extent only grew into it from the gap rule, and as an alias it would sit at its
             # N64 offset inside storage laid out for the host (D_800AB050, the OSPfs[4] after gControllerPads)
-            if (p['declared'] and sy['addr'] > p['addr'] and p['addr'] + p['declared'] * p['en'] <= sy['addr']
+            # An unsized bss array has no bound but the gap to the next map symbol, which can lie far past C globals
+            # the code declares in between (fragment44's D_8AF36F30 ran over 0x200 bytes of node pointers). A
+            # neighbour laid out differently on the host (pointers, host structs) gets its own storage the same way;
+            # one with the N64 layout stays an alias, so code that indexes past the array still reaches it.
+            stretched = (not p['declared'] and p['bss'] and sy['bss'] and sy['tid'] >= 0
+                         and g.tab[sy['tid']][1] != g.tab[sy['tid']][2])
+            if ((p['declared'] or stretched) and sy['addr'] > p['addr'] and p['addr'] + p['declared'] * p['en'] <= sy['addr']
                     and p['bss'] == sy['bss']):
                 n = (sy['addr'] - p['addr']) // p['en']
                 p['count'] = n; p['n64ext'] = n * p['en']; p['hostsize'] = max(n * g.tab[p['tid']][2], (sy['addr'] - p['addr']) if p['bss'] else 0)

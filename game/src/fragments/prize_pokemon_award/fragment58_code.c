@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64_shared.h" // PORT: the twinkle pool types
 #include "geo.h"
 #include "controller.h"
 #include "fragment58.h"
@@ -241,8 +242,7 @@ s32 func_83400AFC(s32 arg0, u8 *arg1) {
 }
 
 
-extern F58Blob D_83404808;
-extern F58Blob D_83404828;
+// PORT: D_83404808 and D_83404828 (twinkle pools, MinigameTwinklePool) are declared in variables.h
 extern Func80041FA0State D_83403EFC;
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
@@ -258,11 +258,11 @@ extern void _bzero(void *, s32);
 // PORT: func_80041FA0 is declared in port_types.h
 extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-extern s32 WidgetTree_RunMessagePanelSilent(void *, s32);
+extern void *WidgetTree_RunMessagePanelSilent(void *, s32);
 extern void func_8004DDF4(s32);
 extern void PokeIcon_InitResourceArchives(void);
 extern void func_87F024CC(void);
-extern void func_87F02CE0(void *, void *, s32);
+extern void func_87F02CE0(void *, MinigameTwinklePool *, s32);
 #define B250 (&D_83404250)
 #define B688 (&D_83404688)
 #define B3B8 (&D_834043B8)
@@ -342,7 +342,7 @@ void func_83400B98(void) {
 }
 
 // Position block inside the D_83404188 state record.
-extern F58Obj *func_87F0328C(F58Blob *, s32, f32, f32, f32, f32, s32);
+extern MinigameModelSlot *func_87F0328C(MinigameTwinklePool *, s32, f32, f32, f32, f32, s32); // PORT: was F58Obj *(F58Blob *, ...)
 void func_83400EA4(s32 arg0) {
     static f32 D_83403F00 = 200.0f;
     static f32 D_83403F04 = 0.0f;
@@ -357,12 +357,12 @@ void func_83400EA4(s32 arg0) {
     f32 fy;
     u32 rnd;
     u32 rnd2;
-    F58Blob blob;
-    F58Obj *obj;
-    F58Sub *sub;
+    MinigameTwinklePool blob; // PORT: a copy of the pool, as retail (the spawn links into the copy's list)
+    MinigameModelSlot *obj;
+    MinigameTwinkle *sub;
     f32 baseX; // unused, but its home slot gives retail's frame layout
-    F58Sub *sub0;
-    F58Sub *sub1;
+    MinigameTwinkle *sub0;
+    MinigameTwinkle *sub1;
 
     if (arg0 != 0) {
         D_83403F00 = ((F58Pos *)&D_83404188)->y - 160.0f;
@@ -413,23 +413,23 @@ void func_83400EA4(s32 arg0) {
                 if (D_83403F10 >= 0x7E) {
                     D_83403F10 = 0;
                 }
-                obj->unk_18 = 0;
-                obj->unk_10 = D_83403F08 * fx;
-                obj->unk_14 = D_83403F08 * fy;
-                sub0 = obj->unk_20; sub0->unk_18 = 1.0f;
-                sub1 = obj->unk_20;
-                sub1->unk_28 = 0;
-                sub1->unk_20 = fx / 20.0f * D_83403F08;
-                sub1->unk_24 = fy / 20.0f * D_83403F08;
-                sub = obj->unk_20;
-                sub->c[0] = 0xFF;
-                sub->c[1] = 0xFF;
-                sub->c[2] = 0xFF;
-                sub->c[3] = 0xFF;
-                sub->c[4] = func_8003570C() % 0xB0 + 0x50;
-                sub->c[5] = 0xFF;
-                sub->c[6] = 0;
-                sub->c[7] = 0xFF;
+                obj->unk_10.z = 0;
+                obj->unk_10.x = D_83403F08 * fx;
+                obj->unk_10.y = D_83403F08 * fy;
+                sub0 = obj->data; sub0->damping = 1.0f;
+                sub1 = obj->data;
+                sub1->velocity[2] = 0;
+                sub1->velocity[0] = fx / 20.0f * D_83403F08;
+                sub1->velocity[1] = fy / 20.0f * D_83403F08;
+                sub = obj->data;
+                sub->environment[0] = 0xFF;
+                sub->environment[1] = 0xFF;
+                sub->environment[2] = 0xFF;
+                sub->environment[3] = 0xFF;
+                sub->primitive[0] = func_8003570C() % 0xB0 + 0x50;
+                sub->primitive[1] = 0xFF;
+                sub->primitive[2] = 0;
+                sub->primitive[3] = 0xFF;
             }
         }
     }

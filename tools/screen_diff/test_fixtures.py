@@ -31,8 +31,13 @@ class Fixtures(unittest.TestCase):
             with patch.dict(os.environ, ROM=str(root / 'rom.z64'),
                             ARES_REF_BUILD=tmp, ARES_REF_SRC=tmp), \
                  patch('subprocess.run') as launch:
-                RUNNER['run_port'](data, tmp, {})
-                port = launch.call_args.kwargs['env']
+                calls = []
+                def record_port(*args):
+                    calls.append(args)
+                    Path(args[3]).touch()
+                with patch.dict(RUNNER['run_port'].__globals__, wait_port=record_port):
+                    RUNNER['run_port'](data, tmp, {})
+                port = calls[0][2]
                 RUNNER['run_ares'](data, tmp)
                 ares = launch.call_args.kwargs['env']
             for key, value in expected.items():

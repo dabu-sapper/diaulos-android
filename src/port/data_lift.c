@@ -401,12 +401,15 @@ static void* resolve(uint32_t v, int pointee) {
         return hostData;
     }
     const LiftSym* s = findSym(v);
-    if (s != NULL && v == s->addr + s->n64Ext && v != s->addr && findPart(v) != NULL &&
-        nextBound(v) > v) {
-        // The next object can have the same type as the preceding one (battle command byte streams).
-        // Its N64 start is not the preceding host allocation's end: other host objects can live there.
-        // Resolve the new data independently, even when both objects are byte arrays. Addresses outside
-        // the image still retain their ordinary one-past interpretation below.
+    if (s != NULL && v == s->addr + s->n64Ext && v != s->addr && findPart(v) != NULL && nextBound(v) > v) {
+        // A new object can begin at the preceding symbol's N64 end, even when
+        // both are byte arrays (battle command streams). Resolve that data in
+        // its own host allocation rather than returning the previous one's end.
+        // Addresses outside the image retain their ordinary one-past meaning.
+        if (AUDIT) {
+            fprintf(stderr, "[lift] audit: pointer 0x%08X after the symbol at 0x%08X: the data there, not its end\n",
+                    v, s->addr);
+        }
         s = NULL;
     }
     if (s != NULL && pointsIntoForeignTail(s, v, pointee)) {

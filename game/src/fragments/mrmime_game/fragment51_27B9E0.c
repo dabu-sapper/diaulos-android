@@ -107,9 +107,9 @@ u8 *arg0;
     f32 pad1[5]; // FAKE: never referenced; reserves the 5-word slot at 0x60..0x70 between dir and out.
     f32 out[2];
 
-    enemy = *(u8 **)((u8 *)D_87F119DC + 0x20);
-    rel[0] = *(f32 *)((u8 *)D_87F119DC + 0x48) - *(f32 *)enemy;
-    rel[1] = *(f32 *)((u8 *)D_87F119DC + 0x4C) - *(f32 *)(enemy + 4);
+    enemy = ((MinigameModelSlot *)D_87F119DC)->data;
+    rel[0] = ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x - *(f32 *)enemy;
+    rel[1] = ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y - *(f32 *)(enemy + 4);
     result = 1;
     entry = D_86307254;
     i = 0;
@@ -231,28 +231,28 @@ void func_863060FC(void **arg0) {
     // Reading and discarding the pointer keeps the spill out. Diff score 100 without it.
     //@src/fragments/13/fragment13_EE0A0.c
     if (arg0) { }
-    if ((*(s32 *)((u8 *)(D_87F119DC) + (0x1C))) > 0) {
-        angle = (*(s16 *)((u8 *)(D_87F119DC) + (0x46))) + 0x3FFF;
+    if ((((MinigameModelSlot *)D_87F119DC)->frames) > 0) {
+        angle = (((MinigameModelSlot *)D_87F119DC)->model.unk_01E.z) + 0x3FFF;
         if ((*(s32 *)((u8 *)(D_863075D8))) == 4) {
             ratio = D_86307590;
-            (*(f32 *)((u8 *)(D_87F119DC) + (0x10))) = D_80088E50[((u16)angle) >> 4];
-            (*(f32 *)((u8 *)(D_87F119DC) + (0x14))) = D_80087E50[((u16)angle) >> 4];
-            (*(f32 *)((u8 *)(D_87F119DC) + (0x18))) = 0.0f;
-            (*(f32 *)((u8 *)(D_87F119DC) + (0x10))) *= ratio;
-            (*(f32 *)((u8 *)(D_87F119DC) + (0x14))) *= ratio;
-            (*(s32 *)((u8 *)(D_87F119DC) + (0xC))) &= ~0x10000000;
-            func_87C03B60((u8 *)(D_863075D8) + 0x8F5C, (u8 *)(D_87F119DC) + 0x48, position);
+            (((MinigameModelSlot *)D_87F119DC)->unk_10.x) = D_80088E50[((u16)angle) >> 4];
+            (((MinigameModelSlot *)D_87F119DC)->unk_10.y) = D_80087E50[((u16)angle) >> 4];
+            (((MinigameModelSlot *)D_87F119DC)->unk_10.z) = 0.0f;
+            (((MinigameModelSlot *)D_87F119DC)->unk_10.x) *= ratio;
+            (((MinigameModelSlot *)D_87F119DC)->unk_10.y) *= ratio;
+            (((MinigameModelSlot *)D_87F119DC)->flags) &= ~0x10000000;
+            func_87C03B60((u8 *)(D_863075D8) + 0x8F5C, ((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024.x), position);
             func_800277F0(0x6F06, position);
             return;
         }
-        (*(f32 *)((u8 *)(D_87F119DC) + (0x18))) = 0.0f;
-        v = (*(f32 *)((u8 *)(D_87F119DC) + (0x18)));
-        (*(f32 *)((u8 *)(D_87F119DC) + (0x14))) = v;
-        (*(f32 *)((u8 *)(D_87F119DC) + (0x10))) = v;
+        (((MinigameModelSlot *)D_87F119DC)->unk_10.z) = 0.0f;
+        v = (((MinigameModelSlot *)D_87F119DC)->unk_10.z);
+        (((MinigameModelSlot *)D_87F119DC)->unk_10.y) = v;
+        (((MinigameModelSlot *)D_87F119DC)->unk_10.x) = v;
         return;
     }
     if ((*(s32 *)((u8 *)(D_863075D8))) == 4) {
-        v = (*(s16 *)((u8 *)(D_87F119DC) + (0x46))) * D_86307594;
+        v = (((MinigameModelSlot *)D_87F119DC)->model.unk_01E.z) * D_86307594;
         // Range tests for the angle override. IDO moves each test's second constant into
         // the bc1fl delay slot of the preceding test, so the `lui $at` that loads 5.0, 95.0
         // and -85.0 into the second compare is overwritten by the next test's lower bound
@@ -261,32 +261,32 @@ void func_863060FC(void **arg0) {
         // its pair (its delay slot is the `lh` of the angle).
         if (v > (-5.0f) &&
             v < 5.0f) {
-            (*(s16 *)((u8 *)(D_87F119DC) + (0x46))) = 0x38E;
+            (((MinigameModelSlot *)D_87F119DC)->model.unk_01E.z) = 0x38E;
         }
         if (v > 85.0f && v < 95.0f) {
-            (*(s16 *)((u8 *)(D_87F119DC) + (0x46))) = 0x438E;
+            (((MinigameModelSlot *)D_87F119DC)->model.unk_01E.z) = 0x438E;
         }
         if (v > (-95.0f) && v < (-85.0f)) {
-            (*(s16 *)((u8 *)(D_87F119DC) + (0x46))) = -0x3C72;
+            (((MinigameModelSlot *)D_87F119DC)->model.unk_01E.z) = -0x3C72;
         }
         //!bug: v > 175.0f && v < -175.0f cannot hold, so the -0x7C71 write never runs.
         // The object compares 175.0 < v && v < -175.0, matching this source, so the
         // dead range is in the retail code and not a reconstruction artifact.
         if (v > 175.0f && v < -175.0f) {
-            (*(s16 *)((u8 *)(D_87F119DC) + (0x46))) = -0x7C71;
+            (((MinigameModelSlot *)D_87F119DC)->model.unk_01E.z) = -0x7C71;
         }
         speed_limit = D_86307598;
-        (*(s16 *)((u8 *)(D_87F119DC) + (0x46))) =
-              (s16)(((f32)((*(s16 *)((u8 *)(D_87F119DC) + (0x46))))) + D_8630759C);
-        (*(f32 *)((u8 *)(D_87F119DC) + (0x54))) += D_863075A0;
-        if (speed_limit < (*(f32 *)((u8 *)(D_87F119DC) + (0x54)))) {
-            (*(f32 *)((u8 *)(D_87F119DC) + (0x54))) = speed_limit;
+        (((MinigameModelSlot *)D_87F119DC)->model.unk_01E.z) =
+              (s16)(((f32)((((MinigameModelSlot *)D_87F119DC)->model.unk_01E.z))) + D_8630759C);
+        (((MinigameModelSlot *)D_87F119DC)->model.unk_030.x) += D_863075A0;
+        if (speed_limit < (((MinigameModelSlot *)D_87F119DC)->model.unk_030.x)) {
+            (((MinigameModelSlot *)D_87F119DC)->model.unk_030.x) = speed_limit;
         }
         // One load into v: the retail code stores the same register to +0x5C both in the
         // clamp path and in the bc1fl delay slot, then to +0x58, instead of reloading +0x54.
-        v = (*(f32 *)((u8 *)(D_87F119DC) + (0x54)));
-        (*(f32 *)((u8 *)(D_87F119DC) + (0x5C))) = v;
-        (*(f32 *)((u8 *)(D_87F119DC) + (0x58))) = v;
+        v = (((MinigameModelSlot *)D_87F119DC)->model.unk_030.x);
+        (((MinigameModelSlot *)D_87F119DC)->model.unk_030.z) = v;
+        (((MinigameModelSlot *)D_87F119DC)->model.unk_030.y) = v;
     }
 }
 /* mkdraft:func_863060FC end */
@@ -301,59 +301,59 @@ void func_863060FC(void **arg0) {
 void func_863063C0(void *arg0) {
     s32 elapsed;
 
-    if ((*(s32 *)((u8 *)D_87F119DC + 0xC)) & 0x3000000) {
-        if ((*(s32 *)((u8 *)D_87F119DC + 0xC)) & 0x1000000) {
-            (*(s32 *)((u8 *)D_87F119DC + 0xC4)) = 0xFFFFFF00;
-            elapsed = (*(s32 *)((u8 *)D_87F119DC + 0x1C));
+    if ((((MinigameModelSlot *)D_87F119DC)->flags) & 0x3000000) {
+        if ((((MinigameModelSlot *)D_87F119DC)->flags) & 0x1000000) {
+            (((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.rgba) = 0xFFFFFF00;
+            elapsed = (((MinigameModelSlot *)D_87F119DC)->frames);
             if (elapsed >= 0x10) {
-                (*(s32 *)((u8 *)D_87F119DC + 0xC)) &= ~0x1000000;
-                (*(u8 *)((u8 *)D_87F119DC + 0xC7)) = 0;
+                (((MinigameModelSlot *)D_87F119DC)->flags) &= ~0x1000000;
+                (((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.a) = 0;
             } else {
-                (*(u8 *)((u8 *)D_87F119DC + 0xC7)) = (u8)(255.0f - (((f32)elapsed / 15.0f) * 255.0f));
+                (((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.a) = (u8)(255.0f - (((f32)elapsed / 15.0f) * 255.0f));
             }
         } else {
-            if ((*(s32 *)((u8 *)D_87F119DC + 0x1C)) < 3) {
-                (*(s32 *)((u8 *)D_87F119DC + 0xC4)) = 0xFFFFFF00;
+            if ((((MinigameModelSlot *)D_87F119DC)->frames) < 3) {
+                (((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.rgba) = 0xFFFFFF00;
             } else {
                 switch (*(s8 *)((u8 *)arg0 + 0x20)) {
                     case 0:
-                        (*(s32 *)((u8 *)D_87F119DC + 0xC4)) = 0xAAAAFF00;
+                        (((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.rgba) = 0xAAAAFF00;
                         break;
                     case 1:
-                        (*(s32 *)((u8 *)D_87F119DC + 0xC4)) = 0xAAFFAA00;
+                        (((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.rgba) = 0xAAFFAA00;
                         break;
                     case 2:
-                        (*(s32 *)((u8 *)D_87F119DC + 0xC4)) = 0xFFAAAA00;
+                        (((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.rgba) = 0xFFAAAA00;
                         break;
                     case 3:
-                        (*(s32 *)((u8 *)D_87F119DC + 0xC4)) = 0xFFFFAA00;
+                        (((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.rgba) = 0xFFFFAA00;
                         break;
                     default:
-                        (*(s32 *)((u8 *)D_87F119DC + 0xC4)) = 0xFFFFFF00;
+                        (((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.rgba) = 0xFFFFFF00;
                         break;
                 }
             }
-            elapsed = (*(s32 *)((u8 *)D_87F119DC + 0x1C));
+            elapsed = (((MinigameModelSlot *)D_87F119DC)->frames);
             if (elapsed >= 61) {
-                (*(s32 *)((u8 *)D_87F119DC + 0xC)) &= ~0x2000000;
-                (*(u8 *)((u8 *)D_87F119DC + 0xC7)) = 0;
+                (((MinigameModelSlot *)D_87F119DC)->flags) &= ~0x2000000;
+                (((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.a) = 0;
             } else {
-                (*(u8 *)((u8 *)D_87F119DC + 0xC7)) = (u8)(255.0f - (((f32)elapsed / 60.0f) * 255.0f));
+                (((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.a) = (u8)(255.0f - (((f32)elapsed / 60.0f) * 255.0f));
             }
         }
     } else {
-        (*(u8 *)((u8 *)D_87F119DC + 0xC7)) = 0;
+        (((MinigameModelSlot *)D_87F119DC)->model.unk_0A0.a) = 0;
     }
 }
 
 void func_86306638(void *arg0) {
-    (*(f32 *)((u8 *)(arg0) + (0))) = (f32) (*(f32 *)((u8 *)(D_87F119DC) + (0x48)));
-    (*(f32 *)((u8 *)(arg0) + (4))) = (f32) (*(f32 *)((u8 *)(D_87F119DC) + (0x4C)));
+    (*(f32 *)((u8 *)(arg0) + (0))) = (f32) (((MinigameModelSlot *)D_87F119DC)->model.unk_024.x);
+    (*(f32 *)((u8 *)(arg0) + (4))) = (f32) (((MinigameModelSlot *)D_87F119DC)->model.unk_024.y);
 }
 
 void func_8630665C(void *arg0) {
-    (*(f32 *)((u8 *)(arg0) + (8))) = (f32) ((*(f32 *)((u8 *)(D_87F119DC) + (0x48))) - (*(f32 *)((u8 *)(arg0) + (0))));
-    (*(f32 *)((u8 *)(arg0) + (0xC))) = (f32) ((*(f32 *)((u8 *)(D_87F119DC) + (0x4C))) - (*(f32 *)((u8 *)(arg0) + (4))));
+    (*(f32 *)((u8 *)(arg0) + (8))) = (f32) ((((MinigameModelSlot *)D_87F119DC)->model.unk_024.x) - (*(f32 *)((u8 *)(arg0) + (0))));
+    (*(f32 *)((u8 *)(arg0) + (0xC))) = (f32) ((((MinigameModelSlot *)D_87F119DC)->model.unk_024.y) - (*(f32 *)((u8 *)(arg0) + (4))));
 }
 
 void func_86306690(u8 *arg0, s8 *arg1) {
@@ -373,7 +373,7 @@ void func_86306690(u8 *arg0, s8 *arg1) {
 // leaving +-250 updates the scores and sets the flag.
 extern f32 D_863075A4;
 extern f32 D_863075A8;
-extern void func_87F026E8(void *, void *);
+// PORT: func_87F026E8 is declared in port_types.h
 
 typedef struct {
     u8 unk_0000[0x8F28];
@@ -388,61 +388,61 @@ void func_86306710(void **arg0) {
     f32 dx;
     s8 position[2];
 
-    arg0 = *(void ***)((u8 *)D_87F119DC + 0x20);
+    arg0 = ((MinigameModelSlot *)D_87F119DC)->data;
     func_86306638(arg0);
     // FAKE: dead load of the speed at +0x18 (folded into the later load); it makes IDO
     // colour D_863075A4 in f2 and the speed in f0 like retail. Same trick as func_86306AC0.
     dx = *(f32 *)((u8 *)arg0 + 0x18);
-    scale = sqrtf(*(f32 *)((u8 *)D_87F119DC + 0x14) * *(f32 *)((u8 *)D_87F119DC + 0x14) +
-                 *(f32 *)((u8 *)D_87F119DC + 0x10) * *(f32 *)((u8 *)D_87F119DC + 0x10));
+    scale = sqrtf(((MinigameModelSlot *)D_87F119DC)->unk_10.y * ((MinigameModelSlot *)D_87F119DC)->unk_10.y +
+                 ((MinigameModelSlot *)D_87F119DC)->unk_10.x * ((MinigameModelSlot *)D_87F119DC)->unk_10.x);
     if (scale > 0.0f) {
-        *(f32 *)((u8 *)D_87F119DC + 0x10) /= scale;
-        *(f32 *)((u8 *)D_87F119DC + 0x14) /= scale;
+        ((MinigameModelSlot *)D_87F119DC)->unk_10.x /= scale;
+        ((MinigameModelSlot *)D_87F119DC)->unk_10.y /= scale;
     }
     drag = D_863075A4;
     *(f32 *)((u8 *)arg0 + 0x18) *= *(f32 *)(D_863075D8 + 0x8F38);
-    dx = *(f32 *)((u8 *)arg0 + 0x18) * *(f32 *)((u8 *)D_87F119DC + 0x10);
-    dy = *(f32 *)((u8 *)arg0 + 0x18) * *(f32 *)((u8 *)D_87F119DC + 0x14);
+    dx = *(f32 *)((u8 *)arg0 + 0x18) * ((MinigameModelSlot *)D_87F119DC)->unk_10.x;
+    dy = *(f32 *)((u8 *)arg0 + 0x18) * ((MinigameModelSlot *)D_87F119DC)->unk_10.y;
     *(f32 *)((u8 *)arg0 + 0x10) *= drag;
     *(f32 *)((u8 *)arg0 + 0x14) *= drag;
-    *(f32 *)((u8 *)D_87F119DC + 0x10) += *(f32 *)((u8 *)arg0 + 0x10);
-    *(f32 *)((u8 *)D_87F119DC + 0x14) += *(f32 *)((u8 *)arg0 + 0x14);
-    func_87D0059C((u8 *)D_87F119DC + 0x10, (u8 *)D_87F119DC + 0x14);
-    *(f32 *)((u8 *)D_87F119DC + 0x10) *= scale;
-    *(f32 *)((u8 *)D_87F119DC + 0x14) *= scale;
-    *(s16 *)((u8 *)D_87F119DC + 0x46) +=
-        (*(f32 *)((u8 *)D_87F119DC + 0x10) * *(f32 *)((u8 *)arg0 + 0x14) -
-         *(f32 *)((u8 *)arg0 + 0x10) * *(f32 *)((u8 *)D_87F119DC + 0x14)) *
+    ((MinigameModelSlot *)D_87F119DC)->unk_10.x += *(f32 *)((u8 *)arg0 + 0x10);
+    ((MinigameModelSlot *)D_87F119DC)->unk_10.y += *(f32 *)((u8 *)arg0 + 0x14);
+    func_87D0059C(((u8 *)&((MinigameModelSlot *)D_87F119DC)->unk_10.x), ((u8 *)&((MinigameModelSlot *)D_87F119DC)->unk_10.y));
+    ((MinigameModelSlot *)D_87F119DC)->unk_10.x *= scale;
+    ((MinigameModelSlot *)D_87F119DC)->unk_10.y *= scale;
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_01E.z +=
+        (((MinigameModelSlot *)D_87F119DC)->unk_10.x * *(f32 *)((u8 *)arg0 + 0x14) -
+         *(f32 *)((u8 *)arg0 + 0x10) * ((MinigameModelSlot *)D_87F119DC)->unk_10.y) *
         D_863075A8;
-    *(f32 *)((u8 *)D_87F119DC + 0x48) += *(f32 *)((u8 *)D_87F119DC + 0x10) + dx;
-    *(f32 *)((u8 *)D_87F119DC + 0x4C) += *(f32 *)((u8 *)D_87F119DC + 0x14) + dy;
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x += ((MinigameModelSlot *)D_87F119DC)->unk_10.x + dx;
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y += ((MinigameModelSlot *)D_87F119DC)->unk_10.y + dy;
     func_863060CC((s32)D_87F119DC);
-    if (*(s32 *)((u8 *)D_87F119DC + 0xC) & 0x40000000) {
-        if (*(u8 *)((u8 *)D_87F119DC + 0x41) > 0x10) {
-            *(u8 *)((u8 *)D_87F119DC + 0x41) -= 0x10;
+    if (((MinigameModelSlot *)D_87F119DC)->flags & 0x40000000) {
+        if (((MinigameModelSlot *)D_87F119DC)->model.materialAlpha > 0x10) {
+            ((MinigameModelSlot *)D_87F119DC)->model.materialAlpha -= 0x10;
         } else {
-            *(u8 *)((u8 *)D_87F119DC + 0x41) = 0;
+            ((MinigameModelSlot *)D_87F119DC)->model.materialAlpha = 0;
         }
-        if (*(f32 *)((u8 *)D_87F119DC + 0x48) < -350.0f || *(f32 *)((u8 *)D_87F119DC + 0x48) > 350.0f ||
-            *(f32 *)((u8 *)D_87F119DC + 0x4C) < -350.0f || *(f32 *)((u8 *)D_87F119DC + 0x4C) > 350.0f ||
-            *(u8 *)((u8 *)D_87F119DC + 0x41) == 0) {
+        if (((MinigameModelSlot *)D_87F119DC)->model.unk_024.x < -350.0f || ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x > 350.0f ||
+            ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y < -350.0f || ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y > 350.0f ||
+            ((MinigameModelSlot *)D_87F119DC)->model.materialAlpha == 0) {
             func_87F026E8(D_87F119D8, ((u8 *)D_87F119DC));
             ((Unk86306710Ctx *)D_863075D8)->unk_8F28 = 1;
             ((Unk86306710Ctx *)D_863075D8)->unk_8F2C = 0;
         }
-    } else if (*(f32 *)((u8 *)D_87F119DC + 0x48) < -250.0f || *(f32 *)((u8 *)D_87F119DC + 0x48) > 250.0f ||
-               *(f32 *)((u8 *)D_87F119DC + 0x4C) < -250.0f || *(f32 *)((u8 *)D_87F119DC + 0x4C) > 250.0f) {
+    } else if (((MinigameModelSlot *)D_87F119DC)->model.unk_024.x < -250.0f || ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x > 250.0f ||
+               ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y < -250.0f || ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y > 250.0f) {
         Fragment51_UpdateScores();
-        *(s32 *)((u8 *)D_87F119DC + 0xC) |= 0x40000000;
+        ((MinigameModelSlot *)D_87F119DC)->flags |= 0x40000000;
         *(f32 *)((u8 *)arg0 + 0x10) = 0.0f;
         *(f32 *)((u8 *)arg0 + 0x14) = 0.0f;
-        func_87C03B60(D_863075D8 + 0x8F5C, (u8 *)D_87F119DC + 0x48, position);
+        func_87C03B60(D_863075D8 + 0x8F5C, ((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024.x), position);
         func_800277F0(0x6F05, position);
         func_800277F0(0x6F0B, position);
     }
     func_863063C0(arg0);
     if (*(s32 *)D_863075D8 == 5) {
-        *(s32 *)((u8 *)D_87F119DC + 0xC) |= 0x20000000;
+        ((MinigameModelSlot *)D_87F119DC)->flags |= 0x20000000;
     }
     func_86306690(((u8 *)D_87F119DC), arg0);
     func_8630665C(arg0);
@@ -463,7 +463,7 @@ void func_86306AC0(void **arg0) {
 
     if (arg0) {
     }
-    object = *(u8 **)((u8 *)D_87F119DC + 0x20);
+    object = ((MinigameModelSlot *)D_87F119DC)->data;
     func_86306638(object);
     // FAKE: dead empty if on `scale` before its definition; emits no code but makes
     // IDO colour the scale copy f16 and k f18 (score without: 40).
@@ -473,29 +473,29 @@ void func_86306AC0(void **arg0) {
     // FAKE: dead reload, folded into the load of object+0x18 below; emits no code but
     // colours the dx reload temp f0 and kb f2 (score without: 30).
     dx = *(f32 *)((u8 *)object + 0x18);
-    scale = sqrtf(*(f32 *)((u8 *)D_87F119DC + 0x14) * *(f32 *)((u8 *)D_87F119DC + 0x14) +
-                 *(f32 *)((u8 *)D_87F119DC + 0x10) * *(f32 *)((u8 *)D_87F119DC + 0x10)) * k;
+    scale = sqrtf(((MinigameModelSlot *)D_87F119DC)->unk_10.y * ((MinigameModelSlot *)D_87F119DC)->unk_10.y +
+                 ((MinigameModelSlot *)D_87F119DC)->unk_10.x * ((MinigameModelSlot *)D_87F119DC)->unk_10.x) * k;
     if (scale > 0.0f) {
-        *(f32 *)((u8 *)D_87F119DC + 0x10) /= scale;
-        *(f32 *)((u8 *)D_87F119DC + 0x14) /= scale;
+        ((MinigameModelSlot *)D_87F119DC)->unk_10.x /= scale;
+        ((MinigameModelSlot *)D_87F119DC)->unk_10.y /= scale;
     }
     kb = D_863075B0;
     *(f32 *)(object + 0x18) *= *(f32 *)(D_863075D8 + 0x8F38) * k;
-    dx = *(f32 *)((u8 *)object + 0x18) * *(f32 *)((u8 *)D_87F119DC + 0x10);
-    dy = *(f32 *)((u8 *)object + 0x18) * *(f32 *)((u8 *)D_87F119DC + 0x14);
+    dx = *(f32 *)((u8 *)object + 0x18) * ((MinigameModelSlot *)D_87F119DC)->unk_10.x;
+    dy = *(f32 *)((u8 *)object + 0x18) * ((MinigameModelSlot *)D_87F119DC)->unk_10.y;
     *(f32 *)(object + 0x10) *= kb;
     *(f32 *)(object + 0x14) *= kb;
-    *(f32 *)((u8 *)D_87F119DC + 0x10) += *(f32 *)((u8 *)object + 0x10);
-    *(f32 *)((u8 *)D_87F119DC + 0x14) += *(f32 *)((u8 *)object + 0x14);
-    func_87D0059C((u8 *)D_87F119DC + 0x10, (u8 *)D_87F119DC + 0x14);
-    *(f32 *)((u8 *)D_87F119DC + 0x10) *= scale;
-    *(f32 *)((u8 *)D_87F119DC + 0x14) *= scale;
-    *(s16 *)((u8 *)D_87F119DC + 0x46) +=
-        (*(f32 *)((u8 *)D_87F119DC + 0x10) * *(f32 *)((u8 *)object + 0x14) -
-         *(f32 *)((u8 *)object + 0x10) * *(f32 *)((u8 *)D_87F119DC + 0x14)) *
+    ((MinigameModelSlot *)D_87F119DC)->unk_10.x += *(f32 *)((u8 *)object + 0x10);
+    ((MinigameModelSlot *)D_87F119DC)->unk_10.y += *(f32 *)((u8 *)object + 0x14);
+    func_87D0059C(((u8 *)&((MinigameModelSlot *)D_87F119DC)->unk_10.x), ((u8 *)&((MinigameModelSlot *)D_87F119DC)->unk_10.y));
+    ((MinigameModelSlot *)D_87F119DC)->unk_10.x *= scale;
+    ((MinigameModelSlot *)D_87F119DC)->unk_10.y *= scale;
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_01E.z +=
+        (((MinigameModelSlot *)D_87F119DC)->unk_10.x * *(f32 *)((u8 *)object + 0x14) -
+         *(f32 *)((u8 *)object + 0x10) * ((MinigameModelSlot *)D_87F119DC)->unk_10.y) *
         D_863075B4;
-    *(f32 *)((u8 *)D_87F119DC + 0x48) += *(f32 *)((u8 *)D_87F119DC + 0x10) + dx;
-    *(f32 *)((u8 *)D_87F119DC + 0x4C) += *(f32 *)((u8 *)D_87F119DC + 0x14) + dy;
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x += ((MinigameModelSlot *)D_87F119DC)->unk_10.x + dx;
+    ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y += ((MinigameModelSlot *)D_87F119DC)->unk_10.y + dy;
     func_863060CC((s32)D_87F119DC);
     func_863063C0(object);
     func_8630665C(object);
@@ -505,9 +505,9 @@ void func_86306CC4(void) {
     s32 temp_v1;
     void *temp_v0;
 
-    temp_v0 = (*(void **)((u8 *)(D_87F119DC) + (0x20)));
+    temp_v0 = (((MinigameModelSlot *)D_87F119DC)->data);
     (*(s32 *)((u8 *)(temp_v0) + (0x1C))) = (s32) ((*(s32 *)((u8 *)(temp_v0) + (0x1C))) + 1);
-    temp_v1 = (*(s32 *)((u8 *)(D_87F119DC) + (0xC)));
+    temp_v1 = (((MinigameModelSlot *)D_87F119DC)->flags);
     if (temp_v1 & 0x10000000) {
         func_863060FC(&D_87F119DC);
         return;
@@ -519,7 +519,7 @@ void func_86306CC4(void) {
     func_86306710(&D_87F119DC);
 }
 
-extern void *func_87F025B8(void *, void *);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void func_86304544(void *);

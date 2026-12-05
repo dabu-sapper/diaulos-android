@@ -55,6 +55,7 @@ void Port_SpinWait(void); // PORT: lets other threads run during a busy wait (sr
    PORT_SYNC events) */
 void Port_XcheckBattleStart(void);
 unsigned int Port_XcheckOsGetCount(int fn, const char *name, unsigned int count);
+void Port_XcheckFragmentMapped(unsigned int id);
 void Port_XcheckApplyMoves(u8 *const teams[2]);
 void Port_XcheckMoveStart(int side1);
 void Port_XcheckMoveCommand(unsigned int move);
@@ -86,6 +87,7 @@ void *func_8004C4A4(void);
 s32 func_8004C54C(s32 index, const void *string);
 // The model asset's animation bank (src/3FBE0.c): the decomp called the asset's getter at N64 +0x2C
 void *Port_ModelAnimationBank(void *asset, s32 arg); // a SceneAnimationBank *
+void Model_SetAnimationBlob(void *node, void *blob); // PORT: stores a model blob in a type 0xE node (func_8004DF38)
 void *func_8004C874(s32 file, s32 entry);
 void *func_8004C990(s32 file, s32 entry);
 void *func_8004D690(s32 file);
@@ -128,6 +130,12 @@ s32 func_80003E84(u8 *buffer, s32 block, s32 count, s32 write);
  * The decomp passes both as s32 in most callers; the types are 229E0.h's S1_unk_D_86002F58_004_000 and
  * SceneLoadContext. */
 struct S1_unk_D_86002F58_004_000;
+/* PORT: the players' highlight of the mini-game shared library (MinigamePlayerGlow, fragment64_shared.h) */
+struct MinigamePlayerGlow;
+void func_87F0D48C(struct MinigamePlayerGlow *arg0, u8 *session, void *graph);
+void func_87F0D5B8(struct MinigamePlayerGlow *arg0);
+void func_87F0D600(struct MinigamePlayerGlow *arg0, s32 player, s32 x, s32 y, f32 scaleX, f32 scaleY);
+void func_87F0DB3C(struct MinigamePlayerGlow *arg0, s32 player, void *source);
 struct SceneLoadContext;
 void func_8003F018(struct S1_unk_D_86002F58_004_000 *arg0);
 void func_8003F03C(struct S1_unk_D_86002F58_004_000 *arg0, void *arg1);
@@ -184,5 +192,16 @@ s32 Fragment_LoadAndCall(s32 slot, void *romStart, void *romEnd, uintptr_t arg3,
 void *Lift_ResolveAs(u32 addr, int type);
 #define PORT_LIFT_TYPE(T) extern T gLiftTypeProbe_##T; extern const s32 gLiftTypeOf_##T
 #define PORT_LIFT_AS(addr, T) ((T *)Lift_ResolveAs((u32)(addr), gLiftTypeOf_##T))
+
+// The minigame model slot pool (fragment64_324FB0.c; types in fragment64_shared.h), declared once with host types
+struct F2684State;
+struct MinigameModelSlot;
+void func_87F0252C(void *arg0, struct F2684State *arg1, struct MinigameModelSlot *arg2, s32 arg3);
+void func_87F024F4(struct F2684State *arg0, struct MinigameModelSlot *arg1, s32 arg2);
+struct MinigameModelSlot *func_87F025B8(struct F2684State *arg0, void (*arg1)(void));
+void func_87F02684(struct F2684State *arg0);
+void func_87F026E8(struct F2684State *state, struct MinigameModelSlot *item);
+void func_87F0277C(void *arg0);
+void func_87F023B0(void *arg0, struct F2684State *arg1);
 
 #endif // PORT_TYPES_H

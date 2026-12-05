@@ -264,7 +264,7 @@ extern void WidgetResources_DrawSelection(s32, void *, void *);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
-void func_800495BC(s32 x, s32 y, const char *format, ...);
+extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 extern void func_800499EC(void);
 
 void func_82F00860(s32 arg0, void *arg1, void *arg2) {
@@ -430,7 +430,7 @@ extern void func_818006FC(s32, s32, s32, f32);
 // FAKE: func_8004D998 is void in src/4CC20.c; an int-returning declaration keeps $v0 busy after
 // the call so the display-list pointers below land in $v1 as in the ROM.
 extern void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);// PORT: as defined in game/src/4CC20.c
-void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
+extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 extern u8 func_8006397C(u8);
 extern u8 func_800639C0(u8);
 // PORT: D_80094E38 is declared in a header
@@ -574,7 +574,7 @@ void func_82F012AC(s32 arg0, u8 *arg1, s16 *arg2) {
     WidgetResources_DrawSelection(arg0, (s32)arg1, (s32)arg2);
 }
 extern s32 func_80062D5C(u8);
-s32 func_80049148(s32 font, s32 flags, const char *format, ...);
+extern s32 func_80049148(s32 font, s32 flags, const char *format, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 extern char *func_80063270(u8);
 extern u32 func_80062DD4(u8);
 extern void func_8004989C(s32);

@@ -23,92 +23,13 @@ void StageContext_SetClearColor(u16);
 s32 StageFade_StartFromTransparent(s32);
 void func_80035424(s32);
 // PORT: func_8004D690 is declared in port_types.h
-void func_8AC006F4(void);
-void func_8AC00DE8(void);
-s32 func_8AC06D8C(s32, s32);
-void func_8AF07160(void);
-s32 func_8AF07180(void);
-void func_8AF073B4(void);
-s16 func_8AF0769C(void);
-void func_8AF07954(void);
+// PORT: func_8AC006F4 is declared in fragment43.h
+// PORT: func_8AC00DE8 is declared in fragment43.h
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
 void func_8AF07AAC(s32);
-s32 func_8AF07BC0(void);
-void func_8AF07C84(void);
-void func_8AF08000(void);
-s16 func_8AF087D4(void);
-void func_8AF0894C(void);
-void func_8AF08CB4(void);
-s16 func_8AF09130(void);
-void func_8AF09B2C(void);
-void func_8AF09CF4(void);
-s16 func_8AF0A0B4(void);
-void func_8AF0A244(void);
-void func_8AF0ACDC(void);
 s16 func_8AF0B544(void);
-void func_8AF0B850(void);
-void func_8AF0D7C8(void);
-s16 func_8AF0E190(void);
-void func_8AF0E838(void);
-void func_8AF0F2EC(void);
-s32 func_8AF1000C(void);
-void func_8AF1043C(void);
-void func_8AF10D08(void);
-s16 func_8AF113D8(void);
-void func_8AF12398(void);
-void func_8AF12EB8(void);
-s32 func_8AF133C0(void);
-void func_8AF13718(void);
-void func_8AF14648(void);
 s16 func_8AF14BE8(void);
-void func_8AF14D3C(void);
-void func_8AF15F28(void);
-s16 func_8AF16064(void);
-void func_8AF1666C(void);
-void func_8AF169A4(void);
-s16 func_8AF16D2C(void);
-void func_8AF16DC8(void);
-void func_8AF17264(void);
-s16 func_8AF174DC(void);
-void func_8AF176C4(void);
-void func_8AF181F4(void);
-s16 func_8AF18888(void);
-void func_8AF19850(void);
-void func_8AF1A764(void);
-s16 func_8AF1AE30(void);
-void func_8AF1B23C(void);
-void func_8AF1B5E0(void);
-s16 func_8AF1B770(void);
-void func_8AF1B910(void);
-void func_8AF1BB9C(void);
-s16 func_8AF1BF38(void);
-void func_8AF1C31C(void);
-void func_8AF1C830(void);
-s16 func_8AF1CE2C(void);
-void func_8AF1DB30(void);
-void func_8AF1DCD4(void);
-s16 func_8AF1E034(void);
-void func_8AF1E1F4(void);
-void func_8AF1E54C(void);
-s16 func_8AF1E840(void);
-void func_8AF1E8E4(void);
-void func_8AF1EAF4(void);
-s16 func_8AF1EEA8(void);
-void func_8AF1F038(void);
-void func_8AF1FCA4(void);
-s16 func_8AF2078C(void);
-void func_8AF208D0(void);
-void func_8AF20B7C(void);
-s16 func_8AF20DB0(void);
-void func_8AF20E4C(void);
-void func_8AF2123C(void);
-s16 func_8AF21610(void);
-void func_8AF21864(void);
-void func_8AF233B4(void);
 s16 func_8AF23B64(void);
-void func_8AF2447C(void);
-void func_8AF25028(void);
-s16 func_8AF25974(void);
-void func_8AF263AC(void);
 
 
 
@@ -140,68 +61,47 @@ void func_8AF00130(s32 code) {
     func_800226C0(code);
 }
 
-extern u8 D_8AF2BE98[]; extern s32 D_8AF2BF10; void func_8AF00150(void) { _bzero(D_8AF2BE98, 0x78); D_8AF2BF10 = 0; }
+extern s32 D_8AF2BF10;
+void func_8AF00150(void) { bzero(D_8AF2BE98, sizeof(D_8AF2BE98)); D_8AF2BF10 = 0; } // PORT: host slot size
 
-u8 *func_8AF0017C(s16 arg0) {
+// The page slot holding layout id (0 finds a free slot).
+// PORT: typed slots (the N64 code walks 0xC-byte records)
+F44PageSlot *func_8AF0017C(s16 arg0) {
     s32 i;
-    u8 *entry;
-    entry = D_8AF2BE98;
-    if (arg0 == D_8AF2BE9A) {
-        return entry;
-    }
-    entry += 0xC;
-    if (arg0 == *(s16 *)(entry + 2)) {
-        return entry;
-    }
-    entry += 0xC;
-    i = 2;
-    do {
-        if (arg0 == *(s16 *)(entry + 2)) {
-            return entry;
+
+    for (i = 0; i < 10; i++) {
+        if (arg0 == D_8AF2BE98[i].id) {
+            return &D_8AF2BE98[i];
         }
-        i++;
-        entry += 0xC;
-    } while (i != 0xA);
+    }
     return NULL;
 }
 
 /* mkdraft:func_8AF00240 begin */
 
-u8 *func_8AF00240(s16 arg0) {
+// The page slot with load serial arg0.
+F44PageSlot *func_8AF00240(s16 arg0) {
     s32 i;
-    u8 *entry;
-    entry = D_8AF2BE98;
-    if (arg0 == *(s16 *)(D_8AF2BEA4 - 0xC)) {
-        return entry;
-    }
-    entry += 0xC;
-    if (arg0 == *(s16 *)entry) {
-        return entry;
-    }
-    entry += 0xC;
-    i = 2;
-    do {
-        if (arg0 == *(s16 *)entry) {
-            return entry;
+
+    for (i = 0; i < 10; i++) {
+        if (arg0 == D_8AF2BE98[i].serial) {
+            return &D_8AF2BE98[i];
         }
-        i++;
-        entry += 0xC;
-    } while (i != 0xA);
+    }
     return NULL;
 }
 /* mkdraft:func_8AF00240 end */
 
-void func_8AF00304(s16 arg0, s32 arg1)
-{
-  void *temp_v0;
-  if ((arg0 == 0x89) || (arg0 == 0x92))
-  {
-    temp_v0 = func_8AC06D8C(arg1 ^ 0, 0x70696330 /* PORT: extra argument dropped: arg1 */);
-    if (temp_v0 != 0)
-    {
-      *((u16 *) (((u8 *) temp_v0) + 2)) = (u16) ((*((u16 *) (((u8 *) temp_v0) + 2))) & 0xFFFE);
+// Pages 0x89 and 0x92 hide their 'pic0' node.
+void func_8AF00304(s16 arg0, UiNode *arg1) { // PORT: the page is a pointer (was s32)
+    UiNode *pic;
+
+    if ((arg0 == 0x89) || (arg0 == 0x92)) {
+        pic = func_8AC06D8C(arg1, 0x70696330); // 'pic0' (PORT: the decomp's extra argument dropped)
+        if (pic != NULL) {
+            pic->status &= ~UI_NODE_STATUS_ACTIVE;
+        }
     }
-  }
 }
 
 /* The explicit sizes reproduce the retail .rodata layout: the two strings sit
@@ -224,32 +124,28 @@ s32 func_8AF00360(s32 arg0)
   s32 packed;
   int masked;
   packed = 0xFFFF;
-  sprintf(buffer, D_8AF28760, ((u8 *) (&arg0))[3]);
+  sprintf(buffer, D_8AF28760, (u8)arg0); // PORT: the low byte (was byte 3 of the big-endian word)
   result = (((s8) buffer[0]) << 8) | ((s8) buffer[1]);
   masked = result & packed;
   packed = masked;
   return packed | 0x234C0000;
 }
 
-s32 func_8AF003A8(s16 arg0) {
-    struct { Lookup_8AF003A8 *entry; s32 unused; } local;
+// The page tree of layout id arg0, or NULL.
+UiNode *func_8AF003A8(s16 arg0) { // PORT: returns the tree (was s32)
     s32 index;
 
-    local.entry = (Lookup_8AF003A8 *)D_8AF2BE98;
-    index = 0;
-    do {
-        if (arg0 == local.entry->id) {
-            func_8AF00304(arg0, local.entry->value);
-            return local.entry->value;
+    for (index = 0; index < 10; index++) {
+        if (arg0 == D_8AF2BE98[index].id) {
+            func_8AF00304(arg0, D_8AF2BE98[index].page);
+            return D_8AF2BE98[index].page;
         }
-        index++;
-        local.entry++;
-    } while (index != 10);
-    return 0;
+    }
+    return NULL;
 }
 
 /* mkdraft:func_8AF00410 begin */
-extern void func_8AC00FFC(s32);
+// PORT: func_8AC00FFC is declared in fragment43.h
 extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -257,15 +153,13 @@ extern void func_8004DCFC(u8 *, s32 *);
 // PORT: func_8004EB58 is declared in 4EE50.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 
-u8 *func_8AF00410(s16 arg0) {
-    u8 *found;
-    u8 *entry;
-    u8 *allocState;
-    s32 dc6c;
-    u8 *rec;
+F44PageSlot *func_8AF00410(s16 arg0) {
+    F44PageSlot *entry;
+    void *layout;
+    void *allocState;
+    UiNode *rec;
 
-    found = func_8AF0017C(arg0);
-    if (found != NULL) {
+    if (func_8AF0017C(arg0) != NULL) {
         return NULL;
     }
     entry = func_8AF0017C(0);
@@ -273,33 +167,33 @@ u8 *func_8AF00410(s16 arg0) {
         return NULL;
     }
     D_8AF2BF10 = D_8AF2BF10 + 1;
-    *(s16 *)(entry + 0) = D_8AF2BF10;
-    *(s16 *)(entry + 2) = arg0;
-    *(s16 *)(entry + 4) = 1;
+    entry->serial = D_8AF2BF10;
+    entry->id = arg0;
+    entry->state = 1;
     func_8AC00FFC(func_8AF00360((u8)D_8AF2BF10));
-    dc6c = func_8004DC6C(arg0);
-    func_8004DCFC((u8 *)dc6c, NULL);
+    layout = func_8004DC6C(arg0); // PORT: pointers (were s32)
+    func_8004DCFC(layout, NULL);
     allocState = MainPool_AllocState(main_pool_get_available(), 0);
-    rec = (u8 *)func_8004EB58((s32)allocState, dc6c);
-    *(s32 *)(entry + 8) = (s32)rec;
+    rec = func_8004EB58(allocState, layout);
+    entry->page = rec;
     MainPool_FinalizeAllocation(allocState);
-    *(u16 *)(rec + 2) |= 1;
-    *(u16 *)(rec + 2) |= 2;
+    rec->status |= UI_NODE_STATUS_ACTIVE;
+    rec->status |= UI_NODE_STATUS_VISIBLE;
     return entry;
 }
 /* mkdraft:func_8AF00410 end */
 
 /* mkdraft:func_8AF00504 begin */
-extern void func_8AC00FFC(s32);
+// PORT: func_8AC00FFC is declared in fragment43.h
 extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: func_8004EB58 is declared in 4EE50.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern s32 func_8AC00DF4();
+// PORT: func_8AC00DF4 is declared in fragment43.h
 
-u8 *func_8AF00504(s16 arg0) {
+F44PageSlot *func_8AF00504(s16 arg0) {
     static F44LoadState sLoadState;
     F44LoadWork load;
 
@@ -312,24 +206,24 @@ u8 *func_8AF00504(s16 arg0) {
         return NULL;
     }
     D_8AF2BF10 = D_8AF2BF10 + 1;
-    *(s16 *)(load.entry + 0) = D_8AF2BF10;
+    load.entry->serial = D_8AF2BF10;
     load.inputs.asset = arg0;
-    *(s16 *)(load.entry + 2) = load.inputs.asset;
+    load.entry->id = load.inputs.asset;
     load.inputs.state = 0;
-    *(s16 *)(load.entry + 4) = load.inputs.state;
+    load.entry->state = load.inputs.state;
     load.inputs.tag_key = (u8)D_8AF2BF10;
     load.tag = func_8AF00360(load.inputs.tag_key);
     func_8AC00FFC(load.tag);
     sLoadState.flag = 0;
     sLoadState.tag = load.tag;
     load.stream = func_8004DC6C(arg0);
-    func_8004DCFC((u8 *)load.stream, NULL);
+    func_8004DCFC(load.stream, NULL);
     load.pool = MainPool_AllocState(main_pool_get_available(), 0);
-    load.record = (u8 *)func_8004EB58((s32)load.pool, load.stream);
-    *(s32 *)(load.entry + 8) = (s32)load.record;
+    load.record = func_8004EB58(load.pool, load.stream);
+    load.entry->page = load.record;
     MainPool_FinalizeAllocation(load.pool);
-    *(u16 *)(load.record + 2) |= 1;
-    *(u16 *)(load.record + 2) |= 2;
+    load.record->status |= UI_NODE_STATUS_ACTIVE;
+    load.record->status |= UI_NODE_STATUS_VISIBLE;
     if (D_8AF2BACC != 0) {
         func_8AC00DF4(load.record);
     }
@@ -338,28 +232,23 @@ u8 *func_8AF00504(s16 arg0) {
 /* mkdraft:func_8AF00504 end */
 
 // PORT: func_800503A4 is declared in 4F800.h
-extern void func_8AC00738();
+// PORT: func_8AC00738 is declared in fragment43.h
 void func_8AF00620(void) {
-    s32 var_s1;
-    u8 *var_s0;
+    s32 i;
 
-    var_s0 = D_8AF2BE98;
-    var_s1 = 0;
-    do {
-        if (((*(s16 *)((u8 *)(var_s0) + (2))) != 0) && ((*(s16 *)((u8 *)(var_s0) + (4))) == 0)) {
+    for (i = 0; i < 10; i++) {
+        if ((D_8AF2BE98[i].id != 0) && (D_8AF2BE98[i].state == 0)) {
             func_8AC00738();
-            func_800503A4((*(s32 *)((u8 *)(var_s0) + (8))));
+            func_800503A4(D_8AF2BE98[i].page);
         }
-        var_s1 += 1;
-        var_s0 += 0xC;
-    } while (var_s1 != 0xA);
+    }
 }
 
 /* mkdraft:func_8AF00690 begin */
-extern void func_8AC01064(s32);
+// PORT: func_8AC01064 is declared in fragment43.h
 
 void func_8AF00690(void) {
-    u8 *entry;
+    F44PageSlot *entry;
     s32 i;
 
     if (D_8AF2BF10 > 0) {
@@ -370,13 +259,10 @@ void func_8AF00690(void) {
                 D_8AF2BF10 = D_8AF2BF10 - 1;
                 if (D_8AF2BF10 <= 0) break;
             } else {
-                do {
-                    func_8AC01064(func_8AF00360(((u8 *)&D_8AF2BF10)[3]));
-                    *(u16 *)((u8 *)(*(void **)(entry + 8)) + 2) =
-                        (u16)(*(u16 *)((u8 *)(*(void **)(entry + 8)) + 2) & ~1);
-                    D_8AF2BF10 = D_8AF2BF10 - 1;
-                    _bzero(entry, 0xC);
-                } while (0);
+                func_8AC01064(func_8AF00360((u8)D_8AF2BF10)); // PORT: the low byte (was byte 3 of the word)
+                entry->page->status &= ~UI_NODE_STATUS_ACTIVE;
+                D_8AF2BF10 = D_8AF2BF10 - 1;
+                bzero(entry, sizeof(*entry));
                 if (D_8AF2BF10 <= 0) break;
             }
             i++;
@@ -730,9 +616,9 @@ void func_8AF0118C(s16 arg0, s16 arg1, void *arg2) {
     // temp-walk slot, which puts the index chain's integer temps in retail order
     // (t6, t7, t8, t9, t2, t3). Diff score 670 with a single << 0xC.
     temp_s1 += 40.0f * D_80087E50[((((s32)D_8AF2BDC4 << 6) << 6) & 0xFFFF) >> 4];
-    sp20 = (FIELD(arg2, u8 *, 1) & 1) != 0;
+    sp20 = (((UiNode *)arg2)->flags & 1) != 0;
     gSPDisplayList(D_800D0510++, D_80094E38);
-    sp24 = func_8004C990((s32) FIELD(arg2, u16 *, 0x24), (s32) FIELD(arg2, u16 *, 0x26));
+    sp24 = func_8004C990((s32) UI_IMAGE(arg2)->archive, (s32) UI_IMAGE(arg2)->entry); // PORT: host fields (were N64 offsets 0x24/0x26)
     sp2C = func_8004CA10((u16 *) sp24);
     sp2A = func_8004CA24((u16 *) sp24);
     func_8004D1FC((u8 *) sp24);
@@ -741,7 +627,7 @@ void func_8AF0118C(s16 arg0, s16 arg1, void *arg2) {
     // consecutive 8-byte stores. The if-branch's E1 word is the object's s16 at +0xC
     // shifted left 5, which the macro's _SHIFTL(s,16,16) folds into retail's sll ...,21.
     if (sp20 != 0) {
-        gSPTextureRectangle(D_800D0510++, temp_s1, arg1 * 4, temp_s1 + sp2C * 4, (arg1 + sp2A) * 4, G_TX_RENDERTILE, FIELD(arg2, s16 *, 0xC) << 5, 0, 0xFC00, 0x400);
+        gSPTextureRectangle(D_800D0510++, temp_s1, arg1 * 4, temp_s1 + sp2C * 4, (arg1 + sp2A) * 4, G_TX_RENDERTILE, ((UiNode *)arg2)->width << 5, 0, 0xFC00, 0x400);
     } else {
         gSPTextureRectangle(D_800D0510++, temp_s1, arg1 * 4, temp_s1 + sp2C * 4, (arg1 + sp2A) * 4, G_TX_RENDERTILE, 0, 0, 0x400, 0x400);
     }
@@ -749,7 +635,7 @@ void func_8AF0118C(s16 arg0, s16 arg1, void *arg2) {
 }
 /* mkdraft:func_8AF0118C end */
 
-s32 func_8AF013D8(s32 mode, void *record) {
+s32 func_8AF013D8(s32 mode, UiNode *record) {
     s16 values[2];
     s16 first;
     s16 second;
@@ -758,19 +644,18 @@ s32 func_8AF013D8(s32 mode, void *record) {
     preserved = record;
     switch (mode) {
     case 0:
-        *(u16 *)((u8 *)preserved + 2) = *(u16 *)((u8 *)preserved + 2) & 0xFFFD;
+        ((UiNode *)preserved)->status = ((UiNode *)preserved)->status & 0xFFFD;
         break;
     case 1:
         func_800504BC(values);
-        first = *(s16 *)((u8 *)preserved + 8) + values[0];
-        second = *(s16 *)((u8 *)preserved + 0xA) + values[1];
+        first = ((UiNode *)preserved)->x + values[0];
+        second = ((UiNode *)preserved)->y + values[1];
         func_8AF0118C(first, second, preserved);
         break;
     }
     return 0;
 }
 
-extern s16 D_8AF2BAD0[];
 void func_8AF0145C(void) {
     s16 *out;
     s32 t;
@@ -840,13 +725,13 @@ s16 *func_8AF01718(s16 *arg0, s32 arg1) {
     return arg0;
 }
 
-extern void func_8AC00824(void);
+// PORT: func_8AC00824 is declared in fragment43.h
 void func_8AF01750(void) {
     func_8AC00824();
     func_8AF00D90();
 }
 
-void Font_EndTexturedTextRendering_fragment44(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (u32)D_8AF26418; }
+void Font_EndTexturedTextRendering_fragment44(void) { gSPDisplayList(D_800D0510++, D_8AF26418); } // PORT: the macro, so the list goes through Port_GfxPrepareDL
 
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
@@ -864,55 +749,50 @@ void Font_EndTexturedTextRendering_fragment44(void) { Gfx *temp_v1 = D_800D0510+
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK func_8AF0282C(M2C_UNK *, M2C_UNK);          /* extern */
-extern M2C_UNK D_8AF2BDE0;
-extern M2C_UNK D_8AF2BDF8;
-extern M2C_UNK D_8AF2BE10;
-extern M2C_UNK D_8AF2BE60;
 
 void func_8AF017A4(void) {
     s32 var_v0;
 
-    if (M2C_FIELD(&D_8AF2BDE0, s32 *, 0x14) != 0) {
+    if (D_8AF2BDE0.active != 0) {
         func_8AF0282C(&D_8AF2BDE0, 1);
         func_8AF0282C(&D_8AF2BDE0, 2);
     }
-    if (M2C_FIELD(&D_8AF2BDF8, s32 *, 0x14) != 0) {
+    if (D_8AF2BDF8.active != 0) {
         func_8AF0282C(&D_8AF2BDF8, 1);
         func_8AF0282C(&D_8AF2BDF8, 2);
     }
-    if (D_8AF2BE24 != 0) {
+    if (D_8AF2BE10.active != 0) {
         func_8AF0282C(&D_8AF2BE10, 1);
     }
-    if (D_8AF2BE3C != 0) {
+    if (D_8AF2BE28.active != 0) {
         func_8AF0282C(&D_8AF2BE28, 1);
     }
-    if (D_8AF2BE5C != 0) {
+    if (D_8AF2BE48.active != 0) {
         func_8AF0282C(&D_8AF2BE48, 1);
     }
-    var_v0 = M2C_FIELD(&D_8AF2BE60, s32 *, 0x14);
+    var_v0 = D_8AF2BE60.active;
     if (var_v0 != 0) {
         func_8AF0282C(&D_8AF2BE60, 1);
-        var_v0 = D_8AF2BE74;
+        var_v0 = D_8AF2BE60.active;
     }
     if (var_v0 != 0) {
         func_8AF0282C(&D_8AF2BE60, 2);
     }
-    if (D_8AF2BE5C != 0) {
+    if (D_8AF2BE48.active != 0) {
         func_8AF0282C(&D_8AF2BE48, 2);
     }
-    if (D_8AF2BE3C != 0) {
+    if (D_8AF2BE28.active != 0) {
         func_8AF0282C(&D_8AF2BE28, 2);
     }
-    if (D_8AF2BE24 != 0) {
+    if (D_8AF2BE10.active != 0) {
         func_8AF0282C(&D_8AF2BE10, 2);
     }
 }
 extern void BgStage_DrawFrame(void);
-extern s32 func_8AC00840(void);
+// PORT: func_8AC00840 is declared in fragment43.h
 // PORT: func_80046634 is declared in 44E70.h
-extern void func_8AC00F04(s32);
-extern void func_8AC005D8(void);
+// PORT: func_8AC00F04 is declared in fragment43.h
+// PORT: func_8AC005D8 is declared in fragment43.h
 extern void func_80008648(void);
 void func_8AF01910(void) {
     func_8AF10540();
@@ -1047,17 +927,12 @@ s32 func_8AF01D7C(s32 arg0)
 
 M2C_UNK StageFade_StartFromOpaque(M2C_UNK);         /* extern */
 M2C_UNK func_800086A4(M2C_UNK);                     /* extern */
-s32 func_80043678(u8 *arg0);                             /* extern */ // PORT: as defined in game/src/43700.c
-M2C_UNK func_8AC0080C(M2C_UNK);                     /* extern */
+u8 *func_80043678(u8 *arg0);                             /* extern */ // PORT: as defined in game/src/43700.c // PORT: as defined in game/src/43700.c
+/* PORT: func_8AC0080C is declared in fragment43.h */                     /* extern */
 void func_8AF0007C(s32);                         /* extern */
 s32 func_8AF01D7C(s32);                             /* extern */
-M2C_UNK func_8AF0282C(M2C_UNK *, M2C_UNK);          /* extern */
-extern s32 D_8AF2BA84;
-extern s32 D_8AF2BA8C;
-extern M2C_UNK D_8AF2BDE0;
-extern M2C_UNK D_8AF2BDF8;
-extern M2C_UNK D_8AF2BE10;
-extern M2C_UNK D_8AF2BE60;
+extern u8 *D_8AF2BA84; // PORT: holds a pointer
+extern u8 *D_8AF2BA8C; // PORT: holds a pointer
 
 void func_8AF01EAC(void) {
     s32 temp_v0;
@@ -1089,9 +964,9 @@ void func_8AF01EAC(void) {
         var_s1 = temp_v0;
     } while (temp_v0 != 4);
 }
-extern void Fragment43_CopyMenuColors(void);
+// PORT: Fragment43_CopyMenuColors is declared in fragment43.h
 extern void PokeIcon_InitResourceArchives(void);
-extern void func_8AC0011C(u8 *bias);
+// PORT: func_8AC0011C is declared in fragment43.h
 extern void func_8AF258B4(s16 arg0, s16 arg1);
 
 // Fragment 44's menu setup. Resets the menu state words (D_8AF2BA68/
@@ -1129,7 +1004,7 @@ void func_8AF01FFC(void) {
         func_8AF00770(1);
         return;
     case 1:
-        temp_v0 = (*(u8 *)((u8 *)D_8AF2BDD8 + (0)));
+        temp_v0 = D_8AF2BDD8->unk_00;
         if ((temp_v0 == 0) || (temp_v0 == 1) || (temp_v0 == 2)) {
             func_8AF00770(0x1F);
             func_8AF25908();
@@ -1138,7 +1013,7 @@ void func_8AF01FFC(void) {
         func_8AF00770(0x24);
         return;
     case 2:
-        temp_v1 = (*(void **)((u8 *)D_8AF2BDD8 + (8)));
+        temp_v1 = D_8AF2BDD8->value;
         switch ((*(u16 *)((u8 *)temp_v1 + (0)))) {  /* irregular */
         case 0:
         case 1:
@@ -1180,7 +1055,7 @@ void func_8AF01FFC(void) {
 }
 
 /* mkdraft:func_8AF02208 begin */
-extern void func_8AC00FEC(void);
+// PORT: func_8AC00FEC is declared in fragment43.h
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: StageContext_Allocate is declared in port_types.h
@@ -1199,7 +1074,7 @@ extern s32 func_80054E48(s32);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 
-s32 func_8AF02208(s32 arg0, s32 arg1) {
+s32 func_8AF02208(s32 arg0, NodeA1FC *arg1) {
     UNUSED s32 pad;
     void *configuration; // PORT: a pointer (was 32-bit)
     s32 i;
@@ -1222,7 +1097,10 @@ s32 func_8AF02208(s32 arg0, s32 arg1) {
     func_8004C8C0(0xAE);
     archive = BinArchive_Open(D_47B920, D_47D310, 1, 1);
     for (i = 0; i != 14; i++) {
-        D_8AF2BA90[i] = func_80004B4C((s32)archive, i);
+        D_8AF2BA90[i] = func_80004B4C(archive, i);
+        // PORT: every table of this archive is read as s16/u16 (species lists, move masks, flags, the
+        // lesson page counts at [10]); the archive brings them in as big-endian bytes, so swap them once here.
+        Port_SwapHalves(D_8AF2BA90[i], ((BinArchive *)archive)->files[i].size / 2);
     }
     func_80047588(0x1C, 0);
     func_8004C4B0(0x36);

@@ -1,0 +1,14 @@
+# Title -> main menu -> White City, then the cursor visits every area: Stadium -> Academy (RIGHT) -> Free Battle (UP)
+# -> Mini-Games (LEFT) -> Gym Leader Castle (LEFT) -> Lab (DOWN) -> My Room (DOWN); from Stadium, DOWN is GB Tower.
+2050
+50 START
+350
+50 A
+300 shot:main_menu
+A 400 shot:wc_stadium
+RIGHT 60 shot:wc_academy
+UP 60 shot:wc_free_battle
+LEFT 60 shot:wc_mini_games
+LEFT 60 shot:wc_gym_leader_castle
+DOWN 60 shot:wc_lab
+DOWN 60 shot:wc_my_room

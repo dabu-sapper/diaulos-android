@@ -385,10 +385,14 @@ void func_87F0BD10(void) {
     func_8004C8C0(447);
 }
 
-void func_87F0BD30(u8 *arg0, u16 arg1, u16 arg2, s32 arg3) {
-    *(u16 *)(arg0 + 0) = arg1;
-    *(u16 *)(arg0 + 2) = arg2;
-    *(s32 *)(arg0 + 4) = arg3;
+void func_87F0BD30(SlotPanelBackground *arg0, u16 arg1, u16 arg2, s32 arg3) {
+    arg0->width = arg1;
+    arg0->height = arg2;
+    // PORT: by byte (the N64 stored the 0xRRGGBBAA word, which lands byte-reversed on a little-endian host)
+    arg0->color.channels.r = (u32)arg3 >> 24;
+    arg0->color.channels.g = (u32)arg3 >> 16;
+    arg0->color.channels.b = (u32)arg3 >> 8;
+    arg0->color.channels.a = (u32)arg3;
 }
 
 /* mkdraft:func_87F0BD48 begin */

@@ -502,6 +502,12 @@ extern "C" void Port_ProcessControllerInitRequests(void) {
         // libultraship sets only the port bits. Stadium 2 also checks each port's status type (func_8000644C keeps a
         // port only when it reports a standard controller), so report one on every connected port, and no response
         // on the others as the PIF does (the Free Battle player choices are offered by each port's err_no).
+        // PORT_PADS=<n> (tools/screen_diff routes that press on controllers 2-4): controllers 1 to n are plugged in,
+        // whatever devices the host has; the replay drives them.
+        if (const char* pads = getenv("PORT_PADS")) {
+            int n = atoi(pads);
+            if (n >= 1 && n <= 4) *request->bits = (u8)((1 << n) - 1);
+        }
         for (int i = 0; i < 4; i++) {
             if (*request->bits & (1 << i)) {
                 request->status[i].type = CONT_TYPE_NORMAL;

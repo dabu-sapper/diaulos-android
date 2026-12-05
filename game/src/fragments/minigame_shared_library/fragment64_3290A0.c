@@ -1,4 +1,7 @@
 #include "global.h"
+#include "72C30.h" // PORT: MinigameSession
+#include "4EE50.h" // PORT: UiNode
+#include "fragment64_shared.h"
 #include "fragment64.h"
 #include "3280.h"
 #include "3A00.h"
@@ -10,7 +13,6 @@
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 func_80001FF0(void);
 // PORT: func_8004C874 is declared in port_types.h
-s32 func_87F0E610(u8*, u8*);
 
 
 
@@ -132,44 +134,22 @@ s32 func_87F065B4(s32 move, s32 base, u8 *item) {
 }
 
 /* mkdraft:func_87F06734 begin */
-void func_87F06734(s32 a0, u8 *out_base, u8 *src_base)
-{
-  s32 i = 0;
-  const s32 count;
-  u8 *new_var;
-  const s32 flag_one = 1;
-  u8 *out_ptr = out_base;
-  u8 *flag_ptr = out_base;
-  u8 *src_ptr = src_base;
-  while (i != 4)
-  {
-    s32 idx = func_87F064EC(a0);
-    u8 *entry = *((u8 **) ((new_var = src_ptr) + (idx << 2)));
-    if ((*((s8 *) entry)) == 0)
-    {
-      s32 tmp = func_87F065B4(a0, i, (s32) (entry + 4));
-      s32 res = func_8004C874(0x44, tmp);
-      *((s32 *) (out_ptr + 0x14)) = res;
-      *((s8 *) (flag_ptr + 0x24)) = 0;
-    }
-    else
-    {
-      *((s32 *) (out_ptr + 0x14)) = (s32) (entry + 0x38);
-      *((s8 *) (flag_ptr + 0x24)) = flag_one;
-      do
-      {
-      }
-      while (0);
-    }
-    i++;
-    src_ptr += 0x6C0;
-    out_ptr += 4;
-    flag_ptr += 1;
-    if (i)
-    {
-    }
-  }
+// Fills each player row's mon name: the Game Boy nickname, or a generated name from text file 0x44 for a default mon.
+// PORT: typed (MinigameInstructions, MinigameSession.mons; read the N64 pointer table at its offsets).
+void func_87F06734(s32 a0, MinigameInstructions *out, MinigameSession *session) {
+    s32 i;
 
+    for (i = 0; i != 4; i++) {
+        u8 *entry = MG_SESSION_MON(session, i, func_87F064EC(a0));
+
+        if (*(s8 *)entry == 0) {
+            out->names[i] = func_8004C874(0x44, func_87F065B4(a0, i, entry + 4));
+            out->fromGameBoy[i] = 0;
+        } else {
+            out->names[i] = (const char *)(entry + 0x38);
+            out->fromGameBoy[i] = 1;
+        }
+    }
 }
 /* mkdraft:func_87F06734 end */
 
@@ -180,6 +160,8 @@ extern void func_800504BC(s16 *);
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 
+// Draws an image node in environment colour `color` (0xRRGGBBAA). PORT: typed (UiImageNode; the colour by value, its
+// bytes were read in big-endian order).
 void func_87F06804(u8 *node, struct unk_func_87F06804 color) {
     s32 x;
     s16 origin[2];
@@ -189,12 +171,10 @@ void func_87F06804(u8 *node, struct unk_func_87F06804 color) {
     func_800504BC(origin);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetCombine(D_800D0510++, 0x50D2A1, 0xFFA7FFFF);
-    gDPSetColor(D_800D0510++, G_SETENVCOLOR,
-        _SHIFTL(((u8 *)&color)[1], 16, 8) | _SHIFTL(((u8 *)&color)[2], 8, 8) |
-        _SHIFTL(((u8 *)&color)[3], 0, 8) | _SHIFTL(((u8 *)&color)[0], 24, 8));
-    texture = func_8004C990(*(u16 *)(node + 36), *(u16 *)(node + 38));
-    x = *(s16 *)(node + 8) + origin[0];
-    y = *(s16 *)(node + 10) + origin[1];
+    gDPSetColor(D_800D0510++, G_SETENVCOLOR, color.unk_0);
+    texture = func_8004C990(((UiImageNode *)node)->archive, ((UiImageNode *)node)->entry);
+    x = ((UiNode *)node)->x + origin[0];
+    y = ((UiNode *)node)->y + origin[1];
     func_8004D19C(x, y, texture, 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
@@ -207,15 +187,15 @@ void func_87F0691C(s32 kind, u8 *node) {
 
     switch (kind) {
         case 0:
-            *(u16 *)(node + 2) &= ~2;
+            ((UiNode *)node)->status &= ~2;
             break;
         case 1:
             // FAKE: repeating the phase expression preserves the retail FP
             // register allocation; a cached phase changes the rounding registers.
-            if ((((f32)(*(u32 *)(D_87F15B88 + 40) % 360) * 5.0f) * 182.0416718f) >= 0.0f) {
-                value = (s32)((((f32)(*(u32 *)(D_87F15B88 + 40) % 360) * 5.0f) * 182.0416718f) + 0.5f);
+            if ((((f32)(D_87F15B88->frames % 360) * 5.0f) * 182.0416718f) >= 0.0f) {
+                value = (s32)((((f32)(D_87F15B88->frames % 360) * 5.0f) * 182.0416718f) + 0.5f);
             } else {
-                value = (s32)((((f32)(*(u32 *)(D_87F15B88 + 40) % 360) * 5.0f) * 182.0416718f) - 0.5f);
+                value = (s32)((((f32)(D_87F15B88->frames % 360) * 5.0f) * 182.0416718f) - 0.5f);
             }
             wave = (D_80087E50[(u16)value >> 4] + 1.0f) * 0.5f;
             scale = 455.0f * wave;
@@ -247,24 +227,24 @@ void func_87F06AA8(s32 kind, u8 *node) {
 
     switch (kind) {
         case 0:
-            *(u16 *)(node + 2) &= ~2;
+            ((UiNode *)node)->status &= ~2;
             break;
         case 1:
             // FAKE: the repeated phase expressions preserve the retail FP
             // register allocation, as in func_87F0691C.
-            if (*(s32 *)(node + 32) == 0) {
-                if ((((f32)(*(u32 *)(D_87F15B88 + 40) % 360) * 5.0f) * 182.0416718f) >= 0.0f) {
-                    value = (s32)((((f32)(*(u32 *)(D_87F15B88 + 40) % 360) * 5.0f) * 182.0416718f) + 0.5f);
+            if ((s32)(intptr_t)((UiNode *)node)->userData == 0) {
+                if ((((f32)(D_87F15B88->frames % 360) * 5.0f) * 182.0416718f) >= 0.0f) {
+                    value = (s32)((((f32)(D_87F15B88->frames % 360) * 5.0f) * 182.0416718f) + 0.5f);
                 } else {
-                    value = (s32)((((f32)(*(u32 *)(D_87F15B88 + 40) % 360) * 5.0f) * 182.0416718f) - 0.5f);
+                    value = (s32)((((f32)(D_87F15B88->frames % 360) * 5.0f) * 182.0416718f) - 0.5f);
                 }
                 wave = (D_80087E50[(u16)value >> 4] + 1.0f) * 0.5f;
                 color.packed.unk_0 = 0xFFE600FF;
             } else {
-                if ((((f32)(*(u32 *)(D_87F15B88 + 40) % 360) * 5.0f) * 182.0416718f) >= 0.0f) {
-                    value = (s32)((((f32)(*(u32 *)(D_87F15B88 + 40) % 360) * 5.0f) * 182.0416718f) + 0.5f);
+                if ((((f32)(D_87F15B88->frames % 360) * 5.0f) * 182.0416718f) >= 0.0f) {
+                    value = (s32)((((f32)(D_87F15B88->frames % 360) * 5.0f) * 182.0416718f) + 0.5f);
                 } else {
-                    value = (s32)((((f32)(*(u32 *)(D_87F15B88 + 40) % 360) * 5.0f) * 182.0416718f) - 0.5f);
+                    value = (s32)((((f32)(D_87F15B88->frames % 360) * 5.0f) * 182.0416718f) - 0.5f);
                 }
                 wave = (1.0f - D_80087E50[(u16)value >> 4]) * 0.5f;
                 color.packed.unk_0 = 0x8CDCFFFF;
@@ -281,7 +261,7 @@ void func_87F06AA8(s32 kind, u8 *node) {
             if (value >= 256) {
                 value = 255;
             }
-            color.channels.a = value;
+            color.packed.unk_0 = (color.packed.unk_0 & ~0xFF) | value; // PORT: alpha by value (was the 4th byte)
             func_87F06804(node, color.packed);
             break;
     }
@@ -305,11 +285,11 @@ void func_87F06D24(s32 kind, u8 *node) {
 
     switch (kind) {
         case 0:
-            *((u16 *) (node + 2)) = (*((u16 *) (node + 2))) & (~2);
+            ((UiNode *)node)->status &= ~2;
             return;
         case 1:
             limit = 360;
-            value = ((*((u32 *) (D_87F15B88 + 0x28))) - ((*((s32 *) (node + 0x20))) * 4)) % limit;
+            value = (D_87F15B88->frames - ((s32)(intptr_t)((UiNode *)node)->userData * 4)) % limit;
             // FAKE: the product is written out in all three places; naming it in a
             // temporary adds a mov.s (diff score 3 with a named temporary).
             if (((((f32) value) * 10.0f) * 182.0416718f) >= 0.0f) {
@@ -343,7 +323,6 @@ extern void func_80055948(s32);
 
 extern void func_8005493C(u16 *);
 
-extern void func_87F0E390(u8 *, u8 *);
 
 extern void func_8004C4B0(s32);
 
@@ -368,15 +347,17 @@ extern void func_87F0A6C8(TreeNode_80050428 *arg0, s32 arg1, u32 *arg2, u32 *arg
 
 extern void func_87F0A988(TreeNode_80050428 *arg0, s32 arg1, s32 arg2, s32 arg3, u32 *arg4, u32 *arg5);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32D260.c
 
-extern void func_87F0AA80(s32, u32, void *);
+extern void func_87F0AA80(TreeNode_80050428 *arg0, s32 arg1, void *arg2); // PORT: as defined in fragment64_32D260.c (arg0 was s32, which truncated the tree)
 
 extern void *func_87F0AB08(TreeNode_80050428 *arg0, s32 arg1, void (*arg2)(s32, u8 *), void *arg3);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32D260.c
 
 extern void func_87F0A688(TreeNode_80050428 *arg0, s32 arg1, s32 arg2);// PORT: as defined in game/src/fragments/minigame_shared_library/fragment64_32D260.c
 
-void func_87F06EAC(register s32 arg0, u8 *arg1, u8 *arg2) {
+// Builds the instructions screen of mini-game arg0 (its id: 97 Pichu's Power Plant, ...) into arg1 for session arg2.
+// PORT: typed (MinigameInstructions; were N64 offsets, with the pool and node pointers truncated to s32).
+void func_87F06EAC(s32 arg0, MinigameInstructions *arg1, MinigameSession *arg2) {
 u16 sp48[4];
-s32 state;
+void *state;
 u32 color1;
 u32 color2;
 u32 *colors2;
@@ -384,20 +365,20 @@ u32 *colors3;
 func_80055948(3);
 func_8005493C(sp48);
 D_87F15B88 = arg1;
-*(s32 *)(arg1 + 40) = 0;
-func_87F0E390(arg1 + 44, arg2);
+arg1->frames = 0;
+func_87F0E390(&arg1->input, (u8 *)arg2);
 func_8004C4B0(68);
-*(s32 *)arg1 = func_8004DC6C(arg0);
-if (*(s32 *)arg1 != 0) {
+arg1->archive = func_8004DC6C(arg0);
+if (arg1->archive != NULL) {
 state = MainPool_AllocState(main_pool_get_available(), 0);
-*(s32 *)(arg1 + 12) = process_geo_layout(state, D_87F10D00);
+arg1->geo = process_geo_layout(state, D_87F10D00);
 GeoNode_CreateContainer(0, D_87F15B70);
-*(s32 *)(arg1 + 4) = func_8004EB58(state, *(s32 *)arg1);
+arg1->tree = func_8004EB58(state, arg1->archive);
 MainPool_FinalizeAllocation(state);
-func_8004DCFC(*(s32 *)arg1, (u32 *)(arg1 + 8));
+func_8004DCFC(arg1->archive, (s32 *)&arg1->status);
 func_8004C8C0(427);
 func_8004C8C0(428);
-*(u32 *)(arg1 + 8) |= 3;
+arg1->status |= 3;
 switch (arg0) {
 case 97: colors2 = D_87F10D6C; break;
 case 110: colors2 = D_87F10D74; break;
@@ -413,16 +394,16 @@ case 153: colors2 = D_87F10DBC; break;
 case 154: colors2 = D_87F10DC4; break;
 default: colors2 = D_87F10D6C; break;
 }
-func_87F0A6C8(*(s32 *)(arg1+4), 0x544C3143, colors2, colors2+1);
+func_87F0A6C8((TreeNode_80050428 *)arg1->tree, 0x544C3143, colors2, colors2+1);
 color1 = 0x2F2FC3FF;
 color2 = 0x000000FF;
-func_87F0A6C8(*(s32 *)(arg1+4), 0x504D3143, &color1, &color2);
+func_87F0A6C8((TreeNode_80050428 *)arg1->tree, 0x504D3143, &color1, &color2);
 color1 = 0x2D7908FF;
-func_87F0A6C8(*(s32 *)(arg1+4), 0x504D3243, &color1, &color2);
+func_87F0A6C8((TreeNode_80050428 *)arg1->tree, 0x504D3243, &color1, &color2);
 color1 = 0xD11C1CFF;
-func_87F0A6C8(*(s32 *)(arg1+4), 0x504D3343, &color1, &color2);
+func_87F0A6C8((TreeNode_80050428 *)arg1->tree, 0x504D3343, &color1, &color2);
 color1 = 0xDD8200FF;
-func_87F0A6C8(*(s32 *)(arg1+4), 0x504D3443, &color1, &color2);
+func_87F0A6C8((TreeNode_80050428 *)arg1->tree, 0x504D3443, &color1, &color2);
 switch (arg0) {
 case 97: colors2 = D_87F10DCC;
 colors3 = D_87F10E2C; break;
@@ -451,83 +432,83 @@ colors3 = D_87F10E34; break;
 default: colors2 = D_87F10DCC;
 colors3 = D_87F10E2C; break;
 }
-func_87F0A988(*(s32 *)(arg1+4), 1, 0x57443141, 0x57443142, colors2, colors2+1);
-func_87F0A988(*(s32 *)(arg1+4), 1, 0x57443241, 0x57443242, colors3, colors3+1);
-func_87F0AA80(*(s32 *)(arg1 + 4), 0x535F4D31, D_87F10F98);
+func_87F0A988((TreeNode_80050428 *)arg1->tree, 1, 0x57443141, 0x57443142, colors2, colors2+1);
+func_87F0A988((TreeNode_80050428 *)arg1->tree, 1, 0x57443241, 0x57443242, colors3, colors3+1);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x535F4D31, &D_87F10F98);
 
 switch (arg0) {
 case 97:
-func_87F0AA80(*(s32 *)(arg1 + 4), 0x415F4D31, D_87F10E98);
-func_87F0AA80(*(s32 *)(arg1 + 4), 0x545F4D31, D_87F10FC0);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D31, &D_87F10E98);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x545F4D31, &D_87F10FC0);
 break;
 case 110:
-func_87F0AA80(*(s32 *)(arg1 + 4), 0x4C5F4D31, D_87F11164);
-func_87F0AA80(*(s32 *)(arg1 + 4), 0x525F4D31, D_87F11180);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x4C5F4D31, &D_87F11164);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x525F4D31, &D_87F11180);
 break;
 case 106:
-func_87F0AA80(*(s32 *)(arg1 + 4), 0x415F4D33, D_87F10F30);
-func_87F0AA80(*(s32 *)(arg1 + 4), 0x425F4D31, D_87F10F84);
-func_87F0AA80(*(s32 *)(arg1 + 4), 0x4A5F4D32, D_87F11148);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D33, &D_87F10F30);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x425F4D31, &D_87F10F84);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x4A5F4D32, &D_87F11148);
 break;
 case 108:
-func_87F0AA80(*(s32 *)(arg1 + 4), 0x545F4D33, D_87F11010);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x545F4D33, &D_87F11010);
 break;
 case 103:
-func_87F0AA80(*(s32 *)(arg1 + 4), 0x415F4D35, D_87F10E98);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D35, &D_87F10E98);
 break;
 case 105:
-func_87F0AA80(*(s32 *)(arg1 + 4), 0x415F4D32, D_87F10EB0);
-func_87F0AB08(*(s32 *)(arg1 + 4), 0x45565031, func_87F06AA8, 0);
-func_87F0AB08(*(s32 *)(arg1 + 4), 0x45565032, func_87F06AA8, 0);
-func_87F0AB08(*(s32 *)(arg1 + 4), 0x45565033, func_87F06AA8, 0);
-func_87F0AB08(*(s32 *)(arg1 + 4), 0x45565034, func_87F06AA8, 0);
-func_87F0AB08(*(s32 *)(arg1 + 4), 0x45565035, func_87F06AA8, 0);
-func_87F0AB08(*(s32 *)(arg1 + 4), 0x45565036, func_87F06AA8, 0);
-func_87F0AB08(*(s32 *)(arg1 + 4), 0x45565037, func_87F06AA8, 0);
-func_87F0AB08(*(s32 *)(arg1 + 4), 0x45565038, func_87F06AA8, 1);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D32, &D_87F10EB0);
+func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x45565031, func_87F06AA8, 0);
+func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x45565032, func_87F06AA8, 0);
+func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x45565033, func_87F06AA8, 0);
+func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x45565034, func_87F06AA8, 0);
+func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x45565035, func_87F06AA8, 0);
+func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x45565036, func_87F06AA8, 0);
+func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x45565037, func_87F06AA8, 0);
+func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x45565038, func_87F06AA8, 1);
 break;
 case 100:
-func_87F0AA80(*(s32 *)(arg1 + 4), 0x415F4D34, D_87F10EC4);
-func_87F0AA80(*(s32 *)(arg1 + 4), 0x4A5F4D33, D_87F11100);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D34, &D_87F10EC4);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x4A5F4D33, &D_87F11100);
 break;
 case 111:
-func_87F0AA80(*(s32 *)(arg1 + 4), 0x545F4D34, D_87F10FE8);
-func_87F0AB08(*(s32 *)(arg1 + 4), 0x44425031, func_87F0691C, 0);
-func_87F0AB08(*(s32 *)(arg1 + 4), 0x44425032, func_87F0691C, 0);
-func_87F0AB08(*(s32 *)(arg1 + 4), 0x44425033, func_87F0691C, 0);
-func_87F0AB08(*(s32 *)(arg1 + 4), 0x44425034, func_87F0691C, 0);
-func_87F0AB08(*(s32 *)(arg1 + 4), 0x44425035, func_87F0691C, 0);
-func_87F0AB08(*(s32 *)(arg1 + 4), 0x44425036, func_87F0691C, 0);
-func_87F0AB08(*(s32 *)(arg1 + 4), 0x44425037, func_87F0691C, 0);
-func_87F0AB08(*(s32 *)(arg1 + 4), 0x44425038, func_87F0691C, 0);
-func_87F0AB08(*(s32 *)(arg1 + 4), 0x44425039, func_87F0691C, 0);
-if (sp48[0] & 1) func_87F0A688(*(s32 *)(arg1+4), 0x4742415F, 0);
-if (sp48[0] & 2) func_87F0A688(*(s32 *)(arg1+4), 0x43554245, 4);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x545F4D34, &D_87F10FE8);
+func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x44425031, func_87F0691C, 0);
+func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x44425032, func_87F0691C, 0);
+func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x44425033, func_87F0691C, 0);
+func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x44425034, func_87F0691C, 0);
+func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x44425035, func_87F0691C, 0);
+func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x44425036, func_87F0691C, 0);
+func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x44425037, func_87F0691C, 0);
+func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x44425038, func_87F0691C, 0);
+func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x44425039, func_87F0691C, 0);
+if (sp48[0] & 1) func_87F0A688((TreeNode_80050428 *)arg1->tree, 0x4742415F, 0);
+if (sp48[0] & 2) func_87F0A688((TreeNode_80050428 *)arg1->tree, 0x43554245, 4);
 break;
 case 107:
-func_87F0AA80(*(s32 *)(arg1 + 4), 0x415F4D32, D_87F10EB0);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D32, &D_87F10EB0);
 break;
 case 109:
-func_87F0AA80(*(s32 *)(arg1 + 4), 0x415F4D32, D_87F10EB0);
-func_87F0AA80(*(s32 *)(arg1 + 4), 0x545F4D32, D_87F11070);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D32, &D_87F10EB0);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x545F4D32, &D_87F11070);
 break;
 case 153:
-func_87F0AA80(*(s32 *)(arg1 + 4), 0x415F4D32, D_87F10EB0);
-func_87F0AA80(*(s32 *)(arg1 + 4), 0x545F4D31, D_87F10FC0);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D32, &D_87F10EB0);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x545F4D31, &D_87F10FC0);
 break;
 case 154:
-func_87F0AA80(*(s32 *)(arg1 + 4), 0x415F4D33, D_87F10EDC);
-func_87F0AA80(*(s32 *)(arg1 + 4), 0x4A5F4D31, D_87F110B8);
-func_87F0AB08(*(s32 *)(arg1 + 4), 0x4f545031, func_87F06D24, 0);
-func_87F0AB08(*(s32 *)(arg1 + 4), 0x4f545032, func_87F06D24, 1);
-func_87F0AB08(*(s32 *)(arg1 + 4), 0x4f545033, func_87F06D24, 2);
-func_87F0AB08(*(s32 *)(arg1 + 4), 0x4f545034, func_87F06D24, 3);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D33, &D_87F10EDC);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x4A5F4D31, &D_87F110B8);
+func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x4f545031, func_87F06D24, 0);
+func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x4f545032, func_87F06D24, 1);
+func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x4f545033, func_87F06D24, 2);
+func_87F0AB08((TreeNode_80050428 *)arg1->tree, 0x4f545034, func_87F06D24, 3);
 break;
-default: func_87F0AA80(*(s32 *)(arg1 + 4), 0x415F4D31, D_87F10E50);
-func_87F0AA80(*(s32 *)(arg1 + 4), 0x545F4D31, D_87F10FC0);
+default: func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x415F4D31, &D_87F10E50);
+func_87F0AA80((TreeNode_80050428 *)arg1->tree, 0x545F4D31, &D_87F10FC0);
 break;
 }
-arg1[16] = arg2[0x2182];
+arg1->humanPorts = arg2->unk_2182;
 func_87F06734(arg0, arg1, arg2);
 }
 }
@@ -535,17 +516,17 @@ func_87F06734(arg0, arg1, arg2);
 extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);// PORT: as defined in game/src/47580.c
 
 
-void func_87F0785C(u8 *arg0) {
+// Draws the player rows: the colour bars, the badges (1P-4P or COM, texture 0x1AB) and the names.
+// PORT: typed (MinigameInstructions).
+void func_87F0785C(MinigameInstructions *arg0) {
     f32 alpha;
     f32 value;
     s32 angle;
     s32 i;
     s16 *tex;
     s32 y;
-    u8 *entry;
-    u8 *node;
 
-    value = (f32) (*(u32 *) (arg0 + 0x28) % 360U) * 5.0f * 182.0416718f;
+    value = (f32) (arg0->frames % 360U) * 5.0f * 182.0416718f;
     if (value >= 0.0f) {
         angle = (s32) (value + 0.5f);
     } else {
@@ -582,11 +563,10 @@ void func_87F0785C(u8 *arg0) {
     gDPSetEnvColor(D_800D0510++, 0, 0, 0, (u32) alpha);
     tex = (s16 *) func_8004C990(0x1AC, 0);
     func_8004D1FC(tex);
-    for (i = 0, entry = arg0; i < 4; i++) {
-        if (*(s8 *) (entry + 0x24) != 0) {
+    for (i = 0; i < 4; i++) {
+        if (arg0->fromGameBoy[i] != 0) {
             GfxRect_DrawTextured(0xC0, (s16) (i * 0xE + 0x28), tex[0], tex[1], 0, 0, 0x400, 0x400, 0);
         }
-        entry++;
     }
 
     gDPPipeSync(D_800D0510++);
@@ -598,34 +578,32 @@ void func_87F0785C(u8 *arg0) {
     if (alpha > 255.0f) {
         alpha = 255.0f;
     }
-    for (i = 0, entry = arg0, y = 0x29; i < 4; i++) {
-        if (*(s8 *) (entry + 0x24) != 0) {
+    for (i = 0, y = 0x29; i < 4; i++) {
+        if (arg0->fromGameBoy[i] != 0) {
             gDPSetEnvColor(D_800D0510++, 0, 0, 0, (u32) alpha);
         } else {
             gDPSetEnvColor(D_800D0510++, 0, 0, 0, 0xFF);
         }
-        if (*(u8 *) (arg0 + 0x10) & (1 << i)) {
+        if (arg0->humanPorts & (1 << i)) {
             tex = (s16 *) func_8004C990(0x1AB, i + 2);
         } else {
             tex = (s16 *) func_8004C990(0x1AB, 1);
         }
         func_8004D1FC(tex);
         GfxRect_DrawTextured(0xBD, (s16) y, tex[0], tex[1], 0, 0, 0x400, 0x400, 0);
-        entry++;
         y += 0xE;
     }
 
     func_800498C4();
     func_800496A4(1, 0);
-    for (i = 0, node = arg0; i < 4; i++) {
-        if (*(s32 *) (node + 0x14) != 0) {
+    for (i = 0; i < 4; i++) {
+        if (arg0->names[i] != NULL) {
             y = i * 0xE + 0x28;
             func_8004972C(0, 0, 0, 0xAA);
-            func_800495F8(0xF9, y, 1, *(s32 *) (node + 0x14));
+            func_800495F8(0xF9, y, 1, arg0->names[i]);
             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-            func_800495F8(0xF8, y, 1, *(s32 *) (node + 0x14));
+            func_800495F8(0xF8, y, 1, arg0->names[i]);
         }
-        node += 4;
     }
     func_800499EC();
 }
@@ -636,11 +614,11 @@ extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 
 
-void func_87F07FE8(u8 *arg0) {
+void func_87F07FE8(MinigameInstructions *arg0) { // PORT: typed (were N64 offsets)
     D_87F15B88 = arg0;
-    *(s32 *)(D_87F15B88 + 0x28) = *(s32 *)(D_87F15B88 + 0x28) + 1;
+    D_87F15B88->frames++;
     GfxImage_ClearDepthRectangle((void **)&D_800D0510, 0, 0, 0x140, 0xF0);
-    func_800503A4(*(s32 *)(arg0 + 4));
+    func_800503A4(arg0->tree);
     gSPDisplayList(D_800D0510++, D_80094DE0);
     gDPPipeSync(D_800D0510++);
     gDPSetFillColor(D_800D0510++, 0x00010001);
@@ -657,19 +635,19 @@ void func_87F07FE8(u8 *arg0) {
     gDPFillRectangle(D_800D0510++, 22, 16, 297, 16); gDPFillRectangle(D_800D0510++, 22, 221, 297, 221);
     gDPFillRectangle(D_800D0510++, 22, 16, 22, 221);
     gDPFillRectangle(D_800D0510++, 297, 16, 297, 221);
-    Geo_RenderRootNode(*(s32 *)(arg0 + 0xC));
+    Geo_RenderRootNode(arg0->geo);
     func_87F0785C(arg0);
 }
 /* mkdraft:func_87F07FE8 end */
 
-s32 func_87F08208(u8 *arg0) {
+s32 func_87F08208(MinigameInstructions *arg0) { // PORT: typed (were N64 offsets)
     s32 result = 0;
     u32 flags;
 
-    flags = func_87F0E610(arg0 + 0x2C, func_80001FF0() * 2);
+    flags = func_87F0E610(&arg0->input, func_80001FF0() * 2);
     if (flags & 0x1000) {
         result = 1;
-    } else if (((*(u8 **)(arg0 + 0x30))[0x2180] == 0) &&
+    } else if ((arg0->input.session[0x2180] == 0) &&
                (u16)(flags & 0x4000)) { // FAKE: u16 cast of the masked flags; diff score 10 without it.
         result = 2;
     }

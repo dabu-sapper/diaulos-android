@@ -749,7 +749,7 @@ extern void func_8004972C(u8, u8, u8, s32);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 // PORT: func_8004D19C is declared in port_types.h
-void func_800495BC(s32 x, s32 y, const char *format, ...);
+extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 extern const char D_8160C0C0[];
 
 
@@ -772,8 +772,8 @@ extern s32 *func_80062CE0(u8 arg0);// PORT: as defined in game/src/638E0.c
 extern char *func_80063270(u8);
 extern u8 func_80062DD4(u8);
 // PORT: func_8004C874 is declared in port_types.h
-s32 func_80049148(s32 font, s32 flags, const char *format, ...);
-void func_800495BC(s32 x, s32 y, const char *format, ...);
+extern s32 func_80049148(s32 font, s32 flags, const char *format, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
+extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 extern void func_800496A4();
 extern void func_8004989C();
 extern void func_800498C4();
@@ -977,7 +977,7 @@ void func_81606B5C(s32 arg0, s32 arg1, u16 arg2, u16 arg3)
 }
 /* mkdraft:func_81606B5C end */
 
-// [14..15] are D_8160C10C (aliases.ld), a zero word read by func_816078C4.
+// [14..15] are D_8160C10C (aliases.ld), a zero word read by func_816078C4 (as &D_8160C0F0[14]).
 const s16 D_8160C0F0[16] = { 0, 60, 88, 116, 144, 172, 200, 228, 256, 284, 312, 372, 432, 0, 0, 0 };
 f32 func_81606E14(f32 arg0, s32 arg1) {
     s32 index;
@@ -1168,8 +1168,8 @@ void func_81607834(u16 arg0, u16 arg1, u16 arg2) {
     gDPSetEnvColor((*(Gfx **)&D_800D0510)++, color->r, color->g, color->b, 255);
 }
 
-s32 func_80049148(s32 font, s32 flags, const char *format, ...);
-void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
+extern s32 func_80049148(s32 font, s32 flags, const char *format, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
+extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 extern void func_800496A4();
 extern void func_800498C4(void);
 extern void func_800499EC(void);
@@ -1201,7 +1201,7 @@ void func_816078C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 offset;
 
     format = func_8004C874(0xF, (arg4 == arg5) ? 0x19 : arg4 + 0xA);
-    text = (void *)D_8160C10C;
+    text = (void *)&D_8160C0F0[14]; // PORT: was D_8160C10C, an ELF-only alias of this word (tools/gen_macho_aliases.py)
     id = -1;
     switch (arg3) {
     case 1:
@@ -1406,7 +1406,7 @@ char *func_816087C8(u8 *arg0) {
 }
 
 extern s32 func_80064474(u8, u16);
-void func_800495BC(s32 x, s32 y, const char *format, ...); // PORT: variadic prototype matches 47580.c on every host ABI
+extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 // PORT: func_8004C874 is declared in port_types.h
 void func_81608890(s32 arg0, s32 arg1, u8 *arg2) {
     s32 status;
@@ -1509,8 +1509,8 @@ void func_81608A38(s32 arg0, s32 arg1, u8 arg2, f32 arg3) {
 
 /* mkdraft:func_81609170 begin */
 extern s32 func_800472E0(u8 *arg0);// PORT: as defined in game/src/47580.c
-s32 func_80049148(s32 font, s32 flags, const char *format, ...); // PORT: variadic prototype matches 47580.c on every host ABI
-void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...); // PORT: variadic prototype matches 47580.c on every host ABI
+extern s32 func_80049148(s32 font, s32 flags, const char *format, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
+extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 extern void func_800496A4(s32, s32);
 extern void func_8004989C(s32);
 extern void func_800498C4(void);
@@ -1573,7 +1573,7 @@ extern f32 func_816092FC(void);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(u8, u8, u8, s32);
-void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...); // PORT: variadic prototype matches 47580.c on every host ABI
+extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 extern void func_800499EC(void);
 
 

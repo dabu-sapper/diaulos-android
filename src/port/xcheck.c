@@ -5,8 +5,12 @@
 //   osGetCount() that Battle_InitState stores as the seed of its random byte buffer; with a seed that call gets a
 //   splitmix64 value instead. The COM's pre-battle choices reseed the resident LCG from osGetCount() too (its team
 //   pick, fragment81 func_84302148; its order and lead, fragment80 func_842033EC with guRandom): those calls get
-//   splitmix64 values as well, and guRandom restarts first. The presentation draws from guRandom (particles) and from the resident LCG
+//   splitmix64 values as well, and guRandom restarts first. Pokémon Quiz (fragment45 func_8AB04210) seeds the LCG that
+//   orders its questions from osGetCount() too: with a seed it gets a splitmix64 value (stream 3). The presentation draws from guRandom (particles) and from the resident LCG
 //   func_8003570C (D_80124D50: camera presets); both restart at each battle's start and at each move's presentation.
+//   Mini-games: the Mini-Game Park select screen (fragment63 func_87E01424, stream 4), Furret's Frolic (func_86202AC4,
+//   stream 5) and Rampage Rolling (func_86405CB4, stream 6) seed the LCG from osGetTime(): with a seed they get
+//   splitmix64 values, and both generators restart when a mini-game's fragment is mapped (Port_XcheckFragmentMapped).
 // PORT_XCHECK=<file>: the seeds drawn ("R <function> <call> 0 <value>"), battle starts ("B") and move presentations
 //   ("A side=<n>"), as ares_ref's ARES_REF_XCHECK (frame numbers differ: the port's are route frames).
 // PORT_XCHECK_MOVES1 / PORT_XCHECK_MOVES2=<m1>,<m2>,<m3>,<m4>: every Pokémon of side 1 (1P) / 2 gets these moves (move
@@ -34,7 +38,7 @@ static struct {
     int init, force, hit, camera, mesh, load, visual, readyClockArmed, moveActive, partyLogged;
     uint32_t seed;
     FILE* out;
-    uint32_t calls[4];
+    uint32_t calls[8];
     uint8_t moves[2][4];
     int haveMoves[2];
     int hpPercent[2], status[2];
@@ -117,11 +121,12 @@ void Port_XcheckBattleStart(void) {
 unsigned int Port_XcheckOsGetCount(int fn, const char* name, unsigned int count) {
     uint32_t v;
     Init();
-    if (!g.force || fn < 0 || fn >= 4) return count;
+    if (!g.force || fn < 0 || fn >= 8) return count;
     if (fn >= 1) RestartEffects(); // the COM's pre-battle reseeds also draw guRandom (func_842033EC): restart it alike
     v = StreamValue(g.seed, (uint32_t)fn << 16, g.calls[fn]);
     if (g.out) fprintf(g.out, "R %s %u 0 %u\n", name, g.calls[fn], v), fflush(g.out);
     g.calls[fn]++;
+    if (fn >= 5) Port_SyncEvent("seed"); // a mini-game's own seed (not the menu's, fn 4): sync:seed in a route
     return v;
 }
 
@@ -308,6 +313,19 @@ void Port_XcheckMoveStart(int side1) {
     if (side1) Port_SyncEvent("anim1");
     if (g.out) fprintf(g.out, "A side=%d move=%u\n", side1 ? 1 : 2, D_84193DD0 ? D_84193DD0[8] : 0), fflush(g.out);
     State("present", side1 ? 1 : 2, D_84193DD0 ? D_84193DD0[8] : 0);
+}
+
+// a fragment was mapped (Memmap_SetFragmentMap): a mini-game's own fragment (link 0x86000000-0x86BFFFFF, ids
+// 0x50-0x5B) restarts the random numbers alike, as ares_ref's hook on Memmap_SetFragmentMap. The mini-games draw from
+// the resident LCG and guRandom every frame from the Mini-Game Park on, so without this they reach the game with
+// different states.
+void Port_XcheckFragmentMapped(unsigned int id) {
+    Init();
+    if (id < 0x50 || id > 0x5B) return;
+    Port_SyncEvent("load"); // sync:load in a route: a mini-game's fragment was mapped (it starts loading)
+    if (!g.force) return;
+    RestartEffects();
+    if (g.out) fprintf(g.out, "G %u\n", id), fflush(g.out);
 }
 
 void Port_XcheckCommandStart(void) {

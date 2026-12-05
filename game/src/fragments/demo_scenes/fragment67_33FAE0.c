@@ -384,7 +384,7 @@ extern s32 func_80049148(s32 font, s32 flags, const char *format, ...);// PORT: 
 extern void func_82903808(s32, s32, s32, s32, u8);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
-void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
+extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 extern void func_800499EC(void);
 void func_82904070(void) {
     s32 buffer[16];
@@ -946,7 +946,7 @@ void func_82905488(void) {
 
 /* mkdraft:func_829054F8 begin */
 extern void *func_8004DDF4(s32);
-extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
+extern void *WidgetTree_RunMessagePanelSilent(void *, s32);
 extern s32 func_80055948(s32);
 extern void ModelRenderer_InitDisplayRoots(void);
 

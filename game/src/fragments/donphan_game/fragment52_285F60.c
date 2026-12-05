@@ -9,32 +9,32 @@
 #include "4CC20.h"
 
 
-extern u8 D_86409800[], D_86409C70[];
+extern u8 D_86409800[];
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 // PORT: func_8004C990 is declared in port_types.h
-extern Gfx* func_87F08E3C(void*, s32);
-extern void func_87F0252C(void*, F52Group*, F52Item*, s32);
-extern void func_87F026E8(F52Group*, F52Item*);
+extern Gfx *func_87F08E3C(void*, s32);
+// PORT: func_87F0252C is declared in port_types.h
+// PORT: func_87F026E8 is declared in port_types.h
 void func_86407AA0(void) {
     void* pool;
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    ((F52State *)D_86416C00)->graph = process_geo_layout(pool, D_86409800);
+    D_86416C00->graph = process_geo_layout(pool, D_86409800);
     MainPool_FinalizeAllocation(pool);
     func_8004C8C0(0x157);
     func_8004C8C0(0x133);
-    ((F52State *)D_86416C00)->displayList = func_87F08E3C(func_8004C990(0x133, 0), 0x0F000000);
-    func_87F0252C(D_86409C70, &((F52State *)D_86416C00)->group, ((F52State *)D_86416C00)->items, 4);
+    D_86416C00->shadowDisplayList = func_87F08E3C(func_8004C990(0x133, 0), 0x0F000000);
+    func_87F0252C(D_86409C70, &D_86416C00->pool4, D_86416C00->items, 4);
 }
 
 void func_86407B54(void) {
     s32 i;
-    F52Item* item;
-    item = ((F52State *)D_86416C00)->items;
+    MinigameModelSlot* item;
+    item = D_86416C00->items;
     i = 0;
-    while (i < ((F52State *)D_86416C00)->group.count) {
-        func_87F026E8(&((F52State *)D_86416C00)->group, item);
+    while (i < D_86416C00->pool4.count) {
+        func_87F026E8(&D_86416C00->pool4, item);
         item++;
         i++;
     }
@@ -45,53 +45,51 @@ void func_86407BF0(s32 kind, s32 unused) {
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++, 0, 0, 0, 0x80);
         gDPSetCombineLERP(D_800D0510++, 0, 0, 0, ENVIRONMENT, ENVIRONMENT, 0, TEXEL0, 0, 0, 0, 0, COMBINED, 0, 0, 0, COMBINED);
-        { Gfx* segment = D_800D0510++;
-        segment->words.w0 = 0xDB06003C;
-        segment->words.w1 = (u32)func_8004CA60(func_8004C990(0x133, 0)); }
-        gSPDisplayList(D_800D0510++, ((F52State *)D_86416C00)->displayList);
+        gSPSegment(D_800D0510++, 0xF, func_8004CA60(func_8004C990(0x133, 0))); /* PORT: was a hand-built segment word storing a (u32) host pointer */
+        gSPDisplayList(D_800D0510++, D_86416C00->shadowDisplayList);
         GeoRender_ApplyMaterialState();
     }
 }
 
-void func_86407CE0(s32 kind, F52Node* node) {
-    F52Item* item;
+// The shadow beneath a player's slot (func_86407D58): follows the slot (the model's callback data) on the floor.
+void func_86407CE0(s32 kind, S1_unk_D_86002F58_004_000* node) {
+    MinigameModelSlot* item;
     F52RelatedState* relation;
     f32 first;
     f32 second;
-    item = node->source;
-    relation = item->related;
+    item = (MinigameModelSlot *)node->unk_000.unk_14;
+    relation = (F52RelatedState *)item->data;
     if (kind == 2) {
-        node->position[0] = item->position[0];
-        node->position[1] = 0.0f;
-        node->position[2] = item->position[2];
-        node->angle = item->angles[2];
+        node->unk_024.x = item->model.unk_024.x;
+        node->unk_024.y = 0.0f;
+        node->unk_024.z = item->model.unk_024.z;
+        node->unk_01E.y = item->model.unk_01E.y;
         if (relation->state20 > 0) {
             first = 2.534400225f;
-            node->scale[2] = first;
-            node->scale[1] = first;
-            node->scale[0] = first;
+            node->unk_030.z = first;
+            node->unk_030.y = first;
+            node->unk_030.x = first;
         } else {
             first = 2.534400225f;
             second = 5.28f;
-            node->scale[0] = first;
-            node->scale[2] = second;
-            node->scale[1] = second;
+            node->unk_030.x = first;
+            node->unk_030.z = second;
+            node->unk_030.y = second;
         }
     }
 }
 
-extern F52Item* func_87F025B8(F52Group*, void*);
+// PORT: func_87F025B8 is declared in port_types.h
 // PORT: func_8003F1DC is declared in port_types.h
 
-extern void func_80037E3C(void*, void (*)(s32, F52Node*), void*); // PORT: called undeclared by the decomp (IDO declares it implicitly)
+extern void func_80037E3C(void*, void (*)(s32, S1_unk_D_86002F58_004_000*), void*); // PORT: called undeclared by the decomp (IDO declares it implicitly)
 void func_86407D58(void* argument) {
-    F52Item* item;
+    MinigameModelSlot* item;
     /* Keep these statements grouped: their line relationship affects IDO scheduling. */
-    item = func_87F025B8(&((F52State *)D_86416C00)->group, 0); if (item != 0) { func_80037E3C((u8*)item + 0x24, func_86407CE0, argument); func_8003F1DC((u8*)item + 0x24);
-        func_8003F114((u8*)item + 0x24, 0, -1, ((F52State *)D_86416C00)->graph);
-        item->scale[0] = 2.534400225f;
-        item->scale[1] = item->scale[2] = 5.28f;
-        item->angles[1] = -0x4000;
+    item = func_87F025B8(&D_86416C00->pool4, 0); if (item != 0) { func_80037E3C(&item->model, func_86407CE0, argument); func_8003F1DC(&item->model);
+        func_8003F114((u8*)&item->model, 0, -1, D_86416C00->graph);
+        item->model.unk_030.x = 2.534400225f;
+        item->model.unk_030.y = item->model.unk_030.z = 5.28f;
+        item->model.unk_01E.x = -0x4000;
     }
 }
-

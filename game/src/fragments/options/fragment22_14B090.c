@@ -28,11 +28,14 @@ typedef char Fragment22RowOptionCountsSizeCheck[sizeof(Fragment22RowOptionCounts
 extern Fragment22RowOptionCounts D_82703280;
 extern void func_8002A7E8(s32);
 
+extern u32 Port_ReadCartHalfLow(u32 offset); // src/port/os_devices.cpp
 s32 func_82700DD0(s32 value) {
     OSIntMask old_mask;
 
     old_mask = osSetIntMask(OS_IM_NONE);
-    if (!(IO_READ(PI_STATUS_REG) & 3) && (IO_READ(PI_DOM1_ADDR2 + 0xD10) & 0xFFFF) != 1024) {
+    // Anti-piracy: the cartridge word at ROM 0xD10 must end in 0x0400, or the Options cursor goes to -64 (and the
+    // next A press reads a missing row). PORT: the cartridge bus read is the ROM image's word (Port_ReadCartHalfLow)
+    if (!(IO_READ(PI_STATUS_REG) & 3) && (Port_ReadCartHalfLow(0xD10) & 0xFFFF) != 1024) {
         value = -64;
     }
     osSetIntMask(old_mask);
@@ -56,7 +59,7 @@ void *func_82700E38(void *arg0, s32 arg1) {
                 result = ptr;
                 break;
             }
-            ptr += 0x28;
+            ptr += sizeof(Fragment22RowEntry); // PORT: host size (0x28 on the N64)
         } while (i != arg1);
     }
     return result;
@@ -77,7 +80,7 @@ void *func_82700E70(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
                 result = ptr;
                 break;
             }
-            ptr += 0x28;
+            ptr += sizeof(Fragment22RowEntry); // PORT: host size (0x28 on the N64)
         } while (i != arg3);
     }
     return result;
@@ -219,7 +222,7 @@ void func_82701300(void *arg0, u8 *arg1, s32 arg2) {
     u32 one = 1;
 
     index = 0;
-    table = (u8 *)arg0 + 0x34;
+    table = (u8 *)((Fragment22Menu *)arg0)->rows; // PORT: the rows field (N64 offset 0x34)
     do {
         entry = func_82700E70(2, index, table, 0x10);
         switch (index) {
@@ -252,15 +255,25 @@ void func_82701300(void *arg0, u8 *arg1, s32 arg2) {
 // .bss pinned onto that address in datamig_bss.ld, so as1 folds the shared
 // `lui $at` of back-to-back field stores as retail does. The FAKE zero index z
 // keeps uopt from holding the record's address in a register.
-static Fragment22Menu D_827034E0;
-extern Quad800548C4 *D_82703500;
+// PORT: C-owned and not static, so the lifter leaves it to C; the decomp's names for its fields (N64 addresses inside
+// the record) are the host fields, so they all read this record.
+Fragment22Menu D_827034E0;
+#define D_827034E2 (D_827034E0.state)
+#define D_827034E4 (D_827034E0.unk_04)
+#define D_827034EA (D_827034E0.unk_0a)
+#define D_827034EC (D_827034E0.flags)
+#define D_827034EE (D_827034E0.row_counter)
+#define D_827034F6 (D_827034E0.unk_16)
+#define D_827034F8 (D_827034E0.unk_18)
+#define D_82703500 (D_827034E0.settings)
+#define D_82703514 ((u8 *)D_827034E0.rows)
 
 s32 func_827013F0(Quad800548C4 *arg0, void *arg1) {
     s32 i;
     void *entry;
     s32 z = 0; // FAKE: zero index, see the comment above
 
-    _bzero(&D_827034E0, 0x2B4);
+    _bzero(&D_827034E0, sizeof(D_827034E0)); // PORT: host size (0x2B4 on the N64)
     if (func_8004C8C0(0xF7) != 0) {
         (&D_827034E0)[z].state = 0;
         (&D_827034E0)[z].unk_0a = -2;
@@ -349,9 +362,9 @@ void func_8270160C(void *arg0) {
     var_s0 = 0;
     while (var_s0 != count) {
         if (var_s0 != 0) {
-            temp_v0_2 = func_82700E70(2, var_s0 - 1, (u8 *)arg0 + 0x34, 0x10);
+            temp_v0_2 = func_82700E70(2, var_s0 - 1, ((u8 *)((Fragment22Menu *)arg0)->rows), 0x10);
         } else {
-            temp_v0_2 = func_82700E70(1, 0, (u8 *)arg0 + 0x34, 0x10);
+            temp_v0_2 = func_82700E70(1, 0, ((u8 *)((Fragment22Menu *)arg0)->rows), 0x10);
         }
         var_s0 += 1;
         if ((temp_v0_2 != NULL) && (*(s16 *)((u8 *)temp_v0_2 + 6) != 2)) {
@@ -369,8 +382,8 @@ void func_8270160C(void *arg0) {
 extern void * func_82700E70(s32 arg0, s32 arg1, void *arg2, s32 arg3);
 void func_8270174C(void *arg0) {
     s32 i; u8 *table; s32 one; s32 mask; void *entry;
-    i=0; table=(u8 *)arg0+0x34; one=1; mask=-2;
-    do { entry=func_82700E70(2,i,table,0x10); switch(i) { case 0: (*(u8 **)((u8 *)arg0+0x20))[0]=*(s16 *)((u8 *)entry+0x20); break; case 1: if(*(s16 *)((u8 *)entry+0x20)==0) (*(u8 **)((u8 *)arg0+0x20))[1]|=1; else (*(u8 **)((u8 *)arg0+0x20))[1]&=mask; break; } i++; } while(i!=5);
+    i=0; table=((u8 *)((Fragment22Menu *)arg0)->rows); one=1; mask=-2;
+    do { entry=func_82700E70(2,i,table,0x10); switch(i) { case 0: ((u8 *)((Fragment22Menu *)arg0)->settings)[0]=*(s16 *)((u8 *)entry+0x20); break; case 1: if(*(s16 *)((u8 *)entry+0x20)==0) ((u8 *)((Fragment22Menu *)arg0)->settings)[1]|=1; else ((u8 *)((Fragment22Menu *)arg0)->settings)[1]&=mask; break; } i++; } while(i!=5);
 }
 
 s32 func_82701820(s32 arg0, s32 arg1) {
@@ -414,9 +427,9 @@ s32 func_82701920(void *arg0) {
     u8 *record;
     s16 flag;
 
-    state = *(u8 **)((u8 *)arg0 + 0x20);
+    state = (u8 *)((Fragment22Menu *)arg0)->settings; // PORT: host fields (N64 +0x20, +0x1C)
     result = 0;
-    record = *(u8 **)((u8 *)arg0 + 0x1C);
+    record = ((Fragment22Menu *)arg0)->unk_1c;
     flag = (s16)((state[1] & 1) != 0);
     if (*(s16 *)record != 0) result = 1;
     if (*(u16 *)(record + 2) != state[0]) result = 1;
@@ -542,7 +555,7 @@ void func_82701CB8(void *arg0) {
     void *temp_v0;
     void *temp_v0_2;
 
-    temp_s2 = (u8 *)arg0 + 0x34;
+    temp_s2 = ((u8 *)((Fragment22Menu *)arg0)->rows);
     temp_v0 = func_82700E70(2, 4, temp_s2, 0x10);
     sp28 = 1;
     if (*(s16 *)((u8 *)temp_v0 + 6) != 0) {
@@ -710,7 +723,7 @@ void func_8270216C(void *arg0) {
     volatile s32 reserve[2];
     void *temp_v0;
 
-    sp20 = (u8 *)arg0 + 0x34;
+    sp20 = ((u8 *)((Fragment22Menu *)arg0)->rows);
     sp34 = func_82700E70(3, 0, sp20, 0x10);
     temp_v0 = func_82700E70(2, 4, sp20, 0x10);
     if (*(s16 *)((u8 *)sp34 + 6) != 0) {
@@ -722,7 +735,7 @@ void func_8270216C(void *arg0) {
         (*(s16 *)((u8 *)arg0 + 0x12) == 0)) {
         *(s16 *)((u8 *)arg0 + 2) = 2;
         *(s16 *)((u8 *)arg0 + 0x16) = 2;
-        *(void **)((u8 *)arg0 + 0x18) = (u8 *)arg0 + 4;
+        ((Fragment22Menu *)arg0)->unk_18 = &((Fragment22Menu *)arg0)->unk_04;
         *(u16 *)((u8 *)arg0 + 0xC) |= 2;
     }
 }
@@ -844,7 +857,7 @@ void func_82702528(void *arg0) {
     void *temp_v0;
     volatile s32 reserve[2];
 
-    temp_a2 = (u8 *)arg0 + 0x34;
+    temp_a2 = ((u8 *)((Fragment22Menu *)arg0)->rows);
     sp24 = temp_a2;
     sp3C = func_82700E70(4, 0, temp_a2, 0x10);
     func_82700E70(2, 3, temp_a2, 0x10);
@@ -858,7 +871,7 @@ void func_82702528(void *arg0) {
         (*(s16 *)((u8 *)arg0 + 0x14) == 0)) {
         *(s16 *)((u8 *)arg0 + 2) = 2;
         *(s16 *)((u8 *)arg0 + 0x16) = 2;
-        *(void **)((u8 *)arg0 + 0x18) = (u8 *)arg0 + 4;
+        ((Fragment22Menu *)arg0)->unk_18 = &((Fragment22Menu *)arg0)->unk_04;
         *(u16 *)((u8 *)arg0 + 0xC) |= 2;
     }
 }
@@ -866,7 +879,7 @@ void func_82702528(void *arg0) {
 void func_827025F0(void *arg0) {
     void *entry;
 
-    entry = func_82700E70(2, 2, (u8 *)arg0 + 0x34, 0x10);
+    entry = func_82700E70(2, 2, ((u8 *)((Fragment22Menu *)arg0)->rows), 0x10);
     if (*(s16 *)((u8 *)entry + 6) == 2) {
         *(s16 *)((u8 *)arg0 + 0xE) = *(s16 *)((u8 *)arg0 + 0xE) + 1;
         if (*(s16 *)((u8 *)arg0 + 0xE) >= 2) {
@@ -987,11 +1000,7 @@ void func_82702954(void *record, s32 selected) {
 /* mkdraft:func_82702A2C begin */
 
 void func_82702A2C(void *arg0, s32 arg1) {
-    struct Panel {
-        s16 index;
-        s16 unk_02;
-        void *data;
-    } *panel;
+    Fragment22RowEntry *panel; // PORT: the row entry's selection/option_count/payload (was a struct at N64 +0x20)
     volatile s32 reserve[4];
     extern struct IDs5 { s16 a, b, c, d, e; } D_827032D8;
     struct IDs5 sp38;
@@ -1005,7 +1014,7 @@ void func_82702A2C(void *arg0, s32 arg1) {
     } else {
         sp34 = D_827032D4;
     }
-    panel = (struct Panel *)((u8 *)arg0 + 0x20);
+    panel = arg0;
     func_800498C4();
     func_8004972C(sp34[0], sp34[1], sp34[2], sp30);
     if (((s16 *)&sp38)[*(s16 *)((u8 *)arg0 + 2)] >= 0) {
@@ -1016,13 +1025,13 @@ void func_82702A2C(void *arg0, s32 arg1) {
             0,
             func_8004C874(0x1A, ((s16 *)&sp38)[*(s16 *)((u8 *)arg0 + 2)]));
     }
-    if (panel->data != 0 && ((s16 *)panel->data)[panel->index] >= 0) {
+    if (panel->payload != NULL && panel->payload[panel->selection] >= 0) {
         func_800496A4(0x10, 0);
         func_800495F8(
             *(s16 *)((u8 *)arg0 + 0x12) + 0x126,
             *(s16 *)((u8 *)arg0 + 0x14) + 4,
             2,
-            func_8004C874(0x1A, ((s16 *)panel->data)[panel->index]));
+            func_8004C874(0x1A, panel->payload[panel->selection]));
     }
     func_800499EC();
 }

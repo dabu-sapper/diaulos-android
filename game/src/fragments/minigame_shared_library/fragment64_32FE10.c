@@ -8,8 +8,8 @@
 #include "3A00.h"
 
 
-u8 *func_87F0D1A0(u8 *arg0) {
-    return arg0 + 8;
+u8 *func_87F0D1A0(MinigamePlayerGlow *arg0) {
+    return &arg0->color.channels.r;
 }
 
 /* mkdraft:func_87F0D1A8 begin */
@@ -51,203 +51,145 @@ void func_87F0D1A8(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 /* mkdraft:func_87F0D1A8 end */
 
-extern u8 D_87F112F4[];extern void func_87F0D1A8(void *, void *, s32, s32, s32);
-// Plain-pointer signature: retail's call sites pass a0 raw (no struct-by-value
-// outgoing-area copy); see the meta for func_87F0D5B8.
-void func_87F0D44C(u8 *arg0) {
-    func_87F0D1A8(arg0 + 8, D_87F112F4, 0x20, *(s32 *)(arg0 + 4), 8);
+// The players' highlight (MinigamePlayerGlow, fragment64_shared.h).
+// PORT: typed with host structs (were N64 offsets); the N64 offsets are given in fragment64_shared.h.
+extern u8 D_87F112F4[];
+extern Gfx *func_87F08E3C(void *, s32);
+extern void *process_geo_layout(S1_MemoryBlock *pool, void *script); // PORT: as defined in src/40600.c
+extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data); // PORT: as defined in src/3FBE0.c
+extern void func_80037E3C(S1_GraphNode *arg0, S1_func_D_86002F34_000_010 arg1, void *arg2); // PORT: as defined in src/38A00.c
+extern void GeoRender_ApplyMaterialState(void);
+
+#define GLOW_PLAYER(glow, i) ((MinigamePlayerRecord *)MG_SESSION_PLAYER((glow)->session, (i)))
+
+void func_87F0D44C(MinigamePlayerGlow *arg0) {
+    func_87F0D1A8(&arg0->color, D_87F112F4, 0x20, arg0->frame, 8);
 }
 
-
-// PORT: func_8004C990 is declared in port_types.h
-extern s32 func_87F08E3C(void *, s32);
-// PORT: main_pool_get_available is declared in main_pool.h
-// PORT: MainPool_AllocState is declared in main_pool.h
-extern void *process_geo_layout(void *, void *);
-// PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-// PORT: main_pool_alloc is declared in main_pool.h
-extern void func_87F0252C(void *, void *, u8 *, s32);
-
-void func_87F0D48C(u8 *arg0, void *arg1, void *arg2) {
-    u8 *pool;
-    u8 *objects;
-    unk_func_87F0D48C *data;
+void func_87F0D48C(MinigamePlayerGlow *arg0, u8 *session, void *graph) {
+    void *pool;
+    MinigameModelSlot *objects;
+    MinigamePlayerGlowRing *data;
     s32 i;
 
-    *(void **)arg0 = arg1;
-    *(s32 *)(arg0 + 4) = 0;
-    *(void **)(arg0 + 32) = NULL;
+    arg0->session = session;
+    arg0->frame = 0;
+    arg0->geo = NULL;
     func_87F0D44C(arg0);
     func_8004C8C0(372);
-    if (arg2 != NULL) {
-        *(s32 *)(arg0 + 36) = func_87F08E3C((void *)func_8004C990(372, 0), 0x0F000000);
+    if (graph != NULL) {
+        arg0->displayList = func_87F08E3C(func_8004C990(372, 0), 0x0F000000);
         pool = MainPool_AllocState(main_pool_get_available(), 0);
-        *(void **)(arg0 + 32) = process_geo_layout(pool, D_87F112C0);
+        arg0->geo = process_geo_layout(pool, D_87F112C0);
         MainPool_FinalizeAllocation(pool);
-        objects = (u8 *)main_pool_alloc(1584, 0);
-        data = (unk_func_87F0D48C *)main_pool_alloc(48, 0);
-        func_87F0252C(arg2, arg0 + 12, objects, 4);
+        objects = main_pool_alloc(4 * sizeof(MinigameModelSlot), 0); // PORT: host sizes (were 1584 and 48)
+        data = main_pool_alloc(4 * sizeof(MinigamePlayerGlowRing), 0);
+        func_87F0252C(graph, &arg0->pool, objects, 4);
         for (i = 0; i < 4; i++) {
-            *(unk_func_87F0D48C **)(objects + i * 396 + 56) = &data[i];
-            data[i].unk_00 = i;
-            data[i].unk_04 = NULL;
-            data[i].unk_08 = arg0;
+            objects[i].model.unk_000.unk_14 = (intptr_t)&data[i];
+            data[i].player = i;
+            data[i].source = NULL;
+            data[i].owner = arg0;
         }
     }
 }
 
-
-void func_87F0D5B8(u8 *arg0) {
+void func_87F0D5B8(MinigamePlayerGlow *arg0) {
     if (func_87F00930() == 0) {
-        *(s32 *)(arg0 + 4) += 1;
+        arg0->frame++;
     }
     func_87F0D44C(arg0);
-    func_87F0277C(arg0 + 0xC);
+    func_87F0277C(&arg0->pool);
 }
-/* mkdraft:func_87F0D600 begin */
-// PORT: func_8004C990 is declared in port_types.h
 
+// Draws the highlight picture (texture 0x174) centred on (arg2, arg3) for a player whose record has flag 0x20.
+void func_87F0D600(MinigamePlayerGlow *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
+    u8 *color;
+    u16 *image;
+    s32 halfW;
+    s32 halfH;
+    f32 w;
+    f32 h;
+    f32 sx;
+    f32 sy;
 
-void func_87F0D600(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
-    s32 sp6C;
-    u8 *sp68;
-    s32 pad[7];
-    f32 sp38;
-    f32 sp44;
-    f32 sp34;
-    s32 temp_v1_4;
-    f32 temp_ft2;
-    f32 temp_ft1;
-    f32 temp_ft4;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0_3;
-    f32 var_fa1;
-    f32 var_ft5;
-    f32 var_fv1;
-    void *temp_v0_2; // PORT: a pointer (was 32-bit)
-    s32 var_v0;
-    u8 *temp_v0;
-
-    if (((u32)*(s32 *)(*(u8 **)arg0 + (arg1 * 0x18) + 0x21A4) << 18) >> 31) {
-        temp_v0 = func_87F0D1A0(arg0);
+    if (GLOW_PLAYER(arg0, arg1)->flags & MG_PLAYER_FLAG20) { // PORT: the flag byte (was bit 13 of the word at 0x14)
+        color = func_87F0D1A0(arg0);
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, 0x00504340, 0);
-        sp68 = temp_v0;
-        temp_v0_2 = func_8004C990(0x174, 0);
-        sp6C = temp_v0_2;
-        func_8004D1FC((u8 *) temp_v0_2);
+        image = func_8004C990(0x174, 0);
+        func_8004D1FC((u8 *)image);
         gDPSetCombine(D_800D0510++, 0xFF9BFF, 0xFF36FF7F);
-        gDPSetColor(D_800D0510++, G_SETENVCOLOR, _SHIFTL(sp68[1], 16, 8) | _SHIFTL(sp68[2], 8, 8) | _SHIFTL(sp68[3], 0, 8) | _SHIFTL(sp68[0], 24, 8));
-        temp_fv0 = 6.0f * arg4;
-        if (temp_fv0 >= 0.0f) {
-            temp_v1_4 = (s32) (temp_fv0 + 0.5f);
-        } else {
-            temp_v1_4 = (s32) (temp_fv0 - 0.5f);
-        }
-        temp_fv0_2 = 4.0f * arg5;
-        if (temp_fv0_2 >= 0.0f) {
-            var_v0 = (s32) (temp_fv0_2 + 0.5f);
-        } else {
-            var_v0 = (s32) (temp_fv0_2 - 0.5f);
-        }
-        temp_ft2 = ((f32) (u32) (*(u16 *) sp6C)) * arg4;
-        sp38 = temp_ft2;
-        if (temp_ft2 > 0.0f) {
-            sp44 = 0.5f;
-        } else {
-            sp44 = -0.5f;
-        }
-        temp_ft1 = ((f32) (u32) (*(u16 *) (sp6C + 2))) * arg5;
-        sp34 = temp_ft1;
-        if (temp_ft1 > 0.0f) {
-            var_fa1 = 0.5f;
-        } else { var_fa1 = -0.5f; } temp_ft4 = 1024.0f / arg4; if (temp_ft4 > 0.0f) { var_ft5 = 0.5f; } else { var_ft5 = -0.5f; } temp_fv0_3 = 1024.0f / arg5; if (temp_fv0_3 > 0.0f) { var_fv1 = 0.5f; } else { var_fv1 = -0.5f; }
-        GfxRect_DrawTextured((s16) (arg2 - temp_v1_4), (s16) (arg3 - var_v0), (s16) (s32) (sp44 + sp38), (s16) (s32) (var_fa1 + sp34), 0, 0, (s16) (s32) (var_ft5 + temp_ft4), (s16) (s32) (var_fv1 + temp_fv0_3), 0);
+        gDPSetEnvColor(D_800D0510++, color[0], color[1], color[2], color[3]);
+        halfW = (6.0f * arg4 >= 0.0f) ? (s32)(6.0f * arg4 + 0.5f) : (s32)(6.0f * arg4 - 0.5f);
+        halfH = (4.0f * arg5 >= 0.0f) ? (s32)(4.0f * arg5 + 0.5f) : (s32)(4.0f * arg5 - 0.5f);
+        w = (f32)image[0] * arg4;
+        h = (f32)image[1] * arg5;
+        sx = 1024.0f / arg4;
+        sy = 1024.0f / arg5;
+        GfxRect_DrawTextured((s16)(arg2 - halfW), (s16)(arg3 - halfH), (s16)(s32)(w + ((w > 0.0f) ? 0.5f : -0.5f)),
+                             (s16)(s32)(h + ((h > 0.0f) ? 0.5f : -0.5f)), 0, 0,
+                             (s16)(s32)(sx + ((sx > 0.0f) ? 0.5f : -0.5f)), (s16)(s32)(sy + ((sy > 0.0f) ? 0.5f : -0.5f)),
+                             0);
         gSPDisplayList(D_800D0510++, D_80094F50);
     }
 }
-/* mkdraft:func_87F0D600 end */
 
-// Prefix views for the callback's model node and its three-word callback data.
-// GeoNode_CreateModelPart initializes the same vector and color field layouts.
-//@src/229E0.c
-
-
-s32 func_87F0D96C(s32 arg0, unk_func_87F0D96C *arg1) {
-    unk_func_87F0D96C_014 *var_v0;
+// A ring's callback: at step 2 it follows its source model and takes the highlight colour.
+s32 func_87F0D96C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
+    MinigamePlayerGlowRing *ring;
 
     if (arg0 == 2) {
-        var_v0 = arg1->unk_14;
-        if (var_v0->unk_04 != NULL) {
-            arg1->unk_24 = var_v0->unk_04->unk_24;
-            arg1->unk_30 = var_v0->unk_04->unk_30;
-            arg1->unk_1E = var_v0->unk_04->unk_1E;
-            arg1->unk_3C = *(unk_func_87F01110_color *)func_87F0D1A0(var_v0->unk_08);
+        ring = (MinigamePlayerGlowRing *)arg1->unk_000.unk_14;
+        if (ring->source != NULL) {
+            arg1->unk_024 = ring->source->unk_024;
+            arg1->unk_030 = ring->source->unk_030;
+            arg1->unk_01E = ring->source->unk_01E;
+            // PORT: by name (unk_03C is a Color_RGBA8_u32, whose bytes are reversed on the host; the renderer reads .r/.g/.b)
+            arg1->unk_03C.r = func_87F0D1A0(ring->owner)[0];
+            arg1->unk_03C.g = func_87F0D1A0(ring->owner)[1];
+            arg1->unk_03C.b = func_87F0D1A0(ring->owner)[2];
+            arg1->unk_03C.a = func_87F0D1A0(ring->owner)[3];
         }
     }
     return 1;
 }
 
-/* mkdraft:func_87F0DA08 begin */
-extern void GeoRender_ApplyMaterialState(void);
-
-// Color byte view of unk_3C, whose four bytes gDPSetEnvColor takes as separate
-// r/g/b/a arguments.
-// FAKE: the named-member struct cast; diff score 1080 with the union's rgba[] array.
-
-// Emits the RDP combine and env-color packets, segment 0xF from the main-pool object at
-// 0x174, and the display list at node->unk_08 + 0x24, then calls GeoRender_ApplyMaterialState. Runs
-// only when arg0 is 5 and bit 13 of the word at node->unk_08 + node->unk_00 * 0x18
-// + 0x21A4 is set.
-
-
+// In mode 5, draws a ring whose player has flag 0x20, in the highlight colour.
 void func_87F0DA08(s32 arg0, s32 arg1) {
-    unk_func_87F0D96C *state;
-    unk_func_87F0D96C_014 *node;
+    S1_unk_D_86002F58_004_000 *state;
+    MinigamePlayerGlowRing *ring;
+    Color_RGBA8_u32 *c;
 
     state = D_8009491C;
     if (arg0 != 5) {
         return;
     }
-    node = state->unk_14;
-    // FAKE: the shift pair is how the bit 13 test keeps the block's temporaries in the
-    // target's registers; diff score 260 with `<< 18 < 0`.
-    if (((*(s32 *)(*(u8 **)node->unk_08 + node->unk_00 * 0x18 + 0x21A4) << 18) >> 31) != 0) {
+    ring = (MinigamePlayerGlowRing *)state->unk_000.unk_14;
+    if (GLOW_PLAYER(ring->owner, ring->player)->flags & MG_PLAYER_FLAG20) {
+        c = &state->unk_03C;
         gDPSetCombine(D_800D0510++, 0xFCFF9BFF, 0xFFFEFE38);
-        gDPSetEnvColor(D_800D0510++, ((Color_RGBA8 *)&state->unk_3C)->r, ((Color_RGBA8 *)&state->unk_3C)->g, ((Color_RGBA8 *)&state->unk_3C)->b, ((Color_RGBA8 *)&state->unk_3C)->a);
+        gDPSetEnvColor(D_800D0510++, c->r, c->g, c->b, c->a); // PORT: by name (was bytes 0..3, reversed on the host)
         gSPSegment(D_800D0510++, 0xF, func_8004CA60((u8 *)func_8004C990(0x174, 0)));
-        gSPDisplayList(D_800D0510++, *(void **)(node->unk_08 + 0x24));
+        gSPDisplayList(D_800D0510++, ring->owner->displayList);
         GeoRender_ApplyMaterialState();
     }
 }
-/* mkdraft:func_87F0DA08 end */
 
-extern void *func_87F025B8(void *, void *);
-// PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data); // PORT: as defined in src/3FBE0.c
+// Adds a ring for player arg1 that follows the model `source` (another pool's model).
+void func_87F0DB3C(MinigamePlayerGlow *arg0, s32 arg1, void *source) {
+    MinigameModelSlot *object;
+    MinigamePlayerGlowRing *data;
 
-// When arg0 + 0x20 holds model data, takes a free 0x18C-byte object from the pool
-// at arg0 + 0xC with func_87F025B8, initializes the object's model node at +0x24 with
-// that data and installs func_87F0D96C as the node callback. The callback data
-// (object + 0x38, the node's unk_14) receives arg1 and `source`, the node whose
-// unk_1E/unk_24/unk_30 fields func_87F0D96C copies into this node. Stage55_SpawnVariantEffect
-// passes another pool object's model node as `source`. Pool functions:
-//@src/fragments/64/fragment64_324FB0.c
-extern void func_80037E3C(S1_GraphNode* arg0, S1_func_D_86002F34_000_010 arg1, void* arg2); // PORT: as defined in src/38A00.c
-void func_87F0DB3C(u8 *arg0, s32 arg1, unk_func_87F0D96C *source) {
-    u8 *object;
-    unk_func_87F0D96C_014 *data;
-
-    if (*(void **)(arg0 + 0x20) != NULL) {
-        object = func_87F025B8(arg0 + 0xC, NULL);
+    if (arg0->geo != NULL) {
+        object = func_87F025B8(&arg0->pool, NULL);
         if (object != NULL) {
-            data = *(unk_func_87F0D96C_014 **)(object + 0x38);
-            func_8003F1DC(object + 0x24);
-            func_8003F114(object + 0x24, 0, -1, *(void **)(arg0 + 0x20));
-            func_80037E3C(object + 0x24, func_87F0D96C, data);
-            data->unk_00 = arg1;
-            data->unk_04 = source;
+            data = (MinigamePlayerGlowRing *)object->model.unk_000.unk_14;
+            func_8003F1DC(&object->model);
+            func_8003F114((u8 *)&object->model, 0, -1, arg0->geo);
+            func_80037E3C((S1_GraphNode *)&object->model, (S1_func_D_86002F34_000_010)func_87F0D96C, data);
+            data->player = arg1;
+            data->source = source;
         }
     }
 }

@@ -1148,7 +1148,7 @@ void func_82D06CC0(Fragment82MenuRow *row) {
 }
 
 extern u16 D_82D23D90, D_82D23D92, D_82D23D94;
-s32 func_80049148(s32 font, s32 flags, const char *format, ...);
+extern s32 func_80049148(s32 font, s32 flags, const char *format, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 extern s32 func_800472E0(void *);
 // PORT: func_8004C09C is declared in port_types.h
 void func_82D06D50(void) {
