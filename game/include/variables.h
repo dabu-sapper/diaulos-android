@@ -2812,7 +2812,6 @@ extern u8 D_8610A10C;
 extern u8 D_8610A114[];
 extern u8 D_8610A1F0[];
 extern u8 D_8610A224[];
-extern u8 *D_8610A7A0[];
 extern u8 D_8610A890[];
 extern u8 D_8610A8F8[];
 extern Gfx D_8610A970[];
