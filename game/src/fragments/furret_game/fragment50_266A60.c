@@ -134,7 +134,7 @@ void SceneMotion_CreateThreeModels(void) {
     for (i = 0; i < 3; i++) {
         result = func_87F025B8(&FURRET_HOST->pool2, 0);
         if (result != 0) {
-            model = (u8 *)result + 36;
+            model = (u8 *)&((MinigameModelSlot *)result)->model; // PORT: the slot's model (was N64 offset 0x24)
             func_8003F1DC(model);
             func_8003F114(model, 0, -1, FURRET_HOST->models155[i]);
         }
