@@ -5903,6 +5903,7 @@ enum LiftTypeId {
     LT_a0939da017, // p:r:struct S1_MainPoolState@structs.h
     LT_a0a4ea593a, // r:TrailPoolRecord@fragment79.h
     LT_a0ddc1f664, // p:r:struct unk_D_86B1817C@fragment61.h
+    LT_a12f664b96, // r:struct unk_D_8419C0C0@fragment79.h
     LT_a224c4fe5d, // r:struct F44BookPage@fragment44.h
     LT_a250684933, // r:struct S1_unk_D_86002F58_004_000@structs.h
     LT_a2c771c1f7, // r:struct Fragment22RowOptionCounts@fragment22.h
@@ -6583,7 +6584,8 @@ enum LiftOpStart {
     LO_a0939da017 = LO_9fd3166c47 + 2,
     LO_a0a4ea593a = LO_a0939da017 + 1,
     LO_a0ddc1f664 = LO_a0a4ea593a + 8,
-    LO_a224c4fe5d = LO_a0ddc1f664 + 1,
+    LO_a12f664b96 = LO_a0ddc1f664 + 1,
+    LO_a224c4fe5d = LO_a12f664b96 + 2,
     LO_a250684933 = LO_a224c4fe5d + 3,
     LO_a2c771c1f7 = LO_a250684933 + 32,
     LO_a2e4d260ba = LO_a2c771c1f7 + 1,
@@ -7263,6 +7265,7 @@ const LiftType gLiftTypes[] = {
     [LT_a0939da017] = { 4, 8, LO_a0939da017, 1 },
     [LT_a0a4ea593a] = { 864, 872, LO_a0a4ea593a, 8 },
     [LT_a0ddc1f664] = { 4, 8, LO_a0ddc1f664, 1 },
+    [LT_a12f664b96] = { 122, 122, LO_a12f664b96, 2 },
     [LT_a224c4fe5d] = { 12, 24, LO_a224c4fe5d, 3 },
     [LT_a250684933] = { 360, 408, LO_a250684933, 32 },
     [LT_a2c771c1f7] = { 10, 10, LO_a2c771c1f7, 1 },
@@ -9592,6 +9595,8 @@ const LiftOp gLiftOps[] = {
     { 0, 48, 52, 1, 16, 1, 1, -1, 0, 0, 0, 0 }, // LT_a0a4ea593a
     { 4, 64, 68, 0, 10, 80, 80, LT_76a472a794, 0, 0, 0, 0 }, // LT_a0a4ea593a
     { 1, 0, 0, 4, 1, 4, 8, LT_c7c756bdeb, 0, 0, 0, 0 }, // LT_a0ddc1f664
+    { 0, 0, 0, 1, 1, 1, 1, -1, 0, 0, 0, 0 }, // LT_a12f664b96
+    { 0, 1, 1, 1, 121, 1, 1, -1, 0, 0, 0, 0 }, // LT_a12f664b96
     { 1, 0, 0, 4, 1, 4, 8, LT_4541d26c98, 0, 0, 0, 0 }, // LT_a224c4fe5d
     { 1, 4, 8, 4, 1, 4, 8, LT_4541d26c98, 0, 0, 0, 0 }, // LT_a224c4fe5d
     { 1, 8, 16, 4, 1, 4, 8, -1, 0, 0, 0, 0 }, // LT_a224c4fe5d
