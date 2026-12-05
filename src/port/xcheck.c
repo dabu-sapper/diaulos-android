@@ -18,6 +18,12 @@
 // PORT_XCHECK_HIT=1: every move hits: the accuracy roll of the hit check (func_84125080 in func_841284A4) counts as 0,
 //   the lowest roll (it is still drawn, so the random numbers after it stay the same). Moves that fail for another
 //   reason (Dream Eater on an awake target, a one-hit KO against a higher level) still fail.
+// PORT_RETRACES=<file> (ares_ref's ARES_REF_RETRACES, run.py sets both for @rng routes): the console's lag replayed.
+//   func_80002014 returns how many retraces the last game frame took: 2 on the port, 2 or more on the N64 when a
+//   frame ran late; the game scales animations and timers by it (func_80008970), so lag shifts what happens on which
+//   frame (and which frame's random numbers an animation event draws). From each mini-game fragment mapped on, the
+//   port's func_80002014 returns the numbers ares recorded after the same mapping (Port_ReplayRetraces), until they
+//   run out.
 // Sync events (PORT_SYNC, os_devices.cpp): "cmd" when the engine asks for 1P's action (the command menu comes up),
 // "move" when a move's presentation starts ("<user> used <move>!", func_841125F4 set 2; the animation follows),
 // "anim1" when its user is 1P's.
@@ -36,6 +42,9 @@ static struct {
     uint32_t calls[8];
     uint8_t moves[2][4];
     int haveMoves[2];
+    char* retraces; // PORT_RETRACES's text: "G <id>" lines, each followed by a line of one digit per call
+    size_t retracesLen, retracesPos;
+    int retracesOn;
 } g;
 
 static void ParseMoves(const char* s, uint8_t* moves, int* have) {
@@ -62,6 +71,51 @@ static void Init(void) {
     g.hit = (v = getenv("PORT_XCHECK_HIT")) != NULL && *v && *v != '0';
     ParseMoves(getenv("PORT_XCHECK_MOVES1"), g.moves[0], &g.haveMoves[0]);
     ParseMoves(getenv("PORT_XCHECK_MOVES2"), g.moves[1], &g.haveMoves[1]);
+    if ((v = getenv("PORT_RETRACES")) != NULL) {
+        FILE* f = fopen(v, "rb");
+        if (f != NULL) {
+            fseek(f, 0, SEEK_END);
+            g.retracesLen = (size_t)ftell(f);
+            fseek(f, 0, SEEK_SET);
+            g.retraces = malloc(g.retracesLen + 1);
+            g.retracesLen = fread(g.retraces, 1, g.retracesLen, f);
+            g.retraces[g.retracesLen] = 0;
+            fclose(f);
+        } else {
+            fprintf(stderr, "[xcheck] PORT_RETRACES: cannot read %s\n", v);
+        }
+    }
+}
+
+// a mini-game's fragment was mapped: replay the retrace counts ares recorded after its next "G <id>" line
+static void StartRetraces(unsigned int id) {
+    char* line = g.retraces != NULL ? strstr(g.retraces + g.retracesPos, "G ") : NULL;
+    if (g.retracesOn) {
+        size_t left = strspn(g.retraces + g.retracesPos, "0123456789");
+        fprintf(stderr, "[xcheck] PORT_RETRACES: %zu recorded frames left unreplayed\n", left);
+    }
+    g.retracesOn = 0;
+    if (line == NULL) return;
+    if (strtoul(line + 2, NULL, 0) != id)
+        fprintf(stderr, "[xcheck] PORT_RETRACES: fragment %u mapped, ares's next was %lu\n", id, strtoul(line + 2, NULL, 0));
+    line = strchr(line, '\n');
+    if (line == NULL) return;
+    g.retracesPos = (size_t)(line + 1 - g.retraces);
+    g.retracesOn = 1;
+}
+
+unsigned char Port_ReplayRetraces(unsigned char retraces) {
+    char c;
+    Init();
+    if (!g.retracesOn) return retraces;
+    c = g.retraces[g.retracesPos];
+    if (c < '0' || c > '9') { // the end of the recording for this mini-game
+        g.retracesOn = 0;
+        fprintf(stderr, "[xcheck] PORT_RETRACES: recording ran out\n");
+        return retraces;
+    }
+    g.retracesPos++;
+    return (unsigned char)(c - '0');
 }
 
 // splitmix64 of (seed, function, call index): identical in tools/ares_ref (streamValue)
@@ -146,6 +200,7 @@ void Port_XcheckFragmentMapped(unsigned int id) {
     Init();
     if (id < 0x50 || id > 0x5B) return;
     Port_SyncEvent("load"); // sync:load in a route: a mini-game's fragment was mapped (it starts loading)
+    StartRetraces(id);
     if (!g.force) return;
     RestartEffects();
     if (g.out) fprintf(g.out, "G %u\n", id), fflush(g.out);

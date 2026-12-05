@@ -47,7 +47,10 @@ and header lines:
                        Battle_InitState's osGetCount seed; guRandom and the LCG func_8003570C restart at each battle
                        and each move's presentation); without it battles differ, since both games time their random
                        numbers with the CPU counter. The seeds drawn go to <out>/port_rng.txt and <out>/ares_rng.txt
-                       (run.py compares them)
+                       (run.py compares them). ares runs first and records the console's lag (how many retraces
+                       each game frame took, <out>/ares_retraces.txt); from each mini-game's start the port's frames
+                       report the same counts (PORT_RETRACES / ARES_REF_RETRACES), so animations and timers that
+                       scale by them advance alike
   @moves1 <m1>,<m2>,<m3>,<m4>  every Pokémon of 1P gets these moves (Gold/Silver move ids, tools/move_anim/moves.tsv;
                        0 = none) when the battle starts (PORT_XCHECK_MOVES1 / ARES_REF_MOVES1)
   @moves2 <m1>,...     the same for side 2 (the COM): e.g. 150 (Splash) so that only 1P's moves animate
@@ -251,6 +254,9 @@ def run_port(r, out, extra_env):
         env["PORT_SYNC_LOG"] = os.path.join(out, "port_sync.txt")
     if r["rng"]:
         env["PORT_XCHECK_RNG"] = r["rng"]
+        # the console's lag, recorded by ares (run first): the port's frames take as many retraces as ares's did
+        if os.path.exists(os.path.join(out, "ares_retraces.txt")):
+            env["PORT_RETRACES"] = os.path.join(out, "ares_retraces.txt")
     if r["rng"] or any(r["moves"]):
         env["PORT_XCHECK"] = os.path.join(out, "port_rng.txt")
     if r["hit"]:
@@ -368,6 +374,7 @@ def run_ares(r, out):
         env["ARES_REF_SYNC_LOG"] = os.path.join(out, "ares_sync.txt")
     if r["rng"]:
         env["ARES_REF_XCHECK_RNG"] = r["rng"]
+        env["ARES_REF_RETRACES"] = os.path.join(out, "ares_retraces.txt")
     if r["rng"] or any(r["moves"]):
         env["ARES_REF_XCHECK"] = os.path.join(out, "ares_rng.txt")
     if r["hit"]:
@@ -422,9 +429,13 @@ def main():
         f.write("route %s\nwindow %d %d\nboot_offset %d\n" % ((os.path.abspath(route),) + r["window"] + (r["boot_offset"],)))
         for fr, label in r["shots"]:
             f.write("shot %d %s\n" % (fr, label))
+    # @rng: ares first, so the port can replay the lag frames it recorded (ares_retraces.txt; a --port-only run uses
+    # the one already in <out>)
+    if r["rng"] and "--port-only" not in flags:
+        run_ares(r, out)
     if "--ares-only" not in flags:
         run_port(r, out, extra)
-    if "--port-only" not in flags:
+    if "--port-only" not in flags and not r["rng"]:
         run_ares(r, out)
     if r["syncs"]:
         check_sync(out, len(r["syncs"]))

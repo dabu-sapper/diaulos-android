@@ -359,8 +359,9 @@ s32 func_80001FE4(void) {
 
 s32 func_80001FF0(void) { extern s32 osTvType; return osTvType == 0 ? 0x32 : 0x3C; }
 
+unsigned char Port_ReplayRetraces(unsigned char retraces); // src/port/xcheck.c
 u8 func_80002014(void) {
-    return DW.retraces;
+    return Port_ReplayRetraces(DW.retraces); // PORT: ares's recorded count under PORT_RETRACES (src/port/xcheck.c)
 }
 
 void Display_ApplyPendingVideoMode(void) { Vi_SelectMode((s8)DW.applied.b[1], (s8)DW.applied.b[2]); }

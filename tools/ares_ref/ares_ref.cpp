@@ -287,6 +287,15 @@ const Caller kSeedCallers[] = { { 0x87E01424, 0x87E015C0, "func_87E01424" },   /
                                 { 0x86405CB4, 0x86405E08, "func_86405CB4" } }; // Rampage Rolling
 constexpr u32 kSeedStream0 = 4;
 
+// ARES_REF_RETRACES=<file>: the console's lag. func_80002014 returns how many retraces (VI frames) the last game frame
+// took (the byte at 0x800AB46B): 2 normally, 3 or more when a frame ran late. The game scales its animations and
+// timers by it (func_80008970), so a lag frame shifts what happens on which frame. The file gets one line per mini-game
+// fragment mapped ("G <id>") followed by one digit per func_80002014 call from then on; the port's PORT_RETRACES
+// returns the same numbers (src/port/xcheck.c Port_ReplayRetraces), so both sides run the same frames.
+constexpr u32 kRetraces = 0x80002014;     // func_80002014: main code
+constexpr u32 kRetracesByte = 0x800AB46B; // what it returns (lbu)
+FILE* gRetraces = nullptr;
+
 // ---- sync points (script "sync <frame> <event>", tools/screen_diff sync:<event>) ----
 // The script's frames are route frames: they follow VI frames, except that at each sync point's frame they wait until
 // the game reaches that event, so input and pictures after it line up with the game whatever its speed before (the
@@ -459,6 +468,7 @@ bool hook(u32 address) {
         if (id == kBattleId) place(vaddr, size);
         else if (gBase && vaddr < gBase + gBaseSize && gBase < vaddr + size) unplace(); // other code over the old place
         if (id >= 0x50 && id <= 0x5B) syncEvent("load"); // sync:load: a mini-game's fragment was mapped
+        if (gRetraces && id >= 0x50 && id <= 0x5B) fprintf(gRetraces, "\nG %u\n", id), fflush(gRetraces);
         if (gForce && id >= 0x50 && id <= 0x5B) {
             restartEffects();
             if (gOut) fprintf(gOut, "G %u frame=%llu\n", id, (unsigned long long)gFrame), fflush(gOut);
@@ -495,6 +505,11 @@ bool hook(u32 address) {
             fputc('\n', gPeekLog);
             fflush(gPeekLog);
         }
+    }
+    if (gRetraces && address == kRetraces) {
+        fputc('0' + (rd8(kRetracesByte) > 9 ? 9 : rd8(kRetracesByte)), gRetraces);
+        fflush(gRetraces); // (ares_ref is stopped at the route's end)
+        return false;
     }
     if (gForce && address == kOsGetCount) {
         u32 ra = (u32)cpu.ipu.r[31].u64;
@@ -569,6 +584,7 @@ void setHooks() {
         if (gHit) cpu.hostHooks.addresses.push_back(rt(kAccuracyRolled));
     }
     if (gForce) cpu.hostHooks.addresses.push_back(kGameConfirm);
+    if (gRetraces) cpu.hostHooks.addresses.push_back(kRetraces);
     if (gForce) cpu.hostHooks.addresses.push_back(kOsGetCount); // main code: also the COM's pre-battle reseeds
     if (gForce) cpu.hostHooks.addresses.push_back(kLcgSeed);    // main code: the mini-games' osGetTime() seeds
     for (auto& pk : gPeeks)
@@ -639,7 +655,8 @@ void init() {
         }
     }
     if (const char* h = getenv("ARES_REF_HIT")) gHit = *h && *h != '0';
-    if (!rng && gSync.empty() && !gPeekLog && gMoves[0].empty() && gMoves[1].empty() && !gHit) return;
+    if (const char* r = getenv("ARES_REF_RETRACES")) gRetraces = fopen(r, "w");
+    if (!rng && gSync.empty() && !gPeekLog && !gRetraces && gMoves[0].empty() && gMoves[1].empty() && !gHit) return;
     gForce = rng != nullptr;
     if (rng) gSeed = (u32)strtoul(rng, nullptr, 0);
     if (const char* out = getenv("ARES_REF_XCHECK")) gOut = fopen(out, "w");

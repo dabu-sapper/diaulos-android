@@ -202,6 +202,7 @@ unsigned int Port_XcheckOsGetCount(int fn, const char* name, unsigned int count)
 void Port_XcheckFragmentMapped(unsigned int id);                    // Memmap_SetFragmentMap: mini-game fragments
 void Port_XcheckApplyMoves(uint8_t* const teams[2]);               // before Battle_InitState copies the active rows
 void Port_XcheckGameConfirm(void); // func_87E07330: the select screen confirmed a game
+unsigned char Port_ReplayRetraces(unsigned char retraces); // func_80002014 under PORT_RETRACES (ares's lag)
 void Port_XcheckMoveStart(int side1);                               // func_841125F4(actor, 2): "<user> used <move>!"
 void Port_XcheckCommandStart(void);                                 // func_84134098(0): 1P's action is asked for
 unsigned int Port_XcheckAccuracyRoll(unsigned int roll);           // the hit check's accuracy roll (PORT_XCHECK_HIT)
