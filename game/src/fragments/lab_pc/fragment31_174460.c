@@ -10,10 +10,10 @@ void func_88203A58(u8*);
 
 
 
-extern s16 func_88A00248(void *, s32 *, u8 **, void *, s32, s8);
+extern s16 func_88A00248(void *pool, BoxGroup **groups, Box **boxes, BoxEntry58 **records, u8 n, u8 port);
 extern void _bcopy(void *, void *, s32);
 
-extern u8 (*D_88A01C38)[0x60];
+// PORT: D_88A01C38 is declared in fragment30_globals.h
 
 void func_882011E0(void *arg0) {
     u32 i;
@@ -21,17 +21,17 @@ void func_882011E0(void *arg0) {
     D_882345F0 = func_88A00248(arg0, &D_88A01C30, &D_88A01C34, &D_88A01C38, 3, D_88006868);
     _bcopy(D_88A01C40, D_882345F8, 30);
     _bzero(D_88234618, 6);
-    for (i = 0; i < ((u8 *)D_88A01C34)[0x15]; i++) {
-        if (func_80063754(D_88A01C38[i][9]) != 0) {
+    for (i = 0; i < D_88A01C34[0].count; i++) {
+        if (func_80063754(D_88A01C38[i].data[1]) != 0) {
             D_88234618[i] = 1;
         }
     }
 }
 s8 func_882012E4(void *arg0) {
-    u8 *state = *(u8 **)arg0;
-    void **entry = *(void ***)(state + 0x10);
+    Box *box = ((BoxEntry58 *)arg0)->box; // PORT: named pointers (record->box, box->entries)
+    BoxEntry58 **entry = box->entries;
     s32 index = 0;
-    u32 count = state[0x15];
+    u32 count = box->count;
     s32 result = -1;
     if (count != 0) {
 loop:
@@ -48,10 +48,10 @@ loop:
 }
 
 s8 func_88201330(void *arg0) {
-    u8 *state = *(u8 **)arg0;
-    void **entry = *(void ***)(state + 0xC);
+    BoxGroup *group = ((Box *)arg0)->group; // PORT: named pointers (box->group, group->boxes)
+    Box **entry = group->boxes;
     s32 index = 0;
-    u32 count = state[0x11];
+    u32 count = group->count2;
     s32 result = -1;
     if (count != 0) {
 loop:
@@ -68,10 +68,9 @@ loop:
 }
 
 
-extern unk_D_88234634 D_88234634[];
 
 void *func_8820137C(void *arg0) {
-    u8 type = ((u8 *)**(void ***)arg0)[8];
+    u8 type = ((BoxEntry58 *)arg0)->box->group->index; // PORT: named pointers
     s8 index;
 
     switch (type) {
@@ -84,14 +83,14 @@ void *func_8820137C(void *arg0) {
         default:
             return D_88234664;
     }
-    return D_88234634[type].entries + index * 118;
+    return (u8 *)D_88234630[type].entries + index * 118;
 }
 
 
 // 0x76-byte Lab PC storage entry
 
 
-void func_88201420(s32 arg0, s32 arg1) {
+void func_88201420(void *arg0, s32 arg1) { // PORT: arg0 is a record pointer (was s32)
     u8 *state;
     s32 value;
     s32 i;
@@ -99,8 +98,8 @@ void func_88201420(s32 arg0, s32 arg1) {
     void **list;
     u8 *dest;
 
-    state = *(u8 **)arg0;
-    if (arg1 != 0 && func_80063754(*(u8 *)(arg0 + 9)) != 0) {
+    state = (u8 *)((BoxEntry58 *)arg0)->box; // PORT: named pointer
+    if (arg1 != 0 && func_80063754(*((u8 *)arg0 + 9)) != 0) {
         func_88203A58(func_8820137C((void *)arg0));
     }
     state[0x15] = state[0x15] - 1;
@@ -111,16 +110,16 @@ void func_88201420(s32 arg0, s32 arg1) {
     // the latch load (diff 235); through list0 it rematerialises the address in
     // the preheader like the retail object.
     list0 = (u8 *)D_88234630;
-    if ((*(u8 **)state)[8] == 0) {
+    if (((Box *)state)->group->index == 0) { // PORT: named pointer
         // Keep this if/else on one line: splitting it changes IDO's scheduling of
         // the copy loop (diff 295).
-        if (value == -1) { dest = state[0x15] * 118 + (u8 *)D_88234634[0].entries; } else { i = value; dest = value * 118 + (u8 *)D_88234634[0].entries; for (; i < (list0[0] - 1); i++) { *(unk_88201420_rec *)dest = *((unk_88201420_rec *)dest + 1); dest += 118; } }
+        if (value == -1) { dest = state[0x15] * 118 + (u8 *)D_88234630[0].entries; } else { i = value; dest = value * 118 + (u8 *)D_88234630[0].entries; for (; i < (list0[0] - 1); i++) { *(unk_88201420_rec *)dest = *((unk_88201420_rec *)dest + 1); dest += 118; } }
         _bzero(dest, 0x76);
-        D_88234638 = 1;
+        D_88234630[0].changed = 1; // PORT: was D_88234638
     }
     if (value != -1) {
         i = value;
-        list = *(void ***)(state + 0x10);
+        list = (void **)((Box *)state)->entries; // PORT: named pointer
         list += value;
         for (; i < state[0x15]; i++) {
             list[0] = list[1];
@@ -130,7 +129,7 @@ void func_88201420(s32 arg0, s32 arg1) {
     }
 }
 
-void func_88201608(s32 arg0) {
+void func_88201608(void *arg0) {
     func_88201420(arg0, 1);
 }
 
@@ -148,8 +147,8 @@ void func_88201628(u8 *arg0, u8 *arg1)
         u8 types[2];  // [0] destination list type from arg1, [1] source list type from arg0; each is byte +8 of *(*arg).
     } ts;
     u8 *entry;
-    ts.types[1] = ((u8 *)*(void **)*(void **)arg0)[8];
-    ts.types[0] = ((u8 *)*(void **)*(void **)arg1)[8];
+    ts.types[1] = ((BoxEntry58 *)arg0)->box->group->index; // PORT: named pointers
+    ts.types[0] = ((BoxEntry58 *)arg1)->box->group->index;
     entry = func_8820137C(arg0);
     if (ts.types[0] == 2)
     {
@@ -174,7 +173,7 @@ void func_88201628(u8 *arg0, u8 *arg1)
     {
         ((u8 *)entry)[0x75] = arg0[9];
     }
-    func_88203BE4(entry, (u8 *)D_88234630 + ts.types[0] * 12, ts.slot);
+    func_88203BE4(entry, &D_88234630[ts.types[0]], ts.slot);
 }
 
 /* mkdraft:func_8820172C begin */
@@ -190,7 +189,7 @@ void func_8820172C(u8 *arg0, u8 **arg1, s8 arg2) {
     u8 *entry;
     s8 slot;
 
-    ts.types[1] = ((u8 *)*(void **)*(void **)arg0)[8];
+    ts.types[1] = ((BoxEntry58 *)arg0)->box->group->index; // PORT: named pointers
     ts.types[0] = ((u8 *)*arg1)[8];
     entry = func_8820137C(arg0);
     if (ts.types[0] == 2) {
@@ -206,7 +205,7 @@ void func_8820172C(u8 *arg0, u8 **arg1, s8 arg2) {
     if (entry == D_88234664) {
         entry[0x75] = arg0[9];
     }
-    func_88203BE4(entry, (u8 *)D_88234630 + ts.types[0] * 12, slot);
+    func_88203BE4(entry, &D_88234630[ts.types[0]], slot);
 }
 /* mkdraft:func_8820172C end */
 
@@ -234,13 +233,14 @@ void func_882017F8(u8 *arg0, u8 *arg1, s8 arg2) {
     s32 i;
 
     cur = arg0;
-    if ((((*(u8 **)*(void **)arg0)[8] == 2) && ((*(u8 **)arg1)[8] != 2)) ||
-        (((*(u8 **)*(void **)arg0)[8] != 2) && ((*(u8 **)arg1)[8] == 2))) {
+    // PORT: named pointers (record->box->group, box->group)
+    if (((((BoxEntry58 *)arg0)->box->group->index == 2) && (((Box *)arg1)->group->index != 2)) ||
+        ((((BoxEntry58 *)arg0)->box->group->index != 2) && (((Box *)arg1)->group->index == 2))) {
         if (((arg0[38] & 1) != 0) == 0) {
             arg0[36] = 70;
         }
     }
-    if (((*(u8 **)arg1))[8] == 0) {
+    if (((Box *)arg1)->group->index == 0) {
         i = ((LabPCStorageList *)D_88234630)->capacity - 1;
         p = (unk_88201420_rec *)((LabPCStorageList *)D_88234630)->entries + i;
         for (; i > arg2; i--) {
@@ -255,7 +255,7 @@ void func_882017F8(u8 *arg0, u8 *arg1, s8 arg2) {
     }
     arg1[0x15] = arg1[0x15] + 1;
     *(s32 *)(arg1 + 0xC) = 1;
-    list = *(void ***)(arg1 + 0x10);
+    list = (void **)((Box *)arg1)->entries; // PORT: named pointer
     list += arg2;
     for (; arg2 < arg1[0x15]; arg2++, list++) {
         if (arg2 != arg1[0x15] - 1) {
@@ -267,8 +267,8 @@ void func_882017F8(u8 *arg0, u8 *arg1, s8 arg2) {
         }
         ((u8 *)*list)[4] = arg2;
     }
-    func_88201420((s32)arg0, 0);
-    *(void **)arg0 = arg1;
+    func_88201420(arg0, 0);
+    ((BoxEntry58 *)arg0)->box = (Box *)arg1; // PORT: named pointer
 }
 
 extern void * func_8820137C(void *arg0);
@@ -279,16 +279,16 @@ void func_88201A74(u8 *a, u8 *b) {
     u8 slotB;
     void *first;
 
-    listA = *(u8 ***)a;
-    listB = *(u8 ***)b;
-    slotA = (*listA)[8];
-    slotB = (*listB)[8];
+    listA = (u8 **)((BoxEntry58 *)a)->box; // PORT: named pointers (record->box->group->index)
+    listB = (u8 **)((BoxEntry58 *)b)->box;
+    slotA = ((Box *)listA)->group->index;
+    slotB = ((Box *)listB)->group->index;
 
     if (func_80063754(a[9]) && func_80063754(b[9])) {
         first = func_8820137C(a);
         func_88200320(first, func_8820137C(b));
-        *(s32 *)((u8 *)D_88234630 + slotB * 12 + 8) = 1;
-        *(s32 *)((u8 *)D_88234630 + slotA * 12 + 8) = 1;
+        D_88234630[slotB].changed = 1;
+        D_88234630[slotA].changed = 1;
     } else if (func_80063754(a[9])) {
         func_88201628(a, b);
     } else if (func_80063754(b[9])) {
@@ -305,10 +305,10 @@ void func_88201B74(void *arg0, void *arg1) {
     u8 slotA;
     u8 slotB;
 
-    listA = *(u8 ***)arg0;
-    listB = *(u8 ***)arg1;
-    slotA = (*listA)[8];
-    slotB = (*listB)[8];
+    listA = (u8 **)((BoxEntry58 *)arg0)->box; // PORT: named pointers (record->box->group->index)
+    listB = (u8 **)((BoxEntry58 *)arg1)->box;
+    slotA = ((Box *)listA)->group->index;
+    slotB = ((Box *)listB)->group->index;
 
     if (func_80063754(((u8 *)arg0)[9]) && func_80063754(((u8 *)arg1)[9])) {
         if (slotA == 2 && slotB == 2) {
@@ -316,8 +316,8 @@ void func_88201B74(void *arg0, void *arg1) {
         }
         func_88200320(func_8820137C(arg0), func_8820137C(arg1));
 
-        *(s32 *)((u8 *)D_88234630 + (u32)slotB * 12 + 8) = 1; // FAKE: the (u32) cast; diff score 689 without it.
-        *(s32 *)((u8 *)D_88234630 + (u32)slotA * 12 + 8) = 1; // FAKE: the (u32) cast; diff score 689 without it.
+        D_88234630[slotB].changed = 1; // PORT: was a (u32)slotB * 12 + 8 byte offset
+        D_88234630[slotA].changed = 1; // PORT: was a (u32)slotA * 12 + 8 byte offset
         if ((slotA == 2 && slotB == 0) || (slotA == 0 && slotB == 2)) {
             func_882002F8((u8 *)arg0 + 0x27, (u8 *)arg1 + 0x27);
         }
@@ -332,15 +332,15 @@ void func_88201B74(void *arg0, void *arg1) {
 void func_88201CF4(u8 *arg0, u8 *arg1) {
     u8 *owner_a;
     u8 *owner_b;
-    u32 *entry_a;
-    u32 *entry_b;
+    void **entry_a;
+    void **entry_b;
     s8 index;
     void *owner;
 
-    owner_a = *(u8 **)arg0;
-    owner_b = *(u8 **)arg1;
-    if (((*(u8 **)owner_a)[8] == 2 && (*(u8 **)owner_b)[8] != 2) ||
-        ((*(u8 **)owner_a)[8] != 2 && (*(u8 **)owner_b)[8] == 2)) {
+    owner_a = (u8 *)((BoxEntry58 *)arg0)->box; // PORT: named pointers
+    owner_b = (u8 *)((BoxEntry58 *)arg1)->box;
+    if ((((Box *)owner_a)->group->index == 2 && ((Box *)owner_b)->group->index != 2) ||
+        (((Box *)owner_a)->group->index != 2 && ((Box *)owner_b)->group->index == 2)) {
         if (((arg0[38] & 1) != 0) == 0) {
             arg0[36] = 70;
         }
@@ -350,16 +350,14 @@ void func_88201CF4(u8 *arg0, u8 *arg1) {
     }
     *(s32 *)(owner_a + 12) = *(s32 *)(owner_b + 12) = 1;
     func_88201B74(arg0, arg1);
-    entry_a = *(u32 **)(owner_a + 16);
-    entry_a += func_882012E4(arg0);
-    entry_b = *(u32 **)(owner_b + 16);
-    entry_b += func_882012E4(arg1);
+    entry_a = (void **)(((Box *)owner_a)->entries + func_882012E4(arg0)); // PORT: named pointers, pointer-sized slots
+    entry_b = (void **)(((Box *)owner_b)->entries + func_882012E4(arg1));
     index = *(s8 *)(arg0 + 4);
     arg0[4] = *(s8 *)(arg1 + 4);
     arg1[4] = index;
-    owner = *(void **)arg0;
-    *(void **)arg0 = *(void **)arg1;
-    *(void **)arg1 = owner;
+    owner = ((BoxEntry58 *)arg0)->box; // PORT: named pointers
+    ((BoxEntry58 *)arg0)->box = ((BoxEntry58 *)arg1)->box;
+    ((BoxEntry58 *)arg1)->box = owner;
     func_8820030C(entry_a, entry_b);
 }
 
@@ -371,45 +369,35 @@ void func_88201E28(void *arg0, void *arg1) {
     void *var_t1;
 
     *(s32 *)((u8 *)arg0 + 12) = *(s32 *)((u8 *)arg1 + 12) = 1;
-    var_v1 = *(void ***)((u8 *)*(void **)arg0 + 12);
+    var_v1 = (void **)((Box *)arg0)->group->boxes; // PORT: named pointers
     var_v1 += func_88201330(arg0);
-    var_a3 = *(void ***)((u8 *)*(void **)arg1 + 12);
+    var_a3 = (void **)((Box *)arg1)->group->boxes;
     var_a3 += func_88201330(arg1);
     var_a0 = ((u8 *)arg0)[4];
     ((u8 *)arg0)[4] = ((u8 *)arg1)[4];
     ((u8 *)arg1)[4] = var_a0;
-    var_t0 = *(void **)arg0;
-    *(void **)arg0 = *(void **)arg1;
-    *(void **)arg1 = var_t0;
+    var_t0 = ((Box *)arg0)->group; // PORT: named pointers
+    ((Box *)arg0)->group = ((Box *)arg1)->group;
+    ((Box *)arg1)->group = var_t0;
     var_t1 = *var_v1;
     *var_v1 = *var_a3;
     *var_a3 = var_t1;
 }
 
 void *func_88201ED0(u8 arg0, u8 arg1) {
-    void **entries = ((EntryRow_88201ED0 *)D_88A01C30)[arg0].entries;
+    void **entries = (void **)D_88A01C30[arg0].boxes; // PORT: named pointer (group->boxes)
     return entries[arg1];
 }
 
 s32 func_88201F0C(void) {
-    struct S {
-        u8 pad[0x10];
-        void **entries;
-        u8 unk_14;
-        u8 count;
-    };
-    struct R {
-        u8 pad[0x26];
-        u8 flags;
-    };
-    struct R **entry = ((struct S *)D_88A01C34)->entries;
+    BoxEntry58 **entry = D_88A01C34[0].entries; // PORT: typed party box (was a local struct with a 4-byte pointer slot)
     u32 i;
 
-    if (((struct S *)D_88A01C34)->count == 0) {
+    if (D_88A01C34[0].count == 0) {
         return 1;
     }
-    for (i = 0; i < ((struct S *)D_88A01C34)->count; i++, entry++) {
-        if (!((*entry)->flags & 1) && *(u16 *)((u8 *)*entry + 0x2E) != 0) {
+    for (i = 0; i < D_88A01C34[0].count; i++, entry++) {
+        if (!(((u8 *)*entry)[0x26] & 1) && *(u16 *)((u8 *)*entry + 0x2E) != 0) {
             return 0;
         }
     }

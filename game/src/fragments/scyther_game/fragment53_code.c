@@ -82,7 +82,7 @@ void func_86500354(s32 arg0, void *arg1)
     vtx = (Vtx *) Gfx_AllocDisplayList(0xE0);
     for (i = 0; i < 14; i++)
     {
-      vtx[i] = (&D_8650BFC0)[i];
+      vtx[i] = D_8650BFC0[i];
     }
 
     if (!(F53_NODE_INDEX(arg1) & 1))
@@ -178,10 +178,10 @@ void func_86500D5C(s32 arg0, void *arg1) {
     if (arg0 == 5) {
         vtx = (Vtx *)Gfx_AllocDisplayList(0x40);
         if (D_8650DB80[F53_NODE_INDEX(arg1)].unk_024.y > 200.0f) {
-            vtx[0] = D_8650BFC0;
-            vtx[1] = D_8650BFD0;
-            vtx[2] = D_8650BFE0;
-            vtx[3] = D_8650BFF0;
+            vtx[0] = D_8650BFC0[0];
+            vtx[1] = D_8650BFC0[1];
+            vtx[2] = D_8650BFC0[2];
+            vtx[3] = D_8650BFC0[3];
             zero_index = 0;
             vtx[zero_index].v.ob[zero_index] = (s16)(vtx[zero_index].v.ob[zero_index] - D_8650DB80[F53_NODE_INDEX(arg1)].unk_024.y);
             vtx[3].v.ob[zero_index] = (s16)(vtx[3].v.ob[zero_index] - D_8650DB80[F53_NODE_INDEX(arg1)].unk_024.y);

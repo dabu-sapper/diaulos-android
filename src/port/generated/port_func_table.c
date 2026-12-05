@@ -10787,6 +10787,107 @@ extern void port_fn_10776() __asm__(PORT_ASM_NAME("MysteryGift_SelectReward_frag
 extern void port_fn_10777() __asm__(PORT_ASM_NAME("MysteryGift_BuildTeam_fragment88"));
 extern void port_fn_10778() __asm__(PORT_ASM_NAME("func_81C00740"));
 extern void port_fn_10779() __asm__(PORT_ASM_NAME("func_81C007A4"));
+extern void port_fn_10780() __asm__(PORT_ASM_NAME("func_81500020"));
+extern void port_fn_10781() __asm__(PORT_ASM_NAME("func_81500078"));
+extern void port_fn_10782() __asm__(PORT_ASM_NAME("func_815000DC"));
+extern void port_fn_10783() __asm__(PORT_ASM_NAME("func_8150019C"));
+extern void port_fn_10784() __asm__(PORT_ASM_NAME("func_815001E4"));
+extern void port_fn_10785() __asm__(PORT_ASM_NAME("func_815002BC"));
+extern void port_fn_10786() __asm__(PORT_ASM_NAME("func_81500358"));
+extern void port_fn_10787() __asm__(PORT_ASM_NAME("func_815003EC"));
+extern void port_fn_10788() __asm__(PORT_ASM_NAME("func_815004B8"));
+extern void port_fn_10789() __asm__(PORT_ASM_NAME("func_815005D8"));
+extern void port_fn_10790() __asm__(PORT_ASM_NAME("func_815006BC"));
+extern void port_fn_10791() __asm__(PORT_ASM_NAME("func_815008D8"));
+extern void port_fn_10792() __asm__(PORT_ASM_NAME("func_815009E0"));
+extern void port_fn_10793() __asm__(PORT_ASM_NAME("func_81500B4C"));
+extern void port_fn_10794() __asm__(PORT_ASM_NAME("func_81500DD8"));
+extern void port_fn_10795() __asm__(PORT_ASM_NAME("func_81500E44"));
+extern void port_fn_10796() __asm__(PORT_ASM_NAME("func_81500F7C"));
+extern void port_fn_10797() __asm__(PORT_ASM_NAME("func_815012FC"));
+extern void port_fn_10798() __asm__(PORT_ASM_NAME("func_81501C50"));
+extern void port_fn_10799() __asm__(PORT_ASM_NAME("func_81501C6C"));
+extern void port_fn_10800() __asm__(PORT_ASM_NAME("func_81501C88"));
+extern void port_fn_10801() __asm__(PORT_ASM_NAME("func_81501CD0"));
+extern void port_fn_10802() __asm__(PORT_ASM_NAME("func_81501CDC"));
+extern void port_fn_10803() __asm__(PORT_ASM_NAME("func_81501DCC"));
+extern void port_fn_10804() __asm__(PORT_ASM_NAME("func_815024B0"));
+extern void port_fn_10805() __asm__(PORT_ASM_NAME("func_815024B8"));
+extern void port_fn_10806() __asm__(PORT_ASM_NAME("func_81502698"));
+extern void port_fn_10807() __asm__(PORT_ASM_NAME("func_81502BB4"));
+extern void port_fn_10808() __asm__(PORT_ASM_NAME("func_81502BBC"));
+extern void port_fn_10809() __asm__(PORT_ASM_NAME("func_81502CC0"));
+extern void port_fn_10810() __asm__(PORT_ASM_NAME("func_81502E1C"));
+extern void port_fn_10811() __asm__(PORT_ASM_NAME("func_81502FBC"));
+extern void port_fn_10812() __asm__(PORT_ASM_NAME("func_8150327C"));
+extern void port_fn_10813() __asm__(PORT_ASM_NAME("func_815034AC"));
+extern void port_fn_10814() __asm__(PORT_ASM_NAME("func_815039B4"));
+extern void port_fn_10815() __asm__(PORT_ASM_NAME("func_81503AD8"));
+extern void port_fn_10816() __asm__(PORT_ASM_NAME("func_81503C28"));
+extern void port_fn_10817() __asm__(PORT_ASM_NAME("func_81503E60"));
+extern void port_fn_10818() __asm__(PORT_ASM_NAME("func_81503EA8"));
+extern void port_fn_10819() __asm__(PORT_ASM_NAME("func_81503F50"));
+extern void port_fn_10820() __asm__(PORT_ASM_NAME("func_81503F90"));
+extern void port_fn_10821() __asm__(PORT_ASM_NAME("func_815048A0"));
+extern void port_fn_10822() __asm__(PORT_ASM_NAME("func_815049AC"));
+extern void port_fn_10823() __asm__(PORT_ASM_NAME("func_8150555C"));
+extern void port_fn_10824() __asm__(PORT_ASM_NAME("func_81506360"));
+extern void port_fn_10825() __asm__(PORT_ASM_NAME("func_81506444"));
+extern void port_fn_10826() __asm__(PORT_ASM_NAME("func_815064D8"));
+extern void port_fn_10827() __asm__(PORT_ASM_NAME("func_8150665C"));
+extern void port_fn_10828() __asm__(PORT_ASM_NAME("func_815067C4"));
+extern void port_fn_10829() __asm__(PORT_ASM_NAME("func_815067CC"));
+extern void port_fn_10830() __asm__(PORT_ASM_NAME("func_81506894"));
+extern void port_fn_10831() __asm__(PORT_ASM_NAME("func_8150690C"));
+extern void port_fn_10832() __asm__(PORT_ASM_NAME("func_81506968"));
+extern void port_fn_10833() __asm__(PORT_ASM_NAME("func_81506D9C"));
+extern void port_fn_10834() __asm__(PORT_ASM_NAME("func_815090B8"));
+extern void port_fn_10835() __asm__(PORT_ASM_NAME("func_815091B0"));
+extern void port_fn_10836() __asm__(PORT_ASM_NAME("func_815092BC"));
+extern void port_fn_10837() __asm__(PORT_ASM_NAME("func_81509328"));
+extern void port_fn_10838() __asm__(PORT_ASM_NAME("func_81509368"));
+extern void port_fn_10839() __asm__(PORT_ASM_NAME("func_815093B0"));
+extern void port_fn_10840() __asm__(PORT_ASM_NAME("func_815093F8"));
+extern void port_fn_10841() __asm__(PORT_ASM_NAME("func_81509440"));
+extern void port_fn_10842() __asm__(PORT_ASM_NAME("func_81509674"));
+extern void port_fn_10843() __asm__(PORT_ASM_NAME("func_815097B0"));
+extern void port_fn_10844() __asm__(PORT_ASM_NAME("func_81509810"));
+extern void port_fn_10845() __asm__(PORT_ASM_NAME("func_815099E0"));
+extern void port_fn_10846() __asm__(PORT_ASM_NAME("func_81509FB4"));
+extern void port_fn_10847() __asm__(PORT_ASM_NAME("func_8150D444"));
+extern void port_fn_10848() __asm__(PORT_ASM_NAME("func_8150DC20"));
+extern void port_fn_10849() __asm__(PORT_ASM_NAME("func_8150DCA0"));
+extern void port_fn_10850() __asm__(PORT_ASM_NAME("func_8150DCF8"));
+extern void port_fn_10851() __asm__(PORT_ASM_NAME("func_8150DD20"));
+extern void port_fn_10852() __asm__(PORT_ASM_NAME("func_8150DFA0"));
+extern void port_fn_10853() __asm__(PORT_ASM_NAME("func_8150E020"));
+extern void port_fn_10854() __asm__(PORT_ASM_NAME("func_8150E028"));
+extern void port_fn_10855() __asm__(PORT_ASM_NAME("func_8150E038"));
+extern void port_fn_10856() __asm__(PORT_ASM_NAME("func_8150E044"));
+extern void port_fn_10857() __asm__(PORT_ASM_NAME("func_8150E04C"));
+extern void port_fn_10858() __asm__(PORT_ASM_NAME("func_8150E0A0"));
+extern void port_fn_10859() __asm__(PORT_ASM_NAME("func_8150E0B4"));
+extern void port_fn_10860() __asm__(PORT_ASM_NAME("func_8150E190"));
+extern void port_fn_10861() __asm__(PORT_ASM_NAME("func_8150E2BC"));
+extern void port_fn_10862() __asm__(PORT_ASM_NAME("func_8150E38C"));
+extern void port_fn_10863() __asm__(PORT_ASM_NAME("func_8150E394"));
+extern void port_fn_10864() __asm__(PORT_ASM_NAME("func_8150E470"));
+extern void port_fn_10865() __asm__(PORT_ASM_NAME("func_8150E75C"));
+extern void port_fn_10866() __asm__(PORT_ASM_NAME("func_8150E958"));
+extern void port_fn_10867() __asm__(PORT_ASM_NAME("func_8150EAEC"));
+extern void port_fn_10868() __asm__(PORT_ASM_NAME("func_8150EAF4"));
+extern void port_fn_10869() __asm__(PORT_ASM_NAME("func_8150ED68"));
+extern void port_fn_10870() __asm__(PORT_ASM_NAME("func_8150F55C"));
+extern void port_fn_10871() __asm__(PORT_ASM_NAME("func_8150F93C"));
+extern void port_fn_10872() __asm__(PORT_ASM_NAME("func_8150FAB0"));
+extern void port_fn_10873() __asm__(PORT_ASM_NAME("func_8150FB5C"));
+extern void port_fn_10874() __asm__(PORT_ASM_NAME("func_8150FC18"));
+extern void port_fn_10875() __asm__(PORT_ASM_NAME("func_8150FD60"));
+extern void port_fn_10876() __asm__(PORT_ASM_NAME("func_8150FD68"));
+extern void port_fn_10877() __asm__(PORT_ASM_NAME("func_8150FE44"));
+extern void port_fn_10878() __asm__(PORT_ASM_NAME("func_81510128"));
+extern void port_fn_10879() __asm__(PORT_ASM_NAME("func_81510134"));
+extern void port_fn_10880() __asm__(PORT_ASM_NAME("func_81510140"));
 
 struct PortFuncEntry { unsigned rom; unsigned addr; void* fn; };
 const struct PortFuncEntry gPortFuncTable[] = {
@@ -21570,5 +21671,106 @@ const struct PortFuncEntry gPortFuncTable[] = {
     { 0x436C20, 0x81C00584, (void*)port_fn_10777 },
     { 0x436C20, 0x81C00740, (void*)port_fn_10778 },
     { 0x436C20, 0x81C007A4, (void*)port_fn_10779 },
+    { 0x15877A0, 0x81500020, (void*)port_fn_10780 },
+    { 0x15877A0, 0x81500078, (void*)port_fn_10781 },
+    { 0x15877A0, 0x815000DC, (void*)port_fn_10782 },
+    { 0x15877A0, 0x8150019C, (void*)port_fn_10783 },
+    { 0x15877A0, 0x815001E4, (void*)port_fn_10784 },
+    { 0x15877A0, 0x815002BC, (void*)port_fn_10785 },
+    { 0x15877A0, 0x81500358, (void*)port_fn_10786 },
+    { 0x15877A0, 0x815003EC, (void*)port_fn_10787 },
+    { 0x15877A0, 0x815004B8, (void*)port_fn_10788 },
+    { 0x15877A0, 0x815005D8, (void*)port_fn_10789 },
+    { 0x15877A0, 0x815006BC, (void*)port_fn_10790 },
+    { 0x15877A0, 0x815008D8, (void*)port_fn_10791 },
+    { 0x15877A0, 0x815009E0, (void*)port_fn_10792 },
+    { 0x15877A0, 0x81500B4C, (void*)port_fn_10793 },
+    { 0x15877A0, 0x81500DD8, (void*)port_fn_10794 },
+    { 0x15877A0, 0x81500E44, (void*)port_fn_10795 },
+    { 0x15877A0, 0x81500F7C, (void*)port_fn_10796 },
+    { 0x15877A0, 0x815012FC, (void*)port_fn_10797 },
+    { 0x15877A0, 0x81501C50, (void*)port_fn_10798 },
+    { 0x15877A0, 0x81501C6C, (void*)port_fn_10799 },
+    { 0x15877A0, 0x81501C88, (void*)port_fn_10800 },
+    { 0x15877A0, 0x81501CD0, (void*)port_fn_10801 },
+    { 0x15877A0, 0x81501CDC, (void*)port_fn_10802 },
+    { 0x15877A0, 0x81501DCC, (void*)port_fn_10803 },
+    { 0x15877A0, 0x815024B0, (void*)port_fn_10804 },
+    { 0x15877A0, 0x815024B8, (void*)port_fn_10805 },
+    { 0x15877A0, 0x81502698, (void*)port_fn_10806 },
+    { 0x15877A0, 0x81502BB4, (void*)port_fn_10807 },
+    { 0x15877A0, 0x81502BBC, (void*)port_fn_10808 },
+    { 0x15877A0, 0x81502CC0, (void*)port_fn_10809 },
+    { 0x15877A0, 0x81502E1C, (void*)port_fn_10810 },
+    { 0x15877A0, 0x81502FBC, (void*)port_fn_10811 },
+    { 0x15877A0, 0x8150327C, (void*)port_fn_10812 },
+    { 0x15877A0, 0x815034AC, (void*)port_fn_10813 },
+    { 0x15877A0, 0x815039B4, (void*)port_fn_10814 },
+    { 0x15877A0, 0x81503AD8, (void*)port_fn_10815 },
+    { 0x15877A0, 0x81503C28, (void*)port_fn_10816 },
+    { 0x15877A0, 0x81503E60, (void*)port_fn_10817 },
+    { 0x15877A0, 0x81503EA8, (void*)port_fn_10818 },
+    { 0x15877A0, 0x81503F50, (void*)port_fn_10819 },
+    { 0x15877A0, 0x81503F90, (void*)port_fn_10820 },
+    { 0x15877A0, 0x815048A0, (void*)port_fn_10821 },
+    { 0x15877A0, 0x815049AC, (void*)port_fn_10822 },
+    { 0x15877A0, 0x8150555C, (void*)port_fn_10823 },
+    { 0x15877A0, 0x81506360, (void*)port_fn_10824 },
+    { 0x15877A0, 0x81506444, (void*)port_fn_10825 },
+    { 0x15877A0, 0x815064D8, (void*)port_fn_10826 },
+    { 0x15877A0, 0x8150665C, (void*)port_fn_10827 },
+    { 0x15877A0, 0x815067C4, (void*)port_fn_10828 },
+    { 0x15877A0, 0x815067CC, (void*)port_fn_10829 },
+    { 0x15877A0, 0x81506894, (void*)port_fn_10830 },
+    { 0x15877A0, 0x8150690C, (void*)port_fn_10831 },
+    { 0x15877A0, 0x81506968, (void*)port_fn_10832 },
+    { 0x15877A0, 0x81506D9C, (void*)port_fn_10833 },
+    { 0x15877A0, 0x815090B8, (void*)port_fn_10834 },
+    { 0x15877A0, 0x815091B0, (void*)port_fn_10835 },
+    { 0x15877A0, 0x815092BC, (void*)port_fn_10836 },
+    { 0x15877A0, 0x81509328, (void*)port_fn_10837 },
+    { 0x15877A0, 0x81509368, (void*)port_fn_10838 },
+    { 0x15877A0, 0x815093B0, (void*)port_fn_10839 },
+    { 0x15877A0, 0x815093F8, (void*)port_fn_10840 },
+    { 0x15877A0, 0x81509440, (void*)port_fn_10841 },
+    { 0x15877A0, 0x81509674, (void*)port_fn_10842 },
+    { 0x15877A0, 0x815097B0, (void*)port_fn_10843 },
+    { 0x15877A0, 0x81509810, (void*)port_fn_10844 },
+    { 0x15877A0, 0x815099E0, (void*)port_fn_10845 },
+    { 0x15877A0, 0x81509FB4, (void*)port_fn_10846 },
+    { 0x15877A0, 0x8150D444, (void*)port_fn_10847 },
+    { 0x15877A0, 0x8150DC20, (void*)port_fn_10848 },
+    { 0x15877A0, 0x8150DCA0, (void*)port_fn_10849 },
+    { 0x15877A0, 0x8150DCF8, (void*)port_fn_10850 },
+    { 0x15877A0, 0x8150DD20, (void*)port_fn_10851 },
+    { 0x15877A0, 0x8150DFA0, (void*)port_fn_10852 },
+    { 0x15877A0, 0x8150E020, (void*)port_fn_10853 },
+    { 0x15877A0, 0x8150E028, (void*)port_fn_10854 },
+    { 0x15877A0, 0x8150E038, (void*)port_fn_10855 },
+    { 0x15877A0, 0x8150E044, (void*)port_fn_10856 },
+    { 0x15877A0, 0x8150E04C, (void*)port_fn_10857 },
+    { 0x15877A0, 0x8150E0A0, (void*)port_fn_10858 },
+    { 0x15877A0, 0x8150E0B4, (void*)port_fn_10859 },
+    { 0x15877A0, 0x8150E190, (void*)port_fn_10860 },
+    { 0x15877A0, 0x8150E2BC, (void*)port_fn_10861 },
+    { 0x15877A0, 0x8150E38C, (void*)port_fn_10862 },
+    { 0x15877A0, 0x8150E394, (void*)port_fn_10863 },
+    { 0x15877A0, 0x8150E470, (void*)port_fn_10864 },
+    { 0x15877A0, 0x8150E75C, (void*)port_fn_10865 },
+    { 0x15877A0, 0x8150E958, (void*)port_fn_10866 },
+    { 0x15877A0, 0x8150EAEC, (void*)port_fn_10867 },
+    { 0x15877A0, 0x8150EAF4, (void*)port_fn_10868 },
+    { 0x15877A0, 0x8150ED68, (void*)port_fn_10869 },
+    { 0x15877A0, 0x8150F55C, (void*)port_fn_10870 },
+    { 0x15877A0, 0x8150F93C, (void*)port_fn_10871 },
+    { 0x15877A0, 0x8150FAB0, (void*)port_fn_10872 },
+    { 0x15877A0, 0x8150FB5C, (void*)port_fn_10873 },
+    { 0x15877A0, 0x8150FC18, (void*)port_fn_10874 },
+    { 0x15877A0, 0x8150FD60, (void*)port_fn_10875 },
+    { 0x15877A0, 0x8150FD68, (void*)port_fn_10876 },
+    { 0x15877A0, 0x8150FE44, (void*)port_fn_10877 },
+    { 0x15877A0, 0x81510128, (void*)port_fn_10878 },
+    { 0x15877A0, 0x81510134, (void*)port_fn_10879 },
+    { 0x15877A0, 0x81510140, (void*)port_fn_10880 },
 };
-const unsigned gPortFuncTableCount = 10780;
+const unsigned gPortFuncTableCount = 10881;

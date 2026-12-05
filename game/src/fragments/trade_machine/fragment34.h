@@ -21,13 +21,42 @@ typedef struct unk_func_885011EC {
     s32 unk_34;
 } unk_func_885011EC;
 
-typedef struct unk_D_8850D6D0 {
-    void* unk_00;
-    unk_func_885011EC* unk_04;
-    u8 unk_08;
-    u8 unk_09[91];
-    s32 unk_64;
-} unk_D_8850D6D0;
+/* D_8850D6D0: one side's state of the trade machine, allocated by func_88503830 (Util_Malloc(0xA4) on the N64) for
+ * Game Pak side `side`. PORT: host layout; the N64 offsets are noted because the decomp reads them by byte offset.
+ * The N64 kept pointers 4 bytes apart (0x14/0x18, 0x1C..0x28), which overlap on the host. */
+typedef struct Fragment34State {
+    /* 0x00 */ LabWindowNode *window0;      // func_88004804 slot at (side * 273 + 51, 32), no callbacks
+    /* 0x04 */ LabWindowNode *window1;      // func_88004804 slot at (51, 73), callbacks func_88501570 etc.
+    /* 0x08 */ u8 window0Timer;             // both count down from 2; at 0 the window's frame is shown
+    /* 0x09 */ u8 window1Timer;
+    /* 0x0A */ u8 side;                     // which Game Pak (0/1); selects the 0xA960 block of D_8850D6D8
+    /* 0x0C */ s16 cursorX;                 // 0..5
+    /* 0x0E */ s16 cursorY;                 // 0..4
+    /* 0x10 */ u8 bufferShown;              // which of decoded[] is drawn
+    /* 0x11 */ u8 bufferNext;               // which of decoded[] func_88500D60 fills next
+    /* 0x14 */ u8 *decoded[2];              // capacity * 0xC80 bytes each, from the main pool
+    /* 0x1C */ s16 *texture1C;              // func_8004C990(154, 0); [0], [1] = width, height
+    /* 0x20 */ s16 *texture20;              // func_8004C990(241, 0)
+    /* 0x24 */ s16 *texture24;              // func_8004C990(243, 0)
+    /* 0x28 */ s16 *texture28;              // func_8004C990(252, 0)
+    /* 0x2C */ u8 capacity;                 // GbSave_GetRecordCapacity(33)
+    /* 0x2D */ u8 unk_2D;                   // 9 or 14 (func_8003514C)
+    /* 0x2E */ u8 rowCount;                 // rows read after row 0
+    /* 0x2F */ u8 listCount;                // non-empty rows listed in list[]
+    /* 0x30 */ s8 listSelected;             // driven by listScroll
+    /* 0x31 */ u8 list[15];                 // list[0] = 0, then the row index of each non-empty row
+    /* 0x40 */ Fragment29Node listScroll;   // N64 0x20 bytes: mode at 0x44, phase at 0x56
+    /* 0x60 */ s32 unk_60;
+    /* 0x64 */ s32 unk_64;
+    /* 0x68 */ Fragment29Envelope envelope68;
+    /* 0x74 */ Fragment29Envelope envelope74;
+    /* 0x80 */ s32 unk_80;
+    /* 0x84 */ s32 unk_84;
+    /* 0x88 */ s32 dialogCancel;            // the cancel result of LabPC_OpenMessageDialog (func_88501274)
+    /* 0x8C */ s16 layout[12];              // x positions and widths, two sets by func_8003514C; N64 0x8C..0xA2
+} Fragment34State;
+#define F34_LAYOUT(o) (D_8850D6D0->layout[((o) - 0x8C) / 2]) // PORT: N64 offset 0x8C..0xA2 -> layout[]
+extern Fragment34State *D_8850D6D0;
 
 typedef struct {
     u32 pad00[7];
@@ -62,10 +91,14 @@ typedef struct { u8 pad00[0x30]; s8 cur; s8 sel[2]; } Fragment34SelView;
 typedef struct { u8 pad00[0x2C]; u8 curRecord; } Fragment34RecordView;
 
 
+/* D_885229B0: the trade machine's four slot records (0x194 bytes each on the N64; D_88523000 follows them). The
+ * model object sits at 0x28. PORT: host layout: the model is the host struct (its N64 size was 0x168), so the record
+ * is larger than 0x194 and the slots are walked by element, not by byte stride. */
 typedef struct {
-    /* 0x000 */ u8 unk_000[4];
+    /* 0x000 */ s32 unk_000;
     /* 0x004 */ s16 unk_004;
-    /* 0x006 */ u8 unk_006[6];
+    /* 0x006 */ u8 unk_006[2];
+    /* 0x008 */ s32 unk_008;            // readiness (func_88504828): 0 ready, 1..4 a reason (message 0x34/9..0xC)
     /* 0x00C */ s16 unk_00C;
     /* 0x00E */ s16 unk_00E;
     /* 0x010 */ s16 unk_010;
@@ -77,11 +110,14 @@ typedef struct {
     /* 0x01C */ f32 unk_01C;
     /* 0x020 */ f32 unk_020;
     /* 0x024 */ f32 unk_024;
-    /* 0x028 */ u8 unk_028[0x194 - 0x28];
+    /* 0x028 */ S1_unk_D_86002F58_004_000 model;
+    /* 0x190 */ s16 unk_190;
 } unk_D_885229B0;
 
+/* D_88523010. N64: windows at 0x00..0x14, mode 0x18, selection 0x1C, timer 0x1E, transition 0x20, values 0x24..0x2C.
+ * PORT: host layout; byte offsets in the decomp map to these fields. */
 typedef struct F34ConfirmMenu {
-    void *windows[6];
+    LabWindowNode *windows[6];
     s32 mode;
     s8 selection;
     s16 timer;
@@ -127,6 +163,7 @@ typedef struct {
     s16 w;
     s16 h;
 } unk_D_88523148;
+extern unk_D_88523148 D_88523148;
 
 /* Function prototypes */
 void func_88500020(void);
@@ -237,7 +274,7 @@ void func_8850C514(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5);
 s32 func_8850CED8(s32 arg0);
 
 
-extern unk_D_885229B0 D_885229B0[];
+extern unk_D_885229B0 D_885229B0[4]; // PORT: C-owned (fragment34_port_globals.c); lifted as one record
 extern F34ConfirmMenu *D_88523010;
 
 /* Four 20-byte player-info records filled by func_88504704; byte offsets are used
@@ -247,16 +284,21 @@ extern u8 D_8850D678[];
 /* Trade menu state word plus the two result words; scalar users read/write .state. */
 extern MenuResult D_88523018;
 
-/* Accessed through D_885229A0 in fragment trade_machine; fields are the offsets those accesses use, size from its allocation. */
-typedef struct unk_D_885229A0 {
-    /* 0x00 */ void *unk_00;
-    /* 0x04 */ void *unk_04;
-    /* 0x08 */ void *unk_08;
-    /* 0x0C */ void *unk_0C;
-    /* 0x10 */ char unk_10[0xC];
-    /* 0x1C */ s32 unk_1C;
-    /* 0x20 */ char unk_20[0x4];
-} unk_D_885229A0;
+/* The trade machine menu state at D_885229A0 (0x24 bytes on the N64: four window slot pointers, the blink envelope at
+ * 0x10, a flag at 0x1C and a word at 0x20).
+ * PORT: the scalars stay at their N64 offsets in n64[]; the four window pointers go at the end. */
+typedef struct TradeMenuState {
+    u8 n64[0x24];
+    LabWindowNode *windows[4]; // N64 0x00..0x0C: D_8800ED50 slots
+} TradeMenuState;
+#define TRADE_MENU ((TradeMenuState *)D_885229A0)
 extern u8 *D_885229A0; // PORT: untyped (was unk_D_885229A0 *): the block is allocated and read at N64 offsets
+
+// PORT: the trade machine's two geo layouts (process_geo_layout results; s32 slots on the N64), C-owned in
+// fragment34_port_globals.c.
+extern void *D_88523000;
+extern void *D_88523004;
+
+extern GfxImage *D_8852304C; // PORT: a func_800071A4 render target (was s32), C-owned in fragment34_port_globals.c
 
 #endif // _FRAGMENT34_H_

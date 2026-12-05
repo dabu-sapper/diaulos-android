@@ -19,6 +19,8 @@ void Audio_ThreadMain(void *unused) {
     // PORT: PORT_AUDIO=0 (src/port/stubs.c) leaves the sound engine off: the audio thread only follows the retraces
     if (!Port_AudioEnabled()) {
         D_80122A40 = 0;
+        func_80035020(2); // PORT: the ROM handle and queue Audio_ReadRomBlocking uses (the Pokedex and Academy load
+                          // their GB sound tables through it even while the sound engine is off)
     } else {
         Audio_InitializeTaskState();
         func_80025C50(2);

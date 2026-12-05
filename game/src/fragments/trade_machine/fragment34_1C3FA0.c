@@ -27,12 +27,12 @@ s32 func_80001FF0(void);
 
 void func_88506990(void) {
     D_880068B4 = 1;
-    Util_Free((s32)D_88523010);
+    Util_Free(D_88523010);
 }
 
 extern void func_8850A0A0(s32, s32, s32, s32);
 void func_885069C0(void) {
-    if ((*(s32 *)((u8 *)(D_88523010) + (0x18))) != 0) {
+    if ((D_88523010->mode) != 0) {
         func_8850A0A0(0, 0x11F, 0x280, 0x65);
         func_800226C0(0x14D);
         return;
@@ -40,7 +40,7 @@ void func_885069C0(void) {
     func_8850A0A0(0x28, 0x14, 0x230, 0x100);
 }
 
-void func_88506A20(void){func_8850A0A0(0,0,0x280,0x1E0);func_88004990(0,0);func_88004990(1,0);func_88004990(2,0);if(*(s32 *)((u8 *)D_88523010+0x18)!=0)func_88004990(3,0);func_88004990(4,0);func_88004990(5,0);}
+void func_88506A20(void){func_8850A0A0(0,0,0x280,0x1E0);func_88004990(0,0);func_88004990(1,0);func_88004990(2,0);if(D_88523010->mode!=0)func_88004990(3,0);func_88004990(4,0);func_88004990(5,0);}
 
 
 extern u8 D_8850D6D8;
@@ -48,13 +48,13 @@ void func_88506AA8(void) {
     s16 temp_v1;
     s8 *var_a0;
 
-    D_8800EF40 = (s8) (*(s16 *)((u8 *)(D_88523010) + (0x2C)));
-    if ((*(s16 *)((u8 *)(D_88523010) + (0x2C))) != -1) {
-        temp_v1 = (*(s16 *)((u8 *)(D_88523010) + (0x24)));
+    D_8800EF40 = (s8) (D_88523010->values[4]);
+    if ((D_88523010->values[4]) != -1) {
+        temp_v1 = (D_88523010->values[0]);
         if (temp_v1 < 2) {
             var_a0 = (temp_v1 * 0xA960) + &D_8850D6D8;
         } else {
-            var_a0 = ((*(s16 *)((u8 *)(D_88523010) + (0x26))) * 0xA960) + &D_8850D6D8;
+            var_a0 = ((D_88523010->values[1]) * 0xA960) + &D_8850D6D8;
         }
         D_8800EF41 = *var_a0;
     }
@@ -105,8 +105,8 @@ s32 func_88506B2C(void) {
     DeckRecord tmp;
 
     result = 0;
-    if (*(s32 *)((u8 *)D_88523010 + 0x20) != 0) {
-        *(s32 *)((u8 *)D_88523010 + 0x20) = 0;
+    if (D_88523010->transition != 0) {
+        D_88523010->transition = 0;
         for (i = 0; i < 2; i++) {
             entries[i] = func_88500CF0(i);
             ctx[i] = fragment29_main(
@@ -176,23 +176,23 @@ s32 func_88506B2C(void) {
             func_8005B140(((s8 *)&D_8850D6D8)[i * 0xA960]);
         }
     }
-    if (*(s16 *)((u8 *)D_88523010 + 0x24) < 2) {
+    if (D_88523010->values[0] < 2) {
         for (i = 0; i != 2; i++) {
-            if (i < *(s16 *)((u8 *)D_88523010 + 0x24)) {
+            if (i < D_88523010->values[0]) {
                 continue;
             }
             if (func_80058FD0(((s8 *)&D_8850D6D8)[i * 0xA960]) != 0) {
-                *(s16 *)((u8 *)D_88523010 + 0x24) += 1;
+                D_88523010->values[0] += 1;
             } else {
                 break;
             }
         }
     }
-    if (*(s16 *)((u8 *)D_88523010 + 0x24) < 2) {
+    if (D_88523010->values[0] < 2) {
         return 0;
     }
     for (i = 0; i != 2; i++) {
-        if (i < *(s16 *)((u8 *)D_88523010 + 0x26)) {
+        if (i < D_88523010->values[1]) {
             continue;
         }
         handle = (u8 *)(s32)(((s8 *)&D_8850D6D8)[i * 0xA960]);
@@ -204,7 +204,7 @@ s32 func_88506B2C(void) {
             }
         }
         if (ptr != 0) {
-            *(s16 *)((u8 *)D_88523010 + 0x26) += 1;
+            D_88523010->values[1] += 1;
             GbSave_RequirePakPresent(
                 ((s8 *)&D_8850D6D8)[i * 0xA960]);
             GbTower_StartPortSession(((s8 *)&D_8850D6D8)[i * 0xA960]);
@@ -212,7 +212,7 @@ s32 func_88506B2C(void) {
             break;
         }
     }
-    if (*(s16 *)((u8 *)D_88523010 + 0x26) == 2) {
+    if (D_88523010->values[1] == 2) {
         result = 1;
     }
     return result;
@@ -228,55 +228,55 @@ void func_8850716C(void) {
     s16 temp_v1;
     s32 temp_v0;
 
-    *(s16 *)((u8 *)(D_88523010) + (0x1E)) = (s16) (*(s16 *)((u8 *)(D_88523010) + (0x1E)) - 1);
-    if (*(s16 *)((u8 *)(D_88523010) + (0x1E)) <= 0) {
-        *(s16 *)((u8 *)(D_88523010) + (0x1E)) = 0;
-        if (*(s16 *)((u8 *)(D_88523010) + (0x28)) == 1) {
-            temp_v0 = GbTower_PollPortState(*(s8 *)((u8 *)&D_8850D6D8 + (*(s16 *)((u8 *)(D_88523010) + (0x26)) * 0xA960)));
+    D_88523010->timer = (s16) (D_88523010->timer - 1);
+    if (D_88523010->timer <= 0) {
+        D_88523010->timer = 0;
+        if (D_88523010->values[2] == 1) {
+            temp_v0 = GbTower_PollPortState(*(s8 *)((u8 *)&D_8850D6D8 + (D_88523010->values[1] * 0xA960)));
             if (temp_v0 == 1) {
-                *(s16 *)((u8 *)(D_88523010) + (0x2C)) = 1;
+                D_88523010->values[4] = 1;
             }
             if (temp_v0 == 3) {
-                *(s16 *)((u8 *)(D_88523010) + (0x2C)) = 3;
+                D_88523010->values[4] = 3;
             }
             if (temp_v0 == 2) {
-                *(s16 *)((u8 *)(D_88523010) + (0x28)) = 2;
-                *(s16 *)((u8 *)(D_88523010) + (0x2A)) = 3;
-                *(s16 *)((u8 *)(D_88523010) + (0x2C)) = 0;
+                D_88523010->values[2] = 2;
+                D_88523010->values[3] = 3;
+                D_88523010->values[4] = 0;
             }
         }
-        if (*(s16 *)((u8 *)(D_88523010) + (0x28)) == 2) {
-            *(s16 *)((u8 *)(D_88523010) + (0x2A)) = (s16) (*(s16 *)((u8 *)(D_88523010) + (0x2A)) - 1);
-            temp_v1 = *(s16 *)((u8 *)(D_88523010) + (0x2A));
+        if (D_88523010->values[2] == 2) {
+            D_88523010->values[3] = (s16) (D_88523010->values[3] - 1);
+            temp_v1 = D_88523010->values[3];
             if (temp_v1 == 1) {
-                if (*(s8 *)((u8 *)(D_88523010) + (0x1C)) == 0) {
+                if (D_88523010->selection == 0) {
                     func_800226C0(0x14A);
                 } else {
                     func_800226C0(0x14B);
                 }
             } else if (temp_v1 <= 0) {
-                *(s16 *)((u8 *)(D_88523010) + (0x28)) = 0;
-                *(s16 *)((u8 *)(D_88523010) + (0x2A)) = 0;
+                D_88523010->values[2] = 0;
+                D_88523010->values[3] = 0;
             }
         }
-        if (*(s16 *)((u8 *)(D_88523010) + (0x28)) == 0) {
+        if (D_88523010->values[2] == 0) {
             if (func_88506B2C() != 0) {
                 D_88523018.state = 0;
                 func_88506A20();
-                *(s16 *)((u8 *)(D_88523010) + (0x2C)) = -1;
+                D_88523010->values[4] = -1;
                 func_800226C0(0x11);
                 return;
             }
-            *(s16 *)((u8 *)(D_88523010) + (0x28)) = 1;
+            D_88523010->values[2] = 1;
             func_800226C0(5);
-            *(s16 *)((u8 *)(D_88523010) + (0x2C)) = 2;
-            temp_v0 = GbTower_PollPortState(*(s8 *)((u8 *)&D_8850D6D8 + (*(s16 *)((u8 *)(D_88523010) + (0x26)) * 0xA960)));
+            D_88523010->values[4] = 2;
+            temp_v0 = GbTower_PollPortState(*(s8 *)((u8 *)&D_8850D6D8 + (D_88523010->values[1] * 0xA960)));
             if (temp_v0 == 1) {
-                *(s16 *)((u8 *)(D_88523010) + (0x2C)) = 1;
+                D_88523010->values[4] = 1;
                 return;
             }
             if (temp_v0 == 3) {
-                *(s16 *)((u8 *)(D_88523010) + (0x2C)) = 3;
+                D_88523010->values[4] = 3;
             }
         }
     }
@@ -313,7 +313,7 @@ void func_88507370(void) {
     s8 var_v0;
     u16 temp_a0;
     var_a3 = 0;
-    if (M2C_FIELD(D_88523010->windows[2], s32 *, 0x20) == 2) {
+    if (D_88523010->windows[2]->window.state == 2) {
         temp_a0 = D_80087200->buttonsPressed;
         if (temp_a0 & 0x8000) {
             var_a3 = 1;
@@ -391,8 +391,6 @@ extern s32 func_88002958(u8 **, s32, s32, s32); // PORT: a string array
 // Returns the selected resource address as a 32-bit word.
 //@src/4CC20.c
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_880048D4(s32, s32, s16, s16, s32, s32, u8, u8, u8,
-                           s32 *, s32 *, s32 *, s32 *, u8, u8, s32);
 extern s32 D_8800EDE8;
 void func_885075A8(void) {
     s8 pad;
@@ -401,11 +399,11 @@ void func_885075A8(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    *(s16 *)((u8 *)D_88523010 + 0x1E) = *(s16 *)((u8 *)D_88523010 + 0x1E) - 1;
+    D_88523010->timer = D_88523010->timer - 1;
     if (D_80087200->buttonsPressed & 0x8000) {
-        *(s16 *)((u8 *)D_88523010 + 0x1E) = 0;
+        D_88523010->timer = 0;
     }
-    if (*(s16 *)((u8 *)D_88523010 + 0x1E) <= 0) {
+    if (D_88523010->timer <= 0) {
         for (; var_s0 != 3; var_s0 += 1) { // PORT: indexed (walked sp68 with a 32-bit pointer)
             sp68[var_s0] = func_8004C874(0x34, var_s0 + 0x14);
         }
@@ -413,9 +411,9 @@ void func_885075A8(void) {
         var_s0 = ((s32)*(u16 *)((u8 *)func_8004C990(0x79, 0)) + var_s1 + 0x35) & 0xFFFF;
         func_880048D4(0, 3, 0x13F - (var_s0 >> 1), 0x11F, 0, 1, 0xE6, 0xFF, 0xF0,
                       (s32 *)D_88000E4C, (s32 *)D_88000E4C, (s32 *)D_88000E4C, (s32 *)D_88000E4C, 0, 0, 2);
-        *(s32 *)((u8 *)D_88523010 + 8) = (s32)&D_8800EDE8;
-        *(s16 *)((u8 *)(*(s32 *)((u8 *)D_88523010 + 8)) + 0x10) = (s16)var_s0;
-        *(s16 *)((u8 *)(*(s32 *)((u8 *)D_88523010 + 8)) + 0x12) = 0x65;
+        D_88523010->windows[2] = &D_8800ED50[2]; // PORT: D_8800EDE8 is &D_8800ED50[2]; was an s32 store
+        D_88523010->windows[2]->window.targetWidth = (s16)var_s0;
+        D_88523010->windows[2]->window.targetHeight = 0x65;
         D_88523018.state = 1;
     }
 }
@@ -461,7 +459,7 @@ void func_8850779C(void) {
         for (i = 0, pe = ents; i < 2; i++, pe++) {
             *pe = ((Ent8850779C *)D_8850D678)[*(s8 *)((u8 *)&D_8850D6D8 + i * 0xA960)].b;
         }
-        GFXW(0xDE000000, (u32)D_80094E38);
+        gSPDisplayList(D_800D0510++, D_80094E38); // PORT: was GFXW with a (u32) cast
         q = D_8850D6E0; i = 0x91; do {
             gDPLoadTextureBlock(D_800D0510++, q, G_IM_FMT_RGBA, G_IM_SIZ_16b, 40, 40, 0, G_TX_CLAMP, G_TX_CLAMP,
                                 G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
@@ -478,11 +476,11 @@ void func_8850779C(void) {
             }
             func_88504AF0(0x122, 0x8C);
         }
-        GFXW(0xDE000000, (u32)D_80094E00);
+        gSPDisplayList(D_800D0510++, D_80094E00); // PORT: was GFXW with a (u32) cast
         for (k = 0, pe = ents; k < 2; k++, pe++) {
             func_88000808((*pe)[1], (s16)(k * 0x111 + 0x3E), 0x2A, 0, 0x200000);
         }
-        GFXW(0xDE000000, (u32)D_80094F50);
+        gSPDisplayList(D_800D0510++, D_80094F50); // PORT: was GFXW with a (u32) cast
         func_800498C4();
         for (k = 0, pe = ents; k < 2; pe++, k++) {
             s3 = func_88500CF0(k);
@@ -502,13 +500,13 @@ void func_8850779C(void) {
             { u8 id = (s3[0x1E] & 1) ? 0xFD : s3[0]; func_80048E30(D_8800687C, s0, s2, func_8004B7A4(id), 1); }
             s2 = (s16)(s2 + 0x1A);
             if (!(s3[0x1E] & 1)) {
-                func_80048E30(D_8800687C, s0, s2, (s32)(s3 + 0x34), 1);
+                func_80048E30(D_8800687C, s0, s2, (const char *)(s3 + 0x34), 1);
             }
             s2 = (s16)(s2 + 0x1A);
             if (s3[0x1E] & 1) {
                 func_80048E30(D_8800687C, s0, s2, func_8004C874(0x34, 0x10), 1);
             } else {
-                func_80048E30(D_8800687C, s0, s2, (s32)(s3 + 0x40), 1);
+                func_80048E30(D_8800687C, s0, s2, (const char *)(s3 + 0x40), 1);
             }
             s2 = (s16)(s2 + 0x1A);
             if (s3[0x1E] & 1) {
@@ -516,19 +514,19 @@ void func_8850779C(void) {
             } else {
                 func_800495F8(s0, s2, 0, "%05d", *(u16 *)(s3 + 6));
             }
-            func_80048E30(D_8800687C, k * 0x111 + 0x58, 0x2B, (s32)(*pe + 6), 1);
+            func_80048E30(D_8800687C, k * 0x111 + 0x58, 0x2B, (const char *)(*pe + 6), 1);
             func_800496A4(4, 0);
             func_800495F8(k * 0x111 + 0xBE, 0x2F, 0, "%s %05d", func_8004C874(0xD, 9), *(u16 *)(*pe + 4));
         }
         if (D_88523010->mode != 0) {
             func_800496A4(8, 1);
             func_800495F8(0x13F, 0x19C, 1, (const char *)func_8004C874(0x34, 0x17));
-            if (*(s32 *)(*(u8 **)((u8 *)D_88523010 + 8) + 0x20) == 2) {
+            if (D_88523010->windows[2]->window.state == 2) {
                 if (D_88523018.state == 3) {
                     func_800496A4(0x10, 1);
                     func_800495F8(0x13F, 0x145, 1, (const char *)func_8004C874(0x34, 0x18));
                 } else {
-                    s0 = (s16)(*(s16 *)(*(u8 **)((u8 *)D_88523010 + 8) + 0xC) + *(u16 *)func_8004C990(0x79, 0) + 0x1F);
+                    s0 = (s16)(D_88523010->windows[2]->window.targetX + *(u16 *)func_8004C990(0x79, 0) + 0x1F);
                     for (k = 0, s2 = 0x12C; k != 3; k++, s2 += 0x1A) {
                         func_80048E30(D_8800687C, s0, s2, func_8004C874(0x34, k + 0x14), 1);
                     }
@@ -544,8 +542,8 @@ void func_8850779C(void) {
         func_800499EC();
         a2 = (s16)(D_80087E50[*(u16 *)&D_8850D2D0 >> 4] * 3.0f);
         if (D_88523010->mode != 0) {
-            if (*(s32 *)(*(u8 **)((u8 *)D_88523010 + 8) + 0x20) == 2 && D_88523018.state != 3) {
-                func_8004AF18(*(s16 *)(*(u8 **)((u8 *)D_88523010 + 8) + 0xC) + a2 + 0x17, D_88523010->selection * 26 + 0x12A);
+            if (D_88523010->windows[2]->window.state == 2 && D_88523018.state != 3) {
+                func_8004AF18(D_88523010->windows[2]->window.targetX + a2 + 0x17, D_88523010->selection * 26 + 0x12A);
             }
         } else {
             func_8004AF18(a2 + 0xEA, (D_88523010->selection << 5) + 0x163);
@@ -559,43 +557,43 @@ void func_8850779C(void) {
 void func_88507FA8(s32 arg0) {
     s32 i;
     u8 color[3];
-    D_88523010 = Util_Malloc(48);
+    D_88523010 = Util_Malloc(sizeof(*D_88523010)); // PORT: was 48
     D_88523010->mode = arg0;
     D_88523010->selection = 0;
     D_88523010->values[4] = -1;
     D_88523018.unk_04 = 0;
     D_88523018.unk_08 = 0;
     for (i = 0; i < 6; i++) {
-        D_88523010->windows[i] = (u8 *)D_8800ED50 + i * 76;
+        D_88523010->windows[i] = &D_8800ED50[i];
     }
     func_880048D4(0, 3, 73, 88, 0, 1, 230, 255, 240,
         (s32 *)func_88507724, (s32 *)func_8850779C,
         (s32 *)func_885069C0, (s32 *)func_88506990, 0, 0, 0);
-    *(s16 *)((u8 *)D_88523010->windows[0] + 16) = 212;
-    *(s16 *)((u8 *)D_88523010->windows[0] + 18) = 188;
+    D_88523010->windows[0]->window.targetWidth = 212;
+    D_88523010->windows[0]->window.targetHeight = 188;
     func_880048D4(0, 3, 357, 88, 0, 1, 230, 255, 240,
         (s32 *)D_88000E4C, (s32 *)D_88000E4C,
         (s32 *)D_88000E4C, (s32 *)D_88000E4C, 0, 0, 1);
-    *(s16 *)((u8 *)D_88523010->windows[1] + 16) = 212;
-    *(s16 *)((u8 *)D_88523010->windows[1] + 18) = 188;
+    D_88523010->windows[1]->window.targetWidth = 212;
+    D_88523010->windows[1]->window.targetHeight = 188;
     func_88000578(color, D_8850D679[*(s8 *)&D_8850D6D8 * 20]);
     func_880048D4(0, 3, 51, 32, 0, 1, color[0], color[1], color[2],
         (s32 *)D_88000E4C, (s32 *)D_88000E4C,
         (s32 *)D_88000E4C, (s32 *)D_88000E4C, 0, 0, 4);
-    *(s16 *)((u8 *)D_88523010->windows[4] + 16) = 267;
-    *(s16 *)((u8 *)D_88523010->windows[4] + 18) = 45;
+    D_88523010->windows[4]->window.targetWidth = 267;
+    D_88523010->windows[4]->window.targetHeight = 45;
     func_88000578(color, D_8850D679[D_88518038 * 20]);
     func_880048D4(0, 3, 324, 32, 0, 1, color[0], color[1], color[2],
         (s32 *)D_88000E4C, (s32 *)D_88000E4C,
         (s32 *)D_88000E4C, (s32 *)D_88000E4C, 0, 0, 5);
-    *(s16 *)((u8 *)D_88523010->windows[5] + 16) = 267;
-    *(s16 *)((u8 *)D_88523010->windows[5] + 18) = 45;
+    D_88523010->windows[5]->window.targetWidth = 267;
+    D_88523010->windows[5]->window.targetHeight = 45;
     if (arg0 != 0) {
         func_880048D4(0, 3, 91, 399, 0, 1, 230, 255, 240,
             (s32 *)D_88000E4C, (s32 *)D_88000E4C,
             (s32 *)D_88000E4C, (s32 *)D_88000E4C, 0, 0, 3);
-        *(s16 *)((u8 *)D_88523010->windows[3] + 16) = 460;
-        *(s16 *)((u8 *)D_88523010->windows[3] + 18) = 49;
+        D_88523010->windows[3]->window.targetWidth = 460;
+        D_88523010->windows[3]->window.targetHeight = 49;
         D_88523018.state = 2;
         D_88523010->timer = (s32)((f32)20 * func_80001FF0() / 60.0f +
             ((func_80001FF0() * (f32)20 / 60.0f > 0.0f) ? 0.5f : -0.5f));
@@ -603,8 +601,8 @@ void func_88507FA8(s32 arg0) {
         func_880048D4(0, 3, 197, 306, 0, 1, 230, 255, 240,
             (s32 *)D_88000E4C, (s32 *)D_88000E4C,
             (s32 *)D_88000E4C, (s32 *)D_88000E4C, 0, 0, 2);
-        *(s16 *)((u8 *)D_88523010->windows[2] + 16) = 249;
-        *(s16 *)((u8 *)D_88523010->windows[2] + 18) = 121;
+        D_88523010->windows[2]->window.targetWidth = 249;
+        D_88523010->windows[2]->window.targetHeight = 121;
         D_88523018.state = 1;
         D_88523010->timer = 0;
     }

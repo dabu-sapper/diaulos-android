@@ -25,11 +25,11 @@ void func_88205DE8(void) { func_88200134(0, 1); func_88200134(1, 1); }
 
 void func_88205E18(void) {
     func_882000AC(2, D_882346F8->unk_0A, D_882346F8->unk_0C,
-                  *(u16 *)((u8 *)D_882346F8 + 0xE), D_882346F8->unk_10, (s32)D_88000E4C,
-                  (s32)func_88205DE8, 1);
+                  *(u16 *)((u8 *)D_882346F8 + 0xE), D_882346F8->unk_10, D_88000E4C,
+                  func_88205DE8, 1);
     func_882000AC(3, D_882346F8->unk_1A, D_882346F8->unk_1C,
-                  *(u16 *)((u8 *)D_882346F8 + 0x1E), D_882346F8->unk_20, (s32)D_88000E4C,
-                  (s32)D_88000E4C, 1);
+                  *(u16 *)((u8 *)D_882346F8 + 0x1E), D_882346F8->unk_20, D_88000E4C,
+                  D_88000E4C, 1);
 }
 
 /* mkdraft:func_88205EB0 begin */
@@ -144,19 +144,18 @@ void func_88205EB0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
     unk_01 = *(u8 *)((u8 *)D_882346F8 + 1);
     // The 4th argument scales the value at +0x50 by the byte at +1 (minus one
     // step); func_882000AC stores it at entry+0xE beside the +0x4A..+0x50 copy.
-    func_882000AC(1, *(s16 *)((u8 *)D_882346F8 + 0x4A), *(s16 *)((u8 *)D_882346F8 + 0x4C), (u16) *(u16 *)((u8 *)D_882346F8 + 0x4E), ((*(s16 *)((u8 *)D_882346F8 + 0x50) + *(u8 *)((u8 *)D_882346F8 + 0) * unk_01) - unk_01), (s32) D_88000E4C, (s32) D_88000E4C, 0);
-    func_882000AC(0, *(s16 *)((u8 *)D_882346F8 + 2), *(s16 *)((u8 *)D_882346F8 + 4), (u16) *(s16 *)((u8 *)D_882346F8 + 6), (u16) *(s16 *)((u8 *)D_882346F8 + 8), (s32) func_88205E18, (s32) func_88205DB0, 0);
+    func_882000AC(1, *(s16 *)((u8 *)D_882346F8 + 0x4A), *(s16 *)((u8 *)D_882346F8 + 0x4C), (u16) *(u16 *)((u8 *)D_882346F8 + 0x4E), ((*(s16 *)((u8 *)D_882346F8 + 0x50) + *(u8 *)((u8 *)D_882346F8 + 0) * unk_01) - unk_01), D_88000E4C, D_88000E4C, 0);
+    func_882000AC(0, *(s16 *)((u8 *)D_882346F8 + 2), *(s16 *)((u8 *)D_882346F8 + 4), (u16) *(s16 *)((u8 *)D_882346F8 + 6), (u16) *(s16 *)((u8 *)D_882346F8 + 8), func_88205E18, func_88205DB0, 0);
 }
 /* mkdraft:func_88205EB0 end */
 
 void func_88206430(void) { func_88200134(2, 2); func_88200134(3, 2); }
 
-extern void func_88003A00(u8 *arg0);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_168330.c
 void func_88206460(void) {
-    func_88003A00(D_88234564 + 0x88);
-    func_88003A00(D_88234564 + 0xCC);
-    func_88003A00(D_88234564 + 0x44);
-    func_88003A00(D_88234564);
+    func_88003A00((u8 *)&D_88234564[2]);
+    func_88003A00((u8 *)&D_88234564[3]);
+    func_88003A00((u8 *)&D_88234564[1]);
+    func_88003A00((u8 *)&D_88234564[0]);
 }
 
 extern void func_880022B4(void *, s16, s32);
@@ -187,7 +186,7 @@ void func_88206508(void *arg0, u8 *arg1) {
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D150 is declared in port_types.h
 
-void func_8820659C(s16 arg0, s16 arg1, s32 arg2, s32 arg3) {
+void func_8820659C(s16 arg0, s16 arg1, u8 *arg2, s32 arg3) { // PORT: arg2 is an image
     u16 flag = 0;
 
     if (arg3 != 0) {
@@ -225,12 +224,12 @@ extern void func_88002CB8(s16, s16, u16, u16);
 
 
 
-void func_88206714(s32 **arg0, u8 arg1) {
+void func_88206714(u8 ***arg0, u8 arg1) { // PORT: arg0 lists pointers to image pointers (D_882337C0)
     s32 x;
     s32 y;
     u32 i;
     s32 offset;
-    s32 **entry;
+    u8 ***entry;
 
     // Gfx_SetScissorRect in the ROM.
     //@linker_scripts/us/aliases.ld
@@ -327,7 +326,7 @@ void func_88206C2C(u16 arg0) {
     }
 }
 
-void func_88206CC0(s32 **arg0, u8 arg1, s32 arg2, s16 arg3, void *arg4, void *arg5, void (*arg6)(void)) {
+void func_88206CC0(u8 ***arg0, u8 arg1, s32 arg2, s16 arg3, void *arg4, void *arg5, void (*arg6)(void)) {
     s32 y;
     u32 i;
     s32 side;

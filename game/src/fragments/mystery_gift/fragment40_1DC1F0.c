@@ -31,21 +31,21 @@ void func_88B00020(s16 arg0) {
     *(u8 *)((u8 *)D_88B05F60 + 0x24C) = 0;
     *(u8 *)((u8 *)D_88B05F60 + 9) = 1;
     *(s8 *)((u8 *)D_88B05F60 + 8) = -1;
-    *(void **)((u8 *)D_88B05F60 + 0x450) = D_88B05810;
+    MG_SET_SLOT_PTR(0x450, D_88B05810);
     while (1) {
-        if (*(s16 *)*(void **)((u8 *)D_88B05F60 + 0x450) == -1) {
-            *(void **)((u8 *)D_88B05F60 + 0x450) = D_88B05810;
+        if (*(s16 *)MG_SLOT_PTR(0x450) == -1) {
+            MG_SET_SLOT_PTR(0x450, D_88B05810);
             break;
         }
-        if (*(s16 *)*(void **)((u8 *)D_88B05F60 + 0x450) == arg0) {
+        if (*(s16 *)MG_SLOT_PTR(0x450) == arg0) {
             break;
         }
-        *(void **)((u8 *)D_88B05F60 + 0x450) = (u8 *)*(void **)((u8 *)D_88B05F60 + 0x450) + 0x10;
+        MG_SET_SLOT_PTR(0x450, (u8 *)MG_SLOT_PTR(0x450) + 0x10);
     }
-    if (*(s32 *)((u8 *)*(void **)((u8 *)D_88B05F60 + 0x450) + 0xC) == 0) {
+    if (*(s32 *)((u8 *)MG_SLOT_PTR(0x450) + 0xC) == 0) {
         *(u8 *)((u8 *)D_88B05F60 + 0xB) = 0;
-    } else if (*(s32 *)((u8 *)*(void **)((u8 *)D_88B05F60 + 0x450) + 0xC) == 1) {
-        switch (*(s32 *)((u8 *)*(void **)((u8 *)D_88B05F60 + 0x450) + 4)) {
+    } else if (*(s32 *)((u8 *)MG_SLOT_PTR(0x450) + 0xC) == 1) {
+        switch (*(s32 *)((u8 *)MG_SLOT_PTR(0x450) + 4)) {
         case 1:
         case 4:
             *(u8 *)((u8 *)D_88B05F60 + 0xB) = 0;
@@ -56,13 +56,13 @@ void func_88B00020(s16 arg0) {
         }
     }
     *(s32 *)((u8 *)D_88B05F60 + 4) = 0;
-    if (*(s32 *)((u8 *)*(void **)((u8 *)D_88B05F60 + 0x450) + 4) != 3 &&
+    if (*(s32 *)((u8 *)MG_SLOT_PTR(0x450) + 4) != 3 &&
         *(u8 *)((u8 *)D_88B05F60 + 2) == 3) {
         *(u8 *)((u8 *)D_88B05F60 + 2) = 0;
-    } else if (*(s32 *)((u8 *)*(void **)((u8 *)D_88B05F60 + 0x450) + 4) != 4 &&
+    } else if (*(s32 *)((u8 *)MG_SLOT_PTR(0x450) + 4) != 4 &&
                *(u8 *)((u8 *)D_88B05F60 + 2) == 4) {
         *(u8 *)((u8 *)D_88B05F60 + 2) = 2;
-    } else if (*(s32 *)((u8 *)*(void **)((u8 *)D_88B05F60 + 0x450) + 4) == 4 &&
+    } else if (*(s32 *)((u8 *)MG_SLOT_PTR(0x450) + 4) == 4 &&
                *(u8 *)((u8 *)D_88B05F60 + 2) == 2) {
         *(u8 *)((u8 *)D_88B05F60 + 2) = 0;
     }
@@ -71,10 +71,10 @@ void func_88B00020(s16 arg0) {
     case 4:
         *(s32 *)((u8 *)D_88B05F60 + 4) = 1;
         *(u8 *)((u8 *)D_88B05F60 + 0xB) =
-            *(s32 *)((u8 *)*(void **)((u8 *)D_88B05F60 + 0x450) + 0xC);
+            *(s32 *)((u8 *)MG_SLOT_PTR(0x450) + 0xC);
         break;
     }
-    switch (*(s32 *)((u8 *)*(void **)((u8 *)D_88B05F60 + 0x450) + 4)) {
+    switch (*(s32 *)((u8 *)MG_SLOT_PTR(0x450) + 4)) {
     case 1: case 3: case 4:
         *(u8 *)((u8 *)D_88B05F60 + 3) = 2;
         break;
@@ -85,7 +85,7 @@ void func_88B00020(s16 arg0) {
     }
     func_88B04170(((u8 *)D_88B05F60 + 0x2C),
                   func_8004C8A0(((u8 *)D_88B05F60 + 0x24D), 0x200, 0x3D, arg0),
-                  (*(s32 *)((u8 *)*(void **)((u8 *)D_88B05F60 + 0x450) + 8) == 2) ? 1 : 0);
+                  (*(s32 *)((u8 *)MG_SLOT_PTR(0x450) + 8) == 2) ? 1 : 0);
     func_80023110(0x154, arg0, 0);
 }
 /* mkdraft:func_88B00020 end */
@@ -269,13 +269,13 @@ void func_88B007A0(void) {
     s16 sp3E;
     s16 sp34[4];
     s32 r;
-    s32 p;
+    u8 *p; // PORT: a pointer (was s32)
     s32 sp28;
 
     sp3E = 2;
     if (ST(u8, 0) != 0) {
         ST(u8, 0) -= 1;
-        p = (s32)((u8 *)D_88B05F60) + 0xC;
+        p = (u8 *)D_88B05F60 + 0xC;
         if (ST(u8, 0) == 0) {
             ST(s16, 0xC) = 0x2B;
             ST(s16, 0xE) = 0x23;
@@ -338,8 +338,7 @@ void func_88B007A0(void) {
                     ST(u8, 0x46C) = 0;
                     func_80021ED8(0x32);
                     ST(s32, 0x458) = 0x32;
-                    p = (u16)D_88B05F6C; // p reused as a temp: retail keeps this value in a0
-                    if (p >= 0x100) {
+                    if ((u16)D_88B05F6C >= 0x100) { // PORT: retail reused p (an s32) for this value
                         sp3E = 8;
                     } else {
                         sp3E = 9;
@@ -368,26 +367,26 @@ void func_88B007A0(void) {
             ST(u8, 0x46C) = ST(u8, 0x46C) + 1;
         }
     } else if (func_88B041C4((u8 *)D_88B05F60 + 0x2C) == 0 && ST(s32, 0x238) != 0) {
-        if (*(s16 *)ST(void *, 0x450) == 0x3A) {
+        if (*(s16 *)MG_SLOT_PTR(0x450) == 0x3A) {
             ST(u8, 0x46C) = 1;
             ST(u8, 2) = 2;
             ST(s32, 4) = 1;
-            ST(u8, 0xB) = *(s32 *)((u8 *)ST(void *, 0x450) + 0xC);
+            ST(u8, 0xB) = *(s32 *)((u8 *)MG_SLOT_PTR(0x450) + 0xC);
             sp28 = func_80001FF0();
             r = func_80001FF0();
             ST(u8, 3) = Credits_RandomRange((s32)((0.0f < ((f32)r * 4.0f) / 60.0f ? 0.5f : -0.5f) + (4.0f * (f32)sp28) / 60.0f)) + 1;
         } else {
-            if (*(s16 *)ST(void *, 0x450) == 6 && (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000)) {
+            if (*(s16 *)MG_SLOT_PTR(0x450) == 6 && (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000)) {
                 func_800226C0(3);
                 func_88B00020(7);
                 ST(s32, 0x464) = 1;
             } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
-                if (*(s16 *)ST(void *, 0x450) == 6) {
+                if (*(s16 *)MG_SLOT_PTR(0x450) == 6) {
                     func_800226C0(0x158);
                 } else {
                     func_800226C0(2);
                 }
-                switch (*(s16 *)ST(void *, 0x450)) {
+                switch (*(s16 *)MG_SLOT_PTR(0x450)) {
                 case 2:
                 case 3:
                     if (func_8005E03C(D_88006868) >= 5) {
@@ -737,8 +736,8 @@ extern s32 func_8004C594(s32, s32);
 #define R2_S ((u8 *)D_88B05F60)
 #define R2_CLK (R2_S + 0x1C)
 #define R2_SB ((s8 *)D_88B05F60)
-#define R2_MODE8 (*(s32 *)(*(u8 **)(R2_S + 0x450) + 8))
-#define R2_MODE (*(s32 *)(*(u8 **)(R2_S + 0x450) + 4))
+#define R2_MODE8 (*(s32 *)(MG_SLOT_PTR(0x450) + 8))
+#define R2_MODE (*(s32 *)(MG_SLOT_PTR(0x450) + 4))
 
 void func_88B01FE0(s32 arg0) {
     u8 *clock;
@@ -767,7 +766,7 @@ void func_88B01FE0(s32 arg0) {
                         R2_S[2] = 4;
                     }
                     *(s32 *)(R2_S + 4) = 1;
-                    R2_S[0xB] = *(s32 *)(*(u8 **)(R2_S + 0x450) + 0xC);
+                    R2_S[0xB] = *(s32 *)(MG_SLOT_PTR(0x450) + 0xC);
                     R2_S[3] = Credits_RandomRange(FRAMES(4)) + 1;
                 }
             } else if (R2_SB[1] == -1) {
@@ -854,11 +853,11 @@ after_timers:
     BgStage_DrawFrame();
 
     if (clock[3] == 17 && clock[4] == 59 && clock[5] == 59) {
-        func_88B01C54(*(u8 **)(R2_S + 0x240), *(u8 **)(R2_S + 0x244), 0, 0, 640, 480);
+        func_88B01C54(MG_SLOT_PTR(0x240), MG_SLOT_PTR(0x244), 0, 0, 640, 480);
     } else if (clock[3] == 3 && clock[4] == 59 && clock[5] == 59) {
-        func_88B01C54(*(u8 **)(R2_S + 0x244), *(u8 **)(R2_S + 0x240), 0, 0, 640, 480);
+        func_88B01C54(MG_SLOT_PTR(0x244), MG_SLOT_PTR(0x240), 0, 0, 640, 480);
     } else {
-        func_88B01A60(((u8 **)(R2_S + 0x240))[((clock[3] >= 4 && clock[3] < 18) ? 0 : 1)], 0, 0, 640, 480);
+        func_88B01A60(MG_SLOT_PTR(((clock[3] >= 4 && clock[3] < 18) ? 0x240 : 0x244)), 0, 0, 640, 480);
     }
 
     gSPDisplayList(D_800D0510++, D_80094E38);
@@ -896,7 +895,7 @@ after_timers:
     func_8004D19C(207, 99, func_8004C990(450, 0), 0, 0);
 
     if (R2_S[2] != 0) {
-        if (*(s32 *)(*(u8 **)(R2_S + 0x450) + 4) != 2) {
+        if (*(s32 *)(MG_SLOT_PTR(0x450) + 4) != 2) {
             func_8004D19C(263, 206, func_8004C990(450, R2_S[2] + 8), 0, 0);
         }
         func_8004D19C(324, 206, func_8004C990(450, R2_S[2] + 4), 0, 0);
@@ -908,7 +907,7 @@ after_timers:
         func_8004D19C(256, 194, func_8004C990(450, R2_S[0xB] + 2), 0, 0);
         func_8004D19C(328, 194, func_8004C990(450, R2_S[0xB]), 0, 0);
     }
-    if (**(s16 **)(R2_S + 0x450) == 58) {
+    if (*((s16 *)MG_SLOT_PTR(0x450)) == 58) {
         func_8004D19C(322, 331, func_8004C990(450, 15), 0, 0);
     }
     if (arg0 != 0) {
@@ -939,7 +938,7 @@ after_timers:
     if (R2_S[0] == 0) {
         gSPDisplayList(D_800D0510++, D_80094E00);
         func_88000808(D_8800686C, 60, 49, 0, 0x200000);
-        if (*(s32 *)(R2_S + 0x238) != 0 && **(s16 **)(R2_S + 0x450) != 58) {
+        if (*(s32 *)(R2_S + 0x238) != 0 && *((s16 *)MG_SLOT_PTR(0x450)) != 58) {
             func_8004D19C(499, 400, func_8004C990(53, D_88B05BD8[R2_S[0x24C]]), 0, 0x200000);
             if (arg0 != 2) {
                 R2_S[0x24C]++;
@@ -955,15 +954,15 @@ after_timers:
         {
             u8 buf[0x20];
 
-            func_80048E30(D_8800687C, 88, 51, (s32)func_8004C8A0(buf, 0x10, 61, 0), 1);
+            func_80048E30(D_8800687C, 88, 51, func_8004C8A0(buf, 0x10, 61, 0), 1);
         }
-        func_80048E30(D_8800687C, 134, 50, (s32)D_8800686D, 1);
+        func_80048E30(D_8800687C, 134, 50, D_8800686D, 1);
         func_800496A4(4, 3);
-        func_80048E30(D_8800687C, 248, 53, (s32)func_8004C874(61, 1), 1);
+        func_80048E30(D_8800687C, 248, 53, func_8004C874(61, 1), 1);
         func_800495F8(285, 53, 0, "%05d", D_8800686A);
         func_800496A4(0x10, 1);
         func_8004989C(0x20);
-        func_80048E30(D_8800687C, 112, 337, (s32)(R2_S + 0x30), 1);
+        func_80048E30(D_8800687C, 112, 337, (R2_S + 0x30), 1);
         func_800499EC();
     }
     if (D_8800EF40 != -1) {
@@ -1083,8 +1082,8 @@ void func_88B03B78(s32 arg0)
   func_8004C4B0(8);
   func_8004C4B0(0x3C);
   func_8004C4B0(0x27);
-  *((s32 *) (((u8 *) D_88B05F60) + 0x240)) = func_8004D690(0x18);
-  *((s32 *) (((u8 *) D_88B05F60) + 0x244)) = func_8004D690(0x2D);
+  MG_SET_SLOT_PTR(0x240, func_8004D690(0x18)); // PORT: handle (was an s32)
+  MG_SET_SLOT_PTR(0x244, func_8004D690(0x2D)); // PORT: handle (was an s32)
   temp_s0 = ((u8 *) D_88B05F60) + 0x1C;
   if (GbSave_ReadRtcTimeWithSavedOffset(*((u8 *) (&D_88006868)), temp_s0, temp_s0 + 3, temp_s0 + 4, temp_s0 + 5) != 0)
   {
@@ -1135,7 +1134,7 @@ void func_88B03B78(s32 arg0)
   *((s8 *) (((u8 *) D_88B05F60) + 9)) = 2;
   *((s8 *) (((u8 *) D_88B05F60) + 0xA)) = (s8) (Credits_RandomRange(2) + 1);
   *((s8 *) (((u8 *) D_88B05F60) + 0xB)) = 0;
-  *((s32 *) (((u8 *) D_88B05F60) + 0x450)) = (s32) D_88B05810;
+  MG_SET_SLOT_PTR(0x450, D_88B05810); // PORT: handle (was an s32)
   func_8004C54C(0x15, D_8800686D);
   func_8004C54C(0x46, (void *) func_800635E0(0xAD));
   *((s32 *) (((u8 *) D_88B05F60) + 0x454)) = 1;
@@ -1208,7 +1207,7 @@ s32 fragment40_main(s32 arg0, s32 arg1) {
 }
 
 void func_88B04170(void *arg0, s8 *arg1, s32 arg2) {
-    *(s32 *)((u8 *)arg0 + 0) = (s32)arg1;
+    *(u32 *)((u8 *)arg0 + 0) = Port_PtrToHandle(arg1); // PORT: handle in the 4-byte slot (was (s32)arg1)
     *(u8 *)((u8 *)arg0 + 4) = 0;
     *(u16 *)((u8 *)arg0 + 0x204) = 0;
     *(u16 *)((u8 *)arg0 + 0x206) = strlen(arg1);
@@ -1229,21 +1228,21 @@ s32 func_88B041C4(u8 *arg0) {
 
     result = 0;
     i = 0;
-    if (*(u8 **)arg0 == NULL || *(s32 *)(arg0 + 0x20C) != 0) return 0;
+    if (((u8 *)Port_HandleToPtr(*(u32 *)arg0)) == NULL || *(s32 *)(arg0 + 0x20C) != 0) return 0;
     if (D_80087200->buttonsPressed & 0x8000) {
         *(u8 *)(arg0 + 0x208) = 6;
     }
     if (arg0 == NULL) { } // FAKE: demotes arg0 in uopt's save-register walk; without it the diff score is 190
     while (1) {
-        value = *(u8 *)(*(s16 *)(arg0 + 0x204) + *(u8 **)arg0);
+        value = *(u8 *)(*(s16 *)(arg0 + 0x204) + ((u8 *)Port_HandleToPtr(*(u32 *)arg0)));
         *(u8 *)(arg0 + *(s16 *)(arg0 + 0x204) + 4) = value;
         *(s16 *)(arg0 + 0x204) += 1;
         if (value >= 0x80 && func_8003514C() == 0) {
-            *(s8 *)(arg0 + *(s16 *)(arg0 + 0x204) + 4) = *(s8 *)(*(s16 *)(arg0 + 0x204) + *(u8 **)arg0);
+            *(s8 *)(arg0 + *(s16 *)(arg0 + 0x204) + 4) = *(s8 *)(*(s16 *)(arg0 + 0x204) + ((u8 *)Port_HandleToPtr(*(u32 *)arg0)));
             *(s16 *)(arg0 + 0x204) += 1;
         } else if (value == 0x3C) {
             do {
-                value = *(u8 *)(*(s16 *)(arg0 + 0x204) + *(u8 **)arg0);
+                value = *(u8 *)(*(s16 *)(arg0 + 0x204) + ((u8 *)Port_HandleToPtr(*(u32 *)arg0)));
                 *(u8 *)(arg0 + *(s16 *)(arg0 + 0x204) + 4) = value;
                 *(s16 *)(arg0 + 0x204) += 1;
             } while (value != 0x3E);

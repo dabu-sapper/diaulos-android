@@ -45,14 +45,14 @@ s32 func_885045B0(s32 mode, void *arg1) {
     s32 index;
 
     if (mode == 5) {
-        index = *(s32 *)((u8 *)D_8009491C + 0x14);
+        index = (s32)D_8009491C->unk_000.unk_14; // PORT: typed (were N64 offsets 0x14 and 0x1D)
         gDPPipeSync(D_800D0510++);
-        gDPSetEnvColor(D_800D0510++, 0, 0, 0, ((u8 *)D_8009491C)[0x1D]);
+        gDPSetEnvColor(D_800D0510++, 0, 0, 0, D_8009491C->materialAlpha);
         if (D_885229B0[index].unk_004 != -1) {
             gSPSegment(D_800D0510++, 0xF,
-                       func_8004CA60(func_8004C990(0x39, *(u16 *)((u8 *)&D_885229B0[index] + 0x190))));
+                       func_8004CA60(func_8004C990(0x39, (u16)D_885229B0[index].unk_190)));
             gSPSegment(D_800D0510++, 0xE, func_8004CA60(func_8004C990(0x104, D_885229B0[index].unk_004)));
-            gSPDisplayList(D_800D0510++, *(void **)((u8 *)arg1 + 0x14));
+            gSPDisplayList(D_800D0510++, ((S1_GraphNode *)arg1)->unk_14); // PORT: the graph node's word at N64 0x14
         }
         GeoRender_ApplyMaterialState();
     }
@@ -138,9 +138,9 @@ void func_88504828(void) {
 
     rec = D_885229B0;
     for (i = 0; i < 4; i++, rec++) {
-        *(s32 *)((u8 *)rec + 0x0) = 0;
-        *(s16 *)((u8 *)rec + 0x4) = -1;
-        *(s32 *)((u8 *)rec + 0x8) = 0;
+        rec->unk_000 = 0;
+        rec->unk_004 = -1;
+        rec->unk_008 = 0;
     }
 
     func_88504704();
@@ -160,8 +160,8 @@ void func_88504828(void) {
                 // temp-creation order: index temp t8 first, multiply chain after.
                 rec = &D_885229B0[((s8 *)D_88523008)[0]++];
             }
-            *(s16 *)((u8 *)rec + 0x4) = i;
-            *(s32 *)((u8 *)rec + 0x8) = readiness;
+            rec->unk_004 = i;
+            rec->unk_008 = readiness;
             switch (readiness) {
                 case 0:
                 case 2:
@@ -169,30 +169,30 @@ void func_88504828(void) {
                 case 4:
                     switch (*(u8 *)(info + 1)) {
                         case 1:
-                            *(s16 *)((u8 *)rec + 0x190) = 6;
+                            rec->unk_190 = 6;
                             break;
                         case 2:
-                            *(s16 *)((u8 *)rec + 0x190) = 5;
+                            rec->unk_190 = 5;
                             break;
                         case 3:
-                            *(s16 *)((u8 *)rec + 0x190) = 1;
+                            rec->unk_190 = 1;
                             break;
                         case 4:
-                            *(s16 *)((u8 *)rec + 0x190) = 8;
+                            rec->unk_190 = 8;
                             break;
                         case 5:
-                            *(s16 *)((u8 *)rec + 0x190) = 4;
+                            rec->unk_190 = 4;
                             break;
                         case 6:
-                            *(s16 *)((u8 *)rec + 0x190) = 7;
+                            rec->unk_190 = 7;
                             break;
                         default:
-                            *(s16 *)((u8 *)rec + 0x190) = 2;
+                            rec->unk_190 = 2;
                             break;
                     }
                     break;
                 case 1:
-                    *(s16 *)((u8 *)rec + 0x190) = 3;
+                    rec->unk_190 = 3;
                     break;
             }
         }
@@ -200,11 +200,10 @@ void func_88504828(void) {
 
     rec = D_885229B0;
     for (i = 0; i < *(s8 *)D_88523008; i++, rec++) {
-        node = (u8 *)rec + 0x28;
-        func_8003F018(node);
-        func_8003F114(node, 0, -1, D_88523004);
-        *(s32 *)(node + 0x14) = i;
-        *(u8 *)(node + 1) &= ~1;
+        func_8003F018(&rec->model); // PORT: the model field (was rec + 0x28 bytes)
+        func_8003F114((u8 *)&rec->model, 0, -1, D_88523004);
+        rec->model.unk_000.unk_14 = i;
+        rec->model.unk_000.unk_01 &= ~1;
     }
 }
 
@@ -213,7 +212,7 @@ void func_88504828(void) {
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 void func_88504A54(void) {
-    s32 state;
+    S1_MemoryBlock *state; // PORT: was s32
     state = MainPool_AllocState(main_pool_get_available(), 0);
     D_88523000 = process_geo_layout(state, &D_8850D25C);
     D_88523004 = process_geo_layout(state, &D_8850D228);
@@ -310,9 +309,7 @@ void func_88504EB8(void) {
 }
 
 /* mkdraft:func_88504EE8 begin */
-extern void func_880048D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, void (*arg9)(void), void (*arg10)(void), void *arg11, void (*arg12)(void), s32 arg13, s32 arg14, s32 arg15);
 
-extern u8 D_8800EDE8[];
 
 // Create the two secondary trade-machine panels in func_880048D4 node slots 1 and 2, then give
 // their rects their retail sizes: slot 1 is 0x1C7 x 0xA7 at (0x5E, 0xDA) and slot 2 is
@@ -323,13 +320,13 @@ extern u8 D_8800EDE8[];
 
 void func_88504EE8(void) {
     func_880048D4(0, 3, 0x5E, 0xDA, 0, 1, 0xE6, 0xFF, 0xF0, (void (*)(void)) ((uintptr_t) &D_88000E4C), (void (*)(void)) ((uintptr_t) &D_88000E4C), func_88504EAC, (void (*)(void)) ((uintptr_t) &D_88000E4C), 0, 0, 1); // PORT: uintptr_t (was u32, cut the host address) // FAKE: keeping the node callback address as a u32 expression makes IDO spill it at 0x4C; spelling it as a plain address rematerializes the constant (diff 2001).
-    *(void **)((u8 *)D_885229A0 + 4) = &D_8800ED9C;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 4) + 0x10) = 0x1C7;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 4) + 0x12) = 0xA7;
+    TRADE_MENU->windows[1] = &D_8800ED50[1];
+    TRADE_MENU->windows[1]->window.targetWidth = 0x1C7;
+    TRADE_MENU->windows[1]->window.targetHeight = 0xA7;
     func_880048D4(0, 3, 0x5B, 0x18F, 0, 1, 0xE6, 0xFF, 0xF0, (void (*)(void)) ((uintptr_t) &D_88000E4C), (void (*)(void)) ((uintptr_t) &D_88000E4C), (void *) ((uintptr_t) &D_88000E4C), (void (*)(void)) ((uintptr_t) &D_88000E4C), 0, 0, 2);
-    *(void **)((u8 *)D_885229A0 + 8) = &D_8800EDE8;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 8) + 0x10) = 0x1CC;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 8) + 0x12) = 0x31;
+    TRADE_MENU->windows[2] = &D_8800ED50[2];
+    TRADE_MENU->windows[2]->window.targetWidth = 0x1CC;
+    TRADE_MENU->windows[2]->window.targetHeight = 0x31;
 }
 /* mkdraft:func_88504EE8 end */
 
@@ -345,7 +342,7 @@ void func_88504EE8(void) {
 
 void func_88505038(void *arg0, s32 arg1) {
     unk_D_885229B0 *slot = (unk_D_885229B0 *)arg0;
-    u8 *entry = (u8 *)arg0 + 0x28;
+    u8 *entry = (u8 *)&slot->model; // PORT: the model field (was arg0 + 0x28 bytes)
 
     *(s32 *)arg0 = arg1;
     switch (arg1) {
@@ -507,15 +504,6 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 
 
 void func_885055A0(void) {
-    struct SlotModel {
-        u8 unk_000[0x1D];
-        u8 alpha;        /* 0x01D */
-        u8 unk_01E[4];   /* 0x01E rotation, x and y */
-        s16 rotationZ;   /* 0x022 */
-        f32 position[3]; /* 0x024 */
-        f32 scaleX;      /* 0x030 */
-        f32 scaleY;      /* 0x034 */
-    };
     s32 i;
     unk_D_885229B0 *p;
 
@@ -544,16 +532,16 @@ void func_885055A0(void) {
                     break;
             }
             if (*(s32 *)p != 0) {
-                struct SlotModel *model = (struct SlotModel *)((u8 *)p + 0x28);
+                S1_unk_D_86002F58_004_000 *model = &p->model; // PORT: host model fields (were a SlotModel overlay)
 
-                Vec3f_SetComponentsDuplicate(model->position,
+                Vec3f_SetComponentsDuplicate(&model->unk_024,
                                              (f32)p->unk_00C - 320.0f,
                                              240.0f - (f32)p->unk_00E,
                                              -579.0f);
-                model->rotationZ = p->unk_018;
-                model->alpha = p->unk_01A;
-                model->scaleX = p->unk_020 * p->unk_01C;
-                model->scaleY = p->unk_024 * p->unk_01C;
+                model->unk_01E.z = p->unk_018;
+                model->materialAlpha = p->unk_01A;
+                model->unk_030.x = p->unk_020 * p->unk_01C;
+                model->unk_030.y = p->unk_024 * p->unk_01C;
             }
             i++;
             p++;
@@ -663,14 +651,13 @@ void func_885059B8(void) {
     func_88504D9C();
 }
 
-extern void func_880048D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, void (*arg9)(void), void (*arg10)(void), void *arg11, void (*arg12)(void), s32 arg13, s32 arg14, s32 arg15);
 void func_88505A7C(void) {
     *(s32 *)((u8 *)&D_885229A8 + 0) = 3;
     D_8852300A = 0;
     func_880048D4(0, 3, 0xC5, 0xF1, 0, 1, 0xE6, 0xFF, 0xF0, func_885057F4, func_885059B8, &D_88000E4C, func_885057BC, 0, 0, 3);
-    *(void **)((u8 *)D_885229A0 + 0x0C) = &D_8800EE34;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 0x0C) + 0x10) = 0xF9;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 0x0C) + 0x12) = 0x79;
+    TRADE_MENU->windows[3] = &D_8800ED50[3];
+    TRADE_MENU->windows[3]->window.targetWidth = 0xF9;
+    TRADE_MENU->windows[3]->window.targetHeight = 0x79;
 }
 
 /* mkdraft:func_88505B58 begin */
@@ -686,8 +673,8 @@ void func_88505B58(void)
   s32 mode_index;
   s16 temp_a0;
   s32 flags;
-  u8 *p;
-  u8 *end;
+  unk_D_885229B0 *p; // PORT: record pointers (were u8 * walked by 0x194)
+  unk_D_885229B0 *end;
   unk_D_885229B0 *slot;
   MathUtil_Random16();
   flags = *((u16 *) (((u8 *) D_80087200) + 8));
@@ -696,29 +683,29 @@ void func_88505B58(void)
     if (D_88523009 != (-1))
     {
       slot = &D_885229B0[D_88523009];
-      if (((*((s32 *) (((u8 *) slot) + 0x19C))) == (-1)) || ((*((s16 *) (((u8 *) slot) + 0x198))) == (-1)))
+      if ((slot[1].unk_008 == (-1)) || (slot[1].unk_004 == (-1))) // PORT: the next record (was slot + 0x19C/0x198)
       {
         func_800226C0(5);
         return;
       }
-      if ((*((s32 *) (((u8 *) slot) + 0x19C))) == 0)
+      if (slot[1].unk_008 == 0)
       {
         func_800226C0(0x8F);
         *((s32 *) (&D_885229A8)) = 2;
         *((s16 *) (((u8 *) (&D_885229A8)) + 4)) = 8;
         for (mode_index = 0; mode_index != 3; mode_index++)
         {
-          p = (u8 *) (&D_885229B0[mode_index]);
-          if ((*((s16 *) (p + 0x198))) != (-1))
+          p = &D_885229B0[mode_index];
+          if (p[1].unk_004 != (-1))
           {
             if (mode_index != D_88523009)
             {
-              func_88505038(p + 0x194, 6);
+              func_88505038(&p[1], 6);
             }
             else
             {
-              func_88505038(p + 0x194, 4);
-              if (!p) // FAKE: empty block after func_88505038(p + 0x194, 4); diff score 80 without it.
+              func_88505038(&p[1], 4);
+              if (!p) // FAKE: empty block after func_88505038(&p[1], 4); diff score 80 without it.
               {
               }
             }
@@ -728,10 +715,10 @@ void func_88505B58(void)
         func_88004990(1, 0);
         func_88004990(2, 0);
         D_880068B8 = 1;
-        func_80057908(*((u8 *) (((u8 *) (&D_88522B49)) + (D_88523009 * 0x194))));
+        func_80057908((u8)D_885229B0[D_88523009 + 1].unk_004); // PORT: was the low byte of that s16 at D_88522B49 + i * 0x194
         return;
       }
-      switch (*((s32 *) (((u8 *) slot) + 0x19C)))
+      switch (slot[1].unk_008)
       {
         case 1:
           result = func_8004C874(0x34, 9);
@@ -759,11 +746,11 @@ void func_88505B58(void)
   {
     func_800226C0(3);
     *((s32 *) (&D_885229A8)) = 0;
-    p = (u8 *) (&D_885229B0[0]); end = (u8 *) (&D_88523000);
+    p = &D_885229B0[0]; end = &D_885229B0[4]; // PORT: by element (the N64 ran to D_88523000 in 0x194 steps)
     do
     {
       func_88505038(p, 0);
-      p += 0x194;
+      p++;
     }
     while (p != end);
     func_88004990(0, 0);
@@ -859,7 +846,7 @@ void func_88505EDC(void)
     case 3:
       break;
     case 1:
-      if (((*((s32 *) (((u8 *) (*((void **) (((u8 *) D_885229A0) + 4)))) + 0x20))) == 2) && ((*((s32 *) (((u8 *) D_885229A0) + 0x1C))) != 0)) {
+      if ((TRADE_MENU->windows[1]->window.state == 2) && ((*((s32 *) (((u8 *) D_885229A0) + 0x1C))) != 0)) {
         func_88505B58();
       }
       break;
@@ -881,7 +868,7 @@ extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 // Draws the three-slot menu panel: the prompt strings, each slot's name and "%s %05d" score
 // line from D_8850D678, and the two player-name rows selected by D_8852300C.
 #define MENU_STATE (*(s32 *)&D_885229A8)
-#define MENU_NODE(n) (*(s32 *)(*(u8 **)((u8 *)D_885229A0 + (n)) + 0x20))
+#define MENU_NODE(n) (TRADE_MENU->windows[(n) / 4]->window.state)
 void func_88506018(void) {
     const char *str;
     s32 i;
@@ -940,7 +927,7 @@ void func_88506018(void) {
                 }
                 xs = i * 0x8E + 0xB2;
                 ent = NULL;
-                switch (*(s32 *)((u8 *)&D_885229B0[i + 1] + 8)) {
+                switch (D_885229B0[i + 1].unk_008) {
                 case 0:
                 case 3:
                 case 4:
@@ -994,20 +981,19 @@ void func_88506018(void) {
 // PORT: Util_Malloc is declared in port_types.h
 // PORT: D_8800ED50 is declared in a header
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
-extern void func_880048D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, void (*arg9)(void), void (*arg10)(void), void *arg11, void (*arg12)(void), s32 arg13, s32 arg14, s32 arg15);
 extern s32 D_880068B4;
 void func_88506618(void) {
     func_88504828();
-    D_885229A0 = Util_Malloc(0x24);
+    D_885229A0 = Util_Malloc(sizeof(TradeMenuState)); // PORT: was 0x24
     func_88505718();
     D_88523009 = -1;
     if (D_885229B8 == 0) {
         D_88523009 = 0;
     }
     func_880048D4(0, 3, 0x41, 0x3E, 0, 1, 0xE6, 0xFF, 0xF0, func_88505EDC, func_88506018, &D_88000E4C, func_88504EB8, 0, 0, 0);
-    *(void **)((u8 *)D_885229A0 + 0) = &D_8800ED50;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 0) + 0x10) = 0x201;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 0) + 0x12) = 0x8E;
+    TRADE_MENU->windows[0] = &D_8800ED50[0];
+    TRADE_MENU->windows[0]->window.targetWidth = 0x201;
+    TRADE_MENU->windows[0]->window.targetHeight = 0x8E;
     func_88504EE8();
     func_88000288((u8 *)D_885229A0 + 0x10, 0, 0xAA, 0x46, (s32)((f32)1 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)1 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)20 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)20 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)1 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)1 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)20 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)20 / 60.0f > 0.0f) ? 0.5f : -0.5f)));
     D_880068B4 = 0;

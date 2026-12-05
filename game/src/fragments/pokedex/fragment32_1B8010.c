@@ -28,19 +28,18 @@ s32 func_88306DAC(u16 *arg0, u16 *arg1) {
     return result.first - func_80073450((*arg1 >= 0xFE) ? 0xC9 : *arg1);
 }
 
-extern void func_88004B60(void** base, s32 n, s32 (*cmp)(s32, s32));// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_16AA30.c
 void func_88306E18(s32 arg0) {
-    s32 *sp1C;
+    s32 (*sp1C)(void *, void *); // PORT: the comparator (was s32 *)
 
     switch (arg0) {                                 /* irregular */
     case 0:
-        sp1C = &func_88306D00;
+        sp1C = (s32 (*)(void *, void *))func_88306D00;
         break;
     case 1:
-        sp1C = &func_88306D6C;
+        sp1C = (s32 (*)(void *, void *))func_88306D6C;
         break;
     case 2:
-        sp1C = &func_88306DAC;
+        sp1C = (s32 (*)(void *, void *))func_88306DAC;
         break;
     }
     func_88004B60(D_88601898, D_88601896, sp1C);

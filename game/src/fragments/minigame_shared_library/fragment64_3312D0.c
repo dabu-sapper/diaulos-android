@@ -315,7 +315,7 @@ void func_87F0EEFC(void *arg0, s32 arg1) {
     s32 index;
 
     base = (u8 *)arg0 + arg1 * 0x6C0;
-    *((u8 *)arg0 + (u32)arg1 * 0x6C0 + 0x6B8) &= 0xFF7F; // FAKE: recomputes base; 0xFF7F on a byte clears bit 7
+    ((unk_func_87F0EFA0 *)((u8 *)arg0 + (u32)arg1 * 0x6C0))->unk_6B8_7 = 0; // PORT: the bit by field (N64: byte mask 0xFF7F; bitfields run the other way on the host)
     index = arg1 & -1 & -1 & -1; // FAKE: arithmetic no-op that keeps arg1 in another register
     i = 0x6A8; // FAKE: the offset goes through the loop counter
     func_8005D9E0(arg1, base + i);
@@ -384,7 +384,7 @@ void func_87F0F118(void) {
 extern s32 GbTower_ValidatePortCartridge();
 extern void func_87F0EEFC(void *, s32);
 void func_87F0F158(void *arg0, s32 arg1) {
-    if (((*(u32 *)((u8 *)arg0 + arg1 * 0x6C0 + 0x6B8) >> 31) != 0) &&
+    if ((((unk_func_87F0EFA0 *)((u8 *)arg0 + arg1 * 0x6C0))->unk_6B8_7 != 0) /* PORT: by field */ &&
         (GbTower_ValidatePortCartridge(arg1) == 0)) {
         func_87F0EEFC(arg0, arg1);
     }
@@ -394,7 +394,7 @@ extern s32 func_8005A0B4(s32);
 extern void func_87F0EEFC(void *, s32);
 void func_87F0F1C0(void *arg0, s32 arg1) {
     func_87F0F3E4(arg0);
-    if (((*(u32 *)((u8 *)arg0 + arg1 * 0x6C0 + 0x6B8) >> 31) != 0) &&
+    if ((((unk_func_87F0EFA0 *)((u8 *)arg0 + arg1 * 0x6C0))->unk_6B8_7 != 0) /* PORT: by field */ &&
         (func_8005A0B4(arg1) == 0)) {
         func_87F0EEFC(arg0, arg1);
     }

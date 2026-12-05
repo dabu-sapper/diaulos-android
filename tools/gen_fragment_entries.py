@@ -15,10 +15,10 @@ sympat = re.compile(r"^\s+0x([0-9a-f]{8,16})\s+([A-Za-z_]\w*)\s*(?:=.*)?$")
 frags = {}
 cur = None
 for i, l in enumerate(mp):
-    m = re.match(r"^\s+0x([0-9a-f]{8,16})\s+(fragment\d+)_ROM_START\s*=", l)
+    m = re.match(r"^\s+0x([0-9a-f]{8,16})\s+(fragment\d+|gb_tower_emulator)_ROM_START\s*=", l)
     if m:
         frags.setdefault(m.group(2), {})["rom"] = int(m.group(1), 16)
-    m = re.match(r"^\s+0x([0-9a-f]{8,16})\s+(fragment\d+)_TEXT_START\s*=", l)
+    m = re.match(r"^\s+0x([0-9a-f]{8,16})\s+(fragment\d+|gb_tower_emulator)_TEXT_START\s*=", l)
     if m:
         name = m.group(2)
         frags.setdefault(name, {})["text"] = int(m.group(1), 16)
@@ -38,7 +38,7 @@ CPFX = "_" if __import__("sys").platform == "darwin" else ""
 _nm = subprocess.run(["nm", "-g", str(root / "build/libdiaulos_game.a")], capture_output=True, text=True).stdout
 defined = {l.split()[2][len(CPFX):] for l in _nm.splitlines() if len(l.split()) == 3 and l.split()[1] in "TtDd"}
 rows, missing = [], []
-for name, f in sorted(frags.items(), key=lambda kv: int(kv[0][8:])):
+for name, f in sorted(frags.items(), key=lambda kv: kv[1].get("rom", 0)):
     if "rom" not in f or "text" not in f or "header" not in f:
         missing.append(name); continue
     hb = dec / f"assets/us/{f['header']}_header.textbin.bin"

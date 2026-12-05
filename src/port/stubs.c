@@ -19,9 +19,81 @@ typedef uint64_t u64;
 void _bcopy(void* src, void* dst, s32 n) { memmove(dst, src, (size_t)n); }
 void __bcopy(void* src, void* dst, s32 n) { memmove(dst, src, (size_t)n); }
 
-// through double: glibc exports __sinf as its own sinf, so calling sinf here would call this function again
-float __sinf(float x) { return (float)sin((double)x); }
-float __cosf(float x) { return (float)cos((double)x); }
+// libultra's __sinf/__cosf (game/lib/ultralib/src/gu/sinf.c, cosf.c): the same Cody-Waite reduction and polynomial,
+// so results round exactly as on the console (the host's sin/cos differ in the last bits, and mini-game physics such as
+// Topsy-Turvy's amplify that until the matches play out differently). The constants are the SDK's bit patterns; the
+// SDK files themselves are not compiled because their `du` constants are word-ordered for a big-endian host and they
+// define weak sinf/cosf aliases that would replace the host's.
+static double Port_LibultraDouble(u64 bits) {
+    double d;
+    memcpy(&d, &bits, sizeof d);
+    return d;
+}
+static int Port_LibultraRound(double d) { return (int)((d >= 0.0) ? (d + 0.5) : (d - 0.5)); }
+static double Port_LibultraPoly(double dx) {
+    double xsq = dx * dx;
+    double poly = ((Port_LibultraDouble(0x3EC5DBDF0E314BFEull) * xsq + Port_LibultraDouble(0xBF29F6FFEEA56814ull)) * xsq +
+                   Port_LibultraDouble(0x3F8110ED3804C2A0ull)) * xsq + Port_LibultraDouble(0xBFC55554BC83656Dull);
+    return dx + (dx * xsq) * poly;
+}
+#define PORT_LIBULTRA_RPI Port_LibultraDouble(0x3FD45F306DC9C883ull)
+#define PORT_LIBULTRA_PIHI Port_LibultraDouble(0x400921FB50000000ull)
+#define PORT_LIBULTRA_PILO Port_LibultraDouble(0x3E6110B4611A6263ull)
+
+float __sinf(float x) {
+    u32 ix;
+    s32 xpt;
+    double dx, dn, result;
+    int n;
+
+    memcpy(&ix, &x, sizeof ix);
+    xpt = (s32)(ix >> 22) & 0x1FF;
+    if (xpt < 0xFF) {
+        if (xpt >= 0xE6) {
+            return (float)Port_LibultraPoly(x);
+        }
+        return x;
+    }
+    if (xpt < 0x136) {
+        dx = x;
+        dn = dx * PORT_LIBULTRA_RPI;
+        n = Port_LibultraRound(dn);
+        dn = n;
+        dx = dx - dn * PORT_LIBULTRA_PIHI;
+        dx = dx - dn * PORT_LIBULTRA_PILO;
+        result = Port_LibultraPoly(dx);
+        return (n & 1) == 0 ? (float)result : -(float)result;
+    }
+    if (x != x) {
+        return x;
+    }
+    return 0.0f;
+}
+
+float __cosf(float x) {
+    u32 ix;
+    s32 xpt;
+    double dx, dn, result;
+    int n;
+
+    memcpy(&ix, &x, sizeof ix);
+    xpt = (s32)(ix >> 22) & 0x1FF;
+    if (xpt < 0x136) {
+        dx = (x > 0) ? x : -x;
+        dn = dx * PORT_LIBULTRA_RPI + 0.5;
+        n = Port_LibultraRound(dn);
+        dn = n;
+        dn -= 0.5;
+        dx = dx - dn * PORT_LIBULTRA_PIHI;
+        dx = dx - dn * PORT_LIBULTRA_PILO;
+        result = Port_LibultraPoly(dx);
+        return (n & 1) == 0 ? (float)result : -(float)result;
+    }
+    if (x != x) {
+        return x;
+    }
+    return 0.0f;
+}
 u64 __ull_rem(u64 a, u64 b) { return a % b; }
 float __ull_to_f(u64 a) { return (float)a; }
 
@@ -84,8 +156,7 @@ void Yay0_Decompress(void* srcv, void* dstv) {
 void func_80050BA0(void* src, void* dst) { Yay0_Decompress(src, dst); }
 
 // ---- TODO(port): hand-written assembly with no host implementation yet ------------------------------
-// GB Tower emulator core (src/fragments/gb_tower_emulator/gb_tower_emulator_code_asm.s).
-// (GbEmu_InitContext, GbCpu_Execute, GbSgb_RenderBorder: native core in gb_core.c)
+// (GB Tower's Game Boy core, gb_tower_emulator_core.s: game/src/fragments/gb_tower_emulator/gb_tower_emulator_core.c)
 // (libgsm speech decoder kernels, src/libgsm.s: game/src/libgsm/libgsm.c)
 void set_watch_lohi(s32 a) { (void)a; }
 
@@ -203,18 +274,7 @@ void osSyncPrintf(const char* fmt, ...) { (void)fmt; }
 // osInitialize's common part (the port's osInitialize is empty too: os_devices.cpp)
 void __osInitialize_common(void) {}
 
-// TODO(port): the Transfer Pak. Until it is emulated, no controller has one: the game reads PFS_ERR_NOPACK (1).
-s32 osGbpakInit(void* mq, void* pfs, int channel) { (void)mq; (void)pfs; (void)channel; return 1; }
-s32 osGbpakPower(void* pfs, s32 flag) { (void)pfs; (void)flag; return 1; }
-s32 osGbpakGetStatus(void* pfs, u8* status) { (void)pfs; if (status) *status = 0; return 1; }
-s32 osGbpakReadWrite(void* pfs, uint16_t flag, uint16_t address, u8* buffer, uint16_t size) {
-    (void)pfs; (void)flag; (void)address; (void)buffer; (void)size;
-    return 1;
-}
-s32 osGbpakReadId(void* pfs, void* id, u8* status) { (void)pfs; (void)id; if (status) *status = 0; return 1; }
-s32 osGbpakCheckConnector(void* pfs, u8* status) { (void)pfs; if (status) *status = 0; return 1; }
-// No Controller Pak either: no bit set in the pattern
-s32 osPfsIsPlug(void* mq, u8* pattern) { (void)mq; if (pattern) *pattern = 0; return 0; }
+// The Transfer Pak (osPfsIsPlug and the osGbpak* calls): transfer_pak.cpp (PORT_GB_ROM / PORT_GB_SAVE).
 
 // Move-animation frame capture and battle boot (Plethron's xcheck.cpp) are not ported: always inactive
 int Port_XcheckAnimActive(void) { return 0; }

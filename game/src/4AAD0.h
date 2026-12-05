@@ -13,5 +13,6 @@ typedef struct unk_D_801270AC {
 /* Function prototypes */
 void func_80049ED0(void);
 s32 Input_GetRepeatedDPad(void);
+void Input_SetRepeatController(void *value); // PORT: a pointer (was s32)
 
 #endif // _4AAD0_H_

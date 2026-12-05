@@ -151,7 +151,7 @@ u16 MysteryGift_ReceiveReward_fragment88(u8 slot) {
 }
 
 // Prefer an unowned decoration (256 + decoration ID), then an item, then Berry.
-u16 MysteryGift_SelectReward_fragment88(s32 decoration_flags_addr) {
+u16 MysteryGift_SelectReward_fragment88(u8 *decoration_flags_addr) { // PORT: a pointer (was s32)
     u16 result;
     u8 index;
 
@@ -203,7 +203,7 @@ void MysteryGift_BuildTeam_fragment88(u8 slot) {
     func_8005E1F0(slot, &D_81C00940);
 }
 
-void func_81C00740(u8 arg0, s16 *arg1, s16 *arg2, s32 arg3, u8 arg4) {
+void func_81C00740(u8 arg0, s16 *arg1, s16 *arg2, u8 *arg3, u8 arg4) { // PORT: arg3 a pointer (was s32)
     if (MysteryGift_TryPrepareSelections_fragment88(arg0, arg4) != 0) {
         MysteryGift_BuildTeam_fragment88(arg0);
         *arg1 = MysteryGift_ReceiveReward_fragment88(arg0);

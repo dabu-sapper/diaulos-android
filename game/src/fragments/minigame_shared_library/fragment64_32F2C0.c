@@ -80,7 +80,7 @@ void func_87F0C7B0(FadeTimer* unused) {
     }
 }
 void func_87F0C88C(FadeTimer* timer) {
-    if ((*(u32*)((u8*)timer + 8) >> 31)) {
+    if (timer->active) { // PORT: by field (N64: the word's top bit)
         gSPDisplayList(D_800D0510++, D_80094E38);
         func_8004D19C(0xC7, 0xB6, func_8004C990(0x139, 0), 0, 0);
         gSPDisplayList(D_800D0510++, D_80094F50);
