@@ -78,7 +78,9 @@ ares to reach the battle plus about 2 minutes per move, and less for the port. `
 
 - `<out>/<batch>/run.log`: "sync points reached n/m" per side. A timeout means the move did not play on that side
   (for example "But it failed!" against Splash, such as Dream Eater or Counter). Only a timeout on the port side alone
-  is a port problem.
+  is a port problem. A port that hangs (its picture stands still for 30000 retraces, `SCREEN_DIFF_PORT_HANG`) is
+  stopped by `run.py`, which adds a `*** hang` line to `port.log` and keeps the pictures taken before it; `sheets.py`
+  lists hangs at the top of `summary.md` like crashes.
 - `<out>/report/report.md`: every picture, worst first, with score (mean RGB difference 0-255), the ares frame offset
   that matched best, and hints (missing content, colour shift, blur, timing). `<out>/report/cmp/*.png` shows
   port | ares | difference.
