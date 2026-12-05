@@ -19,9 +19,81 @@ typedef uint64_t u64;
 void _bcopy(void* src, void* dst, s32 n) { memmove(dst, src, (size_t)n); }
 void __bcopy(void* src, void* dst, s32 n) { memmove(dst, src, (size_t)n); }
 
-// through double: glibc exports __sinf as its own sinf, so calling sinf here would call this function again
-float __sinf(float x) { return (float)sin((double)x); }
-float __cosf(float x) { return (float)cos((double)x); }
+// libultra's __sinf/__cosf (game/lib/ultralib/src/gu/sinf.c, cosf.c): the same Cody-Waite reduction and polynomial,
+// so results round exactly as on the console (the host's sin/cos differ in the last bits, and mini-game physics such as
+// Topsy-Turvy's amplify that until the matches play out differently). The constants are the SDK's bit patterns; the
+// SDK files themselves are not compiled because their `du` constants are word-ordered for a big-endian host and they
+// define weak sinf/cosf aliases that would replace the host's.
+static double Port_LibultraDouble(u64 bits) {
+    double d;
+    memcpy(&d, &bits, sizeof d);
+    return d;
+}
+static int Port_LibultraRound(double d) { return (int)((d >= 0.0) ? (d + 0.5) : (d - 0.5)); }
+static double Port_LibultraPoly(double dx) {
+    double xsq = dx * dx;
+    double poly = ((Port_LibultraDouble(0x3EC5DBDF0E314BFEull) * xsq + Port_LibultraDouble(0xBF29F6FFEEA56814ull)) * xsq +
+                   Port_LibultraDouble(0x3F8110ED3804C2A0ull)) * xsq + Port_LibultraDouble(0xBFC55554BC83656Dull);
+    return dx + (dx * xsq) * poly;
+}
+#define PORT_LIBULTRA_RPI Port_LibultraDouble(0x3FD45F306DC9C883ull)
+#define PORT_LIBULTRA_PIHI Port_LibultraDouble(0x400921FB50000000ull)
+#define PORT_LIBULTRA_PILO Port_LibultraDouble(0x3E6110B4611A6263ull)
+
+float __sinf(float x) {
+    u32 ix;
+    s32 xpt;
+    double dx, dn, result;
+    int n;
+
+    memcpy(&ix, &x, sizeof ix);
+    xpt = (s32)(ix >> 22) & 0x1FF;
+    if (xpt < 0xFF) {
+        if (xpt >= 0xE6) {
+            return (float)Port_LibultraPoly(x);
+        }
+        return x;
+    }
+    if (xpt < 0x136) {
+        dx = x;
+        dn = dx * PORT_LIBULTRA_RPI;
+        n = Port_LibultraRound(dn);
+        dn = n;
+        dx = dx - dn * PORT_LIBULTRA_PIHI;
+        dx = dx - dn * PORT_LIBULTRA_PILO;
+        result = Port_LibultraPoly(dx);
+        return (n & 1) == 0 ? (float)result : -(float)result;
+    }
+    if (x != x) {
+        return x;
+    }
+    return 0.0f;
+}
+
+float __cosf(float x) {
+    u32 ix;
+    s32 xpt;
+    double dx, dn, result;
+    int n;
+
+    memcpy(&ix, &x, sizeof ix);
+    xpt = (s32)(ix >> 22) & 0x1FF;
+    if (xpt < 0x136) {
+        dx = (x > 0) ? x : -x;
+        dn = dx * PORT_LIBULTRA_RPI + 0.5;
+        n = Port_LibultraRound(dn);
+        dn = n;
+        dn -= 0.5;
+        dx = dx - dn * PORT_LIBULTRA_PIHI;
+        dx = dx - dn * PORT_LIBULTRA_PILO;
+        result = Port_LibultraPoly(dx);
+        return (n & 1) == 0 ? (float)result : -(float)result;
+    }
+    if (x != x) {
+        return x;
+    }
+    return 0.0f;
+}
 u64 __ull_rem(u64 a, u64 b) { return a % b; }
 float __ull_to_f(u64 a) { return (float)a; }
 
