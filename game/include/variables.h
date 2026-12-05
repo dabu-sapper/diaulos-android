@@ -1981,7 +1981,7 @@ extern s16 D_83403E18;
 extern s16 D_83403E1C;
 extern u8 D_83403E20[];
 extern s32 D_83404130;
-extern s32 D_83404148[7];
+extern s32 D_83404148[7] __attribute__((aligned(4))); // PORT: a lift alias 24 bytes into its block: clang must not assume 16-byte alignment
 extern s32 D_83404160;
 extern u8* D_83404168;
 extern s16* D_8340416C;
@@ -2932,11 +2932,11 @@ extern Vtx D_8650C0A0[12]; // PORT: declared so the lifter sizes it: D_8650C2C8'
 extern Vtx D_8650C160[14]; // PORT: 14 vertices (G_VTX at D_8650C300); was [18], which ran into the display list at 8650C240
 extern Gfx D_8650C288[24];
 extern u8 D_8650C348[];
-extern s32 D_8650C404[10]; // PORT: sized (digit texture table 0..9; D_8650C408 is [1])
+extern s32 D_8650C404[10] __attribute__((aligned(4))); // PORT: a lift alias 188 bytes into its block: clang must not assume 16-byte alignment // PORT: sized (digit texture table 0..9; D_8650C408 is [1])
 extern s32 D_8650C408;
 extern s32 D_8650C42C;
-extern s32 D_8650C434[10]; // PORT: sized (badge texture table)
-extern s32 D_8650C45C[4]; // PORT: sized (one COM level per player; lifted as 1 element, [3] aliased D_8650C46C)
+extern s32 D_8650C434[10] __attribute__((aligned(4))); // PORT: a lift alias 236 bytes into its block: clang must not assume 16-byte alignment // PORT: sized (badge texture table)
+extern s32 D_8650C45C[4] __attribute__((aligned(4))); // PORT: a lift alias 276 bytes into its block: clang must not assume 16-byte alignment // PORT: sized (one COM level per player; lifted as 1 element, [3] aliased D_8650C46C)
 extern s32 D_8650C46C;
 extern s32 D_8650C470;
 extern s32 D_8650C474;
@@ -2958,7 +2958,7 @@ extern f32 D_8650C4D0;
 extern s32 D_8650C4D4;
 extern f32 D_8650C4D8;
 extern s32 D_8650C4DC;
-extern s32 D_8650C4E0[4];
+extern s32 D_8650C4E0[4] __attribute__((aligned(4))); // PORT: a lift alias 408 bytes into its block: clang must not assume 16-byte alignment
 extern s32 D_8650C4F0;
 extern f32 D_8650C4F4;
 extern f32 D_8650C4F8;
@@ -2981,10 +2981,10 @@ extern s32 D_8650C634;
 extern s32 D_8650C638;
 extern Vtx D_8650C640[];
 extern s32 D_8650C728[7];
-extern s32 D_8650C744[7];
+extern s32 D_8650C744[7] __attribute__((aligned(4))); // PORT: a lift alias 1020 bytes into its block: clang must not assume 16-byte alignment
 extern u8 D_8650C760[];
-extern s32 D_8650C814[7];
-extern s32 D_8650C830[7];
+extern s32 D_8650C814[7] __attribute__((aligned(4))); // PORT: a lift alias 1228 bytes into its block: clang must not assume 16-byte alignment
+extern s32 D_8650C830[7] __attribute__((aligned(4))); // PORT: a lift alias 1256 bytes into its block: clang must not assume 16-byte alignment
 extern u8 D_8650C884[];
 extern u8 D_8650C940[];
 extern u8 D_8650C9FC[];
@@ -3181,7 +3181,7 @@ extern u8 D_8670B7DC[];
 extern f32 D_8670B810[];
 extern Vtx D_8670B850[16]; // PORT: sized to D_8670B950 (sub-labels D_8670B860..)
 extern u8 D_8670B950[];
-extern u8 D_8670B970[0x34]; // PORT: a geo layout; sized to D_8670B9A4 (sub-label D_8670B980)
+extern u8 D_8670B970[0x34] __attribute__((aligned(4))); // PORT: a lift alias 904 bytes into its block: clang must not assume 16-byte alignment // PORT: a geo layout; sized to D_8670B9A4 (sub-label D_8670B980)
 extern u8 D_8670B9A4[];
 extern u8 D_8670B9D8[];
 extern u8 D_8670BA0C[];
@@ -3352,7 +3352,7 @@ extern u8 D_86807F10[];
 extern u8 D_86807F88[];
 extern u8 D_86807FD0[];
 extern s32 D_8680804C;
-extern f32 D_86808050[4];
+extern f32 D_86808050[4] __attribute__((aligned(4))); // PORT: a lift alias 4 bytes into its block: clang must not assume 16-byte alignment
 extern f32 D_86808060;
 extern f32 D_86808064;
 extern s32 D_8680806C;
@@ -3441,14 +3441,14 @@ extern f32 D_86A0D890[];
 extern f32 D_86A0F154[][3];
 extern f32 D_86A0F278[];
 extern f32 D_86A0F29C[];
-extern f32 D_86A0F2BC[6];
+extern f32 D_86A0F2BC[6] __attribute__((aligned(4))); // PORT: a lift alias 696 bytes into its block: clang must not assume 16-byte alignment
 extern s32 D_86A0F304[8];
 extern s32 D_86A0F324[4];
 extern s32 D_86A0F334[4];
 extern f32 D_86A0F344[11];
-extern s32 D_86A0F370[4];
-extern s32 D_86A0F380[4];
-extern f32 D_86A0F390[7];
+extern s32 D_86A0F370[4] __attribute__((aligned(4))); // PORT: a lift alias 876 bytes into its block: clang must not assume 16-byte alignment
+extern s32 D_86A0F380[4] __attribute__((aligned(4))); // PORT: a lift alias 892 bytes into its block: clang must not assume 16-byte alignment
+extern f32 D_86A0F390[7] __attribute__((aligned(4))); // PORT: a lift alias 908 bytes into its block: clang must not assume 16-byte alignment
 extern s32 D_86A0F8E0;
 extern s32 D_86A0F8E4;
 extern u8* D_86A11188;
@@ -3469,7 +3469,7 @@ extern s32 D_86A444A8;
 extern s32 D_86A444AC;
 extern s32 D_86A444B0;
 extern s32 D_86A444C4;
-extern s32 D_86A444D8[4];
+extern s32 D_86A444D8[4] __attribute__((aligned(4))); // PORT: a lift alias 232 bytes into its block: clang must not assume 16-byte alignment
 extern s32 D_86A44568;
 extern s32 D_86A4456C;
 extern s32 D_86A44570;
@@ -3501,7 +3501,7 @@ extern f32 D_86B0D1F8;
 extern f32 D_86B0D1FC[];
 extern f32 D_86B0D20C[];
 extern f32 D_86B0D2D4[];
-extern u8 D_86B0D384[];
+extern u32 D_86B0D384[0x4B4 / 4]; // PORT: fragment 61's state template, all words (was u8[], lifted big-endian)
 extern u32 D_86B0D838[];
 extern u32 D_86B0D83C;
 extern u32 D_86B0D840;
@@ -3519,16 +3519,9 @@ extern f32 D_86B0DD90;
 extern f32 D_86B0DD94;
 extern f32 D_86B0DD98;
 extern s32 D_86B0E0A0;
-extern s32 D_86B0E0A4;
-extern s32 D_86B0E0B0;
-extern u8 D_86B0E0E0[];
 extern s32 D_86B0E100;
-extern u8 D_86B0E148[];
-extern s32 D_86B0E7F4;
 extern u16 D_86B12AE8[];
-extern u32 D_86B16D90[];
 extern u16 D_86B178E0;
-extern s32 D_86B17910;
 extern u8 D_86B17A78[];
 extern u8 D_86B17A88[];
 extern s32 D_86B17AAC;
@@ -3538,13 +3531,13 @@ extern s32 D_86B17AB8;
 extern s32 D_86B17ABC;
 extern f32 D_86B17AC0[];
 extern u8 D_86B17B0C;
-extern s32 D_86B17B40[4];
+extern s32 D_86B17B40[4] __attribute__((aligned(4))); // PORT: a lift alias 200 bytes into its block: clang must not assume 16-byte alignment
 extern s32 D_86B17BF4;
 extern s32 D_86B17BF8;
 extern s32 D_86B17BFC;
 extern s32 D_86B17C00;
 extern s32 D_86B17C18;
-extern s32 D_86B17C1C[4];
+extern s32 D_86B17C1C[4] __attribute__((aligned(4))); // PORT: a lift alias 420 bytes into its block: clang must not assume 16-byte alignment
 extern s32 D_86B17CEC;
 extern s32 D_86B17CF0;
 extern s32 D_86B17CF4;
@@ -3554,16 +3547,13 @@ extern s32 D_86B17D00;
 extern u8 D_86B17D04[];
 extern u8 D_86B17DA4[];
 extern s32 D_86B17DD4;
-extern s32 D_86B17DDC[4];
-extern s32 D_86B17DEC[4];
-extern s32 D_86B17DFC[4];
+extern s32 D_86B17DDC[4] __attribute__((aligned(4))); // PORT: a lift alias 868 bytes into its block: clang must not assume 16-byte alignment
+extern s32 D_86B17DEC[4] __attribute__((aligned(4))); // PORT: a lift alias 884 bytes into its block: clang must not assume 16-byte alignment
+extern s32 D_86B17DFC[4] __attribute__((aligned(4))); // PORT: a lift alias 900 bytes into its block: clang must not assume 16-byte alignment
 extern u8 D_86B17E2C;
 extern s32 D_86B17EAC;
-extern s32 D_86B17F1C[4];
+extern s32 D_86B17F1C[4] __attribute__((aligned(4))); // PORT: a lift alias 1188 bytes into its block: clang must not assume 16-byte alignment
 extern Gfx* D_86B180D8;
-extern u8* D_86B180E0[];
-extern u8* D_86B18180[];
-extern u8 D_86B181C8[];
 extern u8* D_86B18208;
 extern u16 D_86B18210;
 extern s32 D_86B18214;
@@ -3688,12 +3678,12 @@ extern u8 D_87E1B1B0[];
 extern u8 D_87E1B270[]; // PORT: a geo layout (was one u8: the lifter sized it 1 byte)
 extern u8 D_87E1B2DC[]; // PORT: a geo layout (was one u8)
 extern u8 D_87E1B310[]; // PORT: a geo layout (was one u8)
-extern s32 D_87E1B3A4[4];
-extern s32 D_87E1B3B4[4];
-extern s32 D_87E1B3C4[4];
-extern s32 D_87E1B3D4[4];
-extern s32 D_87E1B3E4[4];
-extern s32 D_87E1B3F4[4];
+extern s32 D_87E1B3A4[4] __attribute__((aligned(4))); // PORT: a lift alias 1564 bytes into its block: clang must not assume 16-byte alignment
+extern s32 D_87E1B3B4[4] __attribute__((aligned(4))); // PORT: a lift alias 1580 bytes into its block: clang must not assume 16-byte alignment
+extern s32 D_87E1B3C4[4] __attribute__((aligned(4))); // PORT: a lift alias 1596 bytes into its block: clang must not assume 16-byte alignment
+extern s32 D_87E1B3D4[4] __attribute__((aligned(4))); // PORT: a lift alias 1612 bytes into its block: clang must not assume 16-byte alignment
+extern s32 D_87E1B3E4[4] __attribute__((aligned(4))); // PORT: a lift alias 1628 bytes into its block: clang must not assume 16-byte alignment
+extern s32 D_87E1B3F4[4] __attribute__((aligned(4))); // PORT: a lift alias 1644 bytes into its block: clang must not assume 16-byte alignment
 extern s32 D_87E1B404;
 extern s32 D_87E1B468[];
 extern f32 D_87E1B690;
@@ -3991,7 +3981,7 @@ extern u8 D_88308780[];
 extern u8 D_8830878C[];
 extern u8 D_883087A4[];
 extern s8 D_883087C0[17];
-extern s8 D_883087D4[18];
+extern s8 D_883087D4[18] __attribute__((aligned(4))); // PORT: a lift alias 148 bytes into its block: clang must not assume 16-byte alignment
 extern u8 D_88308894[];
 extern u8 D_8830889C[];
 extern u8 D_883088A0[];
@@ -4193,7 +4183,7 @@ extern f32 D_88C01A4C;
 extern f32 D_88C01A50;
 extern f32 D_88C01A54;
 extern u8 D_88D00740[250];
-extern u8 D_88D0083C[250];
+extern u8 D_88D0083C[250] __attribute__((aligned(4))); // PORT: a lift alias 252 bytes into its block: clang must not assume 16-byte alignment
 extern f32 D_88D00A74;
 extern f32 D_88D00A78;
 extern u8 D_8AB00000[];
@@ -4523,7 +4513,7 @@ extern s32 D_8AE0A164;
 extern u8 D_8AF00000[];
 extern s16 D_8AF263C4[];
 extern s32 D_8AF263EC;
-extern s16 D_8AF263F0[20]; // PORT: sized (the 17 type ids, then -1): unsized it was lifted as 2 entries
+extern s16 D_8AF263F0[20] __attribute__((aligned(4))); // PORT: a lift alias 44 bytes into its block: clang must not assume 16-byte alignment // PORT: sized (the 17 type ids, then -1): unsized it was lifted as 2 entries
 extern u8 D_8AF26450;
 extern u8 D_8AF26454;
 extern s16 D_8AF26464;
@@ -4859,7 +4849,7 @@ extern s16 D_8AF3480C;
 extern s16 D_8AF34812;
 extern u8 D_8AF34818[][3];
 extern s16 D_8AF34C32;
-extern u8 D_8AF34C38[250];
+extern u8 D_8AF34C38[250] __attribute__((aligned(4))); // PORT: a lift alias 1080 bytes into its block: clang must not assume 16-byte alignment
 extern s16 D_8AF34D64;
 extern s16 D_8AF34D66;
 extern s16 D_8AF34D70;
@@ -4898,7 +4888,7 @@ extern u8 D_8AF357C0;
 extern s16 D_8AF357C2;
 extern s16 D_8AF357C4;
 extern s16 D_8AF36F28;
-extern u8 D_8AF36F30[0x100]; // PORT: sized (up to 0x8AF37030); unsized the lifter stretched it over the later bss globals
+extern u8 D_8AF36F30[0x100] __attribute__((aligned(4))); // PORT: a lift alias 8 bytes into its block: clang must not assume 16-byte alignment // PORT: sized (up to 0x8AF37030); unsized the lifter stretched it over the later bss globals
 extern s16 D_8AF370F0;
 extern s16 D_8AF370F2;
 extern u8* D_8AF371F0;
