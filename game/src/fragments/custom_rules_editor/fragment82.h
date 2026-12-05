@@ -126,14 +126,6 @@ typedef struct G82Data {
     G82Group groups[6];
 } G82Data;
 
-typedef struct { u8 pad0[2]; s16 value2; u8 pad4[2]; s16 value6; u8 pad8[2]; u8 flagsA; u8 valueB; u8 countC; u8 padD[7]; s16 output14; } Fragment82BaseRateState;
-
-typedef struct { u8 pad0[6]; s16 value6; u8 pad8[2]; u8 flagsA; u8 valueB; u8 countC; u8 padD[7]; s16 output14; } Fragment82State;
-
-typedef struct { u8 pad0[6]; s16 value6; u8 pad8[2]; u8 flagsA; u8 valueB; u8 countC; u8 padD[0x16]; u8 output23; } Fragment82RateState;
-
-typedef struct { u8 pad0[2]; s16 value2; u8 pad4[2]; s16 value6; u8 pad8[2]; u8 flagsA; u8 valueB; u8 countC; u8 padD[7]; s16 output14; u8 pad16[2]; s16 value18; } Fragment82OffsetState;
-
 /* Function prototypes */
 void SpeciesMask_Invert_fragment82(u8 *mask);
 s32 func_82D00158(u8 *arg0);
@@ -186,10 +178,10 @@ void func_82D04C44(void *arg0);
 void func_82D04DC8(Fragment82MenuRow *row);
 void func_82D0599C(void *arg0);
 void func_82D05BD8(u8 *row);
-void func_82D05CF4(Fragment82BaseRateState *arg0);
-void func_82D05D74(u8 *arg0);
-void func_82D05E38(Fragment82State *arg0);
-void func_82D05EB4(Fragment82RateState *arg0);
+void func_82D05CF4(Fragment82MenuRow *row);
+void func_82D05D74(Fragment82MenuRow *row);
+void func_82D05E38(Fragment82MenuRow *row);
+void func_82D05EB4(Fragment82MenuRow *row);
 void func_82D05F30(u8 *arg0);
 void func_82D06040(u8 *arg0);
 void func_82D06150(u8 *arg0, Fragment82Rectangle *from, Fragment82Rectangle *to, u8 duration);
@@ -198,7 +190,8 @@ void func_82D06300(u8 *arg0);
 void func_82D06334(u8 *arg0);
 void func_82D06368(u8 *arg0);
 void func_82D0639C(u8 *arg0);
-void func_82D06488(Fragment82OffsetState *arg0);
+void func_82D06488(Fragment82MenuRow *row);
+void func_82D06C9C(u8 arg0, void *arg1);
 void func_82D06514(u8 *arg0);
 void func_82D065C0(u8 *arg0);
 void func_82D067A0(u8 *row);

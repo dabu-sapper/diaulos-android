@@ -1655,7 +1655,11 @@ extern char D_82D0732C[];
 extern u8 D_82D07420[];
 extern s8 D_82D07421;
 extern u8 D_82D07428[];
-extern u8 D_82D23828;
+// PORT: fragment82 (Rule Edit) bss, 0x82D23828..0x82D23D9C, sized so the lifter keeps it one block in N64 layout: the
+// names after it (D_82D23830 menu state, D_82D23938 decks, D_82D23B60 deck copy, D_82D23D84 menu state...) are
+// offsets into it, and the code reads across them (the deck copy runs up to D_82D23D84; the 0x108-byte menu state at
+// D_82D23830 covers D_82D238D8..D_82D23930). Separately sized they overran each other.
+extern u8 D_82D23828[0x574];
 extern u8 D_82D23830;
 extern s8 D_82D23831;
 extern s8 D_82D23833;

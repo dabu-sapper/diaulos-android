@@ -314,7 +314,7 @@ skip:
     case 3:
         func_800496A4(8, 1);
         for (i = 0; i < data[7]; i++) {
-            func_80049064(x + 0xF, y + 0xD + i * 0x1A, 0, (s32)data + 8 + i * 0x14);
+            func_80049064(x + 0xF, y + 0xD + i * 0x1A, 0, (const char *)(data + 8 + i * 0x14));
         }
         break;
     case 7:
@@ -352,7 +352,7 @@ skip:
         } else {
             func_8004972C(0xFF, 0xFF, 0xFF, alpha);
         }
-        func_80049064(x + 0x1DA, y + 0x20, 2, (s32)(data - (-8 - data[6] * 0x14)));
+        func_80049064(x + 0x1DA, y + 0x20, 2, (const char *)(data - (-8 - data[6] * 0x14)));
         if ((s8)data[1] == 1) {
             func_8004972C(0xFF, 0xFF, 0, 0xFF);
         } else {
@@ -360,7 +360,7 @@ skip:
         }
         func_8004C594(3, data[0xBC]);
         func_8004C8A0(buf, 0x50, 0x43, 0xD);
-        func_80049064(x + 0x1DA, y + 0x3E, 2, (s32)buf);
+        func_80049064(x + 0x1DA, y + 0x3E, 2, (const char *)buf);
         if ((s8)data[1] == 2) {
             if (data[0] == 7) {
                 func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
@@ -371,10 +371,10 @@ skip:
             func_8004972C(0xFF, 0xFF, 0xFF, alpha);
         }
         func_800496A4(8, 3);
-        func_800495BC(x + 0x18C, y + 0x5C, (s32)D_82D07310, data[0xF6]);
-        func_800495BC(x + 0x1BB, y + 0x5C, (s32)D_82D07318, data[0xF7]);
+        func_800495BC(x + 0x18C, y + 0x5C, (const char *)D_82D07310, data[0xF6]);
+        func_800495BC(x + 0x1BB, y + 0x5C, (const char *)D_82D07318, data[0xF7]);
         func_800496A4(4, 1);
-        func_80049064(x + 0x1AE, y + 0x5E, 0, (s32)D_82D07320);
+        func_80049064(x + 0x1AE, y + 0x5E, 0, (const char *)D_82D07320);
         func_800496A4(8, 3);
         if ((s8)data[1] == 3) {
             if (data[0] == 8) {
@@ -385,7 +385,7 @@ skip:
         } else {
             func_8004972C(0xFF, 0xFF, 0xFF, alpha);
         }
-        func_800495BC(x + D_82D23D90, y + 0x7A, (s32)D_82D07324, *(u16 *)(data + 0xF8));
+        func_800495BC(x + D_82D23D90, y + 0x7A, (const char *)D_82D07324, *(u16 *)(data + 0xF8));
         func_800496A4(4, 1);
         func_80049064(x + D_82D23D92, y + 0x7E, 0, func_8004C874(0x43, 0xF));
         func_80049064(x + D_82D23D94, y + 0x7E, 0, func_8004C874(0x43, 0x10));
@@ -494,22 +494,24 @@ void func_82D049A0(void *arg0) {
 
 extern void func_800499EC(void);
 void func_82D04B84(void *arg0) {
+    Fragment82MenuRow *row = arg0; // PORT: fields, not N64 offsets (the host row holds a 64-bit data pointer)
+
     gSPDisplayList(D_800D0510++, D_82D071D8);
     ParticleGfx_SetPrimColor_fragment82(
-        *(u8 *)((u8 *)arg0 + 0x20),
-        *(u8 *)((u8 *)arg0 + 0x21),
-        *(u8 *)((u8 *)arg0 + 0x22),
-        *(u8 *)((u8 *)arg0 + 0x23));
+        row->primary.r,
+        row->primary.g,
+        row->primary.b,
+        row->primary.a);
     func_82D02D20(0xF7, 0);
     func_82D03324(
-        *(s16 *)((u8 *)arg0 + 0x14),
-        *(s16 *)((u8 *)arg0 + 0x16),
-        *(u16 *)((u8 *)arg0 + 0x18));
+        row->x,
+        row->y,
+        row->width);
     func_800498C4();
     func_800496A4(0x10, 0);
     func_80049064(
-        *(s16 *)((u8 *)arg0 + 0x14) + 0x40,
-        *(s16 *)((u8 *)arg0 + 0x16) + 4,
+        row->x + 0x40,
+        row->y + 4,
         0,
         func_8004C874(0x43, 0));
     func_800499EC();
@@ -517,43 +519,44 @@ void func_82D04B84(void *arg0) {
 
 extern void func_8004972C(s32, s32, s32, s32);
 void func_82D04C44(void *arg0) {
+    Fragment82MenuRow *row = arg0; // PORT: fields, not N64 offsets (the host row holds a 64-bit data pointer)
     u8 *sp24;
 
-    sp24 = *(u8 **)((u8 *)arg0 + 0x10);
+    sp24 = row->data;
     gSPDisplayList(D_800D0510++, D_82D071D8);
     ParticleGfx_SetPrimColor_fragment82(
-        *(u8 *)((u8 *)arg0 + 0x20),
-        *(u8 *)((u8 *)arg0 + 0x21),
-        *(u8 *)((u8 *)arg0 + 0x22),
-        *(u8 *)((u8 *)arg0 + 0x23));
+        row->primary.r,
+        row->primary.g,
+        row->primary.b,
+        row->primary.a);
     func_82D02D20(0xF7, 0);
     func_82D03324(
-        *(s16 *)((u8 *)arg0 + 0x14),
-        *(s16 *)((u8 *)arg0 + 0x16),
-        *(u16 *)((u8 *)arg0 + 0x18));
+        row->x,
+        row->y,
+        row->width);
     func_800498C4();
     func_800496A4(0x10, 0);
     if (sp24[0] == 0) {
-        if (*(s8 *)(sp24 + 1) == *(u8 *)((u8 *)arg0 + 1)) {
-            func_8004972C(0xFF, 0xFF, 0, *(u8 *)((u8 *)arg0 + 0x27));
+        if (*(s8 *)(sp24 + 1) == row->index) {
+            func_8004972C(0xFF, 0xFF, 0, row->secondary.a);
         } else {
-            func_8004972C(0xFF, 0xFF, 0xFF, *(u8 *)((u8 *)arg0 + 0x27));
+            func_8004972C(0xFF, 0xFF, 0xFF, row->secondary.a);
         }
     } else {
-        func_8004972C(0xFF, 0xFF, 0xFF, *(u8 *)((u8 *)arg0 + 0x27));
+        func_8004972C(0xFF, 0xFF, 0xFF, row->secondary.a);
     }
     func_80049064(
-        *(s16 *)((u8 *)arg0 + 0x14) + 0x40,
-        *(s16 *)((u8 *)arg0 + 0x16) + 4,
+        row->x + 0x40,
+        row->y + 4,
         0,
-        func_8004C874(0x43, *(u8 *)((u8 *)arg0 + 1) + 1));
+        func_8004C874(0x43, row->index + 1));
     func_800499EC();
-    if (*(u8 *)((u8 *)arg0 + 0xB) == 0 &&
-        *(s8 *)(sp24 + 1) == *(u8 *)((u8 *)arg0 + 1) &&
+    if (row->phase == 0 &&
+        *(s8 *)(sp24 + 1) == row->index &&
         sp24[0] == 0) {
         Ui_DrawAnimatedTextureMarker(
-            (s16)(*(s16 *)((u8 *)arg0 + 0x14) + 0x18),
-            (s16)(*(s16 *)((u8 *)arg0 + 0x16) + 4));
+            (s16)(row->x + 0x18),
+            (s16)(row->y + 4));
     }
 }
 
@@ -745,7 +748,8 @@ void func_82D05C90(void) {
     u8 *end;
     Fragment82GlobalState *viewport = &D_82D07198;
     func_82D02B44(viewport->x, viewport->y, viewport->width, viewport->height);
-    row = ((u8 *)D_82D06FB4); end = (u8 *)&D_82D0716C;
+    // PORT: walk the 11 rows by count; D_82D0716C (the N64 end address) is separate storage on the host
+    row = ((u8 *)D_82D06FB4); end = (u8 *)&D_82D06FB4[11];
     do {
         func_82D05BD8(row);
         row += sizeof(Fragment82MenuRow);
@@ -753,43 +757,40 @@ void func_82D05C90(void) {
 }
 
 extern u8 D_82D07184;
-void func_82D05CF4(Fragment82BaseRateState *arg0) {
-    if (D_82D07184 >= arg0->countC) {
-        arg0->flagsA |= 1;
-        arg0->output14 = arg0->value2 + (arg0->value6 * arg0->countC) / D_82D07184;
+void func_82D05CF4(Fragment82MenuRow *row) {
+    if (D_82D07184 >= row->timer) {
+        row->flags |= 1;
+        row->x = row->start_x + (row->delta_x * row->timer) / D_82D07184;
     }
 }
 
-void func_82D05D74(u8 *arg0) {
-    typedef struct { u8 pad0[6]; s16 value6; u8 pad8[2]; u8 flagsA; u8 valueB; u8 countC; u8 padD[0x16]; u8 output23; u8 pad24[3]; u8 output27; } LocalRateState;
-    LocalRateState *s = (LocalRateState *)arg0;
-
-    if (D_82D07184 >= s->countC) {
-        if (s->countC == 0) {
-            s->output23 = D_82D06F9B;
-            s->output27 = 0xFF;
+void func_82D05D74(Fragment82MenuRow *row) {
+    if (D_82D07184 >= row->timer) {
+        if (row->timer == 0) {
+            row->primary.a = D_82D06F9B;
+            row->secondary.a = 0xFF;
             return;
         }
-        s->output23 = (s->countC * D_82D06F9B) / D_82D07184;
-        s->output27 = (s->countC * 0xFF) / D_82D07184;
+        row->primary.a = (row->timer * D_82D06F9B) / D_82D07184;
+        row->secondary.a = (row->timer * 0xFF) / D_82D07184;
     }
 }
 
 extern u8 D_82D07188;
-void func_82D05E38(Fragment82State *arg0) {
-    if (D_82D07188 >= arg0->countC) {
-        arg0->flagsA |= 1;
-        arg0->output14 = (-arg0->value6 * arg0->countC) / D_82D07184;
+void func_82D05E38(Fragment82MenuRow *row) {
+    if (D_82D07188 >= row->timer) {
+        row->flags |= 1;
+        row->x = (-row->delta_x * row->timer) / D_82D07184;
     }
 }
 
-void func_82D05EB4(Fragment82RateState *arg0) {
-    if (D_82D07188 >= arg0->countC) {
-        if (arg0->countC == 0) {
-            arg0->output23 = D_82D06F97;
+void func_82D05EB4(Fragment82MenuRow *row) {
+    if (D_82D07188 >= row->timer) {
+        if (row->timer == 0) {
+            row->primary.a = D_82D06F97;
             return;
         }
-        arg0->output23 = (arg0->countC * D_82D06F97) / D_82D07188;
+        row->primary.a = (row->timer * D_82D06F97) / D_82D07188;
     }
 }
 
@@ -877,12 +878,12 @@ void func_82D0639C(u8 *arg0) {
 }
 
 extern u8 D_82D07194;
-void func_82D06488(Fragment82OffsetState *arg0) {
-    if (D_82D07194 >= arg0->countC) {
-        arg0->flagsA |= 1;
-        arg0->output14 = arg0->value2 - ((D_82D07194 - arg0->countC) * 0x2D);
-        D_82D07198.x = arg0->output14 + arg0->value18;
-        if (arg0->countC == 0) {
+void func_82D06488(Fragment82MenuRow *row) {
+    if (D_82D07194 >= row->timer) {
+        row->flags |= 1;
+        row->x = row->start_x - ((D_82D07194 - row->timer) * 0x2D);
+        D_82D07198.x = row->x + row->width;
+        if (row->timer == 0) {
             D_82D07198.x = 0;
             D_82D07198.width = 0x280;
         }
@@ -894,10 +895,10 @@ void func_82D06514(u8 *arg0) {
 
     switch (arg0[0]) {
     case 2:
-        func_82D05CF4((Fragment82BaseRateState *)arg0);
+        func_82D05CF4((Fragment82MenuRow *)arg0);
         break;
     case 3:
-        func_82D05E38((Fragment82State *)arg0);
+        func_82D05E38((Fragment82MenuRow *)arg0);
         break;
     case 4:
         func_82D05F30(arg0);
@@ -921,13 +922,13 @@ void func_82D065C0(u8 *arg0) {
 
     switch (arg0[0]) {
     case 2:
-        func_82D05D74(arg0);
+        func_82D05D74((Fragment82MenuRow *)arg0);
         break;
     case 3:
-        func_82D05EB4((Fragment82RateState *)arg0);
+        func_82D05EB4((Fragment82MenuRow *)arg0);
         break;
     case 5:
-        func_82D06488((Fragment82OffsetState *)arg0);
+        func_82D06488((Fragment82MenuRow *)arg0);
         break;
     case 4:
         func_82D06040(arg0);
@@ -1035,7 +1036,8 @@ void func_82D068A0(void) {
     u8 *row;
     u8 *end;
     func_82D00020(1);
-    row = ((u8 *)D_82D06FB4); end = (u8 *)&D_82D0716C;
+    // PORT: walk the 11 rows by count; D_82D0716C (the N64 end address) is separate storage on the host
+    row = ((u8 *)D_82D06FB4); end = (u8 *)&D_82D06FB4[11];
     do {
         func_82D067A0(row);
         row += sizeof(Fragment82MenuRow);
@@ -1061,12 +1063,13 @@ void func_82D0697C(Fragment82MenuRow *row, s32 delay) {
     case 4:
     case 6: row->timer = D_82D0718C + delay; break;
     case 5:
-        D_82D07198.y = *(s16 *)(((u8 *)D_82D06FB4) + 0x16C);
+        // PORT: rows by index (were N64 byte offsets 0x16C, 0x170, 0x14A, 0xA, 0x32 into the 0x28-byte rows)
+        D_82D07198.y = D_82D06FB4[9].start_y;
         D_82D07198.width = 92;
-        D_82D07198.height = *(s16 *)(((u8 *)D_82D06FB4) + 0x170);
-        ((u8 *)D_82D06FB4)[0x14A] |= 1;
-        ((u8 *)D_82D06FB4)[0xA] |= 1;
-        ((u8 *)D_82D06FB4)[0x32] |= 1;
+        D_82D07198.height = D_82D06FB4[9].delta_y;
+        D_82D06FB4[8].flags |= 1;
+        D_82D06FB4[0].flags |= 1;
+        D_82D06FB4[1].flags |= 1;
         row->timer = D_82D07194 + delay;
         break;
     }
@@ -1132,7 +1135,8 @@ void func_82D06B34(u8 index, u8 phase, s32 delay) {
     }
 }
 
-void func_82D06C9C(u8 arg0, s32 arg1) { *(s32 *)(D_82D06FC4 + (arg0 * 0x28)) = arg1; }
+// PORT: the row's data pointer as a field (was an s32 store at D_82D06FC4 + index * 0x28, the N64 row stride)
+void func_82D06C9C(u8 arg0, void *arg1) { D_82D06FB4[arg0].data = arg1; }
 
 void func_82D06CC0(Fragment82MenuRow *row) {
     switch (row->kind) {

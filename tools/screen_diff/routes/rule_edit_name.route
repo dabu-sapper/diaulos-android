@@ -1,0 +1,20 @@
+# Title -> Options -> Rule Edit -> Make rules -> rule 1 -> Rule name: name entry (Lab PC keyboard), delete the name with B,
+# one B more closes it (its close callback, DeckName_CommitEdit), then back out. Blank save.
+2050
+50 START
+350
+50 A
+300
+LEFT 60 UP 60
+A 600
+DOWN 60 DOWN 60
+A 400
+A 300
+A 200 shot:rule_settings
+A 300 shot:name_entry
+B 20 B 20 B 20 B 20 B 20 B 20 B 20 B 20 B 20 B 20 B 20 B 20 shot:name_erased
+B 300 shot:name_closed
+A 300 shot:name_reopened
+A 60 A 60 A 60 shot:name_typed
+B 30 B 30 B 30 B 30 B 300 shot:name_closed2
+B 200 B 200 B 200 B 300 shot:back

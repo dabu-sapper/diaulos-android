@@ -261,7 +261,7 @@ void func_82D0087C(void)
   {
     case 0:
       HAL_Strcpy(D_82D238D8, ((Fragment82DeckMenuState *) (&D_82D23830))->names[((Fragment82DeckMenuState *) (&D_82D23830))->name_index]);
-      func_88700364(3, (u8 *) D_82D238D8, (u32) DeckName_CommitEdit_fragment82);
+      func_88700364(3, (u8 *) D_82D238D8, DeckName_CommitEdit_fragment82);
       func_82D06B34(8, 5, 0);
       D_82D23D84 = 3;
       ((Fragment82DeckMenuState *) (&D_82D23830))->kind = 5;
@@ -1123,7 +1123,6 @@ void func_82D0284C(void) {
     } while (D_82D23D84 != 0xD);
 }
 
-extern void func_82D06C9C(s32, u8 *);
 void func_82D028B8(void) {
     s8 anchor;
     D_82D23D84 = 1;
