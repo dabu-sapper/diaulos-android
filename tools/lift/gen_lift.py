@@ -17,7 +17,7 @@ Type rules: the N64 layout is ILP32 big-endian (pointer = 4 bytes, MIPS o32 alig
 layout is what clang computed. Unions lift their pointer member when one overlaps a 32-bit scalar (MAYBEPTR: the
 runtime relocates the word only if it is an address it knows), else their largest member.
 """
-import json, sys, bisect, collections, re
+import json, sys, bisect, collections, re, hashlib
 
 K_SCALAR, K_PTR, K_FNPTR, K_MAYBEPTR, K_REC, K_BITS, K_RAW = range(7)
 
@@ -252,6 +252,29 @@ class Gen:
                     if kind in (K_PTR, K_FNPTR, K_MAYBEPTR): return h + i * hst + (r if r == 0 else 0)
                     return h + i * hst + r
         return None
+
+
+def strip_line(key):
+    """A type key without the source line of its declaration (`@fragment52.h:107` -> `@fragment52.h`)."""
+    return re.sub(r'(@[^@:\[\]]+):\d+', r'\1', key)
+
+
+def type_names(tab):
+    """Stable C names for the type table: LT_ + a hash of the type key without its source line, so a type keeps its
+    name when its header gains lines. Keys that only differ by line (two anonymous records in one header) are told
+    apart by their full key, in sorted order."""
+    groups = collections.defaultdict(list)
+    for i, t in enumerate(tab):
+        groups[strip_line(t[0])].append(i)
+    names = [None] * len(tab)
+    for k, ids in groups.items():
+        base = 'LT_' + hashlib.sha1(k.encode()).hexdigest()[:10]
+        if len(ids) == 1:
+            names[ids[0]] = base
+        else:
+            for n, i in enumerate(sorted(ids, key=lambda i: tab[i][0])):
+                names[i] = '%s_%d' % (base, n)
+    return names
 
 
 def main():
@@ -607,43 +630,61 @@ def main():
             if 'in_block' in sy:  # storage inside an earlier neighbour's block (an alias, lift_aliases.ld)
                 w('extern unsigned char %s[];\n' % sy['name']); continue
             w('LIFT_STORAGE(%s, %d);\n' % (sy['name'], max(sy['hostsize'], 1)))
-        w('\nconst LiftType gLiftTypes[] = {\n')
-        opi = 0; allops = []
-        for key, n64s, hs, n64a, ops in g.tab:
-            w('    { %d, %d, %d, %d }, // %s\n' % (n64s, hs, opi, len(ops), key[:100]))
-            opi += len(ops); allops += ops
-        w('};\nconst uint32_t gLiftTypeCount = %d;\n' % len(g.tab))
+        # Types and ops are written in a stable order under stable names (LT_<hash of the type key>, the source line
+        # left out), and every count is a sizeof: adding or retyping one type changes only its own lines, so two
+        # branches that retype different globals merge without conflicts here (sequential indices renumbered every row).
+        names = type_names(g.tab)
+        order = sorted(range(len(g.tab)), key=lambda i: names[i])
+        tn = lambda ti: names[ti] if ti >= 0 else '-1'
+        w('\nenum LiftTypeId {\n')
+        for i in order:
+            w('    %s, // %s\n' % (names[i], strip_line(g.tab[i][0])[:100]))
+        w('};\n\nenum LiftOpStart {\n')
+        prev = None
+        for i in order:
+            lo = 'LO' + names[i][2:]
+            w('    %s = %s,\n' % (lo, '0' if prev is None else '%s + %d' % prev))
+            prev = (lo, len(g.tab[i][4]))
+        w('};\n\nconst LiftType gLiftTypes[] = {\n')
+        for i in order:
+            key, n64s, hs, n64a, ops = g.tab[i]
+            w('    [%s] = { %d, %d, LO%s, %d },\n' % (names[i], n64s, hs, names[i][2:], len(ops)))
+        w('};\nconst uint32_t gLiftTypeCount = sizeof(gLiftTypes) / sizeof(gLiftTypes[0]);\n')
         gfx = [i for i, t in enumerate(g.tab) if t[0].startswith('r:union Gfx@')]
-        w('const int32_t gLiftGfxType = %d; // display-list commands (data_lift.c liftElems)\n\n' % (gfx[0] if gfx else -1))
+        w('const int32_t gLiftGfxType = %s; // display-list commands (data_lift.c liftElems)\n\n' % (tn(gfx[0]) if gfx else '-1'))
         for n, ti in named_types:
-            w('const int32_t gLiftTypeOf_%s = %d;\n' % (n, ti))
+            w('const int32_t gLiftTypeOf_%s = %s;\n' % (n, tn(ti)))
         if named_types: w('\n')
         w('const LiftOp gLiftOps[] = {\n')
-        for o in allops:
-            w('    { %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d },\n' % tuple(o))
-        if not allops: w('    { 0 },\n')
+        nops = 0
+        for i in order:
+            for o in g.tab[i][4]:
+                o = list(o); o[7] = tn(o[7])
+                w('    { %d, %d, %d, %d, %d, %d, %d, %s, %d, %d, %d, %d }, // %s\n' % (tuple(o) + (names[i],)))
+                nops += 1
+        if not nops: w('    { 0 },\n')
         w('};\n\n')
         imidx = {n: i for i, n in enumerate(image_names)}
         w('const LiftSym gLiftSyms[] = {\n')
         for sy in syms:
-            w('    { 0x%08X, 0x%X, %d, %d, %d, %d, 0x%X, %s }, // %s\n' % (
-                sy['addr'], sy['n64ext'], sy['count'], sy['tid'], imidx[sy['image']], 1 if sy['bss'] else 0,
+            w('    { 0x%08X, 0x%X, %d, %s, %d, %d, 0x%X, %s }, // %s\n' % (
+                sy['addr'], sy['n64ext'], sy['count'], tn(sy['tid']), imidx[sy['image']], 1 if sy['bss'] else 0,
                 sy['rom'], sy['name'], sy['name']))
-        w('};\nconst uint32_t gLiftSymCount = %d;\n\n' % len(syms))
+        w('};\nconst uint32_t gLiftSymCount = sizeof(gLiftSyms) / sizeof(gLiftSyms[0]);\n\n')
         w('const LiftImage gLiftImages[] = {\n')
         for im in image_names:
             v = images[im]
             w('    { "%s", 0x%08X, 0x%X },\n' % (im, v['vram'], v['rom']))
-        w('};\nconst uint32_t gLiftImageCount = %d;\n\n' % len(image_names))
+        w('};\nconst uint32_t gLiftImageCount = sizeof(gLiftImages) / sizeof(gLiftImages[0]);\n\n')
         allb = sorted(set(x for im in image_names for x in bounds[im]))
         w('const uint32_t gLiftBounds[] = {\n')
-        for i in range(0, len(allb), 8):
-            w('    ' + ', '.join('0x%08X' % x for x in allb[i:i + 8]) + ',\n')
-        w('};\nconst uint32_t gLiftBoundCount = %d;\n\n' % len(allb))
+        for x in allb:  # one per line: a new bound adds one line instead of reflowing the rest
+            w('    0x%08X,\n' % x)
+        w('};\nconst uint32_t gLiftBoundCount = sizeof(gLiftBounds) / sizeof(gLiftBounds[0]);\n\n')
         for a, n in funcs: w('extern void %s(void);\n' % n)
         w('\nconst LiftFunc gLiftFuncs[] = {\n')
         for a, n in funcs: w('    { 0x%08X, (void*)%s },\n' % (a, n))
-        w('};\nconst uint32_t gLiftFuncCount = %d;\n' % len(funcs))
+        w('};\nconst uint32_t gLiftFuncCount = sizeof(gLiftFuncs) / sizeof(gLiftFuncs[0]);\n')
         w('\n')
         for a, n in hdata: w('extern unsigned char %s[];\n' % n)
         w('\nconst LiftFunc gLiftHostData[] = {\n')
@@ -658,7 +699,7 @@ def main():
             if im in blob_images: continue
             for va, off, size in sorted(v['parts']):
                 w('    { 0x%08X, 0x%X, 0x%X, %d },\n' % (va, size, off, imidx[im])); nparts += 1
-        w('};\nconst uint32_t gLiftPartCount = %d;\n' % nparts)
+        w('};\nconst uint32_t gLiftPartCount = sizeof(gLiftParts) / sizeof(gLiftParts[0]);\n')
 
     with open(out_s, 'w') as f:
         w = f.write
