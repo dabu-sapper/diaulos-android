@@ -26,6 +26,9 @@ The route (tools/screen_diff/routes/*.route) is a list of tokens, counted in VI 
 and header lines:
   @sram <file>         start from this Stadium 2 SRAM (32 KiB, N64 byte order; relative to the route file or $DIAULOS_SAVES);
                        default: a blank save on both sides
+  @save <edit>...      start from a flash save with the progress record edited by tools/save_editor.py (the debug
+                       Back Up Editor's fields): ROUND:PRESET (round1:rival) or ROUND.FIELD=VALUE (round1.pokecup=15);
+                       both sides get the same save (ares through ARES_REF_FLASH)
   @gb <name> [<save>]  a Transfer Pak with the Game Boy ROM $GB_ROM_<NAME> and the save $GB_SAV_<NAME> (if set), or
                        with <save>, $GB_SAV_<NAME>_<SAVE> (e.g. `@gb green lab`: $GB_SAV_GREEN_LAB, the Lab routes' save)
   @gb2 <name> [<save>] the same for a second Transfer Pak, in controller 2 (the Lab's trade needs two paks). Port
@@ -72,7 +75,7 @@ BUTTONS = {"A": 0x8000, "B": 0x4000, "Z": 0x2000, "START": 0x1000, "UP": 0x0800,
 
 def parse_route(path):
     """-> dict(presses=[(frame, spec, hold)], shots=[(frame, label)], end, sram, gb, window)"""
-    r = dict(presses=[], shots=[], sram=None, gb=None, gbsav=None, gb2=None, gbsav2=None, window=(12, 120), ares_delay=0, boot_offset=-165, rng=None, syncs=[], moves=[None, None], hit=False, sticks=[])
+    r = dict(presses=[], shots=[], sram=None, gb=None, gbsav=None, gb2=None, gbsav2=None, window=(12, 120), ares_delay=0, boot_offset=-165, rng=None, save=None, syncs=[], moves=[None, None], hit=False, sticks=[])
     frame = 0
     for raw in open(path, encoding="utf-8"):
         line = raw.split("#", 1)[0].strip()
@@ -86,6 +89,8 @@ def parse_route(path):
                 if os.environ.get("DIAULOS_SAVES"):
                     cand.insert(0, os.path.join(os.environ["DIAULOS_SAVES"], val))
                 r["sram"] = next((c for c in cand if os.path.exists(c)), cand[-1])
+            elif key == "save":
+                r["save"] = val.split()
             elif key in ("gb", "gb2"):
                 sfx = key[2:]
                 r["gb" + sfx], _, sv = val.upper().partition(" ")
@@ -174,6 +179,15 @@ def clean_dir(d):
     os.makedirs(d)
 
 
+def make_save(tokens, path, order):
+    """@save tokens -> tools/save_editor.py arguments: ROUND:PRESET or ROUND.FIELD=VALUE"""
+    args = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "save_editor.py"), path,
+            "--order", order]
+    for t in tokens:
+        args += ["--set", t] if "=" in t else ["--preset", t]
+    subprocess.run(args, check=True)
+
+
 def run_port(r, out, extra_env):
     rec = os.path.join(out, "port.rec")
     lines = ["# pokestadium input recording v1: frame, then button stick_x stick_y for pads 1-4\n",
@@ -216,6 +230,8 @@ def run_port(r, out, extra_env):
     flash = os.path.join(out, "port.flash")
     if os.path.exists(flash):
         os.remove(flash)
+    if r["save"]:
+        make_save(r["save"], flash, "port")
     env = dict(os.environ, PORT_REPLAY=rec, PORT_STOP_AT=str(r["end"]), PORT_SCREENSHOT_DIR=shots,
                PORT_SHOT_AT=",".join(str(f) for f, _ in r["port_shots"]), PORT_SPEED="max", PORT_HIDDEN_WINDOW="1",
                PORT_ASPECT=os.environ.get("SCREEN_DIFF_PORT_ASPECT", "4:3"), PORT_UPSCALE="exact",
@@ -355,6 +371,9 @@ def run_ares(r, out):
         env["DYLD_LIBRARY_PATH"] = "/Applications/ares.app/Contents/Frameworks"
     if r["sram"]:
         env["ARES_REF_SRAM"] = os.path.abspath(r["sram"])
+    if r["save"]:
+        env["ARES_REF_FLASH"] = os.path.abspath(os.path.join(out, "ares.flash"))
+        make_save(r["save"], env["ARES_REF_FLASH"], "n64")
     if r["gb"]:
         env["ARES_REF_GBROM"] = os.environ["GB_ROM_" + r["gb"]]
         if r["gbsav"] in os.environ or r["gbsav"] != "GB_SAV_" + r["gb"]:

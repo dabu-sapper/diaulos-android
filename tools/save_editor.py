@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Stadium 2 save editor: sets the progress fields the debug ROM's Back Up Editor (fragment71) edits.
+
+Writes a 128 KiB flash image (the game's save) with the progress record (save record type 20, func_80051138: flash
+bank 3 + 0x1A0, 0x60 bytes, a copy at +0x10000) changed, for the port (PORT_FLASH_FILE, host byte order) or for ares
+(ARES_REF_FLASH, N64 byte order). screen_diff routes take it with `@flash <file>`: run.py writes both orders.
+
+    python3 tools/save_editor.py out.flash --order n64 --set round1.rival_arrives=1 --preset round1_clear
+    python3 tools/save_editor.py out.flash --base port.flash --order port --show
+
+Without --base the image starts erased (0xFF) and the record starts as the game's own reset of it
+(func_80052928 case 20); the game resets the other records at boot as it does on a blank save.
+
+Field names follow the Back Up Editor's labels (its menu text, fragment71 rows 3-12; ROUND SWITCH picks the round):
+  johto (GYM LEADER-JYOTO, u16 +0), kanto (GYM LEADER-KANTO, u16 +2), elite4 (ELITE FOUR, u16 +4),
+  littlecup (+6), pokecup (+7), challengecup (+8), primecup (+9), rival_defeated (RIVAL DEFEATED, +0xA),
+  rival_arrives (RIVAL ARRIVES, +0xB), gymleader_demo (GYMLEADER-DEMO, +0xC)
+  of round1 / round2 (the two 0x18-byte round records at record +0x1C / +0x34, func_80055EF0).
+"""
+import argparse
+import struct
+import sys
+
+FLASH_SIZE = 0x20000
+RECORD20 = 3 * 0x4000 + 0x1A0  # bank 3 (func_80050D20(0x14)), record at +0x1A0 (func_80051138)
+BACKUP = 0x10000               # func_80054E48 writes the backup copy 0x200 pages later
+SIZE20 = 0x60
+ROUNDS = {"round1": 0x1C, "round2": 0x34}
+FIELDS = {  # name: (offset in the round record, struct format)
+    "johto": (0x0, "H"), "kanto": (0x2, "H"), "elite4": (0x4, "H"),
+    "littlecup": (0x6, "B"), "pokecup": (0x7, "B"), "challengecup": (0x8, "B"), "primecup": (0x9, "B"),
+    "rival_defeated": (0xA, "B"), "rival_arrives": (0xB, "B"), "gymleader_demo": (0xC, "B"),
+}
+# The values the Back Up Editor toggles to (fragment71 func_8F3003A0).
+FULL = {"johto": 0xFFFF, "kanto": 0xFF, "elite4": 0xFFFF, "littlecup": 15, "pokecup": 15, "challengecup": 15,
+        "primecup": 15, "gymleader_demo": 0xFF}
+PRESETS = {
+    # every cup and every castle room of the round cleared (what func_800560F0 checks, plus Kanto bit 8 it also
+    # wants), the rival not met yet: the next White City visit brings the rival
+    "clear": dict(FULL, kanto=0x1FF),
+    # the rival waiting in White City (RIVAL ARRIVES set, not defeated)
+    "rival": dict(FULL, kanto=0x1FF, rival_arrives=1, rival_defeated=0),
+}
+
+
+def checksum(rec):
+    return sum(rec[:SIZE20 - 2]) & 0xFFFF  # Save_Checksum: every byte but the checksum's own two
+
+
+def valid(rec, e):
+    magic, version, csum = struct.unpack(e + "HHH", rec[SIZE20 - 6:])
+    return magic == 0x5033 and version == 0x7630 and csum == checksum(rec)
+
+
+def reset_record(e):
+    rec = bytearray(SIZE20)  # Save_ClearRecord
+    rec[5] |= 1
+    flags = 0
+    for bit in (0x1C, 0x19, 0x18, 0x17, 0x1A, 0x1B):  # func_80054AF4
+        flags |= 1 << bit
+    struct.pack_into(e + "I", rec, 0x0C, flags)
+    rec[0] |= 1
+    return rec
+
+
+def seal(rec, e):
+    struct.pack_into(e + "HH", rec, SIZE20 - 6, 0x5033, 0x7630)  # func_80051610: "P3" "v0"
+    struct.pack_into(e + "H", rec, SIZE20 - 2, checksum(rec))
+
+
+def show(rec, e):
+    for rnd, base in ROUNDS.items():
+        vals = []
+        for name, (off, fmt) in FIELDS.items():
+            vals.append("%s=0x%X" % (name, struct.unpack_from(e + fmt, rec, base + off)[0]))
+        print(rnd + ": " + " ".join(vals))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("out", help="flash image to write")
+    ap.add_argument("--base", help="flash image to start from (same byte order as --order)")
+    ap.add_argument("--order", choices=("port", "n64"), required=True,
+                    help="port: host (little-endian) order, as the port's diaulos.flash; n64: as ares / a real cart")
+    ap.add_argument("--preset", action="append", default=[],
+                    help="ROUND:NAME, NAME one of %s (e.g. round1:rival)" % ", ".join(PRESETS))
+    ap.add_argument("--set", action="append", default=[], help="ROUND.FIELD=VALUE, e.g. round1.rival_arrives=1")
+    ap.add_argument("--show", action="store_true", help="print the round records after editing")
+    a = ap.parse_args()
+    e = "<" if a.order == "port" else ">"
+
+    img = bytearray(open(a.base, "rb").read()) if a.base else bytearray(b"\xFF" * FLASH_SIZE)
+    if len(img) != FLASH_SIZE:
+        sys.exit("flash image must be %d bytes (got %d)" % (FLASH_SIZE, len(img)))
+    rec = None
+    for off in (RECORD20, RECORD20 + BACKUP):
+        cand = img[off:off + SIZE20]
+        if valid(cand, e):
+            rec = bytearray(cand)
+            break
+    if rec is None:
+        rec = reset_record(e)
+
+    edits = []
+    for p in a.preset:
+        rnd, _, name = p.partition(":")
+        if rnd not in ROUNDS or name not in PRESETS:
+            sys.exit("bad --preset %s" % p)
+        edits += [(rnd, f, v) for f, v in PRESETS[name].items()]
+    for s in a.set:
+        key, _, val = s.partition("=")
+        rnd, _, field = key.partition(".")
+        if rnd not in ROUNDS or field not in FIELDS:
+            sys.exit("bad --set %s (fields: %s)" % (s, ", ".join(FIELDS)))
+        edits.append((rnd, field, int(val, 0)))
+    for rnd, field, val in edits:
+        off, fmt = FIELDS[field]
+        struct.pack_into(e + fmt, rec, ROUNDS[rnd] + off, val)
+
+    seal(rec, e)
+    img[RECORD20:RECORD20 + SIZE20] = rec
+    img[RECORD20 + BACKUP:RECORD20 + BACKUP + SIZE20] = rec
+    open(a.out, "wb").write(img)
+    if a.show:
+        show(rec, e)
+
+
+if __name__ == "__main__":
+    main()

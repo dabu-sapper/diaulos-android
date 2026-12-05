@@ -750,6 +750,19 @@ static int realMain(int argc, char** argv) {
         cart->append("save.ram", bytes);
         fprintf(stderr, "[ref] sram <- %s\n", sr);
     }
+    // ARES_REF_FLASH=<file>: the cartridge's 128 KiB flash (Stadium 2's save, N64 byte order; tools/save_editor.py
+    // --order n64 writes one). Without it the cartridge has no flash chip, as before.
+    if (const char* fl = getenv("ARES_REF_FLASH")) {
+        std::ifstream fin(fl, std::ios::binary);
+        std::vector<uint8_t> bytes((std::istreambuf_iterator<char>(fin)), std::istreambuf_iterator<char>());
+        if (bytes.size() != 128 * 1024) {
+            fprintf(stderr, "[ref] flash image %s must be 131072 bytes (got %zu)\n", fl, bytes.size());
+            return 2;
+        }
+        cart->append("save.flash", bytes);
+        cart->setAttribute("flash/model", string{ "Unknown" }); // the database's entry for Stadium 2 (NP3)
+        fprintf(stderr, "[ref] flash <- %s\n", fl);
+    }
     gPlatform.cartridgePak = cart;
 
     Nintendo64::option("Enable GPU acceleration", "true");
