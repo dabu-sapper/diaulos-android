@@ -11,11 +11,15 @@ extern f32 D_80087E50[], D_80088E50[];
 
 extern u32 osSetIntMask(u32 arg0);
 
+extern u32 Port_ReadCartHalfLow(u32 offset); // src/port/os_devices.cpp
 s32 func_82604390(s32 arg0) {
     OSIntMask old_mask;
 
     old_mask = osSetIntMask(OS_IM_NONE);
-    if (!(IO_READ(PI_STATUS_REG) & (PI_STATUS_DMA_BUSY | PI_STATUS_IO_BUSY)) && (IO_READ(PI_DOM1_ADDR2 + 0x800) & 0xFFFF) != 1) {
+    // Anti-piracy: the cartridge word at ROM 0x800 must end in 0x0001, or the menu's pick (e.g. "Keep battling? /
+    // Continue" in the cups) becomes -128 and the game leaves to White City. PORT: the cartridge bus read is the ROM
+    // image's word (Port_ReadCartHalfLow), as in fragment22's func_82700DD0; the port's PI registers read 0
+    if (!(IO_READ(PI_STATUS_REG) & (PI_STATUS_DMA_BUSY | PI_STATUS_IO_BUSY)) && (Port_ReadCartHalfLow(0x800) & 0xFFFF) != 1) {
         arg0 = -0x80;
     }
     osSetIntMask(old_mask);
