@@ -1156,9 +1156,9 @@ extern unsigned char D_828028F4[];
 extern unsigned char D_82802914[];
 extern unsigned char D_82802A5C[];
 LIFT_STORAGE(D_82900000, 32);
-LIFT_STORAGE(D_82911B00, 156);
+LIFT_STORAGE(D_82911B00, 832);
 extern unsigned char D_82911B80[];
-LIFT_STORAGE(D_82911C60, 480);
+extern unsigned char D_82911C60[];
 extern unsigned char D_82911E34[];
 extern unsigned char D_82911E38[];
 LIFT_STORAGE(D_82911E40, 32);
@@ -10764,8 +10764,8 @@ const LiftOp gLiftOps[] = {
     { 0, 2304, 2328, 1, 32, 1, 1, -1, 0, 0, 0, 0 }, // LT_ded19430ae
     { 0, 0, 0, 4, 3, 4, 4, -1, 0, 0, 0, 0 }, // LT_df319ccea1
     { 0, 12, 12, 2, 2, 2, 2, -1, 0, 0, 0, 0 }, // LT_df319ccea1
-    { 0, 16, 16, 4, 1, 4, 4, -1, 0, 0, 0, 0 }, // LT_df319ccea1
-    { 0, 20, 20, 1, 8, 1, 1, -1, 0, 0, 0, 0 }, // LT_df319ccea1
+    { 0, 16, 16, 4, 2, 4, 4, -1, 0, 0, 0, 0 }, // LT_df319ccea1
+    { 0, 24, 24, 2, 2, 2, 2, -1, 0, 0, 0, 0 }, // LT_df319ccea1
     { 0, 0, 0, 4, 1, 4, 4, -1, 0, 0, 0, 0 }, // LT_e0344aaccf
     { 3, 4, 8, 4, 1, 4, 8, -1, 0, 0, 0, 0 }, // LT_e0344aaccf
     { 1, 0, 0, 4, 1, 4, 8, LT_326c1b9503, 0, 0, 0, 0 }, // LT_e0bafca200
@@ -12688,7 +12688,7 @@ const LiftSym gLiftSyms[] = {
     { 0x82802A5C, 0x4, 1, LT_81dce5633a, 3, 0, 0x2A5C, D_82802A5C }, // D_82802A5C
     { 0x82900000, 0x20, 32, LT_1ea86681eb, 66, 0, 0x0, D_82900000 }, // D_82900000
     { 0x82911B00, 0x80, 128, LT_1ea86681eb, 66, 0, 0x11B00, D_82911B00 }, // D_82911B00
-    { 0x82911B80, 0x1C, 1, LT_df319ccea1, 66, 0, 0x11B80, D_82911B80 }, // D_82911B80
+    { 0x82911B80, 0xE0, 8, LT_df319ccea1, 66, 0, 0x11B80, D_82911B80 }, // D_82911B80
     { 0x82911C60, 0x1D4, 468, LT_1ea86681eb, 66, 0, 0x11C60, D_82911C60 }, // D_82911C60
     { 0x82911E34, 0x4, 1, LT_81dce5633a, 66, 0, 0x11E34, D_82911E34 }, // D_82911E34
     { 0x82911E38, 0x8, 2, LT_81dce5633a, 66, 0, 0x11E38, D_82911E38 }, // D_82911E38
@@ -21312,7 +21312,6 @@ const uint32_t gLiftBounds[] = {
     0x800D1AB8,
     0x800D1ABA,
     0x800D1ABC,
-    0x800D1AC0,
     0x800D1ACC,
     0x800D1ACE,
     0x800D1AD0,
@@ -50852,11 +50851,13 @@ extern void func_81603984(void);
 extern void Fragment11_DrawThickPanelFrame(void);
 extern void func_81603C84(void);
 extern void Fragment11_DrawTexturedPanelBorder(void);
+extern void Fragment11_DrawGradientFill(void);
 extern void Fragment11_DrawBorderedPanelFill(void);
 extern void func_816048E0(void);
 extern void func_81604944(void);
 extern void func_816049BC(void);
 extern void func_81604A44(void);
+extern void Fragment11_DrawScrollBarTrack(void);
 extern void func_816054FC(void);
 extern void func_8160551C(void);
 extern void func_81605598(void);
@@ -50884,6 +50885,7 @@ extern void func_8160732C(void);
 extern void func_81607360(void);
 extern void func_816073A0(void);
 extern void func_81607408(void);
+extern void Fragment11_DrawScrollBar(void);
 extern void func_8160762C(void);
 extern void func_81607680(void);
 extern void func_8160771C(void);
@@ -61715,11 +61717,13 @@ const LiftFunc gLiftFuncs[] = {
     { 0x816039B0, (void*)Fragment11_DrawThickPanelFrame },
     { 0x81603C84, (void*)func_81603C84 },
     { 0x81603CD0, (void*)Fragment11_DrawTexturedPanelBorder },
+    { 0x81604024, (void*)Fragment11_DrawGradientFill },
     { 0x816044AC, (void*)Fragment11_DrawBorderedPanelFill },
     { 0x816048E0, (void*)func_816048E0 },
     { 0x81604944, (void*)func_81604944 },
     { 0x816049BC, (void*)func_816049BC },
     { 0x81604A44, (void*)func_81604A44 },
+    { 0x816054D8, (void*)Fragment11_DrawScrollBarTrack },
     { 0x816054FC, (void*)func_816054FC },
     { 0x8160551C, (void*)func_8160551C },
     { 0x81605598, (void*)func_81605598 },
@@ -61747,6 +61751,7 @@ const LiftFunc gLiftFuncs[] = {
     { 0x81607360, (void*)func_81607360 },
     { 0x816073A0, (void*)func_816073A0 },
     { 0x81607408, (void*)func_81607408 },
+    { 0x81607440, (void*)Fragment11_DrawScrollBar },
     { 0x8160762C, (void*)func_8160762C },
     { 0x81607680, (void*)func_81607680 },
     { 0x8160771C, (void*)func_8160771C },
