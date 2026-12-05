@@ -14,18 +14,19 @@ const char D_842037C4[] = "ChkZokuseiPSP\n";
 const char D_842037D4[] = "aiesDamage\n";
 const char D_842037E0[] = "aiesSetEntrySimData\n";
 
-typedef struct Fragment80DamageContext {
+// The same context as fragment80.h's Fragment80DamageContext, with the move record's fields flattened.
+typedef struct Fragment80DamageContextFlat {
     u8 move, effect, power, type, accuracy, level;
     u16 attack, defense;
     u8 unk_0A[2];
     s32 damage, score;
     u32 *parameters;
     u8 *attacker, *defender;
-} Fragment80DamageContext;
-typedef char Fragment80DamageContextSizeCheck[sizeof(Fragment80DamageContext)==32 ? 1 : PORT_N64_LAYOUT_CHECK];
+} Fragment80DamageContextFlat;
+typedef char Fragment80DamageContextSizeCheck[sizeof(Fragment80DamageContextFlat)==32 ? 1 : PORT_N64_LAYOUT_CHECK];
 
 void MoveDamage_LoadStats_fragment80(void *arg0) {
-    Fragment80DamageContext *ctx = arg0;
+    Fragment80DamageContextFlat *ctx = arg0;
     if (ctx->power != 0) {
         if (ctx->type < 20) {
             ctx->attack = *(u16 *)(ctx->attacker + 0x2A);
@@ -45,7 +46,7 @@ void MoveDamage_LoadStats_fragment80(void *arg0) {
 }
 
 void MoveDamage_ComputeBase_fragment80(void *arg0) {
-    Fragment80DamageContext *ctx = arg0;
+    Fragment80DamageContextFlat *ctx = arg0;
     if (ctx->power != 0) {
         if (ctx->effect == 7) {
             ctx->defense >>= 1;
@@ -68,16 +69,16 @@ void MoveDamage_ComputeBase_fragment80(void *arg0) {
 void MoveDamage_ApplyTypeFactors_fragment80(void *arg0) {
     u8 second;
     u8 first;
-    if (Species_HasType_fragment80(((Fragment80DamageContext *)arg0)->attacker, ((Fragment80DamageContext *)arg0)->type)) {
-        ((Fragment80DamageContext *)arg0)->damage += ((Fragment80DamageContext *)arg0)->damage >> 1;
+    if (Species_HasType_fragment80(((Fragment80DamageContextFlat *)arg0)->attacker, ((Fragment80DamageContextFlat *)arg0)->type)) {
+        ((Fragment80DamageContextFlat *)arg0)->damage += ((Fragment80DamageContextFlat *)arg0)->damage >> 1;
     }
-    first = func_8006397C(((Fragment80DamageContext *)arg0)->defender[0]);
-    second = func_800639C0(((Fragment80DamageContext *)arg0)->defender[0]);
-    func_800632CC(&((Fragment80DamageContext *)arg0)->damage, ((Fragment80DamageContext *)arg0)->type, first, second, 0);
+    first = func_8006397C(((Fragment80DamageContextFlat *)arg0)->defender[0]);
+    second = func_800639C0(((Fragment80DamageContextFlat *)arg0)->defender[0]);
+    func_800632CC(&((Fragment80DamageContextFlat *)arg0)->damage, ((Fragment80DamageContextFlat *)arg0)->type, first, second, 0);
 }
 
 void MoveDamage_ApplyPowerEffect_fragment80(void *arg0) {
-    Fragment80DamageContext *ctx = arg0;
+    Fragment80DamageContextFlat *ctx = arg0;
     switch (ctx->effect) {
     case 99:
         ctx->power = 60;
@@ -109,7 +110,7 @@ void MoveDamage_ApplyPowerEffect_fragment80(void *arg0) {
 }
 
 void MoveDamage_ApplyEffect_fragment80(void *arg0) {
-    Fragment80DamageContext *ctx = arg0;
+    Fragment80DamageContextFlat *ctx = arg0;
     switch (ctx->effect) {
     case 38:
         if (ctx->attacker[0x1D] >= ctx->defender[0x1D]) {
@@ -149,32 +150,23 @@ void func_84201620(unk_func_84201620* arg0) {
 
 void func_8420168C(void *arg0) { MoveDamage_ApplyPowerEffect_fragment80(arg0); MoveDamage_ApplyEffect_fragment80(arg0); func_84201620(arg0); }
 
-typedef struct unk_func_842016BC {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-    u8 unk_03;
-    u8 unk_04;
-    u8 unk_05[7];
-    s32 unk_0C;
-    s32 unk_10;
-} unk_func_842016BC;
+// unk_func_842016BC (the move record) is in fragment80.h.
 
 
 void func_842016BC(u8 arg0, unk_func_842016BC* arg1) {
-    arg1->unk_00 = arg0;
-    arg1->unk_01 = func_80062D20(arg0);
-    arg1->unk_02 = func_80062D5C(arg0);
-    arg1->unk_03 = func_80062D98(arg0);
-    arg1->unk_04 = func_80062DD4(arg0);
-    arg1->unk_10 = 0;
-    arg1->unk_0C = 0;
+    arg1->move_id = arg0;
+    arg1->effect = func_80062D20(arg0);
+    arg1->power = func_80062D5C(arg0);
+    arg1->type = func_80062D98(arg0);
+    arg1->accuracy = func_80062DD4(arg0);
+    arg1->score = 0;
+    arg1->damage = 0;
 }
 
 void MoveAccuracy_AdjustLevelDifference_fragment80(u8 *arg0) {
     s32 difference;
-    difference = (*(u8 **)(arg0 + 0x18))[0x1D] - (*(u8 **)(arg0 + 0x1C))[0x1D];
-    if (func_84200094(*(u8 **)(arg0 + 0x1C), arg0[3]) && difference >= 0) {
+    difference = (((Fragment80DamageContext *)arg0)->attacker)[0x1D] - (((Fragment80DamageContext *)arg0)->defender)[0x1D];
+    if (func_84200094(((Fragment80DamageContext *)arg0)->defender, arg0[3]) && difference >= 0) {
         arg0[4] += difference * 2;
     } else {
         arg0[4] = 0;

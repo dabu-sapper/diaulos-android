@@ -8,7 +8,9 @@
 extern void _bzero(void *, s32);
 
 
-extern SceneConfig661F0 D_8009DED0;
+// PORT: 12 bytes before D_8009DEDC (s32[5]); the 16-byte config read below takes D_8009DEDC[0] as its last word, as
+// on the N64. Declared as a 16-byte struct, the lifter made D_8009DEDC an alias inside it and cut D_8009DEDC[1..4] off.
+extern s32 D_8009DED0[3];
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern s32 Audio_SetModeBlocking(s32, s32, s32);
@@ -29,7 +31,7 @@ void func_800661F0(void) {
     s32 value;
     u8 work[36];
     SceneConfig661F0 config;
-    config = D_8009DED0;
+    config = *(SceneConfig661F0 *)D_8009DED0;
     state = 1;
     mode = 0;
     _bzero(work, sizeof(work));

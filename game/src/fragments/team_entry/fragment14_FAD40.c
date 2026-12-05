@@ -526,7 +526,7 @@ s32 func_81303A38(Fragment14PartyPanel *arg0) {
 // PORT: D_800CE060 is declared in a header
 void func_81303A88(Fragment14PartyPanel *arg0) {
     s32 last;
-    u8 *input = ((u8 *)D_800CE060) + arg0->base.controller * 40;
+    u8 *input = (u8 *)&D_800CE060[arg0->base.controller] /* PORT: typed (0x28 stride on the N64, 0x30 on the host) */;
     u16 held = *(u16 *)(input + 0xC);
 
     func_81311B98(&arg0->owner->menu, D_81311D84, -1, -1);

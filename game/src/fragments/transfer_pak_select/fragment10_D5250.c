@@ -492,7 +492,7 @@ s32 func_82801774(u8 *arg0) {
     u8 *record;
     s32 index;
 
-    record = ((u8 *)D_800CE060) + arg0[0xD] * 40;
+    record = (u8 *)&D_800CE060[arg0[0xD]] /* PORT: typed (0x28 stride on the N64, 0x30 on the host) */;
     *(f32 *)(arg0 + 4) = 12.0f;
     if (func_82800B94(arg0) != 0 && arg0[0x90] == 0) {
         if (*(u16 *)(record + 8) & 0x200) {

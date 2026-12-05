@@ -757,7 +757,7 @@ void func_8820E6A4(void) {
 
     if (D_8800EF58 == 0 && func_8800005C() == 0 && ((F31SelectionState*)D_88234710)->list[((F31SelectionState*)D_88234710)->slot] == 0 && func_88A007BC(((F31SelectionState*)D_88234710)->list[((F31SelectionState*)D_88234710)->slot]) != 0) {
         category = func_8820E580();
-        texture = (u8*)(u32)func_8004C990(*(u16*)((u8*)D_88234710 + 0xC4), 0);
+        texture = (u8*)func_8004C990(*(u16*)((u8*)D_88234710 + 0xC4), 0);
         func_8004D1FC((u8*)texture);
         gDPPipeSync(D_800D0510++);
         if (category == 0) {

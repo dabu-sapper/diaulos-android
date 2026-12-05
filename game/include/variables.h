@@ -369,7 +369,7 @@ extern s32 D_8009DE94;
 extern s32 D_8009DEA0;
 extern s32 D_8009DEB0;
 extern s32 D_8009DEC0;
-extern s32 D_8009DEDC[];
+extern s32 D_8009DEDC[]; // PORT: unsized on purpose: an alias inside D_8009DE50 (not 16-byte aligned); see D_8009DED0 in 66DF0.c
 extern u16 D_8009DEF0[];
 /* 16-byte scene config blocks (SceneConfig67B8C/68F90/69650 in //@src/67F00.h, //@src/68F90.h,
    //@src/69650.h) bitmask-tested as words in //@src/6AA80.c. */

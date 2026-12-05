@@ -9,8 +9,9 @@ u8 func_842034A0(void);
 
 
 
-s32 fragment80_main(const u8 *arg0) {
-    return *(u16 *)(*(u8 **)(arg0 + 0x1C) + 0x2E) < *(u16 *)(*(u8 **)(arg0 + 0x18) + 0x2E);
+// PORT: the context by field (the decomp read attacker/defender at their N64 offsets 0x18/0x1C)
+s32 fragment80_main(const Fragment80DamageContext *arg0) {
+    return *(u16 *)(arg0->defender + 0x2E) < *(u16 *)(arg0->attacker + 0x2E);
 }
 
 s32 Species_HasType_fragment80(u8 *arg0, s32 arg1) {
@@ -52,51 +53,51 @@ u8 Ratio_ScaleToByte_fragment80(u16 value, u16 maximum) {
 
 void func_84200150(u8 *arg0, u8 arg1) {
     u32 value = func_84203464();
-    *(u8 **)(arg0 + 0x10) += (s32)((*(u8 **)(arg0 + 0x14))[0x0C] * value * arg1) / 0xFF;
+    ((Fragment80DamageContext *)arg0)->move.score += (s32)((((u8 *)((Fragment80DamageContext *)arg0)->parameters))[0x0C] * value * arg1) / 0xFF;
 }
 
 void TypeScore_AddCoefficient0D_fragment80(u8 *arg0, u8 arg1) {
-    if (!Species_HasType_fragment80(*(u8 **)(arg0 + 0x1C), 3)) {
-        if (func_84200094(*(u8 **)(arg0 + 0x1C), arg0[3])) {
+    if (!Species_HasType_fragment80(((Fragment80DamageContext *)arg0)->defender, 3)) {
+        if (func_84200094(((Fragment80DamageContext *)arg0)->defender, arg0[3])) {
             u32 value = func_84203464();
-            *(s32 *)(arg0 + 0x10) += (s32)((*(u8 **)(arg0 + 0x14))[13] * value * arg1) / 255;
+            ((Fragment80DamageContext *)arg0)->move.score += (s32)((((u8 *)((Fragment80DamageContext *)arg0)->parameters))[13] * value * arg1) / 255;
         }
     }
 }
 
 void TypeScore_AddCoefficient0E_fragment80(u8 *arg0, u8 arg1) {
-    if (!Species_HasType_fragment80(*(u8 **)(arg0 + 0x1C), arg0[3])) {
-        if (func_84200094(*(u8 **)(arg0 + 0x1C), arg0[3])) {
+    if (!Species_HasType_fragment80(((Fragment80DamageContext *)arg0)->defender, arg0[3])) {
+        if (func_84200094(((Fragment80DamageContext *)arg0)->defender, arg0[3])) {
             u32 value = func_84203464();
-            *(s32 *)(arg0 + 0x10) += (s32)((*(u8 **)(arg0 + 0x14))[14] * value * arg1) / 255;
+            ((Fragment80DamageContext *)arg0)->move.score += (s32)((((u8 *)((Fragment80DamageContext *)arg0)->parameters))[14] * value * arg1) / 255;
         }
     }
 }
 
 void TypeScore_AddCoefficient0F_fragment80(u8 *arg0, u8 arg1) {
-    if (!Species_HasType_fragment80(*(u8 **)(arg0 + 0x1C), arg0[3])) {
-        if (func_84200094(*(u8 **)(arg0 + 0x1C), arg0[3])) {
+    if (!Species_HasType_fragment80(((Fragment80DamageContext *)arg0)->defender, arg0[3])) {
+        if (func_84200094(((Fragment80DamageContext *)arg0)->defender, arg0[3])) {
             u32 value = func_84203464();
-            *(s32 *)(arg0 + 0x10) += (s32)((*(u8 **)(arg0 + 0x14))[15] * value * arg1) / 255;
+            ((Fragment80DamageContext *)arg0)->move.score += (s32)((((u8 *)((Fragment80DamageContext *)arg0)->parameters))[15] * value * arg1) / 255;
         }
     }
 }
 
 void func_84200390(u8 *arg0, u8 arg1) {
-    if (func_84200094(*(u8 **)(arg0 + 0x1C), arg0[3])) {
+    if (func_84200094(((Fragment80DamageContext *)arg0)->defender, arg0[3])) {
         u32 value = func_84203464();
-        *(u8 **)(arg0 + 0x10) += (s32)((*(u8 **)(arg0 + 0x14))[0x10] * value * arg1) / 0xFF;
+        ((Fragment80DamageContext *)arg0)->move.score += (s32)((((u8 *)((Fragment80DamageContext *)arg0)->parameters))[0x10] * value * arg1) / 0xFF;
     }
 }
 
 void func_84200418(u8 *arg0, u8 arg1, u8 arg2, u8 arg3) {
     u32 value = func_84203470();
-    *(u8 **)(arg0 + 0x10) += (s32)((*(u8 **)(arg0 + 0x14))[arg2 + 0x17] * arg1 * arg3 * value) / 0xFF;
+    ((Fragment80DamageContext *)arg0)->move.score += (s32)((((u8 *)((Fragment80DamageContext *)arg0)->parameters))[arg2 + 0x17] * arg1 * arg3 * value) / 0xFF;
 }
 
 void func_842004A8(u8 *arg0, u8 arg1, u8 arg2, u8 arg3) {
     u32 value = func_84203470();
-    *(u8 **)(arg0 + 0x10) += (s32)((*(u8 **)(arg0 + 0x14))[arg1 + 0x1E] * arg2 * arg3 * value) / 0xFF;
+    ((Fragment80DamageContext *)arg0)->move.score += (s32)((((u8 *)((Fragment80DamageContext *)arg0)->parameters))[arg1 + 0x1E] * arg2 * arg3 * value) / 0xFF;
 }
 
 void func_84200538(u8 *arg0) {}
@@ -108,40 +109,40 @@ void func_84200548(u8 *arg0) {}
 void func_84200550(u8 *arg0) {}
 
 void func_84200558(u8 *arg0, u8 arg1) {
-    if (fragment80_main(arg0)) {
+    if (fragment80_main((Fragment80DamageContext *)arg0)) {
         u32 value = func_84203494();
-        *(u8 **)(arg0 + 0x10) += (s32)((*(u8 **)(arg0 + 0x14))[0x11] * arg1 * value) / 0xFF;
+        ((Fragment80DamageContext *)arg0)->move.score += (s32)((((u8 *)((Fragment80DamageContext *)arg0)->parameters))[0x11] * arg1 * value) / 0xFF;
     }
 }
 
-void func_842005D4(u8 *arg0) { u32 value = func_842034A0(); *(u8 **)(arg0 + 0x10) += (*(u8 **)(arg0 + 0x14))[0x25] * value; }
+void func_842005D4(u8 *arg0) { u32 value = func_842034A0(); ((Fragment80DamageContext *)arg0)->move.score += (((u8 *)((Fragment80DamageContext *)arg0)->parameters))[0x25] * value; }
 
 void func_84200614(u8 *arg0) {}
 
 void func_8420061C(u8 *arg0) {}
 
-void func_84200624(u8 *arg0) { u32 value = func_842034A0(); *(u8 **)(arg0 + 0x10) += (*(u8 **)(arg0 + 0x14))[0x26] * value; }
+void func_84200624(u8 *arg0) { u32 value = func_842034A0(); ((Fragment80DamageContext *)arg0)->move.score += (((u8 *)((Fragment80DamageContext *)arg0)->parameters))[0x26] * value; }
 
-void func_84200664(u8 *arg0) { u32 value = func_842034A0(); *(u8 **)(arg0 + 0x10) += (*(u8 **)(arg0 + 0x14))[0x27] * value; }
+void func_84200664(u8 *arg0) { u32 value = func_842034A0(); ((Fragment80DamageContext *)arg0)->move.score += (((u8 *)((Fragment80DamageContext *)arg0)->parameters))[0x27] * value; }
 
 void func_842006A4(u8 *arg0, u8 arg1) {
     u32 value = func_84203494();
-    *(u8 **)(arg0 + 0x10) += (s32)((*(u8 **)(arg0 + 0x14))[0x12] * arg1 * value) / 0xFF;
+    ((Fragment80DamageContext *)arg0)->move.score += (s32)((((u8 *)((Fragment80DamageContext *)arg0)->parameters))[0x12] * arg1 * value) / 0xFF;
 }
 
 void func_84200710(u8 *arg0) {}
 
-void func_84200718(u8 *arg0) { u32 value = func_842034A0(); *(u8 **)(arg0 + 0x10) += (*(u8 **)(arg0 + 0x14))[0x28] * value; }
+void func_84200718(u8 *arg0) { u32 value = func_842034A0(); ((Fragment80DamageContext *)arg0)->move.score += (((u8 *)((Fragment80DamageContext *)arg0)->parameters))[0x28] * value; }
 
 void func_84200758(u8 *arg0) {}
 
 void func_84200760(u8 *arg0) {}
 
 s32 func_84200768(u8 *arg0) {
-    return Species_HasType_fragment80(*(u8 **)(arg0 + 0x1C), 0x16);
+    return Species_HasType_fragment80(((Fragment80DamageContext *)arg0)->defender, 0x16);
 }
 
-void func_8420078C(u8 *arg0) { u32 value = func_842034A0(); *(u8 **)(arg0 + 0x10) += (*(u8 **)(arg0 + 0x14))[0x29] * value; }
+void func_8420078C(u8 *arg0) { u32 value = func_842034A0(); ((Fragment80DamageContext *)arg0)->move.score += (((u8 *)((Fragment80DamageContext *)arg0)->parameters))[0x29] * value; }
 
 void func_842007CC(u8 *arg0) {}
 
@@ -162,7 +163,7 @@ void func_84200804(u8 *arg0) {}
 void func_8420080C(u8 *arg0) {}
 
 s32 func_84200814(u8 *arg0) {
-    return Species_HasType_fragment80(*(u8 **)(arg0 + 0x18), 8);
+    return Species_HasType_fragment80(((Fragment80DamageContext *)arg0)->attacker, 8);
 }
 
 void func_84200838(u8 *arg0) {}
@@ -189,19 +190,19 @@ void func_84200870(u8 *arg0) {
     u8 *pokemon_a;
     u8 *pokemon_b;
 
-    pokemon_a = *(u8 **)(arg0 + 0x18);
+    pokemon_a = ((Fragment80DamageContext *)arg0)->attacker;
     gender_a = func_80064474(pokemon_a[0], *(u16 *)(pokemon_a + 0x16));
-    pokemon_b = *(u8 **)(arg0 + 0x1C);
+    pokemon_b = ((Fragment80DamageContext *)arg0)->defender;
     gender_b = func_80064474(pokemon_b[0], *(u16 *)(pokemon_b + 0x16));
     if ((gender_a != 0) && (gender_b != 0) && (gender_a != gender_b)) {
         u32 value = func_842034A0();
-        *(u8 **)(arg0 + 0x10) += (*(u8 **)(arg0 + 0x14))[0x15] * value;
+        ((Fragment80DamageContext *)arg0)->move.score += (((u8 *)((Fragment80DamageContext *)arg0)->parameters))[0x15] * value;
     }
 }
 
 void func_842008F8(u8 *arg0) {}
 
-void func_84200900(u8 *arg0) { u32 value = func_842034A0(); *(u8 **)(arg0 + 0x10) += (*(u8 **)(arg0 + 0x14))[0x2E] * value; }
+void func_84200900(u8 *arg0) { u32 value = func_842034A0(); ((Fragment80DamageContext *)arg0)->move.score += (((u8 *)((Fragment80DamageContext *)arg0)->parameters))[0x2E] * value; }
 
 void func_84200940(u8 *arg0) {}
 

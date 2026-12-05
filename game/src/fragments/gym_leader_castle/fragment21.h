@@ -130,9 +130,10 @@ typedef struct CastleState {
     /* 0x64 */ unk_func_80055EF0 save;   // D_82508FCC: unk_00 menu 1, unk_02 menu 3, pad_04 menu 2 clear bits
 } CastleState;
 
-// The N64 code reads and sets save.unk_0C[0] as the byte at its address (the word's high byte).
-#define CASTLE_SAVE_FLAGS(st) ((u8)((u32)(st)->save.unk_0C[0] >> 24))
-#define CASTLE_SAVE_FLAGS_SET(st, mask) ((st)->save.unk_0C[0] |= (s32)((u32)(mask) << 24))
+// The N64 code reads and sets the byte at save.unk_0C (round record +0xC, the Back Up Editor's GYMLEADER-DEMO row).
+// PORT: a byte access: the word's high byte (>> 24) is +0xF on the host, which the save and the editor never set.
+#define CASTLE_SAVE_FLAGS(st) (((u8 *)(st)->save.unk_0C)[0])
+#define CASTLE_SAVE_FLAGS_SET(st, mask) (((u8 *)(st)->save.unk_0C)[0] |= (u8)(mask))
 #define CASTLE_SAVE_MENU2_FLAGS(st) (*(u16 *)(st)->save.pad_04)
 
 extern Fragment21SelectionState gCastleScreen; // D_82508D00

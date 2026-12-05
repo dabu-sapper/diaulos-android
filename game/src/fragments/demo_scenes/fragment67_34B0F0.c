@@ -19,8 +19,10 @@ void *D_8291BC48;
 extern unk_D_8291BC50 D_8291BC50;
 
 
-// File-scope bss, pinned at 0x8291BC68 by linker_scripts/us/datamig_bss.ld.
-static unk_D_8291BC68 D_8291BC68;
+// File-scope bss, pinned at 0x8291BC68 by linker_scripts/us/datamig_bss.ld. PORT: the lifted block is the one owner:
+// func_8290F42C draws the revealed text through D_8291BD6F (D_8291BC68.revealed), so a C static copy left the rival's
+// message box empty.
+extern unk_D_8291BC68 D_8291BC68;
 
 // PORT: func_8004C874 is declared in port_types.h
 void func_8290E5F0(void) {
@@ -108,8 +110,6 @@ void func_8290E76C(void) {
     }
 }
 
-
-extern unk_D_8291BC68 D_8291BC68;
 
 s32 func_8290E81C(void) {
     if (D_8291BC68.text[D_8291BC68.index] == 0) {
@@ -315,7 +315,7 @@ void func_8290F36C(void) {
 #endif
 
 M2C_UNK GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_800459AC(s32, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
+void func_800459AC(u8 *image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt); // PORT: as defined in src/44E70.c (the image was an s32)
 u8 *func_8004CA60(u8 *arg0);                          /* extern */ // PORT: as defined in game/src/4CC20.c
 
 void func_8290F374(arg0, arg1, arg2, arg3, arg4)
