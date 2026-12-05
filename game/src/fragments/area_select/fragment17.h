@@ -225,6 +225,22 @@ typedef struct F17OverlayHeader {
     /* 0x06 */ s16 y;
 } F17OverlayHeader; // size = 0x8
 
+// The star-glint burst that plays when the cursor flies into the chosen painting (func_8220B7A0 starts it,
+// func_8220B478 draws it with texture file 0x93 entry 0, the six-pointed star glint). On the N64 this is the block at
+// 0x822109C0 (D_822109C0 header, D_822109C8 alpha, D_822109CC/CF colours, D_822109D4 texture, D_822109D8 glints).
+// PORT: one C-owned object (fragment17_11A7F0.c). The decomp's file-static header and the lifted symbols the draw code
+// read were two copies, so the burst started in one and was never drawn from the other. Offsets are the N64's; the
+// texture pointer lives in D_822109D4 (C-owned) instead of at 0x14.
+typedef struct F17GlintBurst {
+    /* 0x00 */ F17OverlayHeader header;
+    /* 0x08 */ s16 alpha;
+    /* 0x0A */ u8 unk_0A[2];
+    /* 0x0C */ u8 color[3];
+    /* 0x0F */ u8 color2[3];
+    /* 0x12 */ u8 unk_12[6]; // 0x14 held the texture on the N64
+    /* 0x18 */ Fragment17SpriteSlot glints[16];
+} F17GlintBurst;
+
 typedef struct F17State10C32 {
     s16 state;
     s16 unk_02;

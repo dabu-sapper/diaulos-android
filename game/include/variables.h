@@ -1071,10 +1071,6 @@ extern s16 D_822106D2;
 extern s16 D_822106D6;
 extern s32 D_82210844;
 extern s32 D_822109B4;
-extern s16 D_822109C0;
-extern s16 D_822109C8;
-extern u8 D_822109CC[];
-extern u8 D_822109CF[];
 extern void *D_822109D4; // PORT: a host pointer, C-owned in area_select
 extern u8 D_82210B60;
 extern u8 D_82210C20;

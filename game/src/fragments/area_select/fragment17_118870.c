@@ -786,40 +786,46 @@ void func_8220AD1C(s16 *arg0) {
     arg0[1] = sTransitionRecord.unk_1E;
 }
 
+// PORT: the choice records live in fragment17's loaded image in N64 byte order (fragment17.h), and every reader uses
+// Port_ReadBE16 on them: these three copy the cursor point (+0xC/+0xE) and the painting offset (+0x10/+0x12) between
+// the records and host-order Vec2s pairs. Native s16 accesses here sent the cursor to byte-swapped coordinates when it
+// flew into the selected painting (it vanished off screen, and the rings and twinkles never started).
 void func_8220AD38(s32 arg0, void *arg1) {
-    void *temp_v0;
+    Fragment17ChoiceEntry *entry;
 
     if (arg0 < 6) {
-        temp_v0 = &D_8220DEF4[arg0];
-        (*(s16 *)((u8 *)(temp_v0) + (0xC))) = (s16) (*(s16 *)((u8 *)(arg1) + (0)));
-        (*(s16 *)((u8 *)(temp_v0) + (0xE))) = (s16) (*(s16 *)((u8 *)(arg1) + (2)));
+        entry = &D_8220DEF4[arg0];
+        Port_WriteBE16((u8 *)entry + 0xC, ((s16 *)arg1)[0]);
+        Port_WriteBE16((u8 *)entry + 0xE, ((s16 *)arg1)[1]);
     }
 }
 
 void func_8220AD70(s32 arg0, void *arg1) {
-    void *temp_v0;
+    Fragment17ChoiceEntry *entry;
 
     if (arg0 < 6) {
-        temp_v0 = &D_8220DEF4[arg0];
-        (*(s16 *)((u8 *)(arg1) + (0))) = (s16) (*(s16 *)((u8 *)(temp_v0) + (0xC)));
-        (*(s16 *)((u8 *)(arg1) + (2))) = (s16) (*(s16 *)((u8 *)(temp_v0) + (0xE)));
+        entry = &D_8220DEF4[arg0];
+        ((s16 *)arg1)[0] = (s16)Port_ReadBE16((u8 *)entry + 0xC);
+        ((s16 *)arg1)[1] = (s16)Port_ReadBE16((u8 *)entry + 0xE);
     }
 }
 
 void func_8220ADA8(s32 arg0, void *arg1) {
-    void *temp_v0;
+    Fragment17ChoiceEntry *entry;
 
     if (arg0 < 6) {
-        temp_v0 = &D_8220DEF4[arg0];
-        (*(s16 *)((u8 *)(temp_v0) + (0x10))) = (s16) (*(s16 *)((u8 *)(arg1) + (0)));
-        (*(s16 *)((u8 *)(temp_v0) + (0x12))) = (s16) (*(s16 *)((u8 *)(arg1) + (2)));
+        entry = &D_8220DEF4[arg0];
+        Port_WriteBE16((u8 *)entry + 0x10, ((s16 *)arg1)[0]);
+        Port_WriteBE16((u8 *)entry + 0x12, ((s16 *)arg1)[1]);
     }
 }
 
 s32 func_8220ADE0(s32 arg0) {
     s32 result = 0;
     if ((arg0 >= 0) && (arg0 < 6)) {
-        result = *(s32 *)(D_8220DEF8 + (arg0 * 0x1C));
+        // PORT: was *(s32 *)(D_8220DEF8 + arg0 * 0x1C): the lifted D_8220DEF8 is one record long, so entries 1-5
+        // read past it. Read the record's word from the loaded image instead (big-endian there).
+        result = (s32)Port_ReadBE32((u8 *)&D_8220DEF4[arg0] + 4);
     }
     return result;
 }

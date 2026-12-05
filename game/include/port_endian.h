@@ -31,6 +31,13 @@ static inline u16 Port_ReadBE16(const void* source) {
     return (u16)((bytes[0] << 8) | bytes[1]);
 }
 
+// Write a value to memory in big-endian byte order (data that other code reads with Port_ReadBE16).
+static inline void Port_WriteBE16(void* dest, u16 value) {
+    u8* bytes = (u8*)dest;
+    bytes[0] = (u8)(value >> 8);
+    bytes[1] = (u8)value;
+}
+
 // Swap `count` consecutive 32-bit words (u32, s32, f32 or 32-bit addresses) in place.
 static inline void Port_SwapWords(void* words, u32 count) {
     u8* bytes = (u8*)words;
