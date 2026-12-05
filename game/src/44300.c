@@ -2,6 +2,7 @@
 #include "44300.h"
 #include "3FBE0.h"
 #include "4C2E0.h"
+#include "port_endian.h" // PORT: Port_Swap16
 #include "229E0.h" // S1_GraphNode, the camera and model nodes, SceneLoadContext
 extern void GfxImage_AttachDepthBuffer(u8 *, u8 *); // PORT: declaration kept from the port branch (merge)
 extern s32 func_8006456C(s32); // PORT: declaration kept from the port branch (merge)
@@ -294,8 +295,13 @@ s32 func_80043E70(PokeIconList44300 *arg0, s32 arg1) {
                     u16 *pixels = (u16 *)image->img_p;
 
                     for (i = 0; i < total; i++, pixels++) {
-                        *pixels = Color_AdjustRGB5551(*pixels, (ColorAdjustment){ .raw = adjustment.word });
+                        // PORT: the image holds big-endian RGBA5551 (the render target's readback)
+                        *pixels = Port_Swap16(Color_AdjustRGB5551(Port_Swap16(*pixels), (ColorAdjustment){ .raw = adjustment.word }));
                     }
+                    // PORT: the CPU has recoloured the picture the GPU drew, so the RDRAM pixels are the picture now:
+                    // drop the render target (its transparent corners keep its stamp valid), as Plethron's
+                    // PokeIcon_AdjustImageColors does
+                    Port_GfxForgetRenderTargets(image->img_p, total * 2);
                 }
             }
         }

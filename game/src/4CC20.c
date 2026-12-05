@@ -4,6 +4,7 @@
 #include "4CC20.h"
 #include "4420.h" // BinArchive
 #include "3FBE0.h"
+#include "port_endian.h" // PORT: Port_Swap16
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u16 Color_AdjustRGB5551(); // parameters of a type this file does not declare
@@ -732,7 +733,8 @@ void PokeIcon_AdjustImageColors(u16* arg0, s32 a1, S1_arg1_func_80010CA8 arg2) {
     arg1 -= 2;
     // clang-format off
     while (cond != 0) {
-        *arg0 = Color_AdjustRGB5551(*arg0, arg2);        cond = arg1 >= 2;        arg1 -= 2;
+        *arg0 = Port_Swap16(Color_AdjustRGB5551(Port_Swap16(*arg0), arg2)); // PORT: the icon holds big-endian RGBA5551 (ROM bytes)
+        cond = arg1 >= 2;        arg1 -= 2;
         arg0++;
     }
     // clang-format on
