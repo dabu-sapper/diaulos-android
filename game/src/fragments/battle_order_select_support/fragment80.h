@@ -190,7 +190,7 @@ s32 TeamMember_SumMatchupValues_fragment80(u8 arg0, u8 arg1, u8 arg2);
 
 
 extern F80BattleParameters D_84203A40;
-extern F84202744Entry D_84203A88[];
+extern F84202744Entry D_84203A88[6]; // PORT: sized so the lifter stores all six team-member scores (0x48 bytes up to D_84203AD0)
 extern F842029A8Record *D_84203B54;
 
 #endif // _FRAGMENT80_H_
