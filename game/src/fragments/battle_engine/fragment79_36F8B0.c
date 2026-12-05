@@ -302,6 +302,7 @@ s16 func_84100688(Func84100688Table *arg0, u32 arg1) {
 
 extern s16 func_841005E0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 u8 *func_84100710(u8 *out, BattleEffectColorTrack *anim, s32 time) {
+    extern void BattleAnim_RecordRetailTrailPhase(u32, u32);
     s16 index;
     Func84100688Table *table;
     s16 *frames;
@@ -315,6 +316,8 @@ u8 *func_84100710(u8 *out, BattleEffectColorTrack *anim, s32 time) {
         out[2] = anim->prim[index * 4 + 2];
         out[3] = anim->prim[index * 4 + 3];
     } else {
+        // Retail's fifth interpolation argument shares the trail phase slot.
+        BattleAnim_RecordRetailTrailPhase((s32)(s16)time, 0x841007D8);
         out[0] = func_841005E0(frames[index], frames[index + 1], anim->prim[index * 4 + 0], anim->prim[index * 4 + 4], time);
         out[1] = func_841005E0(frames[index], frames[index + 1], anim->prim[index * 4 + 1], anim->prim[index * 4 + 5], time);
         out[2] = func_841005E0(frames[index], frames[index + 1], anim->prim[index * 4 + 2], anim->prim[index * 4 + 6], time);
@@ -325,9 +328,13 @@ u8 *func_84100710(u8 *out, BattleEffectColorTrack *anim, s32 time) {
 
 extern s16 func_841005E0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 u8 *func_84100874(u8 *out, BattleEffectColorTrack *anim, s32 time) {
+    extern void BattleAnim_RecordRetailTrailPhase(u32, u32);
     s16 index;
     Func84100688Table *table;
     s16 *frames;
+
+    // This retail call frame saves the caller's controller-global S5 here.
+    BattleAnim_RecordRetailTrailPhase(0x80087200, 0x84100888);
 
     index = func_84100688(anim->table, time);
     table = anim->table;

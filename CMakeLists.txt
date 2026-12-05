@@ -80,6 +80,8 @@ set(PORT_MAIN_SOURCES
   src/port/generated/abs_syms.S
 )
 add_executable(diaulos ${PORT_MAIN_SOURCES})
+# Disable builtin folding for compatibility routines that supply libc aliases.
+set_property(SOURCE src/port/stubs.c APPEND PROPERTY COMPILE_OPTIONS ${PORT_NO_BUILTIN})
 target_include_directories(diaulos PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/src/port
   ${CMAKE_CURRENT_SOURCE_DIR}/libultraship/include
@@ -125,6 +127,7 @@ if(APPLE)
   if(NOT PORT_MACHO_ALIASES_RESULT EQUAL 0)
     message(FATAL_ERROR "Could not generate the macOS alias list")
   endif()
+  include(${CMAKE_BINARY_DIR}/generated/lift_data_macho.cmake)
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_macho_aliases.py
       ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/lift_aliases.ld
       ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/lift_data.c)

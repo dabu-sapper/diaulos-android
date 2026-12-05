@@ -263,6 +263,7 @@ extern f32 __cosf(f32);
 extern f32 __sinf(f32);
 
 void func_8002421C(s32 arg0, f32 arg1, s32 arg2) {
+    extern void BattleAnim_RecordRetailTrailPhase(u32, u32);
     s32 left;
     s32 right;
     f32 angle;
@@ -278,6 +279,11 @@ void func_8002421C(s32 arg0, f32 arg1, s32 arg2) {
     }
     arg1 -= 16384.0f;
     angle = (D_8009064C / 32768.0f) * arg1;
+    {
+        union { f32 value; u32 bits; } phase_angle;
+        phase_angle.value = angle;
+        BattleAnim_RecordRetailTrailPhase(phase_angle.bits, 0x80024280);
+    }
     left = __cosf(angle) * 64.0f + 64.0f;
     if (left >= 128) {
         left = 127;

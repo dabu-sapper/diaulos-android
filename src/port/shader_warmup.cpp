@@ -10,6 +10,7 @@
 
 #include <fast/Fast3dWindow.h>
 #include <fast/interpreter.h>
+#include <fast/shader_options.h>
 #include <SDL3/SDL.h>
 #include <libultraship/libultraship.h>
 #include <libultraship/bridge/resourcebridge.h>
@@ -42,7 +43,9 @@ void Parse(const std::string& text, std::vector<ShaderId>& out) {
     std::string line;
     while (std::getline(in, line)) {
         unsigned long long id0, id1;
-        if (sscanf(line.c_str(), "%llx %llx", &id0, &id1) == 2 && sKnown.insert({ id0, id1 }).second) {
+        if (sscanf(line.c_str(), "%llx %llx", &id0, &id1) != 2) continue;
+        id1 = Fast::NormalizeLegacyShaderOptions(id1);
+        if (sKnown.insert({ id0, id1 }).second) {
             out.push_back({ id0, id1 });
         }
     }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3 -I
 """Scores the port's pictures against ares's and writes a ranked report.
 
-Usage: tools/screen_diff/compare.py <report dir> <run dir> [<run dir> ...]   (run dirs from tools/screen_diff/run.py)
+Usage: tools/screen_diff/compare.py <report dir> <run dir> [<run dir> ...] [--timing-window FRAMES]   (run dirs from tools/screen_diff/run.py)
        tools/screen_diff/compare.py --rescore <report dir> [...]   recompute the numbers from the report's cmp pictures
                                                                      (after a change here; ares's frames not needed)
 
@@ -26,7 +26,8 @@ line pairs, whichever is closest (see load()).
 Writes <report dir>/report.md and report.json (worst first), and <report dir>/cmp/<run>__<label>.png: port | ares |
 difference (red where they differ, over a grey copy of ares), 2x size.
 """
-import json, os, sys
+import json, os, re, sys
+from functools import lru_cache
 
 import numpy as np
 from PIL import Image, ImageFilter
@@ -68,7 +69,8 @@ def load(path, blur=True, field=None):
     black or missing line along every border, while the line pair holds the same blend as the N64 pixel. Its 640x480
     screens (the Academy's library) are shown by ares's VI as a field that is resampled across lines, which the pairs
     also match better than one field."""
-    im = Image.open(path).convert("RGB")
+    with Image.open(path) as source:
+        im = source.convert("RGB")
     if field in ("pairs0", "pairs1") and im.size[1] == 2 * H:
         rows = np.asarray(im, dtype=np.uint16)
         if field == "pairs1":
@@ -87,7 +89,9 @@ def fields(path):
     """The port picture as candidates to compare with an ares field: both fields of a 480-line picture (the port draws
     a full frame, ares shows the field of the moment, and which one that is changes from frame to frame) and both
     pairings of its lines averaged (see load()), or the picture itself."""
-    if Image.open(path).size[1] == 2 * H:
+    with Image.open(path) as source:
+        interlaced = source.size[1] == 2 * H
+    if interlaced:
         return [(f, load(path, field=f)) for f in (0, 1, "pairs0", "pairs1")]
     return [(None, load(path))]
 
@@ -185,13 +189,25 @@ def analyse(p, a):
                 cells=[[gx, gy, round(v, 1)] for v, gx, gy in cells[:4] if v > 0], hints=hints)
 
 
-def compare_run(run, cmp_dir):
+def compare_run(run, cmp_dir, timing_window=0):
     name = os.path.basename(os.path.normpath(run))
     shots = []
-    for line in open(os.path.join(run, "route.txt")):
+    with open(os.path.join(run, "route.txt")) as f:
+        route_lines = f.readlines()
+    for line in route_lines:
         p = line.split()
         if p[0] == "shot":
             shots.append((int(p[1]), p[2]))
+    # Keep timing searches within one move/turn, never another move or its hit turn.
+    groups = {}
+    for _, label in shots:
+        group = re.sub(r"_[0-9]+$", "", label)
+        folder = os.path.join(run, "ares", label)
+        if os.path.isdir(folder):
+            for f in os.listdir(folder):
+                if re.fullmatch(r"f_[0-9]+\.(?:png|ppm)", f):
+                    groups.setdefault(group, {})[int(f[2:-4])] = os.path.join(folder, f)
+    cached_load = lru_cache(maxsize=96)(load)
     rows = []
     for k, (frame, label) in enumerate(shots):
         pp = os.path.join(run, "port", label + ".ppm")
@@ -204,23 +220,42 @@ def compare_run(run, cmp_dir):
             continue
         cands = fields(pp)
         best = None
-        for f in afiles:
-            a = load(os.path.join(ad, f))
+        candidates = {int(f[2:-4]): os.path.join(ad, f) for f in afiles}
+        if timing_window:
+            group = re.sub(r"_[0-9]+$", "", label)
+            for n, path in groups.get(group, {}).items():
+                if abs(n - 1 - frame) <= timing_window:
+                    candidates.setdefault(n, path)
+        nominal_best = None
+        nominal_paths = {os.path.join(ad, f) for f in afiles}
+        for n, path in sorted(candidates.items()):
+            a = cached_load(path)
             for fld, p in cands:
                 p = unborder(p, a)
                 s = float(np.abs(p - a).mean())
+                if path in nominal_paths and (nominal_best is None or s < nominal_best):
+                    nominal_best = s
                 if best is None or s < best[0]:
-                    best = (s, f, a, fld, p)
-        _, af, a, fld, p = best
-        port_frame = int(open(os.path.join(run, "port", label + ".frame")).read())
+                    best = (s, path, a, fld, p)
+        _, af_path, a, fld, p = best
+        af = os.path.basename(af_path)
+        with open(os.path.join(run, "port", label + ".frame")) as f:
+            port_frame = int(f.read())
         row.update(analyse(p, a))
         row["port_frame"] = port_frame
         row["ares_frame"] = int(af[2:-4])
         row["ares_offset"] = int(af[2:-4]) - 1 - frame  # ares frame n = route frame n - 1
+        if timing_window:
+            row["nominal_score"] = round(nominal_best, 2)
+            row["timing_window"] = timing_window
+            row["timing_adjusted"] = af_path not in nominal_paths
+            if row["timing_adjusted"]:
+                row["hints"].append("timing aligned %+d frames (nominal score %.1f)" %
+                                    (row["ares_offset"], row["nominal_score"]))
         lo, hi = int(afiles[0][2:-4]), int(afiles[-1][2:-4])
         if int(af[2:-4]) in (lo, hi) and row["score"] > 2:
             row["hints"].append("best ares frame at the window's edge: timing?")
-        p0, a0 = load(pp, blur=False, field=fld), load(os.path.join(ad, af), blur=False)  # (p0 as the port drew it)
+        p0, a0 = load(pp, blur=False, field=fld), load(af_path, blur=False)  # (p0 as the port drew it)
         img = np.concatenate([p0.astype(np.uint8), a0.astype(np.uint8), heat(p, a)], axis=1)
         out = os.path.join(cmp_dir, "%s__%s.png" % (name, label))
         Image.fromarray(img).resize((img.shape[1] * 2, img.shape[0] * 2), Image.NEAREST).save(out, optimize=True)
@@ -245,7 +280,7 @@ def rescore(rep):
             if BLUR > 0:
                 panel = panel.filter(ImageFilter.GaussianBlur(BLUR))
             pa.append(np.asarray(panel, dtype=np.int16))
-        hints_keep = [h for h in r["hints"] if h.startswith("best ares frame")]
+        hints_keep = [h for h in r["hints"] if h.startswith(("best ares frame", "timing aligned"))]
         r.update(analyse(unborder(pa[0], pa[1]), pa[1]))
         r["hints"] += hints_keep
     return rows
@@ -261,9 +296,17 @@ def main():
     rep = os.path.abspath(sys.argv[1])
     cmp_dir = os.path.join(rep, "cmp")
     os.makedirs(cmp_dir, exist_ok=True)
+    args = sys.argv[2:]
+    timing_window = 0
+    if "--timing-window" in args:
+        i = args.index("--timing-window")
+        timing_window = int(args[i + 1])
+        if timing_window < 0:
+            sys.exit("--timing-window must be nonnegative")
+        del args[i:i + 2]
     rows = []
-    for run in sys.argv[2:]:
-        rows += compare_run(run, cmp_dir)
+    for run in args:
+        rows += compare_run(run, cmp_dir, timing_window)
     write_report(rep, rows)
 
 
@@ -276,6 +319,9 @@ def write_report(rep, rows):
           "Lit = the score with a smooth lighting difference (floor, overall brightness) taken out.\n",
           "| # | checkpoint | score | lit | bad% | frames off | bias R/G/B | detail | hints |",
           "|---|---|---|---|---|---|---|---|---|"]
+    if any("timing_window" in r for r in rows):
+        md.insert(3, "Timing-aligned report: searches stay within each move/turn. Original-window scores remain in "
+                     "`report.json` as `nominal_score`; adjusted matches show their offsets and nominal scores below.\n")
     for i, r in enumerate(ok, 1):
         md.append("| %d | [%s / %s](%s) | %.1f | %.1f | %.1f | %+d | %s | %.2f | %s |" % (
             i, r["run"], r["label"], r["picture"], r["score"], r["lit"], r["bad"], r["ares_offset"],

@@ -1,0 +1,15 @@
+--- a/ares/n64/cpu/cpu.cpp
++++ b/ares/n64/cpu/cpu.cpp
+@@ -2,0 +3,2 @@
++
++extern "C" void Diaulos_TraceCpuWrite(unsigned long long, unsigned, unsigned, unsigned long long) __attribute__((weak));
+--- a/ares/n64/cpu/memory.cpp
++++ b/ares/n64/cpu/memory.cpp
+@@ -191,0 +192,2 @@
++  if(Diaulos_TraceCpuWrite && (paddr & ~7u) == 0x000aa7b8u)
++    Diaulos_TraceCpuWrite(ipu.pc, paddr, Size, data);
+--- a/ares/n64/cpu/recompiler-ipu.cpp
++++ b/ares/n64/cpu/recompiler-ipu.cpp
+@@ -68,0 +69,2 @@
++  // Diagnostic builds observe writes through the ordinary instruction helper.
++  if(store && getenv("ARES_REF_BEAM_WRITES")) return fallback();

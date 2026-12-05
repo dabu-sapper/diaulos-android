@@ -26,6 +26,12 @@ void Port_GuRandomSeed(unsigned int seed)
     xseed = seed;
 }
 
+// Read-only cross-check diagnostic; does not advance the generator.
+unsigned int Port_GuRandomState(void)
+{
+    return xseed;
+}
+
 int guRandom(void)
 {
     unsigned int x;

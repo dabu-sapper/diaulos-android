@@ -73,7 +73,8 @@ void BattleAnim_UpdateCameraWave(u8 *arg0, ActivePokemon *arg1) {
         func_80037120(&((S1_unk_D_86002F34_00C *)arg0)->unk_60.eye, &((S1_unk_D_86002F34_00C *)arg0)->unk_60.at, &distance, &elevation, &angle);
         D_841911E8->unk_96 += 14560;
         func_841203B4((u8 *)&D_841911E8->unk_8C, 0.0f, 0.16f);
-        offset = D_841911E8->unk_8C * D_80088E50[D_841911E8->unk_96 >> 4];
+        // ROM 0x84110BBC uses lhu: wrap the phase before indexing the cosine table.
+        offset = D_841911E8->unk_8C * D_80088E50[(u16)D_841911E8->unk_96 >> 4];
         vertical = offset / 3.0f;
         ((S1_unk_D_86002F34_00C *)arg0)->unk_60.eye.y += vertical;
         ((S1_unk_D_86002F34_00C *)arg0)->unk_60.at.y += vertical;

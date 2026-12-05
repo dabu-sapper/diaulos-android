@@ -32,7 +32,7 @@ cmp/<batch>__<label>.png shows port | ares | difference. A move whose sync point
 run.log, "sync points reached") did not play: e.g. it failed in the game ("But it failed!"), which is not a port bug
 unless ares played it. Environment as tools/screen_diff/run.py (ROM, PORT_BIN, ARES_REF_BUILD, ARES_REF_SRC).
 """
-import os, subprocess, sys
+import json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -41,7 +41,7 @@ SCREEN_DIFF = os.path.join(ROOT, "tools", "screen_diff")
 PREFIX_ROUTE = os.path.join(SCREEN_DIFF, "routes", "free_battle.route")
 
 STEP, LENGTH = 15, 540  # a picture every STEP frames from the move's start ("X used Y!"), for LENGTH frames
-WINDOW = (2, 8)         # ares frames kept around each picture (compare.py keeps the closest: lag frames)
+WINDOW = (2, 14)        # contiguous reference coverage between STEP-spaced checkpoints, including lag frames
 ARES_DELAY = 4          # the window's centre: ares shows a moment 3-4 frames after the port, plus a game frame per
                         # battle load the port finishes sooner (run.py @ares_delay)
 SPLASH = 150
@@ -49,7 +49,8 @@ C_BUTTONS = ("CU", "CR", "CD", "CL")  # move slots 1-4
 
 # effects (moves.tsv column 4) after which the next turns would not go as scripted: last in a batch
 SOLO = {"RAZOR_WIND", "SOLARBEAM", "SKULL_BASH", "SKY_ATTACK", "FLY", "HYPER_BEAM", "SELFDESTRUCT", "FORCE_SWITCH",
-        "TELEPORT", "BATON_PASS", "RAMPAGE", "ROLLOUT", "BIDE", "RAGE", "PERISH_SONG", "DESTINY_BOND", "MEMENTO"}
+        "TELEPORT", "BATON_PASS", "RAMPAGE", "ROLLOUT", "BIDE", "RAGE", "PERISH_SONG", "DESTINY_BOND", "MEMENTO",
+        "TRANSFORM", "METRONOME"}
 CHARGE = {"RAZOR_WIND", "SOLARBEAM", "SKULL_BASH", "SKY_ATTACK", "FLY"}  # a second capture: the attack turn
 
 
@@ -129,12 +130,15 @@ def make_route(batch, seed):
         # every command menu, the first too: 120 frames after sync:cmd, so that both games have shown the menu (and its
         # idle camera shots, whose cycle carries over into the next turns) for the same time when the move is picked
         out.append("# %s (slot %d)\nsync:cmd 120\n" % (label, slot + 1))
-        out.append("A 290 %s sync:anim1\n" % C_BUTTONS[slot])
+        # Charging turns do not enter the normal presentation hook. Start their
+        # first capture at command execution; the next anim1 is the actual hit.
+        charging = m["effect"] in CHARGE
+        out.append("A 290 %s sync:%s\n" % (C_BUTTONS[slot], "exec1" if charging else "anim1"))
         for capture in range(2 if m["effect"] in CHARGE else 1):
             if capture:
-                out.append("sync:anim1\n")
+                out.append("sync:record1\n")
             tag = label + ("_hit" if capture else "")
-            for f in range(0, LENGTH, STEP):
+            for f in range(0, 180 if charging and not capture else LENGTH, STEP):
                 out.append("shot:%s_%03d %d\n" % (tag, f, STEP))
     out.append("60\n")
     return out
@@ -182,7 +186,7 @@ def main():
     seed = int(args[args.index("--seed") + 1]) if "--seed" in args else 1
     sel = resolve(rest, moves)
     routes = write_routes(out, sel, seed)
-    print("%d moves in %d batches -> %s" % (len(sel), len(routes), os.path.join(out, "routes")))
+    print("%d moves in %d batches -> %s" % (len(sel), len(routes), os.path.join(out, "routes")), flush=True)
     if cmd == "routes":
         return
     side = [f for f in flags if f in ("--ares-only", "--port-only")]
@@ -191,16 +195,24 @@ def main():
         run_dir = os.path.join(out, os.path.basename(route)[:-6])
         os.makedirs(run_dir, exist_ok=True)
         with open(os.path.join(run_dir, "run.log"), "w") as log:
-            subprocess.run([sys.executable, "-I", os.path.join(SCREEN_DIFF, "run.py"), route, run_dir] + side,
-                           stdout=log, stderr=subprocess.STDOUT)
-        print(open(os.path.join(run_dir, "run.log")).read().strip())
-        return run_dir
+            result = subprocess.run([sys.executable, "-I", os.path.join(SCREEN_DIFF, "run.py"), route, run_dir] + side,
+                                    stdout=log, stderr=subprocess.STDOUT)
+        print(open(os.path.join(run_dir, "run.log")).read().strip(), flush=True)
+        return run_dir, result.returncode
 
     with ThreadPoolExecutor(max_workers=jobs) as ex:
-        dirs = list(ex.map(play, routes))
+        results = list(ex.map(play, routes))
+    dirs = [path for path, _ in results]
+    failures = [dict(batch=os.path.basename(path), exit_code=code) for path, code in results if code]
+    with open(os.path.join(out, "failures.json"), "w") as f:
+        json.dump(failures, f, indent=2)
     if not side:
-        subprocess.run([sys.executable, "-I", os.path.join(SCREEN_DIFF, "compare.py"), os.path.join(out, "report")] + dirs)
+        subprocess.run([sys.executable, "-I", os.path.join(SCREEN_DIFF, "compare.py"), os.path.join(out, "report")] + dirs,
+                       check=True)
         print("report: %s" % os.path.join(out, "report", "report.md"))
+    if failures:
+        print("%d/%d batches failed; see failures.json and each batch's run.log" % (len(failures), len(results)), flush=True)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

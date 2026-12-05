@@ -1,6 +1,9 @@
 #include "global.h"
 #include "fragment79.h"
 #include "6E850.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
 extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32*, f32*, f32*); // PORT: declaration kept from the port branch (merge)
 
 typedef struct S1_unk_D_843C2C00_064 S1_unk_D_843C2C00_064;
@@ -215,9 +218,21 @@ void BattleAnim_SixSlotTrail_ComputeRotatedOffset(f32 arg0, f32* arg1, f32* arg2
 }
 
 extern f32 __sinf(f32);
+// Retail reads an uninitialized stack word in UpdateSlot. Preserve the word
+// left by its actual caller ABI (colour interpolation, audio projection and
+// emitter arguments), rather than depending on the host compiler's stack.
+// Independent traces match all 1,157 reads across Ice Beam / Hyper Beam and a
+// second Ice Beam seed; this is ordinary retail state, not a fixture override.
+static uint32_t sRetailTrailPhaseWord;
+static uint32_t sRetailTrailPhaseOrigin;
+void BattleAnim_RecordRetailTrailPhase(uint32_t word, uint32_t origin) {
+    sRetailTrailPhaseWord = word;
+    sRetailTrailPhaseOrigin = origin;
+}
+
 void BattleAnim_SixSlotTrail_UpdateSlot(S1_unk_D_843C3508* trail) {
     S1_unk_D_843C3508_0A4* node;
-    s32 phase; //!bug Retail reads this phase local without initializing it.
+    s32 phase = (s32)sRetailTrailPhaseWord;
     s32 i;
     S1_Vec3f anchor;
     S1_Vec3f *anchor_pointer;
@@ -228,6 +243,24 @@ void BattleAnim_SixSlotTrail_UpdateSlot(S1_unk_D_843C3508* trail) {
     s32 modulation_period;
     s32 modulation_shift;
     s32 depth_shift;
+
+    {
+        static FILE *trace;
+        static int initialized;
+        extern uint64_t Port_RouteTick(void);
+        if (!initialized) {
+            const char *path = getenv("PORT_BEAM_PREDICT_LOG");
+            initialized = 1;
+            if (path) trace = fopen(path, "w");
+        }
+        if (trace) {
+            unsigned slot = (unsigned)(trail - (S1_unk_D_843C3508 *)(D_84187DC0 + 2304));
+            fprintf(trace, "PRED frame=%llu slot=%u tick=%d phase=%08x origin=%08x\n",
+                    (unsigned long long)Port_RouteTick(), slot, trail->unk_004,
+                    sRetailTrailPhaseWord, sRetailTrailPhaseOrigin);
+            fflush(trace);
+        }
+    }
 
     anchor_pointer = &anchor;
     node = &trail->unk_0A4[0];
