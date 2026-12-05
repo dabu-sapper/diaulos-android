@@ -288,6 +288,17 @@ const Caller kSeedCallers[] = { { 0x87E01424, 0x87E015C0, "func_87E01424" },   /
                                 { 0x86405CB4, 0x86405E08, "func_86405CB4" } }; // Rampage Rolling
 constexpr u32 kSeedStream0 = 4;
 
+// ARES_REF_RETRACES=<file>: the console's timing in mini-games, for the port to replay (its PORT_RETRACES,
+// src/port/xcheck.c). func_80002014 returns how many retraces (VI frames) the last game frame took (the byte at
+// 0x800AB46B): 2 normally, more when a frame ran late; the game scales its animations and timers by it
+// (func_80008970). Loading a mini-game also takes the console ~40 frames' time that the port does not need. Both shift
+// which game frame an input or a picture lands on. The file gets a line "G <id>" for each mini-game fragment mapped,
+// then one "<retraces>,<VI frames since the last call (since the mapping for the first)>" item per func_80002014 call.
+constexpr u32 kRetraces = 0x80002014;     // func_80002014: main code
+constexpr u32 kRetracesByte = 0x800AB46B; // what it returns (lbu)
+FILE* gRetraces = nullptr;
+u64 gRetracesLast = 0; // the VI frame of the last func_80002014 call (or of the mapping)
+
 // ---- sync points (script "sync <frame> <event>", tools/screen_diff sync:<event>) ----
 // The script's frames are route frames: they follow VI frames, except that at each sync point's frame they wait until
 // the game reaches that event, so input and pictures after it line up with the game whatever its speed before (the
@@ -420,10 +431,15 @@ bool inBattle(u32 link) { return link >= kLinkBase && link < kLinkBase + 0x10000
 bool inFragment(u32 link) { return link >= 0x81000000 && link < 0x90000000 && !inBattle(link); }
 u32 rtAny(u32 link);
 void setHooks();
+std::map<u32, u32> gFragmentMaps; // fragment id -> where Memmap_SetFragmentMap last mapped it
 u32 peekAddress(const Peek& pk) { return inBattle(pk.link) ? rt(pk.link) : inFragment(pk.link) ? pk.at : pk.link; }
 u32 peekWord(long long o, u32 sp) {
     if (o >= kPeekA0) return rd32((u32)Nintendo64::cpu.ipu.r[4].u64 + (s32)(o - kPeekA0));
-    if (o >= 0x80000000LL) return inFragment((u32)o) ? (rtAny((u32)o) ? rd32(rtAny((u32)o)) : 0) : rd32((u32)o);
+    if (o >= 0x80000000LL && inFragment((u32)o)) {
+        auto it = gFragmentMaps.find((((u32)o & 0x0FF00000) >> 20) - 0x10);
+        return it == gFragmentMaps.end() ? 0 : rd32(it->second + ((u32)o & 0xFFFFF));
+    }
+    if (o >= 0x80000000LL) return rd32((u32)o);
     return rd32(sp + (s32)o);
 }
 // a link address in another fragment -> where that fragment is mapped now (rtAny), else the link address itself
@@ -456,6 +472,7 @@ bool hook(u32 address) {
     if (address == kSetFragmentMap) {
         u32 id = cpu.ipu.r[4].u32, vaddr = cpu.ipu.r[5].u32, size = cpu.ipu.r[6].u32;
         bool remap = false;
+        gFragmentMaps[id] = vaddr;
         for (auto& pk : gPeeks)
             if (inFragment(pk.link) && ((pk.link & 0x0FF00000) >> 20) - 0x10 == id) pk.at = vaddr + (pk.link & 0xFFFFF), remap = true;
         if (remap && id != kBattleId) setHooks();
@@ -463,6 +480,10 @@ bool hook(u32 address) {
         else if (gBase && vaddr < gBase + gBaseSize && gBase < vaddr + size) unplace(); // other code over the old place
         if ((gPeekLog || gForce) && id != kBattleId) { gFragmentMapped = true; } // (hooks re-armed after the map call returns)
         if (id >= 0x50 && id <= 0x5B) syncEvent("load"); // sync:load: a mini-game's fragment was mapped
+        if (gRetraces && id >= 0x50 && id <= 0x5B) {
+            fprintf(gRetraces, "\nG %u\n", id), fflush(gRetraces);
+            gRetracesLast = gFrame;
+        }
         if (gForce && id >= 0x50 && id <= 0x5B) {
             restartEffects();
             if (gOut) fprintf(gOut, "G %u frame=%llu\n", id, (unsigned long long)gFrame), fflush(gOut);
@@ -504,6 +525,12 @@ bool hook(u32 address) {
             fputc('\n', gPeekLog);
             fflush(gPeekLog);
         }
+    }
+    if (gRetraces && address == kRetraces) {
+        fprintf(gRetraces, "%u,%llu ", rd8(kRetracesByte), (unsigned long long)(gFrame - gRetracesLast));
+        fflush(gRetraces); // (ares_ref is stopped at the route's end)
+        gRetracesLast = gFrame;
+        return false;
     }
     if (gForce && address == kOsGetCount) {
         u32 ra = (u32)cpu.ipu.r[31].u64;
@@ -579,6 +606,7 @@ void setHooks() {
     }
     if (gForce) cpu.hostHooks.addresses.push_back(kGameConfirm);
     if (gForce) cpu.hostHooks.addresses.push_back(linkAddress(kPartyRoll)); // (fragment20 wherever it is mapped)
+    if (gRetraces) cpu.hostHooks.addresses.push_back(kRetraces);
     if (gForce) cpu.hostHooks.addresses.push_back(kOsGetCount); // main code: also the COM's pre-battle reseeds
     if (gForce) cpu.hostHooks.addresses.push_back(kLcgSeed);    // main code: the mini-games' osGetTime() seeds
     for (auto& pk : gPeeks)
@@ -649,7 +677,8 @@ void init() {
         }
     }
     if (const char* h = getenv("ARES_REF_HIT")) gHit = *h && *h != '0';
-    if (!rng && gSync.empty() && !gPeekLog && gMoves[0].empty() && gMoves[1].empty() && !gHit) return;
+    if (const char* r = getenv("ARES_REF_RETRACES")) gRetraces = fopen(r, "w");
+    if (!rng && gSync.empty() && !gPeekLog && !gRetraces && gMoves[0].empty() && gMoves[1].empty() && !gHit) return;
     gForce = rng != nullptr;
     if (rng) gSeed = (u32)strtoul(rng, nullptr, 0);
     if (const char* out = getenv("ARES_REF_XCHECK")) gOut = fopen(out, "w");

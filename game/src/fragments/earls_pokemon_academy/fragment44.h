@@ -289,15 +289,6 @@ typedef struct Fragment44ImageReference {
 
 
 
-struct Panel44 {
-    u8 pad00[0x40];
-    f32 unk_40;
-    f32 unk_44;
-    f32 unk_48;
-    f32 unk_4C;
-    f32 unk_50;
-    f32 unk_54;
-};
 
 
 typedef struct {
@@ -700,6 +691,10 @@ extern F43_49A8State D_8AF39E00;
 extern F43_49A8State D_8AF39E78;
 extern F43_49A8State D_8AF39EF0;
 extern F43_49A8State D_8AF39F68;
+// PORT: the image states for UI nodes 'copr', 'silv' and 'gold' (func_8AF25028 binds them). They were
+// declared as an N64-layout view (struct Panel44), so the lifter gave each only 0x78 bytes and func_8AC05E40's host
+// F43_49A8State overran them.
+extern F43_49A8State D_8AF3A470, D_8AF3A4E8, D_8AF3A560;
 extern MenuScrollState D_8AF39FE0; // PORT: was u8
 extern MenuScrollState D_8AF39FF0;
 extern DualTexture43State D_8AF3A010[1];

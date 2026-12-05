@@ -256,7 +256,7 @@ void func_87E01F44(MinigameSelectCardMenu *arg0) { // PORT: typed (was void *, N
                 temp_v0_2 = func_8003570C();
                 var_ft2 = (f32)(u32)temp_s3;
                 var_ft1 = (f32)(u32)temp_v0_2;
-                func_87F0B2F4(temp_s1, (u8 *)&var_s0->model.unk_01E, (((f32)temp_s2 / 4294967296.0f) * 90.0f) - 45.0f,
+                func_87F0B2F4(temp_s1, (u8 *)&var_s0->model.unk_01E, ((Port_IdoU32ToF32(temp_s2) / 4294967296.0f) * 90.0f) - 45.0f,
                     ((var_ft2 / 4294967296.0f) * 90.0f) - 45.0f,
                     ((var_ft1 / 4294967296.0f) * 360.0f) - 180.0f, 0xF, 0);
             }

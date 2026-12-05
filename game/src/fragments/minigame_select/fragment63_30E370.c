@@ -191,7 +191,7 @@ void func_87E0AF44(MinigameCountPicker *arg0) {
         temp_v0 = func_8003570C();
         var_ft5 = (f32)(u32)temp_s3;
         var_ft4 = (f32)(u32)temp_v0;
-        func_87F0B2F4(temp_s1, &var_s0->model.unk_01E.x, (((f32)temp_s2 / 4294967296.0f) * 90.0f) - 45.0f,
+        func_87F0B2F4(temp_s1, &var_s0->model.unk_01E.x, ((Port_IdoU32ToF32(temp_s2) / 4294967296.0f) * 90.0f) - 45.0f,
                       ((var_ft5 / 4294967296.0f) * 90.0f) - 45.0f,
                       ((var_ft4 / 4294967296.0f) * 360.0f) - 180.0f, 0xF, 0);
     }

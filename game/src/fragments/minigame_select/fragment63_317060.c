@@ -184,15 +184,15 @@ void func_87E13F84(MinigamePodium *arg0, s32 arg1) {
             item->flags |= arg1;
             item->frames = func_8003570C() & 0xFFFF;
             item->model.unk_03C.rgba = D_87E1ADA8[i % 6];
-            item->model.unk_024.x = (f32)func_8003570C() / 4294967296.0f * 320.0f - 160.0f;
-            item->model.unk_024.y = (f32)func_8003570C() / 4294967296.0f * 240.0f + 200.0f;
-            r = (f32)func_8003570C() / 4294967296.0f * 0.05f + 0.15f;
+            item->model.unk_024.x = Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f * 320.0f - 160.0f;
+            item->model.unk_024.y = Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f * 240.0f + 200.0f;
+            r = Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f * 0.05f + 0.15f;
             item->model.unk_030.z = r;
             item->model.unk_030.y = r;
             item->model.unk_030.x = r;
-            item->unk_10.x = ((f32)func_8003570C() / 4294967296.0f - 0.5f) * 2.0f;
-            item->unk_10.z = ((f32)func_8003570C() / 4294967296.0f - 0.5f) * 5.0f;
-            item->unk_10.y = -1.0f - (f32)func_8003570C() / 4294967296.0f;
+            item->unk_10.x = (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f - 0.5f) * 2.0f;
+            item->unk_10.z = (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f - 0.5f) * 5.0f;
+            item->unk_10.y = -1.0f - Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f;
             item->data = arg0;
             RECORD(item)->state = 0;
             RECORD(item)->data = arg0->colors;
@@ -342,8 +342,8 @@ s32 func_87E146DC(MinigameModelSlot *arg0, MinigamePodiumPokemon *arg1, s32 arg2
         arg0->model.unk_024.y = Podium_PoseFloat(arg1->pose, 11);
         arg0->model.unk_024.z = Podium_PoseFloat(arg1->pose, 12);
         func_87F0C358(D_87E1EC10, 0xAA, CAMERA[3], CAMERA[4], CAMERA[5], D_87E1B168[arg1->index],
-                      (((f32)func_8003570C() / 4294967296.0f) * 20.0f) * -1.0f - 5.0f,
-                      (((f32)func_8003570C() / 4294967296.0f) * 60.0f) - 30.0f);
+                      ((Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f) * 20.0f) * -1.0f - 5.0f,
+                      ((Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f) * 60.0f) - 30.0f);
         result = 1;
     }
     return result;
