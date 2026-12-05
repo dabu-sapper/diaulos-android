@@ -939,8 +939,15 @@ void func_86702B28(void)
  * unlabelled words between labelled symbols. IDO word-aligns each s16 global, which also
  * covers the zero halfwords after D_8670BE80/84/88.
  */
-s32 D_8670BDC0 = 0;
-s32 D_8670BDC4 = 0;
+// PORT: retail D_8670BDB4..D_8670BDC4 are one array of course mirror flags, one per course section: func_8670211C
+// writes D_8670BDB4[0..4], func_86702E50 reads D_8670BDB4[section]. Lifted, D_8670BDB4 ended at the data blob's end
+// (0x8670BDC0), so flags 3 and 4 were written past it while D_8670BDC0/C4 here stayed 0: sections 3 and 4 were never
+// mirrored on the host.
+s32 D_8670BDB4[5] = { 0 };
+#define D_8670BDB8 (D_8670BDB4[1])
+#define D_8670BDBC (D_8670BDB4[2])
+#define D_8670BDC0 (D_8670BDB4[3])
+#define D_8670BDC4 (D_8670BDB4[4])
 // PORT: one array (retail: 5, 4, 3, 2 contiguous, indexed by character); two host globals aren't adjacent.
 s32 D_8670BDC8[4] = { 5, 4, 3, 2 };
 f32 D_8670BDD8[12][3] = {
@@ -1530,7 +1537,7 @@ extern void func_867036B4(s32);
 extern s16 func_86703D98(s8, s8);
 
 #define FABS(x) ((x) < 0.0f ? -(x) : (x))
-#define FRAME(m) (PI((m), 0x48) >> 16)
+#define FRAME(m) (PI((Row86706A30 *)(m), 0x48) >> 16) // PORT: m is a display object (func_867043AC's arg1 is &D_86710C20[idx]); raw +0x48 of the host struct is the scale
 
 #define row (&D_86710C20[idx])
 #define st ((u8 *)&D_86728408[idx])
@@ -2729,8 +2736,6 @@ extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void func_87F09040(void);
 extern s32 D_8670C098;
-extern s32 D_8670BDC0;
-extern s32 D_8670BDC4;
 
 void func_86707E2C(void) {
     func_87F09040();
@@ -3058,7 +3063,7 @@ void func_86708B18(void)
       }
     }
     else
-      if ((D_86728408[i].unk2C == 2) && (((*((s32 *) ((((u8 *) D_867111C0) + (i * 0x168)) + 0x48))) >> 16) == 2))
+      if ((D_86728408[i].unk2C == 2) && ((PI(&D_867111C0[i], 0x48) >> 16) == 2) /* PORT: was a raw N64 stride/offset into the host objects */)
     {
       func_80027A28(0x9F01, i);
     }
