@@ -359,8 +359,8 @@ s32 func_86100ACC(s32 a, SceneDirectionalLight *p) {
             &D_80094908->unk_60.eye,
             &x, &y, &z
         );
-        p->pitch = y + 0x2000;
-        p->yaw = z - 0x2000;
+        p->pitch = y + DEG_TO_BINANG(45);
+        p->yaw = z - DEG_TO_BINANG(45);
     }
     return 0;
 }
@@ -374,8 +374,8 @@ s32 func_86100B34(s32 arg0, SceneDirectionalLight *arg1) {
     s16 sp24;
     if (arg0 == 2) {
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
-        arg1->pitch = (s16)(-0x2000 - sp26);
-        arg1->yaw = (s16)(sp24 + 0x6000);
+        arg1->pitch = (s16)(-DEG_TO_BINANG(45) - sp26);
+        arg1->yaw = (s16)(sp24 + DEG_TO_BINANG(135));
     }
     return 0;
 }
@@ -2281,7 +2281,88 @@ void func_86106710(void) {
     ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y += ((MinigameModelSlot *)D_87F119DC)->unk_10.y;
 }
 
-#pragma GLOBAL_ASM("hand_asm/fragments/golbat_game/func_86106784_rodata_manual.s")
+// Steers the D_87F119DC actor toward the player slot it latched on to (its data word) and, once it touches it, bumps
+// that player's entry counter and sends the actor off in a random direction; every third frame of its first 60 it
+// sheds a white twinkle. Returns func_86106504's result (its target search).
+// From the decomp's C (pokestadiumgs PR #2783 matched the hand_asm file), host-typed. PORT: the actor and the player
+// slot are MinigameModelSlots (decomp unk_48 = model.unk_024, unk_20 = data), the player record is
+// D_8610AD20->entries[] (N64 D_8610AD20 + 0x8DE0 + i * 0x2C) and the twinkle pool D_8610AD20->twinkle (N64 + 0x8FF8).
+s32 func_86106784(void) {
+    MinigameModelSlot *self = (MinigameModelSlot *)D_87F119DC;
+    s32 result;
+    MinigameModelSlot *other;
+    GolbatEntry *entry;
+    f32 dir_x;
+    f32 dir_y;
+    MinigameModelSlot *obj;
+    MinigameTwinkle *color;
+    s32 limit = 60;
+    s32 interval = 3;
+    u32 rand3;
+    u32 rand2;
+    u32 rand1;
+    u32 rand0;
+
+    other = (MinigameModelSlot *)self->data;
+    result = func_86106504(D_87F119DC);
+    if ((other != NULL) && (other->flags & 0x100000)) {
+        entry = &D_8610AD20->entries[other->dataIndex];
+        if (self->flags & 0x2000000) {
+            self->model.unk_024.x = other->model.unk_024.x + self->unk_10.x;
+            self->model.unk_024.y = other->model.unk_024.y + self->unk_10.y;
+        } else {
+            dir_x = ((self->model.unk_024.x < other->model.unk_024.x) ? 1.0f : -1.0f) * 0.5f;
+            dir_y = ((self->model.unk_024.y < other->model.unk_024.y) ? 1.0f : -1.0f) * 0.5f;
+            self->unk_10.x += dir_x;
+            self->unk_10.y += dir_y;
+            func_86106710();
+            if (func_861060F8(self, other)) {
+                self->flags |= 0x2000000;
+                self->unk_10.x = self->model.unk_024.x - other->model.unk_024.x;
+                self->unk_10.y = self->model.unk_024.y - other->model.unk_024.y;
+                entry->unk_28 += 1;
+            }
+            if (entry->unk_28 > 0) {
+                func_861061B0(other->dataIndex);
+                self->flags |= 0x40000000;
+                self->frames = 0;
+                self->unk_10.x = self->unk_10.y = 0.0f;
+                self->flags &= 0x7FFFFFFF;
+                self->unk_10.x = ((2.0f * ((f32)func_8003570C() / 4294967296.0f)) - 1.0f) * 30.0f;
+                self->unk_10.y = ((2.0f * ((f32)func_8003570C() / 4294967296.0f)) - 1.0f) * 30.0f;
+                self->frames = 0;
+                self->data = NULL;
+            }
+        }
+    } else {
+        func_86106710();
+        self->model.unk_024.x += -4.0f;
+    }
+    func_86106688();
+    if ((self->frames < limit) && ((self->frames % interval) == 0)) {
+        rand0 = func_8003570C();
+        rand1 = func_8003570C();
+        rand2 = func_8003570C();
+        rand3 = func_8003570C();
+        obj = func_87F0328C(&D_8610AD20->twinkle, 1,
+                            ((2.0 * ((f32)rand0 / 4294967296.0f)) - 1.0) * 30.0 + self->model.unk_024.x,
+                            ((2.0 * ((f32)rand1 / 4294967296.0f)) - 1.0) * 30.0 + self->model.unk_024.y,
+                            ((2.0 * ((f32)rand2 / 4294967296.0f)) - 1.0) * 30.0 + self->model.unk_024.z,
+                            1.5f, (rand3 & 0xF) + 0xF);
+        if (obj != NULL) {
+            color = obj->data;
+            color->environment[0] = 0xFF;
+            color->environment[1] = 0xFF;
+            color->environment[2] = 0xFF;
+            color->environment[3] = 0xFF;
+            color->primitive[0] = 0xFF;
+            color->primitive[1] = 0xFF;
+            color->primitive[3] = 0xFF;
+            color->primitive[2] = 0;
+        }
+    }
+    return result;
+}
 
 // Retail passes func_86106504's return through in v0 (jal, result not consumed;
 // epilogue restores ra and returns without touching v0), so the wrapper is

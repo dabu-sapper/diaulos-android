@@ -1041,7 +1041,7 @@ void func_82702BC8(arg0, arg1)
 void *arg0;
 s32 arg1;
 {
-    volatile s32 reserve[2];
+    s32 reserve[2];
     s32 sp2C;
     s32 sp28;
     u8 *sp24;
@@ -1068,7 +1068,7 @@ s32 arg1;
 
 extern struct IDs { s16 a, b, c; } D_827032E8;
 void func_82702CD8(arg0, arg1) void *arg0; s32 arg1; {
-    volatile s32 reserve[2];
+    s32 reserve[2];
     struct IDs sp30;
     s32 sp2C;
     u8 *sp28;

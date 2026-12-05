@@ -112,8 +112,8 @@ s32 func_86305E70(MinigameModelSlot *arg0)
     i = 0;
     if (D_863072B4 > 0) {
         do {
-            p1 = D_863071F0 + entry->unk08 * 8;
-            p2 = D_863071F0 + entry->unk09 * 8;
+            p1 = (u8 *)D_863071F0[entry->unk08];
+            p2 = (u8 *)D_863071F0[entry->unk09];
             dir[0] = *(f32 *)p2 - *(f32 *)p1;
             dir[1] = *(f32 *)(p2 + 4) - *(f32 *)(p1 + 4);
             if (func_86304CA8(arg0, rel, p1, dir, entry, &out[0], &out[1]) != 0) {
@@ -169,7 +169,7 @@ void func_86305FD8(MinigameModelSlot *arg0) {
     if (D_863072E8 > 0) {
         do {
             entry_dir = &entry->dir;
-            if (func_86304ACC(arg0, (Vec2f *) &D_863071F0[entry->vector_index * 8], entry_dir,
+            if (func_86304ACC(arg0, (Vec2f *)D_863071F0[entry->vector_index], entry_dir,
                                &step_dir, &step_length) != 0) {
                 func_86305BC0(arg0, (u8 *) &step_dir, (u8 *) entry_dir, step_length);
                 func_86305C78(arg0, &step_dir);

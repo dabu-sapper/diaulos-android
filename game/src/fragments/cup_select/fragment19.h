@@ -232,4 +232,5 @@ void func_8230583C(F19BannerState *arg0);
 
 extern Vec2s D_82306AF4;
 
+
 #endif // _FRAGMENT19_H_

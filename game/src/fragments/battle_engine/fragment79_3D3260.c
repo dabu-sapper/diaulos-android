@@ -91,7 +91,7 @@ void FourStreamTrail_Update(f32 arg0, f32 *arg1, f32 arg2, f32 arg3) {
     f32 sp70[4][4];
     f32 sp30[4][4];
     f64 two_pi;
-    two_pi = 6.2831854820251465;
+    two_pi = (f64)TWO_PI_F;
     guScaleF(sp30, arg3, arg3, arg3);
     guRotateF(sp70, (arg0 * 360.0) / two_pi, 1.0f, 0.0f, 0.0f);
     guMtxCatF(sp30, sp70, spB0);

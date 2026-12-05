@@ -9,6 +9,14 @@ set -e
 root=$(cd "$(dirname "$0")/../.." && pwd)
 tmp=$(mktemp -d)
 python3 "$root/tools/lift/read_map.py" "${1:-$root/tools/lift/decomp_map/pokestadiumgs-us.map}" "$tmp/syms.json"
+# Keep the data cuts of an older map when a newer decomp dropped or moved labels (tools/lift/keep_labels.py): the map
+# committed at tools/lift/decomp_map/keep-labels-from.map, or LIFT_KEEP_LABELS_FROM=<older decomp checkout or map>
+# (set it empty to skip).
+keep=${LIFT_KEEP_LABELS_FROM-$root/tools/lift/decomp_map/keep-labels-from.map}
+if [ -n "$keep" ] && [ -e "$keep" ]; then
+    python3 "$root/tools/lift/read_map.py" "$keep" "$tmp/syms_old.json"
+    python3 "$root/tools/lift/keep_labels.py" "$tmp/syms.json" "$tmp/syms_old.json"
+fi
 nm "$root/build/libdiaulos_game.a" > "$tmp/nm.txt"
 awk 'NF==2 && $1=="U"{print $2}' "$tmp/nm.txt" | sort -u > "$tmp/u.txt"
 awk 'NF==3 && $2 ~ /[TDBRCSVW]/{print $3}' "$tmp/nm.txt" | sort -u > "$tmp/d.txt"

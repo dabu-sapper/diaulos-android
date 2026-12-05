@@ -1087,4 +1087,5 @@ extern MinigameSelectCardMenu *D_87E1EB50; // PORT: typed (was unk_D_87E1EB50, i
 
 extern MinigameSelectGameMenu *D_87E1EB90; // PORT: typed (was u8 *, read at N64 offsets)
 
+
 #endif // _FRAGMENT63_H_

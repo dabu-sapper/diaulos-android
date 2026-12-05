@@ -338,11 +338,11 @@ s32 func_8130FF18(Fragment14SlotDialog *arg0) {
 }
 
 f32 func_8130FF70(f32 arg0) {
-    while (3.1415927f < arg0) {
-        arg0 -= 6.2831855f;
+    while (M_PI_F < arg0) {
+        arg0 -= TWO_PI_F;
     }
-    while (arg0 <= -3.1415927f) {
-        arg0 += 6.2831855f;
+    while (arg0 <= -M_PI_F) {
+        arg0 += TWO_PI_F;
     }
     return arg0;
 }
@@ -366,9 +366,9 @@ f64 MathUtil_Atan2d_fragment14(f64 arg0, f64 arg1) {
     }
     if (arg1 == 0.0) {
         if (arg0 > 0.0) {
-            return 1.5707963705062866;
+            return (f64)HALF_PI_F;
         }
-        return -1.5707963705062866;
+        return -(f64)HALF_PI_F;
     }
     ratio = arg0 / arg1;
     reduced = ((ratio > 0.0 ? ratio : -ratio) <= 1.0) ? ratio : 1.0 / ratio;
@@ -378,18 +378,18 @@ f64 MathUtil_Atan2d_fragment14(f64 arg0, f64 arg1) {
     }
     reduced = reduced / (1.0 + fraction);
     if (ratio > 1.0) {
-        reduced = 1.5707963705062866 - reduced;
+        reduced = (f64)HALF_PI_F - reduced;
     }
     if (ratio < -1.0) {
-        reduced = -1.5707963705062866 - reduced;
+        reduced = -(f64)HALF_PI_F - reduced;
     }
     if (arg1 > 0.0) {
         return reduced;
     }
     if (arg0 > 0.0) {
-        return reduced + 3.1415927410125732;
+        return reduced + (f64)M_PI_F;
     }
-    return reduced - 3.1415927410125732;
+    return reduced - (f64)M_PI_F;
 }
 /* mkdraft:MathUtil_Atan2d_fragment14 end */
 
