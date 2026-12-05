@@ -301,7 +301,7 @@ void Battle_SeedRandomByteBuffer(u32 seed) {
     func_80035700(((seed & 0xFFFF0000) >> 16) | ((seed & 0xFFFF) << 16));
 
     for (i = 0; i < 10; i++) {
-        D_84195188[i] = (u32)(((f32)func_8003570C() / 4294967296.0f) * byte_scale);
+        D_84195188[i] = (u32)((Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f) * byte_scale);
     }
 
     osSetIntMask(0x3FFF01);

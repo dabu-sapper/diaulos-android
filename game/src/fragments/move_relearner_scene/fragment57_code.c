@@ -1264,7 +1264,7 @@ void func_83303564(void) {
 
 extern MinigameModelSlot *func_87F0328C(MinigameTwinklePool *, s32, f32, f32, f32, f32, s32);
 
-#define RAND01() ((f32)func_8003570C() / 4294967296.0f)
+#define RAND01() (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f)
 #define ABSF(x) ((x) < 0 ? -(x) : (x))
 
 // Spawns four randomly offset effect objects (func_87F0328C) while D_8330A2B0's state is 9.

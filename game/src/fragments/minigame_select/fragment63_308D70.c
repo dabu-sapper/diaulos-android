@@ -245,7 +245,7 @@ void func_87E05D74(void) {
             }
             // The redundant second 0x7C test is in the retail branch sequence.
             if ((SLOT->model.unk_054.unk_04 == 0) || ((SLOT->model.unk_054.unk_04 != 0) && ModelAnim_IsEventTrackDone(model))) {
-                if ((f32)func_8003570C() / 4294967296.0f < (f64)0.05f) {
+                if (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f < (f64)0.05f) {
                     ModelAnim_SetEventTrack(model, -1);
                     ModelAnim_SetEventTrack(model, entry->idleEventTrack);
                 }
@@ -618,7 +618,7 @@ void func_87E07040(u8 *arg0, MinigameModelSlot *arg1, s32 arg2) {
     temp_v1 = func_8003570C();
     temp_v0 = func_8003570C();
     temp_a0 = func_8003570C();
-    func_87F0B2F4(arg0, (f32 *)&arg1->model.unk_01E, (f32)temp_v1 / 4294967296.0f * 90.0f - 45.0f, (f32)temp_v0 / 4294967296.0f * 90.0f - 45.0f, (f32)temp_a0 / 4294967296.0f * 360.0f - 180.0f, arg2, 0);
+    func_87F0B2F4(arg0, (f32 *)&arg1->model.unk_01E, Port_IdoU32ToF32(temp_v1) / 4294967296.0f * 90.0f - 45.0f, Port_IdoU32ToF32(temp_v0) / 4294967296.0f * 90.0f - 45.0f, Port_IdoU32ToF32(temp_a0) / 4294967296.0f * 360.0f - 180.0f, arg2, 0);
 }
 
 // Drops the cards and the banner off the screen and shrinks the Pokémon away (backing out).
