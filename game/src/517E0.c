@@ -2202,7 +2202,7 @@ s32 func_800561E4(void) {
     s32 index;
     s32 slot;
     s32 score;
-    u8 record[0x14];
+    u8 record[0x18]; // PORT: the whole round record (was 0x14: func_80055EF0 copies 0x18 bytes past it on the host)
     slot = func_80050D20(0x14, -1);
     index = 0;
     if ((*(s32 *)((u8 *)&sSaveBanks[slot]) & 1) != 0) {

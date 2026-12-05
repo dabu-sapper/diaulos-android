@@ -1,6 +1,10 @@
 #include "global.h"
 #include "fragment24.h"
 
+Fragment24Records gFragment24Records; // PORT: C-owned (fragment24.h)
+InitA278 *D_82B08520; // PORT: C-owned, a pointer
+Fragment24Pointers gF24Ptrs; // PORT: the pointer slots of D_82B12450 (fragment24.h)
+
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 StageFade_StartFromOpaque(s32);
 void func_800086A4(s32);
@@ -34,7 +38,6 @@ s32 func_82B00020(u8 *arg0) {
 }
 
 /* mkdraft:func_82B00098 begin */
-extern F82B00098_Entry D_82B087C0[];
 extern u8 func_800060E8(void);
 extern void func_80057908(u8);
 extern void func_8005D9E0(s32, void *);
@@ -83,7 +86,7 @@ void func_82B00098(void) {
         entry->unk_03 = func_8005DDD4(i);
         entry->connected = j;
         entry->unk_08 = buffer.id;
-        HAL_Strcpy(D_82B087CA + i * 0x4D30, buffer.name);
+        HAL_Strcpy(D_82B087C0[i].name, buffer.name); // PORT: was D_82B087CA + i * 0x4D30
         entry->status = func_82B00020((u8 *)entry);
         entry->unk_06 = func_800606F4(i);
     }
@@ -131,7 +134,6 @@ extern void func_81700C70(s32);
 
 extern s32 func_82B05654(void *arg0, u32 arg1, s16 arg2, u8 *arg3, s32 arg4, s32 arg5);// PORT: as defined in game/src/fragments/event_battle/fragment24_150C10.c
 
-extern void func_82B05E98();
 
 extern void func_82B05920(void);
 
@@ -151,10 +153,10 @@ void func_82B002B8(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_8004C4B0(27);
     func_8004C4B0(42);
     func_8004C8C0(338);
-    _bzero(D_82B087C0, 40080);
+    _bzero(&gFragment24Records, sizeof(gFragment24Records)); // PORT: retail clears 40080 bytes from D_82B087C0
     func_82B00098();
     handle = func_8006218C(24, 0, 0, 0);
-    deck = D_82B12228; end = (u8 *)&D_82B12448;
+    deck = (u8 *)D_82B12228; end = (u8 *)(D_82B12228 + 8); // PORT: the rule sets end at D_82B12448
     do {
         if (Deck_ReadEntries(deck, 1, handle) <= 0) break;
         deck += 68;
@@ -171,7 +173,7 @@ void func_82B002B8(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         func_81700C70(0);
         func_81700C70(1);
     }
-    func_82B05654(D_82B08520, arg0, D_82B12224, (u8 *)D_82B087C0 + 39528, arg2, arg3);
+    func_82B05654(D_82B08520, arg0, D_82B12224, (u8 *)D_82B12228, arg2, arg3); // PORT: was D_82B087C0 + 39528
     for (i = 0; i < 2; i++) {
         func_82B05E98(i, D_82B087C0[i].name, D_82B087C0[i].unk_08, D_82B087C0[i].unk_02,
                       D_82B087C0[i].unk_1C, D_82B087C0[i].unk_230, D_82B087C0[i].status);
@@ -190,7 +192,7 @@ void func_82B004FC(s32 arg0) {
 
 s32 func_8006A600(u16, s32, s32);
 // PORT: func_800718B8 is declared in port_types.h
-s32 func_82B084D4(void);
+s16 func_82B084D4(void); // PORT: s16 as defined (an s32 declaration read garbage upper bits on the host)
 
 
 s32 func_82B0052C(void) {
@@ -219,7 +221,7 @@ s32 func_82B0052C(void) {
     if (id != 0x110) {
         D_82B12448 = func_800718B8(func_8006A600(id, 1, 0));
     } else {
-        D_82B12448 = (u8 *)(D_82B08528 * 0x44 + 0x9A68 + (s32)&D_82B087C0);
+        D_82B12448 = &D_82B12228[D_82B08528]; // PORT: was D_82B087C0 + 0x9A68 + index * 0x44 in an s32
     }
     if (mode & 0x100) {
         D_82B0852C = func_82B084FC();
@@ -234,14 +236,11 @@ out:
     return result;
 }
 
-typedef struct Target82BState Target82BState;
-struct Target82BState { u8 pad_0000[0x1A60]; s16 value; };
-extern Target82BState D_82B107C0;
 s32 func_82B0069C(void) {
     s32 result = 1;
-    volatile Target82BState *state = &D_82B107C0;
-    D_82B12220 = state->value + 1;
-    if (state->value < 2) {
+    // PORT: retail reads D_82B12220 through the alias D_82B107C0 + 0x1A60 (one object here)
+    D_82B12220 = D_82B12220 + 1;
+    if (D_82B12220 - 1 < 2) {
         result = 0;
     } else {
         result = 1;
@@ -457,18 +456,19 @@ s32 func_82B00914(s32 arg0)
         i = 0;
         set = D_82B087C0;
         off = 0;
-        header = (u8 *) D_82B087CA; for (; i != 2; i++) {
-            entry = (StageUploadEntry *) ((*((u8 **) D_82B08520)) + off);
+        header = (u8 *) D_82B087C0[0].name; // PORT: was D_82B087CA
+        for (; i != 2; i++) {
+            entry = (StageUploadEntry *) ((u8 *) D_82B08520->unk_00 + off);
             entry->unk_01 = set->unk_06;
             _bcopy(header, entry->unk_04, 12);
             entry->unk_02 = set->unk_08;
             entry->count = set->unk_02;
-            for (j = 0; j < entry->count; j++) { entry->photos[j] = ((StagePhotoBlob *) D_82B087C0[i].unk_1C)[j]; if (((*pp) != 0) && (!(*pp)->unk_40_005)) { entry->photos[j].unk_00[1] = 0; } } set++; off += 544;
+            for (j = 0; j < entry->count; j++) { entry->photos[j] = ((StagePhotoBlob *) D_82B087C0[i].unk_1C)[j]; if (((*pp) != 0) && !(((BattleRules *) (*pp))->unk_40 & (1u << 26))) /* PORT: bit 26 of the native flags word (the bitfield counted from the wrong end) */ { entry->photos[j].unk_00[1] = 0; } } set++; off += 544;
             header += 19760;
         }
         // Sub-mode 4 also overwrites the descriptor's first 68 bytes.
         if (D_82B08524 == 4) {
-            *((StageUploadChunk *) (D_82B08520 + 12)) = *((StageUploadChunk *) ((((u8 *) D_82B087C0) + 39528) + (D_82B08528 * 68)));
+            D_82B08520->rules = D_82B12228[D_82B08528]; // PORT: was the 68 bytes at D_82B08520 + 12, from D_82B087C0 + 39528
         }
     }
 
@@ -529,7 +529,7 @@ extern u8 D_1000000[], D_446E30[], D_447D00[];
 extern u8 D_82C00000[], fragment83_ROM_START[], fragment84_ROM_START[];
 
 
-u32 func_82B00BE0(u32 arg0, s32 arg1) {
+u32 func_82B00BE0(uintptr_t arg0, uintptr_t arg1) { // PORT: fragment entry (pointer-wide args)
     // FAKE: unused frame padding. Without it the frame is 0x50 instead of 0x60 and
     // only the prologue/epilogue stack adjust differs (diff score 10).
     s32 pad[4];
@@ -537,7 +537,7 @@ u32 func_82B00BE0(u32 arg0, s32 arg1) {
     u32 result;
     // Request slot for the next fragment. Held in a local because reading the global
     // directly costs the D_82C00000 base its $fp home (diff score 635).
-    s32 *request = &D_82B12448;
+    BattleRules **request = &D_82B12448; // PORT: a pointer (was s32 *)
     // 1 on the first pass only; func_82B002B8 skips its setup while this is nonzero.
     s32 first_frame;
     // StageContext_Allocate result, handed to func_80008514.
@@ -553,7 +553,7 @@ u32 func_82B00BE0(u32 arg0, s32 arg1) {
     var_s3 = 0;
     var_s4 = 0;
     main_pool_push_state(0x4556534C);
-    D_82B08520 = arg1;
+    D_82B08520 = (InitA278 *)arg1; // PORT: a pointer
     Gfx_InitDisplayListBuffers(0x10000, 0);
     configuration = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     func_80047588(0x1C, 0);
@@ -581,7 +581,7 @@ u32 func_82B00BE0(u32 arg0, s32 arg1) {
         case 1:
             state = 0;
             if (*request != 0) {
-                Fragment_LoadAndCall(((u32) ((s32) &D_82C00000 & 0x0FF00000) >> 0x14) - 0x10, &fragment83_ROM_START, &fragment84_ROM_START, 0x100, *request);
+                Fragment_LoadAndCall(((u32) ((s32) &D_82C00000 & 0x0FF00000) >> 0x14) - 0x10, &fragment83_ROM_START, &fragment84_ROM_START, 0x100, (uintptr_t)*request);
             }
             break;
         }

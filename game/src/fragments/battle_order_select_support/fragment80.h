@@ -92,7 +92,20 @@ typedef char Fragment80BattleRecordSizes[(sizeof(Fragment80BattleRecord)==88 && 
 typedef char Fragment80WeaknessTeamSize[sizeof(Fragment80MatchupTeam)==0x4E0 ? 1 : PORT_N64_LAYOUT_CHECK];
 
 /* Function prototypes */
-s32 fragment80_main(const u8 *arg0);
+// The damage/score context func_84200970 and its helpers (fragment80_4194A0.c) work on. N64 layout: move 0x00
+// (score at 0x10), parameters 0x14, attacker 0x18, defender 0x1C; the helpers' raw offsets are these fields.
+typedef struct unk_func_842016BC {
+    u8 move_id, effect, power, type, accuracy;
+    u8 level;
+    u8 unk06[6];
+    s32 damage, score;
+} unk_func_842016BC;
+typedef struct Fragment80DamageContext {
+    unk_func_842016BC move;
+    F80BattleParameters *parameters;
+    u8 *attacker, *defender;
+} Fragment80DamageContext;
+s32 fragment80_main(const Fragment80DamageContext *arg0);
 void func_84200150(u8 *arg0, u8 arg1);
 void TypeScore_AddCoefficient0D_fragment80(u8 *arg0, u8 arg1);
 void TypeScore_AddCoefficient0E_fragment80(u8 *arg0, u8 arg1);
@@ -190,7 +203,7 @@ s32 TeamMember_SumMatchupValues_fragment80(u8 arg0, u8 arg1, u8 arg2);
 
 
 extern F80BattleParameters D_84203A40;
-extern F84202744Entry D_84203A88[];
+extern F84202744Entry D_84203A88[6]; // PORT: sized so the lifter stores all six team-member scores (0x48 bytes up to D_84203AD0)
 extern F842029A8Record *D_84203B54;
 
 #endif // _FRAGMENT80_H_

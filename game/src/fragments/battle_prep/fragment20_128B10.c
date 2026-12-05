@@ -94,6 +94,7 @@ void RecordSelection_PrepareTwoParties(BattlePrepContext *context, s32 randomize
     u8 divisor;
     RecordPartyPackedRow *row;
     RecordSelectionWorkingEntry *entry;
+    Port_XcheckPartyRoll(); // PORT: random-number restart shared with ares_ref (Battle Now!'s teams roll below)
     row_count = context->table[0];
     direct_first = context->table + 4;
     direct_second = context->table + 156;
