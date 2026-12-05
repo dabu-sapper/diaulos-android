@@ -14,10 +14,14 @@ typedef struct Fragment35MembershipState {
     u8 unk_389[11];
 } Fragment35MembershipState;
 
+// PORT: two texture records (func_8004C990 results); the N64 kept them as 4-byte words. The type previews point at the
+// pairs D_886018A8 (file 2 entries 0/1) and D_886018B0 (entries 5/6); D_88601930 holds the pair in use.
 typedef struct Fragment35TexturePair {
-    s32 first;
-    s32 second;
+    u8 *first;
+    u8 *second;
 } Fragment35TexturePair;
+extern Fragment35TexturePair D_886018A8; // was D_886018A8/D_886018AC
+extern Fragment35TexturePair D_886018B0; // was D_886018B0/D_886018B4
 
 typedef struct Fragment35TypePreview {
     s32 unk_00;
@@ -50,9 +54,9 @@ void func_88600860(s32 first_type, s32 second_type, s32 mode, u8 step);
 void func_88600C38(u16 species, s32 mode);
 void func_88600CC8(u16 species);
 void func_88600D64(s32 translucent);
-void func_886014D8(s32 arg0);
+void func_886014D8(void *arg0);
 
 
-void func_886013BC(s32 arg0, s32 arg1);
+void func_886013BC(void *arg0, s32 arg1);
 
 #endif // _FRAGMENT35_H_

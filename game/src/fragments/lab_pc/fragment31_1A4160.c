@@ -48,7 +48,7 @@ void func_88230FF4(void) {
     if (half < D_8800EF58) {
         StorageList_DrawCategoryLabel(D_882349C0->x, D_882349C0->y, D_882349C0->unk_00[0], D_882349C0->unk_00[1], alpha);
     } else {
-        StorageList_DrawCategoryLabel(D_882349C0->x, D_882349C0->y, (**(u8 ***)D_882345F4)[8], (*(u8 **)D_882345F4)[4], -alpha);
+        StorageList_DrawCategoryLabel(D_882349C0->x, D_882349C0->y, ((BoxEntry58 *)D_882345F4)->box->group->index, ((BoxEntry58 *)D_882345F4)->box->index, -alpha);
     }
 }
 
@@ -57,7 +57,7 @@ void func_88230FF4(void) {
 void func_882310A0(void) {
     func_88005B60(1, func_88230F5C, func_88230FF4, func_88230EE0);
     D_882349C0 = Util_Malloc(8);
-    D_882349C0->unk_00[0] = ((u8 *)**(void ***)D_882345F4)[8];
+    D_882349C0->unk_00[0] = ((BoxEntry58 *)D_882345F4)->box->group->index;
     D_882349C0->unk_00[1] = ((u8 *)*(void **)D_882345F4)[4];
     D_882349C0->x = func_88216D98(0, 4);
     D_882349C0->y = D_88006890;

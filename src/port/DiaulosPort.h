@@ -108,13 +108,6 @@ void Port_GfxForgetRenderTargets(const void* start, size_t size);
 // Frame interpolation (src/port/interp.cpp): a new frame's display-list buffer, the scene-graph node being drawn.
 void Port_InterpBeginFrame(const void* dlStart);
 void Port_InterpNode(const void* node);
-// The GB Player's Game Boy core (src/port/gb_core.c), behind GbCpu_Reset / GbCpu_Run
-// (game/src/fragments/audio_and_gb_emulator/gb_apu_3.c), and the frame its RSP task composed on the N64.
-void Port_GbCoreReset(uint8_t* mem, const uint8_t* rom, uint32_t romSize, uint8_t* sram, uint32_t sramSize);
-int32_t Port_GbCoreRun(uint16_t* pc, uint16_t buttons);
-int32_t Port_GbCoreTakeBorder(uint8_t* image, uint8_t* palette);
-void Port_GbPlayerPresent(void* frameBuffer, const uint8_t* frameImage, const uint8_t* framePal, const void* statusStrip,
-                          int stripY, int fade);
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Widescreen (src/port/Engine.cpp, os_devices.cpp, libultraship fork interpreter.cpp)
@@ -208,6 +201,7 @@ void Port_XcheckBattleStart(void);                                  // Battle_In
 unsigned int Port_XcheckOsGetCount(int fn, const char* name, unsigned int count); // a seeded osGetCount() caller
 void Port_XcheckFragmentMapped(unsigned int id);                    // Memmap_SetFragmentMap: mini-game fragments
 void Port_XcheckApplyMoves(uint8_t* const teams[2]);               // before Battle_InitState copies the active rows
+void Port_XcheckGameConfirm(void); // func_87E07330: the select screen confirmed a game
 void Port_XcheckMoveStart(int side1);                               // func_841125F4(actor, 2): "<user> used <move>!"
 void Port_XcheckCommandStart(void);                                 // func_84134098(0): 1P's action is asked for
 unsigned int Port_XcheckAccuracyRoll(unsigned int roll);           // the hit check's accuracy roll (PORT_XCHECK_HIT)

@@ -1,4 +1,6 @@
 #include "global.h"
+#include "fragment30_globals.h"
+void func_88002720(s16 *arg0, u16 arg1, F29TextMask *arg2); // PORT: as defined in fragment29_168330.c
 #include "fragment31.h"
 #include "47580.h"
 #include "3E40.h"
@@ -31,7 +33,7 @@ void func_88210480(void) {
 
 void *func_882104DC(s32 mode, u8 slot) {
     s16 index;
-    void **table = ((unk_D_88A01C30_20 *)(((u8 *)D_88A01C30) + 0x20))[slot].unk_00;
+    Box **table = D_88A01C30[slot + 1].boxes; // PORT: typed (was the row at +0x20)
 
     switch (mode) {
         case 0:
@@ -51,7 +53,7 @@ void *func_882104DC(s32 mode, u8 slot) {
     return table[index];
 }
 
-void Input_SetRepeatController(s32);
+void Input_SetRepeatController(void *); // PORT: a pointer
 // PORT: Util_Malloc is declared in port_types.h
 s32 func_8004C4B0(s32);
 void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
@@ -130,7 +132,7 @@ void func_882105B0(void)
       var_fv0 = -0.5f;
     }
     var_fv1 = 600.0f / ((f32) temp_s2);
-    func_88001C6C((D_88234720 + var_s1) + 0xC, *((u8 *) (((u8 *) ((u8 *)D_88A01C30 + var_s0)) + 0x25)), 9, 0x7D, 0x1B, 0xE, (s32) (var_fv0 + var_fv1), 0x30, 0x30, 0xC, 0x46);
+    func_88001C6C((D_88234720 + var_s1) + 0xC, D_88A01C30[var_s0 / 0x14 + 1].count2, 9, 0x7D, 0x1B, 0xE, (s32) (var_fv0 + var_fv1), 0x30, 0x30, 0xC, 0x46);
     var_s0 += 0x14;
     var_s1 = var_s1 + 0x2C;
   }
@@ -247,7 +249,7 @@ s32 func_88210DC4(void *arg0) {
     u32 i;
 
     result = 0;
-    ptr = *(u8 ***)((u8 *)arg0 + 0x10);
+    ptr = (u8 **)((Box *)arg0)->entries;
     i = 0;
     if (*(u8 *)((u8 *)arg0 + 0x15) != 0) {
         do {
@@ -269,7 +271,7 @@ s32 func_88210E40(void *arg0) {
     u32 i;
 
     result = 0;
-    ptr = *(u8 ***)((u8 *)arg0 + 0x10);
+    ptr = (u8 **)((Box *)arg0)->entries;
     if (D_882345D4 == 0) {
         i = 0;
         if (*(u8 *)((u8 *)arg0 + 0x15) != 0) {
@@ -307,18 +309,19 @@ s32 func_88210ECC(void *arg0) {
 
 
 s32 func_88210FAC(void) {
-    s32 *list;
+    Box **list;
     s32 count;
     s32 result = 0;
 
     // The unk_D_88A01C30_20 rows start at ((u8 *)D_88A01C30) + 0x20. Viewing the base as
     // 0x14-byte elements keeps the row start inside the element, so unk_00 lands
     // at +0x20 and unk_04[1] at +0x25.
-    list = *(s32 **)(((u8 (*)[0x14])D_88A01C30)[1 - *(u8 *)D_88234720] + 0x20);
-    count = ((u8 (*)[0x14])D_88A01C30)[1 - *(u8 *)D_88234720][0x25];
+    // PORT: typed (the N64 read the row at +0x20/+0x25 of element 1 - idx: group 2 - idx)
+    list = D_88A01C30[2 - *(u8 *)D_88234720].boxes;
+    count = D_88A01C30[2 - *(u8 *)D_88234720].count2;
     while (count != 0) {
         count--;
-        if (*(u8 *)(*list + 0x15) == 0) {
+        if ((*list)->count == 0) {
             result = 1;
             break;
         }
@@ -331,9 +334,9 @@ s32 func_88210FAC(void) {
 
 s32 func_88211018(void) {
     s32 result;
-    u8 *list;
+    BoxGroup *list;
     s32 count;
-    u8 **entries;
+    Box **entries;
 
     result = 1;
     entries = 0; // FAKE: dead store; starting entries' live range here gives it $v0 and moves
@@ -342,17 +345,17 @@ s32 func_88211018(void) {
     // (((u8 *)D_88A01C30) - idx * 0x14) + 0x14. The negated unsigned product is subtracted rather
     // than added so IDO emits negu/addu with D_88A01C30 in $t6 and the index in $t7; a plain
     // `+ (idx * 0x14) * 0xFFFFFFFFu` scores 6 with those two registers swapped.
-    list = (u8 *)D_88A01C30 - (0 - ((*(u8 *)((u8 *)D_88234720) * 0x14) * 0xFFFFFFFFu));
-    count = *(u8 *)(list + 0x39);
+    // PORT: typed: the N64 bytes at +0x39 and +0x34 of D_88A01C30 - idx * 0x14 are group 2 - idx
+    list = &D_88A01C30[2 - *(u8 *)D_88234720];
+    count = list->count2;
     // FAKE: empty if; with the guard below it places the loop test after the count load,
     // which keeps list in $a0, count in $a1 and entries in $v0. Diff score 9 without it.
     if (count == 0) {
     }
-    list += 0x14;
-    entries = *(u8 ***)(list + 0x20);
+    entries = list->boxes;
     if (count != 0) {
         do {
-            if (*(u8 *)(*entries + 0x15) != 0) {
+            if ((*entries)->count != 0) {
                 result = 0;
                 break;
             }
@@ -367,7 +370,7 @@ extern u8 *func_800534FC(s32);
 extern s32 func_8004C594(s32, s32);
 extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
 void *func_88211084(void *arg0, void *arg1) {
-    if ((*(u8 **)((u8 *)arg0 + 0))[8] == 2) {
+    if (((Box *)arg0)->group->index == 2) { // PORT: typed
         HAL_Strcpy((s8 *)arg1, (s8 *)func_800534FC(*(u8 *)((u8 *)arg0 + 4)));
     } else {
         func_8004C594(2, *(u8 *)((u8 *)arg0 + 4) + 1);
@@ -376,14 +379,13 @@ void *func_88211084(void *arg0, void *arg1) {
     return arg1;
 }
 
-extern s8 **D_8823466C[];
 s32 func_882110FC(void *arg0) {
     s32 result = 0;
     s8 text[0x20];
     s8 *value;
 
     value = func_88211084(arg0, text);
-    if (HAL_Strcmp(D_8823466C[(*(u8 **)arg0)[8]][*(u8 *)((u8 *)arg0 + 4)], value) != 0) {
+    if (HAL_Strcmp(D_8823466C[((Box *)arg0)->group->index][((Box *)arg0)->index], value) != 0) {
         result = 1;
     }
     return result;
@@ -401,7 +403,6 @@ typedef struct LabPCListExchangeMotion {
 // Published through D_8800EF54; size 0x50.
 
 
-extern s8 **D_8823466C[];
 // PORT: Util_Malloc is declared in port_types.h
 extern void func_88232820(s32);
 
@@ -454,7 +455,7 @@ void func_88211168(s32 arg0, s8 *arg1) {
             for (i = 0; i != 2; i++) {
                 if (func_882110FC(motion->lists[i]) != 0) {
                     HAL_Strcpy(motion->names[1 - i],
-                               D_8823466C[(*(u8 **)motion->lists[i])[8]][motion->lists[i][4]]);
+                               D_8823466C[((Box *)motion->lists[i])->group->index][motion->lists[i][4]]);
                 } else {
                     func_88211084(motion->lists[1 - i], motion->names[1 - i]);
                 }
@@ -462,7 +463,7 @@ void func_88211168(s32 arg0, s8 *arg1) {
             break;
         case 10:
             HAL_Strcpy(motion->names[*(u8 *)D_88234720],
-                       D_8823466C[(*(u8 **)motion->lists[1 - *(u8 *)D_88234720])[8]]
+                       D_8823466C[((Box *)motion->lists[1 - *(u8 *)D_88234720])->group->index]
                                  [motion->lists[1 - *(u8 *)D_88234720][4]]);
             func_88211084(motion->lists[1 - *(u8 *)D_88234720],
                           motion->names[1 - *(u8 *)D_88234720]);
@@ -501,11 +502,8 @@ extern void *func_8004C874(s32 arg0, s32 arg1); // PORT: as defined in src/4CC20
 extern void func_88206508(void *arg0, u8 *arg1); // PORT: as defined in src/fragments/lab_pc/fragment31_179030.c
 extern void func_88001900(void);
 extern void func_880020CC(void *);
-extern void func_88002720(void *, u16, void *);
 extern void func_882064B4(s32, void *, void *, void *);
 extern s32 func_88200D04(s32);
-extern void func_882295E4(s32, s32, void *);
-extern void func_88228BCC(s32, s32, void *);
 extern void func_88206430(void);
 extern void func_88206460(void);
 extern void func_8823010C(s32);
@@ -529,7 +527,7 @@ void func_88211550(void) {
     if (D_8800EF58 != 0) {
         return;
     }
-    if (*(s32 *)((u8 *)D_88234564 + 0xA4) == 2 && P8[0x64] == 0 && D_880068B4 == 1) {
+    if (D_88234564[2].state == 2 && P8[0x64] == 0 && D_880068B4 == 1) {
         if (EMPTY0 != 0 && EMPTY1 != 0 && D_882346F0 == 0 &&
             ((P8[0] == 0 && (BTN & 0x10) != 0) || (P8[0] == 1 && (BTN & 0x20) != 0))) {
             func_800226C0(0x135);
@@ -892,7 +890,6 @@ void func_88212A3C(s16 arg0, s16 arg1, u8 arg2) {
 }
 
 /* mkdraft:func_88212A94 begin */
-extern s8 **D_8823466C[];
 extern s32 func_88005CC0(s32, void *);
 extern void func_88000488(s32 *arg0, s32 arg1);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_166060.c
 extern void func_882129DC(s16, s16, s32);
@@ -916,9 +913,9 @@ void func_88212A94(u8 column, u8 limit) {
     s16 y;
     u32 row;
     Color88217F70 gray;
-    unk_func_88212A94 **entry;
+    Box **entry;
 
-    entry = (unk_func_88212A94 **)(((unk_D_88A01C30_20 *)(((u8 *)D_88A01C30) + 0x20))[column].unk_00 +
+    entry = (D_88A01C30[column + 1].boxes + // PORT: typed (was the row at +0x20)
                                    ((State183700 *)D_88234720)->records[column].start);
     x = column == 0 ? 58 : 369;
     limit = limit < ((State183700 *)D_88234720)->records[column].count
@@ -930,11 +927,11 @@ void func_88212A94(u8 column, u8 limit) {
         if (D_882346F0 == 1 || D_882346F0 == 3 || column == *(u8 *)D_88234720) {
             if ((func_88210ECC(*entry) != 0 && column == ((State183700 *)D_88234720)->slot) ||
                 (*(s32 *)(D_88234720 + 4) == 0 &&
-                 ((*(s16 *)(D_88234720 + 8) == 0 && (*entry)->unk_15 == 0) ||
-                  (*(s16 *)(D_88234720 + 8) == 1 && (*entry)->unk_15 == 0 && D_882346F0 == 0) ||
-                  (D_882346F0 == 1 && column == ((State183700 *)D_88234720)->slot && (*entry)->unk_15 != 0) ||
-                  (*(s16 *)(D_88234720 + 8) == 2 && (*entry)->unk_15 == 0 && D_882346F0 == 0) ||
-                  (*(s16 *)(D_88234720 + 8) == 3 && (*entry)->unk_15 == 0) ||
+                 ((*(s16 *)(D_88234720 + 8) == 0 && (*entry)->count == 0) ||
+                  (*(s16 *)(D_88234720 + 8) == 1 && (*entry)->count == 0 && D_882346F0 == 0) ||
+                  (D_882346F0 == 1 && column == ((State183700 *)D_88234720)->slot && (*entry)->count != 0) ||
+                  (*(s16 *)(D_88234720 + 8) == 2 && (*entry)->count == 0 && D_882346F0 == 0) ||
+                  (*(s16 *)(D_88234720 + 8) == 3 && (*entry)->count == 0) ||
                   (*(s16 *)(D_88234720 + 8) == 4 && func_8800005C() != 0 && *(u8 *)D_88234720 == 0)))) {
                 func_880006E0(Color_SetRGB(&gray, 150, 150, 150));
             } else {
@@ -950,9 +947,9 @@ void func_88212A94(u8 column, u8 limit) {
             if (func_88210D48(*entry) != 0) {
                 func_88000488(D_88234720 + 0x74, 1);
             }
-            func_882129DC(x, y, (s32)D_8823466C[(*entry)->unk_00[8]][(*entry)->unk_04]);
+            func_882129DC(x, y, D_8823466C[(*entry)->group->index][(*entry)->index]);
             func_88000488(D_88234720 + 0x74, 0);
-            func_88212A3C(x, y, (*entry)->unk_15);
+            func_88212A3C(x, y, (*entry)->count);
         }
     }
 }
@@ -980,8 +977,6 @@ extern s32 func_88000808();
 extern u8 func_880032C4(void);
 extern void func_88005C7C(void);
 extern void func_88005F08(void);
-extern s32 func_88206714();
-extern s32 func_88206CC0();
 extern void func_88207D14(u8 *arg0);
 extern s32 func_88207D80();
 extern void func_882125C0(u8 arg0, u8 arg1);
@@ -997,14 +992,14 @@ void func_88212EA0(void)
 
   if (D_880068B8 != 0)
   {
-    if ((*((s32 *) (((u8 *) (D_88234564)) + 0x1C))) != 2)
+    if (D_88234564[0].state != 2)
     {
       func_88206668();
       return;
     }
-    if ((*((s32 *) (((u8 *) (D_88234564)) + 0xA4))) != 2)
+    if (D_88234564[2].state != 2)
     {
-      func_88206714(&D_88233800, *((u8 *) (((u8 *) ((u32) D_88234720)) + 0)));
+      func_88206714(D_88233800, *((u8 *) (((u8 *) ((u32) D_88234720)) + 0)));
       func_800498C4();
       func_88212E00();
       func_800499EC();
@@ -1030,7 +1025,7 @@ void func_88212EA0(void)
     }
 
     func_88005C7C();
-    func_88206CC0(&D_88233800, *((u8 *) (((u8 *) ((u32) D_88234720)) + 0)), *((s32 *) (((u8 *) ((u32) D_88234720)) + 4)), *((s16 *) (((u8 *) ((u32) D_88234720)) + 8)), ((u8 *) ((u32) D_88234720)) + 0xC, ((u8 *) ((u32) D_88234720)) + 0x38, &D_88000E4C);
+    func_88206CC0(D_88233800, *((u8 *) (((u8 *) ((u32) D_88234720)) + 0)), *((s32 *) (((u8 *) ((u32) D_88234720)) + 4)), *((s16 *) (((u8 *) ((u32) D_88234720)) + 8)), ((u8 *) ((u32) D_88234720)) + 0xC, ((u8 *) ((u32) D_88234720)) + 0x38, &D_88000E4C);
  do { gSPDisplayList(D_800D0510++, D_80094E00); func_88000808(D_8800686C, 0x46, 0x50, 1, 0x200000); func_8004D19C(0x238, 0x50, D_882345C8, 1, 0x200000); gSPDisplayList(D_800D0510++, D_80094F50); func_800498C4(); } while (0);
     func_880006BC((u8 *)&D_88005FA0);
     *((s32 *) (((u8 *) ((u32) D_88234720)) + 0x74)) = 0;

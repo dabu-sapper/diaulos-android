@@ -2,26 +2,11 @@
 #define _FRAGMENT38_H_
 
 #include "global.h"
+#include "fragment30_globals.h"
 
 typedef struct ModelPreviewState ModelPreviewState;
 
-typedef struct LabPCTextMask {
-    s32 enabled;
-    u8 *flags;
-} LabPCTextMask;
-
-typedef struct LabPCTextList {
-    s16 x, y;
-    s32 align;
-    u8 **strings;
-    u16 count, width;
-    s32 font;
-    s16 spacing_x, spacing_y, left, right, top, bottom;
-    s32 constrain;
-    s32 active;
-    s16 selected;
-    LabPCTextMask mask;
-} LabPCTextList;
+// PORT: LabPCTextMask and LabPCTextList moved to fragment30_globals.h (func_88002AA8 fills them).
 
 typedef struct LabPCControllerMovePane {
     u8 *window;
@@ -90,24 +75,29 @@ void func_88902624(s32 mode, u8 *pokemon, s8 level);
 s32 func_88902BA0(void *arg0, u8 arg1);
 char * LabPC_FormatColoredMoveName(char *output, u8 move);
 s32 func_88902CF0(void *arg0, u8 *arg1, s8 arg2);
-s32 func_88902E4C(u32 *cursor, u8 *pokemon, s8 slot);
+s32 func_88902E4C(u8 **cursor, u8 *pokemon, s8 slot);
 void LabPC_OpenMessageDialog(s8 *title,s16 x,s16 y,s32 style,u8 red,u8 green,u8 blue,u8 delay,u8 kind,s32 *done,s32 *cancel,s32 *extra,void (*callback)(void));
 
-/* Accessed through D_88904190 in fragment lab_widget_tree; fields are the offsets those accesses use, size from its allocation. */
+/* Trade evolution / move view state behind D_88904190 (LabPC_InitEvolutionView allocates it).
+ * 0x15C bytes on the N64; PORT: host layout (pointer fields are 8 bytes), N64 offsets in comments. */
+typedef struct LabPCChoiceDialog {
+    /* 0x00 */ u8 *window;
+    /* 0x04 */ LabPCTextList layout;
+    /* 0x38 */ u8 *strings[2];
+    /* 0x40 */ s32 result;
+} LabPCChoiceDialog;
 typedef struct unk_D_88904190 {
-    /* 0x00 */ void *unk_00;
-    /* 0x04 */ void *unk_04;
-    /* 0x08 */ char unk_08[0x3C];
-    /* 0x44 */ s32 unk_44;
-    /* 0x48 */ void *unk_48;
-    /* 0x4C */ char unk_4C[0x10];
-    /* 0x5C */ s32 unk_5C;
-    /* 0x60 */ void *unk_60;
-    /* 0x64 */ void *unk_64;
-    /* 0x68 */ void *unk_68;
-    /* 0x6C */ char unk_6C[0xAE];
+    /* 0x000 */ u8 *unk_00;
+    /* 0x004 */ LabPCChoiceDialog choice;
+    /* 0x048 */ LabPCControllerMovePane pane;
+    /* 0x05C */ s32 unk_5C;
+    /* 0x060 */ ModelPreviewState *unk_60;
+    /* 0x064 */ u8 *unk_64;
+    /* 0x068 */ u8 *unk_68;
+    /* 0x06C */ s8 unk_6C[0x20];
+    /* 0x08C */ s8 unk_8C[0x0E];
+    /* 0x09A */ char unk_9A[0x80];
     /* 0x11A */ s8 unk_11A;
-    /* 0x11B */ char unk_11B[0x1];
     /* 0x11C */ s32 unk_11C;
     /* 0x120 */ s32 unk_120;
     /* 0x124 */ s32 unk_124;
@@ -118,16 +108,14 @@ typedef struct unk_D_88904190 {
     /* 0x12C */ u8 unk_12C;
     /* 0x12D */ s8 unk_12D;
     /* 0x12E */ s8 unk_12E;
-    /* 0x12F */ char unk_12F[0x1];
-    /* 0x130 */ u32 unk_130;
+    /* 0x130 */ void (*unk_130)(void);
     /* 0x134 */ u8 unk_134;
     /* 0x135 */ s8 unk_135;
-    /* 0x136 */ char unk_136[0x6];
+    /* 0x138 */ u8 *unk_138;
     /* 0x13C */ u8 unk_13C;
     /* 0x13D */ u8 unk_13D;
     /* 0x13E */ s16 unk_13E;
     /* 0x140 */ s8 unk_140;
-    /* 0x141 */ char unk_141[0x1];
     /* 0x142 */ s16 unk_142;
     /* 0x144 */ s16 unk_144;
     /* 0x146 */ s16 unk_146;
@@ -140,6 +128,6 @@ typedef struct unk_D_88904190 {
     /* 0x158 */ s16 unk_158;
     /* 0x15A */ s16 unk_15A;
 } unk_D_88904190;
-extern u8 *D_88904190; // PORT: untyped (was unk_D_88904190 *): the block is allocated and read at N64 offsets
+extern unk_D_88904190 *D_88904190;
 
 #endif // _FRAGMENT38_H_

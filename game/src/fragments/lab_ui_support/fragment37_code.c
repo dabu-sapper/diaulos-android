@@ -1,10 +1,25 @@
 #include "global.h"
+#include "fragment30_globals.h"
+void func_88002720(s16 *arg0, u16 arg1, F29TextMask *arg2); // PORT: as defined in fragment29_168330.c
+#include "fragment30_globals.h"
 #include "controller.h"
 #include "fragment37.h"
 
+/* PORT: the 0x3C8-byte state at D_88804050 keeps its scalar fields at their N64 offsets (n64[]); the two window slot
+ * pointers the N64 keeps at 0x1C and 0x20 go at the end. */
+typedef struct Lab37State {
+    u8 n64[0x3C8];
+    LabWindowNode *windows[2]; // N64 0x1C and 0x20
+    void *preview;             // N64 0x08: ModelPreview_Create
+    u8 *previewPixels;         // N64 0x0C: func_80043678 (the preview's rendered image)
+    void (*close)(void);       // N64 0x54
+    void *textures[18];        // N64 0x360..0x3A4: func_8004C990(0x14C, 0..17)
+} Lab37State;
+#define LAB37 ((Lab37State *)D_88804050)
+
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s8* HAL_Strcpy(s8*, s8*);
-void Input_SetRepeatController(s32);
+void Input_SetRepeatController(void *); // PORT: a pointer
 s32 func_80049148(s32, s32, const char*, ...);
 // PORT: func_8004C54C is declared in port_types.h
 s32 func_8004C594(s32, s32);
@@ -31,33 +46,33 @@ extern s32 func_80001FF0(void);
 void func_88800020(void) {
 
     main_pool_push_state(0x504D494E);
-    D_88804050 = Util_Malloc(0x3C8);
+    D_88804050 = Util_Malloc(sizeof(Lab37State)); // PORT: was 0x3C8
     func_8004C8C0(0x14C);
-    *(s32 *)(D_88804050 + 0x360) = func_8004C990(0x14C, 0);
-    *(s32 *)(D_88804050 + 0x364) = func_8004C990(0x14C, 1);
-    *(s32 *)(D_88804050 + 0x368) = func_8004C990(0x14C, 2);
-    *(s32 *)(D_88804050 + 0x36C) = func_8004C990(0x14C, 3);
-    *(s32 *)(D_88804050 + 0x370) = func_8004C990(0x14C, 4);
-    *(s32 *)(D_88804050 + 0x374) = func_8004C990(0x14C, 5);
-    *(s32 *)(D_88804050 + 0x378) = func_8004C990(0x14C, 6);
-    *(s32 *)(D_88804050 + 0x37C) = func_8004C990(0x14C, 7);
-    *(s32 *)(D_88804050 + 0x380) = func_8004C990(0x14C, 8);
-    *(s32 *)(D_88804050 + 0x384) = func_8004C990(0x14C, 9);
-    *(s32 *)(D_88804050 + 0x388) = func_8004C990(0x14C, 10);
-    *(s32 *)(D_88804050 + 0x38C) = func_8004C990(0x14C, 11);
-    *(s32 *)(D_88804050 + 0x390) = func_8004C990(0x14C, 12);
-    *(s32 *)(D_88804050 + 0x394) = func_8004C990(0x14C, 13);
-    *(s32 *)(D_88804050 + 0x398) = func_8004C990(0x14C, 14);
-    *(s32 *)(D_88804050 + 0x39C) = func_8004C990(0x14C, 15);
-    *(s32 *)(D_88804050 + 0x3A0) = func_8004C990(0x14C, 16);
-    *(s32 *)(D_88804050 + 0x3A4) = func_8004C990(0x14C, 17);
+    LAB37->textures[0] = func_8004C990(0x14C, 0); // PORT: host pointer (was the s32 at N64 0x360)
+    LAB37->textures[1] = func_8004C990(0x14C, 1); // PORT: host pointer (was the s32 at N64 0x364)
+    LAB37->textures[2] = func_8004C990(0x14C, 2); // PORT: host pointer (was the s32 at N64 0x368)
+    LAB37->textures[3] = func_8004C990(0x14C, 3); // PORT: host pointer (was the s32 at N64 0x36C)
+    LAB37->textures[4] = func_8004C990(0x14C, 4); // PORT: host pointer (was the s32 at N64 0x370)
+    LAB37->textures[5] = func_8004C990(0x14C, 5); // PORT: host pointer (was the s32 at N64 0x374)
+    LAB37->textures[6] = func_8004C990(0x14C, 6); // PORT: host pointer (was the s32 at N64 0x378)
+    LAB37->textures[7] = func_8004C990(0x14C, 7); // PORT: host pointer (was the s32 at N64 0x37C)
+    LAB37->textures[8] = func_8004C990(0x14C, 8); // PORT: host pointer (was the s32 at N64 0x380)
+    LAB37->textures[9] = func_8004C990(0x14C, 9); // PORT: host pointer (was the s32 at N64 0x384)
+    LAB37->textures[10] = func_8004C990(0x14C, 10); // PORT: host pointer (was the s32 at N64 0x388)
+    LAB37->textures[11] = func_8004C990(0x14C, 11); // PORT: host pointer (was the s32 at N64 0x38C)
+    LAB37->textures[12] = func_8004C990(0x14C, 12); // PORT: host pointer (was the s32 at N64 0x390)
+    LAB37->textures[13] = func_8004C990(0x14C, 13); // PORT: host pointer (was the s32 at N64 0x394)
+    LAB37->textures[14] = func_8004C990(0x14C, 14); // PORT: host pointer (was the s32 at N64 0x398)
+    LAB37->textures[15] = func_8004C990(0x14C, 15); // PORT: host pointer (was the s32 at N64 0x39C)
+    LAB37->textures[16] = func_8004C990(0x14C, 16); // PORT: host pointer (was the s32 at N64 0x3A0)
+    LAB37->textures[17] = func_8004C990(0x14C, 17); // PORT: host pointer (was the s32 at N64 0x3A4)
     func_88004FF0(0x3A);
     func_8004C4B0(0x26);
     func_8004C4B0(0xE);
     func_8004C4B0(7);
-    *(void **)(D_88804050 + 8) = ModelPreview_Create(D_80128C64, 0x8A, 0x6E);
-    **(u16 **)(D_88804050 + 8) &= 0xFFFD;
-    func_80042D74(*(void **)(D_88804050 + 8), func_88005714);
+    LAB37->preview = ModelPreview_Create(D_80128C64, 0x8A, 0x6E);
+    *(u16 *)LAB37->preview &= 0xFFFD; // PORT: preview fields: host pointers (were N64 0x08 / 0x0C)
+    func_80042D74(LAB37->preview, func_88005714);
     D_88804050[0x51] = (s32)(16.0f * func_80001FF0() / 60.0f + ((func_80001FF0() * 16.0f / 60.0f > 0.0f) ? 0.5f : -0.5f));
     if (D_88804050[0x51] & 1) {
         D_88804050[0x51]++;
@@ -120,7 +135,6 @@ extern s16 D_8800EF58;
 extern void func_800226C0(s32);
 extern s32 func_8880030C(void);
 extern void func_88004990(u8, u8);
-extern void func_88002720(s16 *, u16, u8 *);
 
 
 void func_888003EC(void)
@@ -134,7 +148,7 @@ void func_888003EC(void)
     if (buttons & 0x4000)
     {
       func_800226C0(*((s32 *) (D_88804050 + 0x358)));
-      func_88004990(*(*((u8 **) (D_88804050 + 0x20))), 0);
+      func_88004990(LAB37->windows[1]->id, 0);
       *((s32 *) (D_88804050 + 0x14)) = 1;
       D_88804050[0x50] = 0;
       *((s8 *) (D_88804050 + 0x26)) = -1;
@@ -171,7 +185,7 @@ void func_888003EC(void)
       if ((buttons & 0x1000) || ((buttons & 0x4000) && ((*((s8 *) (D_88804050 + 0x26))) == (-1))))
       {
         func_800226C0(*((s32 *) (D_88804050 + 0x358)));
-        func_88004990(*(*((u8 **) (D_88804050 + 0x20))), 0);
+        func_88004990(LAB37->windows[1]->id, 0);
         *((s32 *) (D_88804050 + 0x14)) = 1;
         *((s8 *) (D_88804050 + 0x27)) = -1;
         *((s8 *) (D_88804050 + 0x26)) = *((s8 *) (D_88804050 + 0x27));
@@ -235,7 +249,7 @@ void func_888003EC(void)
 /* mkdraft:func_88800714 begin */
 struct Color88800DC0;
 extern u8 *D_8800687C;
-extern u8 D_88005FA0[];
+// PORT: D_88005FA0 is declared in fragment30_globals.h
 extern s16 D_8800EF58;
 extern struct Color88800DC0 *func_88000510(struct Color88800DC0 *, s8);
 extern void func_880006E0(struct Color88800DC0 *);
@@ -246,7 +260,7 @@ extern u8 func_80062D98(u8);
 extern u8 func_80062D5C(u8);
 extern u8 func_80062DD4(u8);
 extern char *func_80063270(u8);
-extern s8 *func_80049290(s32, s8, s8 *);
+extern s32 func_80049290(s32, s32, const char *); // PORT: returns a width (was declared s8 *), as in 47580.c
 extern void func_800495F8(s32, s32, s32, const char *, ...);
 extern void func_800498C4(void);
 extern void func_8004989C(s32);
@@ -290,7 +304,7 @@ void func_88800714(void) {
         sp3E = func_80062D5C(sp43);
         func_800498C4();
         func_8004989C(0x14);
-        func_880006BC(D_88005FA0);
+        func_880006BC(&D_88005FA0);
         func_800496A4(4, 0);
         func_80048E30(D_8800687C, 0x1BB, 0x103, sp44, 1);
         if ((sp3E == 0) || (sp3E == 1)) {
@@ -314,20 +328,17 @@ void func_88800714(void) {
 }
 /* mkdraft:func_88800714 end */
 
-extern s32 func_88004804(s32, s32, s16, s16, s32, s32, s32, s32, s32,
-                         void (*)(void), void (*)(void), void (*)(void),
-                         void (*)(void), s32, s32);
 extern void func_800226C0(s32);
-extern u8 D_8800ED50[];
+// PORT: D_8800ED50 is declared in fragment30_globals.h
 extern void func_888003EC(void);
 void func_88800A30(void) {
     s32 result;
 
     result = func_88004804(0, 3, 292, 244, 0, 1, D_88804050[0x34A], D_88804050[0x34B], D_88804050[0x34C],
                            func_888003EC, func_88800714, func_88800354, func_888003CC, 0, D_88804050[0x5C]);
-    *(u8 **)(D_88804050 + 0x20) = D_8800ED50 + result * 0x4C;
-    *(s16 *)(*(u8 **)(D_88804050 + 0x20) + 0x10) = 279;
-    *(s16 *)(*(u8 **)(D_88804050 + 0x20) + 0x12) = 129;
+    LAB37->windows[1] = &D_8800ED50[result];
+    LAB37->windows[1]->window.targetWidth = 279;
+    LAB37->windows[1]->window.targetHeight = 129;
     func_800226C0(*(s32 *)(D_88804050 + 0x354));
 }
 
@@ -397,14 +408,14 @@ void func_88800EC8(s8 arg0) {
 
     if (((s8 *)D_88804050)[0x28] != ((s8 *)D_88804050)[0x29]) {
         switch (((s8 *)D_88804050)[0x29]) {
-            case 7: ptr = *(void **)(D_88804050 + 0x360); break;
-            case 26: ptr = *(void **)(D_88804050 + 0x364); break;
-            case 23: ptr = *(void **)(D_88804050 + 0x368); break;
-            case 19: ptr = *(void **)(D_88804050 + 0x36C); break;
-            case 27: ptr = *(void **)(D_88804050 + 0x370); break;
-            case 1: ptr = *(void **)(D_88804050 + 0x374); break;
-            case 20: ptr = *(void **)(D_88804050 + 0x378); break;
-            case 2: ptr = *(void **)(D_88804050 + 0x37C); break;
+            case 7: ptr = LAB37->textures[0]; break;
+            case 26: ptr = LAB37->textures[1]; break;
+            case 23: ptr = LAB37->textures[2]; break;
+            case 19: ptr = LAB37->textures[3]; break;
+            case 27: ptr = LAB37->textures[4]; break;
+            case 1: ptr = LAB37->textures[5]; break;
+            case 20: ptr = LAB37->textures[6]; break;
+            case 2: ptr = LAB37->textures[7]; break;
             case 8: ptr = *(void **)(D_88804050 + 0x380); break;
             case 22: ptr = *(void **)(D_88804050 + 0x384); break;
             case 4: ptr = *(void **)(D_88804050 + 0x388); break;
@@ -423,8 +434,8 @@ void func_88800EC8(s8 arg0) {
     GfxRect_DrawTextured(
         111,
         (s16)(arg0 * 27 + 256),
-        *(s16 *)((u8 *)*(void **)(D_88804050 + 0x360) + 0),
-        *(s16 *)((u8 *)*(void **)(D_88804050 + 0x360) + 2),
+        *(s16 *)((u8 *)LAB37->textures[0] + 0),
+        *(s16 *)((u8 *)LAB37->textures[0] + 2),
         0, 0, 1024, 1024, 0);
 }
 
@@ -457,7 +468,7 @@ void func_88801138(void) {
     if (timer != 0) {
         D_88804050[0x10] = timer - 1;
         if (D_88804050[0x10] != 0) return;
-        *(s32 *)(*(s32 *)(D_88804050 + 0x1C) + 0x34) = 0;
+        LAB37->windows[0]->window.frameVisible = 0;
         timer = *(s32 *)D_88804050;
         if (timer == 3 || timer == 4) {
             *(s32 *)(D_88804050 + 0x14) = 0;
@@ -492,9 +503,9 @@ void func_88801138(void) {
             func_800226C0(*(s32 *)(D_88804050 + 0x358));
         }
         if (a3 == 0) return;
-        func_88004990(*(u8 *)(*(s32 *)(D_88804050 + 0x1C)), 0);
-        *(s32 *)(*(s32 *)(D_88804050 + 0x1C) + 0x34) = 1;
-        (*(void (*)(void))(*(s32 *)(D_88804050 + 0x54)))();
+        func_88004990(LAB37->windows[0]->id, 0);
+        LAB37->windows[0]->window.frameVisible = 1;
+        LAB37->close(); // PORT: host function pointer (was the s32 at N64 0x54)
         return;
         } else {
             if (*(s32 *)(D_88804050 + 0x3B8) != 0) return;
@@ -521,9 +532,9 @@ void func_88801138(void) {
     buttons = D_80087200->buttonsPressed;
     if ((buttons & 0x4000) != 0) {
         func_800226C0(*(s32 *)(D_88804050 + 0x358));
-        func_88004990(*(u8 *)(*(s32 *)(D_88804050 + 0x1C)), 0);
-        *(s32 *)(*(s32 *)(D_88804050 + 0x1C) + 0x34) = 1;
-        (*(void (*)(void))(*(s32 *)(D_88804050 + 0x54)))();
+        func_88004990(LAB37->windows[0]->id, 0);
+        LAB37->windows[0]->window.frameVisible = 1;
+        LAB37->close(); // PORT: host function pointer (was the s32 at N64 0x54)
         return;
     }
     if ((D_880068B0[0x1E] & 1) != 0) return;
@@ -557,8 +568,8 @@ extern Gfx *D_800D0510;
 // PORT: D_80094DE0 is declared in a header
 // PORT: D_80094E00 is declared in a header
 extern u8 *D_8800ECC4, *D_8800ECC8, *D_8800ECC0;
-extern s32 D_8800ECF8, D_8800ECDC, D_8800ECF0, D_8800ECD8, D_8800ECF4;
-extern s32 func_80043678(u8 *arg0);// PORT: as defined in game/src/43700.c
+extern u8 *D_8800ECF8, *D_8800ECDC, *D_8800ECF0, *D_8800ECD8, *D_8800ECF4; // PORT: pointers
+extern u8 *func_80043678(u8 *arg0);// PORT: as defined in game/src/43700.c
 extern void BgStage_DrawFrame(void);
 extern void func_88002C2C(u8, u8, u8);
 extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
@@ -607,7 +618,7 @@ void func_88801554(void) {
     const char *str;
 
     str = func_8004C874(38, 43);
-    DS32(0xC) = func_80043678(DS32(8));
+    LAB37->previewPixels = func_80043678(LAB37->preview);
     BgStage_DrawFrame();
     gSPDisplayList(D_800D0510++, D_80094E38);
     if (DU8(0x10) == 0) {
@@ -727,7 +738,7 @@ void func_88801554(void) {
     if (DU8(0x10) != 0) {
         if (!(BU8(0x1E) & 1)) {
             func_800496A4(8, 1);
-            func_880006BC(D_88005FA0);
+            func_880006BC(&D_88005FA0);
             if (BU8(0) == 252) {
                 func_80048E30(D_8800687C, 311, 127, func_8004C874(12, 9), 1);
                 func_800495F8(281, 181, 0, "%s%s%s", str, func_8004C874(38, 7), str);
@@ -740,7 +751,7 @@ void func_88801554(void) {
                     func_880006E0(func_88000510(&col2, (s8)DU8(0x29)));
                     func_80048E30(D_8800687C, 311, 151, (const char *)func_80063270(DU8(0x29)), 1);
                 }
-                func_880006E0((struct Color88800DC0 *)D_88005FA0);
+                func_880006E0((struct Color88800DC0 *)&D_88005FA0);
                 func_800495F8(281, 181, 0, "%d%s%d", *(u16 *)(D_880068B0 + 38), func_8004C874(38, 7), *(u16 *)(D_880068B0 + 40));
             }
             func_800496A4(4, 1);
@@ -822,7 +833,7 @@ void func_88801554(void) {
                 break;
         }
     }
-    func_880006BC(D_88005FA0);
+    func_880006BC(&D_88005FA0);
     if (BU8(0x1E) & 1) {
         func_8004989C(27);
         func_80049064(201, 0x100, 1, func_8004C874(38, func_8006483C(D_880068B0) + 37));
@@ -846,7 +857,7 @@ void func_88801554(void) {
         gDPSetCombine(D_800D0510++, 0x509AA1, 0x3335FEFF);
         gDPSetPrimColor(D_800D0510++, 0, 0, col2.red, col2.green, col2.blue, 0xFF);
         if (BU8(0x1E) & 1) {
-            func_880006E0((struct Color88800DC0 *)D_88005FA0);
+            func_880006E0((struct Color88800DC0 *)&D_88005FA0);
             func_80048E30(D_8800687C, 465, 94, (const char *)func_8004B7A4(253), 1);
         } else {
             idx = 0;
@@ -860,11 +871,11 @@ void func_88801554(void) {
                 idx++;
             } while (idx < 4);
             if (DU8(0x2A) & 1) {
-                func_880006E0((struct Color88800DC0 *)D_88005FA0);
+                func_880006E0((struct Color88800DC0 *)&D_88005FA0);
                 func_888010B0();
             }
         }
-        func_880006E0((struct Color88800DC0 *)D_88005FA0);
+        func_880006E0((struct Color88800DC0 *)&D_88005FA0);
         if (DS32(0) == 3 && DS32(0x3B8) != 0) {
             func_80048E30(D_8800687C, DS16(0x3BC), 413, DPTR(0x5D), 1);
         }
@@ -887,7 +898,7 @@ void func_88801554(void) {
                 break;
         }
     }
-    func_880015F4(77, 123, 138, 110, DS32(0xC), 0, 2, 0);
+    func_880015F4(77, 123, 138, 110, (s16 *)LAB37->previewPixels, 0, 2, 0);
     if (!(BU8(0x1E) & 1)) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetAlphaCompare(D_800D0510++, G_AC_NONE);
@@ -908,7 +919,7 @@ void func_88801554(void) {
                 gDPSetEnvColor(D_800D0510++, 0x80, 0x80, 0x80, 0xFF);
                 flag = 1;
             }
-            func_8004D19C(83, y, *(s32 *)D_88803EF0[idx], 0, 0);
+            func_8004D19C(83, y, *(u8 **)D_88803EF0[idx], 0, 0); // PORT: the entries point at u8 * globals (D_8800ECE0..); was an s32 read
             if (flag != 0) {
                 gDPPipeSync(D_800D0510++);
                 gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, 0xFF);
@@ -966,7 +977,7 @@ void func_88802DCC(s32 mode, u8 *pokemon, void (*open)(void), void (*draw)(void)
     char suffix[8];
     const char *text;
     u8 kind;
-    func_80042F94(*(void **)(D_88804050 + 8), pokemon);
+    func_80042F94(LAB37->preview, pokemon);
     if (mode == 3) {
         Color_SetRGB((Color88800DC0 *)(D_88804050 + 0x34A), 230, 255, 240);
         *(s32 *)(D_88804050 + 0x350) = 1;
@@ -981,10 +992,10 @@ void func_88802DCC(s32 mode, u8 *pokemon, void (*open)(void), void (*draw)(void)
         *(s32 *)(D_88804050 + 0x35C) = 73;
     }
     value = func_88004804(0, 3, 61, 79, 0, 1, D_88804050[0x34A], D_88804050[0x34B], D_88804050[0x34C], func_88801138, func_88801554, open, draw, arg6, arg7);
-    *(u8 **)(D_88804050 + 0x1C) = D_8800ED50 + value * 0x4C;
-    *(s16 *)(*(u8 **)(D_88804050 + 0x1C) + 0x10) = 520;
-    *(s16 *)(*(u8 **)(D_88804050 + 0x1C) + 0x12) = 368;
-    *(void (**)(void))(D_88804050 + 0x54) = close;
+    LAB37->windows[0] = &D_8800ED50[value];
+    LAB37->windows[0]->window.targetWidth = 520;
+    LAB37->windows[0]->window.targetHeight = 368;
+    LAB37->close = close;
     D_880068B0 = pokemon;
     *(s32 *)D_88804050 = mode;
     D_88804050[0x10] = 3;

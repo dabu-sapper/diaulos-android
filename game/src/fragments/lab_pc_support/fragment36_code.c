@@ -197,7 +197,7 @@ void func_88700364(u32 mode, u8 *output, u32 callback) {
 // PORT: Util_Free is declared in port_types.h
 s32 func_8000204C(void);
 void func_887009A0(void) {
-    Util_Free((s32) D_88701E00);
+    Util_Free(D_88701E00);
     if (func_8000204C() == 0) {
         do {
 

@@ -249,6 +249,7 @@ uint32_t parseButtons(const std::string& s) {
 namespace xcheck {
 constexpr u32 kFragmentTable = 0x800CC630;   // gFragments[240] {vaddr, size}
 constexpr u32 kBattleId = 0x31, kLinkBase = 0x84100000;
+constexpr u32 kGameConfirm = 0x87E07330;     // func_87E07330 (fragment63, the select screen)
 constexpr u32 kSetFragmentMap = 0x80002470;  // Memmap_SetFragmentMap(id, vaddr, size): main code
 constexpr u32 kOsGetCount = 0x800799C0;      // osGetCount: main code
 constexpr u32 kGuRandomSeed = 0x800A1430;    // guRandom's xseed (lui 0x800A / lw 0x1430 in guRandom)
@@ -403,18 +404,24 @@ void unplace();
 // file (one per line); with ARES_REF_PEEK_CHANGED=1 a line is written only when the words differ from the last line's.
 // ARES_REF_PEEK_FRAMES=<first>-<last> limits the lines to those route frames (for calls made many times a frame).
 // Besides sp offsets, an item can be an absolute address (0x8xxxxxxx) or "a<off>": the word at a0 + off.
+// Link addresses inside other fragments (mini-games: 0x86000000 ..) work too, as hooks and as absolute items: they are
+// moved to where Memmap_SetFragmentMap maps the fragment (no hook and 0 for an item while it is not mapped).
 FILE* gPeekLog = nullptr;
-struct Peek { u32 link; std::vector<long long> offs; };
+struct Peek { u32 link; std::vector<long long> offs; u32 at = 0; }; // at: runtime address of a fragment link address
 const long long kPeekA0 = 1LL << 40;
 std::vector<Peek> gPeeks;
 bool gPeekChanged = false;
 std::vector<u32> gPeekLast;
 u64 gPeekFirst = 0, gPeekLastFrame = ~0ull;
 bool inBattle(u32 link) { return link >= kLinkBase && link < kLinkBase + 0x100000; }
-u32 peekAddress(u32 link) { return inBattle(link) ? rt(link) : link; }
+bool inFragment(u32 link) { return link >= 0x81000000 && link < 0x90000000 && !inBattle(link); }
+u32 rtAny(u32 link);
+void setHooks();
+u32 peekAddress(const Peek& pk) { return inBattle(pk.link) ? rt(pk.link) : inFragment(pk.link) ? pk.at : pk.link; }
 u32 peekWord(long long o, u32 sp) {
     if (o >= kPeekA0) return rd32((u32)Nintendo64::cpu.ipu.r[4].u64 + (s32)(o - kPeekA0));
-    return o >= 0x80000000LL ? rd32((u32)o) : rd32(sp + (s32)o);
+    if (o >= 0x80000000LL) return inFragment((u32)o) ? (rtAny((u32)o) ? rd32(rtAny((u32)o)) : 0) : rd32((u32)o);
+    return rd32(sp + (s32)o);
 }
 
 // every Pokémon of both teams gets the moves of ARES_REF_MOVES1 / 2 (party row: moves at +2, PP at +24)
@@ -439,6 +446,10 @@ bool hook(u32 address) {
     auto& cpu = Nintendo64::cpu;
     if (address == kSetFragmentMap) {
         u32 id = cpu.ipu.r[4].u32, vaddr = cpu.ipu.r[5].u32, size = cpu.ipu.r[6].u32;
+        bool remap = false;
+        for (auto& pk : gPeeks)
+            if (inFragment(pk.link) && ((pk.link & 0x0FF00000) >> 20) - 0x10 == id) pk.at = vaddr + (pk.link & 0xFFFFF), remap = true;
+        if (remap && id != kBattleId) setHooks();
         if (id == kBattleId) place(vaddr, size);
         else if (gBase && vaddr < gBase + gBaseSize && gBase < vaddr + size) unplace(); // other code over the old place
         if (id >= 0x50 && id <= 0x5B) syncEvent("load"); // sync:load: a mini-game's fragment was mapped
@@ -448,9 +459,16 @@ bool hook(u32 address) {
         }
         return false;
     }
+    if (address == kGameConfirm) { // the Mini-Game Park's select screen confirmed a game (func_87E07330)
+        if (gForce) {
+            restartEffects();
+            if (gOut) fprintf(gOut, "C frame=%llu\n", (unsigned long long)gFrame), fflush(gOut);
+        }
+        return false;
+    }
     if (gPeekLog && gFrame >= gPeekFirst && gFrame <= gPeekLastFrame) {
         for (auto& pk : gPeeks) {
-            if (address != peekAddress(pk.link)) continue;
+            if (!address || address != peekAddress(pk)) continue;
             u32 sp = (u32)cpu.ipu.r[29].u64;
             u32 ra = (u32)cpu.ipu.r[31].u64;
             if (gPeekChanged) {
@@ -544,9 +562,11 @@ void setHooks() {
         for (u32 a : { rt(kInitState), rt(kCopyActiveRow), rt(kSetCallbacks), rt(kChooseAction) }) cpu.hostHooks.addresses.push_back(a);
         if (gHit) cpu.hostHooks.addresses.push_back(rt(kAccuracyRolled));
     }
+    if (gForce) cpu.hostHooks.addresses.push_back(kGameConfirm);
     if (gForce) cpu.hostHooks.addresses.push_back(kOsGetCount); // main code: also the COM's pre-battle reseeds
     if (gForce) cpu.hostHooks.addresses.push_back(kLcgSeed);    // main code: the mini-games' osGetTime() seeds
-    for (auto& pk : gPeeks) if (gBase || !inBattle(pk.link)) cpu.hostHooks.addresses.push_back(peekAddress(pk.link));
+    for (auto& pk : gPeeks)
+        if ((gBase || !inBattle(pk.link)) && peekAddress(pk)) cpu.hostHooks.addresses.push_back(peekAddress(pk));
     std::sort(cpu.hostHooks.addresses.begin(), cpu.hostHooks.addresses.end());
     cpu.hostHooks.addresses.erase(std::unique(cpu.hostHooks.addresses.begin(), cpu.hostHooks.addresses.end()),
                                   cpu.hostHooks.addresses.end());

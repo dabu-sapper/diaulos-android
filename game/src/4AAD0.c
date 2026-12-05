@@ -5,10 +5,13 @@
 void func_80049ED0(void) {
 }
 
-extern s32 D_801270A8; extern s32 D_801270AC; void Input_SetRepeatController(s32 value) { D_801270A8 = 10; D_801270AC = value; }
+extern s32 D_801270A8;
+// PORT: the controller whose d-pad repeats (D_801270AC, an s32 on the N64): a host pointer, C-owned
+static unk_D_801270AC *sRepeatController;
+void Input_SetRepeatController(void *value) { D_801270A8 = 10; sRepeatController = value; }
 
 s32 Input_GetRepeatedDPad(void) {
-    unk_D_801270AC *state=(unk_D_801270AC *)(u32)D_801270AC; u32 flags;
+    unk_D_801270AC *state = sRepeatController; u32 flags;
     flags=state->unk_08;
     if(flags&0x800){D_801270A8=10;return 0x800;}if(flags&0x400){D_801270A8=10;return 0x400;}if(flags&0x200){D_801270A8=10;return 0x200;}if(flags&0x100){D_801270A8=10;return 0x100;}
     D_801270A8 -= 1;

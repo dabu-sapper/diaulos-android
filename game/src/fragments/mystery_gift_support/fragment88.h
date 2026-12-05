@@ -26,9 +26,9 @@ u8 MysteryGift_RollDecorationIndex_fragment88(u8 first_bits, u8 second_bits, u8 
 void func_81C002E4(void *arg0, void *arg1, u8 arg2);
 s32 MysteryGift_TryPrepareSelections_fragment88(u8 slot, u8 allow_special);
 u16 MysteryGift_ReceiveReward_fragment88(u8 slot);
-u16 MysteryGift_SelectReward_fragment88(s32 decoration_flags_addr);
+u16 MysteryGift_SelectReward_fragment88(u8 *decoration_flags_addr); // PORT: a pointer (was s32)
 void MysteryGift_BuildTeam_fragment88(u8 slot);
-void func_81C00740(u8 arg0, s16 *arg1, s16 *arg2, s32 arg3, u8 arg4);
+void func_81C00740(u8 arg0, s16 *arg1, s16 *arg2, u8 *arg3, u8 arg4); // PORT: arg3 a pointer (was s32)
 void func_81C007A4(u8 arg0, u16 arg1);
 
 #endif // _FRAGMENT88_H_
