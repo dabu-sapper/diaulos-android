@@ -8,7 +8,10 @@
 
 // State and selection parameters occupy this loader-cleared runtime prefix.
 //@src/2CA0.c
-static F24State12450 sState12450;
+extern u8 D_82B12450[0xFF8];
+// PORT: was a file static, split from the block every other function reads through D_82B12450 / D_82B12454.. (the
+// menu never saw its flags, so nothing drew); the state is the block's first 0x1C bytes
+#define sState12450 (*(F24State12450 *)D_82B12450)
 
 /* mkdraft:func_82B00E10 begin */
 extern u8 D_82B12450[0xFF8];
@@ -204,11 +207,11 @@ s32 func_82B01130(void) {
     return result;
 }
 
-s32 func_82B011C0(s32 arg0, s32 arg1) {
+BattleRules *func_82B011C0(s32 arg0, s32 arg1) { // PORT: returns the rule set (was s32)
     s32 var_a2;
-    s32 var_v1;
+    BattleRules *var_v1;
     var_a2 = -1;
-    var_v1 = 0;
+    var_v1 = NULL;
     switch (arg0) {
     case 0: var_a2 = 0xC; break;
     case 1: var_a2 = 0xA; break;
@@ -216,7 +219,7 @@ s32 func_82B011C0(s32 arg0, s32 arg1) {
     case 4: var_a2 = -2; break;
     }
     if (var_a2 >= 0) var_v1 = func_800718B8(var_a2);
-    else if (var_a2 == -2) var_v1 = ((s32 *)&D_82B12674)[arg1];
+    else if (var_a2 == -2) var_v1 = gF24Ptrs.ruleRefs[arg1]; // PORT: D_82B12674 = block + 0x224
     return var_v1;
 }
 
@@ -234,9 +237,7 @@ s32 func_82B01254(void *arg0, s32 arg1) {
 }
 
 extern s32 func_80071CD0(u8 *, s32); // PORT: the bit array is a pointer
-extern s32 func_80071210(u8 *);
-extern s32 func_80071230(u8 *);
-extern s32 func_80071890(void *, s32);
+// PORT: func_80071210/func_80071230/func_80071890 are declared in 71E10.h (BattleRules *)
 extern s32 func_81601EAC(u8, u8);
 extern s32 func_82B01254(void *, s32);
 s32 TeamRules_ValidateSelection(s16 *per_mon, s16 *team_error, u8 *rules, s32 count, u8 *records) {
@@ -407,7 +408,6 @@ void *func_82B018CC(void *arg0, s32 arg1) {
 /* mkdraft:func_82B018CC end */
 
 extern u8 D_82B12450[0xFF8];
-extern s32 func_82B011C0(s32, s32);
 extern s32 TeamRules_ValidateSelection(s16 *, s16 *, u8 *, s32, u8 *);
 void Panel_InitCupSelection(void *context) {
     CupPanelInitState *panel;
@@ -431,7 +431,7 @@ void Panel_InitCupSelection(void *context) {
         selection_context = D_82B12450;
         for (slot_index = 0; slot_index < 2; slot_index++) {
             if (((u16 *)(selection_context + 0xBDC))[slot_index] != 0 ||
-                TeamRules_ValidateSelection(NULL, NULL, rules, ((s16 *)(selection_context + 0xBC8))[slot_index], ((u8 **)(selection_context + 0xBCC))[slot_index]) != 0) {
+                TeamRules_ValidateSelection(NULL, NULL, rules, ((s16 *)(selection_context + 0xBC8))[slot_index], gF24Ptrs.portDecks[slot_index] /* PORT: block + 0xBCC */) != 0) {
                 panel->flags &= ~2;
             }
         }
@@ -460,7 +460,7 @@ void Panel_InitCupSelection(void *context) {
     exit_offset = (Vec2s *)((u8 *)context + 0x18);
     exit_offset->x = -entry_offset->x;
     exit_offset->y = -entry_offset->y;
-    fade = (CupPanelFade *)((u32)context + 0x50);
+    fade = (CupPanelFade *)((u8 *)context + 0x50); // PORT: was (u32)
     for (slot_index = 0; slot_index < 4; slot_index++) {
         *(Vec2s *)((u8 *)context + 0x1C + slot_index * 4) = *entry_offset;
         *(Vec2s *)((u8 *)context + 0x2C + slot_index * 4) = *exit_offset;
@@ -814,7 +814,7 @@ s32 func_82B02870(void) {
     u8 *base = (u8 *)&D_82B12450;
 
     for (i = 0; i < *(s16 *)(base + 0x250); i++) {
-        u8 *entry = ((u8 **)(base + 0xB18))[i];
+        u8 *entry = (u8 *)gF24Ptrs.list[i] /* PORT: block + 0xB18 */;
 
         if (*(u16 *)(entry + 6) != 2) {
             result = 0;
@@ -831,7 +831,7 @@ s32 func_82B028CC(void) {
     u8 *entry;
 
     for (i = 0; i < *(s16 *)(base + 0x250); i++) {
-        entry = ((u8 **)(base + 0xB18))[i];
+        entry = (u8 *)gF24Ptrs.list[i] /* PORT: block + 0xB18 */;
         if (*(u16 *)(entry + 6) != 0) {
             result = 0;
             break;
@@ -1305,9 +1305,8 @@ void func_82B03978(u8 *arg0) {
     step = 0x24;
     arrow = func_8004C990(0xF6, 0);
     func_82B0284C(arg0, (u8 *)coords);
-    if (D_82B08648[i]) {} // FAKE
+    // PORT: dropped a FAKE read of D_82B08648[i] with i uninitialised (reads anywhere on the host)
     gSPDisplayList(D_800D0510++, D_80094E38);
-    if (*(s16 *)(D_82B12450 + 0x14 + i * 2)) {} // FAKE
     for (i = 0; i < 4; i++) {
         off = 0;
         switch (i) {
@@ -1349,7 +1348,7 @@ if (off) {} // FAKE
                     flagA = 1;
                 }
                 if (*(s16 *)((u8 *)*opt + 6) != 0x5A) {
-                    flagB = 1;
+                    flagB = (void *)1; // PORT: flagB doubles as the text pointer
                 }
             }
             break;
@@ -1359,7 +1358,7 @@ if (off) {} // FAKE
                     flagA = 1;
                 }
                 if (*(s16 *)((u8 *)*opt + 8) != 0x5A) {
-                    flagB = 1;
+                    flagB = (void *)1; // PORT: flagB doubles as the text pointer
                 }
             }
             break;
@@ -1423,7 +1422,8 @@ if (off) {} // FAKE
 void func_82B03F38(arg0)
     u8 *arg0;
 {
-    static s16 sSelected;
+    // PORT: retail reads D_82B1246C; a function static here was split from it
+#define sSelected D_82B1246C
     struct { s16 x; s16 y; s32 pad[4]; } pair;
     u32 i;
     s32 y;
@@ -1442,6 +1442,7 @@ void func_82B03F38(arg0)
     }
     func_800499EC();
 }
+#undef sSelected
 
 // Draws the eight list rows from the 0x40-byte strings at D_82B12472. Old-style
 // definition: the caller passes no argument. The selection and count are statics of
@@ -1451,8 +1452,8 @@ extern Gfx D_80094D90[];
 void func_82B04008(arg0)
     u8 *arg0;
 {
-    static s16 D_82B1246E; // selected row
-    static s16 D_82B12470; // row count; rows are white when it is 0
+    // PORT: D_82B1246E (selected row) and D_82B12470 (row count) are the block's globals; function statics here were
+    // split from them
     struct { s16 x; s16 y; s32 pad[4]; } pair;
     s32 pad2[0x1F]; // FAKE: retail frame is 0xE8
     s32 i;
@@ -1530,7 +1531,7 @@ void func_82B042D8(arg0, arg1, arg2, arg3, arg4, arg5)
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800495F8(s32, s32, s32, const char *, ...);
-void func_82B04430(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void func_82B04430(s32 arg0, s32 arg1, const char *arg2, s32 arg3, s32 arg4) { // PORT: arg2 is the text
     s32 var_a3;
     u8 *var_v0;
     if (arg3 & 5) {
@@ -1566,8 +1567,7 @@ void func_82B044B8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     func_8004972C(color[0], color[1], color[2], alpha);
     func_8004C594(3, arg2);
-    alpha = func_8004C8A0(buffer, 0x20, 0x1B, 0x2A);
-    func_800495F8(arg0, arg1, 0, alpha);
+    func_800495F8(arg0, arg1, 0, (const char *)func_8004C8A0(buffer, 0x20, 0x1B, 0x2A)); // PORT: the text pointer was kept in the s32 alpha
 }
 
 extern void func_800496A4(s32, s32);
@@ -1693,14 +1693,14 @@ void func_82B04718(arg0)
         x = xy[0] + (i % 3) * 0x80 + 0x83;
         y = xy[1] + (i / 3) * 0x30 + 7;
         func_82B041C8(x, y,
-                      *(u8 **)(panel + 0xC) != NULL ? *(u8 **)(panel + 0xC) + i * 0xC80 : NULL,
+                      F24_RECORD_PTRS(arg0)->photos /* PORT: record + 0x5C */ != NULL ? F24_RECORD_PTRS(arg0)->photos /* PORT: record + 0x5C */ + i * 0xC80 : NULL,
                       *(s16 *)(panel + 0x10 + i * 2), alpha);
     }
     func_8004D1FC((u8 *)func_8004C990(0x9A, 0));
     for (i = 0; i < *(s16 *)(panel + 6); i++) {
-        entry = *(u8 **)(panel + 8) + i * 0x58;
+        entry = F24_RECORD_PTRS(arg0)->decks /* PORT: record + 0x58 */ + i * 0x58;
         s1 = 1;
-        if (*(u8 **)(panel + 0xC) != NULL) {
+        if (F24_RECORD_PTRS(arg0)->photos /* PORT: record + 0x5C */ != NULL) {
             s1 = entry[1];
             a3 = func_81601EAC(entry[1], entry[0]);
         } else {
@@ -1713,21 +1713,21 @@ void func_82B04718(arg0)
     }
     func_800498C4();
     func_800496A4(8, 0);
-    func_8004C54C(0x15, *(s32 *)panel);
+    func_8004C54C(0x15, F24_RECORD_PTRS(arg0)->name); // PORT: record + 0x50, a pointer
     func_800495F8(xy[0] + 0x40, xy[1] + 0x35, 1, (char *)func_8004C8A0(buf, 0x80, 0x1B, 0x28));
     func_800496A4(4, -1);
     sprintf(num, "%05d", *(u16 *)(panel + 4));
-    func_8004C54C(0x16, (s32)num);
+    func_8004C54C(0x16, num); // PORT: was (s32)
     func_800495F8(xy[0] + 0x40, xy[1] + 0x4D, 1, (char *)func_8004C8A0(buf, 0x80, 0x1B, 0x29));
     for (i = 0; i < *(s16 *)(panel + 6); i++) {
-        entry = *(u8 **)(panel + 8) + i * 0x58;
-        func_82B04430(xy[0] + (i % 3) * 0x80 + 0xAC, xy[1] + (i / 3) * 0x30 + 9, (s32)(entry + 0x34),
+        entry = F24_RECORD_PTRS(arg0)->decks /* PORT: record + 0x58 */ + i * 0x58;
+        func_82B04430(xy[0] + (i % 3) * 0x80 + 0xAC, xy[1] + (i / 3) * 0x30 + 9, (const char *)(entry + 0x34),
                       *(s16 *)(panel + 0x10 + i * 2), alpha);
         if (!(entry[0x1E] & 1)) {
             func_82B044B8(xy[0] + (i % 3) * 0x80 + 0xAC, xy[1] + (i / 3) * 0x30 + 0x1D, entry[0x1D],
                           *(s16 *)(panel + 0x10 + i * 2), alpha);
         }
-        if (*(u8 **)(panel + 0xC) != NULL && !(entry[0x1E] & 1)) {
+        if (F24_RECORD_PTRS(arg0)->photos /* PORT: record + 0x5C */ != NULL && !(entry[0x1E] & 1)) {
             func_82B04558(xy[0] + (i % 3) * 0x80 + 0x9B, xy[1] + (i / 3) * 0x30 + 0x1D,
                           func_80064474(entry[0], *(u16 *)(entry + 0x16)),
                           *(s16 *)(panel + 0x10 + i * 2), alpha);
@@ -1832,11 +1832,11 @@ void func_82B05494(void *arg0, s32 arg1) {
     case 3: func_82B0373C(arg0); break;
     case 4: func_82B038BC(arg0); break;
     case 5: func_82B03978(arg0); break;
-    case 6: func_82B03F38(PORT_MISSING_ARG); break;
-    case 7: func_82B04008(PORT_MISSING_ARG); break;
-    case 8: func_82B04718(PORT_MISSING_ARG); break;
+    case 6: func_82B03F38(arg0); break; // PORT: retail passes nothing; $a0 still holds arg0
+    case 7: func_82B04008(arg0); break; // PORT: (as above)
+    case 8: func_82B04718(arg0); break; // PORT: (as above)
     case 9: func_82B0504C(arg0); break;
-    case 10: func_82B050E8(PORT_MISSING_ARG); break;
+    case 10: func_82B050E8(arg0); break; // PORT: (as above)
     }
 }
 
@@ -1859,7 +1859,7 @@ extern u8 D_82B12450[0xFF8];
 void func_82B055A0(void) {
     u8 *source;
     s32 i;
-    source = *(u8 **)(D_82B12450 + 0x254);
+    source = (u8 *)gF24Ptrs.unk_254; // PORT: block + 0x254
     *(s16 *)(D_82B12450 + 0xC) = 0;
     *(s16 *)(D_82B12450 + 0xE) = *(s16 *)(source + 4);
     *(s16 *)(D_82B12450 + 0x10) = *(s16 *)(source + 6);
@@ -1876,9 +1876,9 @@ extern u8 D_82B12450[0xFF8];
 void func_82B0560C(void) {
     u8 *base;
     base = (u8 *)&D_82B12450;
-    *(s16 *)((u8 *)(*(void **)(base + 0x254)) + 4) = *(s16 *)(base + 0xE);
-    *(s16 *)((u8 *)(*(void **)(base + 0x254)) + 6) = *(s16 *)(base + 0x10);
-    *(s16 *)((u8 *)(*(void **)(base + 0x254)) + 8) = *(s16 *)(base + 0x12);
+    *(s16 *)((u8 *)gF24Ptrs.unk_254 /* PORT: block + 0x254 */ + 4) = *(s16 *)(base + 0xE);
+    *(s16 *)((u8 *)gF24Ptrs.unk_254 /* PORT: block + 0x254 */ + 6) = *(s16 *)(base + 0x10);
+    *(s16 *)((u8 *)gF24Ptrs.unk_254 /* PORT: block + 0x254 */ + 8) = *(s16 *)(base + 0x12);
     func_82B0556C();
 }
 
@@ -1896,6 +1896,7 @@ s32 func_82B05654(void *arg0, u32 arg1, s16 arg2, u8 *arg3, s32 arg4, s32 arg5) 
     u8 *buf = D_82B12450; // the 0xFF8-byte state block; 0x20 holds the row count
 
     _bzero(buf, 0xFF8);
+    _bzero(&gF24Ptrs, sizeof(gF24Ptrs)); // PORT: the block's pointer slots (fragment24.h)
     if (ok) ok = func_8004C8C0(0x42);
     if (ok) ok = func_8004C8C0(0x41);
     if (ok) ok = func_8004C8C0(0x4F);
@@ -1928,11 +1929,11 @@ s32 func_82B05654(void *arg0, u32 arg1, s16 arg2, u8 *arg3, s32 arg4, s32 arg5) 
         *(s16 *)(buf + 0x20) = *cnt;
         for (i = 0; i < *(s16 *)(buf + 0x20); i++) {
             _bcopy(arg3 + i * 0x44, buf + 0x22 + i * 0x40, 0x14);
-            *(u8 **)(buf + 0x224 + i * 4) = arg3 + i * 0x44;
+            gF24Ptrs.ruleRefs[i] = (BattleRules *)(arg3 + i * 0x44); // PORT: block + 0x224
         }
         for (i = *(s16 *)(buf + 0x20); i < 8; i++) {
-            HAL_Strcpy(buf + 0x22 + i * 0x40, (s32)func_8004C874(0x1B, 0x39));
-            *(u8 **)(buf + 0x224 + i * 4) = NULL;
+            HAL_Strcpy(buf + 0x22 + i * 0x40, (s8 *)func_8004C874(0x1B, 0x39)); // PORT: was (s32), truncated the pointer
+            gF24Ptrs.ruleRefs[i] = NULL; // PORT: block + 0x224
         }
     }
     return (st->flags & 1) != 0;
@@ -1969,10 +1970,10 @@ s32 func_82B05920(void) {
         obj = D_82B12450;
         *(s16 *)(base + 0x252) = 0;
         for (j = 0; j < 5; j++) {
-            ((void **)(base + 0xB68))[*(s16 *)(base + 0x252)] = func_82B02800(1, j);
+            gF24Ptrs.items[*(s16 *)(base + 0x252)] = func_82B02800(1, j);
             *(s16 *)(obj + 0x252) += 1;
         }
-        ((void **)(D_82B12450 + 0xB68))[*(s16 *)(base + 0x252)] = func_82B02800(2, 0);
+        gF24Ptrs.items[*(s16 *)(base + 0x252)] = func_82B02800(2, 0);
         *(s16 *)(obj + 0x252) += 1;
     }
     return (state->flags & 1) != 0;
@@ -1996,34 +1997,34 @@ void func_82B05E3C(s32 arg0) {
 }
 
 extern u8 D_82B12450[0xFF8];
-void func_82B05E98(s32 arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5, u8 arg6) {
+void func_82B05E98(s32 arg0, s8 *arg1, u16 arg2, s32 arg3, u8 *arg4, u8 *arg5, u8 arg6) { // PORT: pointers (were s32)
     u8 *base;
     u8 *half;
     if (arg0 >= 0 && arg0 < 2) {
         base = (u8 *)&D_82B12450 + (arg0 << 2);
-        *(s32 *)(base + 0xBBC) = arg1;
+        gF24Ptrs.portName[arg0] = arg1; // PORT: block + 0xBBC
         half = (u8 *)&D_82B12450 + (arg0 << 1);
         *(s16 *)(half + 0xBC4) = arg2;
         *(s16 *)(half + 0xBC8) = arg3;
-        *(s32 *)(base + 0xBCC) = arg4;
-        *(s32 *)(base + 0xBD4) = arg5;
+        gF24Ptrs.portDecks[arg0] = arg4; // PORT: block + 0xBCC
+        gF24Ptrs.portPhotos[arg0] = arg5; // PORT: block + 0xBD4
         *(s16 *)(half + 0xBDC) = arg6;
     }
 }
 
 void *func_82B02800(s32, s32);
 
-void func_82B05EF0(s32 arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void func_82B05EF0(s32 arg0, s8 *arg1, u16 arg2, s32 arg3, u8 *arg4, u8 *arg5) { // PORT: pointers (were s32)
     void *temp_v0;
 
     if ((arg0 >= 0) && (arg0 < 2)) {
         temp_v0 = func_82B02800(8, arg0);
         if (temp_v0 != NULL) {
-            (*(s32 *)((u8 *)(temp_v0) + (0x50))) = arg1;
+            F24_RECORD_PTRS(temp_v0)->name = arg1; // PORT: record + 0x50
             (*(u16 *)((u8 *)(temp_v0) + (0x54))) = arg2;
             (*(s16 *)((u8 *)(temp_v0) + (0x56))) = (s16) arg3;
-            (*(s32 *)((u8 *)(temp_v0) + (0x58))) = arg4;
-            (*(s32 *)((u8 *)(temp_v0) + (0x5C))) = arg5;
+            F24_RECORD_PTRS(temp_v0)->decks = arg4; // PORT: record + 0x58
+            F24_RECORD_PTRS(temp_v0)->photos = arg5; // PORT: record + 0x5C
         }
     }
 }
@@ -2042,14 +2043,14 @@ void func_82B05F60(void) {
         func_81700CDC(1);
     }
     for (index = 0; index < *(s16 *)(entry + 0x252); index++) {
-        func_82B02A34(*(void **)(entry + 0xB68 + index * 4), 0);
+        func_82B02A34(gF24Ptrs.items[index], 0);
     }
     func_82B02A34(func_82B02800(3, 0), 0);
     *(s16 *)(entry + 0x250) = 0;
-    *(void **)(entry + (*(s16 *)(entry + 0x250) * 4) + 0xB18) = func_82B02800(10, 0);
+    gF24Ptrs.list[*(s16 *)(entry + 0x250)] = func_82B02800(10, 0);
     *(s16 *)(entry + 0x250) = *(s16 *)(entry + 0x250) + 1;
     for (index = 0; index < *(s16 *)(entry + 0x250); index++) {
-        func_82B02924(*(void **)(entry + 0xB18 + index * 4), 0);
+        func_82B02924(gF24Ptrs.list[index], 0);
     }
 }
 
@@ -2128,18 +2129,18 @@ s32 func_82B060A0(s32 arg0) {
             *(s16 *)(base + 0x250) = 0;
             /* Five type-1 entries, then one entry each of type 2 and type 3. */
             for (i = 0; i < 5; i++) {
-                ((u8 **)(base + 0xB18))[(*(s16 *)(base + 0x250))] = func_82B02800(1, i);
+                gF24Ptrs.list[*(s16 *)(base + 0x250)] = func_82B02800(1, i);
                 (*(s16 *)(base + 0x250))++;
             }
-            ((u8 **)(base + 0xB18))[(*(s16 *)(base + 0x250))] = func_82B02800(2, 0);
+            gF24Ptrs.list[*(s16 *)(base + 0x250)] = func_82B02800(2, 0);
             (*(s16 *)(base + 0x250))++;
-            ((u8 **)(base + 0xB18))[(*(s16 *)(base + 0x250))] = func_82B02800(3, 0);
+            gF24Ptrs.list[*(s16 *)(base + 0x250)] = func_82B02800(3, 0);
             (*(s16 *)(base + 0x250))++;
 
             /* The bound is re-read from the counter; entries whose type is 1
                or 2 receive arg0, the rest receive 0. */
             for (i = 0; i < (*(s16 *)(base + 0x250)); i++) {
-                entry = ((u8 **)(base + 0xB18))[i];
+                entry = (u8 *)gF24Ptrs.list[i] /* PORT: block + 0xB18 */;
                 mode = 0;
                 es = *(s16 *)entry;
                 if (es == 1 || es == 2) {
@@ -2180,7 +2181,6 @@ extern void *func_82B0173C(s32, s32);
 extern s32 func_81700B8C(s32 arg0, const char *arg1);// PORT: as defined in game/src/fragments/battle_setup_ui_support/fragment18_code.c
 extern void func_81700CDC(s32 arg0);
 extern void *func_82B02800(s32, s32);
-extern s32 func_82B011C0(s32, s32);
 extern void func_82B02924(void *, s32);
 extern void func_82B02A34(void *, s32);
 
@@ -2193,7 +2193,7 @@ void func_82B06360(s32 arg0) {
     s32 found;
     s32 i;
     u8 *record;
-    s32 rules;
+    BattleRules *rules; // PORT: a pointer (was s32)
     u8 *entry;
     s32 mode;
 
@@ -2206,11 +2206,10 @@ void func_82B06360(s32 arg0) {
     }
     for (i = 0; i < 2; i++) {
         record = (u8 *)func_82B02800(8, i) + 0x50;
-        rules = 0;
+        rules = NULL;
         if (*(s16 *)(base + 8) != 3) {
-            func_82B05EF0(i, *(s32 *)(D_82B12450 + i * 4 + 0xBBC), *(u16 *)(D_82B12450 + i * 2 + 0xBC4),
-                          *(s16 *)(D_82B12450 + i * 2 + 0xBC8), *(s32 *)(D_82B12450 + i * 4 + 0xBCC),
-                          *(s32 *)(D_82B12450 + i * 4 + 0xBD4));
+            func_82B05EF0(i, gF24Ptrs.portName[i], *(u16 *)(D_82B12450 + i * 2 + 0xBC4),
+                          *(s16 *)(D_82B12450 + i * 2 + 0xBC8), gF24Ptrs.portDecks[i], gF24Ptrs.portPhotos[i]); // PORT
             rules = func_82B011C0(*(s16 *)(base + 8), *(s16 *)(base + 0x1E));
         } else {
             entry = D_82B13030;
@@ -2218,11 +2217,11 @@ void func_82B06360(s32 arg0) {
                 func_82B062F8(entry, *(s16 *)(base + 0x1C));
                 entry += 0x58;
             } while (entry != (u8 *)&D_82B13240);
-            func_82B05EF0(i, *(s32 *)(D_82B12450 + i * 4 + 0xBBC), *(u16 *)(D_82B12450 + i * 2 + 0xBC4), 6,
-                          (s32)(base + 0xBE0), 0);
+            func_82B05EF0(i, gF24Ptrs.portName[i], *(u16 *)(D_82B12450 + i * 2 + 0xBC4), 6,
+                          base + 0xBE0, NULL); // PORT
         }
         if (TeamRules_ValidateSelection((s16 *)(record + 0x10), (s16 *)(record + 0x1C), (u8 *)rules,
-                                        *(s16 *)(record + 6), *(u8 **)(record + 8))) {
+                                        *(s16 *)(record + 6), F24_RECORD_PTRS(record - 0x50)->decks) /* PORT: record + 8 */) {
             found = 1;
         }
     }
@@ -2249,24 +2248,24 @@ void func_82B06360(s32 arg0) {
         D_82B12694 = 1;
     }
     for (i = 0; i < *(s16 *)(base + 0x252); i++) {
-        func_82B02A34(*(void **)(D_82B12450 + i * 4 + 0xB68), 0);
+        func_82B02A34(gF24Ptrs.items[i], 0);
     }
     func_82B02A34(func_82B02800(3, 0), 0);
     *(s16 *)(base + 0x250) = 0;
     for (i = 0; i < 2; i++) {
-        ((void **)(base + 0xB18))[*(s16 *)(base + 0x250)] = func_82B02800(8, i);
+        gF24Ptrs.list[*(s16 *)(base + 0x250)] = func_82B02800(8, i);
         (*(s16 *)(base + 0x250))++;
     }
     for (i = 0; i < 3; i++) {
-        ((void **)(D_82B12450 + 0xB18))[*(s16 *)(base + 0x250)] = func_82B02800(9, i);
+        gF24Ptrs.list[*(s16 *)(base + 0x250)] = func_82B02800(9, i);
         (*(s16 *)(base + 0x250))++;
     }
     for (i = 0; i < *(s16 *)(base + 0x250); i++) {
         mode = 0;
-        if (!arg0 && **(s16 **)(D_82B12450 + i * 4 + 0xB18) == 8) {
+        if (!arg0 && *(s16 *)gF24Ptrs.list[i] == 8) {
             mode = 1;
         }
-        func_82B02924(*(void **)(D_82B12450 + i * 4 + 0xB18), mode);
+        func_82B02924(gF24Ptrs.list[i], mode);
     }
 }
 
@@ -2337,7 +2336,7 @@ void func_82B0671C(void) {
     }
     btn2 = *(u16 *)((u8 *)*(void **)(u8 *)&D_80087200 + 8);
     if (btn2 & 0x8000) {
-        item = *(void **)(D_82B12450 + state->unk_08 * 4 + 0xB68);
+        item = gF24Ptrs.items[state->unk_08];
         if (item != NULL && (*(u16 *)((u8 *)item + 4) & 1)) {
             switch (state->unk_08) {
                 case 5:
@@ -2353,13 +2352,13 @@ void func_82B0671C(void) {
                     func_82B02A34(func_82B02800(2, 0), 0);
                     func_82B02A34(func_82B02800(3, 0), 0);
                     for (i = 0; i < *(s16 *)(base + 0x250); i++) {
-                        func_82B02A34(*(void **)(D_82B12450 + i * 4 + 0xB18), 0);
+                        func_82B02A34(gF24Ptrs.list[i], 0);
                     }
                     m->listCount = 0;
-                    m->list[m->listCount++] = func_82B02800(4, 0);
-                    m->list[m->listCount++] = func_82B02800(5, 0);
+                    gF24Ptrs.list[m->listCount++] = func_82B02800(4, 0);
+                    gF24Ptrs.list[m->listCount++] = func_82B02800(5, 0);
                     for (i = 0; i < *(s16 *)(base + 0x250); i++) {
-                        func_82B02924(*(void **)(D_82B12450 + i * 4 + 0xB18), 0);
+                        func_82B02924(gF24Ptrs.list[i], 0);
                     }
                     break;
                 case 3:
@@ -2397,11 +2396,11 @@ void func_82B0671C(void) {
             func_800226C0(0xD2);
             m->listCount = 0;
             for (i = 0; i < m->itemCount; i++) {
-                m->list[m->listCount++] = *(void **)(D_82B12450 + i * 4 + 0xB68);
+                gF24Ptrs.list[m->listCount++] = gF24Ptrs.items[i];
             }
-            m->list[m->listCount++] = func_82B02800(3, 0);
+            gF24Ptrs.list[m->listCount++] = func_82B02800(3, 0);
             for (i = 0; i < *(s16 *)(base + 0x250); i++) {
-                func_82B02A34(*(void **)(D_82B12450 + i * 4 + 0xB18), 0);
+                func_82B02A34(gF24Ptrs.list[i], 0);
             }
         }
     }
@@ -2520,7 +2519,7 @@ void func_82B06C98(void) {
         }
         if (changed[0] != 0) {
             for (i = 0; i < *(s16 *)(base + 0x250); i++) {
-                func_82B02A34(*(void **)(D_82B12450 + i * 4 + 0xB18), 0);
+                func_82B02A34(gF24Ptrs.list[i], 0);
             }
             func_82B060A0(1);
         }
@@ -2573,7 +2572,7 @@ void func_82B070B8(s32 arg0, s32 arg1) {
     i = 0;
     if (D_82B126A2 > 0) {
         do {
-            obj = *(u8 **)(p + 0xB68);
+            obj = (u8 *)gF24Ptrs.items[i]; // PORT: block + 0xB68 + i * 4
             remove = 0;
             switch (*(s16 *)obj) {
             case 1:
@@ -2589,7 +2588,7 @@ void func_82B070B8(s32 arg0, s32 arg1) {
                 break;
             }
             if (remove != 0) {
-                func_82B02A34(*(void **)(p + 0xB68), 0);
+                func_82B02A34(gF24Ptrs.items[i], 0);
             }
             i += 1;
             p += 4;
@@ -2598,16 +2597,16 @@ void func_82B070B8(s32 arg0, s32 arg1) {
     }
     *(s16 *)(base + 0x250) = 0;
     if (arg0 == 3) {
-        ((u8 **)(base + 0xB18))[(*(s16 *)(base + 0x250))] = func_82B02800(6, 0);
+        gF24Ptrs.list[*(s16 *)(base + 0x250)] = func_82B02800(6, 0);
         (*(s16 *)(base + 0x250))++;
     } else {
-        ((u8 **)(base + 0xB18))[(*(s16 *)(base + 0x250))] = func_82B02800(7, 0);
+        gF24Ptrs.list[*(s16 *)(base + 0x250)] = func_82B02800(7, 0);
         (*(s16 *)(base + 0x250))++;
     }
     if (*(s16 *)(base + 0x250) > 0) {
         p = (u8 *)D_82B12450;
         do {
-            func_82B02924(*(void **)(p + 0xB18), 0);
+            func_82B02924(gF24Ptrs.list[i], 0); // PORT: block + 0xB18 + i * 4
             i += 1;
             p += 4;
         } while (i < *(s16 *)(base + 0x250));
@@ -2796,7 +2795,7 @@ void func_82B0760C(void) {
                     entry = (u8 *)&D_82B12450;
                     i = 0;
                     do {
-                        func_82B02A34(*(void **)(entry + 0xB18), 0);
+                        func_82B02A34(gF24Ptrs.list[i], 0); // PORT: block + 0xB18 + i * 4
                         i++;
                         entry += 4;
                     } while (i < *(s16 *)(base + 0x250));
@@ -2823,10 +2822,10 @@ void func_82B0760C(void) {
             i = 0;
             do {
                 flag = 0;
-                if (**(s16 **)(entry + 0xB18) == 8) {
+                if (*(s16 *)gF24Ptrs.list[i] == 8) {
                     flag = 1;
                 }
-                func_82B02A34(*(void **)(entry + 0xB18), flag);
+                func_82B02A34(gF24Ptrs.list[i], flag);
                 i++;
                 entry += 4;
             } while (i < *(s16 *)(base + 0x250));
@@ -2868,7 +2867,7 @@ void func_82B07960(void) {
                     entry = (u8 *)&D_82B12450;
                     i = 0;
                     do {
-                        func_82B02A34(*(void **)(entry + 0xB18), 0);
+                        func_82B02A34(gF24Ptrs.list[i], 0); // PORT: block + 0xB18 + i * 4
                         i++;
                         entry += 4;
                     } while (i < *(s16 *)(base + 0x250));
@@ -2960,7 +2959,7 @@ void func_82B07BEC(void) {
     switch (*(s16 *)D_82B12450) {
     case 2:
     {
-        var_s0 = *(void **)((u8 *)&D_82B12450 + (D_82B12458 << 2) + 0xB68);
+        var_s0 = gF24Ptrs.items[D_82B12458];
         break;
     }
     case 6:
@@ -2982,7 +2981,7 @@ extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern Gfx * D_800D0510;
-void func_82B07C88(void) { s32 var_s0; s32 var_s5; s32 temp_v0; s32 var_s1; s32 var_s4; temp_v0 = func_8004C990(0x152, 0); gSPDisplayList(D_800D0510++, D_80094E38); gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0); gDPSetEnvColor(D_800D0510++, 0xC8, 0xBE, 0xA0, 0xFF); var_s4 = 0; var_s5 = 0; do { func_800459AC(((*(u16 *)((u8 *)temp_v0 + 0)) << 5) * var_s4 + func_8004CA60((u8 *)temp_v0), *(u8 *)((u8 *)temp_v0 + 4), *(u8 *)((u8 *)temp_v0 + 5), *(u16 *)((u8 *)temp_v0 + 0), 0x20, 1, 0, 0, 2, 7, 0, 0, 0); var_s1 = 0; var_s0 = var_s5; loop_2: if (var_s0 < 0x1E0) GfxRect_DrawTextured(0, var_s0, 0x280, 0x20, 0, 0, 0x400, 0x400, 0); var_s1 += 0x80; var_s0 += 0x80; if (var_s1 != 0x200) goto loop_2; var_s4 += 1; var_s5 += 0x20; } while (var_s4 != 4); }
+void func_82B07C88(void) { s32 var_s0; s32 var_s5; u8 *temp_v0; /* PORT: a pointer (was s32) */ s32 var_s1; s32 var_s4; temp_v0 = func_8004C990(0x152, 0); gSPDisplayList(D_800D0510++, D_80094E38); gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0); gDPSetEnvColor(D_800D0510++, 0xC8, 0xBE, 0xA0, 0xFF); var_s4 = 0; var_s5 = 0; do { func_800459AC(((*(u16 *)((u8 *)temp_v0 + 0)) << 5) * var_s4 + func_8004CA60((u8 *)temp_v0), *(u8 *)((u8 *)temp_v0 + 4), *(u8 *)((u8 *)temp_v0 + 5), *(u16 *)((u8 *)temp_v0 + 0), 0x20, 1, 0, 0, 2, 7, 0, 0, 0); var_s1 = 0; var_s0 = var_s5; loop_2: if (var_s0 < 0x1E0) GfxRect_DrawTextured(0, var_s0, 0x280, 0x20, 0, 0, 0x400, 0x400, 0); var_s1 += 0x80; var_s0 += 0x80; if (var_s1 != 0x200) goto loop_2; var_s4 += 1; var_s5 += 0x20; } while (var_s4 != 4); }
 
 extern void Gfx_SetScissorRect();
 // PORT: func_8004D19C is declared in port_types.h
