@@ -7,6 +7,18 @@
 // PORT: C-owned shared-library objects. On the N64 they sit back to back at their N64 sizes (0x28 apart, in the space
 // of the fragment's relocation table, reused as bss once it is loaded); lifted as one 0xA4-byte block, each host-sized
 // object overwrote the next (the glow's pool pointers over the egg effect pool, that pool over the next, ...).
+// PORT: the geo layout of the Voltorb that drops instead of an egg (D_8682CCFC, used by func_86804EE0 and
+// Fragment56_ResetMovingModels; ares's picture of the falling red ball: screenshots/minigame-helper/egg-emergency/
+// timing-replay/play4.png). splat ends D_86807BA4 at the next label (D_86807BC4), so the lifted copy lost its texture
+// callback, close and end commands and the Voltorb drew nothing. The whole script, from fragment56_data.data.s (the
+// decomp's `.word D_1000000` is the end command 0x01000000).
+u32 D_86807BA4[] = {
+    0x17000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x05000000, 0x22090000, 0x00000000,
+    0x08000000, PORT_N64_FUNC(0x86800298) /* Fragment56_AnimatedTextureCallback */, 0x00000000, 0x06000000,
+    0x01000000,
+};
+
 MinigamePlayerGlow D_86808598[1];   // func_87F0D48C
 F34F0Pool D_868085C0[1];            // func_87F03700 / func_87F03884
 F34F0Pool D_868085E8[1];            // func_87F034F0 / func_87F03884 / func_87F03B8C

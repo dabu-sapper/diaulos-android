@@ -3300,7 +3300,7 @@ extern s32 D_868074C4;
 extern s32 D_868074F0[];
 extern u8* D_86807A74[];
 extern u8 D_86807B70[];
-extern u8 D_86807BA4[];
+extern u32 D_86807BA4[]; // PORT: defined in fragment56_code.c (the whole geo layout)
 extern s32 D_86807BC4[][6];
 extern s32 D_86807C3C;
 extern s32 D_86807C40;
