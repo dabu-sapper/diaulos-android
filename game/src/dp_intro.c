@@ -128,6 +128,8 @@ extern s32 Sched_TryReceiveClientQueue(void *);
  * retail's compiler did. */
 #define ctx (&DW)
 
+unsigned char Port_ReplayRetraces(unsigned char retraces); // src/port/xcheck.c
+int Port_ReplayBehind(void);
 s32 func_800017F8(void) {
     s32 index;
     s32 retraceCount;
@@ -206,6 +208,18 @@ s32 func_800017F8(void) {
 
     if (func_80004F34(ctx) == 0x56545245) {
         retraceCount++;
+    }
+
+    // PORT: under PORT_RETRACES (screen_diff @rng) the frame takes as many retraces as ares's same frame did and ends
+    // no sooner than it did, so the console's lag frames and load time happen on the port too (src/port/xcheck.c)
+    {
+        s32 wanted = Port_ReplayRetraces(retraceCount);
+        while (retraceCount < wanted || Port_ReplayBehind()) {
+            if (func_80004F34(ctx) == 0x56545245) {
+                retraceCount++;
+            }
+        }
+        retraceCount = wanted;
     }
 
     return retraceCount;
@@ -359,9 +373,8 @@ s32 func_80001FE4(void) {
 
 s32 func_80001FF0(void) { extern s32 osTvType; return osTvType == 0 ? 0x32 : 0x3C; }
 
-unsigned char Port_ReplayRetraces(unsigned char retraces); // src/port/xcheck.c
 u8 func_80002014(void) {
-    return Port_ReplayRetraces(DW.retraces); // PORT: ares's recorded count under PORT_RETRACES (src/port/xcheck.c)
+    return DW.retraces;
 }
 
 void Display_ApplyPendingVideoMode(void) { Vi_SelectMode((s8)DW.applied.b[1], (s8)DW.applied.b[2]); }

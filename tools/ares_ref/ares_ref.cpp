@@ -287,14 +287,16 @@ const Caller kSeedCallers[] = { { 0x87E01424, 0x87E015C0, "func_87E01424" },   /
                                 { 0x86405CB4, 0x86405E08, "func_86405CB4" } }; // Rampage Rolling
 constexpr u32 kSeedStream0 = 4;
 
-// ARES_REF_RETRACES=<file>: the console's lag. func_80002014 returns how many retraces (VI frames) the last game frame
-// took (the byte at 0x800AB46B): 2 normally, 3 or more when a frame ran late. The game scales its animations and
-// timers by it (func_80008970), so a lag frame shifts what happens on which frame. The file gets one line per mini-game
-// fragment mapped ("G <id>") followed by one digit per func_80002014 call from then on; the port's PORT_RETRACES
-// returns the same numbers (src/port/xcheck.c Port_ReplayRetraces), so both sides run the same frames.
+// ARES_REF_RETRACES=<file>: the console's timing in mini-games, for the port to replay (its PORT_RETRACES,
+// src/port/xcheck.c). func_80002014 returns how many retraces (VI frames) the last game frame took (the byte at
+// 0x800AB46B): 2 normally, more when a frame ran late; the game scales its animations and timers by it
+// (func_80008970). Loading a mini-game also takes the console ~40 frames' time that the port does not need. Both shift
+// which game frame an input or a picture lands on. The file gets a line "G <id>" for each mini-game fragment mapped,
+// then one "<retraces>,<VI frames since the last call (since the mapping for the first)>" item per func_80002014 call.
 constexpr u32 kRetraces = 0x80002014;     // func_80002014: main code
 constexpr u32 kRetracesByte = 0x800AB46B; // what it returns (lbu)
 FILE* gRetraces = nullptr;
+u64 gRetracesLast = 0; // the VI frame of the last func_80002014 call (or of the mapping)
 
 // ---- sync points (script "sync <frame> <event>", tools/screen_diff sync:<event>) ----
 // The script's frames are route frames: they follow VI frames, except that at each sync point's frame they wait until
@@ -468,7 +470,10 @@ bool hook(u32 address) {
         if (id == kBattleId) place(vaddr, size);
         else if (gBase && vaddr < gBase + gBaseSize && gBase < vaddr + size) unplace(); // other code over the old place
         if (id >= 0x50 && id <= 0x5B) syncEvent("load"); // sync:load: a mini-game's fragment was mapped
-        if (gRetraces && id >= 0x50 && id <= 0x5B) fprintf(gRetraces, "\nG %u\n", id), fflush(gRetraces);
+        if (gRetraces && id >= 0x50 && id <= 0x5B) {
+            fprintf(gRetraces, "\nG %u\n", id), fflush(gRetraces);
+            gRetracesLast = gFrame;
+        }
         if (gForce && id >= 0x50 && id <= 0x5B) {
             restartEffects();
             if (gOut) fprintf(gOut, "G %u frame=%llu\n", id, (unsigned long long)gFrame), fflush(gOut);
@@ -507,8 +512,9 @@ bool hook(u32 address) {
         }
     }
     if (gRetraces && address == kRetraces) {
-        fputc('0' + (rd8(kRetracesByte) > 9 ? 9 : rd8(kRetracesByte)), gRetraces);
+        fprintf(gRetraces, "%u,%llu ", rd8(kRetracesByte), (unsigned long long)(gFrame - gRetracesLast));
         fflush(gRetraces); // (ares_ref is stopped at the route's end)
+        gRetracesLast = gFrame;
         return false;
     }
     if (gForce && address == kOsGetCount) {
