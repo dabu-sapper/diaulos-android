@@ -2584,7 +2584,6 @@ extern u8 D_8419A0A2;
 extern u8 D_8419A0A3;
 extern void* D_8419A0B0;
 extern u8 D_8419A0B8[];
-extern u8 D_8419C0C0;
 extern u16 D_8419D7A0;
 extern s16 D_8419D7A4[];
 extern s16 D_8419D7A6;
