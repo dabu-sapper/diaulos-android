@@ -6,7 +6,8 @@
 // again); Debug adds the battle debug aids (Files & help). Not carried over from Stadion yet: the save editor and the
 // Stadium save repair (Stadium 1's save layout), cheats, the language prompt and Stadion's enhancements. Controls
 // swaps the player cards for the key and controller bindings of each player (libultraship's ControlDeck mappings).
-// Renderer picks libultraship's window backend (Window.Backend.Id); it applies the next time the game starts.
+// Renderer picks libultraship's window backend (Window.Backend.Id); the window takes it only when it is created, so a
+// change shows a Restart button that starts the program again on the launcher (main.cpp RelaunchToLauncher).
 // Graphics swaps the player cards for the drawing settings (resolution scale, anti-aliasing, VSync, Smooth motion,
 // frame skipping when the graphics chip falls behind), with a preset for slow ones such as an Intel HD 520; they apply
 // at once and are kept in diaulos.cfg.json.
@@ -27,6 +28,7 @@
 #include <chrono>
 #include <libultraship/libultraship.h>
 #include <SDL3/SDL.h>
+#include <SDL3/SDL_vulkan.h>
 #include <imgui.h>
 #include <imgui_internal.h> // BringWindowToDisplayFront
 #include <libultraship/bridge/consolevariablebridge.h>
@@ -183,6 +185,30 @@ std::vector<int> Renderers() {
     }
 #endif
     return ids;
+}
+
+// Why a requested renderer did not start, for the launcher. Vulkan: an SDL built without Vulkan (vcpkg's sdl3 needs
+// its "vulkan" feature) cannot load any driver, which is told apart from a computer without a Vulkan driver.
+std::string RendererUnavailableReason(int id) {
+#ifdef ENABLE_VULKAN
+    if (id == Fast::FAST3D_SDL_VULKAN) {
+        if (!SDL_InitSubSystem(SDL_INIT_VIDEO)) {
+            return "Vulkan could not start on this computer.";
+        }
+        std::string reason;
+        if (SDL_Vulkan_LoadLibrary(nullptr)) {
+            SDL_Vulkan_UnloadLibrary();
+            reason = "Vulkan could not start: the Vulkan driver lists no graphics device.";
+        } else if (strstr(SDL_GetError(), "not configured") != nullptr) {
+            reason = "This build has no Vulkan support (SDL was built without it: rebuild with vcpkg's sdl3[vulkan]).";
+        } else {
+            reason = "Vulkan could not start: no Vulkan driver is installed.";
+        }
+        SDL_QuitSubSystem(SDL_INIT_VIDEO);
+        return reason;
+    }
+#endif
+    return std::string(RendererName(id)) + " could not start on this computer.";
 }
 
 int ActiveRenderer() {
@@ -951,6 +977,10 @@ class LauncherWindow : public Ship::GuiWindow {
           mQuit(quit), mRestart(restart), mGui(gui), mWindow(std::move(window)) {
         // requested before, but the game started with another one: that renderer could not start here
         mRendererFailed = state->renderer != ActiveRenderer() ? state->renderer : 0;
+        if (mRendererFailed != 0) {
+            mRendererFailedReason = RendererUnavailableReason(mRendererFailed);
+            fprintf(stderr, "[launcher] %s\n", mRendererFailedReason.c_str());
+        }
     }
 
     void Draw() override {
@@ -1313,6 +1343,7 @@ class LauncherWindow : public Ship::GuiWindow {
     static fs::path save_parent(const std::string& save) { return fs::u8path(save).parent_path(); }
 
     int mRendererFailed = 0; // the requested renderer, when the game started with another (it could not start)
+    std::string mRendererFailedReason; // why, for the renderer button's tooltip
     // design coordinates -> screen
     ImVec2 P(float x, float y) const {
         return ImVec2(std::round((mOrigin.x + x * mScale) * mPixelDensity) / mPixelDensity,
@@ -2303,22 +2334,33 @@ class LauncherWindow : public Ship::GuiWindow {
                 s.renderer = it == ids.end() || it + 1 == ids.end() ? ids.front() : *(it + 1);
                 mChanged = true;
             }
+            const bool failed = mRendererFailed != 0 && s.renderer == mRendererFailed;
             if (ImGui::IsItemHovered()) {
-                std::string tip = "The graphics API the game draws with. A change applies the next time the game starts.";
-                if (mRendererFailed != 0 && s.renderer == mRendererFailed) {
-                    tip = std::string(RendererName(mRendererFailed)) + " could not start on this computer (no driver for "
-                          "it): the game uses " + RendererName(active) + ".";
+                std::string tip = "The graphics API the game draws with. A change applies when the game restarts.";
+                if (failed) {
+                    tip = mRendererFailedReason + "\nThe game uses " + RendererName(active) + ".";
                 } else if (pending) {
                     tip += std::string("\nNow: ") + RendererName(active) + ".";
                 }
                 ImGui::SetTooltip("%s", tip.c_str());
             }
-            if (pending) {
+            if (failed) {
+                Text(x + 716, y + 43, std::string(RendererName(s.renderer)) + " unavailable", gFonts.small, Theme::dim);
+                const std::string status = std::string("Active: ") + RendererName(active);
+                Text(x + 716, y + 63, status.c_str(), gFonts.small, Theme::dim);
+            } else if (pending) {
+#ifdef __ANDROID__
                 const std::string status = std::string("Active: ") + RendererName(active);
                 Text(x + 716, y + 43, status.c_str(), gFonts.small, Theme::dim);
-                if (mRendererFailed == s.renderer) {
-                    Text(x + 716, y + 63, "Selected unavailable", gFonts.small, Theme::dim);
+#else
+                // the window picks its renderer only when it is created: Restart starts the launcher again with it
+                if (ColorButton("Restart", x + 716, y + 46, 128, 24, Theme::green, 0x37B24D)) {
+                    *mRestart = true;
                 }
+                if (ImGui::IsItemHovered()) {
+                    ImGui::SetTooltip("Restarts Diaulos with %s (your settings are kept).", RendererName(s.renderer));
+                }
+#endif
             }
         }
 

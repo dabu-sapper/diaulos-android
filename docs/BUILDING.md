@@ -40,6 +40,13 @@ powershell -ExecutionPolicy Bypass -File tools\windows\build-diaulos-windows.ps1
 safe to rerun: vcpkg skips installed packages and CMake reuses `build-win-llvm`. The result is a self-contained
 `diaulos.exe` that needs only system DLLs.
 
+### Vulkan
+
+The Vulkan renderer (the launcher's Renderer button) needs glslang at build time and an SDL3 built with Vulkan
+support. The script installs `sdl3[vulkan]`: vcpkg's plain `sdl3` leaves Vulkan out, and that build then reports
+Vulkan as unavailable on every computer. Builds made before this change pick it up when the script is rerun (vcpkg
+rebuilds SDL3 with the feature). Nothing links against a Vulkan loader: `vulkan-1.dll` comes with the graphics driver.
+
 ### Why the script uses its own dependency folder and triplet overlay
 
 vcpkg's community `x64-mingw-static` triplet builds packages with the first `x86_64-w64-mingw32-gcc` it finds on
