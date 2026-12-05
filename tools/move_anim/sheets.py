@@ -32,6 +32,13 @@ def main():
         if not m:
             continue
         moves.setdefault(m.group(1), []).append((int(m.group(2)), e))
+    # a move played again in a later battle (after a crash cut its first one short): keep the run with the most pictures
+    for name, shots in moves.items():
+        runs = {}
+        for f, e in shots:
+            runs.setdefault(e["run"], []).append((f, e))
+        if len(runs) > 1:
+            moves[name] = max(runs.values(), key=lambda r: (sum(1 for _, e in r if e.get("picture")), r[0][1]["run"]))
 
     lines = ["# Move animations: port vs ares", "",
              "Score = mean RGB difference 0-255 after a slight blur (0 = identical). With the arena matching ares, most "
@@ -45,10 +52,25 @@ def main():
                 line = "- %s: %s" % (run, l.strip())
                 if "sync points reached" in l and line not in lines:
                     lines.append(line)
+        # a crash or a hang (run.py stops a hung port) ends that side's run: the moves after it have no pictures there
+        for side in ("port", "ares"):
+            plog = os.path.join(out, run, side + ".log")
+            if os.path.exists(plog):
+                crash = next((l.strip() for l in open(plog, errors="replace") if l.startswith(("*** crash", "*** hang"))), None)
+                if crash:
+                    lines.append("- %s: %s %s (%s)" % (run, side, "hung" if crash.startswith("*** hang") else "crashed",
+                                                       crash.lstrip("* ")))
     lines.append("")
 
     for name in sorted(moves):
-        shots = sorted(moves[name], key=lambda s: s[0])
+        allshots = sorted(moves[name], key=lambda s: s[0])
+        missing = [(f, e.get("missing", "?")) for f, e in allshots if not e.get("picture")]
+        shots = [s for s in allshots if s[1].get("picture")]
+        if not shots:
+            sides = sorted({m for _, m in missing})
+            lines += ["## %s" % name, "", "No pictures on the %s side: the move did not play there (see the run lines "
+                      "at the top)." % " and ".join(sides), ""]
+            continue
         picked = [s for s in shots if s[0] % every == 0]
         cols = 2
         rows = (len(picked) + cols - 1) // cols
@@ -68,6 +90,10 @@ def main():
                      (name, worst[0], worst[1]["score"], "; ".join(worst[1]["hints"][:3])))
         lines.append("")
         lines.append("Scores by frame: " + " ".join("%d:%.0f" % (f, e["score"]) for f, e in shots))
+        if missing:
+            lines.append("")
+            lines.append("No %s picture from frame %d on (%d pictures): that side stopped during the move." %
+                         ("/".join(sorted({m for _, m in missing})), missing[0][0], len(missing)))
         lines.append("")
     open(os.path.join(dest, "summary.md"), "w").write("\n".join(lines))
     print("%d moves -> %s" % (len(moves), dest))
