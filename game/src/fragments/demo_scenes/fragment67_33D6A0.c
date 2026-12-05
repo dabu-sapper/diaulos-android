@@ -688,8 +688,12 @@ void func_8290263C(void) {
     } while (var_s0 != 0x10);
 }
 
+// PORT: the opening was cut short with A, B or START (func_82902694); see func_82902714
+static s32 sIntroSkipped = 0;
+
 extern void func_82901BA8(void);
 void func_82902694(void) {
+    sIntroSkipped = 0; // PORT
     if (D_829188EC != 0) {
         do {
             func_80064D28();
@@ -697,24 +701,33 @@ void func_82902694(void) {
             func_82902634();
             if ((D_80087200->buttonsPressed & 0xD000) != 0) {
                 D_829188EC = 0;
+                sIntroSkipped = 1; // PORT
             }
             func_82901BA8();
         } while (D_829188EC != 0);
     }
 }
 
+// PORT: enhancement. The closing fade took 10 frames and then faded the music out, which cut Ho-Oh's cry about 60
+// frames before its end (port and ares alike: tools/audio_diff on intro.route, the cry's loud part runs ~110 frames and
+// was cut after ~50). On the N64 the shot's lag frames make the cut less noticeable. When the opening ran to its end, the
+// fade is drawn out over the rest of the cry; skipping it with a button keeps the original 10 frames.
+#define INTRO_FADE_FRAMES 0xA
+#define INTRO_FADE_FRAMES_FULL_CRY 44 // game frames (2 retraces each here): ~88 retraces, the cry's rest
+
 void func_82902714(void) {
     s32 var_s0;
+    s32 frames = sIntroSkipped ? INTRO_FADE_FRAMES : INTRO_FADE_FRAMES_FULL_CRY; // PORT
 
     StageContext_SetClearColor(1);
-    StageFade_StartFromTransparent(0xA);
+    StageFade_StartFromTransparent(frames);
     var_s0 = 0;
     do {
         func_8290260C();
         func_82902634();
         func_82901BA8();
         var_s0 += 1;
-    } while (var_s0 != 0xA);
+    } while (var_s0 != frames);
     func_80025CBC(1);
 }
 
