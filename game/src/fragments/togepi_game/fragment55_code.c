@@ -1537,7 +1537,7 @@ extern void func_867036B4(s32);
 extern s16 func_86703D98(s8, s8);
 
 #define FABS(x) ((x) < 0.0f ? -(x) : (x))
-#define FRAME(m) (PI((m), 0x48) >> 16)
+#define FRAME(m) (PI((Row86706A30 *)(m), 0x48) >> 16) // PORT: m is a display object (func_867043AC's arg1 is &D_86710C20[idx]); raw +0x48 of the host struct is the scale
 
 #define row (&D_86710C20[idx])
 #define st ((u8 *)&D_86728408[idx])
@@ -3063,7 +3063,7 @@ void func_86708B18(void)
       }
     }
     else
-      if ((D_86728408[i].unk2C == 2) && (((*((s32 *) ((((u8 *) D_867111C0) + (i * 0x168)) + 0x48))) >> 16) == 2))
+      if ((D_86728408[i].unk2C == 2) && ((PI(&D_867111C0[i], 0x48) >> 16) == 2) /* PORT: was a raw N64 stride/offset into the host objects */)
     {
       func_80027A28(0x9F01, i);
     }
