@@ -7,3 +7,8 @@
 # Scripts run by Unix shells
 *.sh text eol=lf
 gradlew text eol=lf
+
+# Generated from the decomp link map by tools/lift/regen_all.sh (and the Lift tables workflow): collapsed in diffs.
+# After a merge, regenerate them instead of picking a side of a conflict.
+src/port/generated/** linguist-generated=true
+tools/lift/decomp_map/*.map linguist-generated=true

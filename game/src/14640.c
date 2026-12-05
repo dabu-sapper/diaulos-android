@@ -1364,7 +1364,11 @@ void func_80015AB8(void *heap, s32 heapSize) {
     if (heap == NULL) {
         gAudioContext.audioHeapSize = D_800A42A4.heapSize * PORT_AUDIO_HEAP_SCALE + PORT_AUDIO_INIT_POOL_EXTRA;
         if (sHostHeap == NULL) {
+#ifdef _WIN32 // PORT: MinGW/UCRT has no aligned_alloc
+            sHostHeap = _aligned_malloc(ALIGN16(gAudioContext.audioHeapSize), 16);
+#else
             sHostHeap = aligned_alloc(16, ALIGN16(gAudioContext.audioHeapSize));
+#endif
         }
         gAudioContext.audioHeap = sHostHeap;
     } else {

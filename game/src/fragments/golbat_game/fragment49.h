@@ -132,6 +132,7 @@ typedef struct GolbatEvent {
     /* 0x2 */ u8 kind;
     /* 0x3 */ u8 pad;
 } GolbatEvent;
+extern GolbatEvent *D_8610A7A0[]; /* PORT: the spawn scripts of the table at 0x8610A7A0 (pointers, host-sized) */
 
 typedef struct Golbat49Game {
     /* 0x0000 */ MinigameSession *session;

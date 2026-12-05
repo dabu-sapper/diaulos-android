@@ -711,6 +711,11 @@ typedef struct unk_D_8419C0C0 {
     /* 0x01 */ char name[0x79];
 } unk_D_8419C0C0; // size = 0x7A
 
+// PORT: the 48 battle name slots (they end at D_8419D7A0). Declared unsized so the compiler takes no object size
+// from it: as `extern u8` a fortified build (gcc's default _FORTIFY_SOURCE) aborted the sprintf into a slot name.
+// It is a lifted alias inside D_8419A0B8, so no size (a sized array would also let clang assume 16-byte alignment).
+extern unk_D_8419C0C0 D_8419C0C0[];
+
 typedef struct unk_func_84140474 {
     /* 0x00 */ s16 unk_00[5];
     /* 0x0A */ s16 x;
