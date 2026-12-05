@@ -291,12 +291,14 @@ constexpr u32 kSeedStream0 = 4;
 // src/port/xcheck.c). func_80002014 returns how many retraces (VI frames) the last game frame took (the byte at
 // 0x800AB46B): 2 normally, more when a frame ran late; the game scales its animations and timers by it
 // (func_80008970). Loading a mini-game also takes the console ~40 frames' time that the port does not need. Both shift
-// which game frame an input or a picture lands on. The file gets a line "G <id>" for each mini-game fragment mapped,
-// then one "<retraces>,<VI frames since the last call (since the mapping for the first)>" item per func_80002014 call.
+// which game frame an input or a picture lands on. The file gets a line "G <id>" for each mini-game fragment mapped
+// (and for the battle engine, fragment79: the console lags in heavy move animations too), then one
+// "<retraces>,<route frames since the last call (since the mapping for the first)>" item per func_80002014 call. Route
+// frames, as the port counts them: frames spent waiting at a sync point (sync:cmd in battles) do not count.
 constexpr u32 kRetraces = 0x80002014;     // func_80002014: main code
 constexpr u32 kRetracesByte = 0x800AB46B; // what it returns (lbu)
 FILE* gRetraces = nullptr;
-u64 gRetracesLast = 0; // the VI frame of the last func_80002014 call (or of the mapping)
+u64 gRetracesLast = 0; // the route frame of the last func_80002014 call (or of the mapping)
 
 // ---- sync points (script "sync <frame> <event>", tools/screen_diff sync:<event>) ----
 // The script's frames are route frames: they follow VI frames, except that at each sync point's frame they wait until
@@ -476,9 +478,9 @@ bool hook(u32 address) {
         if (id == kBattleId) place(vaddr, size);
         else if (gBase && vaddr < gBase + gBaseSize && gBase < vaddr + size) unplace(); // other code over the old place
         if (id >= 0x50 && id <= 0x5B) syncEvent("load"); // sync:load: a mini-game's fragment was mapped
-        if (gRetraces && id >= 0x50 && id <= 0x5B) {
+        if (gRetraces && ((id >= 0x50 && id <= 0x5B) || id == kBattleId)) {
             fprintf(gRetraces, "\nG %u\n", id), fflush(gRetraces);
-            gRetracesLast = gFrame;
+            gRetracesLast = gFrame - gSyncLag;
         }
         if (gForce && id >= 0x50 && id <= 0x5B) {
             restartEffects();
@@ -518,9 +520,9 @@ bool hook(u32 address) {
         }
     }
     if (gRetraces && address == kRetraces) {
-        fprintf(gRetraces, "%u,%llu ", rd8(kRetracesByte), (unsigned long long)(gFrame - gRetracesLast));
+        fprintf(gRetraces, "%u,%llu ", rd8(kRetracesByte), (unsigned long long)(gFrame - gSyncLag - gRetracesLast));
         fflush(gRetraces); // (ares_ref is stopped at the route's end)
-        gRetracesLast = gFrame;
+        gRetracesLast = gFrame - gSyncLag;
         return false;
     }
     if (gForce && address == kOsGetCount) {

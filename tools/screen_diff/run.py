@@ -47,8 +47,8 @@ and header lines:
                        Battle_InitState's osGetCount seed; guRandom and the LCG func_8003570C restart at each battle
                        and each move's presentation); without it battles differ, since both games time their random
                        numbers with the CPU counter. The seeds drawn go to <out>/port_rng.txt and <out>/ares_rng.txt
-                       (run.py compares them). Mini-games: ares runs first and records the console's timing
-                       after each mini-game's fragment is mapped (<out>/ares_retraces.txt: how many retraces each game
+                       (run.py compares them). Mini-games and battles: ares runs first and records the console's
+                       timing after each mini-game's fragment (or the battle engine's) is mapped (<out>/ares_retraces.txt: how many retraces each game
                        frame took, and when it ended); the port's frames then take as long (PORT_RETRACES /
                        ARES_REF_RETRACES), so lag frames and the ~40 frames ares spends loading happen on both sides and
                        presses and pictures land on the same game frames. Put a sync:load on the press that starts the
