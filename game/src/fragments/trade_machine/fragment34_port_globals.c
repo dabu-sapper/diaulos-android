@@ -15,3 +15,19 @@ GfxImage *D_8852304C;
 u8 D_88523050[2 * 0x50];
 u8 D_88523100[2 * 0x24];
 unk_D_88523148 D_88523148;
+
+// PORT: the two Game Pak sides' blocks of the trade machine, 0xA960 bytes each, side 1's at D_8850D6D8 + 0xA960. The
+// code reaches both through offsets from D_8850D6D8 (side * 0xA960 + field); the map splits the blocks into several
+// symbols (D_8850E361 at 0xC89, D_88518038 = side 1's first byte, D_88518040, D_88518CC1), which the lifter gave
+// separate storage, so side 1 read and wrote past D_8850D6D8's 0xC88 bytes into whatever the host linker put next
+// (the trade's 2P banner came out in 1P's colour). One block at the N64 layout (bytes only); the others alias it.
+__attribute__((aligned(16))) u8 D_8850D6D8[2 * 0xA960];
+// The names the map gives to places inside the block (fields of the two sides) are offsets into it.
+#define F34_BLOCK_NAME(name, off) ".globl " #name "\n.set " #name ", D_8850D6D8 + " #off "\n"
+__asm__(F34_BLOCK_NAME(D_8850D6D9, 0x1)       // side 0's byte at 0x1
+        F34_BLOCK_NAME(D_8850D6E0, 0x8)       // side 0's CopyRecord88500020
+        F34_BLOCK_NAME(D_8850E361, 0xC89)     // side 0's byte at 0xC89
+        F34_BLOCK_NAME(D_8850E368, 0xC90)     // side 0's rows
+        F34_BLOCK_NAME(D_88518038, 0xA960)    // side 1's block
+        F34_BLOCK_NAME(D_88518040, 0xA968)    // side 1's CopyRecord88500020
+        F34_BLOCK_NAME(D_88518CC1, 0xB5E9));  // side 1's byte at 0xC89
