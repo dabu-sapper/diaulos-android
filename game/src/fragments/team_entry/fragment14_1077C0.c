@@ -480,7 +480,7 @@ s32 func_8131058C(Fragment14SlotDialog *arg0) {
     // D_800CE060 holds four 0x28-byte ControllerState records; +0x8 is buttonsPressed and
     // +0xC is buttonsRepeat.
     //@include/controller.h
-    entry = ((u8 *)D_800CE060) + arg0->unk_39 * 0x28;
+    entry = (u8 *)&D_800CE060[arg0->unk_39] /* PORT: typed (0x28 stride on the N64, 0x30 on the host) */;
     arg0->unk_30 = 16.0f;
     if (arg0->unk_A8 == 0) {
         func_800226C0(5);

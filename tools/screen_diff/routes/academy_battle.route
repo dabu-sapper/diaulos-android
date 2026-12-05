@@ -1,0 +1,24 @@
+# Title -> main menu -> White City -> Earl's Pokémon Academy -> Classroom: the Trainer Class Skill Test (VS).
+@rng 1234
+2050
+50 START
+350
+50 A
+300
+A 400 shot:white_city
+RIGHT 60 shot:academy_cursor
+A 600 shot:academy_enter
+600 shot:academy_later
+A 300 shot:classroom
+RIGHT 60 shot:test_cursor
+RIGHT 60 shot:vs_cursor
+A 600 shot:vs_enter
+A 600 shot:vs_a1
+A 600 shot:vs_a2
+A 600 shot:vs_a3
+A 900 shot:vs_a4
+1800 shot:team_select
+B 60 CL 60 CU 400 shot:picked
+A 400 shot:picked_a
+A 900 shot:battle_start
+1800 shot:command_menu

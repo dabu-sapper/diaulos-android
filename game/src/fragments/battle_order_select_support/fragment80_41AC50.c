@@ -78,17 +78,7 @@ s32 MoveEffect_UsesDamageSimulation_fragment80(u8 effect) {
     }
 }
 
-typedef struct unk_func_842016BC {
-    u8 move_id, effect, power, type, accuracy;
-    u8 level;
-    u8 unk06[6];
-    s32 damage, score;
-} unk_func_842016BC;
-typedef struct Fragment80DamageContext {
-    unk_func_842016BC move;
-    F80BattleParameters *parameters;
-    u8 *attacker, *defender;
-} Fragment80DamageContext;
+// Fragment80DamageContext (and the move record it starts with) are in fragment80.h.
 typedef char Fragment80DamageContextSize[sizeof(Fragment80DamageContext)==32 ? 1 : PORT_N64_LAYOUT_CHECK];
 extern void func_842016BC(u8, unk_func_842016BC *);
 

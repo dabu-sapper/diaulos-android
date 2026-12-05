@@ -1,0 +1,12 @@
+# Title -> main menu -> White City -> Stadium (the cursor starts on it) -> the cup list and the first cup's entry.
+2050
+50 START
+350
+50 A
+300
+A 400 shot:white_city
+A 600 shot:stadium_enter
+600 shot:stadium_wait
+A 400 shot:stadium_a1
+A 400 shot:stadium_a2
+A 400 shot:stadium_a3

@@ -58,7 +58,7 @@ typedef struct { u8 pad[0x40]; s32 unk40; } Unk82C03F40;
 /* Function prototypes */
 void ParticleGfx_SetPrimColor_fragment83(u8 r, u8 g, u8 b, u8 a);
 void func_82C00078(u8 *arg0, u8 arg1);
-void func_82C0012C(s32 arg0);
+void func_82C0012C(u8 *arg0);
 void func_82C002B8(u8 *arg0);
 void func_82C002EC(s16 arg0, s16 arg1, u16 arg2, u16 arg3);
 void func_82C003B4(void);
@@ -83,7 +83,8 @@ void func_82C0423C(void);
 void func_82C04350(void);
 void func_82C0458C(void);
 void func_82C04778(void);
-s32 fragment83_main(void *arg0, s32 arg1);
+s32 fragment83_main(uintptr_t arg0, uintptr_t arg1);
+extern void *D_82C04C50; // PORT: C-owned pointer (was an s32 alias at D_82C04C38 + 0x18)
 
 
 void func_82C000B0(u16 arg0, u16 arg1, u16 arg2, u16 arg3);
@@ -101,26 +102,26 @@ void func_82C01FE4(void);
 void func_82C02078(void);
 void func_82C02440(void);
 s32 func_82C02664(u8 *arg0, u8 arg1);
-s32 func_82C026D4(s32 arg0);
+s32 func_82C026D4(u8 *arg0);
 void func_82C02A44(void);
 void func_82C0329C(void);
 void func_82C033E4(void);
 void func_82C03450(void);
 s32 func_82C0359C(s32 *arg0, s32 arg1, u8 *arg2);
-s32 func_82C03674(s32 arg0, s32 arg1, void *arg2);
-s32 func_82C036E4(s32 arg0, s32 arg1, void *arg2);
-s32 func_82C0383C(s32 arg0, s32 arg1, void *arg2);
-s32 func_82C03904(s32 arg0, s32 arg1, void *arg2);
-s32 func_82C03974(s32 arg0, s32 arg1, void *arg2);
-s32 func_82C03CA8(s32 arg0, s32 arg1, void *arg2);
-s32 func_82C03D50(s32 arg0, s32 arg1, s32 arg2);
-s32 func_82C03DC0(s32 arg0, s32 arg1, void *arg2);
-s32 func_82C03EE0(s8 *arg0, s32 arg1, s32 arg2);
-s32 func_82C03F40(s32 arg0, s32 arg1, void *arg2);
-s32 func_82C03FB4(s32 arg0, s32 arg1, void *arg2);
-s32 func_82C0405C(s32 arg0, s32 arg1, void *arg2);
-s32 func_82C0412C(s32 arg0, s32 arg1, void *arg2);
-s32 func_82C041CC(s32 arg0, s32 arg1, s32 arg2);
-s32 func_82C047C4(s32 arg0, s32 arg1);
+s32 func_82C03674(u8 *arg0, s32 arg1, u8 *arg2);
+s32 func_82C036E4(u8 *arg0, s32 arg1, u8 *arg2);
+s32 func_82C0383C(u8 *arg0, s32 arg1, u8 *arg2);
+s32 func_82C03904(u8 *arg0, s32 arg1, u8 *arg2);
+s32 func_82C03974(u8 *arg0, s32 arg1, u8 *arg2);
+s32 func_82C03CA8(u8 *arg0, s32 arg1, u8 *arg2);
+s32 func_82C03D50(u8 *arg0, s32 arg1, u8 *arg2);
+s32 func_82C03DC0(u8 *arg0, s32 arg1, u8 *arg2);
+s32 func_82C03EE0(s8 *arg0, s32 arg1, u8 *arg2);
+s32 func_82C03F40(u8 *arg0, s32 arg1, u8 *arg2);
+s32 func_82C03FB4(u8 *arg0, s32 arg1, u8 *arg2);
+s32 func_82C0405C(u8 *arg0, s32 arg1, u8 *arg2);
+s32 func_82C0412C(u8 *arg0, s32 arg1, u8 *arg2);
+s32 func_82C041CC(u8 *arg0, s32 arg1, u8 *arg2);
+s32 func_82C047C4(s32 arg0, uintptr_t arg1);
 
 #endif // _FRAGMENT83_H_

@@ -31,26 +31,26 @@ s32 func_82303D84(u32 arg0) {
 
 extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
-void func_82303E14(u8 *arg0) {
+void func_82303E14(Rec_823053A8 *arg0) {
     s32 pad; // FAKE
     f32 ratio;
     f32 cos_ratio;
 
-    switch (*(u16 *)(arg0 + 0x2D4)) {
+    switch (arg0->state) {
     case 1: {
         s32 max = D_82305C10;
-        *(s16 *)(arg0 + 0x2D6) += 1;
-        if (*(s16 *)(arg0 + 0x2D6) < max) {
-            ratio = (f32)*(s16 *)(arg0 + 0x2D6) / (f32)max;
+        arg0->timer += 1;
+        if (arg0->timer < max) {
+            ratio = (f32)arg0->timer / (f32)max;
             cos_ratio = D_8160BD18(ratio);
-            *(s16 *)(arg0 + 0x2DE) = (s16)(s32)(((f32)*(s16 *)(arg0 + 0x2E6) - (f32)*(s16 *)(arg0 + 0x2E6) * cos_ratio) + (D_8160BD18(ratio) * (f32)*(s16 *)(arg0 + 0x2E6) < (f32)*(s16 *)(arg0 + 0x2E6) ? 0.5f : -0.5f));
+            arg0->offset.x = (s16)(s32)(((f32)arg0->slideFrom.x - (f32)arg0->slideFrom.x * cos_ratio) + (D_8160BD18(ratio) * (f32)arg0->slideFrom.x < (f32)arg0->slideFrom.x ? 0.5f : -0.5f));
             cos_ratio = D_8160BD1C(ratio);
-            *(s16 *)(arg0 + 0x2E0) = (s16)(s32)(((f32)*(s16 *)(arg0 + 0x2E8) - (f32)*(s16 *)(arg0 + 0x2E8) * cos_ratio) + (D_8160BD1C(ratio) * (f32)*(s16 *)(arg0 + 0x2E8) < (f32)*(s16 *)(arg0 + 0x2E8) ? 0.5f : -0.5f));
+            arg0->offset.y = (s16)(s32)(((f32)arg0->slideFrom.y - (f32)arg0->slideFrom.y * cos_ratio) + (D_8160BD1C(ratio) * (f32)arg0->slideFrom.y < (f32)arg0->slideFrom.y ? 0.5f : -0.5f));
         } else {
-            *(s16 *)(arg0 + 0x2D4) = 2;
-            *(s16 *)(arg0 + 0x2DE) = 0;
-            *(s16 *)(arg0 + 0x2E0) = 0;
-            if (*(s16 *)(arg0 + 0x2DC) != 0) {
+            arg0->state = 2;
+            arg0->offset.x = 0;
+            arg0->offset.y = 0;
+            if (arg0->index != 0) {
                 func_800226C0(0xB0);
             }
         }
@@ -58,33 +58,33 @@ void func_82303E14(u8 *arg0) {
     }
     case 3: {
         s32 max = D_82305C14;
-        *(s16 *)(arg0 + 0x2D6) += 1;
-        if (*(s16 *)(arg0 + 0x2D6) < max) {
-            ratio = (f32)*(s16 *)(arg0 + 0x2D6) / (f32)max;
+        arg0->timer += 1;
+        if (arg0->timer < max) {
+            ratio = (f32)arg0->timer / (f32)max;
             cos_ratio = D_8160BD18(ratio);
-            *(s16 *)(arg0 + 0x2DE) = (s16)(s32)((f32)*(s16 *)(arg0 + 0x2E6) * cos_ratio + (0.0f < (f32)*(s16 *)(arg0 + 0x2E6) * D_8160BD18(ratio) ? 0.5f : -0.5f));
+            arg0->offset.x = (s16)(s32)((f32)arg0->slideFrom.x * cos_ratio + (0.0f < (f32)arg0->slideFrom.x * D_8160BD18(ratio) ? 0.5f : -0.5f));
             cos_ratio = D_8160BD1C(ratio);
-            *(s16 *)(arg0 + 0x2E0) = (s16)(s32)((f32)*(s16 *)(arg0 + 0x2E8) * cos_ratio + (0.0f < (f32)*(s16 *)(arg0 + 0x2E8) * D_8160BD1C(ratio) ? 0.5f : -0.5f));
+            arg0->offset.y = (s16)(s32)((f32)arg0->slideFrom.y * cos_ratio + (0.0f < (f32)arg0->slideFrom.y * D_8160BD1C(ratio) ? 0.5f : -0.5f));
         } else {
-            *(s16 *)(arg0 + 0x2D4) = 0;
-            *(s16 *)(arg0 + 0x2DE) = 0;
-            *(s16 *)(arg0 + 0x2E0) = 0;
+            arg0->state = 0;
+            arg0->offset.x = 0;
+            arg0->offset.y = 0;
         }
         break;
     }
     case 4: {
         s32 max = D_82305C18;
-        *(s16 *)(arg0 + 0x2D6) += 1;
-        if (*(s16 *)(arg0 + 0x2D6) < max) {
-            ratio = (f32)*(s16 *)(arg0 + 0x2D6) / (f32)max;
+        arg0->timer += 1;
+        if (arg0->timer < max) {
+            ratio = (f32)arg0->timer / (f32)max;
             cos_ratio = D_8160BD18(ratio);
-            *(s16 *)(arg0 + 0x2DE) = (s16)(s32)((f32)*(s16 *)(arg0 + 0x2EA) * cos_ratio + (0.0f < (f32)*(s16 *)(arg0 + 0x2EA) * D_8160BD18(ratio) ? 0.5f : -0.5f));
+            arg0->offset.x = (s16)(s32)((f32)arg0->slideTo.x * cos_ratio + (0.0f < (f32)arg0->slideTo.x * D_8160BD18(ratio) ? 0.5f : -0.5f));
             cos_ratio = D_8160BD1C(ratio);
-            *(s16 *)(arg0 + 0x2E0) = (s16)(s32)((f32)*(s16 *)(arg0 + 0x2EC) * cos_ratio + (0.0f < (f32)*(s16 *)(arg0 + 0x2EC) * D_8160BD1C(ratio) ? 0.5f : -0.5f));
+            arg0->offset.y = (s16)(s32)((f32)arg0->slideTo.y * cos_ratio + (0.0f < (f32)arg0->slideTo.y * D_8160BD1C(ratio) ? 0.5f : -0.5f));
         } else {
-            *(s16 *)(arg0 + 0x2D4) = 0;
-            *(s16 *)(arg0 + 0x2DE) = *(s16 *)(arg0 + 0x2EA);
-            *(s16 *)(arg0 + 0x2E0) = *(s16 *)(arg0 + 0x2EC);
+            arg0->state = 0;
+            arg0->offset.x = arg0->slideTo.x;
+            arg0->offset.y = arg0->slideTo.y;
         }
         break;
     }
@@ -102,36 +102,34 @@ extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); //
 s32 func_82304260(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     u8 padding[0xC]; /* FAKE: only claims stack so the frame is 0x50; without it the frame is 0x48 and the score is 27 */
     s32 index;
-    u8 *record;
+    Rec_823053A8 *record;
     Vec2s result;
     f32 scale;
     Vec2s *result_dst = &D_82306AF4;
 
-    index = ((s32)arg1->unk_000.unk_14);
+    index = (s32)(intptr_t)arg1->unk_000.unk_14;
     switch (arg0) {
     case 0:
-        /* Per-instance flag array: one s16 flag per 0x2F0-byte slot. */
-        *(s16 *)((u8 *)D_82306DDA + index * 0x2F0) = 0;
+        gCupSelectBanners.banners[index].rotZ = 0;
         break;
     case 2:
-        /* Records start 8 bytes past D_82306AF8's header fields. */
-        record = D_82306AF8 + index * 0x2F0 + 8;
+        record = &gCupSelectBanners.banners[index];
         func_82303E14(record);
-        if (*(s16 *)(record + 0x2D4) != 0) {
+        if (record->state != 0) {
             /* Index-dependent alpha written to arg1->materialAlpha (+0x1D). */
-            if (index < *(s16 *)D_82306AF8) {
+            if (index < gCupSelectBanners.count) {
                 arg1->materialAlpha = 0xFF;
             } else {
                 arg1->materialAlpha = 0x80;
             }
             /* func_82303D60 sums two Vec2s near the end of the record. */
-            func_82303D60(&result, (Vec2s *)(record + 0x2DE), (Vec2s *)(record + 0x2E2));
+            func_82303D60(&result, &record->offset, &record->pos);
             /* Screen position: 320/240 is the screen centre, -579 the fixed depth. */
             Vec3f_SetComponentsDuplicate( (void *)&arg1->unk_024,
                                          (f32)result.x - 320.0f,
                                          240.0f - (f32)result.y,
                                          -579.0f);
-            arg1->unk_01E.z = *(s16 *)(record + 0x2DA);
+            arg1->unk_01E.z = record->rotZ;
             if (func_82301428() != index) {
                 scale = 1.0f;
             } else {
@@ -153,39 +151,35 @@ extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); //
 // fragment19_124E40.c:30; Vec3f_SetComponentsDuplicate returns its first argument.
 
 
-s32 func_823043D8(s32 arg0, void *arg1) {
-    // 0x2F0-byte records addressed from D_82306AF8.
-    typedef struct { u8 bytes[0x2F0]; } Record;
-    s32 result; // FAKE: never referenced; its slot moves position to 0x34 and makes the frame 0x48. Without it the differ scores 39 (frame 0x40).
-    s32 selected_index = *(s32 *)((u8 *)arg1 + 0x14);
+s32 func_823043D8(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
+    s32 selected_index = (s32)(intptr_t)arg1->unk_000.unk_14;
     s32 current_index;
-    Record *entry;
+    Rec_823053A8 *entry;
     Vec2s position;
     f32 scale;
-    u8 *base = D_82306AF8;
     u16 *counter = &D_82306AEC;
 
-    entry = (Record *)(base + 8 + selected_index * sizeof(Record));
+    entry = &gCupSelectBanners.banners[selected_index];
     if ((arg0 != 0) && (arg0 == 2)) {
         if (selected_index == 0) {
             (*counter) += 1;
         }
-        if (*(s16 *)((u8 *)entry + 0x2D4) != 0) {
-            if (selected_index < *(s16 *)base) {
-                *(u8 *)((u8 *)arg1 + 0x1D) = 0xFF;
+        if (entry->state != 0) {
+            if (selected_index < gCupSelectBanners.count) {
+                arg1->materialAlpha = 0xFF;
             } else {
-                *(u8 *)((u8 *)arg1 + 0x1D) = 0x80;
+                arg1->materialAlpha = 0x80;
             }
-            func_82303D60(&position, (Vec2s *)((u8 *)entry + 0x2DE), (Vec2s *)((u8 *)entry + 0x2E2));
-            Vec3f_SetComponentsDuplicate((void *)((u8 *)arg1 + 0x24), (f32)position.x - 320.0f, 240.0f - (f32)position.y, -579.0f);
-            *(s16 *)((u8 *)arg1 + 0x22) = *(s16 *)((u8 *)entry + 0x2DA);
+            func_82303D60(&position, &entry->offset, &entry->pos);
+            Vec3f_SetComponentsDuplicate((void *)&arg1->unk_024, (f32)position.x - 320.0f, 240.0f - (f32)position.y, -579.0f);
+            arg1->unk_01E.z = entry->rotZ;
             current_index = func_82301428();
             if (current_index != selected_index) {
                 scale = 1.0f;
             } else {
                 scale = 1.05f;
             }
-            Vec3f_SetComponentsDuplicate((u8 *)arg1 + 0x30, scale, scale, scale);
+            Vec3f_SetComponentsDuplicate((void *)&arg1->unk_030, scale, scale, scale);
         }
     }
     return 0;
@@ -195,7 +189,6 @@ s32 func_823043D8(s32 arg0, void *arg1) {
 extern Vec3f *Vec3f_SetComponentsDuplicate(Vec3f *arg0, f32 x, f32 y, f32 z); // PORT: as defined in src/36300.c
 extern Vec2s D_82306AF0;
 extern Vec2s D_82306AF4;
-extern u8 D_82306DD4[];
 extern void func_82303D60(Vec2s *arg0, Vec2s *arg1, Vec2s *arg2);
 s32 func_82304520(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     u8 padding[0x14];
@@ -203,7 +196,7 @@ s32 func_82304520(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     s32 temp_v0;
 
     temp_v0 = func_82301428();
-    if ((arg0 != 0) && (arg0 == 2) && (*(s16 *)(D_82306DD4 + (temp_v0 * 0x2F0)) != 0)) {
+    if ((arg0 != 0) && (arg0 == 2) && (gCupSelectBanners.banners[temp_v0].state != 0)) {
         func_82303D60(&sp20, &D_82306AF0, &D_82306AF4);
         Vec3f_SetComponentsDuplicate( (void *)&arg1->unk_024,
                                       (f32)sp20.x - 320.0f,
@@ -273,7 +266,6 @@ extern u8 D_82305BD0[];
 extern u8 D_82305BE8[];
 extern u8 D_82305C08[];
 extern u16 D_82306AEC;
-extern s16 D_82306AFC;
 
 extern s32 func_82301428(void);
 extern s32 func_82303D84(u32);
@@ -296,13 +288,13 @@ s32 func_823049A8(s32 arg0, s32 arg1) {
     u8 padding[12];
 
     if ((arg0 != 0) && (arg0 == 5)) {
-        palette_index = *(s32 *)((u8 *)D_8009491C + 0x14);
+        palette_index = (s32)(intptr_t)D_8009491C->unk_000.unk_14;
         if (func_82301428() != palette_index) {
             blend = 0;
         } else {
             blend = func_82303D84(D_82306AEC);
         }
-        if (D_82306AFC == 1) {
+        if (gCupSelectBanners.style == 1) {
             palette = D_82305BC0 + palette_index * 3;
             target_color = D_82305BD0;
         } else {
@@ -316,10 +308,9 @@ s32 func_823049A8(s32 arg0, s32 arg1) {
         shade[1] = (target_color[4] * blend) / 0xFF;
         shade[2] = (target_color[5] * blend) / 0xFF;
         sprite = func_8004C990(0x49, 2);
-        func_82304608(-((s32)*(u16 *)((u8 *)sprite + 0) / 2),
-                      (s32)*(u16 *)((u8 *)sprite + 2) / 2,
-                      sprite, color, shade,
-                      *(u8 *)((u8 *)D_8009491C + 0x1D));
+        func_82304608(-((s32)((TextureRenderHeader *)sprite)->width / 2),
+                      (s32)((TextureRenderHeader *)sprite)->height / 2,
+                      sprite, color, shade, D_8009491C->materialAlpha);
         GeoRender_ApplyMaterialState();
     }
     return 0;
@@ -331,9 +322,7 @@ extern u8 D_82305BCC[];
 extern u8 D_82305BF4[];
 extern u8 D_82305BD0[];
 extern u8 D_82305C08[];
-extern u8 D_82306DD0[];
 extern u16 D_82306AEC;
-extern s16 D_82306AFC;
 extern s32 func_82301428(void);
 extern s32 func_82303D84(u32);
 extern void func_82304608(s32, s32, void *, u8 *, u8 *, s32);
@@ -352,13 +341,13 @@ s32 func_82304C88(s32 arg0, s32 arg1) {
     u8 sp28[4];
 
     if ((arg0 != 0) && (arg0 == 5)) {
-        sp4C = *(s32 *)((u8 *)D_8009491C + 0x14);
+        sp4C = (s32)(intptr_t)D_8009491C->unk_000.unk_14;
         if (func_82301428() != sp4C) {
             weight = 0;
         } else {
             weight = func_82303D84(D_82306AEC);
         }
-        if (D_82306AFC == 1) {
+        if (gCupSelectBanners.style == 1) {
             prim = D_82305BCC;
             env = D_82305BD0;
         } else {
@@ -366,14 +355,15 @@ s32 func_82304C88(s32 arg0, s32 arg1) {
             env = D_82305C08;
         }
         max = 255;
-        coords = (u16 *)*(u32 *)(D_82306DD0 + (sp4C * 0x2F0));
+        coords = gCupSelectBanners.banners[sp4C].texture;
         sp2C[0] = prim[0] + (env[0] - prim[0]) * weight / max;
         sp2C[1] = prim[1] + (env[1] - prim[1]) * weight / max;
         sp2C[2] = prim[2] + (env[2] - prim[2]) * weight / max;
         sp28[0] = env[3] * weight / max;
         sp28[1] = env[4] * weight / max;
         sp28[2] = env[5] * weight / max;
-        func_82304608(-((s32)coords[0] / 2), (s32)coords[1] / 2 - 7, coords, sp2C, sp28, *(u8 *)((u8 *)D_8009491C + 0x1D));
+        func_82304608(-((s32)((TextureRenderHeader *)coords)->width / 2), (s32)((TextureRenderHeader *)coords)->height / 2 - 7,
+                      coords, sp2C, sp28, D_8009491C->materialAlpha);
         GeoRender_ApplyMaterialState();
     }
     return 0;
@@ -459,13 +449,14 @@ s32 func_823052FC(s32 arg0, s32 arg1) {
 
     if ((arg0 != 0) && (arg0 == 5)) {
         temp_v1 = func_82303D84(D_82306AEC);
-        if (D_82306AFC == 1) {
+        if (gCupSelectBanners.style == 1) {
             var_a3 = D_82305BD0;
         } else {
             var_a3 = D_82305C08;
         }
         coords = (u16 *)D_82306AE8;
-        func_82304F5C(-((s32)coords[0] / 2), (s32)coords[1] / 2, coords, var_a3, var_a3 + 3, temp_v1);
+        func_82304F5C(-((s32)((TextureRenderHeader *)coords)->width / 2), (s32)((TextureRenderHeader *)coords)->height / 2,
+                      coords, var_a3, var_a3 + 3, temp_v1);
         GeoRender_ApplyMaterialState();
     }
     return 0;
@@ -484,16 +475,15 @@ extern u8 D_82305CA4[];
 extern u8 D_82305CD8[];
 extern s16 D_82305BB0[][2];
 extern s16 D_82305BD8[][2];
-extern u8 D_82306980[];
 extern u16 D_82306AEC;
 extern u8 *D_82306AE8;
-extern s32 func_823043D8(s32 arg0, void *arg1); // PORT: as defined in src/fragments/cup_select/fragment19_124E40.c
-extern s32 func_82304520();
 
-extern Rec_823053A8 D_82306B00[4];
+// PORT: C-owned host objects (N64 D_82306AF8..D_82306DD4 and D_82306980; the models are host-sized).
+F19BannerState gCupSelectBanners;
+// The cursor ball model (geo layout D_82305CD8, callback func_82304520).
+static S1_unk_D_86002F58_004_000 sCursorBall;
+
 void func_823053A8(void) {
-    static struct { s16 unk_0; s16 unk_2; s16 unk_4; s16 unk_6; } D_82306AF8;
-    s32 pad;
     u8 *pool;
     void *sp4C;
     void *sp48;
@@ -504,9 +494,9 @@ void func_823053A8(void) {
     void *f1;
     void *f2;
 
-    _bzero(&D_82306AF8, 0xBC8);
-    D_82306AF8.unk_2 = 0;
-    D_82306AF8.unk_4 = 0;
+    _bzero(&gCupSelectBanners, sizeof(gCupSelectBanners));
+    gCupSelectBanners.state = 0;
+    gCupSelectBanners.style = 0;
     pool = MainPool_AllocState(main_pool_get_available(), 0);
     sp4C = process_geo_layout(pool, D_82305C70);
     sp48 = process_geo_layout(pool, D_82305CA4);
@@ -516,182 +506,123 @@ void func_823053A8(void) {
         bb = D_82305BB0[i];
         f1 = func_82304260;
         f2 = func_823043D8;
-        rec = &D_82306B00[i];
-        func_8003F018(rec->obj);
-        func_80037E3C(rec->obj, f1, i);
-        func_8003F114(rec->obj, 0, -1, sp4C);
-        func_8003F018(rec->obj2);
-        func_80037E3C(rec->obj2, f2, i);
-        func_8003F114(rec->obj2, 0, -1, sp48);
-        rec->unk_2D0 = func_8004C990(bb[0], bb[1]);
-        rec->unk_2D4 = 0;
+        rec = &gCupSelectBanners.banners[i];
+        func_8003F018(&rec->obj);
+        func_80037E3C((S1_GraphNode *)&rec->obj, f1, (void *)(intptr_t)i);
+        func_8003F114((u8 *)&rec->obj, 0, -1, sp4C);
+        func_8003F018(&rec->obj2);
+        func_80037E3C((S1_GraphNode *)&rec->obj2, f2, (void *)(intptr_t)i);
+        func_8003F114((u8 *)&rec->obj2, 0, -1, sp48);
+        rec->texture = func_8004C990(bb[0], bb[1]);
+        rec->state = 0;
         rec->unk_2D8 = 0;
-        rec->unk_2DC = i;
-        rec->unk_2DE = 0x280;
-        rec->unk_2E0 = -0x1E0;
-        rec->unk_2E2 = D_82305BD8[i][0];
-        rec->unk_2E4 = D_82305BD8[i][1];
-        rec->unk_2E6 = 0x280;
-        rec->unk_2E8 = -0x1E0;
-        rec->unk_2EA = -0x280;
+        rec->index = i;
+        rec->offset.x = 0x280;
+        rec->offset.y = -0x1E0;
+        rec->pos.x = D_82305BD8[i][0];
+        rec->pos.y = D_82305BD8[i][1];
+        rec->slideFrom.x = 0x280;
+        rec->slideFrom.y = -0x1E0;
+        rec->slideTo.x = -0x280;
         if ((i & 1) == 0) {
-            rec->unk_2EC = -0x1E0;
+            rec->slideTo.y = -0x1E0;
         } else {
-            rec->unk_2EA = 0x280;
-            rec->unk_2EC = 0x1E0;
+            rec->slideTo.x = 0x280;
+            rec->slideTo.y = 0x1E0;
         }
     }
     D_82306AEC = 0;
-    func_8003F018(D_82306980);
-    func_80037E3C(D_82306980, func_82304520, 0);
-    func_8003F114(D_82306980, 0, -1, sp44);
+    func_8003F018(&sCursorBall);
+    func_80037E3C((S1_GraphNode *)&sCursorBall, (S1_func_D_86002F34_000_010)func_82304520, NULL);
+    func_8003F114((u8 *)&sCursorBall, 0, -1, sp44);
     D_82306AE8 = func_8004C990(0x49, 0);
 }
 
-/* mkdraft:func_823055DC begin */
+// Starts the banners' slide-in one after another (every D_82305C60 frames); state 2 once all are shown.
+void func_823055DC(F19BannerState *arg0) {
+    s32 shown;
+    s32 i;
+    s32 done = 1;
 
-
-void func_823055DC(u8 *arg0) {
-    s32 var_s1;
-    s32 var_s2;
-    s32 var_s6;
-    s32 var_v0;
-    u8 *temp_s3;
-    u8 *var_s0;
-
-    *((s16 *) (arg0 + 6)) = (*((s16 *) (arg0 + 6))) + 1;
-    var_s6 = 1;
-    var_s2 = (*(s16 *) (arg0 + 6)) / D_82305C60;
-    // Written after the division.  With the addition textually first, as1
-    // substitutes $4 for $fp in `addiu $16,$30,8` and the saved-register copy
-    // becomes `addiu s0,a0,8`; the division expands to a trapping sequence
-    // that ends the propagation window, giving the target's `addiu s0,fp,8`.
-    var_s0 = arg0 + 8;
-    temp_s3 = (var_s2 * 0x2F0) + arg0 + 8;
-    var_s1 = 0;
-    // Shares the `do` line: the zero initialization then carries the loop's
-    // .loc and as1 schedules it after the loop-invariant li group, at 0x5660.
-    // On a line of its own it lands at 0x5650, before the li group.
-    var_v0 = 0; do {
-        if ((temp_s3 >= var_s0) && ((*((s16 *) (var_s0 + 0x2D4))) == 0)) {
-            *((s16 *) (var_s0 + 0x2D4)) = 1;
-            *((s16 *) (var_s0 + 0x2D6)) = 0;
+    arg0->timer++;
+    shown = arg0->timer / D_82305C60;
+    for (i = 0; i < 4; i++) {
+        Rec_823053A8 *banner = &arg0->banners[i];
+        if (i <= shown && banner->state == 0) {
+            banner->state = 1;
+            banner->timer = 0;
             func_800226C0(0xAF);
-            // FAKE: dead store, read only by the empty comparison below; it
-            // keeps var_v0's zero initialization from being deleted, which
-            // supplies the target's `or v0,zero,zero`.  Score without: 100.
-            var_v0 = var_s1;
         }
-        // FAKE: emits no instructions, but keeps var_s2's web loop-carried so
-        // the quotient stays in s2 across the jal instead of taking v0.
-        // Score without: 647.
-        var_s2 ^= 0;
-        var_s1 += 0x2F0;
-        if ((*((s16 *) (var_s0 + 0x2D4))) != 2) {
-            var_s6 = 0;
+        if (banner->state != 2) {
+            done = 0;
         }
-        var_s0 += 0x2F0;
-    } while (var_s1 != 0xBC0);
-    // karodo: never taken (var_v0 is 0 or a multiple of 0x2F0); it is the
-    // reader that keeps var_v0 live.
-    if (var_v0 == 2) {
     }
-    if (var_s6 != 0) {
-        *((s16 *) (arg0 + 2)) = 2;
-        *((s16 *) (arg0 + 6)) = 0;
+    if (done) {
+        arg0->state = 2;
+        arg0->timer = 0;
     }
 }
-/* mkdraft:func_823055DC end */
 
-// K&R definition: the second parameter is never read before it is written.
-// It only reuses $a1 as scratch, the way the retail code does for its dead zero.
-void func_8230570C(arg0, var_a1)
-    u8 *arg0;
-{
-    s32 var_s1;
-    s32 var_s2;
-    s32 var_s6;
-    s32 q;
-    u8 *temp_s2;
-    u8 *var_s0;
+// Starts the banners' slide-out from the last one back (every D_82305C64 frames); state 0 once all are gone.
+void func_8230570C(F19BannerState *arg0) {
+    s32 first;
+    s32 i;
+    s32 done = 1;
 
-    *((s16 *) (arg0 + 6)) = (*((s16 *) (arg0 + 6))) + 1;
-    var_s6 = 1;
-    q = (*(s16 *) (arg0 + 6)) / D_82305C64;
-    var_s2 = -q + 3;
-    q = var_s2; // FAKE: a second def of q stops uopt folding (3 - q) * 0x2F0
-    temp_s2 = (var_s2 * 0x2F0) + arg0 + 8;
-    var_s0 = arg0 + 8; var_s1 = 0; var_a1 = 0; do {
-        if ((var_s0 >= temp_s2) && ((*((s16 *) (var_s0 + 0x2D4))) == 2)) {
-            *((s16 *) (var_s0 + 0x2D4)) = 3;
-            *((s16 *) (var_s0 + 0x2D6)) = 0;
+    arg0->timer++;
+    first = 3 - arg0->timer / D_82305C64;
+    for (i = 0; i < 4; i++) {
+        Rec_823053A8 *banner = &arg0->banners[i];
+        if (i >= first && banner->state == 2) {
+            banner->state = 3;
+            banner->timer = 0;
             func_800226C0(0xB1);
-            var_a1 = var_s1; // FAKE
         }
-        var_s1 += 0x2F0;
-        if ((*((s16 *) (var_s0 + 0x2D4))) != 0) {
-            var_s6 = 0;
+        if (banner->state != 0) {
+            done = 0;
         }
-        var_s0 += 0x2F0;
-    } while (var_s1 != 0xBC0);
-    if (var_a1 == 2) { // FAKE
     }
-    if (var_s6 != 0) {
-        *((s16 *) (arg0 + 2)) = 0;
-        *((s16 *) (arg0 + 6)) = 0;
+    if (done) {
+        arg0->state = 0;
+        arg0->timer = 0;
     }
 }
 
-void func_8230583C(u8 *arg0)
-{
-  s32 var_s2;
-  s32 var_s6;
-  u8 *var_s0;
-  u8 *var_s1;
-  var_s6 = 1;
-  *((s16 *) (arg0 + 6)) = (*((s16 *) (arg0 + 6))) + 1;
-  var_s0 = arg0 + 8;
-  var_s1 = arg0;
-  var_s2 = 0;
-  do
-  {
-    if ((*((s16 *) (var_s1 + 0x2DC))) == 2)
-    {
-      *((s16 *) (var_s0 + 0x2D4)) = 4;
-      *((s16 *) (var_s0 + 0x2D6)) = 0;
-      if ((*((s16 *) (var_s0 + 0x2DC))) == 0)
-      {
-        func_800226C0(0xB2);
-      }
- dummy_label_437240: ;
+// Moves every shown banner to its place (state 4); the sound plays for banner 0.
+void func_8230583C(F19BannerState *arg0) {
+    s32 i;
+    s32 done = 1;
+
+    arg0->timer++;
+    for (i = 0; i < 4; i++) {
+        Rec_823053A8 *banner = &arg0->banners[i];
+        if (banner->state == 2) {
+            banner->state = 4;
+            banner->timer = 0;
+            if (banner->index == 0) {
+                func_800226C0(0xB2);
+            }
+        }
+        if (banner->state != 0) {
+            done = 0;
+        }
     }
-    var_s2 += 0x2F0;
-    var_s1 += 0x2F0;
-    if ((*((s16 *) (var_s0 + 0x2D4))) != 0)
-    {
-      var_s6 = 0;
+    if (done) {
+        arg0->state = 0;
+        arg0->timer = 0;
     }
-    var_s0 += 0x2F0;
-  }
-  while (var_s2 != 0xBC0);
-  if (var_s6 != 0)
-  {
-    *((s16 *) (arg0 + 2)) = 0;
-    *((s16 *) (arg0 + 6)) = 0;
-  }
 }
 
-extern void func_8230570C();
 void func_82305914(void) {
-    switch ((*(s16 *)((u8 *)(D_82306AF8) + (2)))) {      /* irregular */
+    switch (gCupSelectBanners.state) {
     case 1:
-        func_823055DC(D_82306AF8);
+        func_823055DC(&gCupSelectBanners);
         return;
     case 3:
-        func_8230570C(D_82306AF8, PORT_MISSING_ARG);
+        func_8230570C(&gCupSelectBanners);
         return;
     case 4:
-        func_8230583C(D_82306AF8);
+        func_8230583C(&gCupSelectBanners);
         /* fallthrough */
     case 0:
         return;
@@ -701,8 +632,8 @@ void func_82305914(void) {
 void func_82305988(u16 arg0, s32 arg1) {
     s16 *flag;
     s16 *state;
-    flag = &D_82306AFA;
-    state = &D_82306AFC;
+    flag = &gCupSelectBanners.state;
+    state = &gCupSelectBanners.style;
     switch (arg0) {
     case 1:
         *state = 1;
@@ -714,32 +645,32 @@ void func_82305988(u16 arg0, s32 arg1) {
         *flag = 0;
         break;
     }
-    *(u16 *)D_82306AF8 = arg1;
+    gCupSelectBanners.count = arg1;
 }
 
 void func_823059D4(void) {
-    *(s16 *)(D_82306AF8 + 2) = 1;
-    *(s16 *)(D_82306AF8 + 6) = -1;
+    gCupSelectBanners.state = 1;
+    gCupSelectBanners.timer = -1;
 }
 
 void func_823059F0(void) {
-    *(s16 *)(D_82306AF8 + 2) = 3;
-    *(s16 *)(D_82306AF8 + 6) = -1;
+    gCupSelectBanners.state = 3;
+    gCupSelectBanners.timer = -1;
 }
 
 void func_82305A0C(void) {
-    *(s16 *)(D_82306AF8 + 2) = 4;
-    *(s16 *)(D_82306AF8 + 6) = -1;
+    gCupSelectBanners.state = 4;
+    gCupSelectBanners.timer = -1;
 }
 
 s32 func_82305A28(void) {
     s32 result = 0;
-    if (D_82306AFA == 2) result = 1;
+    if (gCupSelectBanners.state == 2) result = 1;
     return result;
 }
 
 s32 func_82305A4C(void) {
     s32 result = 0;
-    if (D_82306AFA == 0) result = 1;
+    if (gCupSelectBanners.state == 0) result = 1;
     return result;
 }

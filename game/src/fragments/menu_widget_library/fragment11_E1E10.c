@@ -491,7 +491,7 @@ s32 func_8160B6E4(PartyPanel *arg0) { // PORT: typed
     a3 = arg0->previousCursor;
     v1 = arg0->cursor;
     if (v1 == a3) {
-        entry = ((u8 *)D_800CE060) + arg0->controller * 40;
+        entry = (u8 *)&D_800CE060[arg0->controller] /* PORT: typed (0x28 stride on the N64, 0x30 on the host) */;
         a2 = *(u16 *)(entry + 0xC);
         if ((a2 & 0x800) && (v1 >= 3)) {
             func_800226C0(1);
