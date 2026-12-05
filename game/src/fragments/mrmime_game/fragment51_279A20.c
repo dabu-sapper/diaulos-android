@@ -36,7 +36,7 @@ void func_86303E54(void) {
     }
 }
 void func_86303F00(void) {
-    if ((u32)D_863075D8[0x8F51] >> 7) {
+    if ((u32)(*MM_ADDR(0x8F51)) >> 7) {
         func_87F05204(&D_800D0510);
         func_87F09040();
     }

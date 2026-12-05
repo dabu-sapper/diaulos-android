@@ -31,7 +31,8 @@ then update the commit above. Go one decomp PR (first-parent merge on `master`) 
    leaves undeclared (IDO's implicit declarations) get the port's old declaration back.
 4. `tools/check_proto_width.py` (libclang) and `tools/audit_width.py <build dir>` on the old and new trees: no new
    declaration/definition width mismatches, and every new pointer/integer warning explained.
-5. Build the decomp at `<to>` (`make extract && make rom`), then `tools/lift/regen_lift.sh`, `tools/gen_func_table.py`
+5. Build the decomp at `<to>` (`make extract && make rom`), copy its `build/pokestadiumgs-us.map` to
+   `tools/lift/decomp_map/` (the tables are regenerated from that copy), then `tools/lift/regen_lift.sh`, `tools/gen_func_table.py`
    and `tools/gen_fragment_entries.py` with `PORT_DECOMP_DIR` pointing at it.
 6. Boot to game frame 1540 (`PORT_SHOT_AT=300,600,900,1200,1540 PORT_STOP_AT=1540`) and byte-compare the pictures
    with the same run of the tree before the sync; the boot is deterministic at those frames.

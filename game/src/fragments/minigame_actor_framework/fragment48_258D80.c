@@ -37,8 +37,8 @@ void func_87C02E24(u8 *arg0, void *arg1, void *arg2, void *arg3) {
     u8 *target;
 
     scale = *(f32 *)(arg0 + 0x388) / 250.0f;
-    func_8003F03C((s32)arg0, arg2);
-    func_8003F03C((s32)(arg0 + 0x168), arg1);
+    func_8003F03C(arg0, arg2);
+    func_8003F03C((arg0 + 0x168), arg1);
     i = 0;
     model = arg0;
     offset = 0;
@@ -133,7 +133,7 @@ void func_87C031B8(u8 *arg0) {
     *(s32 *)(arg0 + 0x548) = 0;
     for (i = 0; i < 1; i++) {
         func_87C00120(vec, 0.0, 2000.0, 0.0);
-        func_87C02DF0(arg0 + 0x48 + i * 0x390, (s32)(arg0 + 0x10), vec, 250.0f);
+        func_87C02DF0(arg0 + 0x48 + i * 0x390, (arg0 + 0x10), vec, 250.0f);
         func_87C02F74(arg0 + 0x48 + i * 0x390, (MathUtil_Random16() % 6) + 1);
         func_87C00120(arg0 + 0x338 + i * 0x390, -1.0, -0.2, 0.0);
         func_87C00120(arg0 + 0x370 + i * 0x390, 0.1, 0.2, 0.03);

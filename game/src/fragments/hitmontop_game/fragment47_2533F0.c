@@ -14,7 +14,7 @@ extern void func_87F0455C(void);
 extern void func_87F024CC(void);
 extern void func_86004FDC(void *state, void *resource);// PORT: as defined in game/src/fragments/hitmontop_game/fragment47_24AE60.c
 extern void func_8600520C(void *);
-void func_8600CDD0(s32 arg0) {
+void func_8600CDD0(void *arg0) {
     func_87F0455C();
     func_8600BA50();
     func_8600AAD4();
@@ -44,7 +44,7 @@ s32 func_8600CE80(s32 arg0) {
             if (StageContext_GetFadeMode() == 0) {
                 if (((Fragment47StageFlags *)(D_8600E110 + 0x75C0))->active) {
                     result = 1;
-                    if ((*(u8 **)(D_8600E110 + 0x7580))[0x2180] == 4) {
+                    if (((u8 *)gF47.session)[0x2180] == 4) {
                         if (!((Fragment47StageFlags *)(D_8600E110 + 0x75C0))->skip) {
                             func_87F0C930(D_86019060);
                         }
@@ -100,7 +100,7 @@ extern u8 D_1000000[], D_446E30[], D_447D00[];
 // bits 30-26 into unk_30; the tail below tests bits 29 and 28 individually.
 
 
-s32 func_8600CFDC(s32 arg0, void *arg1) {
+s32 func_8600CFDC(u8 *arg0, void *arg1) {
     s32 temp_v0;
     void *sp20; // PORT: a pointer (was 32-bit)
 
@@ -112,8 +112,8 @@ s32 func_8600CFDC(s32 arg0, void *arg1) {
     sp20 = StageContext_Allocate(0, 1, 3, 1, 2, 1);
     func_8004C09C(0x123);
     func_8004C8C0(0x97);
-    Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
-    func_8600CDD0((s32)arg1);
+    Asset_LoadToSegment(((u32)(uintptr_t)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
+    func_8600CDD0(arg1);
     func_80047588(D_8601569C | 0xC, 0);
     func_80008514(sp20);
     func_8600CF80();
@@ -129,7 +129,7 @@ s32 func_8600CFDC(s32 arg0, void *arg1) {
     // (diff score 35, 7 lines).
     if (1) {
     }
-    temp_v0 = (*(u8 **)(D_8600E110 + 0x7580))[0x2180];
+    temp_v0 = ((u8 *)gF47.session)[0x2180];
     if (temp_v0 == 4) {
         return 3;
     }

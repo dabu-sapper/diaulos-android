@@ -94,7 +94,7 @@ void func_861001A0(void) {
         s32 current;
         s32 index;
     } Context861001A0;
-    u8 **tbl = D_8610A7A0; // PORT: a table of script pointers, host-sized
+    GolbatEvent **tbl = D_8610A7A0; // PORT: a table of script pointers, host-sized; typed GolbatEvent so the lift reads 0x8610A250 as the script, not the end of D_8610A1F0
     s32 t;
     s32 c0;
     s32 c1;
@@ -146,7 +146,7 @@ void func_861001A0(void) {
         } else {
             v = c6++ + 0x24;
         }
-        D_8610AD20->events[i] = (GolbatEvent *)tbl[v];
+        D_8610AD20->events[i] = tbl[v];
     }
 
     goto end; // FAKE: the jump to the next statement keeps the retail register allocation.

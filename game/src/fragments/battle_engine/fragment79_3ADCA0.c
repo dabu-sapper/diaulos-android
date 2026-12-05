@@ -23,12 +23,12 @@ void func_8413E410(u8 arg0) {
     s32 i;
 
     for (i = 0; i < 48; i++) {
-        if (arg0 == ((unk_D_8419C0C0 *)&D_8419C0C0)[i].tag) {
+        if (arg0 == D_8419C0C0[i].tag) {
             return;
         }
-        if (((unk_D_8419C0C0 *)&D_8419C0C0)[i].tag == 0) {
-            ((unk_D_8419C0C0 *)&D_8419C0C0)[i].tag = arg0;
-            sprintf(((unk_D_8419C0C0 *)&D_8419C0C0)[i].name, (char *)func_8004C874(7, arg0 - 1));
+        if (D_8419C0C0[i].tag == 0) {
+            D_8419C0C0[i].tag = arg0;
+            sprintf(D_8419C0C0[i].name, (char *)func_8004C874(7, arg0 - 1));
             return;
         }
     }
@@ -45,7 +45,7 @@ u8 *func_8413E490(u8 arg0) // PORT: returns the name pointer (was s32)
   // FAKE: the unused `end`, the empty statement, new_var standing in for the
   // constant offset 0x7A, and the one-line loop head are permuter output.
   ;
- key = arg0; new_var = 0x7A; cursor = &D_8419C0C0; loop_1: if (key == cursor[0]) { new_var2 = cursor + 1; return new_var2; }
+ key = arg0; new_var = 0x7A; cursor = (u8 *)D_8419C0C0; loop_1: if (key == cursor[0]) { new_var2 = cursor + 1; return new_var2; }
   if (key == cursor[new_var])
   {
     return cursor + 0x7B;
