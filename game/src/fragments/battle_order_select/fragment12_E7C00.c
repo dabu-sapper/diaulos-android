@@ -3,7 +3,7 @@
 #include "73C80.h"
 extern void Gfx_FillRectRgb(s16, s16, s16, s16, u32, u32, u32); // PORT: declaration kept from the port branch (merge)
 extern void func_800499EC(void); // PORT: declaration kept from the port branch (merge)
-extern u8 D_800CE060; // PORT: declaration kept from the port branch (merge)
+#include "controller.h" // PORT: D_800CE060 is the host ControllerState[4] (was a local u8)
 extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...); // PORT: declaration kept from the port branch (merge)
 extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...); // PORT: declaration kept from the port branch (merge)
 extern void func_800496A4(s32 a0, s32 a1); // PORT: declaration kept from the port branch (merge)
@@ -603,12 +603,12 @@ void func_81403E7C(Fragment12ChoicePanel *arg0, s16 *arg1) {
 
 
 
-void *func_81403FAC(Fragment12ChoicePanel *arg0) {
+ControllerState *func_81403FAC(Fragment12ChoicePanel *arg0) {
     s8 temp_v1;
 
     temp_v1 = arg0->controller;
     if (temp_v1 >= 0) {
-        return (temp_v1 * 0x28) + (u8 *)&D_800CE060;
+        return &D_800CE060[temp_v1]; // PORT: host stride (was temp_v1 * 0x28)
     }
     return NULL;
 }
@@ -663,13 +663,13 @@ s32 func_81404040(Fragment12ChoicePanel *arg0) {
 
 s32 func_814040D8(Fragment12ChoicePanel *arg0) {
     u16 var_a2 = 0;
-    void *temp_v0;
+    ControllerState *temp_v0;
     s32 var_v0;
     s8 var_v1;
 
     temp_v0 = func_81403FAC(arg0);
     if (temp_v0 != 0) {
-        var_a2 = *(u16 *)((u8 *)temp_v0 + 8);
+        var_a2 = temp_v0->buttonsPressed;
     } else {
         arg0->countdown = (s8)(s32)((f32)(arg0->countdown) - func_816092FC());
         if (arg0->countdown <= 0) {
@@ -910,12 +910,12 @@ void Fragment12_GetInterpolatedPanelRect(Fragment12Selection *state, s16 *rect, 
 }
 
 
-void *func_814049CC(Fragment12Selection *arg0) {
+ControllerState *func_814049CC(Fragment12Selection *arg0) {
     s8 temp_v1;
 
     temp_v1 = arg0->controller;
     if ((temp_v1 >= 0) && (arg0->unk_4D60 == 0)) {
-        return (temp_v1 * 0x28) + &D_800CE060;
+        return &D_800CE060[temp_v1]; // PORT: host stride (was temp_v1 * 0x28)
     }
     return NULL;
 }
@@ -1074,7 +1074,7 @@ s32 Fragment12_HandleSelectionInput(Fragment12Selection *state) {
     s32 changed;
     s32 previous_selection;
     s32 previous_mode;
-    u16 *controller;
+    ControllerState *controller;
 
     changed = 0;
     previous_selection = state->cursor;
@@ -1090,9 +1090,9 @@ s32 Fragment12_HandleSelectionInput(Fragment12Selection *state) {
         s32 held;
 
         count = func_81404D00(state);
-        pressed = func_81404DE4(controller[4]);
-        held = func_81404DE4(controller[3]);
-        if (controller[3] & 0x10) {
+        pressed = func_81404DE4(controller->buttonsPressed);
+        held = func_81404DE4(controller->buttonsHeld);
+        if (controller->buttonsHeld & 0x10) {
             if (held >= 0) {
                 if (*(u8 *)&state->entries[held] == 0) {
                     if (held == pressed) {
@@ -1104,7 +1104,7 @@ s32 Fragment12_HandleSelectionInput(Fragment12Selection *state) {
             } else {
                 state->detailsHeld = 1;
             }
-        } else if (controller[4] & 0x20) {
+        } else if (controller->buttonsPressed & 0x20) {
             func_81403938(state->side);
         } else if (pressed >= 0) {
             if ((func_81404DA0(state, pressed) != 0) || (*(u8 *)&state->entries[pressed] == 0)) {
@@ -1148,7 +1148,7 @@ s32 Fragment12_HandleSelectionInput(Fragment12Selection *state) {
 s32 func_814050EC(Fragment12Selection *state) {
     s32 sp28;
     s32 sp24;
-    u16 *temp_v0;
+    ControllerState *temp_v0;
     s32 result;
     s32 mode;
 
@@ -1167,7 +1167,7 @@ s32 func_814050EC(Fragment12Selection *state) {
     }
     result = func_8140463C(&state->panel, mode, 0);
     state->cursor = -1;
-    if ((temp_v0 != NULL) && ((temp_v0[3] & 0x10) != 0)) {
+    if ((temp_v0 != NULL) && ((temp_v0->buttonsHeld & 0x10) != 0)) {
         state->detailsHeld = 1;
     } else {
         state->detailsHeld = 0;
@@ -1189,7 +1189,7 @@ s32 func_814050EC(Fragment12Selection *state) {
 s32 func_81405208(Fragment12Selection *state) {
     s32 sp28;
     s32 sp24;
-    u16 *temp_v0;
+    ControllerState *temp_v0;
     s32 temp_v0_2;
     s32 var_v1;
 
@@ -1201,7 +1201,7 @@ s32 func_81405208(Fragment12Selection *state) {
         func_814046C4(&state->panel);
         return 0;
     }
-    if ((temp_v0 != NULL) && ((temp_v0[3] & 0x10) != 0))
+    if ((temp_v0 != NULL) && ((temp_v0->buttonsHeld & 0x10) != 0))
         state->detailsHeld = 1;
     else
         state->detailsHeld = 0;
@@ -1222,7 +1222,7 @@ s32 func_81405208(Fragment12Selection *state) {
 s32 func_814052F4(Fragment12Selection *state) {
     s32 sp28;
     s32 sp24;
-    u16 *temp_v0;
+    ControllerState *temp_v0;
     s32 temp_v0_2;
     s32 mode;
 
@@ -1234,7 +1234,7 @@ s32 func_814052F4(Fragment12Selection *state) {
         func_814046C4(&state->panel);
         return 0;
     }
-    if ((temp_v0 != NULL) && ((temp_v0[3] & 0x10) != 0)) {
+    if ((temp_v0 != NULL) && ((temp_v0->buttonsHeld & 0x10) != 0)) {
         state->detailsHeld = 1;
     } else {
         state->detailsHeld = 0;
@@ -1297,14 +1297,14 @@ void func_814054CC(Fragment12Selection *arg0, void *arg1)
 
 void func_81405514(Fragment12Selection *arg0, void *arg1) {
     s32 result;
-    u8 *record;
+    ControllerState *record;
     s16 first[4];
     s16 second[4];
     s16 third[4];
 
     if (arg0->unk_1C != 0 && arg0->controller >= 0 && arg0->unk_4D60 == 0) {
-        record = (u8 *)&D_800CE060 + arg0->controller * 0x28;
-        if ((*(u16 *)(record + 8) & 0x1000) != 0)
+        record = &D_800CE060[arg0->controller];
+        if ((record->buttonsPressed & 0x1000) != 0)
             arg0->unk_20 = 1;
     }
     switch (arg0->state) {

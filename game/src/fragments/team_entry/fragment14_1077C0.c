@@ -472,15 +472,12 @@ s32 func_813102A4(Fragment14SlotDialog *arg0, s32 arg1, s32 arg2) {
 
 
 s32 func_8131058C(Fragment14SlotDialog *arg0) {
-    u8 *entry;
+    ControllerState *entry;
     s32 old;
     s32 index;
     s32 direction;
 
-    // D_800CE060 holds four 0x28-byte ControllerState records; +0x8 is buttonsPressed and
-    // +0xC is buttonsRepeat.
-    //@include/controller.h
-    entry = ((u8 *)D_800CE060) + arg0->unk_39 * 0x28;
+    entry = &D_800CE060[arg0->unk_39];
     arg0->unk_30 = 16.0f;
     if (arg0->unk_A8 == 0) {
         func_800226C0(5);
@@ -494,13 +491,13 @@ s32 func_8131058C(Fragment14SlotDialog *arg0) {
         direction = -1;
         // buttonsRepeat D-pad bits; the direction value selects one of the four s16 neighbours
         // at D_81312898 + index * 0x14 + direction * 2 + 0xC inside func_813102A4.
-        if (*(u16 *)(entry + 0xC) & 0x800) {
+        if (entry->buttonsRepeat & 0x800) {
             direction = 0;
-        } else if (*(u16 *)(entry + 0xC) & 0x100) {
+        } else if (entry->buttonsRepeat & 0x100) {
             direction = 1;
-        } else if (*(u16 *)(entry + 0xC) & 0x400) {
+        } else if (entry->buttonsRepeat & 0x400) {
             direction = 2;
-        } else if (*(u16 *)(entry + 0xC) & 0x200) {
+        } else if (entry->buttonsRepeat & 0x200) {
             direction = 3;
         }
         if (direction >= 0) {
@@ -516,7 +513,7 @@ s32 func_8131058C(Fragment14SlotDialog *arg0) {
         arg0->unk_48 = 0;
         func_8130FBC0(arg0);
     }
-    if (*(u16 *)(entry + 8) & 0x8000) {
+    if (entry->buttonsPressed & 0x8000) {
         index = arg0->unk_48;
         if (index < 4) {
             // Written base first: `arg0[index + 0x8C]` makes IDO emit `addu $t9,$a1,$a3`.
@@ -536,7 +533,7 @@ s32 func_8131058C(Fragment14SlotDialog *arg0) {
             arg0->unk_38 = 4;
             func_8130F8B4(arg0, 0);
         }
-    } else if (*(u16 *)(entry + 0xC) & 0x4000) {
+    } else if (entry->buttonsRepeat & 0x4000) {
         arg0->unk_38 = 4;
         func_8130F8B4(arg0, 0);
         arg0->unk_48 = -1;

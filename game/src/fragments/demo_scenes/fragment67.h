@@ -215,7 +215,7 @@ typedef struct F67UiRow {
     /* 0x0C */ s16 secondPanelWidth, secondPanelHeight, secondOffsetX, secondOffsetY;
     /* 0x14 */ s16 secondaryWidth, secondaryHeight;
     /* 0x18 */ s32 iconArchive, iconEntry;
-    /* 0x20 */ u8 unused20[0x0C];
+    /* 0x20 */ s32 textIds[3]; // archive 0x1C messages drawn by func_82911418 (D_829172F8 / FC / 300 on the N64)
     /* 0x2C */ s32 archive, entry, alternateArchive, alternateEntry;
     /* 0x3C */ u8* foreground;
     /* 0x40 */ u8* background;

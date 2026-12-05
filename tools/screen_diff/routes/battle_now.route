@@ -1,0 +1,22 @@
+# Title -> main menu -> Battle Now! (LEFT of White City) -> random teams for both sides (@rng: the roll restarts alike,
+# Port_XcheckPartyRoll) -> pick three (B, CL, CU) -> the battle's first command menu.
+@rng 1234
+2050
+50 START
+350
+50 A
+300 shot:main_menu
+LEFT 60 shot:bn_cursor
+A 600 shot:bn_enter
+600 shot:bn_wait
+A 400 shot:bn_a1
+A 400 shot:bn_a2
+A 400 shot:bn_a3
+A 600 shot:bn_a4
+A 600 shot:bn_a5
+A 900 shot:bn_a6
+1800 shot:team_select
+B 60 CL 60 CU 400 shot:picked
+A 400 shot:picked_a
+A 900 shot:battle_start
+1800 shot:command_menu

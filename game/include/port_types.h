@@ -59,6 +59,7 @@ void Port_XcheckFragmentMapped(unsigned int id);
 void Port_XcheckApplyMoves(u8 *const teams[2]);
 void Port_XcheckMoveStart(int side1);
 void Port_XcheckGameConfirm(void);
+void Port_XcheckPartyRoll(void);
 // IDO converts a u32 to f32 as cvt.s.w of the signed word, then add.s 2^32 when it was negative: two roundings, so
 // ~16% of values >= 2^31 come out one ulp off a host's correctly rounded (f32)u32. The resident LCG's draws
 // (func_8003570C() / 4294967296.0f) go through it, and mini-game physics drifts from ares without it.

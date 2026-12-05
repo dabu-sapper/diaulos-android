@@ -92,14 +92,12 @@ extern f32 (*D_8160BD1C)(f32);
 
 f32 func_81311368(Frag14State *arg0, s16 *arg1) {
     f32 scale;
-    u8 *p;
     f32 h;
     f32 w;
     f32 base_w;
     f32 prod;
 
     scale = 0.0f;
-    p = (u8 *)arg0;
     if ((arg0->owner != NULL) && (arg0->status != 0)) {
         if (arg0->unk_04 > 0.0f) {
             if (arg0->unk_04 < 16) {
@@ -112,26 +110,15 @@ f32 func_81311368(Frag14State *arg0, s16 *arg1) {
     D_8160BD18(scale, (u8 *)arg1);
     w = D_8160BD1C(scale);
 
-    h = (f32)*(s16 *)(p + 0x16);
-    // FAKE: prod's web starts at this copy so uopt walks it before base_w's; a
-    // single `prod = h * w` here gives the product $f12 and h $f2 and the swap
-    // cascades through mul.s/sub.s/div.s/trunc.w.s (diff score 1460).
-    prod = h;
-    // FAKE: block boundary; without it uopt reorders the loads below and the
-    // tail shortens by two instructions (diff score 970).
-    do {
-        base_w = (f32)*(s16 *)(p + 0x14);
-    } while (0);
-    prod = prod * w;
-    arg1[1] = (s16)(s32)((f32)*(s16 *)(p + 0x12) + ((h - prod) / 2));
-    // FAKE: empty block; without it the tail shifts and every long-lived
-    // temp is recoloured (diff score 765).
-    if (!prod) {
-    }
-    //!bug: the minuend is reloaded from the same address as base_w, so this
-    // term is always 0 and arg1[0] receives only the box origin.
-    arg1[0] = (s16)(s32)((((f32)*(s16 *)(p + 0x14) - base_w) / 2)
-                         + (f32)*(s16 *)(p + 0x10));
+    // PORT: the box fields by name (the decomp read them at their N64 offsets 0x10-0x16, which on the host are
+    // unk_0C and box_x/box_y: the rental confirm menu sat at the top left, empty, never finishing its opening)
+    h = (f32)arg0->box_height;
+    base_w = (f32)arg0->box_width;
+    prod = h * w;
+    arg1[1] = (s16)(s32)((f32)arg0->box_y + ((h - prod) / 2));
+    //!bug: retail's minuend is reloaded from the same address as base_w, so this term is always 0 and arg1[0]
+    // receives only the box origin.
+    arg1[0] = (s16)(s32)((((f32)arg0->box_width - base_w) / 2) + (f32)arg0->box_x);
     arg1[3] = (s16)(s32)(prod);
 
     arg1[2] = (s16)(s32)base_w;
@@ -258,22 +245,22 @@ void func_81311894(Frag14State *arg0) {
     s16 count;
     s32 spare; // FAKE: unused word at 0x20(sp); keeps the frame at 0x28
     u16 flags;
-    u8 *entry;
+    ControllerState *entry;
     Frag14Record *record;
 
 
     record = (Frag14Record *)*(void **)arg0;
     count = record->entry_count;
     if (arg0->unk_1A >= 0) {
-        entry = ((u8 *)D_800CE060) + arg0->unk_1A * 0x28;
-        flags = *(u16 *)(entry + 0xC);
-        if (*(u16 *)(entry + 0xC) & 0x8000) {
+        entry = &D_800CE060[arg0->unk_1A];
+        flags = entry->buttonsRepeat;
+        if (entry->buttonsRepeat & 0x8000) {
             s16 idx = arg0->index;
             arg0->status = 3;
             if (idx >= 0) {
                 func_800226C0(arg0->owner->entries[idx].sfx);
             }
-        } else if (*(u16 *)(entry + 0xC) & 0x4000) {
+        } else if (entry->buttonsRepeat & 0x4000) {
             func_800226C0(record->cancelSfx);
             arg0->index = -1;
             arg0->status = 3;

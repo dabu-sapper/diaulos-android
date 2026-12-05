@@ -233,6 +233,16 @@ void Port_XcheckGameConfirm(void) {
     if (g.out) fprintf(g.out, "C\n"), fflush(g.out);
 }
 
+// RecordSelection_PrepareTwoParties (fragment20): Battle Now! draws both random teams from guRandom, whose state
+// depends on how many frames the main menu idled (func_82208A1C draws once a frame; the port reaches the menu ~8 frames
+// sooner than the console): restart the random numbers alike on both sides, as ares_ref's hook on the same function.
+void Port_XcheckPartyRoll(void) {
+    Init();
+    if (!g.force) return;
+    RestartEffects();
+    if (g.out) fprintf(g.out, "P\n"), fflush(g.out);
+}
+
 void Port_XcheckCommandStart(void) {
     Port_SyncEvent("cmd");
 }

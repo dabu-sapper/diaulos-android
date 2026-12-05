@@ -41,11 +41,6 @@ typedef struct {
     s32 speed;
 } F53Course;
 
-struct Fragment53ControllerRecord {
-    u8 pad[8];
-    u16 buttonsPressed;
-    u8 rest[0x1E];
-};
 
 
 /* PORT: the index func_80037E3C stored in a node (the callbacks read it at N64 +0x14; a pointer slot on the host) */

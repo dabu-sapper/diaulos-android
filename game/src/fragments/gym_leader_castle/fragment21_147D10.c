@@ -3,34 +3,34 @@
 extern void _bzero(void *, s32);
 
 
-// The transition state and flags share this loader-cleared runtime record.
-//@src/2CA0.c
-static F21Transition9680 sTransition9680;
+// PORT: C-owned (D_82509680..D_8250A947). The N64 code also reached its first halfwords through a file static
+// at the same address (func_82508620).
+CellularTransition D_82509680;
 
 void func_82507D90(void) {
-    _bzero(&D_82509680, 0x12C8);
-    D_82509686 = 1;
+    _bzero(&D_82509680, sizeof(D_82509680));
+    D_82509680.steps = 1;
 }
 
 // Each byte holds four two-bit cells in the 160-by-120 transition mask.
-void CellularTransition_SeedCells(s16 *arg0) {
+void CellularTransition_SeedCells(CellularTransition *arg0) {
     s32 i;
     s32 column;
     s32 cell;
     u8 *cells;
-    cells = (u8 *)arg0 + 8;
+    cells = arg0->cells;
     _bzero(cells, 4800);
     for (i = 0; i < 10; i++) {
         column = (s32)(guRandom() % 160U);
         cell = (s32)(guRandom() % 120U) * 160 + column;
         cells[cell >> 2] = (cells[cell >> 2] & ((3 << ((cell & 3) * 2)) ^ 0xFF)) | (1 << ((cell & 3) * 2));
     }
-    if ((((u16 *)arg0)[2] & 1) != 0) {
-        arg0[0] = 4;
-        arg0[1] = 0;
+    if ((arg0->flags & 1) != 0) {
+        arg0->state = 4;
+        arg0->unk_02 = 0;
     } else {
-        arg0[0] = 2;
-        arg0[1] = 0;
+        arg0->state = 2;
+        arg0->unk_02 = 0;
     }
 }
 
@@ -54,7 +54,7 @@ s32 CellularTransition_FindEmptyNeighbors(s32 *arg0, u8 *arg1, s32 arg2, s16 *ar
 /* mkdraft:func_82508014 begin */
 
 
-void func_82508014(s16 *arg0) {
+void func_82508014(CellularTransition *arg0) {
     // FAKE: neither s32 is referenced; the two homes they occupy (with r, also
     // register-only) raise the frame from 0x98 to 0xA0. Removing them scores 50.
     s32 unused_0;
@@ -77,8 +77,8 @@ void func_82508014(s16 *arg0) {
     // uopt's register walk, so D takes fp and the 19200 constant takes s7, as
     // in the target. Without this line the score is 510.
     if (D_82508828[0] == 0) {}
-    if (((u16 *)arg0)[3] > 0) {
-        cells = (u8 *)arg0 + 8;
+    if (arg0->steps > 0) {
+        cells = arg0->cells;
         do {
             filled = 0;
             for (col = 0; col < 19200; col++) {
@@ -109,21 +109,21 @@ void func_82508014(s16 *arg0) {
                 completed = 1;
             }
             row++;
-        } while (row < ((u16 *)arg0)[3]);
+        } while (row < arg0->steps);
     }
     if (completed) {
-        if (arg0[0] == 2) {
-            arg0[0] = 3;
+        if (arg0->state == 2) {
+            arg0->state = 3;
         } else {
-            arg0[0] = 0;
+            arg0->state = 0;
         }
-        arg0[1] = 0;
+        arg0->unk_02 = 0;
     }
 }
 /* mkdraft:func_82508014 end */
 
 void func_82508268(void) {
-    switch (D_82509680) {                           /* irregular */
+    switch (D_82509680.state) {                     /* irregular */
     case 1:
         CellularTransition_SeedCells(&D_82509680);
         return;
@@ -143,7 +143,7 @@ void func_82508268(void) {
 // every command so the store order stays visible to the compiler.
 
 
-void func_825082C8(s16 *arg0) {
+void func_825082C8(CellularTransition *arg0) {
     u8 *cells;
     s32 row;
     s32 col;
@@ -152,7 +152,7 @@ void func_825082C8(s16 *arg0) {
     s32 i;
     s32 x;
 
-    cells = (u8 *)arg0 + 8;
+    cells = arg0->cells;
     gSPDisplayList(D_800D0510++, D_80094DE0);
     gDPSetFillColor(D_800D0510++, 0x00010001);
     i = 0;
@@ -163,7 +163,7 @@ void func_825082C8(s16 *arg0) {
         run = 0;
         start = 0;
         for (col = 0; col < 160; col++, i++) {
-            if (((u16 *)arg0)[2] & 1) {
+            if (arg0->flags & 1) {
                 if ((u8)((cells[i >> 2] >> ((i & 3) * 2)) & 3) != 0) {
                     x = start * 4;
                     if (run != 0) {
@@ -204,9 +204,9 @@ void func_825082C8(s16 *arg0) {
 
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, u16);
 void CellularTransition_Draw(void) {
-    switch (D_82509680) {
+    switch (D_82509680.state) {
     case 1:
-        if (D_82509684 & 1) {
+        if (D_82509680.flags & 1) {
             GfxImage_FillRectangle(&D_800D0510, 0, 0, 640, 480, 1);
         } else {
             func_825082C8(&D_82509680);
@@ -223,16 +223,12 @@ void CellularTransition_Draw(void) {
 }
 
 s32 func_825085E4(void) {
-    struct {
-        s16 unk_00;
-        s16 unk_02;
-        u16 unk_04;
-    } *state = (void *)&D_82509680;
+    CellularTransition *state = &D_82509680;
     s32 result = 0;
 
-    if (state->unk_00 == 0) {
-        state->unk_00 = 1;
-        state->unk_04 &= 0xFFFE;
+    if (state->state == 0) {
+        state->state = 1;
+        state->flags &= 0xFFFE;
         result = 1;
     }
     return result;
@@ -242,9 +238,9 @@ s32 func_825085E4(void) {
 
 
 s32 func_82508620(void) {
-    F21Transition9680 *fields = &sTransition9680;
+    CellularTransition *fields = &D_82509680;
     s32 result = 0;
-    if (D_82509680 == 3) {
+    if (D_82509680.state == 3) {
         fields->state = 1;
         fields->flags |= 1;
         result = 1;
@@ -255,10 +251,10 @@ s32 func_82508620(void) {
 
 
 s32 func_8250865C(void) {
-    return D_82509680 == 3;
+    return D_82509680.state == 3;
 }
 
 
 s32 func_82508670(void) {
-    return D_82509680 == 0;
+    return D_82509680.state == 0;
 }

@@ -170,7 +170,8 @@ s32 SceneMotion_ComputeNearbyDirection(f32 *origin, f32 *direction, MinigameMode
 s16 SceneInput_SelectScoredDirection(s32 index, s32 rank, f32 threshold);
 s16 SceneInput_AdvanceSelectionPhase(s32 index, s32 entry_delay, s32 rank, f32 threshold, s32 release_delay);
 s16 SceneInput_UpdateCpuSelection(s32 index);
-s16 func_86206EF8(void *arg0, void *arg1);
+struct ControllerState;
+s16 func_86206EF8(struct ControllerState *arg0, void *arg1);
 void SceneModels_SelectAlternateAnimation(void);
 void func_8620736C(void);
 void func_8620739C(void);
