@@ -1,6 +1,7 @@
 #include "global.h"
 #include "78D0.h"
 #include "3280.h"
+#include "interp_hooks.h"
 
 
 extern Gfx *D_800D0510;
@@ -41,6 +42,7 @@ void Gfx_SwapDisplayListBuffer(void) {
     entry = state->entries[state->index];
     state->end = (u8 *)entry + state->size;
     D_800D0510 = entry;
+    Port_InterpBeginFrame(entry); // PORT: Smooth motion records this frame's matrices (interp.cpp)
 }
 
 void Gfx_GetDisplayListRange(void **arg0, s32 *arg1) {

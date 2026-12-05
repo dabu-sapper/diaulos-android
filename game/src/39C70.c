@@ -1,5 +1,6 @@
 #include "229E0.h"
 #include "39C70.h"
+#include "interp_hooks.h"
 
 
 // PORT: the transform pool is defined here (229E0.h) and typed (the decomp reaches top, flags[0] and stack[0] at N64
@@ -285,7 +286,10 @@ void Geo_ProcessNodeChildren(void *root) {
                 if (child->unk_10 != NULL) {
                     D_80124D60 = child->unk_10(2, child);
                 }
+                // PORT: Smooth motion tells the matrices of this node (and its children) apart across frames
+                Port_InterpNode(child);
                 ((void (*)(S1_GraphNode *))D_80094924[child->unk_00])(child);
+                Port_InterpNode(root);
             }
             child = child->unk_08;
         } while (child != first);
@@ -620,7 +624,9 @@ void Geo_NodeSwitchCase(S1_GraphNode *root) {
         }
     }
     if (child->unk_01 & 1) {
+        Port_InterpNode(child); // PORT: Smooth motion (as in Geo_ProcessNodeChildren)
         ((void (*)(S1_GraphNode *))D_80094924[child->unk_00])(child);
+        Port_InterpNode(root);
     }
 }
 
