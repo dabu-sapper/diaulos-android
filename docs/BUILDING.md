@@ -1,5 +1,7 @@
 # Building Diaulos
 
+All platforms need Git, CMake 3.20 or newer, Ninja, Python 3 and Clang (with lld on Linux). GCC and MSVC are not supported.
+
 ## Linux
 
 ```sh
