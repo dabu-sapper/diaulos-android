@@ -358,7 +358,7 @@ extern void func_81607408(void);
 extern u8 D_813120C4[4], D_813120C8[4], D_813120CC[4], D_813120D0[4], D_813120D4[4];
 extern Gfx D_80094E38[], D_80094F50[];
 extern const s32 D_813127C0[4];
-extern const s32 D_813127D0[];
+extern const s32 D_813127D0[4];
 void func_8130DEB8(Fragment14Detail *arg0, void *arg1) {
     s32 flag;
     s32 i;
@@ -512,8 +512,11 @@ void func_8130DEB8(Fragment14Detail *arg0, void *arg1) {
 
 // Column offsets and row heights func_8130DEB8 walks. D_813127D0 and D_813127DC are one
 // 4-entry table; IDO turns the 4-iteration loops into pointer compares against D_813127E0.
+// The four moves sit next to the C-Up, C-Right, C-Down and C-Left buttons.
 const s32 D_813127C0[4] = { 179, 254, 230, 155 };
-const s32 D_813127D0[3] = { 116, 140, 164 };
+// PORT: one 4-entry table on the host too. Split as [3] + D_813127DC[1], D_813127D0[3] (the C-Left move's row)
+// read past the array, and the C-Left move was drawn at the top of the detail panel.
+const s32 D_813127D0[4] = { 116, 140, 164, 140 };
 const s32 D_813127DC[1] = { 140 };
 
 extern u8 D_813120B4[];
