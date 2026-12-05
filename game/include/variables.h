@@ -3275,7 +3275,7 @@ extern void *D_8670FF4C; // PORT: a pointer (was s32)
 extern void *D_8670FF50; // PORT: a pointer (was s32)
 extern void* D_8670FF54;
 extern void *D_8670FF58; // PORT: a pointer (was s32)
-extern f32 D_86710C08[];
+extern f32 D_86710C08[5]; // PORT: lane edges; player i steers between [i] and [i + 1] (func_86701C6C), func_86706E34 writes n + 1 = 5
 extern s16 D_86710C40[][0xB4];
 extern f32 D_86710C4C;
 extern f32 D_86710C50;
