@@ -34,10 +34,8 @@ void func_829062B0(s32 arg0) {
     MtxF_SetRotationTranslationF(&sp74, (Vec3f *)temp_a1, &spB4);
     MtxF_ScaleRows(&sp34, &sp74, &spBC);
     MtxF_ToFixed(sp30, &sp34);
-    temp_v0_2 = D_800D0510;
-    D_800D0510 = temp_v0_2 + 1;
-    temp_v0_2->words.w0 = 0xDA380002;
-    temp_v0_2->words.w1 = (uintptr_t)sp30; // PORT: the host pointer (was & 0x1FFFFFFF)
+    // PORT: gSPMatrix (push, load, model view) instead of the raw 0xDA380002 words, so Smooth motion sees it
+    gSPMatrix(D_800D0510++, sp30, G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
     temp_v0_2 = D_800D0510;
     D_800D0510 = temp_v0_2 + 1;
     gSPVertex(temp_v0_2, &D_82912328, 4, 0); // PORT: was (u32)

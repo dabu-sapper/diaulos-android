@@ -295,7 +295,8 @@ def run_port(r, out, extra_env):
             open(os.path.join(final, label + ".frame"), "w").write("%d\n" % cand[0])
         else:
             missing.append(label)
-    shutil.rmtree(shots)
+    if not os.environ.get("PORT_INTERP_SHOTS"):
+        shutil.rmtree(shots)  # (PORT_INTERP_SHOTS: the in-between pictures stay in port_raw/)
     for l in open(os.path.join(out, "port.log"), errors="replace"):
         if l.startswith("*** crash"):  # ([freeze] lines only say a screen stood still, e.g. a menu waiting)
             print("port:", l.strip())
