@@ -234,7 +234,7 @@ s32 func_863006F8(void) {
 
 u32 func_8003570C();
 void func_863007B8(void *arg0) {
-    (*(f32 *)((u8 *)(arg0) + (0x38))) = (f32) ((((f32) func_8003570C() / 4294967296.0f) - 0.5f) * 0.5f);
+    (*(f32 *)((u8 *)(arg0) + (0x38))) = (f32) (((Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f) - 0.5f) * 0.5f);
 }
 
 extern void func_87D00720(f32 *, f32 *, f32 *, f32 *, f32 *);
@@ -742,7 +742,7 @@ void Fragment51_InitPlayerActor(s32 player_index) {
         player->score = 0;
         player->position_x = actor->model.unk_024.x;
         player->position_y = actor->model.unk_024.y;
-        player->unk_38 = func_8003570C() / 4294967296.0f - 0.5f;
+        player->unk_38 = Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f - 0.5f;
         player->unk_34 = 0.5;
         player->companion = Fragment51_CloneScaledActor(actor);
         player->companion_x = player->companion->model.unk_024.x;

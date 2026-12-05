@@ -40,8 +40,8 @@ void func_86305C78(MinigameModelSlot* arg0, f32* arg1) {
     f32 dir_x;
     f32 dir_y;
 
-    dir_x = (arg1[0] + ((f32)func_8003570C() / 4294967296.0f) * D_86307580) - D_86307584;
-    dir_y = (arg1[1] + ((f32)func_8003570C() / 4294967296.0f) * D_86307588) - D_8630758C;
+    dir_x = (arg1[0] + (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f) * D_86307580) - D_86307584;
+    dir_y = (arg1[1] + (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f) * D_86307588) - D_8630758C;
     dot_scale = (arg0->unk_10.y * arg1[1] + arg1[0] * arg0->unk_10.x) * -2.0f;
     arg0->unk_10.x += dir_x * dot_scale;
     arg0->unk_10.y += dir_y * dot_scale;
@@ -541,7 +541,7 @@ void func_86306D3C(void) {
         *(f32 *)(data + 0x10) = 0.0f;
         *(f32 *)(data + 0x14) = 0.0f;
         *(f32 *)(data + 0x18) = 0.0f;
-        obj->frames = (s32)((((f32)func_8003570C() / 4294967296.0f) + 2.0f) * -48.0f);
+        obj->frames = (s32)(((Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f) + 2.0f) * -48.0f);
         func_86304544(obj);
         func_87C03B60(MM_ADDR(0x8F5C), &obj->model.unk_024, position);
         func_800277F0(0x6F02, position);
