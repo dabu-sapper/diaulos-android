@@ -1,5 +1,10 @@
 #include "global.h"
 #include "fragment17.h"
+#include "4F800.h"
+#include "517E0.h"
+#include "4CC20.h"
+extern void* D_8220DA08; // PORT: declaration kept from the port branch (merge)
+extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
@@ -90,7 +95,7 @@ s32 func_82205D78(s32 arg0, void *arg1) {
         if (D_822105F0 == 1) {
             ((UiTextNode *)arg1)->node.status |= 2;
             ((UiTextNode *)arg1)->entry =
-                *(s16 *)(D_8220D8D2 + temp_v0 * 0x34);
+                (s16)Port_ReadBE16(D_8220D8D2 + temp_v0 * 0x34); // PORT: D_8220D8D0 rows are big-endian bytes
         } else {
             ((UiTextNode *)arg1)->node.status &= 0xFFFD;
         }
@@ -152,7 +157,6 @@ s32 func_82205E04(s32 mode, void *state) {
 
 /* mkdraft:func_82205F2C begin */
 
-extern void func_800504BC(s16 *);
 extern void func_8220510C(void *, s32, s16, s16);
 extern void func_822056C0(void *, s32, s16, s16, s32);
 
@@ -337,11 +341,8 @@ s32 func_82206400(s32 arg0, void *arg1) {
 }
 /* mkdraft:func_82206400 end */
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 UiAnimationCursor_Step(u8 *);
-extern s32 func_8004D1FC(u8 *);
 
 
 s32 func_822064DC(s32 arg0, void *arg1) {
@@ -425,26 +426,19 @@ void func_82206804(s32 arg0, void *arg1) { // PORT: takes the node (a UI callbac
  * IDO from loading each address into a base register. */
 
 
-static F17SceneHeader sSceneHeader[1] = { 0 };
-static s32 sSceneValue[1] = { 0 };
-static F17ScenePair sScenePair[1] = { 0 };
-
-extern s32 func_80054CC4(u8 *, u8 *);
-
-// Clears the scene record, then stores arg0 and arg1/arg2. +0x10 stays zero when
-// both arg1 and arg2 are set.
+// PORT: the record was static copies here (sSceneHeader, sSceneValue, sScenePair) while every reader uses the lifted
+// D_8220EB80 (s16 mode), D_8220EB82 (flags), D_8220EB84, D_8220EB88 (the title text node) and D_8220EB90: the
+// clear never reached them. It writes those now (+0x14 is C-owned as D_8220EB94); the word at +0xC has no readers.
 void func_82206854(s32 arg0, s32 arg1, s32 arg2) {
-    s32 i = 0; // FAKE: constant index written as a variable (see F17SceneHeader)
-
-    _bzero(sSceneHeader, 0x18);
-    sSceneHeader[i].flags = 0;
-    sSceneHeader[i].unk_00 = arg0;
-    sSceneValue[i] = arg1;
-    sScenePair[i].unk_00 = arg1;
-    sScenePair[i].unk_04 = arg2;
+    D_8220EB80[0] = arg0;
+    D_8220EB82 = 0;
+    D_8220EB84 = 0;
+    D_8220EB88 = NULL;
+    D_8220EB90 = arg1;
     if ((arg1 != 0) && (arg2 != 0)) {
-        sScenePair[i].unk_00 = 0;
+        D_8220EB90 = 0;
     }
+    D_8220EB94 = arg2;
     func_80054CC4((u8 *)((Fragment17SlideState *)D_8220DA08)->unk_20 + 8, NULL);
 }
 

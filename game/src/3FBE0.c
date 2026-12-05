@@ -1,15 +1,18 @@
 #include "229E0.h"
 #include "3FBE0.h"
+#include "4C2E0.h"
+#include "615D0.h"
+#include "C180.h"
 
 
 void ModelRenderer_InitDisplayRoots(void) {
-    GeoNode_CreateContainer(0, &D_80126420);
+    GeoNode_CreateContainer(0, D_80126420);
     GeoNode_CreateContainer(0, &D_80126438);
 }
 
 // PORT: the model object is a host pointer (was s32); field accesses typed
 void func_8003F018(S1_unk_D_86002F58_004_000 *arg0) {
-    func_8003F03C(arg0, &D_80126420);
+    func_8003F03C(arg0, D_80126420);
 }
 
 void func_8003F03C(S1_unk_D_86002F58_004_000 *arg0, void *arg1) {
@@ -36,8 +39,8 @@ void func_8003F114(u8 *node, s16 animation, s16 model, void *data) {
     ((S1_unk_D_86002F58_004_000 *)node)->unk_000.unk_02 |= 0x20;
     ((S1_unk_D_86002F58_004_000 *)node)->unk_000.unk_02 |= 0x40;
     ((S1_unk_D_86002F58_004_000 *)node)->unk_000.unk_02 &= ~2;
-    ((S1_unk_D_86002F58_004_000 *)node)->unk_0A0.rgba = PORT_BE32(0xFFFFFF00U); // PORT: .rgba holds r, g, b, a in memory order (white, alpha 0)
-    ((S1_unk_D_86002F58_004_000 *)node)->unk_03C.rgba = PORT_BE32(0xFFFFFF00U); // PORT: as above
+    ((S1_unk_D_86002F58_004_000 *)node)->unk_0A0.rgba = 0xFFFFFF00U;
+    ((S1_unk_D_86002F58_004_000 *)node)->unk_03C.rgba = 0xFFFFFF00U;
     ((S1_unk_D_86002F58_004_000 *)node)->poolIndex = 0;
     ((S1_unk_D_86002F58_004_000 *)node)->unk_040.unk_00 = -1;
     ((S1_unk_D_86002F58_004_000 *)node)->unk_040.unk_04 = NULL;
@@ -76,6 +79,11 @@ static void *Port_SceneAnimationBank(void *assetArg, s32 arg) {
         return (void *)func_80003240(Port_CallBlobEntry(asset->entry, arg, 0));
     }
     return ((SceneAnimationBankGetter)asset->entry)(arg, 0);
+}
+
+// PORT: stores the model blob in a type 0xE node's getAnimationBank slot (N64 +0x2C; func_8004DF38 does it on the N64)
+void Model_SetAnimationBlob(void *node, void *blob) {
+    ((SceneAnimationAsset *)node)->entry = blob;
 }
 
 // PORT: the node's getAnimationBank call for code outside this file (the model callback library calls it through
@@ -145,11 +153,21 @@ s32 ModelAnim_SetEventTrack(void *arg0, s32 arg1) {
 }
 
 void func_8003F454(void *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) { // PORT: a host pointer (was s32)
-    Color_SetRGBA((Color_RGBA8 *)&((S1_unk_D_86002F58_004_000 *)arg0)->unk_0A0, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, (u8) (s32) arg4);
+    // PORT: set by name (Color_SetRGBA wrote the bytes in memory order, which a little-endian Color_RGBA8_u32 reverses)
+    Color_RGBA8_u32 *color = &((S1_unk_D_86002F58_004_000 *)arg0)->unk_0A0;
+    color->r = arg1 & 0xFF;
+    color->g = arg2 & 0xFF;
+    color->b = arg3 & 0xFF;
+    color->a = (u8)(s32)arg4;
 }
 
 void func_8003F498(void *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) { // PORT: a host pointer (was s32)
-    Color_SetRGBA((Color_RGBA8 *)&((S1_unk_D_86002F58_004_000 *)arg0)->unk_0A0, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, (u8) (s32) arg4);
+    // PORT: set by name (Color_SetRGBA wrote the bytes in memory order, which a little-endian Color_RGBA8_u32 reverses)
+    Color_RGBA8_u32 *color = &((S1_unk_D_86002F58_004_000 *)arg0)->unk_0A0;
+    color->r = arg1 & 0xFF;
+    color->g = arg2 & 0xFF;
+    color->b = arg3 & 0xFF;
+    color->a = (u8)(s32)arg4;
 }
 
 void func_8003F4DC(u8 *arg0, u8 value) { ((S1_unk_D_86002F58_004_000 *)arg0)->materialAlpha = value; } // PORT: typed (was arg0[0x1D])
@@ -191,13 +209,13 @@ void *func_8003F54C(void *arg0) {
 }
 
 /* mkdraft:func_8003F5AC begin */
-extern s32 HAL_Strcmp(const s8 *, const s8 *);
-extern s16 func_8004B920(s32 arg0, s32 arg1);
 extern char *func_80060F68(char *arg0, char *arg1);
-extern s32 func_800625E0(s32 arg0, s32 arg1);
+extern char *func_800625E0(char *arg0, s32 arg1);
 
 
-ColorAdjustment *func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *arg1) {
+// The tint for a Pokemon's icon: a hue shift from its species, nickname and trainer name. PORT: returns the struct by
+// value; IDO passes the result through a hidden pointer, which the callers' by-value declarations did not.
+ColorAdjustment func_8003F5AC(unk_func_8003F5AC_arg1 *arg1) {
     char sp50[0x10];
     char sp40[0x10];
     ColorAdjustment sp3C;
@@ -210,7 +228,7 @@ ColorAdjustment *func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *ar
     sp3A = func_8004B920(arg1->species, 0);
     sp38 = func_8004B920(arg1->species, 1);
     sp3C.raw = 0;
-    func_800625E0((s32)sp50, arg1->species);
+    func_800625E0((char *)sp50, arg1->species);
     func_80060F68(sp40, (char *)arg1->unk_34);
     if (arg1->species != 0xEB && HAL_Strcmp((const s8 *)sp40, (const s8 *)sp50) != 0) {
         var_a0 = ((arg1->unk_06 >> 8) & 0xFF) + (arg1->unk_06 & 0xFF);
@@ -229,23 +247,24 @@ ColorAdjustment *func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *ar
         }
         sp3C.unk_00 = ((((sp38 - sp3A) << 6) * var_a0) / 255) + (sp3A << 6);
     }
-    *arg0 = sp3C;
-    return arg0;
+    return sp3C;
 }
 /* mkdraft:func_8003F5AC end */
 
 /* mkdraft:func_8003F6E0 begin */
-extern s16 func_8004B920(s32 arg0, s32 arg1);
 extern char *func_80060F68(char *arg0, char *arg1);
-extern s32 func_800625E0(s32 arg0, s32 arg1);
+extern char *func_800625E0(char *arg0, s32 arg1);
 extern s32 HAL_Strcmp(const s8 *a, const s8 *b);
 
 
-SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
+// The same icon tint as func_8003F5AC, with the species given separately: Transform (func_8412B1D4) recolours the
+// user's form with the target's species and the user's own nickname and trainer. Returns the struct by value like
+// func_8003F5AC (IDO passed the result through a hidden pointer in a0; was typed SizeResult).
+ColorAdjustment func_8003F6E0(u8 *arg1, s32 arg2)
 {
     char speciesName[16];
     char nickname[16];
-    SizeResult result;
+    ColorAdjustment result;
     s16 low;
     s16 high;
     s8 *storedName;
@@ -254,7 +273,7 @@ SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
     low = func_8004B920(arg2, 0);
     high = func_8004B920(arg2, 1);
     result.raw = 0;
-    func_800625E0((s32)speciesName, arg1[0]);
+    func_800625E0((char *)speciesName, arg1[0]);
     storedName = (s8 *)(arg1 + 0x34);
     func_80060F68(nickname, storedName);
     if (arg1[0] != 0xEB && HAL_Strcmp(nickname, speciesName) != 0) {
@@ -262,23 +281,24 @@ SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
         for (p = (s8 *)(arg1 + 0x34); *p; p++) {
             sum += *p & 0xff;
         }
-        for (p = (s8 *)(arg1 + 0x40); *p; p++) {
+        for (p = ((unk_func_8003F5AC_arg1 *)arg1)->unk_40; *p; p++) {
             sum += *p & 0xff;
         }
-        result.value = (s16)(((high - low) << 6) * sum / 255 + (low << 6));
+        result.unk_00 = (s16)(((high - low) << 6) * sum / 255 + (low << 6));
     }
     return result;
 }
 /* mkdraft:func_8003F6E0 end */
 
-void func_8003F818(s32 *arg0, s32 arg1) {
-    _bzero(arg0, 0x10);
-    *arg0 = arg1;
+// PORT: the request is typed (SceneBackgroundRequest; were raw N64 offsets and s32 pointers)
+void func_8003F818(SceneBackgroundRequest *arg0, void *arg1) {
+    _bzero(arg0, sizeof(SceneBackgroundRequest)); // PORT: was 0x10, the N64 size
+    arg0->context = arg1;
 }
 
-void func_8003F84C(u8 *arg0, u32 value1, u32 value2) { arg0[4] |= 0x80; *(u32 *)(arg0 + 8) = value1; *(u32 *)(arg0 + 0xC) = value2; }
+void func_8003F84C(SceneBackgroundRequest *arg0, void *value1, void *value2) { arg0->flags |= 0x80; arg0->source = (intptr_t)value1; arg0->background = value2; }
 
-void func_8003F864(u8 *arg0) { arg0[4] = (u8)(arg0[4] & ~0x10); }
+void func_8003F864(SceneBackgroundRequest *arg0) { arg0->flags = (u8)(arg0->flags & ~0x10); }
 
 void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) {
     if (!(request->flags & 0x40) && (request->flags & 0x80)) {
@@ -286,16 +306,16 @@ void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) {
         request->flags |= 0x40;
         request->flags &= ~0x10;
         if (request->flags & 0x20) {
-            PokeIcon_WaitBackgroundLoad((s32)request->context);
-            request->background = *(s32 *)(request->context + 0x3C);
+            PokeIcon_WaitBackgroundLoad((SceneLoadContext *)request->context); // PORT: a pointer (was cast to s32)
+            request->background = ((SceneLoadContext *)request->context)->loadedBackground; // PORT: typed (N64 +0x3C)
             request->flags &= ~0xE0;
         }
     }
 }
 
-void func_8003F904(u8 *arg0) {
-    if (func_80042808(*(s32 *)arg0)) {
-        *(s32 *)(arg0 + 0xC) = *(s32 *)(*(s32 *)arg0 + 0x3C), arg0[4] = (arg0[4] & ~0xE0), arg0[4] |= 0x10;
+void func_8003F904(SceneBackgroundRequest *arg0) { // PORT: typed (were raw offsets and s32 pointers)
+    if (func_80042808((SceneLoadContext *)arg0->context)) {
+        arg0->background = ((SceneLoadContext *)arg0->context)->loadedBackground, arg0->flags = (arg0->flags & ~0xE0), arg0->flags |= 0x10;
     }
 }
 

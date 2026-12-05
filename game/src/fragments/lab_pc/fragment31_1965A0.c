@@ -1,10 +1,18 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment31.h"
+#include "47580.h"
+#include "4AC10.h"
+#include "4CC20.h"
+#include "63CF0.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
+#include "fragment30_globals.h"
 
 
 extern void Input_SetRepeatController(s32);
-extern s32 D_880068B8;
 
 void func_88223320(void) {
     Input_SetRepeatController(D_80087200);
@@ -12,14 +20,13 @@ void func_88223320(void) {
 }
 
 // PORT: Util_Free is declared in port_types.h
-extern s32 D_880068B4;
+
 void func_88223348(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B4 = 1;
     Util_Free(D_88234850);
 }
 
-extern void func_88004990(u8, s32);
 void func_88223384(void) {
     func_88004990(*(*(u8 **)((u8 *)(D_88234850) + 0)), 0);
     D_880068B8 = 1;
@@ -36,7 +43,6 @@ void func_882233BC(s32 arg0) {
 }
 
 /* mkdraft:func_88223418 begin */
-extern void func_800226C0(s32);
 
 // The current slot and two choices occupy the last four bytes of menu state.
 // func_882241B8 allocates 56 bytes and initializes this tail at offset 0x34.
@@ -49,7 +55,7 @@ void func_88223418(void) {
     } change;
     u8 index;
 
-    change.selected = D_882338E0[*(s16 *)((s8 *)(u32)D_88234850 + 0xC)];
+    change.selected = D_882338E0[*(s16 *)((s8 *)D_88234850 + 0xC)];
     change.cleared = 0;
     Input_SetRepeatController(D_80087200);
     func_882233BC(1);
@@ -93,7 +99,7 @@ s32 func_88223554(void) {
         D_88234758[index + 7] = sentinel;
     }
     for (index = 0; index < 2; index = (index + 1) & 0xFF) {
-        value = ((s8 *)(u32)D_88234850)[index + 0x36];
+        value = ((s8 *)D_88234850)[index + 0x36];
         if (sentinel != value) {
             result = 1;
             *output++ = value;
@@ -103,13 +109,9 @@ s32 func_88223554(void) {
 }
 /* mkdraft:func_88223554 end */
 
-extern u8 D_88006020[];
-extern void func_88001900(void);
+
 extern s32 func_880020CC();
-extern void func_8800225C(void *arg0, s16 arg1, s16 arg2);
-extern void func_88002720(void *arg0, u16 arg1, void *arg2);
 extern s32 func_8821B7C0(void);
-extern void func_8821B980(u16 arg0, s32 arg1);
 extern s32 func_8821C0B0(void);
 // FAKE: the state block is read through a pointer-typed load of D_88234850
 // (`*(u8 **)&D_88234850`). This file declares the global as s32, so the plain
@@ -195,20 +197,6 @@ void func_882235CC(void) {
 }
 
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094DE0[];
-extern Gfx D_80094E38[];
-extern u8 D_88005FA0[];
-extern u8 *D_8800ECFC;
-extern u8 *D_8800ED04;
-extern u8 *D_8800ECC8;
-extern u8 *D_8800687C;
-extern void func_880008B0(s16, s16, s16);
-extern void func_88002BA0(u8, u8, u8);
-extern s32 func_8004D1FC(u8 *);
-extern s32 func_8004D27C(u8 *, s32, s32);
-extern void func_88002EC0(s16, s16, u16, u16, u8);
-extern void func_88000C2C(u16, s16, s16, s16, s16, u16, s16, s16, s16, s16);
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 extern s32 func_8004D334(s32, s32);
 extern void func_8004D40C(s32);
@@ -216,16 +204,18 @@ extern void func_8004D5B8(s32, s32, s32, const char *, ...);
 extern void func_800498C4();
 extern void func_880006BC(u8 *);
 extern void func_800496A4();
-extern void *func_88000510(void *, s8);
-extern void func_880006E0(void *);
-extern s32 func_80063270(u8);
+extern Color_88000510 *func_88000510(Color_88000510 *dest, s8 arg0); // PORT: as defined in src/fragments/pokemon_lab_support/fragment29_166060.c
+extern void func_880006E0(Color_88000510 *color); // PORT: as defined in src/fragments/pokemon_lab_support/fragment29_166060.c
+extern char *func_80063270(u8);
 extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);// PORT: as defined in game/src/47580.c
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_80049064(s32, s32, s32, const char *);
-extern void func_8004972C();
-extern void func_800499EC();
-extern void func_8004B314(s32, s32, s32, s32);
-extern void func_8004B2CC(s32, s32, s32, s32, u8, u8, u8, s32);
+
+
+
+
+
+extern void func_80006F70(Gfx **, s16, s16, s16, s16);
+extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw); // PORT: as defined in src/47580.c
 #define ST ((u8 *)D_88234850)
 #define F(o, t) (*(t *)(ST + (o)))
 #define SELECTED(i) D_882338E0[F(0xE, s16) + (i)]
@@ -323,7 +313,7 @@ void func_88223850(void) {
         func_8004D5B8(0x13C, y, 2, "%d", i - (-1 - F(0xE, s16)));
     }
     func_800498C4();
-    func_880006BC(D_88005FA0);
+    func_880006BC(&D_88005FA0);
     func_800496A4(4, 2);
     y = 0xD4 - F(0x26, s16);
     for (i = 0; i < n; i++, y += 0x17) {
@@ -333,13 +323,13 @@ void func_88223850(void) {
     }
     Gfx_SetScissorRect(&D_800D0510, 0, 0, 0x280, 0x1E0);
     func_800496A4(4, 1);
-    func_880006E0(D_88005FA0);
+    func_880006E0(&D_88005FA0);
     func_80048E30(D_8800687C, 0xB2, 0x9D, func_8004C874(0x25, 0x34), 1);
     func_800496A4(8, 1);
     y = 0xC3;
     for (i = 0; i < 2; i++, y += 0x26) {
         if (((s8 *)(ST + 0x36))[i] == -1) {
-            func_880006E0(D_88005FA0);
+            func_880006E0(&D_88005FA0);
             func_80049064(0xE7, y, 1, func_8004C874(0x25, 0x39));
         } else {
             c = ((s8 *)(ST + 0x36))[i];
@@ -347,7 +337,7 @@ void func_88223850(void) {
             func_80049064(0xE7, y, 1, func_80063270(c));
         }
     }
-    func_880006E0(D_88005FA0);
+    func_880006E0(&D_88005FA0);
     for (i = 0, y = 0x110; i < 2; i++, y += 0x24) {
         func_80049064(0xE7, y, 1, func_8004C874(0x25, i + 0x32));
         if (func_8821B7C0() == 0) {
@@ -372,27 +362,25 @@ void func_88223850(void) {
 extern s32 func_88004804(s32, s32, s16, s16, s32, s32, s32, s32, s32,
                          void (*)(void), void (*)(void), void (*)(void),
                          void (*)(void), s32, s32);
-extern void func_88001C6C(void *, u16, u8, s16, u8, s16, s16, s16, s16, s16, s32);
-extern s32 func_80001FF0(void);
-extern u8 D_8800ED50[];
+
 
 void func_882241B8(void) {
     s32 result;
     s32 index;
     s32 first_refresh_rate;
 
-    D_88234850 = (s32)Util_Malloc(0x38);
+    D_88234850 = Util_Malloc(0x38);
     result = func_88004804(0, 3, 167, 146, 0, 1, 220, 220, 180,
                            func_882235CC, func_88223850, func_88223320,
                            func_88223348, 0, 0);
-    *(void **)D_88234850 = D_8800ED50 + result * 0x4C;
+    *(void **)D_88234850 = (u8 *)D_8800ED50 + result * 0x4C;
     *(s16 *)(*(s32 *)D_88234850 + 0x10) = 253;
     *(s16 *)(*(s32 *)D_88234850 + 0x12) = 303;
     D_880068B4 = 0;
     *(s32 *)((u8 *)D_88234850 + 0x30) = 1;
     *(s16 *)((u8 *)D_88234850 + 0x34) = 0;
     for (index = 0; index < 2; index = (index + 1) & 0xFF) {
-        ((s8 *)(u32)D_88234850)[index + 0x36] = D_88234758[index + 7];
+        ((s8 *)D_88234850)[index + 0x36] = D_88234758[index + 7];
     }
     first_refresh_rate = func_80001FF0();
     func_88001C6C((u8 *)D_88234850 + 4, 17, 9, 209, 23, 12,

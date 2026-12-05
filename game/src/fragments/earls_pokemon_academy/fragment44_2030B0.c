@@ -1,24 +1,25 @@
 #include "global.h"
 #include "fragment44.h"
+#include "63CF0.h"
+#include "641E0.h"
+#include "4CC20.h"
+#include "controller.h"
+extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-s32 func_8004C8C0(s32);
+// PORT: func_8004C8C0 is declared in 4CC20.h
 // PORT: func_8004C990 is declared in port_types.h
-void func_8004E308(void*, void*, void*);
-void func_8AC02C80(s32, s32, s32, void*);
-void func_8AC05ED4(s32, s32, s32);
-s32 func_8AC06D8C(s32, s32);
-void func_8AC06E98(void*);
-s32 func_8AF003A8(s16);
-u8* func_8AF00504(s16);
-void func_8AF0A340(void);
+// PORT: func_8004E308 is declared in 4EE50.h
+// PORT: func_8AC02C80 is declared in fragment43.h
+/* PORT: func_8AC05ED4 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+// PORT: func_8AC06E98 is declared in fragment43.h
+// PORT: func_8AF003A8 is declared in fragment44.h
+// PORT: func_8AF00504 is declared in fragment44.h
 
 
 
 /* mkdraft:func_8AF14E40 begin */
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 
 
 // arg4 is a packed RGBA color word (red in the high byte); func_8AF15AD8 passes
@@ -34,8 +35,6 @@ void func_8AF14E40(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u32 arg4) {
 }
 /* mkdraft:func_8AF14E40 end */
 
-extern s16 Trade_GetSelectedBox(s16);
-extern u8 func_80063550(u8, u8);
 // Fills D_8AF337E8[attacker][defender] for the 17 type slots. Trade_GetSelectedBox
 // maps a slot to a type id, and func_80063550 looks up the attacker/defender
 // pair in the type matchup triples at D_80097E90.
@@ -80,9 +79,6 @@ void func_8AF15120(u8 arg0) {
     }
 }
 
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
-extern s16 func_8AF01530(s16);
 void func_8AF152A8(void) {
     s32 i;
     s16 a;
@@ -97,7 +93,6 @@ void func_8AF152A8(void) {
     }
 }
 
-extern s32 func_8004D1FC(u8 *);
 void func_8AF15384(u8 arg0) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, 0xF0A7008, 0);
@@ -122,8 +117,6 @@ void func_8AF15384(u8 arg0) {
     }
 }
 
-extern Gfx *D_800D0510;
-
 void func_8AF154EC(s32 arg0, s32 arg1) {
     gSPTextureRectangle(D_800D0510++, arg0 << 2, arg1 << 2,
                         (arg0 + 24) << 2, (arg1 + 24) << 2,
@@ -144,16 +137,13 @@ void func_8AF15584(s16 arg0, s16 arg1, s16 arg2) {
     }
 }
 
-extern s32 D_8AF2BDC4;
-extern void func_8AC00738(void);
-extern void func_8AC0077C(s32, s32, s32, s32);
-extern void func_8AC043A8(s32, s32, s32);
-extern void func_8AC043E0(s32, s32, s32);
-extern void func_8AF0A3A8(s32, s32, s16);
-extern void func_8AF15584(s16, s16, s16);
+// PORT: func_8AC00738 is declared in fragment43.h
+// PORT: func_8AC0077C is declared in fragment43.h
+// PORT: func_8AC043A8 is declared in fragment43.h
+// PORT: func_8AC043E0 is declared in fragment43.h
 
 
-void func_8AF15670(s32 arg0)
+void func_8AF15670(UiNode *arg0)
 {
     s32 pad[1]; // FAKE: never accessed; its 4 bytes at 0x38(sp) make the frame 0x48
     struct {
@@ -169,11 +159,11 @@ void func_8AF15670(s32 arg0)
     s32 var_s2;
     s32 var_s3;
 
-    temp_s3 = (*((s16 *) (arg0 + 8))) + 0x3C;
-    temp_s5 = ((*((s16 *) (arg0 + 8))) - D_8AF33C7A) + 0x3C;
-    temp_s4 = (*((s16 *) (arg0 + 0xA))) + 0x14;
-    ss.c = *((s16 *) (arg0 + 0xA));
-    ss.a = *((s16 *) (arg0 + 0xE));
+    temp_s3 = arg0->x + 0x3C;
+    temp_s5 = (arg0->x - D_8AF33C7A) + 0x3C;
+    temp_s4 = arg0->y + 0x14;
+    ss.c = arg0->y;
+    ss.a = arg0->height;
     var_s1 = temp_s4;
     var_s2 = temp_s3 - 0x14;
     for (var_s0 = 0; var_s0 < 0x11; var_s0++) {
@@ -241,17 +231,13 @@ void func_8AF15954(s16 value, s16 x, s16 y) {
     }
 }
 
-extern void func_8AC00738(void);
-extern void func_8AC0077C(s32, s32, s32, s32);
-extern void func_8AC043A8(s32, s32, s32);
-extern void func_8AC043E0(s32, s32, s32);
-extern void func_8AF0A3A8(s32, s32, s16);
-extern void func_8AF14E40(s16, s16, s16, s16, u32);
-extern void func_8AF15954(s16, s16, s16);
-extern s32 D_8AF2BDC4;
+// PORT: func_8AC00738 is declared in fragment43.h
+// PORT: func_8AC0077C is declared in fragment43.h
+// PORT: func_8AC043A8 is declared in fragment43.h
+// PORT: func_8AC043E0 is declared in fragment43.h
 
 
-void func_8AF15AD8(s32 arg0) {
+void func_8AF15AD8(UiNode *arg0) {
     s16 grid_x;
     s16 grid_y;
     s16 width;
@@ -261,12 +247,12 @@ void func_8AF15AD8(s32 arg0) {
     u8 first;
     u8 second;
 
-    grid_x = *(s16 *) (arg0 + 8) + 20;
-    grid_y = *(s16 *) (arg0 + 0xA) + 20;
-    width = *(s16 *) (arg0 + 0xC);
-    height = *(s16 *) (arg0 + 0xE);
-    func_8AC0077C(*(s16 *) (arg0 + 8), *(s16 *) (arg0 + 0xA),
-                  *(s16 *) (arg0 + 8) + width, *(s16 *) (arg0 + 0xA) + height);
+    grid_x = arg0->x + 20;
+    grid_y = arg0->y + 20;
+    width = arg0->width;
+    height = arg0->height;
+    func_8AC0077C(arg0->x, arg0->y,
+                  arg0->x + width, arg0->y + height);
 
     for (i = 0; i < D_8AF33C80; i++) {
         first = D_8AF33770[D_8AF33C72 + i][0];
@@ -307,9 +293,7 @@ void func_8AF15AD8(s32 arg0) {
     D_8AF33DB8 = ((s16 *) ((u8 *) &D_8AF33DB0 + 8))[0] + 1;
 }
 
-extern void func_8AF15670(s32);
-extern void func_8AF15AD8(s32);
-s32 func_8AF15E80(s32 arg0, s32 arg1) {
+s32 func_8AF15E80(s32 arg0, UiNode *arg1) {
     if ((arg0 != 0) && (arg0 == 1)) {
         switch (D_8AF33C78) {                       /* irregular */
         case 0:
@@ -336,7 +320,7 @@ void func_8AF15EF0(void) {
 
 
 void func_8AF15F28(void) {
-    s32 temp_v0;
+    UiNode *temp_v0;
 
     func_8004C8C0(179);
     D_8AF33DAC = func_8004C990(179, 1);
@@ -350,8 +334,8 @@ void func_8AF15F28(void) {
     // "onof", "r_l_" and "r_r_".
     D_8AF337E0 = func_8AC06D8C(temp_v0, 0x706F5F77);
     func_8004E308(D_8AF337E0, (s32 *)func_8AF15E80, 0);
-    func_8AC05ED4(temp_v0, 0x79615F6C, &D_8AF33CB8);
-    func_8AC05ED4(temp_v0, 0x79615F72, &D_8AF33D30);
+    func_8AC05ED4(temp_v0, 0x79615F6C, D_8AF33CB8);
+    func_8AC05ED4(temp_v0, 0x79615F72, D_8AF33D30);
     D_8AF337E4 = func_8AC06D8C(temp_v0, 0x6F6E6F66);
     func_8AC02C80(temp_v0, 0x725F6C5F, 0x725F725F, D_8AF33C88);
     func_8AF15080();
@@ -361,29 +345,10 @@ void func_8AF15F28(void) {
 }
 
 /* mkdraft:func_8AF16064 begin */
-extern void func_8AC007FC(void);
-extern void func_8AC062A4(void *, u16);
-extern void func_8AC06328(void *, u16);
+// PORT: func_8AC007FC is declared in fragment43.h
+// PORT: func_8AC062A4 is declared in fragment43.h
+// PORT: func_8AC06328 is declared in fragment43.h
 extern void func_8AF00130(s32);
-extern void func_8AF15120(u8);
-extern void func_8AF16774(u8);
-extern void func_8AF16878(u8, u8);
-extern void func_8AF16EF0(s16);
-
-// D_8AF263C0 holds &D_8AF2A590, the per-frame copy of ControllerState D_80087200 that
-// func_8AF0007C takes (asm/us/data/fragments/44/fragment44_data.data.s holds the
-// initialiser, and no code stores to the pointer), so the words below are the
-// controller record's button fields at the same offsets.
-//@include/controller.h
-//@src/fragments/44/fragment44_1EE290.c
-typedef struct MenuInputState {
-    u8 header[6];
-    /* 0x06 */ u16 held;
-    /* 0x08 */ u16 pressed;
-    /* 0x0A */ u16 released;
-    /* 0x0C */ u16 repeat;
-} MenuInputState;
-extern MenuInputState *D_8AF263C0;
 
 // Frame handler for the type matchup grid that func_8AF15F28 sets up and func_8AF15670
 // draws (20 is its row spacing). D_8AF33770 holds the type pairs the C buttons pick,
@@ -417,8 +382,8 @@ s16 func_8AF16064(void) {
     // and "ya_r"; func_8AC06328 is func_8AC062A4 with the offset subtracted instead of
     // added.
     //@src/fragments/43/fragment43_1E5A10.c
-    func_8AC062A4(&D_8AF33CB8, D_8AF2BDC6);
-    func_8AC06328(&D_8AF33D30, D_8AF2BDC6);
+    func_8AC062A4(D_8AF33CB8, D_8AF2BDC6);
+    func_8AC06328(D_8AF33D30, D_8AF2BDC6);
 
     // Holding A or B suppresses the C-button picks below. func_8AF00130 asks
     // func_800226C0 for the sound effects: 1 = cursor move and 3 = cancel, the codes
@@ -462,7 +427,7 @@ s16 func_8AF16064(void) {
         // Bit 0 of the u16 at D_8AF337E4 + 2 is raised while the grid is in mode 0 and
         // cleared in mode 3; D_8AF337E4 is the object func_8AF15F28 looks up under the
         // ASCII tag "onof".
-        *(u16 *)((u8 *)D_8AF337E4 + 2) |= 1;
+        D_8AF337E4->status |= 1;
         if (D_8AF263C0->pressed & B_BUTTON) {
             func_8AF00130(3);
             result = 7;
@@ -553,7 +518,7 @@ s16 func_8AF16064(void) {
         break;
     }
     case 3:
-        *(u16 *)((u8 *)D_8AF337E4 + 2) &= ~1;
+        D_8AF337E4->status &= ~1;
         // Either button closes the row view and restores the cursor it was opened on.
         if ((D_8AF263C0->pressed & B_BUTTON) || (D_8AF263C0->pressed & A_BUTTON)) {
             func_8AF00130(3);
@@ -605,7 +570,7 @@ s16 func_8AF16064(void) {
 }
 /* mkdraft:func_8AF16064 end */
 
-extern void func_8AC05F00(void *);
+// PORT: func_8AC05F00 is declared in fragment43.h
 void func_8AF1666C(void) {
     if (D_8AF33C78 == 3) {
         if (D_8AF33C72 > 0) {

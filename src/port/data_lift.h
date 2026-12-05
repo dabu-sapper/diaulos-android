@@ -90,6 +90,9 @@ const uint8_t* Lift_ImageData(uint32_t addr, uint32_t len);
 // Host address of an N64 address in lifted data or code (NULL if unknown). Unnamed data is lifted on first use as
 // bytes.
 void* Lift_Resolve(uint32_t addr);
+// As Lift_Resolve, for data read as the given type (a gLiftTypeOf_* index): unnamed data there is lifted as that type,
+// with its pointers followed as their pointee types (PORT_LIFT_AS in game/include/port_types.h).
+void* Lift_ResolveAs(uint32_t addr, int type);
 // Whether a host pointer lies in lifted data that kept its N64 (big-endian byte) form: byte-typed symbols and unnamed
 // data. Display lists and geo layouts there are read as raw ROM-format data.
 int Lift_IsRaw(const void* host);

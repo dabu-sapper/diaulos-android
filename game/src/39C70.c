@@ -452,8 +452,8 @@ void Geo_NodeBackground(u8 *arg0) {
 }
 
 void Geo_NodeClearDepth(s32 arg0) {
-    void *state = (u8 *)D_80094908 + 0x18;
-    GfxImage_ClearDepthRectangle(&D_800D0510, *(s16 *)((u8 *)state + 4), *(s16 *)((u8 *)state + 6), *(s16 *)((u8 *)state + 8), *(s16 *)((u8 *)state + 10));
+    S1_unk_D_86002F34_00C_018 *state = &((S1_unk_D_86002F34_00C *)D_80094908)->unk_18; // PORT: typed (was N64 offsets 0x18 + 4..10)
+    GfxImage_ClearDepthRectangle(&D_800D0510, state->x, state->y, state->width, state->height);
     gDPPipeSync(D_800D0510++);
     gDPSetCycleType(D_800D0510++, G_CYC_2CYCLE);
 }
@@ -469,6 +469,15 @@ void Geo_NodeFog(S1_GraphNode *root) {
     gDPSetColor(D_800D0510++, G_SETFOGCOLOR, node->unk_1C);
 }
 
+// PORT: writes a light's colour bytes as the N64's word stores laid them out (r, g, b, a over col[] + pad1, and again
+// over colc[] + pad2)
+static void Geo_StoreLightColor(Light *light, Color_RGBA8_u32 color) {
+    light->l.col[0] = light->l.colc[0] = color.r;
+    light->l.col[1] = light->l.colc[1] = color.g;
+    light->l.col[2] = light->l.colc[2] = color.b;
+    light->l.pad1 = light->l.pad2 = color.a;
+}
+
 void Geo_NodeLight(S1_GraphNode *root) {
     SceneDirectionalLight *node = (SceneDirectionalLight *)root;
     SceneLightRecord *light;
@@ -479,14 +488,14 @@ void Geo_NodeLight(S1_GraphNode *root) {
     light = (SceneLightRecord *)&D_80094910->lights->l[D_80094910->lightCount];
     if (node->overrideDirection == 0) {
         light->directional.l.pad1 = 0;
-        *(u32 *)light->directional.l.col = node->color.rgba;
-        *(u32 *)light->directional.l.colc = node->color.rgba;
+        // PORT: the N64 stored .rgba (0xRRGGBBAA) as a word over col[] + pad1 (and colc[] + pad2); stored by byte here,
+        // since the word would land byte-reversed on a little-endian host
+        Geo_StoreLightColor(&light->directional, node->color);
         light->directional.l.dir[0] = (120.0f * D_80088E50[((u16)node->pitch >> 4)]) * D_80087E50[((u16)node->yaw >> 4)];
         light->directional.l.dir[1] = 120.0f * D_80087E50[((u16)node->pitch >> 4)];
         light->directional.l.dir[2] = (120.0f * D_80088E50[((u16)node->pitch >> 4)]) * D_80088E50[((u16)node->yaw >> 4)];
     } else {
-        light->point.color = node->color.rgba;
-        light->point.colorCopy = node->color.rgba;
+        Geo_StoreLightColor(&light->directional, node->color); // PORT: by byte (was point.color/colorCopy = .rgba)
         light->point.position.x = node->direction.x;
         light->point.position.y = node->direction.y;
         light->point.position.z = node->direction.z;
@@ -508,18 +517,20 @@ void Geo_NodeLight(S1_GraphNode *root) {
 void func_8003B03C(s32 arg0) {}
 
 void Geo_NodeAmbientLight(void *root) {
-    SceneAmbientLightNode *node = root;
+    // PORT: the ambient light node's colour is three bytes (GeoNode_CreateAmbientLight); read by name, not through a
+    // Color_RGBA8_u32 (whose named bytes follow the number's order on the host)
+    S1_unk_D_86002F34_alt19 *node = root;
     s32 i;
     Lights7 *lights;
     lights = D_80094910->lights;
-    if (node->color.r == 0xFF && node->color.g == 0xFF && node->color.b == 0xFF) {
+    if (node->r == 0xFF && node->g == 0xFF && node->b == 0xFF) {
         lights->a.l.colc[0] = lights->a.l.col[0];
         lights->a.l.colc[1] = lights->a.l.col[1];
         lights->a.l.colc[2] = lights->a.l.col[2];
     } else {
-        lights->a.l.colc[0] = lights->a.l.col[0] = node->color.r;
-        lights->a.l.colc[1] = lights->a.l.col[1] = node->color.g;
-        lights->a.l.colc[2] = lights->a.l.col[2] = node->color.b;
+        lights->a.l.colc[0] = lights->a.l.col[0] = node->r;
+        lights->a.l.colc[1] = lights->a.l.col[1] = node->g;
+        lights->a.l.colc[2] = lights->a.l.col[2] = node->b;
     }
     D_80094910->activeLights = D_80094910->lightCount;
     gSPSetGeometryMode(D_800D0510++, G_LIGHTING);
@@ -786,7 +797,7 @@ void Geo_NodeModelPart(void *root) {
             if (node->modelId >= 0) {
                 func_80070860(node);
             }
-            reset_color.rgba = PORT_BE32(0xFFFFFF00); // PORT: .rgba holds r, g, b, a in memory order
+            reset_color.rgba = 0xFFFFFF00;
             GeoRender_SetMaterialParams(reset_color, 0xFF, 0);
             D_8009491C = NULL;
         }

@@ -1,5 +1,10 @@
 #include "global.h"
+#include "72C30.h" // PORT: MinigameSession
 #include "fragment64.h"
+#include "3280.h"
+#include "fragments/minigame_shared_math/fragment3.h"
+#include "36300.h"
+#include "controller.h"
 
 
 void func_87F0E660(unk_func_87F0E660 *arg0) {
@@ -125,11 +130,11 @@ s32 func_87F0E84C(void *arg0, void *arg1, u8 arg2) {
 /* mkdraft:func_87F0E84C end */
 
 extern u8 D_87F113D0[];
-extern s32 func_800625E0(s32, s32);
+extern char *func_800625E0(char *, s32);
 void func_87F0E978(u8 *arg0, s32 arg1) {
     arg0[0] = 0;
     arg0[4] = D_87F113D0[arg1];
-    func_800625E0((s32)(arg0 + 0x38), arg0[4]);
+    func_800625E0((char *)(arg0 + 0x38), arg0[4]);
     if (arg0[4] == 0x19) {
         arg0[0x22] |= 2;
     }
@@ -149,15 +154,16 @@ void func_87F0E9D8(void *arg0, void *arg1, s32 arg2) {
 #define NULL ((void *)0)
 
 
-extern u32 func_8003570C(void);
-extern u8 D_800CE060[];
 
 
-void func_87F0EA40(Elem *arg0, u8 arg1)
+
+// Picks, for each port and mini-game, the mon it plays with: from the port's Game Boy party when bit i of arg1 is set,
+// else from the session's default mons. PORT: typed on MinigameSession (Elem used host pointer sizes for the N64 table).
+void func_87F0EA40(MinigameSession *arg0, u8 arg1)
 {
   s32 i;
   s32 row;
-  u8 *state;
+  ControllerState *state; // PORT: typed (stepped by the N64 size 0x28)
   s32 m;
   s32 selected;
   void *records[3];
@@ -175,7 +181,7 @@ void func_87F0EA40(Elem *arg0, u8 arg1)
         {
           if (D_87F113E4[(row * 3) + m] != (-1))
           {
-            records[m] = (void *) (&arg0[i].unk_30[D_87F113E4[(row * 3) + m]].unk_00[0]);
+            records[m] = (void *) (arg0->ports[i] + 0x30 + D_87F113E4[(row * 3) + m] * 0x5C);
           }
           else
           {
@@ -185,7 +191,7 @@ void func_87F0EA40(Elem *arg0, u8 arg1)
         else
           if (D_87F113E4[(row * 3) + m] != (-1))
         {
-          records[m] = (void *) ((((u8 *) arg0) + (D_87F113E4[(row * 3) + m] * 0x5C)) + (0, 0x1B00)); // FAKE: diff score 20 without the comma; it flips the addu operand order.
+          records[m] = (void *) arg0->defaultMons[D_87F113E4[(row * 3) + m]];
         }
         else
         {
@@ -193,16 +199,16 @@ void func_87F0EA40(Elem *arg0, u8 arg1)
         }
       }
 
-      if ((arg1 & (1 << i)) && ((*((u16 *) (state + 6))) & 0xB))
+      if ((arg1 & (1 << i)) && (state->buttonsHeld & 0xB))
       {
         if (1) // FAKE: diff score 555 without this wrapper; it isolates the selection diamond for the allocator.
         {
-          if ((*((u16 *) (state + 6))) & 8)
+          if (state->buttonsHeld & 8)
           {
             selected = 2;
           }
           else
-            if ((*((u16 *) (state + 6))) & 2)
+            if (state->buttonsHeld & 2)
           {
             selected = 0;
           }
@@ -266,15 +272,15 @@ void func_87F0EA40(Elem *arg0, u8 arg1)
       {
         selected = 0;
       }
-      arg0[i].unk_00[row] = records[selected];
+      arg0->mons[i][row] = records[selected];
     }
 
-    state += 0x28;
+    state++;
   }
 
 }
 
-void func_87F0EA40(Elem *arg0, u8 arg1);
+void func_87F0EA40(MinigameSession *arg0, u8 arg1);
 void func_87F0EDDC(void *arg0, u8 arg1) {
     func_87F0EA40(arg0, arg1);
     func_87F0E660(arg0);
@@ -300,8 +306,6 @@ void func_87F0EE0C(unk_func_87F0EE0C *arg0) {
     }
 }
 
-extern void fragment3_main(void *);
-extern void func_81A005F0(void *);
 void func_87F0EECC(void) { fragment3_main(&D_87F15BB0); func_81A005F0(&D_87F15BB0); }
 
 void func_87F0EEFC(void *arg0, s32 arg1) {
@@ -419,7 +423,6 @@ void func_87F0F234(s32 arg0, s8 *arg1) {
     }
 }
 
-extern s32 func_81A00074(u8 *, s32);
 
 
 s32 func_87F0F2B8(unk_func_87F0F2B8 *ports, s32 port) {
@@ -433,7 +436,7 @@ s32 func_87F0F2B8(unk_func_87F0F2B8 *ports, s32 port) {
                 func_87F0F234(port, &ports[port].items[i].unk_30);
             }
         }
-        if (func_81A00074((u8 *)&D_87F15BB0, port)) {
+        if (func_81A00074(&D_87F15BB0, port)) {
             result = 1;
         }
     } else {
@@ -467,11 +470,10 @@ void func_87F0F3E4(void *arg0) {
     } while (i != 4);
 }
 
-extern void func_81A0022C(void *);
 void StageLoader_UpdateSegments(void) {
     func_81A0022C(&D_87F15BB0);
 }
 
 u32 func_87F0F468(void) {
-    return D_87F15BB8;
+    return D_87F15BB0.result; // PORT: was D_87F15BB8, the record's +8
 }

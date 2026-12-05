@@ -216,7 +216,7 @@ s32 osGbpakCheckConnector(void* pfs, u8* status) { (void)pfs; if (status) *statu
 // No Controller Pak either: no bit set in the pattern
 s32 osPfsIsPlug(void* mq, u8* pattern) { (void)mq; if (pattern) *pattern = 0; return 0; }
 
-// Plethron's battle cross-check and route tools (xcheck.cpp) are not part of Diaulos yet: always inactive
+// Move-animation frame capture and battle boot (Plethron's xcheck.cpp) are not ported: always inactive
 int Port_XcheckAnimActive(void) { return 0; }
 const char* Port_XcheckFramePath(void) { return NULL; }
 int Port_XcheckWantDraw(void) { return 0; }
@@ -225,12 +225,13 @@ const char* Port_BattleFramePath(int* w, int* h) { (void)w; (void)h; return NULL
 void Port_BattleFrameWritten(void) {}
 int Port_MoveCoverageState(char* buf, int size) { (void)buf; (void)size; return 0; }
 
-// TODO(port): the sound engine is not ported yet (game/src/35D60.c, Audio_ThreadMain). PORT_AUDIO=1 runs it anyway.
+// The sound engine runs unless PORT_AUDIO=0 (a debugging switch: the game then runs without it, its waits on the
+// engine skipped, game/src/35D60.c). Whether it is heard is PORT_SOUND's business (src/port/audio_out.cpp).
 int Port_AudioEnabled(void) {
     static int sEnabled = -1;
     if (sEnabled < 0) {
         const char* v = getenv("PORT_AUDIO");
-        sEnabled = v != NULL && v[0] == '1';
+        sEnabled = !(v != NULL && v[0] == '0');
     }
     return sEnabled;
 }

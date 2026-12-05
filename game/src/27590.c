@@ -1,11 +1,11 @@
 #include "229E0.h"
 #include "27590.h"
+#include "audio_functions.h"
 
 
 // Sounds per bank, summed by Audio_BuildAndDispatchSoundEvent.
 const u8 D_800A3990[] = { 8, 15, 18, 12, 8, 11, 13, 6, 26, 12, 12, 7, 25 };
 
-extern u32 func_800194A0(void);
 
 
 extern AudioTuneRecord_80026990 D_800918DC[];
@@ -258,12 +258,12 @@ void func_80027490(void) {
     }
 }
 
-s32 func_800275E8(u8 arg0, Candidate275E8Bits *arg1) {
-    arg1->value = D_80090BBC[arg0][0];
-    arg1->active = 1;
-    if (arg1->active == 1) {
-        return arg0;
-    }
+// Custom sequence function 0 (set by command 0xE4): the channel's pitch from the D_80090BB8 record for value.
+// The decomp's "return arg0" sits behind a test that always passes.
+u32 func_800275E8(s8 value, SequenceChannel *channel) {
+    channel->freqScale = D_80090BBC[(u8)value][0];
+    channel->changes.s.freqScale = TRUE;
+    return (u8)value;
 }
 
 // Consumes the pending mode request and advances a timed sequence of command 0x49 values.
@@ -331,8 +331,6 @@ void func_800277F0(u16 resource_id, void *context) {
 }
 
 // extern void Audio_BuildAndDispatchSoundEvent(u16, u8, ResourceContext_80027774 *); /* PORT: conflicts with 229E0.h; linker alias of Audio_BuildAndDispatchSoundEvent; u8 2nd param = in-place narrowing */
-extern void func_80027E30(void);
-extern void func_80027F4C(void);
 
 /* include/229E0.h declares func_8002781C variadic so func_800277C4's
  * two-argument call leaves a2 untouched (retail does the same). IDO accepts
@@ -450,11 +448,11 @@ void Audio_BuildAndDispatchSoundEvent(u16 encoded, s32 offset, ResourceContext_8
     if (event->sound >= total) event->sound = total - 1;
     event->count = 0;
     for (i = 0; i < 16; i++) {
-        if ((*(u16 *)(D_80090D28[event->sound] + 10) >> i) & 1) {
+        if ((((unk_D_80090D28 *)D_80090D28)[event->sound].unk_0A >> i) & 1) {
             event->count++;
         }
     }
-    event->mask = *(u16 *)(D_80090D28[event->sound] + 10);
+    event->mask = ((unk_D_80090D28 *)D_80090D28)[event->sound].unk_0A;
     if (event->bank != 6 && ((D_80090D28[event->sound][13] >> 1) & 1)) {
         if ((u8)offset * event->count >= 49) return;
         for (i = 0; i < (u8)offset * event->count; i++) {
@@ -517,9 +515,9 @@ void func_80027E30(void) {
     func_80018728(0x82020900, 0);
     func_80018704(0x41020000, 0.648f);
     for (i = 0; i < 16; i = (i + 1) & 0xFF) {
-        func_80018728(((u8)i << 8) | 0x10020000, (u32)&D_80090BB8[i]);
+        AudioThread_QueueCmdPtr(((u8)i << 8) | 0x10020000, &D_80090BB8[i]); // PORT: pointer data
     }
-    func_80018728(0xE4000000, func_800275E8);
+    AudioThread_QueueCmdPtr(0xE4000000, func_800275E8); // PORT: pointer data
 }
 /* mkdraft:func_80027E30 end */
 

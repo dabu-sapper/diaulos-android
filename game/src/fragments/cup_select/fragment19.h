@@ -2,6 +2,7 @@
 #define _FRAGMENT19_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef struct F19WipeSetup {
     /* 0x00 */ s16 unk_00;
@@ -159,8 +160,8 @@ s32 func_8230362C(s32 arg0, s32 arg1);
 s32 func_82303B5C(void);
 void func_82303B94(s32 arg0, s8 *arg1);
 void func_82303E14(u8 *arg0);
-s32 func_82304260(s32 arg0, u8 *arg1);
-s32 func_823043D8(s32 arg0, void *arg1);
+s32 func_82304260(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
+s32 func_823043D8(s32 arg0, void *arg1); // PORT: as defined in src/fragments/cup_select/fragment19_124E40.c
 s32 func_823049A8(s32 arg0, s32 arg1);
 s32 func_82304C88(s32 arg0, s32 arg1);
 s32 func_823052FC(s32 arg0, s32 arg1);
@@ -172,5 +173,32 @@ void func_823059D4(void);
 void func_823059F0(void);
 void func_82305A0C(void);
 s32 func_82305A4C(void);
+
+
+void func_82300020(s32 arg0);
+void func_8230125C(void);
+s32 func_82301434(s32 arg0, u8 *arg1);
+s32 func_823014EC(s32 arg0, u8 *arg1);
+s32 func_823015B0(s32 arg0, u8 *arg1);
+s32 func_82301638(s32 arg0, u8 *arg1);
+s32 func_823016B4(s32 arg0, u8 *arg1);
+s32 func_82301814(s32 arg0, u8 *arg1);
+s32 func_82301964(s32 arg0, u8 *arg1);
+s32 func_823019F4(s32 arg0, u8 *arg1);
+s32 func_82301B2C(s32 arg0, u8 *arg1);
+s32 func_82301C80(s32 arg0, u8 *arg1);
+s32 func_82301EF0(s32 arg0, s16 *arg1);
+s32 func_82303A04(s32 arg0, s32 arg1);
+void func_82303D60(Vec2s *arg0, Vec2s *arg1, Vec2s *arg2);
+s32 func_82303D84(u32 arg0);
+s32 func_82304520(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
+void func_82304608(s32 x, s32 y, void *texture, u8 *colorTop, u8 *colorBottom, s32 alpha);
+void func_82304F5C(s32 x, s32 y, void *texture, void *colorTop, void *colorBottom, s32 alpha);
+void func_8230583C(u8 *arg0);
+
+
+extern s16 D_82305E68[];
+extern void *D_82305EA8; // PORT: the chosen cup's rules record (a pointer; was s32)
+extern Vec2s D_82306AF4;
 
 #endif // _FRAGMENT19_H_

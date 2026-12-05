@@ -10,6 +10,9 @@ import json, re, sys, pathlib
 
 dec = pathlib.Path(sys.argv[1])
 mp = (dec / "build/pokestadiumgs-us.map").read_text(errors="replace").splitlines()
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from port_names import rename_lines  # Diaulos-only names (tools/port_names.txt)
+mp = rename_lines(mp)
 
 sec_hdr = re.compile(r"^\.([A-Za-z_0-9]+)(?:\s+0x([0-9a-f]+)\s+0x([0-9a-f]+)(?:\s+load address 0x([0-9a-f]+))?)?\s*$")
 sec_cont = re.compile(r"^\s+0x([0-9a-f]+)\s+0x([0-9a-f]+)(?:\s+load address 0x([0-9a-f]+))?\s*$")

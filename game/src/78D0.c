@@ -1,5 +1,6 @@
 #include "global.h"
 #include "78D0.h"
+#include "3280.h"
 
 
 extern Gfx *D_800D0510;

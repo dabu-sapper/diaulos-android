@@ -2,6 +2,8 @@
 #include "color_adjustment.h"
 #include <stdarg.h>
 #include "4CC20.h"
+#include "4420.h" // BinArchive
+#include "3FBE0.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u16 Color_AdjustRGB5551(); // parameters of a type this file does not declare
@@ -740,7 +742,6 @@ typedef union ResourceIconTint {
     S1_arg1_func_80010CA8 tint;
     Result_8004B9E0 result;
 } ResourceIconTint;
-extern S1_arg1_func_80010CA8 func_8003F5AC(u8*);
 extern s32 Pokemon_GetDisplaySpecies(u8*);
 extern s32 func_8003F954(u16);
 extern s32 func_8006456C(s32);
@@ -761,7 +762,7 @@ u8* func_8004D878(u8* destination, s32 id, u8* mon) {
         if (mon == NULL) {
             result = func_8004D720(destination, id, 0, 0);
         } else {
-            work.color.tint = func_8003F5AC(mon);
+            work.color.tint = func_8003F5AC((unk_func_8003F5AC_arg1 *)mon);
             work.mode = 0;
             id = Pokemon_GetDisplaySpecies(mon);
             if (id == 0xEB) {
@@ -960,127 +961,129 @@ void *func_8004DE3C(void *arg0, s32 arg1) { // PORT: arg0 is a pool state (was s
     return var_v1;
 }
 
-// PORT: func_8004C3B0 is declared in port_types.h
-typedef struct HandlerResult_DE84D { u8 pad[8]; s32 *table; } HandlerResult_DE84D;
-s32 func_8004DE84(s32 arg0, s32 arg1) {
-    s32 var_v1;
-    s32 temp_a0;
-    s32 temp_v0;
-    var_v1 = 0;
-    if (D_80097120 != 0) {
-        temp_a0 = *(s32 *)((u8 *)(u32)D_80097120 + 0x24);
-        if (temp_a0 != 0) {
-            temp_v0 = func_8004C3B0(temp_a0, arg0);
-            if (temp_v0 != 0) {
-                var_v1 = ((HandlerResult_DE84D *(*)(s32, s32))(u32)temp_v0)(0, 0)->table[arg1];
-            }
-        }
-    }
-    return var_v1;
-}
-
-void func_8004DEF8(s32 arg0) {
-    func_8004DE84(arg0, 0);
-}
-
-extern u8* func_8004DF38(s32, s32, s32);
-s32 WidgetTree_RunMessagePanelSilent(s32 arg0, s32 arg1) {
-    return (s32)func_8004DF38(arg0, arg1, 0);
-}
+// PORT: archive 8 (D_80097120->archives[8]) holds the model library: each file is a relocatable blob whose entry is a
+// small MIPS function. Called with (0, 0) it returns a descriptor { u8 pad[3]; u8 count; u32 ?; u32 table } in the
+// blob's big-endian data, and table[index] is the N64 (pseudo) address of the model's geo layout. The blob's code
+// cannot run here, so Port_CallBlobEntry interprets it (as for the stage files, fragment79_379450.c). The decomp then
+// stored the processed node over table[index]; that cache is dropped (the host would have to store a pointer in a
+// 32-bit word), so every call builds the model again.
+typedef struct ModelLibraryDescriptor {
+    u8 pad[8];
+    u32 table; // N64 address of the layout address table
+} ModelLibraryDescriptor;
 
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
-u8* func_8004DF38(s32 pool, s32 id, s32 index) {
-    u8* result = NULL;
-    HandlerResult_DE84D* descriptor;
-    s32 archive;
-    s32 callback;
-    s32 entry;
+extern void Port_BuildModelAnimationBank(S1_MemoryBlock *pool, void *blob); // PORT: 41B60.c
+static const ModelLibraryDescriptor *ModelLibrary_Descriptor(void *blob) {
+    return (const ModelLibraryDescriptor *)func_80003240(Port_CallBlobEntry(blob, 0, 0));
+}
 
-    entry = func_8004DE84(id, index);
+// the blob of archive-8 file `id`, or NULL
+static void *ModelLibrary_Blob(s32 id) {
+    if (D_80097120 != NULL && D_80097120->archives[8] != NULL) {
+        return func_8004C3B0(D_80097120->archives[8], id);
+    }
+    return NULL;
+}
+
+// The N64 address of the geo layout `index` of the model blob (0 if the blob is not loaded).
+static uintptr_t ModelLibrary_Layout(void *blob, s32 index) {
+    const ModelLibraryDescriptor *descriptor;
+    const u32 *table;
+
+    if (blob == NULL) {
+        return 0;
+    }
+    descriptor = ModelLibrary_Descriptor(blob);
+    if (descriptor == NULL) {
+        return 0;
+    }
+    table = (const u32 *)func_80003240(PORT_BE32(descriptor->table));
+    return table != NULL ? PORT_BE32(table[index]) : 0;
+}
+
+// The N64 address of the geo layout `index` of model `id` (0 if the blob is not loaded).
+uintptr_t func_8004DE84(s32 arg0, s32 arg1) {
+    return ModelLibrary_Layout(ModelLibrary_Blob(arg0), arg1);
+}
+
+s32 func_8004DEF8(s32 arg0) { // PORT: was void; callers read v0
+    return (s32)func_8004DE84(arg0, 0);
+}
+
+// Builds model `id`'s layout `index` in `pool`; the node's getAnimationBank slot holds the blob (Port_SceneAnimationBank).
+u8* func_8004DF38(void *pool, s32 id, s32 index) {
+    u8* result = NULL;
+    void *blob = ModelLibrary_Blob(id); // PORT: loaded once, the node and its animation bank must name the same copy
+    uintptr_t entry = ModelLibrary_Layout(blob, index);
+
     if (entry != 0) {
-        archive = *(s32*)((u8*)(u32)D_80097120 + 0x24);
-        result = process_geo_layout(pool, (void*)(u32)entry);
+        result = process_geo_layout(pool, (void *)entry);
         if (result != NULL) {
-            callback = func_8004C3B0(archive, id);
-            descriptor = ((HandlerResult_DE84D* (*)(s32,s32))(u32)callback)(0, 0);
-            *(s32*)(result + 0x2C) = callback;
-            if (index < ((u8*)descriptor)[3]) {
-                descriptor->table[index] = (s32)result;
-            }
+            Port_BuildModelAnimationBank(pool, blob); // PORT: the host bank getAnimationBank(0) returns for the blob
+            Model_SetAnimationBlob(result, blob);
         }
     }
     return result;
+}
+
+void *WidgetTree_RunMessagePanelSilent(void *arg0, s32 arg1) { // PORT: pool and result are pointers (were s32)
+    return func_8004DF38(arg0, arg1, 0);
 }
 
 typedef ColorAdjustment Func8004DFECArg;
-extern void *func_8004E018(s32 arg0, s32 arg1, s32 arg2, Func8004DFECArg arg3);
-void *func_8004DFEC(s32 arg0, s32 arg1, Func8004DFECArg arg2) {
+extern void *func_8004E018(void *arg0, s32 arg1, s32 arg2, Func8004DFECArg arg3);
+void *func_8004DFEC(void *arg0, s32 arg1, Func8004DFECArg arg2) {
     return func_8004E018(arg0, arg1, 0, arg2);
 }
 
-extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
 extern void Model_AdjustTextureColors(u8*, Func8004DFECArg);
-void* func_8004E018(s32 pool, s32 id, s32 index, Func8004DFECArg tint) {
-    s32 entry;
-    u8* result = NULL;
-    s32 archive;
-    s32 callback;
-    HandlerResult_DE84D* descriptor;
-    entry = func_8004DE84(id, index);
-    if (entry != 0) {
-        archive = *(s32*)((u8*)(u32)D_80097120 + 0x24);
-        result = process_geo_layout(pool, (void*)(u32)entry);
-        if (result != NULL) {
-            callback = func_8004C3B0(archive, id);
-            descriptor = ((HandlerResult_DE84D* (*)(s32,s32))(u32)callback)(0, 0);
-            *(s32*)(result + 0x2C) = callback;
-            if (tint.raw != 0) {
-                Model_AdjustTextureColors(result, tint);
-            }
-            if (index < ((u8*)descriptor)[3]) {
-                descriptor->table[index] = (s32)result;
-            }
-        }
+void* func_8004E018(void *pool, s32 id, s32 index, Func8004DFECArg tint) {
+    u8* result = func_8004DF38(pool, id, index); // PORT: the same build, then the tint
+
+    if (result != NULL && tint.raw != 0) {
+        Model_AdjustTextureColors(result, tint);
     }
     return result;
 }
 
+// Loads texture `index` of file `id` of the trainer image archive (archives[9], N64 +0x28) from ROM into
+// destination (0x2008 bytes, allocated when NULL): the file starts with a big-endian count and offsets that,
+// like func_8004C990's, count from 8 bytes before their own word.
+// PORT: host pointers (the decomp truncated them to u32), and the loaded texture's header is byte-swapped the
+// way func_8004C8C0 swaps the texture archive's.
 u8* func_8004E0F0(u8* destination, s32 id, s32 index) {
     s32 allocated = 0;
     s32 loaded = 0;
-    u32 archiveAddress;
-    s32 lookup;
-    u8* chunk;
-    u8* end;
-    s32* header;
-    if (D_80097120 != 0) {
-        lookup = *(s32*)((u8*)(u32)D_80097120 + 0x28);
-        if (lookup != 0) {
-            archiveAddress = (u32)lookup;
-            lookup = (u32)id;
+    BinArchive *archive;
+    uintptr_t chunk;
+    u32 *header;
+    if (D_80097120 != NULL) {
+        archive = D_80097120->archives[9];
+        if (archive != NULL) {
             if (destination == NULL) {
-                destination = (u8*)(u32)main_pool_alloc(0x2008, 0);
+                destination = main_pool_alloc(0x2008, 0);
                 allocated = 1;
             }
-            if (destination != NULL && id >= 0 && (u32)lookup < (u32)*(s32*)((u8*)(u32)archiveAddress + 0xC)) {
-                chunk = (u8*)(u32)(*(s32*)((u32)archiveAddress + (u32)id * 0x10 + 0x10) + *(s32*)((u8*)(u32)archiveAddress + 4));
-                header = (s32*)(u32)main_pool_alloc(0x10, 1);
+            if (destination != NULL && id >= 0 && (u32)id < archive->num_files) {
+                chunk = archive->files[id].offset + archive->romStart;
+                header = main_pool_alloc(0x10, 1);
                 if (header != NULL) {
-                    end = chunk + 0x10;
-                    func_80003F74((u8*)header, chunk, end, 0);
-                    if (index >= 0 && index < header[0]) {
-                        u8* start = *(s32*)((u8*)header + index * 4 + 4) + chunk - 8;
-                        end = start;
-                        end = end + 0x2008;
-                        func_80003F74(destination, start, end, 0);
+                    func_80003F74((u8*)header, (u8*)chunk, (u8*)(chunk + 0x10), 0);
+                    if (index >= 0 && index < (s32)PORT_BE32(header[0])) {
+                        uintptr_t start = PORT_BE32(header[index + 1]) + chunk - 8;
+                        func_80003F74(destination, (u8*)start, (u8*)(start + 0x2008), 0);
+                        ((u16 *)destination)[0] = PORT_BE16(((u16 *)destination)[0]);
+                        ((u16 *)destination)[1] = PORT_BE16(((u16 *)destination)[1]);
+                        ((u16 *)destination)[3] = PORT_BE16(((u16 *)destination)[3]);
                         loaded = 1;
                     }
-                    main_pool_try_free((s32)header);
+                    main_pool_try_free(header);
                 }
             }
             if (loaded == 0) {
                 if (allocated != 0) {
-                    main_pool_try_free((s32)destination);
+                    main_pool_try_free(destination);
                 }
                 destination = NULL;
             }

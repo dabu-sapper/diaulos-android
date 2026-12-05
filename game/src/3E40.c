@@ -1,5 +1,8 @@
 #include "global.h"
 #include "3E40.h"
+#include "3280.h"
+#include "4420.h"
+#include "95C0.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 StageContext_IsHighResolution(void);
@@ -54,7 +57,6 @@ void Util_Memcpy(u32 *dst, const u32 *src, s32 wordCount) {
 }
 
 // PORT: main_pool_init is declared in main_pool.h
-extern void Dma_InitializeCompletionQueue(void);
 // PORT: mem_pool_try_init is declared in main_pool.h
 extern u32 D_800871F0;
 extern u32 D_800871F4;
@@ -109,7 +111,6 @@ void Util_DrawRect(Gfx** dlist, s32 ulx, s32 lrx, u16 color) {
 
 // PORT: func_80002DF0 is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
-extern s32 HAL_Printf(s16, s16, const char *, ...);
 
 void func_800034E4(Gfx **dlist) {
     Pool3280 *pool;

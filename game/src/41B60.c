@@ -1,6 +1,7 @@
 #include "229E0.h"
 #include "41B60.h"
 #include "4420.h" // PORT: S1_BinArchive
+#include "4C2E0.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: Memmap_RelocateFragment is declared in memmap.h
@@ -116,7 +117,7 @@ u8 *func_800411F0(void *arg0, u8 *arg1, s32 arg2, u8 *arg3) {
     u8 *sp1C;
 
     if (arg1 == NULL) {
-        var_a1 = MainPool_AllocAligned(arg0, *(u32 *)((u8 *)arg3 + 0x10), 0x10);
+        var_a1 = MainPool_AllocAligned(arg0, ((unk_func_800411F0 *)arg3)->unk_10, 0x10);
     } else {
         var_a1 = arg1;
     }
@@ -268,6 +269,49 @@ static void **Port_SceneModelList(S1_MemoryBlock *pool, u32 list, s32 count) {
     return out;
 }
 
+// PORT: the animation bank of an archive-8 model blob (func_8004DF38 builds the model's layouts itself): the blob's
+// descriptor holds the track counts and big-endian address lists, which Port_SceneAnimationBank must hand out as host
+// lists. Remembered for the blob like Fragment_ProcessGeoLayout's models.
+void Port_BuildModelAnimationBank(S1_MemoryBlock *pool, void *blob) {
+    const u8 *code = (const u8 *)blob;
+    u32 tableLink = 0;
+    const u8 *table;
+    SceneProcessedModel *model;
+    u32 pseudo;
+    s32 i;
+
+    if (blob == NULL) {
+        return;
+    }
+    for (i = 0; i < 12 && tableLink == 0; i++) {
+        u32 w = Port_ReadBE32(code + 0x20 + i * 4);
+        if ((w >> 26) == 0x0F) {
+            u32 next = Port_ReadBE32(code + 0x24 + i * 4);
+            if ((next >> 26) == 0x09 && ((next >> 21) & 31) == ((w >> 16) & 31)) {
+                tableLink = (w << 16) + (s32)(s16)(next & 0xFFFF);
+            }
+        }
+    }
+    if (tableLink == 0) {
+        return;
+    }
+    pseudo = Port_VAddrOfLink(blob, tableLink);
+    table = (const u8 *)func_80003240(pseudo != 0 ? pseudo : tableLink);
+    model = table != NULL ? MainPool_AllocAligned(pool, sizeof(SceneProcessedModel), 8) : NULL;
+    if (model == NULL) {
+        return;
+    }
+    bzero(model, sizeof(*model));
+    model->species = Port_ReadBE16(table);
+    model->geometryCount = table[3];
+    model->transformCount = table[4];
+    model->eventCount = table[5];
+    model->transformTracks = Port_SceneModelList(pool, Port_ReadBE32(table + 0xC), model->transformCount);
+    model->eventTracks = Port_SceneModelList(pool, Port_ReadBE32(table + 0x10), model->eventCount);
+    model->entry = (SceneModelEntry)blob;
+    Port_RememberSceneModel(blob, model);
+}
+
 SceneProcessedModel *Fragment_ProcessGeoLayout(S1_MemoryBlock *pool, void *blob, S1_arg1_func_80010CA8 adjustment,
                                                u8 format, s32 special) {
     const u8 *code = (const u8 *)blob;
@@ -390,6 +434,7 @@ void func_800416C8(SceneWorkerMessageLoad *message) {
     MainPool_FinalizeAllocation(pool);
 }
 
+S1_arg1_func_80019420 *Port_ConvertResourceTable(S1_MemoryBlock *pool, const void *data);
 void PokeIcon_LoadResourceList(SceneWorkerMessageLoad *message) {
     u8 *fragment; // PORT: a pointer (was s32)
     S1_MemoryBlock *pool;
@@ -404,8 +449,9 @@ void PokeIcon_LoadResourceList(SceneWorkerMessageLoad *message) {
         if (fragment == NULL) {
             break;
         }
-        output[count] = (S1_arg1_func_80019420 *)(fragment + 0x20);
-        Fragment_ProcessGeoLayoutList(pool, (S1_arg1_func_80019420 *)(fragment + 0x20));
+        // PORT: a host-layout copy of the fragment's big-endian resource table (was fragment + 0x20 in place)
+        output[count] = Port_ConvertResourceTable(pool, fragment + 0x20);
+        Fragment_ProcessGeoLayoutList(pool, output[count]);
         ids++;
         count++;
     }
@@ -541,11 +587,16 @@ void PokeIcon_InitLoadContext(SceneLoadContext *context, s32 flags, s32 modelBuf
     context->animationBufferSizes[0] = 0;
     context->animationBufferSizes[1] = 0;
     context->colorAdjust.raw = 0;
-    context->species = 0;
+    context->unk_4C = 0;
     osCreateMesgQueue(&context->queues[0].queue, context->queues[0].messages, 2);
     osCreateMesgQueue(&context->queues[1].queue, context->queues[1].messages, 2);
     osCreateMesgQueue(&context->queues[2].queue, context->queues[2].messages, 2);
     osCreateMesgQueue(&context->queues[3].queue, context->queues[3].messages, 2);
+}
+
+// PORT: see port_types.h
+void *PokeIcon_GetLoadedGeometry(SceneLoadContext *context) {
+    return ((SceneProcessedModel *)context->loadedModel)->geometry[0];
 }
 
 SceneLoadContext *PokeIcon_AllocLoadContext(u32 flags) {
@@ -631,8 +682,6 @@ void func_80041FA0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2) {
 }
 
 /* mkdraft:func_80041FD0 begin */
-extern s32 func_8004B98C(s32);
-extern Result_8004B9E0 func_8004B9E0(s32);
 
 
 s32 func_80041FD0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
@@ -677,7 +726,7 @@ s32 func_80041FD0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 
             if (arg0->loadedModel != NULL &&
                 *(u16 *)arg0->loadedModel == ((s32)arg1) &&
                 msg->adjustment.raw == arg0->colorAdjust.raw &&
-                msg->variant == (s16)arg0->species && // PORT: the decomp reads species as s16 here
+                msg->variant == arg0->unk_4C &&
 
                 func_80041F60((s16 *)(u32)((s32)arg1)) == 0) {
                 osSendMesg(msg->reply, (OSMesg)msg, 1);
@@ -695,7 +744,7 @@ s32 func_80041FD0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 
 /* mkdraft:func_80041FD0 end */
 
 // PORT: typed SceneLoadContext/SceneLoadResult accesses (were raw offsets); arg2 is the request's data pointer
-s32 func_800421E0(SceneLoadContext *arg0, s32 arg1, void *arg2) {
+s32 func_800421E0(SceneLoadContext *arg0, intptr_t arg1, void *arg2) { // PORT: arg1 is the s16 id list (was s32)
     s32 result = 0;
     SceneLoadResult *msg;
     if ((arg0->flags & 2) != 0) {
@@ -824,7 +873,7 @@ s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *context, SceneLoadResult 
             context->loadedModel = message->data;
             context->modelSize = message->size;
             context->colorAdjust = message->adjustment;
-            context->species = message->variant;
+            context->unk_4C = message->variant;
             if (message->variant == 1) {
                 void *address; // PORT: a host pointer (was u32)
                 address = Model_FindLowestTextureAddress(((SceneProcessedModel *)context->loadedModel)->geometry[0]);
@@ -947,7 +996,6 @@ void func_800429A0(SceneLoadContext *arg0) {
 // PORT: func_800422B4 is declared in port_types.h
 // PORT: func_800428F8 is declared in port_types.h
 // PORT: func_80042968 is declared in port_types.h
-extern s32 func_80042ADC(u8 *arg0);
 u8 *func_800429D8(SceneLoadContext *arg0, s32 arg1) { // PORT: a host context pointer (was s32)
     u8 *bank;
     Func80041FA0State state;
@@ -974,6 +1022,28 @@ u8 *func_800429D8(SceneLoadContext *arg0, s32 arg1) { // PORT: a host context po
 
 s32 func_80042A64(SceneLoadContext *arg0) { return 0; }
 
+// PORT (from Stadion): a resource table in a ROM fragment is big-endian with 8-byte records {s8 type; s16 id; u32
+// address} and a zero type at the end; returns the host-layout copy (pointer-sized address field), allocated from pool.
+S1_arg1_func_80019420 *Port_ConvertResourceTable(S1_MemoryBlock *pool, const void *data) {
+    const u8 *raw = (const u8 *)data;
+    S1_arg1_func_80019420 *out;
+    s32 n = 0;
+    s32 k;
+
+    while (raw[n * 8] != 0) {
+        n++;
+    }
+    out = MainPool_AllocAligned((S1_MainPoolState *)pool, (n + 1) * sizeof(S1_arg1_func_80019420), 8);
+    if (out != NULL) {
+        for (k = 0; k <= n; k++) {
+            out[k].unk_00 = (s8)raw[k * 8];
+            out[k].unk_02 = (s16)((raw[k * 8 + 2] << 8) | raw[k * 8 + 3]);
+            out[k].unk_04 = (void *)(uintptr_t)PORT_BE32(*(const u32 *)(raw + k * 8 + 4));
+        }
+    }
+    return out;
+}
+
 S1_arg1_func_80019420 *BattleAnim_LoadResourceTable(s32 arg0) {
     void *sp24; // PORT: a pointer (was 32-bit)
     S1_arg1_func_80019420 *sp20;
@@ -982,8 +1052,10 @@ S1_arg1_func_80019420 *BattleAnim_LoadResourceTable(s32 arg0) {
     sp24 = func_80004B4C(D_80126F24, arg0);
     if (sp24 != 0) {
         sp1C = MainPool_AllocState(main_pool_get_available(), 0);
-        sp20 = (S1_arg1_func_80019420 *)(sp24 + 0x20);
-        Fragment_ProcessGeoLayoutList(sp1C, sp20);
+        sp20 = Port_ConvertResourceTable(sp1C, (u8 *)sp24 + 0x20); // PORT: a host-layout copy (was sp24 + 0x20)
+        if (sp20 != NULL) {
+            Fragment_ProcessGeoLayoutList(sp1C, sp20);
+        }
         MainPool_FinalizeAllocation(sp1C);
     }
     return sp20;

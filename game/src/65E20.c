@@ -1,9 +1,10 @@
 #include "global.h"
 #include "65E20.h"
+#include "6AA80.h" // PORT: unk_D_8009DF70_1C, BattleRules
 
 
 /* mkdraft:func_80065220 begin */
-extern u8 D_82900000;
+// PORT: D_82900000 is declared in a header
 extern u8 D_82E00000[];
 extern u8 D_83400000[];
 extern u8 D_87F00000[];
@@ -12,7 +13,7 @@ extern u8 fragment27_ROM_START[];
 extern u8 fragment67_ROM_START;
 extern u8 fragment68_ROM_START;
 extern SceneFragmentEntry Fragment_Load(s32, u8 *, u8 *);
-extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 // PORT: main_pool_alloc is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
@@ -20,8 +21,6 @@ extern void Audio_ResetModeSelector(void);
 extern s32 Audio_SetModeBlocking(s32, s32, s32);
 extern void func_80026938(u16);
 extern void Audio_RequestIfChanged(s32);
-extern s32 func_800718B8(s32);
-extern void *func_8006C714(void);// PORT: as defined in game/src/6AA80.c
 extern s32 Game_SetState(s32);
 
 
@@ -29,12 +28,12 @@ void func_80065220(u32 arg0, s32 arg1) {
     /* FAKE: single-use pointer copy. It claims a 4-byte home in this frame; without it the
        frame shifts and the diff scores 60. */
     u8 *D_81100000_ptr = D_81100000;
-    s32 sp38;       /* main_pool_alloc(0x9DC) block; +0x9D4 and +0x9D8 are written in case 1 */
-    s32 sp34;       /* main_pool_alloc(0x490) block; +0x3B8 is stored into sp38+0x9D8 */
+    unk_D_8009DF70_1C *sp38; /* PORT: typed. The 0x9DC battle block; unk_9D4 and unk_9D8 are written in case 1 */
+    u8 *sp34;       /* main_pool_alloc(0x490) block; +0x3B8 is stored into sp38->unk_9D8 */
     s16 sp30[2];    /* case 11 clears halfword 0, then fragment 58 receives the address */
     s32 sp2C;       /* case 13 clears all 4 bytes, then fragment 66 receives the address */
     s16 sp24[3];    /* case 18 sets 1, 1, 0, then fragment 1 receives the address */
-    s32 temp_v0;
+    unk_8006C714_result *temp_v0; // PORT: a pointer
 
     main_pool_push_state(0x64627567);
     switch (arg0) {
@@ -45,16 +44,16 @@ void func_80065220(u32 arg0, s32 arg1) {
         func_80026938((u16) arg1);
         Audio_SetModeBlocking(8, 0, 1);
         Audio_RequestIfChanged(3);
-        sp38 = main_pool_alloc(0x9DC, 0);
-        _bzero((void *) sp38, 0x9DC);
+        sp38 = main_pool_alloc(sizeof(unk_D_8009DF70_1C), 0);
+        _bzero((void *) sp38, sizeof(unk_D_8009DF70_1C));
         sp34 = main_pool_alloc(0x490, 0);
         _bzero((void *) sp34, 0x490);
-        *(s32 *) (sp38 + 0x9D8) = sp34 + 0x3B8;
-        *(s32 *) (sp38 + 0x9D4) = func_800718B8(0xC);
+        sp38->unk_9D8 = sp34 + 0x3B8;
+        sp38->unk_9D4 = func_800718B8(0xC);
         Fragment_Load(((u32) ((s32) D_81100000_ptr & 0x0FF00000) >> 20) - 0x10,
             fragment27_ROM_START, fragment28_ROM_START);
         Fragment_LoadAndCall(((u32) ((s32) D_84100000 & 0x0FF00000) >> 20) - 0x10,
-            fragment79_ROM_START, fragment80_ROM_START, (u32) arg1, (u32) sp38);
+            fragment79_ROM_START, fragment80_ROM_START, (u32) arg1, (uintptr_t)sp38);
         Audio_SetModeBlocking(1, 0, 0);
         break;
     case 2:
@@ -95,21 +94,21 @@ void func_80065220(u32 arg0, s32 arg1) {
             fragment64_ROM_START, fragment65_ROM_START);
         sp30[0] = 0;
         Fragment_LoadAndCall(((u32) ((s32) &D_83400000 & 0x0FF00000) >> 20) - 0x10,
-            fragment58_ROM_START, fragment59_ROM_START, 0U, (u32) sp30);
+            fragment58_ROM_START, fragment59_ROM_START, 0U, (uintptr_t)sp30);
         break;
     case 12:
         Audio_SetModeBlocking(0xA, 0, 0);
         temp_v0 = func_8006C714();
-        if (temp_v0 != 0) {
+        if (temp_v0 != NULL) {
             Fragment_LoadAndCall(((u32) ((s32) &D_82900000 & 0x0FF00000) >> 20) - 0x10,
-                &fragment67_ROM_START, &fragment68_ROM_START, 1U, temp_v0);
+                &fragment67_ROM_START, &fragment68_ROM_START, 1U, (uintptr_t)temp_v0);
         }
         break;
     case 13:
         _bzero(&sp2C, 4);
         Audio_SetModeBlocking(0xD, 0, 0);
         Fragment_LoadAndCall(((u32) ((s32) &D_82E00000 & 0x0FF00000) >> 20) - 0x10,
-            fragment66_ROM_START, &fragment67_ROM_START, 0U, (u32) &sp2C);
+            fragment66_ROM_START, &fragment67_ROM_START, 0U, (uintptr_t) &sp2C);
         break;
     case 14:
         Game_SetState(0x12);
@@ -142,7 +141,7 @@ void func_80065220(u32 arg0, s32 arg1) {
         Fragment_Load(((u32) ((s32) D_87F00000 & 0x0FF00000) >> 20) - 0x10,
             fragment64_ROM_START, fragment65_ROM_START);
         Fragment_LoadAndCall(((u32) ((s32) D_83500000 & 0x0FF00000) >> 20) - 0x10,
-            fragment1_ROM_START, fragment2_ROM_START, 0U, (u32) sp24);
+            fragment1_ROM_START, fragment2_ROM_START, 0U, (uintptr_t) sp24);
         break;
     }
     main_pool_pop_state(0x64627567);
@@ -151,7 +150,7 @@ void func_80065220(u32 arg0, s32 arg1) {
 
 extern s32 Audio_SetModeBlocking(s32, s32, s32);
 extern void Audio_RequestIfChanged(s32);
-extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 extern u8 fragment17_ROM_START;
 s32 func_800657B0(void) {
     Audio_SetModeBlocking(1, 0, 0);
@@ -163,18 +162,18 @@ s32 func_800657B0(void) {
 extern unk_D_8009DEA4 D_8009DEA4;
 
 void func_80065814(u32 arg0) {
-    u8 *record;
+    unk_D_8009DF70_1C *record; // PORT: typed (0x9DC on the N64)
     u8 *buffer;
     s32 selection;
     unk_D_8009DEA4 choices = D_8009DEA4;
 
-    buffer = (u8 *)(u32)main_pool_alloc(1168, 0);
+    buffer = (u8 *)main_pool_alloc(1168, 0);
     _bzero(buffer, 1168);
-    record = (u8 *)(u32)main_pool_alloc(2524, 0);
-    _bzero(record, 2524);
-    record[2499] = 1;
-    *(u8 **)(record + 2520) = buffer + 952;
-    *(s32 *)(record + 2516) = func_800718B8(12);
+    record = main_pool_alloc(sizeof(unk_D_8009DF70_1C), 0);
+    _bzero(record, sizeof(unk_D_8009DF70_1C));
+    record->unk_9C3 = 1;
+    record->unk_9D8 = buffer + 952;
+    record->unk_9D4 = func_800718B8(12);
     selection = choices.values[arg0 % 6U];
     func_80026938(selection);
     Audio_SetModeBlocking(8, 19, 0);
@@ -184,7 +183,7 @@ void func_80065814(u32 arg0) {
     Fragment_Load(((u32)((s32)D_84400000 & 0x0FF00000) >> 20) - 16,
         fragment86_ROM_START, fragment87_ROM_START);
     Fragment_LoadAndCall(((u32)((s32)D_84100000 & 0x0FF00000) >> 20) - 16,
-        fragment79_ROM_START, fragment80_ROM_START, selection, (u32)record);
+        fragment79_ROM_START, fragment80_ROM_START, selection, (uintptr_t)record);
 }
 
 extern void Audio_ResetRequestId(void);
@@ -242,7 +241,7 @@ void func_80065A18(void) {
     }
 }
 
-extern u8 D_82900000;
+// PORT: D_82900000 is declared in a header
 extern u8 fragment15_ROM_START;
 extern u8 fragment67_ROM_START;
 extern u8 fragment68_ROM_START;

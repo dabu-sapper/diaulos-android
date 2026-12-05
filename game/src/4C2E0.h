@@ -3,6 +3,24 @@
 
 #include "global.h"
 
+typedef struct unk_D_801270B0 {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ u8 unk_02;
+    /* 0x03 */ u8 unk_03;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ u32 unk_0C;
+} unk_D_801270B0;
+
+typedef struct unk_func_8004BAE8 {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ u32 unk_04;
+    /* 0x08 */ u8 unk_08;
+    /* 0x09 */ u8 pad_09[3];
+} unk_func_8004BAE8;
+
 /* Function prototypes */
 s32 func_8004B6E0(void);
 void * func_8004B7A4(s32 arg0);
@@ -14,10 +32,10 @@ s32 func_8004B98C(s32 arg0);
 Result_8004B9E0 func_8004B9E0(s32 arg0);
 s32 func_8004BA34(s32 arg0);
 u8 * func_8004BA70(s32 arg0);
-f32 func_8004BAE8(s32 arg0, s32 arg1);
-s16 func_8004BB58(s32 arg0, s32 arg1);
-s32 func_8004BBA8(s32 arg0, s32 arg1, Vec3f *arg2);
-s32 func_8004BC6C(s32 arg0, s32 arg1);
+f32 func_8004BAE8(u8 *arg0, s32 arg1);
+s16 func_8004BB58(u8 *arg0, s32 arg1);
+s32 func_8004BBA8(u8 *arg0, s32 arg1, Vec3f *arg2);
+s32 func_8004BC6C(u8 *arg0, s32 arg1);
 void func_8004BCBC(s32 arg0, s32 arg1);
 void func_8004BD28(s32 arg0, f32 arg1);
 void func_8004BD78(s32 a, s16 b);
@@ -28,5 +46,8 @@ void func_8004BE84(s32 arg0, s32 arg1, f32 arg2);
 void func_8004BEEC(s32 arg0, s32 arg1, s16 arg2);
 void func_8004BF3C(s32 arg0, s32 arg1, s32 arg2);
 void func_8004BFC4(s32 arg0, s32 arg1, s16 arg2);
+
+
+s32 func_8004B754(s32 a);
 
 #endif // _4C2E0_H_

@@ -1,9 +1,10 @@
 #include "global.h"
+#include "geo.h"
 #include "6DEC0.h"
+#include "56F90.h"
+#include "585D0.h"
 
 
-extern u16 D_80094904;
-extern u32 D_80128C54;
 
 // Close to Pokemon Stadium's Particle_UpdateFrameCounters; GS copies the u16 frame
 // counter D_80094904 (advanced by GeoRender_AdvanceFrameCounter) instead of
@@ -31,7 +32,7 @@ void func_8006D2C0(void) {
     D_80128C48 = D_80128C2C & 1;
     D_80128C4C = D_80128C30 & 1;
     D_80128C50 = D_80128C34 & 1;
-    D_80128C54 = D_80128C38 & 1;
+    *(u32 *)&D_80128C54 = D_80128C38 & 1;
 }
 
 s32 func_8006D424(void) { return D_80128C00; }
@@ -41,14 +42,12 @@ void func_8006D430(void *arg0) {}
 void func_8006D438(s32 arg0) {}
 
 
-extern u8 D_81600000[]; extern u8 D_81800000[]; extern u8 D_82800000[]; extern u8 D_81C00000[]; extern u8 D_88000000[]; extern u8 D_88B00000[]; extern u8 D_8009DFB0[]; extern u8 D_437610[];
+extern u8 D_81600000[]; extern u8 D_81800000[]; extern u8 D_82800000[]; extern u8 D_81C00000[]; extern u8 D_88000000[]; extern u8 D_88B00000[]; extern u8 D_437610[];
 extern u8 fragment4_ROM_START[]; extern u8 fragment5_ROM_START[]; extern u8 fragment10_ROM_START[]; extern u8 fragment11_ROM_START[]; extern u8 fragment12_ROM_START[];
 extern u8 fragment29_ROM_START[]; extern u8 fragment30_ROM_START[]; extern u8 fragment40_ROM_START[]; extern u8 fragment41_ROM_START[]; extern u8 fragment88_ROM_START[];
 /* PORT: main_pool_push_state is declared in main_pool.h */ /* PORT: main_pool_pop_state is declared in main_pool.h */ void Fragment_Load(s32, void *, void *);
-s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *); void func_80064C94(s32); s32 func_80064C88(void);
+/* PORT: Fragment_LoadAndCall is declared in port_types.h */ void func_80064C94(s32); s32 func_80064C88(void);
 
-extern s32 D_80128C64;
-extern u8 D_88700000[];
 
 extern u8 fragment30_ROM_START[];
 extern u8 fragment36_ROM_START[];
@@ -56,9 +55,6 @@ extern u8 fragment37_ROM_START[];
 extern u8 fragment40_ROM_START[];
 
 extern void PokeIcon_InitResourceArchives(void);
-extern void func_80057908(u8);
-extern void func_8005A0F4(s32);
-extern void func_80057944(u8);
 extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
 extern s32 func_8005D92C(s32);
 
@@ -71,7 +67,7 @@ void func_8006D440(void) {
     main_pool_push_state(0x4353454C);
     Fragment_Load((((u32)D_81600000 & 0x0FF00000) >> 20) - 0x10, fragment11_ROM_START, fragment12_ROM_START);
     Fragment_Load((((u32)D_81800000 & 0x0FF00000) >> 20) - 0x10, fragment4_ROM_START, fragment5_ROM_START);
-    result = Fragment_LoadAndCall((((u32)D_82800000 & 0x0FF00000) >> 20) - 0x10, fragment10_ROM_START, fragment11_ROM_START, -1, D_8009DFA0);
+    result = Fragment_LoadAndCall((((u32)D_82800000 & 0x0FF00000) >> 20) - 0x10, fragment10_ROM_START, fragment11_ROM_START, -1, &D_8009DFA0[0]);
     main_pool_pop_state(0x4353454C);
 
     if (result != -1) {
@@ -141,10 +137,10 @@ void func_8006D440(void) {
                     break;
                 case 6:
                     sp.state = D_80128C60;
-                    result = (s32)D_8009DFA8;
+                    // PORT: the block is passed below as a pointer (was kept in the s32 result: D_8009DFA8)
                     Fragment_Load((((u32)D_81600000 & 0x0FF00000) >> 20) - 0x10, fragment11_ROM_START, fragment12_ROM_START);
                     Fragment_Load((((u32)D_81800000 & 0x0FF00000) >> 20) - 0x10, fragment4_ROM_START, fragment5_ROM_START);
-                    result = Fragment_LoadAndCall((((u32)D_82800000 & 0x0FF00000) >> 20) - 0x10, fragment10_ROM_START, fragment11_ROM_START, sp.controller, (void *)(s32)result);
+                    result = Fragment_LoadAndCall((((u32)D_82800000 & 0x0FF00000) >> 20) - 0x10, fragment10_ROM_START, fragment11_ROM_START, sp.controller, &D_8009DFA0[1]);
                     if (result != -1) {
                         func_80064C94(result);
                     }
@@ -176,7 +172,7 @@ void Game_State19_Run(void) {
     main_pool_push_state(0x4353454C);
     Fragment_Load((((u32)D_81600000 & 0x0FF00000) >> 20) - 0x10, fragment11_ROM_START, fragment12_ROM_START);
     Fragment_Load((((u32)D_81800000 & 0x0FF00000) >> 20) - 0x10, fragment4_ROM_START, fragment5_ROM_START);
-    result = Fragment_LoadAndCall((((u32)D_82800000 & 0x0FF00000) >> 20) - 0x10, fragment10_ROM_START, fragment11_ROM_START, -1, D_8009DFB0);
+    result = Fragment_LoadAndCall((((u32)D_82800000 & 0x0FF00000) >> 20) - 0x10, fragment10_ROM_START, fragment11_ROM_START, -1, &D_8009DFA0[2]);
     main_pool_pop_state(0x4353454C);
     if (result != -1) {
         func_80064C94(result);

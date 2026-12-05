@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment27.h"
 
-
 void fragment27_main(u32 *arg0, u32 arg1) {
     *arg0 |= arg1;
 }
@@ -37,7 +36,6 @@ s32 func_81100120(s32 arg0, s32 arg1) {
     return ParticleMath_RandomRange(arg0) + arg1;
 }
 
-
 s32 func_81100144(s32 arg0, s32 arg1) {
     return ParticleMath_RandomSigned(arg0) + arg1;
 }
@@ -54,18 +52,18 @@ s32 ParticleMath_RandomSignedOffsetBySign(s32 arg0, s32 arg1) {
     return var_v1;
 }
 
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
-f32 *ParticleMath_RotateVec3fY(f32 *arg0, Frag27FloatBits arg1, Frag27FloatBits arg2, Frag27FloatBits arg3, u16 arg4) {
-    s32 index = arg4 >> 4;
+// PORT: typed as its callers call it (fragment79: Vec3f *out, Vec3f v, Vec3s rot). Was (f32 *, three Frag27FloatBits,
+// u16): on the N64 the floats come in a1-a3 and the u16 is `lhu 0x12(sp)`, the second half-word of the Vec3s copied to
+// the stack, i.e. rot.y. On the host the mismatch read the angle from a stale register and indexed far past the
+// sine tables (crash in Fire Spin).
+Vec3f *ParticleMath_RotateVec3fY(Vec3f *out, Vec3f v, Vec3s rot) {
+    s32 index = (u16)rot.y >> 4;
     f32 temp_fv0 = D_80087E50[index];
-    f32 fa0 = arg1.value;
     f32 temp_fv1 = D_80088E50[index];
-    f32 fa1 = arg3.value;
-    arg0[0] = fa0 * temp_fv1 + fa1 * temp_fv0;
-    arg0[1] = arg2.value;
-    arg0[2] = -fa0 * temp_fv0 + fa1 * temp_fv1;
-    return arg0;
+    out->x = v.x * temp_fv1 + v.z * temp_fv0;
+    out->y = v.y;
+    out->z = -v.x * temp_fv0 + v.z * temp_fv1;
+    return out;
 }
 
 void ParticleMath_CopyVec3f(f32 *arg0, f32 *arg1) { arg0[0] = arg1[0]; arg0[1] = arg1[1]; arg0[2] = arg1[2]; }

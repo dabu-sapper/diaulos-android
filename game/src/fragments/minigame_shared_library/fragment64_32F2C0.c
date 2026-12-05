@@ -1,9 +1,13 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment64.h"
+#include "47580.h"
+#include "6670.h"
+#include "8470.h"
+#include "dp_intro.h"
+#include "4CC20.h"
 
 
-extern void func_8004C8C0(s32);
 extern void func_8004C4B0(s32);
 void func_87F0C650(void *arg0) {
     struct State {
@@ -21,7 +25,6 @@ void func_87F0C650(void *arg0) {
     func_8004C4B0(0x16);
 }
 
-extern s32 func_80001FF0(void);
 void func_87F0C694(void *arg0, s32 arg1) {
     struct State {
         s32 first, second;
@@ -36,19 +39,7 @@ void func_87F0C694(void *arg0, s32 arg1) {
     state->pending = 0;
 }
 
-extern Gfx* D_800D0510;
-extern Gfx D_80094E38[], D_80094F50[];
-extern u8 StageContext_GetFadeMode(void);
-extern void StageContext_SetClearColor(u16);
-extern s32 StageFade_StartFromTransparent();
-extern s32 func_800061EC(void);
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_80049148(s32, s32, const char*, ...);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495BC(s32, s32, const char*, ...);
-extern void func_800499EC(void);
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 s32 func_87F0C6F4(FadeTimer* timer) {

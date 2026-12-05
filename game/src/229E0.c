@@ -1,4 +1,6 @@
 #include "229E0.h"
+#include "25B20.h"
+#include "26CC0.h"
 
 
 f32 func_80021DE0(s32 arg0) {
@@ -11,10 +13,6 @@ f32 func_80021DE0(s32 arg0) {
 }
 
 /* mkdraft:func_80021ED8 begin */
-extern u8 D_80090BA8;
-extern s8 D_80090BAC;
-extern void func_80025294();
-extern s32 func_800265B0(u32 arg0, s32 arg1);
 
 
 void func_80021ED8(s32 arg0) {
@@ -210,7 +208,7 @@ void func_80021ED8(s32 arg0) {
 /* mkdraft:func_80021ED8 end */
 
 void func_800225C4(s32 arg0) {
-    func_80018728(0x83000000U, arg0 * 3, arg0);
+    func_80018728(0x83000000U, arg0 * 3); // PORT: the decomp passed arg0 as an extra, ignored argument
     func_800187AC();
     D_8009019C = 0;
     D_800901A0 = 0;

@@ -1,6 +1,12 @@
 #include "global.h"
+#include "geo.h"
 #include "controller.h"
 #include "43700.h"
+#include "3FBE0.h"
+#include "641E0.h"
+extern void GfxImage_AttachDepthBuffer(u8 *, u8 *); // PORT: declaration kept from the port branch (merge)
+extern void GfxImage_FillCurrent(); // PORT: declaration kept from the port branch (merge)
+extern void GfxImage_SetRenderTarget(); // PORT: declaration kept from the port branch (merge)
 
 
 
@@ -15,29 +21,28 @@ s32 func_80042B00(s32 arg0, void *arg1) { // PORT: arg1 is the node (was s32)
     return 0;
 }
 
-void func_80042B14(u8 *arg0) {
-    *(u16 *)(arg0 + 0) = 0;
-    *(u32 *)(arg0 + 4) = 0;
+void func_80042B14(PreviewSelectionRecord *arg0) {
+    arg0->flags = 0;
+    arg0->value = 0;
 }
 
-extern s32 Pokemon_GetDisplaySpecies();
-extern void func_8003F5AC();
-void func_80042B20(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4) {
+// arg2 is a party record when arg1 is set, else a species. PORT: intptr_t (was s32, which truncated the record).
+void func_80042B20(PreviewSelectionRecord *arg0, s32 arg1, intptr_t arg2, s32 *arg3, s32 *arg4) {
     if (arg1 != 0) {
-        *arg3 = Pokemon_GetDisplaySpecies(arg2);
-        *(u16 *)(arg0 + 0) |= 1;
-        func_8003F5AC(arg4, arg2);
+        *arg3 = Pokemon_GetDisplaySpecies((u8 *)arg2);
+        arg0->flags |= 1;
+        *arg4 = func_8003F5AC((unk_func_8003F5AC_arg1 *)arg2).raw;
     } else {
         *arg3 = arg2;
-        *(u16 *)(arg0 + 0) &= 0xFFFE;
+        arg0->flags &= 0xFFFE;
         *arg4 = 0;
     }
-    *(u16 *)(arg0 + 0) |= 2;
-    *(s32 *)(arg0 + 4) = arg2;
+    arg0->flags |= 2;
+    arg0->value = arg2;
 }
 
-void func_80042BB0(u16 *arg0) {
-    *arg0 &= (u16)~2;
+void func_80042BB0(PreviewSelectionRecord *arg0) {
+    arg0->flags &= (u16)~2;
 }
 
 // PORT: main_pool_get_available is declared in main_pool.h
@@ -59,7 +64,6 @@ void func_80042BC0(u8 *arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4) {
 
 // PORT: main_pool_alloc is declared in main_pool.h
 // PORT: func_800071A4 is declared in port_types.h
-extern void GfxImage_AttachDepthBuffer(u8 *, u8 *);
 ModelPreviewState *ModelPreview_Create(void *resource, s32 width, s32 height) {
     ModelPreviewState *state;
 
@@ -80,7 +84,7 @@ ModelPreviewState *ModelPreview_Create(void *resource, s32 width, s32 height) {
         state->depth = func_800071A4(0, 2, width, height, 1);
         GfxImage_AttachDepthBuffer(state->image, state->depth);
         func_80042BC0((u8 *)state, 0, 0, width, height);
-        func_80042B14(state->selection);
+        func_80042B14(&state->selection);
     }
     return state;
 }
@@ -90,16 +94,13 @@ s32 func_80042D54(u8 *arg0, u16 arg1) { s32 result = 0; if (arg0 != NULL) { *(u1
 s32 func_80042D74(u8 *arg0, void *arg1) { s32 result = 0; if (arg0 != NULL) { ((ModelPreviewState *)arg0)->callback = arg1; result = 1; } return result; } // PORT: typed (was an s32 at +8)
 
 extern Vec3s D_800948DC;
-extern s32 Pokemon_GetDisplaySpecies(u8 *);
 extern f32 func_8004B888(s32);
 extern s32 func_8004B7E0(s32, Vec3f *);
 // PORT: func_8003F1DC is declared in port_types.h
-extern void func_8003F114(u8 *, s16, s16, void *);
-extern s32 SceneObject_SetModelVariant(u8 *, s32, u16);
 // PORT: ModelAnim_SetResourceAnimation is declared in port_types.h
 // Resolve the pending record/species selection into the preview display object.
 void ModelPreview_RefreshSelection(void *state) {
-    PreviewSelectionRecord *selection = (PreviewSelectionRecord *)((ModelPreviewState *)state)->selection;
+    PreviewSelectionRecord *selection = &((ModelPreviewState *)state)->selection;
     u8 *record;
     s32 species;
     u16 variant;
@@ -122,20 +123,19 @@ void ModelPreview_RefreshSelection(void *state) {
     ModelAnim_SetResourceAnimation((SceneLoadContext *)((ModelPreviewState *)state)->resource, ((ModelPreviewState *)state)->model, 1);
     ((ModelPreviewState *)state)->model[2] &= ~0x40;
     ((ModelPreviewState *)state)->model[2] |= 0x80;
-    func_80042BB0((u16 *)selection);
+    func_80042BB0(selection);
 }
 
 // PORT: func_80041FD0 is declared in port_types.h
-extern s32 func_8006456C(s32);
 // PORT: func_800428F8 is declared in port_types.h
-s32 ModelPreview_SetSelection(u8 *root, s32 from_record, s32 value, s32 load) {
+s32 ModelPreview_SetSelection(u8 *root, s32 from_record, intptr_t value, s32 load) { // PORT: value is intptr_t
     s32 result = 0;
     s32 species;
     Func80041FA0State adjustment;
-    u8 *selection;
+    PreviewSelectionRecord *selection;
     s32 variant;
-    selection = ((ModelPreviewState *)root)->selection; // PORT: typed (was root + 0x28)
-    if ((*(u16 *)selection & 2) == 0) {
+    selection = &((ModelPreviewState *)root)->selection; // PORT: typed (was root + 0x28)
+    if ((selection->flags & 2) == 0) {
         variant = 0;
         func_80042B20(selection, from_record, value, &species, &adjustment.word);
         if (from_record != 0) {
@@ -157,7 +157,7 @@ s32 ModelPreview_SetSelection(u8 *root, s32 from_record, s32 value, s32 load) {
 }
 
 void func_80042F94(void* arg0, void* arg1) {
-    ModelPreview_SetSelection(arg0, 1, arg1, 1);
+    ModelPreview_SetSelection(arg0, 1, (intptr_t)arg1, 1);
 }
 
 // Return the model-selection load status consumed by the preview browser.
@@ -167,11 +167,11 @@ s32 func_80042FBC(void *state, s32 species) {
 }
 
 void func_80042FE4(void* arg0, void* arg1) {
-    ModelPreview_SetSelection(arg0, 0, arg1, 0);
+    ModelPreview_SetSelection(arg0, 0, (intptr_t)arg1, 0);
 }
 
 // Reuse a selection only when both preview states share the same resource.
-s32 ModelPreview_TryCopySelection(PreviewSelectionView *dest, PreviewSelectionView *source) {
+s32 ModelPreview_TryCopySelection(ModelPreviewState *dest, ModelPreviewState *source) {
     s32 result = 0;
     if (dest->resource == source->resource) {
         dest->selection = source->selection;
@@ -276,26 +276,25 @@ s32 func_8004335C(s32 arg0, u8 *arg1) {
     }
     if ((D_80087200->buttonsHeld & var_v0) != 0) {
         result = 1;
-        *(s16 *)(arg1 + 0) = *(s16 *)(arg1 + 0) + 0x400;
+        ((Vec3s *)arg1)->x = ((Vec3s *)arg1)->x + 0x400;
     }
     if ((D_80087200->buttonsHeld & var_a0) != 0) {
         result = 1;
-        *(s16 *)(arg1 + 0) = *(s16 *)(arg1 + 0) - 0x400;
+        ((Vec3s *)arg1)->x = ((Vec3s *)arg1)->x - 0x400;
     }
     if ((D_80087200->buttonsHeld & var_a1) != 0) {
         result = 1;
-        *(s16 *)(arg1 + 2) = *(s16 *)(arg1 + 2) + 0x400;
+        ((Vec3s *)arg1)->y = ((Vec3s *)arg1)->y + 0x400;
     }
     if ((D_80087200->buttonsHeld & var_a2) != 0) {
         result = 1;
-        *(s16 *)(arg1 + 2) = *(s16 *)(arg1 + 2) - 0x400;
+        ((Vec3s *)arg1)->y = ((Vec3s *)arg1)->y - 0x400;
     }
     return result;
 }
 
 s32 func_80043444(u8 *arg0) { return 0; }
 
-extern s16 Math_StepToS(s16, s16, s16);
 // Advance rotationY while damping rotationX back to zero.
 void ModelPreview_UpdateAutoRotation(u8 *state) {
     s16 step;
@@ -351,8 +350,6 @@ void func_80043500(u8 *arg0) { // PORT: arg0 is a ModelPreviewState (fields type
     Vec3f_SetComponentsDuplicate((f32 *)&((S1_unk_D_86002F58_004_000 *)((ModelPreviewState *)arg0)->model)->unk_030, scale, scale, scale);
 }
 
-extern Gfx *D_800D0510;
-extern void GfxImage_FillCurrent();
 extern void GfxImage_ClearDepthRectangle();
 void func_800435D4(u8 *arg0) {
     void (*callback)();
@@ -368,7 +365,6 @@ void func_800435D4(u8 *arg0) {
 }
 
 extern void func_80043500();
-extern void GfxImage_SetRenderTarget();
 extern void func_800435D4();
 extern void GeoRender_AdvanceFrameCounter();
 extern void Geo_RenderRootNode();

@@ -2,6 +2,16 @@
 #include "controller.h"
 #include "229E0.h"
 #include "fragment31.h"
+#include "47580.h"
+#include "4AC10.h"
+#include "4CC20.h"
+#include "517E0.h"
+#include "585D0.h"
+#include "74020.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/lab_common_support/fragment39.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "fragment30_globals.h"
 
 
 void LabPC_SwapBytePairContents(LabPCBytePair *arg0, LabPCBytePair *arg1) {
@@ -32,8 +42,8 @@ s32 LabPC_CompareRankedBytePairs(LabPCBytePair *left, LabPCBytePair *right) {
     s32 result;
     u8 first_rank;
 
-    first_rank = (*(u8 (**)(u8))(D_88234940 + 0xE4))(left->first);
-    result = first_rank - (*(u8 (**)(u8))(D_88234940 + 0xE4))(right->first);
+    first_rank = (*(u8 (**)(u8))(((u8 *)D_88234940) + 0xE4))(left->first);
+    result = first_rank - (*(u8 (**)(u8))(((u8 *)D_88234940) + 0xE4))(right->first);
     if (result != 0) {
         return result;
     }
@@ -65,14 +75,7 @@ u8 LabPC_FindAlternateByteOrderIndex(u8 value) {
     return 0;
 }
 
-extern u8 *D_88A01C64;
-extern u8 *func_88A00710(s32, s16);
-extern u8 func_88A007BC(s32);
 extern s32 func_88A008CC(u8 *);
-extern s32 func_8800005C(void);
-extern u8 func_800735A0(u8);
-extern u8 func_80073600(u8);
-extern void func_88001D0C(void *);
 // Sort the selected collections and restore the selected pair's list position.
 void LabPC_ApplyBytePairSortOrder(u8 mode) {
     u32 j;
@@ -135,24 +138,20 @@ void LabPC_ApplyBytePairSortOrder(u8 mode) {
 }
 
 extern void Input_SetRepeatController(s32);
-extern s32 D_880068B8;
 
 void func_8822D750(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B8 = 0;
 }
 
-extern s32 D_880068B4;
 // PORT: Util_Free is declared in port_types.h
+
 void func_8822D778(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B4 = 1;
     Util_Free(D_88234940);
 }
 
-extern void func_800226C0(s32);
-extern void func_88004990(u8, u8);
-extern void func_88002720(void *, u16, void *);
 // B closes the dialog; A applies the selected sort order before closing it.
 void LabPC_UpdateSortDialogInput(void) {
     u8 *view;
@@ -176,18 +175,16 @@ void LabPC_UpdateSortDialogInput(void) {
 
 extern void func_8821D930(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_190BB0.c
 void func_8822D874(void) {
-    func_8821D930(D_88234940 + 4);
+    func_8821D930(((u8 *)D_88234940) + 4);
 }
 
 // PORT: Util_Malloc is declared in port_types.h
 // PORT: func_8004C874 is declared in port_types.h
 // PORT: func_8004C54C is declared in port_types.h
-extern void *func_8004C8A0(void *, s32, s32, s32);
-extern s32 func_8800005C(void);
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
 extern u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8, s32 *, s32 *, s32 *, s32 *, u8, u8);
-extern u8 D_88006020[];
-extern u8 D_8800ED50[];
+
+
 // Create the two-choice sort dialog and attach its input and lifecycle callbacks.
 void LabPC_CreateSortDialog(s32 collection, void *selection, void *label_override) {
     s32 message;
@@ -195,7 +192,7 @@ void LabPC_CreateSortDialog(s32 collection, void *selection, void *label_overrid
     void *label;
     u32 i;
 
-    D_88234940 = (u32)Util_Malloc(232);
+    D_88234940 = Util_Malloc(232);
     *(s32 *)(D_88234940 + 0xDC) = collection;
     *(void **)(D_88234940 + 0xE0) = selection;
     for (i = 0; i < 2; i++) {
@@ -225,7 +222,7 @@ void LabPC_CreateSortDialog(s32 collection, void *selection, void *label_overrid
     *(s16 *)(D_88234940 + 22) = 4;
     slot = func_88004804(D_88234940 + 4, 2, 320, 240, 4, 1, 220, 220, 180,
         (s32 *)LabPC_UpdateSortDialogInput, (s32 *)func_8822D874, (s32 *)func_8822D750, (s32 *)func_8822D778, 0, 0);
-    *(u8 **)D_88234940 = D_8800ED50 + 76 * slot;
+    *(u8 **)D_88234940 = (u8 *)D_8800ED50 + 76 * slot;
     D_880068B4 = 0;
 }
 
@@ -261,7 +258,6 @@ void func_8822DC34(void) {
     D_880068B8 = 1;
 }
 
-extern void func_88208010(u8, u8, u8);
 // Handle menu/list selection and tint the choice window for the active list.
 void LabPC_UpdateListChoiceDialogInput(void) {
     u8 *list;
@@ -315,22 +311,7 @@ void LabPC_UpdateListChoiceDialogInput(void) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
-extern u8 *D_88A01C30;
-extern u8 *D_88A01C34;
-extern void func_88002BA0(u8, u8, u8);
-extern s32 func_8004D334(s32, s32);
-extern void func_8004D40C(s32);
-extern void func_8004D5B8(s32, s32, s32, const char *, ...);
-extern void func_88000FC4(s32, s32, s32, s32, s16, s16);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
 extern void func_88002820(s16, s16, s8, u8 **, u16, s16, F31TextMask *);
-extern void func_800499EC(void);
-extern void func_880009A8(s32, s16, s16, s16, s16, s16, s16);
-extern void func_8004B314(s32, s32, s32, s32);
 // Draw the menu and selected list, then mark the focused row.
 void LabPC_DrawListChoiceDialog(void) {
     u32 i;
@@ -343,11 +324,11 @@ void LabPC_DrawListChoiceDialog(void) {
 
     switch (*(s16 *)((u8 *)D_88234950 + 16)) {
     case 1:
-        entry = D_88A01C34 + 24 * D_88A01C30[16];
+        entry = ((u8 *)D_88A01C34) + 24 * ((u8 *)D_88A01C30)[16];
         list = (u8 *)D_88234950 + 0x34;
         break;
     case 2:
-        entry = D_88A01C34 + 24 * D_88A01C30[16] + 24 * D_88A01C30[36];
+        entry = ((u8 *)D_88A01C34) + 24 * ((u8 *)D_88A01C30)[16] + 24 * ((u8 *)D_88A01C30)[36];
         list = (u8 *)D_88234950 + 0x44;
         break;
     }
@@ -356,7 +337,7 @@ void LabPC_DrawListChoiceDialog(void) {
     func_8004D334(239, 0);
     func_8004D40C(2);
     func_8004D5B8(*(s16 *)((u8 *)D_88234950 + 0x2E), *(s16 *)(*(u8 **)((u8 *)D_88234950 + 4) + 14) + 19,
-        0, D_88234540, D_88A01C34[21], D_88A01C34[20]);
+        0, D_88234540, ((u8 *)D_88A01C34)[21], ((u8 *)D_88A01C34)[20]);
     if (*(s16 *)((u8 *)D_88234950 + 16) == 1 || *(s16 *)((u8 *)D_88234950 + 16) == 2) {
         x = *(u16 *)((u8 *)D_88234950 + 0x5C) + *(s16 *)(*(u8 **)((u8 *)D_88234950 + 8) + 12) + 30;
         y = *(s16 *)(*(u8 **)((u8 *)D_88234950 + 8) + 14) + 12;
@@ -390,14 +371,8 @@ void LabPC_DrawListChoiceDialog(void) {
     }
 }
 
-extern s8 D_88006868;
-extern void D_88000E4C(void);
+
 extern s32 func_80049290(s32, s32, const char *);
-extern s32 func_8005CB38(s32, s32);
-extern void *func_8005EE88(s32, s32, void *);
-extern s32 func_800532C4(s32);
-extern s32 func_80053524(s32, u8 *);
-extern void func_88003480(s32, u16, u16, s16 *, s16 *);
 void func_8822E290(u8 arg0, LabPCBytePair *arg1, LabPCBytePair *arg2) {
     u32 i;
     u8 mode;

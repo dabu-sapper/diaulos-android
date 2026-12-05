@@ -1,8 +1,13 @@
 #include "global.h"
 #include "fragment32.h"
+#include "44E70.h"
+#include "641E0.h"
+#include "74020.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "4CC20.h"
 
-
-extern u8 func_800637C0(u8);
 s32 func_88306D00(u16 *arg0, u16 *arg1) {
     struct { u8 pad[3]; u8 first; u32 unused; } result;
     s32 normalized = (*arg0 >= 0xFE) ? 0xC9 : *arg0;
@@ -16,7 +21,6 @@ s32 func_88306D6C(u16 *arg0, u16 *arg1) {
     return first - second;
 }
 
-extern u8 func_80073450(u8);
 s32 func_88306DAC(u16 *arg0, u16 *arg1) {
     struct { u8 pad[3]; u8 first; u32 unused; } result;
     s32 normalized = (*arg0 >= 0xFE) ? 0xC9 : *arg0;
@@ -25,7 +29,6 @@ s32 func_88306DAC(u16 *arg0, u16 *arg1) {
 }
 
 extern void func_88004B60(void** base, s32 n, s32 (*cmp)(s32, s32));// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_16AA30.c
-extern s32 D_88601898;
 void func_88306E18(s32 arg0) {
     s32 *sp1C;
 
@@ -55,7 +58,6 @@ void func_88306E90(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, s8 arg5) {
     D_88308EC0 = 0;
 }
 
-extern void func_800226C0(s32);
 void func_88306F18(u8 arg0) {
     if (arg0 < D_88308EB1) {
         func_800226C0(0x46);
@@ -65,7 +67,6 @@ void func_88306F18(u8 arg0) {
     }
 }
 
-extern void func_800226C0(s32);
 void func_88306F90(void) {
     if (D_88308EB1 < (D_88308EB0 - 1)) {
         func_800226C0(0x46);
@@ -75,8 +76,6 @@ void func_88306F90(void) {
     }
 }
 
-extern s32 func_80001FF0(void);
-extern void func_880002F4(u8 *, s16);
 extern u8 D_88308E18;
 
 void func_8830700C(void) {
@@ -132,11 +131,7 @@ void func_8830700C(void) {
     }
 }
 /* mkdraft:func_88307294 begin */
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern s32 func_8004D1FC(u8 *);
-extern Gfx *D_800D0510;
-extern f32 D_80088E50[];
-extern f32 D_80087E50[];
+
 extern u8 *D_88308EA4;
 
 // Draws four copies of the texture at D_88308EA4 on a circle of radius 12
@@ -146,7 +141,6 @@ extern u8 *D_88308EA4;
 // indexed by (u16)angle >> 4; the texture's first two u16s are its width and
 // height, which centre each rectangle on its point of the circle.
 //@src/340C0.c
-
 
 void func_88307294(void) {
     s16 angle;
@@ -170,11 +164,8 @@ void func_88307294(void) {
 }
 /* mkdraft:func_88307294 end */
 
-extern Gfx *D_800D0510;
 extern u8 *D_88308EA8;
 extern u8 *D_88308EAC;
-extern s32 func_8004D1FC(u8 *);
-extern s32 func_8004D27C(u8 *, s32, s32);
 void func_88307468(void) {
     gDPPipeSync(D_800D0510++);
     gDPSetCombine(D_800D0510++, 0x309661, 0x552EFF7F);
@@ -183,8 +174,6 @@ void func_88307468(void) {
 }
 
 /* mkdraft:func_883074E4 begin */
-extern void func_80044424(s16, s16, s16, s16, s16, s16, s16, s16, s32, s32);
-
 
 void func_883074E4(s32 arg0, s16 arg1, s16 arg2, u16 arg3) {
     u16 sp40;
@@ -203,9 +192,6 @@ void func_883074E4(s32 arg0, s16 arg1, s16 arg2, u16 arg3) {
 /* mkdraft:func_883074E4 end */
 
 /* mkdraft:func_8830765C begin */
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern void func_80044424(s16, s16, s16, s16, s16, s16, s16, s16, s32, s32);
-
 
 void func_8830765C(u16 *arg0, u16 *arg1, s16 arg2, s16 arg3, u16 arg4) {
     GfxRect_DrawTextured(arg2, arg3, (s16)((F32TextureSize *)arg0)->width, (s16)(arg4 - ((F32TextureSize *)arg1)->height),
@@ -223,8 +209,6 @@ void func_8830765C(u16 *arg0, u16 *arg1, s16 arg2, s16 arg3, u16 arg4) {
 
 /* mkdraft:func_8830780C begin */
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern u8 *func_8004CA60(u8 *arg0);
-
 
 void func_8830780C(unk_func_8830780C *arg0, s8 arg1) {
     unk_func_8830780C_pos var_v1;

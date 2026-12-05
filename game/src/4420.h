@@ -39,6 +39,25 @@ struct S1_BinArchive {
     /* 0x0C */ u32 num_files;
 };
 
+typedef struct S1_JpegHuffmanTable S1_JpegHuffmanTable; // PORT: the struct is defined in 4420.c (the input buffer is a host pointer)
+
+typedef struct S1_unk_func_80003680_sp27 S1_unk_func_80003680_sp27; // PORT: the struct is defined in 4420.c (the input buffer is a host pointer)
+
+typedef struct S1_PERSSZP {
+    /* 0x00 */ char magic[0x8];
+    /* 0x08 */ u32 header_size;
+    /* 0x0C */ u32 decompressed_size1;
+    /* 0x10 */ u32 decompressed_size2;
+    /* 0x14 */ u32 relocationCount;
+} S1_PERSSZP;
+
+struct S1_MainPoolBlock;
+typedef struct S1_MainPoolBlock S1_MainPoolBlock; // PORT: the struct is defined in 229E0.h
+
+typedef struct S1_MainPoolState S1_MainPoolState; // PORT: the struct is defined in 229E0.h
+
+typedef struct S1_Fragment S1_Fragment; // PORT: the struct is defined in 229E0.h
+
 typedef struct S1_BinArchiveFile4420 {
     u32 offset;
     u32 size;
@@ -73,5 +92,11 @@ void func_80004718(s32 arg0, u8 *arg1);
 // PORT: func_800049B8 is declared in port_types.h
 // PORT: func_80004B78 is declared in port_types.h
 // PORT: BinArchive_GetCachedFile is declared in port_types.h
+
+
+void func_80003F74(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3);
+u8 * func_800042C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3);
+void func_800045E0(void *base_addr, intptr_t addr); // PORT: the pool block's arg (was u32)
+// PORT: func_80004B4C is declared in port_types.h
 
 #endif // _4420_H_

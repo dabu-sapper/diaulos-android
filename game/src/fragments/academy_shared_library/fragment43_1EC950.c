@@ -1,29 +1,25 @@
 #include "global.h"
 #include "fragment43.h"
+#include "4CC20.h"
 
-
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
-
-void func_8AC06F60(unk_func_8220B248 *arg0) {
+void func_8AC06F60(Entry_8AC07A8C *arg0) {
     s32 i;
     s16 *pos = &arg0->unk_04;
-    unk_func_8220B248_018 *entry = arg0->unk_18;
+    Particle_8AC075A8 *entry = arg0->particles;
 
     for (i = 0; i < 16; i++) {
-        entry->unk_00 = pos[0];
-        entry->unk_04 = pos[1];
-        entry->unk_08 = 0.75f;
-        entry->unk_0C = 0.75f;
-        entry->unk_10 = D_80087E50[(u16)(i * 0x1000 + 0x800) >> 4] * D_8AC07E28;
-        entry->unk_14 = 0.0f - D_80088E50[(u16)(i * 0x1000 + 0x800) >> 4] * D_8AC07E28 + D_8AC07E2C;
+        entry->x = pos[0];
+        entry->y = pos[1];
+        entry->scale_x = 0.75f;
+        entry->scale_y = 0.75f;
+        entry->vel_x = D_80087E50[(u16)(i * 0x1000 + 0x800) >> 4] * D_8AC07E28;
+        entry->vel_y = 0.0f - D_80088E50[(u16)(i * 0x1000 + 0x800) >> 4] * D_8AC07E28 + D_8AC07E2C;
         entry++;
     }
 }
 
-
-void func_8AC07378(unk_func_8220B248 *arg0) {
-    unk_func_8220B248_018 *var_v0 = arg0->unk_18;
+void func_8AC07378(Entry_8AC07A8C *arg0) {
+    Particle_8AC075A8 *var_v0 = arg0->particles;
     s32 var_v1;
     s32 var_a1;
     s16 *var_v3;
@@ -38,14 +34,14 @@ void func_8AC07378(unk_func_8220B248 *arg0) {
     if (arg0->unk_08 > 0) {
         var_v3 = &arg0->unk_04;
         for (var_a1 = 0; var_a1 < 16; var_a1++) {
-            var_fv0 = var_v0->unk_10;
-            var_fv1 = var_v0->unk_14 + D_8AC07E30 * arg0->unk_02;
-            var_v0->unk_00 = var_v3[0] + var_fv0 * arg0->unk_02;
-            var_v0->unk_04 = var_v3[1] + var_fv1 * arg0->unk_02;
+            var_fv0 = var_v0->vel_x;
+            var_fv1 = var_v0->vel_y + D_8AC07E30 * arg0->unk_02;
+            var_v0->x = var_v3[0] + var_fv0 * arg0->unk_02;
+            var_v0->y = var_v3[1] + var_fv1 * arg0->unk_02;
             var_v0++;
         }
     } else {
-        arg0->unk_00 = 0;
+        arg0->state = 0;
     }
 }
 
@@ -58,8 +54,6 @@ extern Entry_8AC07A8C D_8AC099D0[3];
 
 // x/y pair view of a particle's scale; func_8AC075A8 reads the scale through it for the size test.
 
-extern Gfx *D_800D0510;
-extern s32 func_8004D1FC(u16 *);
 #define ROUND_HALF_43(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 
 // Draws each active entry's 16 particles as textured rectangles sized by the texture's width and
@@ -80,12 +74,12 @@ void func_8AC075A8(void) {
     e = D_8AC099D0;
     for (k = 0; k < 3; k++, e++) {
         if (e->state != 0) {
-            func_8AC07378((unk_func_8220B248 *)e);
+            func_8AC07378(e);
         }
         if (e->state == 0) {
             continue;
         }
-        tex = (u16 *)e->resource;
+        tex = e->resource;
         p = e->particles;
         prim = &e->unk_0C;
         env = &e->unk_0F;
@@ -119,11 +113,11 @@ void func_8AC07A8C(void) {
     Entry_8AC07A8C *entry = D_8AC099D0;
     s32 index;
 
-    _bzero(entry, 0x4C8);
+    bzero(entry, sizeof(D_8AC099D0)); // PORT: host size (was 0x4C8)
     index = 0;
     do {
         entry->state = 0;
-        entry->resource = func_8004C990(0x93, 0);
+        entry->resource = func_8004C990(0x93, 0); // PORT: a pointer (was s32)
         index++;
         entry++;
     } while (index != 3);
@@ -142,7 +136,7 @@ s32 func_8AC07AF4(s32 arg0, s32 arg1, u8 *arg2, u8 *arg3) {
             var_s0->unk_0C = *(unk_func_8AC07AF4_00C *)arg2;
             var_s0->unk_0F = *(unk_func_8AC07AF4_00C *)arg3;
             var_s0->unk_08 = 255;
-            func_8AC06F60((unk_func_8220B248 *)var_s0);
+            func_8AC06F60(var_s0);
             return 1;
         }
     }

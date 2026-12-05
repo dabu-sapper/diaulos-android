@@ -245,7 +245,7 @@ extern const char *func_80062CE0(u8);
 extern u8 func_80062D98(u8);
 extern u8 func_80062D5C(u8);
 extern u8 func_80062DD4(u8);
-extern s8 *func_80063270(u8);
+extern char *func_80063270(u8);
 extern s8 *func_80049290(s32, s8, s8 *);
 extern void func_800495F8(s32, s32, s32, const char *, ...);
 extern void func_800498C4(void);
@@ -552,10 +552,10 @@ void func_88801138(void) {
     }
 }
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-extern u8 D_80094DE0[];
-extern u8 D_80094E00[];
+// PORT: D_80094E38 is declared in a header
+// PORT: D_80094F50 is declared in a header
+// PORT: D_80094DE0 is declared in a header
+// PORT: D_80094E00 is declared in a header
 extern u8 *D_8800ECC4, *D_8800ECC8, *D_8800ECC0;
 extern s32 D_8800ECF8, D_8800ECDC, D_8800ECF0, D_8800ECD8, D_8800ECF4;
 extern s32 func_80043678(u8 *arg0);// PORT: as defined in game/src/43700.c

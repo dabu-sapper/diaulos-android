@@ -1,6 +1,18 @@
 #include "global.h"
+u16 Port_ModelAnimEndFrame(const void *curve); // PORT: game/src/3EA20.c
 #include "controller.h"
 #include "fragment67.h"
+#include "3FBE0.h"
+#include "3EA20.h"
+#include "36300.h"
+#include "39C70.h"
+#include "6670.h"
+#include "65820.h"
+#include "3A00.h"
+#include "44E70.h"
+#include "7A50.h"
+#include "25B20.h"
+#include "3280.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 StageFade_StartFromTransparent(s32);
@@ -35,7 +47,6 @@ void func_82900C04(unk_D_8291A7C0_000 *record) { // PORT: a host record pointer 
 }
 
 
-extern void *Vec3s_SetComponents(void *arg0, s16 arg1, s16 arg2, s16 arg3);
 // PORT: func_8003F114 is declared in 229E0.h
 // PORT: func_8003F1DC is declared in 229E0.h
 // PORT: func_80041FA0 is declared in 229E0.h
@@ -138,7 +149,7 @@ void func_8290102C(void) {
         return;
     }
     if (D_829188C8 == 0) {
-        frame = D_8291889C->model.unk_040.unk_04->unk_0A; // PORT: was *(u16 *)(*(u8 **)(record + 0x48) + 0xA)
+        frame = Port_ModelAnimEndFrame(D_8291889C->model.unk_040.unk_04); // PORT: the curve's end frame (raw BE data; was *(u16 *)(*(u8 **)(record + 0x48) + 0xA))
         ModelAnim_SetFrame((u8 *)&D_8291889C->model,
                            (s16)((D_82911C6A[D_82918858 * 0x14] / frame + 1) * frame - D_82911C6A[D_82918858 * 0x14]));
     }
@@ -255,8 +266,6 @@ void func_82901510(u8 *arg0) {
 extern void func_829000F8(u8, u8, u8, u8);
 extern void func_82900AFC(s16 arg0, s16 arg1, u16 arg2, u16 arg3, u16 *arg4);// PORT: as defined in game/src/fragments/demo_scenes/fragment67_33CB20.c
 extern void func_82900254(s16, s16, u16, u16, s16, s16, s16, s16);
-extern Gfx *D_800D0510;
-
 void func_82901554(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     void *var_v0; // PORT: a pointer (was 32-bit)
 
@@ -269,9 +278,6 @@ void func_82901554(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     func_82900254(arg0, arg1, arg2, arg3, D_829188B0[3], D_829188B0[4], D_829188B0[1], D_829188B0[2]);
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094D90[];
-extern void Gfx_FillRectRgb(s16, s16, s16, s16, s32, s32, s32);
 void func_82901628(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     gSPDisplayList(D_800D0510++, D_80094D90);
     Gfx_FillRectRgb(arg0, arg1, arg2, arg3, 0, 0, 0);
@@ -331,7 +337,6 @@ void func_82901A6C(void) {
 }
 
 /* mkdraft:func_82901AE0 begin */
-extern s32 func_800061EC(void);
 // PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80049148(s32 font, s32 flags, const char *format, ...);
 extern void func_800498C4(void);
@@ -368,12 +373,8 @@ void func_82901AE0(void) {
 /* mkdraft:func_82901AE0 end */
 
 extern void BgStage_DrawFrame(void);
-extern void GfxImage_FillCurrent(void *, u16);
 // PORT: GfxImage_FillRectangle is declared in 229E0.h
-extern s32 func_800061EC(void);
-extern void GeoRender_AdvanceFrameCounter(void);
 extern void func_80008648(void);
-extern Gfx *D_800D0510;
 void func_82901BA8(void) {
     BgStage_DrawFrame();
     if (D_82918868[0x31] == 3 || D_82918868[0x32] == 0 || D_82918868[0x32] == 6) {
@@ -391,7 +392,6 @@ void func_82901BA8(void) {
     func_80008648();
 }
 
-f32 Math_StepToF(f32, f32, f32, f32);
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -440,7 +440,6 @@ void func_82901C98(void) {
     func_829012E4();
 }
 
-extern f32 Math_StepToF(f32, f32, f32, f32);
 void func_82901DD4(void) {
     f32 temp_fv0;
     f32 target;
@@ -552,7 +551,6 @@ void func_82902268(void) {
 
 /* mkdraft:func_829022E8 begin */
 extern void Audio_ApplyCommandPreset(s32);
-extern void func_80025ACC(s32);
 
 
 void func_829022E8(s32 arg0) {
@@ -658,7 +656,6 @@ void func_82902634(void) {
 
 extern void StageFade_StartFromOpaque(s32);
 extern void StageContext_SetClearColor(s32);
-extern void func_80064D28();
 extern void func_82901BA8();
 void func_8290263C(void) {
     s32 var_s0;
@@ -673,7 +670,6 @@ void func_8290263C(void) {
     } while (var_s0 != 0x10);
 }
 
-extern void func_80064D28(void);
 extern void func_82901BA8(void);
 void func_82902694(void) {
     if (D_829188EC != 0) {
@@ -708,7 +704,6 @@ void func_82902714(void) {
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void ModelRenderer_InitDisplayRoots(void);
 // PORT: process_geo_layout is declared in 229E0.h
 
 s32 func_8290277C(void) {
@@ -759,8 +754,8 @@ M2C_UNK func_82902920();                            /* extern */
 /* PORT: main_pool_pop_state is declared in main_pool.h */               /* extern */
 /* PORT: main_pool_push_state is declared in main_pool.h */              /* extern */
 // PORT: D_1000000 is declared in 229E0.h
-extern M2C_UNK D_446E30;
-extern M2C_UNK D_447D00;
+// PORT: D_446E30 is declared in a header
+// PORT: D_447D00 is declared in a header
 
 s32 func_82902808(s32 arg0, M2C_UNK arg1) {
     void *sp24; // PORT: a pointer (was 32-bit)

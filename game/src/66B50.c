@@ -15,7 +15,7 @@ extern u8 fragment10_ROM_START[];
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern void Fragment_Load(s32, void *, void *);
-extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 extern void func_80064C94(s32);
 extern void Audio_EnableModeFlag(void);
 extern void Audio_ResetRequestId(void);
@@ -42,16 +42,16 @@ extern void Game_SetState(s32);
 void func_80065F50(void) {
     Struct_80065F50_sp40 sp40;
     Struct_80065F50_sp38 sp38;
-    Struct_80065F50_sp30 sp30;
+    TpakSelectParams sp30; // PORT: the Transfer Pak select parameters (was a struct with a void * flags word)
     s32 s0;
 
     main_pool_push_state(0x656D736C);
     Fragment_Load((((u32)D_81600000 & 0x0FF00000) >> 20) - 0x10, fragment11_ROM_START, fragment12_ROM_START);
     Fragment_Load((((u32)D_81800000 & 0x0FF00000) >> 20) - 0x10, fragment4_ROM_START, fragment5_ROM_START);
 
-    sp30.unk0 = 0;
-    sp30.unk4 = (void *)0x826E0400;
-    sp30.unk2 = 0;
+    sp30.image = 0;
+    sp30.flags = 0x826E0400; // PORT: an s32 flags word (a void * put it at host offset 8, past fragment10's +4 read)
+    sp30.controller = 0;
 
     s0 = Fragment_LoadAndCall((((u32)D_82800000 & 0x0FF00000) >> 20) - 0x10, fragment10_ROM_START, fragment11_ROM_START, 0, &sp30);
     main_pool_pop_state(0x656D736C);

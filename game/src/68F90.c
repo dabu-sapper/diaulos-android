@@ -1,9 +1,13 @@
 #include "global.h"
 #include "68F90.h"
+#include "3280.h"
+#include "65820.h"
+#include "26CC0.h"
+#include "35D60.h"
+#include "517E0.h"
+#include "615D0.h"
 
 
-extern s32 func_8006A3B8(u16);
-extern s32 func_8006A400(s32);
 void func_80068390(s32 arg0) {
     u16 var_a1;
     s16 var_a2;
@@ -43,13 +47,8 @@ void func_80068390(s32 arg0) {
     func_8006A3B8(var_a1);
     func_8006A400(var_a2);
 }
-extern s32 func_8006A3E0(void);
-extern s32 func_8006A424(void);
 extern void func_80055948(s32);
-extern u8 *func_8006218C(s32, s32, s32, s32);
-extern void Deck_WriteEntries(void *, s32, u8 *);
-extern void func_80062304(u8 *);
-extern void func_80055028(void);
+// PORT: Deck_WriteEntries is declared in 615D0.h
 s32 func_80068464(u8 *arg0) {
     u8 *temp_s0;
     u8 *temp_v0;
@@ -72,42 +71,18 @@ s32 func_80068464(u8 *arg0) {
     return result;
 }
 
-extern SceneConfig68F90 D_8009DF20;
-extern SceneContext68F90 *BattleScene_ResetParticipantModelFlags(s32);
-extern SceneSub68F90 *func_8006A278(void);
-extern void func_8006B790(s32);
-extern s32 func_8006B428(u8 *arg0, s32 arg1);// PORT: as defined in game/src/6AA80.c
+// PORT: D_8009DF20 is declared in a header
 extern void func_80068390(s32);
-extern s32 func_8006A3E0(void);
-extern s32 func_8006A424(void);
-extern s32 func_8006A388(void);
-extern s32 func_8006A600(s32, s32, s32);
-extern s32 func_8006A444(s32);
-extern s32 func_8006A4AC(void *);
-extern s32 func_8006ABD8(void *);
-extern s32 func_8006AC28(s32);
 extern s32 func_8006A2EC(void);
 extern void func_80026938(u16);
-extern s32 func_8006A48C(void);
-extern s32 func_8006A51C(s32);
-extern s32 func_8006AEB4(void);
-extern s32 func_8006AC4C(s16);
-extern s32 func_8006ACCC(s16);
-extern s32 func_8006AC70(void);
-extern s32 func_8006AD10(s32, s32, s32);
-extern s32 func_8006AE90(s32);
-extern void *func_8006C9F4(void);
 extern void *func_8006C58C(void);// PORT: as defined in game/src/6AA80.c
-extern void *func_8006BAC4(void);
 extern void *func_8006C644(void);// PORT: as defined in game/src/6AA80.c
-extern void *func_8006C664(void);
 extern s32 Audio_SetModeBlocking(s32, s32, s32);
 extern void Audio_RequestIfChanged(s32);
 extern void *Fragment_Load(s32, void *, void *);
-extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern s32 Game_SetState(s32);
 extern u8 D_81600000[];
 extern u8 fragment11_ROM_START[];
 extern u8 fragment12_ROM_START[];
@@ -130,7 +105,7 @@ void func_800684F0(void) {
     SceneConfig68F90 config;
     s32 temp_v0_4;
 
-    config = D_8009DF20;
+    config = *(SceneConfig68F90 *)&D_8009DF20;
     mode = 0x10000;
     state = 7;
     main_pool_push_state(0x62747063);
@@ -146,11 +121,11 @@ void func_800684F0(void) {
             if (context->unk_34 != NULL) {
                 fragment_a = (((u32)D_81700000 & 0x0FF00000) >> 20) - 16;
                 fragment_b = (((u32)D_81600000 & 0x0FF00000) >> 20) - 16;
-                ((SceneSub68F90 *)context->unk_34)->unk_00 = (s32)func_8006C9F4();
+                context->unk_34->unk_00 = func_8006C9F4(); // PORT: typed InitA278
                 Fragment_Load(fragment_a, fragment18_ROM_START, fragment19_ROM_START);
                 Fragment_Load(fragment_b, fragment11_ROM_START, fragment12_ROM_START);
                 mode = Fragment_LoadAndCall((((u32)D_82B00000 & 0x0FF00000) >> 20) - 16,
-                                             fragment24_ROM_START, fragment25_ROM_START, mode, (u32)context->unk_34);
+                                             fragment24_ROM_START, fragment25_ROM_START, mode, (uintptr_t)context->unk_34);
                 if (mode == 0) {
                     state = 0;
                 } else {
@@ -161,13 +136,13 @@ void func_800684F0(void) {
                         temp_s0 = func_8006A424();
                         func_8006A444(func_8006A600(temp_s1 & 0xFFFF, temp_s0, func_8006A388()));
                     } else {
-                        func_8006A4AC((u8 *)context->unk_34 + 0xC);
+                        func_8006A4AC(&context->unk_34->rules);
                     }
                     func_8006ABD8(&config);
                     func_8006AC28(0);
                 }
-                func_8006B428(*(s32 *)context->unk_34, (func_8006A3E0() & 0xFF) != 2);
-                *(s32 *)context->unk_34 = 0;
+                func_8006B428(context->unk_34->unk_00, (func_8006A3E0() & 0xFF) != 2);
+                context->unk_34->unk_00 = NULL;
             } else {
                 state = 0;
             }
@@ -178,7 +153,7 @@ void func_800684F0(void) {
             if (func_8006C58C() != 0) {
                 Fragment_Load((((u32)D_84300000 & 0x0FF00000) >> 20) - 16, fragment81_ROM_START, fragment82_ROM_START);
                 Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 16,
-                                     fragment20_ROM_START, fragment21_ROM_START, 1, (u32)context->unk_2C);
+                                     fragment20_ROM_START, fragment21_ROM_START, 1, (uintptr_t)context->unk_2C);
                 func_8006AC4C(*(s16 *)((u8 *)context->unk_2C + 0x88));
                 func_8006ACCC(*(s16 *)((u8 *)context->unk_2C + 0x8A));
                 temp_s1 = func_8006A3E0() & 0xFFFF;
@@ -192,7 +167,7 @@ void func_800684F0(void) {
                 Fragment_Load((((u32)D_84200000 & 0x0FF00000) >> 20) - 16, fragment80_ROM_START, fragment81_ROM_START);
                 fragment_b = (((u32)D_81600000 & 0x0FF00000) >> 20) - 16;
                 Fragment_Load(fragment_b, fragment11_ROM_START, fragment11_ROM_END);
-                if (Fragment_LoadAndCall((((u32)D_81400000 & 0x0FF00000) >> 20) - 16, fragment12_ROM_START, fragment13_ROM_START, 0, (u32)selected) != 1) {
+                if (Fragment_LoadAndCall((((u32)D_81400000 & 0x0FF00000) >> 20) - 16, fragment12_ROM_START, fragment13_ROM_START, 0, (uintptr_t)selected) != 1) {
                     state = 3;
                 } else {
                     state = 6;
@@ -201,12 +176,12 @@ void func_800684F0(void) {
             break;
         }
         case 6:
-            if (((SceneSub68F90 *)context->unk_34)->unk_04 != 0) {
-                *(s8 *)((u8 *)context->unk_1C + 0x9C0) = ((SceneSub68F90 *)context->unk_34)->unk_06;
-                *(s8 *)((u8 *)context->unk_1C + 0x9C1) = ((SceneSub68F90 *)context->unk_34)->unk_08;
+            if (context->unk_34->value4 != 0) { // PORT: typed
+                context->unk_1C->unk_9C0 = context->unk_34->value6;
+                context->unk_1C->unk_9C1 = context->unk_34->value8;
             } else {
-                *(s8 *)((u8 *)context->unk_1C + 0x9C0) = 0;
-                *(s8 *)((u8 *)context->unk_1C + 0x9C1) = 0;
+                context->unk_1C->unk_9C0 = 0;
+                context->unk_1C->unk_9C1 = 0;
             }
             state = 8;
             func_80026938((u16) func_8006AEB4());
@@ -216,14 +191,14 @@ void func_800684F0(void) {
             Fragment_Load(fragment_a, fragment27_ROM_START, fragment28_ROM_START);
             fragment_b = (((u32)D_84100000 & 0x0FF00000) >> 20) - 16;
             value = func_8006AEB4();
-            Fragment_LoadAndCall(fragment_b, fragment79_ROM_START, fragment80_ROM_START, value, (u32)func_8006C664());
+            Fragment_LoadAndCall(fragment_b, fragment79_ROM_START, fragment80_ROM_START, value, (uintptr_t)func_8006C664());
             func_80068464((u8 *)context);
             break;
         case 8:
             Audio_SetModeBlocking(0xA, 0, 0);
             if (func_8006C644() != 0) {
                 Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 16,
-                                     fragment20_ROM_START, fragment21_ROM_START, 2, (u32)context->unk_2C);
+                                     fragment20_ROM_START, fragment21_ROM_START, 2, (uintptr_t)context->unk_2C);
                 state = 7;
             }
             break;

@@ -1,12 +1,14 @@
 #include "global.h"
 #include "fragment31.h"
+#include "47580.h"
+#include "641E0.h"
+#include "audio_cue_dispatch.h"
+#include "fragment30_globals.h"
 
-extern void func_800226C0(s32);
 extern void func_88220AD0(s32, s32);
-extern s32 D_88234660;
 void func_8821C298(void);
 void func_88001900(void);
-extern s32 D_880068B4;
+
 void func_88232860(void) {
     func_800226C0(0x5E);
     func_8821C298();
@@ -19,16 +21,10 @@ void func_88232860(void) {
 }
 
 
-extern void *D_8800EF54;
-extern u8 D_8800EF50[];
-extern Gfx *D_800D0510;
-extern u8 *D_8800687C;
-extern s32 func_88216D98(s8, s8);
-extern s32 func_88216E28(s8, s8);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
+
+
+
 extern void func_88201A74(void *, void *);
-extern s32 *func_800635E0(u8);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 
 void LabPC_DrawFieldSwapHighlights(void) {
@@ -59,12 +55,12 @@ void LabPC_DrawFieldSwapLabels(void) {
     LabPCFieldSwapMotion *motion;
 
     x = func_88216D98(3, 5);
-    motion = *(LabPCFieldSwapMotion **)(D_8800EF50 + 4);
+    motion = (D_8800EF50.data);
     func_88230D80(&half, &alpha);
     func_800496A4(4, 1);
-    if (half >= *(s16 *)(D_8800EF50 + 8)) {
+    if (half >= D_8800EF50.count) {
         alpha *= -1;
-        if (half == *(s16 *)(D_8800EF50 + 8)) {
+        if (half == D_8800EF50.count) {
             func_88201A74(motion->entries[0], motion->entries[1]);
             func_882002F8(motion->entries[0] + 9, motion->entries[1] + 9);
             *(s32 *)(*(u8 **)motion->entries[1] + 12) = 1;

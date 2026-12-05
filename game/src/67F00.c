@@ -2,7 +2,6 @@
 #include "67F00.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-s32 func_8006A400(s32);
 
 
 
@@ -10,11 +9,8 @@ extern u8 D_87F00000[];
 void Audio_ResetModeSelector(void);
 void Audio_SetModeBlocking(s32, s32, s32); // the declaration this file uses below
 void Fragment_Load(s32, void *, void *);
-s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 s32 GbSave_GetPortAvailability(s32 arg0);
-s32 func_8006A388(void);
-s32 func_8006A424(void);
-s32 func_8006CBB8(s32 arg0);
 // PORT: main_pool_alloc is declared in main_pool.h
 
 
@@ -263,8 +259,6 @@ void func_80067930(s32 arg0, s32 *arg1, s32 *arg2) {
     }
 }
 void func_80067930(s32, s32 *, s32 *);
-u16 func_8006A3E0(void);
-s32 func_8006AB8C(u16, s32, s32);
 void func_80067AE0(s32 arg0, s32 *arg1, s32 *arg2) {
     volatile u8 pad[8];
     s32 sp1C;
@@ -279,7 +273,6 @@ void func_80067AE0(s32 arg0, s32 *arg1, s32 *arg2) {
 
 s32 func_80067800();
 void func_80067930();
-s32 func_8006AB8C(u16, s32, s32);
 s32 func_80067B48(s32 arg0) {
     s32 result;
 
@@ -298,35 +291,17 @@ s32 func_80067B48(s32 arg0) {
 }
 
 
-extern SceneConfig67B8C D_8009DF10;
+// PORT: D_8009DF10 is declared in a header
 extern u8 fragment15_ROM_START[];
 extern u8 fragment22_ROM_START[];
 extern u8 fragment27_ROM_START[];
 
 SceneContext67B8C *func_8006A160(s32, void *, void *);
-void func_8006A444(s32);
-void func_8006AC28(s32);
-void func_8006ABD8(void *);
-s32 func_8006A35C(s32);
-void func_8006CDA0(void *, void *);
-void func_8006A3B8(s32);
-void *func_8006CAE0(s32, s32, s32, s32, s32, u16); // PORT: void * where the definition takes a pointer
 void func_8006CB80(void *); // PORT: a block address
-void func_8006A180(void);
-void *func_8006B928(void);
 void *func_8006C58C(void);// PORT: as defined in game/src/6AA80.c
-void func_8006AC4C(s32);
-void func_8006ACCC(s32);
-s32 func_8006AC70(void);
-s32 func_8006AD10(u16, s32, s32);
-void func_8006AE90(s32);
-void *func_8006BAC4(void);
-s32 func_8006AEB4(void);
 void func_80026938(u16);
 void Audio_RequestIfChanged(s32);
-void *func_8006C664(void);
 void *func_8006C644(void);// PORT: as defined in game/src/6AA80.c
-s32 func_8006AC90(void);
 void func_8006A328(s32);
 void func_8006A2EC(void);
 void Game_SetState(s32);
@@ -337,7 +312,7 @@ void func_80067B8C(void) {
     s32 temp_v0;
     void *sp2DC;
     void *sp2D8;
-    s32 temp_s0_3;
+    InitCAE0 *temp_s0_3; // PORT: a pointer
     s32 var_s5;
     s32 var_s6;
     s32 var_s3;
@@ -360,7 +335,7 @@ void func_80067B8C(void) {
     sp2B0 = -1;
     sp74 = 0;
     sp72 = 0;
-    config = D_8009DF10;
+    config = *(SceneConfig67B8C *)&D_8009DF10;
     state = 2;
     var_s5 = 1;
     var_s6 = -1;
@@ -470,10 +445,10 @@ void func_80067B8C(void) {
             }
             Audio_RequestIfChanged(0x5A);
             Fragment_Load((((u32)D_81100000 & 0x0FF00000) >> 20) - 0x10, fragment27_ROM_START, fragment28_ROM_START);
-            temp_s0_3 = func_8006AEB4();
-            if (temp_s0_3 >= 0) {
-                Fragment_LoadAndCall((((u32)D_84100000 & 0x0FF00000) >> 20) - 0x10, fragment79_ROM_START, fragment80_ROM_START, temp_s0_3, func_8006C664());
-            }
+            { s32 kind = func_8006AEB4(); // PORT: own variable (temp_s0_3 holds a pointer elsewhere)
+            if (kind >= 0) {
+                Fragment_LoadAndCall((((u32)D_84100000 & 0x0FF00000) >> 20) - 0x10, fragment79_ROM_START, fragment80_ROM_START, kind, func_8006C664());
+            } }
             break;
         case 8:
             Audio_SetModeBlocking(0xA, 0, 0);
@@ -517,7 +492,7 @@ void func_80067B8C(void) {
             }
             break;
         case 12:
-            switch (func_80067300(context->unk_24)) {
+            switch (func_80067300((u8 *)context->unk_24)) {
             case 0:
                 state = 0xD;
                 break;

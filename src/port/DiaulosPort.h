@@ -202,40 +202,21 @@ void Port_MustDrawThisFrame(void);
 // tools/battle_xcheck.py); all off unless PORT_XCHECK* / PORT_BATTLE* is set
 // ---------------------------------------------------------------------------------------------------------------------
 
-int Port_XcheckEnabled(void);
+// (src/port/xcheck.c; the same rules as tools/ares_ref's xcheck section)
 int Port_XcheckForcingRandom(void);
-int Port_XcheckCom(void);
-int Port_XcheckRandom(int fn, int arg, int* out, void* caller);
-void Port_XcheckMoveStart(void);
-int Port_XcheckBattleStart(void);
+void Port_XcheckBattleStart(void);                                  // Battle_InitState's entry
+unsigned int Port_XcheckOsGetCount(int fn, const char* name, unsigned int count); // a seeded osGetCount() caller
+void Port_XcheckFragmentMapped(unsigned int id);                    // Memmap_SetFragmentMap: mini-game fragments
+void Port_XcheckApplyMoves(uint8_t* const teams[2]);               // before Battle_InitState copies the active rows
+void Port_XcheckMoveStart(int side1);                               // func_841125F4(actor, 2): "<user> used <move>!"
+void Port_XcheckCommandStart(void);                                 // func_84134098(0): 1P's action is asked for
+unsigned int Port_XcheckAccuracyRoll(unsigned int roll);           // the hit check's accuracy roll (PORT_XCHECK_HIT)
 void Port_SyncEvent(const char* name); // tools/screen_diff sync points (os_devices.cpp, PORT_SYNC)
-int Port_XcheckHasCase(void);
-void Port_XcheckPatchMon(int side, int slot, void* battleMon);
+// Move-animation frame capture and battle boot (Plethron's xcheck.cpp; not ported: always off, src/port/stubs.c)
 int Port_XcheckWantDraw(void);
-int Port_XcheckNoMusic(void);
-void Port_XcheckGameFrame(void);
-void Port_XcheckSfx(int kind, unsigned a, int b, int c);
-unsigned long long Port_XcheckOsGetTime(void);
-void Port_XcheckWriteEvent(const char* name, const void* state0, const void* state1, const void* scene, unsigned damage,
-                           const void* messageQueues);
-void Port_XcheckMoveAnim(int side, int move);
-int Port_XcheckLoadWait(void);
 int Port_XcheckAnimActive(void);
 const char* Port_XcheckFramePath(void);
-// guRandom's callers while an animation is captured (PORT_XCHECK_GURANDOM=1).
-void Port_XcheckGuRandomCalled(void* caller);
-
 int Port_BattleBootActive(void);
-int Port_BattleBootMon(int side, int slot, int* species, int* level, char* nick);
-int Port_BattleBootHasField(int side, int slot, const char* name);
-const char* Port_BattleBootTrainer(int side);
-int Port_BattleBootScripted(int side);
-int Port_BattleBootMode(int* rule, int* ai);
-int Port_BattleBootThink(void);
-int Port_BattleBootArena(void); // the case's arena, or -1
-int Port_BattleBootNextAction(int side, int consume, int* arg);
-void Port_BattleBootPhase(int phase);
-void Port_BattleBootFinished(void);
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Hooks the game implements for the port
@@ -256,9 +237,6 @@ void Port_FixPresJpegHeader(void* h); // PRESJPEG*
 int Port_VIsRaw(const void* p);
 // Reseeds guRandom (game/lib/ultralib/src/gu/random.c), for the battle cross-check.
 void Port_GuRandomSeed(unsigned int seed);
-// Battle cross-check events and the case's parties (game/src/fragments/battle_engine/battle_engine_mechanics.c).
-void Port_XcheckBattleEvent(const char* name);
-void Port_XcheckApplyCaseParties(void);
 // Display-list buffer debugging (game/src/gfx_buffer.c; weak references in the libultraship fork, interpreter.cpp).
 void Port_DlBufferWhere(uintptr_t p, int* which, long* off);
 int Port_DlBufferActive(void);

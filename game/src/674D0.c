@@ -1,5 +1,13 @@
 #include "global.h"
 #include "674D0.h"
+#include "66990.h"
+#include "6DDA0.h"
+#include "78D0.h"
+#include "8470.h"
+#include "26CC0.h"
+#include "35D60.h"
+#include "3280.h"
+#include "65820.h"
 
 s32 func_800668D0(s32 a) {
     s32 r = (u32)0xFFFF;
@@ -42,7 +50,6 @@ s32 func_8006694C(u16 arg0, UNUSED s32 arg1) {
 
 extern SceneConfig674D0 D_8009DEF8;
 extern u8 D_81600000[];
-extern u8 D_82900000[];
 
 extern u8 fragment11_ROM_START[];
 extern u8 fragment12_ROM_START[];
@@ -52,59 +59,23 @@ extern u8 fragment67_ROM_START[];
 extern u8 fragment68_ROM_START[];
 extern u8 fragment82_ROM_START[];
 
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern void Gfx_FreeDisplayListBuffers(void);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_80008514 is declared in port_types.h
-extern void func_80008574(void);
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern s32 func_8006A328(u16);
-extern void func_8006A180(void);
 extern s32 Audio_SetModeBlocking(s32, s32, s32);
 extern void Audio_RequestIfChanged(s32);
-extern void *func_8006CA54(s32);
 extern void Fragment_Load(s32, void *, void *);
-extern u32 Fragment_LoadAndCall(s32, void *, void *, u32, void *);
-extern void func_8006A3B8(u16);
-extern void func_8006A400(s32);
-extern u16 func_8006A3E0(void);
-extern s32 func_8006A424(void);
-extern u8 func_8006A388(void);
-extern s32 func_8006A600(u16, s32, s32);
-extern void func_8006A444(s32);
-extern void func_8006AB8C(u16, s32, s32);
-extern void func_8006AC4C(s32);
-extern void func_8006B7D8(s32);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 extern void func_8006CAC0(void *);
-extern void *func_8006B928(void);
 extern SceneContext674D0 *func_8006A160(s32, void *, void *);
-extern void func_8006AC28(s32);
-extern void func_8006ABD8(void *);
-extern s32 func_8006A35C(s32);
-extern void func_8006CDA0(void *, void *);
 extern void *func_8006C58C(void);// PORT: as defined in game/src/6AA80.c
-extern void func_8006ACCC(s32);
-extern s32 func_8006AC70(void);
-extern s32 func_8006AD10(u16, s32, s32);
-extern void func_8006AE90(s32);
-extern void func_8006B0B8(void);
-extern void *func_8006BAC4(void);
-extern s32 func_8006AEB4(void);
 extern void func_80026938(u16);
-extern s32 func_8006A48C(void);
-extern s32 func_8006A51C(s32);
-extern void *func_8006C664(void);
 extern u8 *func_8006C644(void);
-extern s32 func_8006D268(s32);
 extern s32 func_8006A2F8(u16);
-extern s32 func_8006AC90(void);
 extern void Audio_ResetModeSelector(void);
-extern void *func_8006C714(void);
-extern void func_8006C9C0(void *);
 extern void func_8006A2EC(void);
-extern void Game_SetState(s32);
-extern void func_80065D90(s32);
 
 s32 func_800669C4(s32 arg0, u32 *arg1) {
     UNUSED s32 pad54[7];
@@ -184,7 +155,7 @@ void func_80066D24(void) {
     s32 state;
     UNUSED s32 pad2A8;
     u8 *sp2A4;
-    s32 temp_s0;
+    intptr_t temp_s0; // PORT: also holds pointers
     u32 sp29C;
     SceneContext674D0 *context;
     UNUSED s32 pad294;
@@ -230,7 +201,7 @@ void func_80066D24(void) {
             }
             break;
         case 5:
-            temp_s0 = (s32)func_8006BAC4();
+            temp_s0 = (intptr_t)func_8006BAC4();
             if ((void *)temp_s0 != NULL) {
                 Fragment_Load((((u32)D_84200000 & 0x0FF00000) >> 20) - 0x10, fragment80_ROM_START, fragment81_ROM_START);
                 state = 6;
@@ -294,7 +265,7 @@ void func_80066D24(void) {
         case 9:
             Audio_ResetModeSelector();
             Audio_SetModeBlocking(0xA, 0, 0);
-            temp_s0 = (s32)func_8006C714();
+            temp_s0 = (intptr_t)func_8006C714();
             if ((void *)temp_s0 != NULL) {
                 Fragment_LoadAndCall((((u32)D_82900000 & 0x0FF00000) >> 20) - 0x10, fragment67_ROM_START, fragment68_ROM_START, 1, (void *)temp_s0);
                 state = 1;

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment25.h"
+#include "controller.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_80051D64(s32, s32);
@@ -12,7 +13,6 @@ s32 func_800561E4(void);
 
 
 /* mkdraft:func_82100020 begin */
-extern Gfx *D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
@@ -98,14 +98,11 @@ void func_82100214(s32 x, s32 y, s32 width, s32 height) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094E78[];
 extern void func_82100020(s32, s32, s32, s32, u8 *, u8 *);
 
-// arg1[4]-arg1[7] are passed as the x, y, width and height parameters of func_82100214;
-// func_82100020 receives the same rectangle.
-s32 func_82100514(s32 arg0, s16 *arg1, u8 *arg2) {
+// The node's rectangle is passed as the x, y, width and height parameters of func_82100214; func_82100020 receives
+// the same rectangle, shaded with `label`'s two colors (D_82103DE0's quad without one).
+s32 func_82100514(s32 arg0, UiNode *arg1, UiTextNode *arg2) { // PORT: the nodes are typed (the decomp read s16 x..height at arg1[4..7] and the colors at arg2 + 0x28/0x2C)
     u8 *var_v1;
     u8 *var_v0;
 
@@ -116,12 +113,12 @@ s32 func_82100514(s32 arg0, s16 *arg1, u8 *arg2) {
             gSPDisplayList(D_800D0510++, D_80094E78);
             gDPSetCombine(D_800D0510++, 0xFC30FE61, 0x55FEF77B);
             gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
-            var_v1 = (arg2 != NULL) ? arg2 + 0x28 : D_82103DE0;
-            var_v0 = (arg2 != NULL) ? arg2 + 0x2C : D_82103DE0;
-            func_82100020(arg1[4], arg1[5], arg1[6], arg1[7], var_v1, var_v0);
+            var_v1 = (arg2 != NULL) ? arg2->color : D_82103DE0;
+            var_v0 = (arg2 != NULL) ? arg2->color2 : D_82103DE0;
+            func_82100020(arg1->x, arg1->y, arg1->width, arg1->height, var_v1, var_v0);
             gSPDisplayList(D_800D0510++, D_80094E38);
             gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
-            func_82100214(arg1[4], arg1[5], arg1[6], arg1[7]);
+            func_82100214(arg1->x, arg1->y, arg1->width, arg1->height);
             break;
     }
     return 0;
@@ -130,24 +127,26 @@ s32 func_82100514(s32 arg0, s16 *arg1, u8 *arg2) {
 extern void func_8005487C(void *);
 extern void func_80055EF0(void *, s32);
 extern void func_80054210(void *);
-void func_82100658(void *arg0) {
+// Loads the options from the save data.
+void func_82100658(WhiteCityOptions *arg0) {
     s32 flag;
-    func_8005487C((u8 *)arg0 + 0x20);
-    if ((*(u16 *)((u8 *)arg0 + 0x22) & 1) != 0) flag = 1;
+    func_8005487C(&arg0->unk_14[12]); // PORT: typed (was arg0 + 0x20)
+    if ((arg0->unk_22 & 1) != 0) flag = 1;
     else flag = 0;
-    func_80055EF0((u8 *)arg0 + 8, flag);
-    func_80054210(arg0);
+    func_80055EF0(&arg0->unk_02[6], flag); // arg0 + 8
+    func_80054210((void *)arg0);
 }
 
-extern void *func_8005049C(void *, s32);
-void func_821006AC(s32 arg0, s32 arg1) {
+extern UiNode *func_8005049C(UiNode *, s32);
+// Shows (arg1 != 0) or hides the nodes listed in D_821040A4 (ending with '_END').
+void func_821006AC(UiNode *arg0, s32 arg1) { // PORT: arg0 is the root (unused; was s32)
     s32 *p = D_821040A4;
     if (*p != 0x5F454E44) {
         do {
-            void *value = func_8005049C(*(void **)((u8 *)D_82104170 + 0x14), *p);
+            UiNode *value = func_8005049C(D_82104170.root, *p); // PORT: typed (was *(D_82104170 + 0x14))
             if (value != NULL) {
-                if (arg1 != 0) *(u16 *)((u8 *)value + 2) |= 1;
-                else *(u16 *)((u8 *)value + 2) &= ~1;
+                if (arg1 != 0) value->status |= 1;
+                else value->status &= ~1;
             }
             p++;
         } while (*p != 0x5F454E44);
@@ -155,7 +154,6 @@ void func_821006AC(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_82100764 begin */
-extern u8 D_80094F50[];
 // PORT: func_8004D19C is declared in port_types.h
 
 // Emits the E38 display list, an env colour and a prim colour that share the
@@ -185,138 +183,123 @@ s32 func_82100764(f32 arg0) {
 /* mkdraft:func_82100764 end */
 
 
-s32 func_821008BC(unk_func_821008BC *state) {
+s32 func_821008BC(WhiteCityState *state) {
     s32 pad;
     s32 value;
     u8 first;
     u8 second;
-    func_82100658((u8 *)state + 0x70);
-    state->unk_40 = *(unk_func_821008BC_block *)((u8 *)state + 0x70);
-    if ((s32)((state->unk_92 & 1) != 0) != 0) state->unk_28 = 1;
+    func_82100658(&state->options);
+    state->saved = state->options;
+    if ((s32)((state->options.unk_22 & 1) != 0) != 0) state->unk_28 = 1;
     else state->unk_28 = 0;
-    state->unk_2C = state->unk_83 != 0;
+    state->unk_2C = state->options.unk_13 != 0;
     if (!state->unk_2C && func_800560F0(state->unk_28)) {
         state->unk_38 = 1;
-        state->unk_83 = 1;
+        state->options.unk_13 = 1;
     }
-    state->unk_30 = state->unk_82 != 0;
+    state->unk_30 = state->options.unk_12 != 0;
     state->unk_34 = state->unk_28 || (state->unk_2C && !state->unk_30) || state->unk_38;
     value = func_800561E4();
     first = value >= 3 ? 2 : value;
     second = value < 3 ? 0 : value - 2;
-    if (state->unk_70 < first) {
-        state->unk_70 = first;
-        switch (state->unk_70) {
+    if (state->options.unk_00 < first) {
+        state->options.unk_00 = first;
+        switch (state->options.unk_00) {
         case 1: state->unk_3C = 1; break;
         case 2: state->unk_3C = 2; break;
         }
     }
-    if (state->unk_71 < second) state->unk_71 = second;
+    if (state->options.unk_01 < second) state->options.unk_01 = second;
 }
 
-void func_82100A40(void *arg0) {
-    typedef struct {
-        s32 data[12];
-    } Block30;
-    typedef struct {
-        u8 unk_00[0x28];
-        s32 unk_28;
-    } State;
+// Writes the options back to the save data when they changed.
+void func_82100A40(WhiteCityState *arg0) {
+    if (_bcmp(&arg0->options, &arg0->saved, sizeof(WhiteCityOptions)) != 0) {
+        s32 flag = arg0->unk_28 ? 1 : 0;
 
-    if (_bcmp((u8 *)arg0 + 0x70, (u8 *)arg0 + 0x40, 0x30) != 0) {
-        s32 flag = ((State *)arg0)->unk_28 ? 1 : 0;
-
-        func_80055F6C((u8 *)arg0 + 0x78, flag);
-        func_80054248((u8 *)arg0 + 0x70);
+        func_80055F6C(&arg0->options.unk_02[6], flag); // options + 8
+        func_80054248((void *)&arg0->options);
         func_80051D64(20, 0);
         func_80055028();
-        *(Block30 *)((u8 *)arg0 + 0x40) = *(Block30 *)((u8 *)arg0 + 0x70);
+        arg0->saved = arg0->options;
     }
 }
 
-s32 func_82100AEC(s32 a, void *p) {
-    if (a == 1 && *(u8 *)p == 4) {
-        *(s16 *)((u8 *)p + 0x30) = 0x1c;
-        *(s16 *)((u8 *)p + 0x32) =
-            *(s32 *)((u8 *)*(void **)((u8 *)*(void **)((u8 *)D_8210418C + 4) + 8) + 0x14);
+// UiNode callbacks (UiNodeCallback). PORT: the nodes are typed: the decomp's raw offsets were N64 ones.
+s32 func_82100AEC(s32 a, UiNode *p) {
+    if (a == 1 && p->type == UI_NODE_TEXT) {
+        ((UiTextNode *)p)->archive = 0x1c;
+        ((UiTextNode *)p)->entry = D_82104170.menu->current->record->infoEntry;
     }
     return 0;
 }
 
-s32 func_82100B2C(s32 a, void *p) {
-    if (a == 1 && *(u8 *)p == 4) {
-        *(s16 *)((u8 *)p + 0x30) = 0x1c;
-        *(s16 *)((u8 *)p + 0x32) =
-            *(s32 *)((u8 *)*(void **)((u8 *)*(void **)((u8 *)D_8210418C + 4) + 8) + 0x10);
+s32 func_82100B2C(s32 a, UiNode *p) {
+    if (a == 1 && p->type == UI_NODE_TEXT) {
+        ((UiTextNode *)p)->archive = 0x1c;
+        ((UiTextNode *)p)->entry = D_82104170.menu->current->record->nameEntry;
     }
     return 0;
 }
 
 // PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80049148(s32 font, s32 flags, const char *format, ...);// PORT: as defined in game/src/47580.c
-s32 func_82100B6C(s32 arg0, void *arg1) {
+// The name window: fits its width to the name (userData holds the window's margin, set by func_82101094).
+s32 func_82100B6C(s32 arg0, UiNode *arg1) {
     if (arg0 == 1) {
-        if (*(u8 *)arg1 == 4) {
-            s32 value = func_8004C874(0x1C, *(s32 *)((u8 *)*(void **)((u8 *)*(void **)((u8 *)D_8210418C + 4) + 8) + 0x10));
-            *(s16 *)((u8 *)arg1 + 0xC) =
-                *(s32 *)((u8 *)arg1 + 0x20) +
-                func_80049148(*(u16 *)((u8 *)arg1 + 0x24), 0, value, arg1) + 0x1A;
+        if (arg1->type == UI_NODE_TEXT) {
+            const char *value = func_8004C874(0x1C, D_82104170.menu->current->record->nameEntry);
+            arg1->width = (s32)(intptr_t)arg1->userData +
+                          func_80049148(((UiTextNode *)arg1)->font, 0, value, arg1) + 0x1A;
         }
-        return func_82100514(arg0, arg1, *(void **)((u8 *)*(void **)((u8 *)D_8210418C + 4) + 4));
+        return func_82100514(arg0, arg1, D_82104170.menu->current->label);
     }
     return 0;
 }
 
-s32 func_82100C14(s32 arg0, void *arg1) {
+s32 func_82100C14(s32 arg0, UiNode *arg1) {
     s32 result;
-    if (arg0 == 1) result = func_82100514(arg0, arg1, D_82104188);
+    if (arg0 == 1) result = func_82100514(arg0, arg1, D_82104170.info);
     else result = 0;
     return result;
 }
 
-extern void *D_80087200;
-extern f32 func_82101AB4();
-extern f32 func_82101AFC();
-extern f32 func_82101B44();
-extern void func_82102190(void *, f32, f32, f32);
-void func_82100C50(void *arg0, s32 arg1) {
+// Moves the cursor (arg1 != 0) and steers the sparkles towards the current button.
+void func_82100C50(WhiteCityState *arg0, s32 arg1) {
     s32 padding;
     f32 sp28;
     f32 sp24;
-    if (arg1 != 0) func_821019AC(*(void **)((u8 *)arg0 + 0x1C), D_80087200);
-    sp24 = func_82101AB4(*(void **)((u8 *)*(void **)((u8 *)arg0 + 0x1C) + 4));
-    sp28 = func_82101AFC(*(void **)((u8 *)*(void **)((u8 *)arg0 + 0x1C) + 4));
-    func_82102190(*(void **)D_82104170, sp24, sp28,
-        *(f32 *)((u8 *)arg0 + 8) * func_82101B44(*(void **)((u8 *)*(void **)((u8 *)arg0 + 0x1C) + 4)));
+    if (arg1 != 0) func_821019AC(arg0->menu, D_80087200);
+    sp24 = func_82101AB4(arg0->menu->current);
+    sp28 = func_82101AFC(arg0->menu->current);
+    func_82102190(arg0->sparkles, sp24, sp28, arg0->zoom * func_82101B44(arg0->menu->current));
 }
 
-s32 func_82100CD8(void *arg0) {
-    if ((*(s32 *)((u8 *)(arg0) + (0x24))) == 0) {
+s32 func_82100CD8(WhiteCityState *arg0) {
+    if (arg0->phase == 0) {
         return 0;
     }
-    if ((*(s32 *)((u8 *)(arg0) + (0x38))) != 0) {
+    if (arg0->unk_38 != 0) {
         return 0;
     }
-    if ((*(u8 *)((u8 *)(arg0) + (0x3C))) != 0) {
+    if (arg0->unk_3C != 0) {
         return 0;
     }
     return 1;
 }
 
-extern void func_82101420(s32);
-extern void func_82101094(void *, s32, s32);
 extern void func_800226C0(s32);
-void func_82100D20(void *arg0) {
-    *(u8 *)((u8 *)arg0 + 0x3D) += 1;
-    if (*(u8 *)((u8 *)arg0 + 0x3D) == 0x50) {
-        *(s32 *)((u8 *)arg0 + 0x2C) = 1;
-        func_82101420((s32)arg0);
+void func_82100D20(WhiteCityState *arg0) {
+    arg0->unk_3D += 1;
+    if (arg0->unk_3D == 0x50) {
+        arg0->unk_2C = 1;
+        func_82101420(arg0);
         func_82101094(arg0, 6, 1);
         func_800226C0(0x2E);
     }
-    if (*(u8 *)((u8 *)arg0 + 0x3D) >= 0xA1) {
-        *(u8 *)((u8 *)arg0 + 0x3D) = 0;
-        *(s32 *)((u8 *)arg0 + 0x38) = 0;
+    if (arg0->unk_3D >= 0xA1) {
+        arg0->unk_3D = 0;
+        arg0->unk_38 = 0;
         func_82100A40(arg0);
     }
 }
@@ -330,13 +313,13 @@ extern s32 func_80025CBC(s32);
 extern s32 func_80064D28();
 
 
-s32 func_82100D9C(void *arg0) {
+s32 func_82100D9C(WhiteCityState *arg0) {
     s32 sp24;
     f32 var_fv0;
     s32 temp_v0_2;
     s32 temp_v0;
 
-    sp24 = *(s32 *)((u8 *)arg0 + 0x24);
+    sp24 = arg0->phase;
     func_80064D28();
     switch (sp24) {                                 /* irregular */
     case 0:
@@ -347,12 +330,12 @@ s32 func_82100D9C(void *arg0) {
     case 1:
         func_82100C50(arg0, 1);
         if (func_82100CD8(arg0) != 0) {
-            temp_v0 = *(u16 *)((u8 *)D_80087200 + 8);
+            temp_v0 = D_80087200->buttonsPressed;
             if (temp_v0 & 0x8000) {
                 sp24 = 2;
                 func_800226C0(0x3D);
-                *(s32 *)((u8 *)arg0 + 4) = *(s32 *)((u8 *)(*(void **)((u8 *)(*(void **)((u8 *)(*(void **)((u8 *)arg0 + 0x1C)) + 4)) + 8)) + 8);
-                if (*(s32 *)((u8 *)arg0 + 4) != 8) {
+                arg0->result = arg0->menu->current->record->result;
+                if (arg0->result != 8) {
                     func_800225C4(0x10);
                 }
                 StageContext_SetClearColor(0xFFFF);
@@ -360,7 +343,7 @@ s32 func_82100D9C(void *arg0) {
             } else if (temp_v0 & 0x4000) {
                 sp24 = 2;
                 func_800226C0(3);
-                *(s32 *)((u8 *)arg0 + 4) = 0;
+                arg0->result = 0;
                 StageContext_SetClearColor(0xFFFF);
                 StageFade_StartFromTransparent(8);
             }
@@ -368,15 +351,15 @@ s32 func_82100D9C(void *arg0) {
         break;
     case 2:
         func_82100C50(arg0, 0);
-        if (*(s32 *)((u8 *)arg0 + 4) != 0) {
+        if (arg0->result != 0) {
             var_fv0 = D_821040BC;
         } else {
             var_fv0 = D_821040C0;
         }
-        *(f32 *)((u8 *)arg0 + 8) = (f32) (*(f32 *)((u8 *)arg0 + 8) * var_fv0);
+        arg0->zoom = (f32) (arg0->zoom * var_fv0);
         if (StageContext_GetFadeMode() == 1) {
             sp24 = 3;
-            temp_v0_2 = *(s32 *)((u8 *)arg0 + 4);
+            temp_v0_2 = arg0->result;
             if ((temp_v0_2 != 8) && (temp_v0_2 != 0)) {
                 func_80025CBC(8);
             }
@@ -384,39 +367,40 @@ s32 func_82100D9C(void *arg0) {
         break;
     }
     if (func_82100CD8(arg0) != 0) {
-        func_821006AC(*(s32 *)((u8 *)arg0 + 0x14), 1);
+        func_821006AC(arg0->root, 1);
     } else {
-        if (*(s32 *)((u8 *)arg0 + 0x38) != 0) {
+        if (arg0->unk_38 != 0) {
             func_82100D20(arg0);
         }
-        func_821006AC(*(s32 *)((u8 *)arg0 + 0x14), 0);
+        func_821006AC(arg0->root, 0);
     }
-    *(s32 *)((u8 *)arg0 + 0x24) = sp24;
+    arg0->phase = sp24;
     return sp24;
 }
 /* mkdraft:func_82100D9C end */
 
 /* mkdraft:func_82100F68 begin */
-extern s32 func_800468A0(s32);
-extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
+// PORT: func_800468A0 is declared in 44E70.h (u8 *)
+extern void func_800468A0(u8 *arg0);
+extern void func_800503A4(UiNode *arg0); // PORT: as defined in game/src/4F800.c
 extern void BgStage_DrawFrame(void);
 extern void func_81801420(void);
 extern s32 func_82100764(f32);
-extern s32 func_821023F4(s32);
-extern void func_82101A30(void *);
+extern void func_821023F4(WhiteCitySparkles *); // PORT: typed (was s32)
+extern void func_82101A30(WhiteCityMenu *);
 extern void func_80008648(void);
 
 
-void func_82100F68(void *arg0) {
+void func_82100F68(WhiteCityState *arg0) {
     u8 temp_v0;
 
     BgStage_DrawFrame();
-    func_800468A0(*(s32 *)((u8 *)arg0 + 0xC));
-    func_82101A30(*(void **)((u8 *)arg0 + 0x1C));
-    func_800503A4(*(s32 *)((u8 *)arg0 + 0x14));
+    func_800468A0(arg0->background);
+    func_82101A30(arg0->menu);
+    func_800503A4(arg0->root);
     func_81801420();
-    if (*(s32 *)((u8 *)arg0 + 0x38) != 0) {
-        temp_v0 = *(u8 *)((u8 *)arg0 + 0x3D);
+    if (arg0->unk_38 != 0) {
+        temp_v0 = arg0->unk_3D;
         if (temp_v0 >= 0x51) {
             func_82100764((f32) (0xA0 - temp_v0) / 80.0f);
         } else {
@@ -424,18 +408,18 @@ void func_82100F68(void *arg0) {
         }
     }
     if (func_82100CD8(arg0) != 0) {
-        func_821023F4(*(s32 *)((u8 *)arg0 + 0x0));
+        func_821023F4(arg0->sparkles);
     }
     func_80008648();
 }
 /* mkdraft:func_82100F68 end */
 
-void func_82101040(void *arg0) {
-    if ((*(s32 *)((u8 *)(arg0) + (0x24))) != 3) {
+void func_82101040(WhiteCityState *arg0) {
+    if (arg0->phase != 3) {
         do {
             func_82100D9C(arg0);
             func_82100F68(arg0);
-        } while ((*(s32 *)((u8 *)(arg0) + (0x24))) != 3);
+        } while (arg0->phase != 3);
     }
 }
 
@@ -453,25 +437,19 @@ extern s32 func_800476FC(void *groups, s32 count); // PORT: groups is a struct F
 extern s32 func_80047738(s32 index, void *asset, void *callback, s32 arg3); // PORT: pointers (47580.h)
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
+// PORT: func_8004EB58 is declared in 4EE50.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void *func_8005049C(void *, s32);
-extern s32 func_82100AEC(s32, void *);
-extern s32 func_82100B2C(s32, void *);
-extern s32 func_82100B6C(s32, void *);
-extern s32 func_82100C14(s32, void *);
-extern f32 func_82101AB4();
-extern f32 func_82101AFC();
-extern f32 func_82101B44();
-extern void func_82101D88(void *, f32, f32, f32);
+extern void func_82101D88(WhiteCitySparkles *, f32, f32, f32);
 
-
-void func_82101094(void *arg0, s32 arg1, s32 arg2) {
+// Builds the map's screen: loads the archives, runs the layout (archive 6 entry 0x12, or 0x98 once unk_34 is set),
+// picks the button list from D_82103D70 and hooks the callbacks to the named nodes. arg1 is the result whose button
+// starts selected; arg2 places the sparkles on it.
+void func_82101094(WhiteCityState *arg0, s32 arg1, s32 arg2) {
     void *state;
-    s32 *entry;
-    s32 *obj;
-    s32 *name;
-    s32 *n_wi;
+    WhiteCityButtonRecord *entry;
+    UiNode *obj;
+    UiNode *name;
+    UiNode *n_wi;
     // FAKE: never assigned. IDO 7.1 gives every declared local a stack home, top-down from
     // -4 of the frame; the retail frame (0x58) with the state/entry spills at 0x50/0x54 and
     // the float temps at 0x28/0x2C needs eight declared locals. Without these three the same
@@ -482,13 +460,11 @@ void func_82101094(void *arg0, s32 arg1, s32 arg2) {
 
     main_pool_push_state(0x50535253);
     func_8004C09C(0x107);
-    *(s32 *)((u8 *)arg0 + 4) = 0;
-    *(f32 *)((u8 *)arg0 + 8) = 1.0f;
-    *(s32 *)((u8 *)arg0 + 0xC) =
-        func_8004D690(*(s32 *)((u8 *)arg0 + 0x34) != 0 ? 0x15 : 2);
-    *(s32 *)((u8 *)arg0 + 0x10) =
-        func_8004DC6C(*(s32 *)((u8 *)arg0 + 0x34) != 0 ? 0x98 : 0x12);
-    func_8004DCFC(*(u8 **)((u8 *)arg0 + 0x10), 0);
+    arg0->result = 0;
+    arg0->zoom = 1.0f;
+    arg0->background = func_8004D690(arg0->unk_34 != 0 ? 0x15 : 2);
+    arg0->layout = func_8004DC6C(arg0->unk_34 != 0 ? 0x98 : 0x12);
+    func_8004DCFC(arg0->layout, 0);
     func_8004C8C0(0x126);
     func_8004C8C0(0x128);
     func_8004C8C0(0x127);
@@ -508,69 +484,63 @@ void func_82101094(void *arg0, s32 arg1, s32 arg2) {
     func_800476FC(D_82104210, 1);
     func_80047738(0, func_8004C990(0x11C, 0), 0, 0);
     state = MainPool_AllocState(main_pool_get_available(), 0);
-    entry = (s32 *)*(s32 *)(D_82103D70 +
-                            ((*(s32 *)((u8 *)arg0 + 0x34) << 3) +
-                             (*(s32 *)((u8 *)arg0 + 0x2C) << 2) +
-                             (*(s32 *)((u8 *)arg0 + 0x28) << 4)));
-    if (*(s32 *)((u8 *)arg0 + 0x34) == 0) {
-        switch (*(u8 *)((u8 *)arg0 + 0x70)) {
+    // PORT: D_82103D70 is a table of host pointers (the decomp indexed its 32-bit words by byte offset)
+    entry = D_82103D70[arg0->unk_34 * 2 + arg0->unk_2C + arg0->unk_28 * 4];
+    if (arg0->unk_34 == 0) {
+        switch (arg0->options.unk_00) {
             case 1:
-                *(s16 *)((u8 *)entry + 0x4C) = 0x126;
-                *(s16 *)((u8 *)entry + 0x4E) = 0;
-                *(s32 *)((u8 *)entry + 0x44) = 0x16;
+                entry[1].imageArchive = 0x126;
+                entry[1].imageEntry = 0;
+                entry[1].nameEntry = 0x16;
                 break;
             case 2:
-                *(s16 *)((u8 *)entry + 0x4C) = 0x128;
-                *(s16 *)((u8 *)entry + 0x4E) = 0;
-                *(s32 *)((u8 *)entry + 0x44) = 0x17;
+                entry[1].imageArchive = 0x128;
+                entry[1].imageEntry = 0;
+                entry[1].nameEntry = 0x17;
                 break;
         }
     }
-    *(s32 *)((u8 *)arg0 + 0x14) = func_8004EB58((s32)state, *(s32 *)((u8 *)arg0 + 0x10));
-    *(s32 *)((u8 *)arg0 + 0x1C) =
-        func_82101728(state, arg1, entry, *(s32 *)((u8 *)arg0 + 0x14), 0);
-    obj = func_8005049C(*(void **)((u8 *)arg0 + 0x14), 0x736C6966);
-    if (obj != 0) {
-        *(void **)((u8 *)obj + 0x1C) = func_82100AEC;
+    arg0->root = func_8004EB58(state, arg0->layout);
+    arg0->menu = func_82101728(state, arg1, entry, arg0->root, 0);
+    obj = func_8005049C(arg0->root, 0x736C6966); // 'slif'
+    if (obj != NULL) {
+        obj->callback = func_82100AEC; // PORT: typed (the N64 callback sat at 0x1C)
     }
-    *(void **)((u8 *)arg0 + 0x18) = func_8005049C(*(void **)((u8 *)arg0 + 0x14), 0x77695F63);
-    name = func_8005049C(*(void **)((u8 *)arg0 + 0x14), 0x6E616D65);
-    if (name != 0) {
-        *(void **)((u8 *)name + 0x1C) = func_82100B2C;
-        *(s32 *)((u8 *)name + 0x20) = 0;
-        n_wi = func_8005049C(*(void **)((u8 *)arg0 + 0x14), 0x6E5F7769);
-        if (n_wi != 0) {
-            *(s32 *)((u8 *)n_wi + 0x20) =
-                *(s16 *)((u8 *)n_wi + 8) - *(s16 *)((u8 *)name + 8);
+    arg0->info = (UiTextNode *)func_8005049C(arg0->root, 0x77695F63); // 'wi_c'
+    name = func_8005049C(arg0->root, 0x6E616D65); // 'name'
+    if (name != NULL) {
+        name->callback = func_82100B2C;
+        name->userData = NULL;
+        n_wi = func_8005049C(arg0->root, 0x6E5F7769); // 'n_wi'
+        if (n_wi != NULL) {
+            n_wi->userData = (void *)(intptr_t)(n_wi->x - name->x); // the window's margin left of the name
         }
     }
-    n_wi = func_8005049C(*(void **)((u8 *)arg0 + 0x14), 0x6E5F7769);
-    if (n_wi != 0) {
-        *(void **)((u8 *)n_wi + 0x1C) = func_82100B6C;
+    n_wi = func_8005049C(arg0->root, 0x6E5F7769);
+    if (n_wi != NULL) {
+        n_wi->callback = func_82100B6C;
     }
-    n_wi = func_8005049C(*(void **)((u8 *)arg0 + 0x14), 0x735F7769);
-    if (n_wi != 0) {
-        *(void **)((u8 *)n_wi + 0x1C) = func_82100C14;
+    n_wi = func_8005049C(arg0->root, 0x735F7769); // 's_wi'
+    if (n_wi != NULL) {
+        n_wi->callback = func_82100C14;
     }
-    func_8005049C(*(void **)((u8 *)arg0 + 0x14), 0x5249564C);
-    if (*(s32 *)((u8 *)arg0 + 0x34) == 0) {
-        switch (*(u8 *)((u8 *)arg0 + 0x70)) {
+    func_8005049C(arg0->root, 0x5249564C); // 'RIVL'
+    if (arg0->unk_34 == 0) {
+        switch (arg0->options.unk_00) {
             case 1:
             case 2:
-                obj = func_8005049C(*(void **)((u8 *)arg0 + 0x14), 0x47425F42);
-                if (obj != 0) {
-                    *(s16 *)((u8 *)obj + 8) = 0x13D;
-                    *(s16 *)((u8 *)obj + 0xA) = 0xEF;
+                obj = func_8005049C(arg0->root, 0x47425F42); // 'GB_B'
+                if (obj != NULL) {
+                    obj->x = 0x13D;
+                    obj->y = 0xEF;
                 }
                 break;
         }
     }
     MainPool_FinalizeAllocation(state);
     if (arg2 != 0) {
-        func_82101D88(*(void **)arg0,
-                      func_82101AB4(*(void **)((u8 *)*(void **)((u8 *)arg0 + 0x1C) + 4)),
-                      func_82101AFC(*(void **)((u8 *)*(void **)((u8 *)arg0 + 0x1C) + 4)),
-                      func_82101B44(*(void **)((u8 *)*(void **)((u8 *)arg0 + 0x1C) + 4)));
+        func_82101D88(arg0->sparkles, func_82101AB4(arg0->menu->current), func_82101AFC(arg0->menu->current),
+                      func_82101B44(arg0->menu->current));
     }
 }
 /* mkdraft:func_82101094 end */
@@ -578,7 +548,7 @@ void func_82101094(void *arg0, s32 arg1, s32 arg2) {
 extern void func_8004C398();
 // PORT: main_pool_pop_state is declared in main_pool.h
 
-void func_82101420(s32 arg0) {
+void func_82101420(WhiteCityState *arg0) {
     func_8004C398();
     main_pool_pop_state(0x50535253);
 }
@@ -586,12 +556,11 @@ void func_82101420(s32 arg0) {
 /* mkdraft:func_8210144C begin */
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern u8 D_82900000[];
 extern u8 fragment67_ROM_START[];
 extern u8 fragment68_ROM_START[];
 extern u8 D_1000000[];
 extern u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);
-extern s32 Fragment_LoadAndCall(s32 arg0, u8 *romStart, u8 *romEnd, u32 arg3, u32 arg4);
+// PORT: Fragment_LoadAndCall is declared in port_types.h
 extern void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1);
 extern s32 StageFade_StartFromOpaque(s32 duration);
 // PORT: StageContext_Allocate is declared in port_types.h
@@ -601,34 +570,34 @@ extern u8 *func_80047588(s32 flags, s32 side);
 extern s32 func_80055948(s32 arg0);
 extern void func_80057944(u8 arg0);
 // PORT: main_pool_push_state is declared in main_pool.h
-extern f32 *func_82101E70(void *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);// PORT: as defined in game/src/fragments/stadium_select/fragment25_15BBC0.c
+extern WhiteCitySparkles *func_82101E70(void *arg0, WhiteCitySparkles *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9); // PORT: as defined in fragment25_15BBC0.c
 
 // Clears the stage state and, when a stage fragment is pending (unk_3C is 1 or 2), loads and
 // runs fragment 67's code. Then creates the stage object, loads the shared archives, sets up the
 // display lists and buffer allocations, and fades in over 8 frames before the first update.
 
 
-void func_8210144C(u8 *arg0, s32 arg1) {
+void func_8210144C(WhiteCityState *arg0, s32 arg1) {
     s32 var_s0;
     u8 *temp_v0;
     u8 temp_v1;
 
-    _bzero(arg0, 0xA0);
-    *(s32 *) (arg0 + 0x24) = 0;
+    _bzero(arg0, sizeof(WhiteCityState)); // PORT: the host size (was 0xA0)
+    arg0->phase = 0;
     func_80055948(3);
     func_821008BC(arg0);
-    temp_v1 = *(u8 *) (arg0 + 0x3C);
+    temp_v1 = arg0->unk_3C;
     if ((temp_v1 == 1) || (temp_v1 == 2)) {
         main_pool_push_state(0x504C4742);
         Fragment_LoadAndCall(((u32) ((s32) &D_82900000 & 0x0FF00000) >> 0x14) - 0x10, fragment67_ROM_START,
-                             fragment68_ROM_START, 4U, *(u8 *) (arg0 + 0x3C) - 1);
+                             fragment68_ROM_START, 4U, arg0->unk_3C - 1);
         main_pool_pop_state(0x504C4742);
         func_82100A40(arg0);
-        *(u8 *) (arg0 + 0x3C) = 0U;
+        arg0->unk_3C = 0U;
     }
     temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
-    *(s32 *) arg0 = func_82101E70(temp_v0, 0, D_82103D98, D_82103D94, D_82103DA0, D_82103D9C,
-                                  D_82103DA4, 100.0f, 100.0f, 100.0f);
+    arg0->sparkles = func_82101E70(temp_v0, NULL, D_82103D98, D_82103D94, D_82103DA0, D_82103D9C,
+                                   D_82103DA4, 100.0f, 100.0f, 100.0f);
     MainPool_FinalizeAllocation((struct S1_MemoryBlock *) temp_v0);
     var_s0 = 0;
     do {
@@ -642,7 +611,7 @@ void func_8210144C(u8 *arg0, s32 arg1) {
     func_800086A4(2);
     StageFade_StartFromOpaque(8);
     func_82101094(arg0, arg1, 1);
-    if (*(s32 *) (arg0 + 0x38) != 0) {
+    if (arg0->unk_38 != 0) {
         func_800226C0(0x2D);
     }
 }
@@ -651,216 +620,157 @@ void func_8210144C(u8 *arg0, s32 arg1) {
 extern void func_80008574(void);
 extern void func_80047610(void);
 extern void Gfx_FreeDisplayListBuffers(void);
-void func_82101648(s32 arg0) {
+void func_82101648(WhiteCityState *arg0) {
     func_82101420(arg0);
     func_80008574();
     func_80047610();
     Gfx_FreeDisplayListBuffers();
-    func_82100A40(D_82104170);
+    func_82100A40(&D_82104170);
 }
 
-extern void func_8210144C(u8 *, s32);
+WhiteCityState D_82104170; // PORT: C-owned with its host layout (was lifted as 0xA0 bytes)
+
 // PORT: main_pool_push_state is declared in main_pool.h
 s32 fragment25_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x50534C44);
-    func_8210144C(D_82104170, arg0);
-    func_82101040(D_82104170);
-    func_82101648((s32) D_82104170);
+    func_8210144C(&D_82104170, arg0);
+    func_82101040(&D_82104170);
+    func_82101648(&D_82104170);
     main_pool_pop_state(0x50534C44);
-    return D_82104174;
+    return D_82104170.result; // D_82104174
 }
 
-s32 func_821016F0(void *arg0) {
-    u8 *p = arg0;
-    while (*(s32 *)p != 0) {
-        p += 0x34;
+// Counts the records of a button list.
+s32 func_821016F0(WhiteCityButtonRecord *arg0) {
+    WhiteCityButtonRecord *p = arg0;
+    while (p->imageId != 0) {
+        p++;
     }
-    return (p - (u8 *)arg0) / 52;
+    return p - arg0;
 }
 
-#include "global.h"
-
-extern void *func_8005049C(void *, s32);
 // PORT: MainPool_AllocAligned is declared in main_pool.h
 
-
-void *func_82101728(void *arg0, s32 arg1, u8 *arg2, void *arg3, s32 arg4) {
-    u8 *table;
+// Builds the menu of the buttons in `arg2` (whose nodes are in the tree `arg3`): each button gets its image and label
+// nodes and the buttons its four neighbor ids name. A record whose id is arg4 is left out. The button whose result
+// is arg1 starts selected (the first one when arg1 is 0).
+// PORT: rewritten on the host structs. The decomp walked 0x20-byte N64 entries by byte offsets and stored the
+// record and neighbor pointers as 32-bit sums.
+WhiteCityMenu *func_82101728(void *arg0, s32 arg1, WhiteCityButtonRecord *arg2, UiNode *arg3, s32 arg4) {
+    WhiteCityButton *table;
+    WhiteCityMenu *result;
+    UiNode *found;
     s32 count;
     s32 i;
-    s32 offset;
-    u8 *node;
-    unsigned int bytes;
-    u8 *p;
     s32 j;
     s32 k;
-    u8 *entry;
-    void *found;
-    s32 pad;
-    u8 *result;
-    s32 size;
 
     count = func_821016F0(arg2);
-    table = MainPool_AllocAligned(arg0, count << 5, 4);
-    _bzero(table, count << 7);
-    i = 0;
-    if (count > 0) {
-        size = count << 5;
-        offset = 0;
-        node = arg2;
-        bytes = 0;
-        p = table;
-        do {
-            if (arg4 == *(s32 *)node) {
-                found = NULL;
-            } else {
-                found = func_8005049C(arg3, *(s32 *)node);
-            }
-            if (found != NULL && *(u8 *)found == 3) {
-                *(void **)p = found;
-                *(u16 *)(p + 0x1C) = *(u16 *)((u8 *)found + 0x26);
-                *(s32 *)(p + 8) = (s32)(offset + arg2);
-                *((u8 *)found + 0x28) = 0x11;
-            } else {
-                *(void **)p = NULL;
-            }
-            found = func_8005049C(arg3, *(s32 *)(node + 4));
-            offset += 0x34;
-            if (found != NULL && *(u8 *)found == 4) {
-                *(void **)(p + 4) = found;
-            } else {
-                *(void **)(p + 4) = NULL;
-            }
-            bytes += 0x20;
-            node += 0x34;
-            p += 0x20;
-                i++;
-            } while (bytes != size);
-            i = 0;
+    table = MainPool_AllocAligned(arg0, count * sizeof(WhiteCityButton), 4);
+    // The N64 cleared count << 7 bytes, four times the allocation (into the pool's free space after it).
+    _bzero(table, count * sizeof(WhiteCityButton));
+    for (i = 0; i < count; i++) {
+        WhiteCityButton *p = &table[i];
+        WhiteCityButtonRecord *node = &arg2[i];
+
+        if (arg4 == node->imageId) {
+            found = NULL;
+        } else {
+            found = func_8005049C(arg3, node->imageId);
+        }
+        if (found != NULL && found->type == UI_NODE_IMAGE) {
+            p->image = (UiImageNode *)found;
+            p->layoutImageEntry = p->image->entry;
+            p->record = node;
+            p->image->renderMode = 0x11;
+        } else {
+            p->image = NULL;
+        }
+        found = func_8005049C(arg3, node->labelId);
+        if (found != NULL && found->type == UI_NODE_TEXT) {
+            p->label = (UiTextNode *)found;
+        } else {
+            p->label = NULL;
+        }
     }
-    if (count > 0) {
-        p = table;
-        do {
-            for (j = 0; j != 0x10; j += 4) {
-                *(s32 *)(p + j + 0xC) = 0;
-                if (*(s32 *)p != 0) {
-                    k = 0;
-                    if (count > 0) {
-                        entry = arg2;
-                        if (entry == arg2) {} // FAKE: empty if; without it uopt colors k/entry/value in a rotated order (score 75)
-                        do {
-                            if (arg4 != *(s32 *)entry &&
-                                *(s32 *)&((Rec *)arg2)[i].bytes[j + 0x1C] == *(s32 *)entry &&
-                                *(s32 *)&((u8 *)table)[k * 0x20] != 0) {
-                                *(s32 *)(table + i * 0x20 + j + 0xC) =
-                                    k * 0x20 + (s32)table;
-                                break;
-                            }
-                            k++;
-                            entry += 0x34;
-                        } while (k != count);
+    for (i = 0; i < count; i++) {
+        for (j = 0; j != 4; j++) {
+            table[i].neighbors[j] = NULL;
+            if (table[i].image != NULL) {
+                for (k = 0; k != count; k++) {
+                    if (arg4 != arg2[k].imageId && arg2[i].neighborIds[j] == arg2[k].imageId &&
+                        table[k].image != NULL) {
+                        table[i].neighbors[j] = &table[k];
+                        break;
                     }
                 }
             }
-            i++;
-            p += 0x20;
-        } while (i != count);
+        }
     }
-    result = MainPool_AllocAligned(arg0, 0xC, 4);
-    *(u8 **)result = table;
-    *(s32 *)(result + 8) = count;
-    *(u8 **)(result + 4) = table;
+    result = MainPool_AllocAligned(arg0, sizeof(WhiteCityMenu), 4);
+    result->buttons = table;
+    result->count = count;
+    result->current = table;
     if (arg1 != 0) {
-        bytes = 0;
-        if (count > 0) {
-            p = table;
-            do {
-                found = *(void **)(p + 8);
-                if (found == NULL) goto inc;
-                if (arg4 != *(s32 *)found &&
-                    arg1 == *(s32 *)((u8 *)found + 8)) {
-                    *(u8 **)(result + 4) = bytes + table;
-                    break;
-                }
-            inc:;
-                bytes += 0x20;
-                p += 0x20;
-            } while (bytes != (count << 5));
+        for (i = 0; i < count; i++) {
+            WhiteCityButtonRecord *record = table[i].record;
+            if (record == NULL) {
+                continue;
+            }
+            if (arg4 != record->imageId && arg1 == record->result) {
+                result->current = &table[i];
+                break;
+            }
         }
     }
     return result;
 }
 
 extern void func_800226C0(s32);
-void *func_821019AC(void *arg0, void *arg1) {
-    void *result;
-    u8 *entry;
-    void *next;
+// Moves the cursor to the neighbor of the first of D_82104104's buttons pressed.
+WhiteCityButton *func_821019AC(WhiteCityMenu *arg0, ControllerState *arg1) {
+    WhiteCityButton *result;
+    WhiteCityButton *next;
     u16 buttons;
     s32 index;
 
-    result = *(void **)((u8 *)arg0 + 4);
-    buttons = *(u16 *)((u8 *)arg1 + 8);
-    entry = result;
+    result = arg0->current;
+    buttons = arg1->buttonsPressed;
     for (index = 0; index < 4; index++) {
-        next = *(void **)(entry + 0xC);
+        next = result->neighbors[index];
         if (next != NULL && (D_82104104[index] & buttons) != 0) {
-            *(void **)((u8 *)arg0 + 4) = next;
+            arg0->current = next;
             func_800226C0(0x3C);
-            result = *(void **)((u8 *)arg0 + 4);
+            result = arg0->current;
             break;
         }
-        entry += 4;
     }
     return result;
 }
 
-void func_82101A30(void *arg0)
-{
-  s32 new_var;
-  s32 var_a1;
-  void *temp_a2;
-  void *temp_v0;
-  new_var = *((s32 *) (((u8 *) arg0) + 8));
-  var_a1 = 0;
-  if (new_var > 0)
-  {
-    do
-    {
-      temp_v0 = (*((s32 *) (((u8 *) arg0) + 0))) + var_a1;
-      var_a1 += 0x20;
-      if (temp_v0 == NULL)
-      {
-      }
-      else
-      {
-        temp_a2 = *((void **) (((u8 *) temp_v0) + 0));
-        if (temp_a2 == NULL)
-        {
+// Shows each button's image with its map image (the record's), every frame.
+void func_82101A30(WhiteCityMenu *arg0) {
+    s32 i;
+
+    for (i = 0; i < arg0->count; i++) {
+        WhiteCityButton *button = &arg0->buttons[i];
+        if (button->image != NULL) {
+            button->image->node.status |= UI_NODE_STATUS_VISIBLE;
+            button->image->archive = button->record->imageArchive;
+            button->image->entry = button->record->imageEntry;
         }
-        else
-        {
-          *((u16 *) (((u8 *) temp_a2) + 2)) = (u16) ((*((u16 *) (((u8 *) temp_a2) + 2))) | 2);
-          *((u16 *) (((u8 *) (*((void **) (((u8 *) temp_v0) + 0)))) + 0x24)) = (u16) (*((u16 *) (((u8 *) (*((void **) (((u8 *) temp_v0) + 8)))) + 0x18)));
-          *((u16 *) (((u8 *) (*((void **) (((u8 *) temp_v0) + 0)))) + 0x26)) = (u16) (*((u16 *) (((u8 *) (*((void **) (((u8 *) temp_v0) + 8)))) + 0x1A)));
-        }
-      }
     }
-    while (var_a1 < ((*((s32 *) (((u8 *) arg0) + 8))) << 5));
-  }
-}
-f32 func_82101AB4(u8 *arg0) {
-    return ((f32)*(s16 *)(*(u8 **)(arg0 + 0) + 0x0C) *
-            (*(f32 *)(*(u8 **)(arg0 + 8) + 0x2C) + 1.0f) * 0.5f) +
-           (f32)*(s16 *)(*(u8 **)(arg0 + 0) + 0x08);
 }
 
-f32 func_82101AFC(U82101p *arg0) {
-    return (f32)arg0->p->a + ((f32)arg0->p->b * (arg0->q->c + 1.0f) * 0.5f);
+// The point on the button's image that the sparkles circle, and their radius.
+f32 func_82101AB4(WhiteCityButton *arg0) {
+    return ((f32)arg0->image->node.width * (arg0->record->targetX + 1.0f) * 0.5f) + (f32)arg0->image->node.x;
 }
 
+f32 func_82101AFC(WhiteCityButton *arg0) {
+    return (f32)arg0->image->node.y + ((f32)arg0->image->node.height * (arg0->record->targetY + 1.0f) * 0.5f);
+}
 
-f32 func_82101B44(void **arg0) {
-    Func82101B44Record *p = *arg0;
-    return sqrtf((f32)p->x * (f32)p->y) * 0.5f;
+f32 func_82101B44(WhiteCityButton *arg0) {
+    return sqrtf((f32)arg0->image->node.width * (f32)arg0->image->node.height) * 0.5f;
 }

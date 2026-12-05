@@ -1,0 +1,18 @@
+# Title -> main menu -> Options: cycle Sound (Stereo, Mono, Wide, Headphone), back out (B: "Save and quit?" dialog,
+# B: cancel, which leaves the cursor on Quit), A on Quit -> the same dialog, "Quit without saving". Checkpoints show the menu and its preview animation. Blank save on both sides.
+2050
+50 START
+350
+50 A
+300
+LEFT 60 UP 60
+A 600 shot:options
+A 400 shot:sound_mono
+A 400 shot:sound_wide
+A 400 shot:sound_headphone
+DOWN 60 DOWN 60 shot:cursor_rule_edit
+UP 60 UP 60
+B 300 shot:save_prompt
+B 300 shot:save_prompt_cancel
+A 300 shot:save_prompt_quit
+DOWN 30 A 600 shot:main_menu_back

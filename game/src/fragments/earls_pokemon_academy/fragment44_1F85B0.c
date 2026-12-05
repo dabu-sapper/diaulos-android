@@ -1,11 +1,18 @@
 #include "global.h"
 #include "fragment44.h"
+#include "4AC10.h"
+#include "4F800.h"
+#include "517E0.h"
+#include "63CF0.h"
+#include "641E0.h"
+#include "35D40.h"
+#include "4CC20.h"
+#include "43700.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: func_8004C54C is declared in port_types.h
 s32 func_8004C594(s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
-s32 func_8AF00020(void);
 
 
 
@@ -14,7 +21,7 @@ s32 func_8AF00020(void);
 
 /* mkdraft:func_8AF0A340 begin */
 // PORT: func_8004C990 is declared in port_types.h
-s32 func_8004C8C0(u16);
+s32 func_8004C8C0(u16 arg0); // PORT: as defined in src/4CC20.c
 
 // Fills the 18 pointer slots D_8AF2D510 to D_8AF2D558 (D_8AF2D558 is the slot just past
 // the end, 0x48 bytes in total) with the archive 0x14C entries named by the index table
@@ -42,9 +49,6 @@ void func_8AF0A340(void) {
 }
 /* mkdraft:func_8AF0A340 end */
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern s32 func_8004D1FC(u8 *);
 void func_8AF0A3A8(s32 x, s32 y, s16 index) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_8004D1FC(D_8AF2D510[index]);
@@ -53,8 +57,7 @@ void func_8AF0A3A8(s32 x, s32 y, s16 index) {
 }
 
 /* mkdraft:func_8AF0A4AC begin */
-extern Gfx D_80094F50[];
-extern s32 func_8AC010D4(u8 *arg0, u16 arg1, u16 arg2);
+// PORT: func_8AC010D4 is declared in fragment43.h
 // PORT: func_8004D19C is declared in port_types.h
 
 
@@ -87,10 +90,9 @@ void func_8AF0A4AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 }
 /* mkdraft:func_8AF0A4AC end */
 
-extern void func_800504BC(s16 *arg0);
 
 // Selects the value, scale and texture row for a 150-pixel bar at the node's translated UI position.
-s32 func_8AF0A6E4(s32 phase, void *object) {
+s32 func_8AF0A6E4(s32 phase, UiNode *object) {
     u16 selector;
     u8 *data;
     struct {
@@ -101,11 +103,11 @@ s32 func_8AF0A6E4(s32 phase, void *object) {
     s16 screen_x;
     s16 origin[2];
     s16 screen_y;
-    u8 *node;
+    UiNode *node;
 
     node = object;
-    selector = *(u16 *)(node + 34);
-    data = D_8AF26944;
+    selector = (u16)(uintptr_t)node->userData; // the low half of the userData word
+    data = (u8 *)D_8AF26944; // used as bytes while the stats page is up (the list is snapshotted)
     switch (selector) {
         case 0:
             parameters.value = data[46];
@@ -144,8 +146,8 @@ s32 func_8AF0A6E4(s32 phase, void *object) {
     if (phase != 0) {
         if (phase == 1) {
             func_800504BC(origin);
-            screen_x = *(s16 *)(node + 8) + origin[0];
-            screen_y = *(s16 *)(node + 10) + origin[1];
+            screen_x = node->x + origin[0];
+            screen_y = node->y + origin[1];
             func_8AF0A4AC(screen_x, screen_y, 150, parameters.value, parameters.scale, parameters.row);
         }
     }
@@ -153,16 +155,15 @@ s32 func_8AF0A6E4(s32 phase, void *object) {
     return 0;
 }
 
-extern void Ui_DrawGradientQuad(s32, s32, u16, u16, s32 *, s32 *);
-s32 func_8AF0A800(void *arg0) {
-    void *temp_v0;
+s32 func_8AF0A800(ModelPreviewState *arg0) {
+    GfxImage *temp_v0;
 
-    temp_v0 = (*(void **)((u8 *)(arg0) + (0x20)));
-    Ui_DrawGradientQuad(0, 0, (*(u16 *)((u8 *)(temp_v0) + (4))), (*(u16 *)((u8 *)(temp_v0) + (6))), &D_8AF26450, &D_8AF26454);
+    temp_v0 = (GfxImage *)arg0->image;
+    Ui_DrawGradientQuad(0, 0, temp_v0->width, temp_v0->height, &D_8AF26450, &D_8AF26454);
     return 0;
 }
 
-s32 func_8AF0A850(s32 arg0, void *arg1) {
+s32 func_8AF0A850(s32 arg0, UiNode *arg1) {
     struct { s32 pad[2]; s16 angles[2]; } scratch;
     if ((arg0 != 0) && (arg0 == 1)) {
         func_800504BC(scratch.angles);
@@ -180,8 +181,6 @@ void func_8AF0A888(void) {
     D_8AF2D438 = func_8004C990(0xAD, 4);
 }
 
-extern s32 func_8003514C(void);
-extern u8 func_8005431C(void);
 
 // Apply the entry mask and mode overrides to bit 1 of the UI node flags.
 // The node flag halfword is at byte offset 2.
@@ -191,7 +190,7 @@ void func_8AF0A900(s16 arg0) {
     u16 flags;
     u16 shifted_flags;
     s32 i;
-    entry = D_8AF2BAB0;
+    entry = D_8AF2BA90[8];
     byte_offset = arg0 * 2;
     entry = (u16 *)((u8 *)entry + byte_offset - 2);
     flags = *entry;
@@ -203,53 +202,47 @@ void func_8AF0A900(s16 arg0) {
     for (i = 0; i < 7; i++) {
         shifted_flags = flags << i;
         if ((shifted_flags & 0x8000) == 0) {
-            D_8AF2D390[i][1] &= ~2;
+            D_8AF2D390[i]->status &= ~2;
         } else {
-            D_8AF2D390[i][1] |= 2;
+            D_8AF2D390[i]->status |= 2;
         }
     }
     if (func_8003514C() != 0) {
-        D_8AF2D394[1] &= ~2;
+        D_8AF2D390[1]->status &= ~2; // PORT: was D_8AF2D394[1] (element 1's status halfword)
     }
     if (byte_offset == 502 && (func_8005431C() & 0x10)) {
-        D_8AF2D3A8[1] |= 2;
+        D_8AF2D390[6]->status |= 2; // PORT: was D_8AF2D3A8[1] (element 6's status halfword)
     }
     if (D_8AF26940 == 0) {
         for (i = 4; i < 7; i++) {
-            D_8AF2D390[i][1] |= 2;
+            D_8AF2D390[i]->status |= 2;
         }
     }
     shifted_flags = flags << 7;
     if ((shifted_flags & 0x8000) == 0) {
-        D_8AF2D384[1] &= ~2;
+        D_8AF2D384->status &= ~2;
     } else {
-        D_8AF2D384[1] |= 2;
+        D_8AF2D384->status |= 2;
     }
     shifted_flags = flags << 8;
     if ((shifted_flags & 0x8000) == 0) {
-        D_8AF2D388[1] &= ~2;
+        D_8AF2D388->status &= ~2;
     } else {
-        D_8AF2D388[1] |= 2;
+        D_8AF2D388->status |= 2;
     }
     shifted_flags = flags << 9;
     if ((shifted_flags & 0x8000) == 0) {
-        D_8AF2D38C[1] &= ~2;
+        D_8AF2D38C->status &= ~2;
     } else {
-        D_8AF2D38C[1] |= 2;
+        D_8AF2D38C->status |= 2;
     }
 }
 
 
-extern s32 func_8006397C(u8);
-extern s32 func_800639C0(u8);
-extern s16 func_8AF01530(s16);
-extern s16 Trade_GetSelectedBox(s16);
-extern s16 func_80063454(u8, u8, u8, s32);
-extern u8 D_8AF2D302[];
 
 /**
  * Fills D_8AF2D3D8[typeSlot] for all 17 attacking-type slots with the matchup
- * multiplier of that type against the species whose byte sits at D_8AF2D302[1].
+ * multiplier of that type against the selected species D_8AF2D302 (its low byte).
  * func_8006397C/func_800639C0 are the species -> type 1 / type 2 converters
  * (see src/641E0.c:100), and func_80063454 is the matchup multiplier lookup
  * (see src/63CF0.c:105). The consumer func_8AF0B7BC below scans the filled
@@ -257,21 +250,15 @@ extern u8 D_8AF2D302[];
  */
 void func_8AF0AAF8(void)
 {
-    u8 *species_byte;
     s32 unused_slot_30; // FAKE: declared-only; reserves the 4-byte stack slot at 0x30(sp)
     s16 unused_slot_2e; // FAKE: declared-only; reserves the 2-byte stack slot at 0x2e(sp)
     u8 types[2];
     u32 i;
-    s32 species_offset;
     s16 *matchups = &D_8AF2D3D8;
 
-    i = 1;
-    types[0] = func_8006397C(D_8AF2D302[i]);
-    species_offset = (u8) i;
-    if (!species_offset) { // FAKE: empty if
-    }
-    species_byte = &D_8AF2D302[species_offset];
-    types[1] = func_800639C0(*species_byte);
+    // PORT: the species' low byte (the N64 read byte 1 of the big-endian s16)
+    types[0] = func_8006397C((u8)D_8AF2D302);
+    types[1] = func_800639C0((u8)D_8AF2D302);
     for (i = 0; i < 17; i++) {
         matchups[i] = func_80063454((u8) Trade_GetSelectedBox(i), types[0], types[1], 0);
     }
@@ -309,30 +296,26 @@ void func_8AF0AB84(u8 arg0) {
     }
 }
 extern void func_8004C4B0(s32);
-extern void func_8AF00504(s32);
-extern s32 func_8AF003A8(s32);
-extern void func_8AC06E98(void *arg0);// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
-extern s32 func_8AC06D8C(s32, s32);
-extern u8 Pokemon_GetBaseStat(u8, s32);
-extern void func_8AC05E40(s32, s32, void *);
-extern void func_8AC06400(void *arg0, void *arg1);// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
-extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
-extern s32 D_8AF2BA88;
+// PORT: func_8AF00504 is declared in fragment44.h
+// PORT: func_8AF003A8 is declared in fragment44.h
+/* PORT: func_8AC06E98 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8AC06D8C is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8AC05E40 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+/* PORT: func_8AC06400 is declared in fragment43.h */// PORT: as defined in game/src/fragments/academy_shared_library/fragment43_1E5A10.c
+extern SceneLoadContext *PokeIcon_AllocLoadContext(u32 flags); // PORT: as defined in src/41B60.c
+extern SceneLoadContext *D_8AF2BA88; // PORT: holds a pointer
 extern u16 *D_8AF2BA84;
-extern void *ModelPreview_Create(void *, s32, s32); // PORT: void * where the definition takes a pointer
-extern void func_80042D74(void *, void *);
-extern s32 func_80042FBC(void *, s32);
-extern void func_8AF013D8();
-extern void func_8004E308(void *, void *, void *); // PORT: void * where the definition takes a pointer
+// PORT: ModelPreview_Create is declared in 43700.h
+// PORT: func_8004E308 is declared in 4EE50.h
 void func_8AF0ACDC(void) {
     s32 pad[2]; // FAKE
-    u8 *data = D_8AF26944;
+    u8 *data = (u8 *)D_8AF26944; // used as bytes while the stats page is up (the list is snapshotted)
     s32 pad1[7]; // FAKE
-    s32 page;
+    UiNode *page;
     s32 id;
     s32 i;
     u8 sp8;
-    u8 *cwak;
+    UiNode *cwak;
     u8 *s1;
     u8 *sa;
     D_8AF2D508 = 0;
@@ -356,13 +339,13 @@ void func_8AF0ACDC(void) {
     func_8AF00504(0x3A);
     page = func_8AF003A8(0x3A);
     func_8AC06E98(page);
-    func_8004C594(3, (*(s16 *)D_8AF2D302));
+    func_8004C594(3, D_8AF2D302);
     D_8AF2D380 = (u8 *)func_8AC06D8C(page, 0x6E616D65);
-    *(s16 *)(D_8AF2D380 + 0x30) = 0;
-    *(s16 *)(D_8AF2D380 + 0x32) = (*(s16 *)D_8AF2D302) - 1;
-    func_8004C54C(0x2C, (s32)func_8004C874(2, (*(s16 *)D_8AF2D302) - 1));
-    func_8004C54C(0x2D, (s32)func_8004C874(3, (*(s16 *)D_8AF2D302) - 1));
-    func_8004C54C(0x2E, (s32)func_8004C874(1, (*(s16 *)D_8AF2D302) - 1));
+    UI_TEXT(D_8AF2D380)->archive = 0;
+    UI_TEXT(D_8AF2D380)->entry = D_8AF2D302 - 1;
+    func_8004C54C(0x2C, func_8004C874(2, D_8AF2D302 - 1));
+    func_8004C54C(0x2D, func_8004C874(3, D_8AF2D302 - 1));
+    func_8004C54C(0x2E, func_8004C874(1, D_8AF2D302 - 1));
     D_8AF2D384 = (u8 *)func_8AC06D8C(page, 0x63757031);
     D_8AF2D388 = (u8 *)func_8AC06D8C(page, 0x63757032);
     D_8AF2D38C = (u8 *)func_8AC06D8C(page, 0x63757033);
@@ -373,17 +356,17 @@ void func_8AF0ACDC(void) {
     D_8AF2D390[4] = (void *)func_8AC06D8C(page, 0x63615F35);
     D_8AF2D390[5] = (void *)func_8AC06D8C(page, 0x63615F36);
     D_8AF2D390[6] = (void *)func_8AC06D8C(page, 0x63615F37);
-    func_8AF0A900((*(s16 *)D_8AF2D302));
+    func_8AF0A900(D_8AF2D302);
     if (D_8AF26940 == 0) {
         for (i = 0; i < 3; i++) {
-            *(s16 *)(D_8AF2D3A0[i] + 0x24) = 0xBE;
-            *(s16 *)(D_8AF2D3A0[i] + 0x26) = 0;
+            UI_IMAGE(D_8AF2D390[4 + i])->archive = 0xBE;
+            UI_IMAGE(D_8AF2D390[4 + i])->entry = 0;
         }
     }
     cwak = (u8 *)func_8AC06D8C(page, 0x6377616B);
     if (func_8AF00020() == 0) {
-        D_8AF2D390[6][1] &= 0xFFFE;
-        *(u16 *)(cwak + 2) &= 0xFFFE;
+        D_8AF2D390[6]->status &= 0xFFFE;
+        cwak->status &= 0xFFFE;
     }
     D_8AF2D3AC = (void *)func_8AC06D8C(page, 0x6D746870);
     D_8AF2D3B0 = (void *)func_8AC06D8C(page, 0x6D746174);
@@ -397,12 +380,12 @@ void func_8AF0ACDC(void) {
     func_8004E308(D_8AF2D3B8, func_8AF0A6E4, 3);
     func_8004E308(D_8AF2D3BC, func_8AF0A6E4, 4);
     func_8004E308(D_8AF2D3C0, func_8AF0A6E4, 5);
-    D_8AF2D3AC[1] &= ~2;
-    D_8AF2D3B0[1] &= ~2;
-    D_8AF2D3B4[1] &= ~2;
-    D_8AF2D3B8[1] &= ~2;
-    D_8AF2D3BC[1] &= ~2;
-    D_8AF2D3C0[1] &= ~2;
+    D_8AF2D3AC->status &= ~2;
+    D_8AF2D3B0->status &= ~2;
+    D_8AF2D3B4->status &= ~2;
+    D_8AF2D3B8->status &= ~2;
+    D_8AF2D3BC->status &= ~2;
+    D_8AF2D3C0->status &= ~2;
     D_8AF2D3C4 = (void *)func_8AC06D8C(page, 0x74655F31);
     D_8AF2D3C8 = (void *)func_8AC06D8C(page, 0x74655F32);
     func_8004E308(D_8AF2D3C4, func_8AF013D8, 0);
@@ -416,11 +399,11 @@ void func_8AF0ACDC(void) {
     D_8AF2D47C = (void *)func_8AC06D8C(page, 0x65727330);
     D_8AF2D480 = (void *)func_8AC06D8C(page, 0x65727331);
     D_8AF2D484 = (void *)func_8AC06D8C(page, 0x65727332);
-    sp8 = (u8)(s32)(id = *(u16 *)D_8AF2D302);
+    sp8 = (u8)(s32)(id = (u16)D_8AF2D302);
     D_8AF2C9E0 = 0;
     s1 = data;
     data = NULL; // FAKE
-    *(u16 *)(s1 + 0x2C) = *(u16 *)D_8AF2D302;
+    *(u16 *)(s1 + 0x2C) = (u16)D_8AF2D302;
     s1 += 0x28;
     s1[6] = Pokemon_GetBaseStat(sp8, 0);
     s1[7] = Pokemon_GetBaseStat(sp8, 1);
@@ -452,19 +435,20 @@ void func_8AF0ACDC(void) {
     D_8AF2BAC8 = 1;
     D_8AF26948 = 0;
     if (D_8AF2D420 == 1) {
-        func_8004C54C(0x2F, (s32)func_8004C874(0xC, D_8AF263C4[s1[0xD]]));
+        func_8004C54C(0x2F, func_8004C874(0xC, D_8AF263C4[s1[0xD]]));
     } else {
         sa = func_8004C874(0xC, D_8AF263C4[s1[0xD]]);
-        sprintf((char *)(D_8AF26944 + 0x52C), "%s/%s", sa, func_8004C874(0xC, D_8AF263C4[s1[0xE]]));
-        func_8004C54C(0x2F, (s32)(D_8AF26944 + 0x52C));
+        sprintf((char *)(D_8AF26944 + 1), // PORT: was + 0x52C bytes, the next list object
+                "%s/%s", sa, func_8004C874(0xC, D_8AF263C4[s1[0xE]]));
+        func_8004C54C(0x2F, (u8 *)(D_8AF26944 + 1));
     }
 }
 
-s32 func_8AC006F4();
-s32 func_8AC007FC();
-s32 func_8AC063AC(s32 *, u16, s16);
+// PORT: func_8AC006F4 is declared in fragment43.h
+// PORT: func_8AC007FC is declared in fragment43.h
+// PORT: func_8AC063AC is declared in fragment43.h
 s32 func_8AF00130(s32);
-extern void *D_8AF263C0;
+
 
 s16 func_8AF0B544(void)
 {
@@ -532,21 +516,19 @@ s16 func_8AF0B544(void)
   }
   if (D_8AF2D304 == 1)
   {
-    *((u16 *) (((u8 *) D_8AF2D3C4) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF2D3C4) + 2))) | 1);
-    *((u16 *) (((u8 *) D_8AF2D3C8) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF2D3C8) + 2))) & 0xFFFE);
+    D_8AF2D3C4->status = (u16) ((D_8AF2D3C4->status) | 1);
+    D_8AF2D3C8->status = (u16) ((D_8AF2D3C8->status) & 0xFFFE);
   }
   else
   {
-    *((u16 *) (((u8 *) D_8AF2D3C4) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF2D3C4) + 2))) & 0xFFFE);
-    *((u16 *) (((u8 *) D_8AF2D3C8) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF2D3C8) + 2))) | 1);
+    D_8AF2D3C4->status = (u16) ((D_8AF2D3C4->status) & 0xFFFE);
+    D_8AF2D3C8->status = (u16) ((D_8AF2D3C8->status) | 1);
   }
   var_a2 = var_a2;
-  func_8AC063AC(&D_8AF2D490, D_8AF2BDC6, var_a2);
+  func_8AC063AC(&D_8AF2D490, D_8AF2BDC6); // PORT: extra argument dropped
   D_8AF2D508 += 1;
   return var_a2;
 }
-
-extern Gfx *D_800D0510;
 
 void func_8AF0B724(s32 arg0, s32 arg1) {
     gSPTextureRectangle(D_800D0510++, arg0 << 2, arg1 << 2,
@@ -578,9 +560,8 @@ void func_8AF0B7BC(s16 arg0)
   while (var_s0 != 0x11);
 }
 extern u8 *D_8AF2BA8C;
-extern void func_8AC043A8(s32, s32, s32);
-extern void func_8AC043E0(s32, s32, s32);
-extern void func_8AF01C84(s32, s32, u8 *);
+// PORT: func_8AC043A8 is declared in fragment43.h
+// PORT: func_8AC043E0 is declared in fragment43.h
 
 // Draws the type matchup grid and applies pending node-state changes.
 void func_8AF0B850(void) {
@@ -592,9 +573,9 @@ void func_8AF0B850(void) {
     if (D_8AF26948 == 0) {
         D_8AF26948++;
     } else if (D_8AF26948 < 3) {
-        D_8AF2D3D0[1] &= ~0x2;
+        D_8AF2D3D0->status &= ~0x2;
         for (node_index = 0; node_index < 15; node_index++) {
-            D_8AF2D440[node_index][1] &= ~0x2;
+            D_8AF2D440[node_index]->status &= ~0x2;
         }
         D_8AF26948++;
     } else {
@@ -621,15 +602,15 @@ void func_8AF0B850(void) {
             func_8AC043E0(grid_x, 338, 60);
         }
     } else {
-        D_8AF2D3AC[1] &= ~0x1;
-        D_8AF2D3B0[1] &= ~0x1;
-        D_8AF2D3B4[1] &= ~0x1;
-        D_8AF2D3B8[1] &= ~0x1;
-        D_8AF2D3BC[1] &= ~0x1;
-        D_8AF2D3C0[1] &= ~0x1;
-        D_8AF2D47C[1] &= ~0x1;
-        D_8AF2D480[1] &= ~0x1;
-        D_8AF2D484[1] &= ~0x1;
+        D_8AF2D3AC->status &= ~0x1;
+        D_8AF2D3B0->status &= ~0x1;
+        D_8AF2D3B4->status &= ~0x1;
+        D_8AF2D3B8->status &= ~0x1;
+        D_8AF2D3BC->status &= ~0x1;
+        D_8AF2D3C0->status &= ~0x1;
+        D_8AF2D47C->status &= ~0x1;
+        D_8AF2D480->status &= ~0x1;
+        D_8AF2D484->status &= ~0x1;
     }
     if (D_8AF2BAC8 == 2) {
         func_8AF01C84(((s16 *)D_8AF2D3CC)[4], ((s16 *)D_8AF2D3CC)[5], D_8AF2BA8C);
@@ -637,7 +618,6 @@ void func_8AF0B850(void) {
     }
 }
 
-extern s32 func_80043E70(u8 *arg0, s32 arg1);// PORT: as defined in game/src/44300.c
 
 void func_8AF0BB04(void) {
     if (D_8AF2694C != 0) {

@@ -1,15 +1,12 @@
 #include "global.h"
 #include "fragment20.h"
+#include "controller.h"
 extern s32 D_826153D4, D_826153D8, D_826153DC;
-extern u8 D_8261A5A4[];
 
 extern s16 D_8261575C, D_82615760, D_82615764;
 extern s32 D_826153C8, D_826153CC;
 extern s32 D_826155F4, D_826155F8, D_826155FC;
 extern s32 func_8006CBA0(s32, s32);
-extern void func_80043A30(void *, void *, s32);
-extern s32 func_8004418C(void *, s32, s32, s32);
-extern s32 func_80043BD4(void *, s32, s32);
 extern f32 D_80087E50[], D_80088E50[];
 
 extern u32 osSetIntMask(u32 arg0);
@@ -208,7 +205,7 @@ void func_82604628(s16 *arg0, s32 arg1, s32 arg2) {
 }
 
 extern void func_826043F8(s16 *, s16 *, s32, s32);
-extern s32 func_8004C8C0(s32);
+extern s32 func_8004C8C0(u16 arg0); // PORT: as defined in src/4CC20.c
 s32 func_826046D0(s32 arg0, s32 arg1) {
     s16 value;
     s32 result;
@@ -223,7 +220,7 @@ s32 func_826046D0(s32 arg0, s32 arg1) {
 
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_826043F8(s16 *, s16 *, s32, s32);
-s32 func_82604720(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 func_82604720(void **arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 result;
     s16 value2;
     s16 value1;
@@ -244,7 +241,7 @@ s32 func_82604720(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 extern void func_82604628(s16 *, s32, s32);
-extern s32 func_8004C8C0(s32);
+extern s32 func_8004C8C0(u16 arg0); // PORT: as defined in src/4CC20.c
 s32 func_826047C4(s32 arg0, s32 arg1) {
     s16 value;
     s32 result;
@@ -259,7 +256,7 @@ s32 func_826047C4(s32 arg0, s32 arg1) {
 }
 
 // PORT: func_8004C990 is declared in port_types.h
-s32 func_82604814(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 func_82604814(void **arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 result;
 
     result = 0;
@@ -309,7 +306,7 @@ end:
 
 // PORT: func_8004C990 is declared in port_types.h
 
-s32 func_826049A0(s32 *arg0, s32 arg1) {
+s32 func_826049A0(void **arg0, s32 arg1) {
     s32 result;
 
     result = 0;
@@ -343,7 +340,7 @@ s32 func_826049A0(s32 *arg0, s32 arg1) {
 }
 
 // PORT: func_8004C990 is declared in port_types.h
-s32 func_82604A78(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 func_82604A78(void **arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 result;
     s32 next;
 
@@ -387,63 +384,42 @@ done_default:
     return result;
 }
 
-s16 *func_82604C08(s16 *arg0, s32 arg1)
-{
-    s16 *new_var;
-    s16 *current;
-    s16 *result;
+// Returns the first free panel (type 0) of the arg1 panels at arg0.
+BattlePrepPanel *func_82604C08(BattlePrepPanel *arg0, s32 arg1) {
+    BattlePrepPanel *result = NULL;
     s32 index;
-    result = 0;
-    index = 0;
-    if (arg1 > 0)
-    {
-        current = (new_var = arg0);
-        do
-        {
-            index += 1;
-            if ((*current) == 0)
-            {
-                result = current;
-                break;
-            }
-            current += 0x14C;
+
+    for (index = 0; index < arg1; index++) {
+        if (arg0[index].h.type == 0) {
+            result = &arg0[index];
+            break;
         }
-        while (index != arg1);
     }
     return result;
 }
 
-void *func_82604C40(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
-    s32 var_v0;
-    u8 *var_a0;
-    void *var_v1;
+// Returns the panel of type arg0 and index arg1 among the arg3 panels at arg2.
+BattlePrepPanel *func_82604C40(s32 arg0, s32 arg1, BattlePrepPanel *arg2, s32 arg3) {
+    BattlePrepPanel *result = NULL;
+    s32 i;
 
-    var_v1 = NULL;
-    var_v0 = 0;
-    if (arg3 > 0) {
-        var_a0 = arg2;
-loop_2:
-        var_v0 += 1;
-        if ((arg0 == *(s16 *)var_a0) && (arg1 == *(s16 *)(var_a0 + 2))) {
-            var_v1 = var_a0;
-        } else {
-            var_a0 += 0x298;
-            if (var_v0 != arg3) {
-                goto loop_2;
-            }
+    for (i = 0; i < arg3; i++) {
+        if (arg0 == arg2[i].h.type && arg1 == arg2[i].h.index) {
+            result = &arg2[i];
+            break;
         }
     }
-    return var_v1;
+    return result;
 }
 
-s32 func_82604C98(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 func_82604C98(LayoutEntry8261A490 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_v1 = -1;
     s32 var_v0;
-    unk_func_82604C98* var_a2;
+    LayoutEntry8261A490 *var_a2;
 
     for (var_v0 = 0; var_v0 < arg1; var_v0++) {
-        var_a2 = &((unk_func_82604C98*)arg0)[var_v0];
-        if ((arg2 == var_a2->unk_00) && (arg3 == var_a2->unk_02)) {
+        var_a2 = &arg0[var_v0];
+        if ((arg2 == var_a2->type) && (arg3 == var_a2->index)) {
             var_v1 = var_v0;
             break;
         }
@@ -451,15 +427,14 @@ s32 func_82604C98(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return var_v1;
 }
 
-extern s32 func_82604C98(s32, s32, s32, s32);
-s32 func_82604CF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 func_82604CF0(LayoutEntry8261A490 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 result;
     s32 index;
 
     result = 0x29;
     index = func_82604C98(arg0, arg1, arg2, arg3);
     if (index >= 0) {
-        result = *(s16 *)((index * 6) + arg0 + 4) + 0x29;
+        result = arg0[index].offset + 0x29;
     }
     return result;
 }
@@ -467,13 +442,11 @@ s32 func_82604CF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 /* mkdraft:func_82604D40 begin */
 
 extern s16 D_82615504[];
-// PORT: func_8004C990 is declared in port_types.h
-extern s32 func_82604CF0(s32, s32, s32, s32);
 
-void func_82604D40(void *arg0, void *arg1)
+void func_82604D40(BattlePrepUi *arg0, BattlePrepPanel *arg1)
 {
-  s16 *range;
-  Func82604D40Desc *desc = arg1;
+  BattlePrepPanelData1 *range;
+  BattlePrepPanelHeader *desc = &arg1->h;
   u8 *state;
   s16 count;
   s32 quotient;
@@ -483,146 +456,142 @@ void func_82604D40(void *arg0, void *arg1)
   s32 j;
   s32 column;
   s16 offset;
-  Func82604D40Desc *new_var2;
-  u8 *new_var;
-  range = desc->unk_30;
-  state = *(*((u8 ***) (((u8 *) arg0) + 0x110)));
+  range = &arg1->u.d1;
+  state = arg0->context->state;
   count = *((s16 *) (state + 0x88));
   quotient = (*((s16 *) (state + 0x88))) / 4;
-  offset = *((s16 *) (((u8 *) arg0) + 0x16));
-  is_first = (*((s16 *) arg0)) == 1;
+  offset = arg0->unk_16;
+  is_first = arg0->mode == 1;
   remainder = count % 4;
-  desc->unk_10.unk_00 = 0;
-  if (!(desc->unk_02 & 1))
+  desc->offset.unk_00 = 0;
+  if (!(desc->index & 1))
   {
-    desc->unk_10.unk_02 = -0x1E0;
+    desc->offset.unk_02 = -0x1E0;
   }
   else
   {
-    desc->unk_10.unk_02 = 0x1E0;
+    desc->offset.unk_02 = 0x1E0;
   }
-  desc->unk_18 = desc->unk_10;
+  desc->unk_18 = desc->offset;
   if (is_first)
   {
-    range[0] = 0;
+    range->unk_00 = 0;
   }
   else
   {
-    range[0] = 1;
+    range->unk_00 = 1;
   }
-  new_var2 = desc;
-  if (quotient == desc->unk_02)
+  if (quotient == desc->index)
   {
-    range[1] = remainder;
+    range->sel = remainder;
   }
   else
   {
-    range[1] = -1;
+    range->sel = -1;
   }
-  range[2] = (*((s16 *) ((*((u8 **) (((u8 *) arg0) + 0x110))) + 0x14))) - (desc->unk_02 * 4);
-  if (range[2] < 0)
+  range->count = arg0->context->rowCount - (desc->index * 4);
+  if (range->count < 0)
   {
-    range[2] = 0;
+    range->count = 0;
   }
   else
-    if (range[2] >= 5)
+    if (range->count >= 5)
   {
-    range[2] = 4;
+    range->count = 4;
   }
-  desc->unk_24 = (range[2] * 134) + 18;
-  new_var = (u8 *) arg0;
-  desc->unk_26 = D_82615504[desc->unk_00];
-  desc->unk_14 = ((0x22A - desc->unk_24) / 2) + 0x2C;
+  desc->width = (range->count * 134) + 18;
+  desc->height = D_82615504[desc->type];
+  desc->pos.unk_00 = ((0x22A - desc->width) / 2) + 0x2C;
   if (is_first)
   {
-    new_var2->unk_16 = 0xF0 - (((*((s16 *) (((u8 *) arg0) + 0x12))) * ((s16 *) desc)[0x13]) / 2);
+    desc->pos.unk_02 = 0xF0 - ((arg0->rowCount * desc->height) / 2);
   }
   else
   {
-    new_var2->unk_16 = func_82604CF0((s32) (((u8 *) arg0) + 0x3544), *((s16 *) (((u8 *) arg0) + 0x14)), new_var2->unk_00, new_var2->unk_02) + offset;
+    desc->pos.unk_02 = func_82604CF0(arg0->layout, arg0->layoutCount, desc->type, desc->index) + offset;
   }
-  if ((*((u16 *) (new_var + 4))) & 0x80)
+  if (arg0->flags & 0x80)
   {
-    range[4] = 1;
-    if (new_var2->unk_02 < quotient)
+    range->active = 1;
+    if (desc->index < quotient)
     {
-      range[3] = range[2];
+      range->limit = range->count;
     }
     else
-      if (quotient < new_var2->unk_02)
+      if (quotient < desc->index)
     {
-      range[3] = 0;
+      range->limit = 0;
     }
     else
     {
-      range[3] = range[1] + 1;
+      range->limit = range->sel + 1;
     }
   }
   else
   {
-    range[4] = 0;
-    range[3] = range[2];
+    range->active = 0;
+    range->limit = range->count;
   }
-  for (i = 0; i < range[2]; i++)
+  for (i = 0; i < range->count; i++)
   {
-    column = (new_var2->unk_02 * 4) + i;
+    column = (desc->index * 4) + i;
     // FAKE: `* 0` gives the zero the comparison needs while keeping this row load and
     // its multu in the loop body; as `range[4] != 0` the function scores 1980.
-    if (range[4] != (((s16) (*((s32 *) (D_826153E0 + (column * 8))))) * 0))
+    if (range->active != ((s16)D_826153E0[column].count * 0))
     {
-      range[5 + i] = 0xFF;
+      range->alpha[i] = 0xFF;
     }
     else
     {
-      range[5 + i] = 0;
+      range->alpha[i] = 0;
     }
     j = 1;
-    if (range[j] != (-1))
+    if (range->sel != (-1))
     {
-      if (i < range[1])
+      if (i < range->sel)
       {
-        range[9 + i] = 0;
+        range->unk_12[i] = 0;
       }
       else
       {
-        range[9 + i] = 1;
+        range->unk_12[i] = 1;
       }
     }
     else
     {
       // FAKE: `* 0` gives the zero this branch stores while keeping the row load in
       // the branch; as `range[9 + i] = 0;` the function scores 35.
-      range[9 + i] = ((s16) (*((s32 *) (D_826153E0 + (column * 8))))) * 0;
+      range->unk_12[i] = (s16)D_826153E0[column].count * 0;
     }
-    *((u32 *) ((((u8 *) range) + 0x24) + (i * 4))) = (column < (*((s16 *) ((*((u8 **) (((u8 *) arg0) + 0x110))) + 0x14)))) ? (*((u32 *) ((((u8 *) arg0) + 0xD0) + (column * 4)))) : (0);
-    range[13 + i] = (s16) (*((s32 *) (D_826153E0 + (column * 8))));
+    range->images[i] = (column < arg0->context->rowCount) ? arg0->rowImages[column] : NULL;
+    range->labelCounts[i] = (s16)D_826153E0[column].count;
     for (j = 0; j < 2; j++)
     {
-      *((u32 *) (((((u8 *) range) + 0x34) + (i * 8)) + (j * 4))) = func_8004C990(0x66, *((s16 *) (((D_826153E0 + (column * 8)) + 4) + (j * 2))));
+      range->labels[i][j] = func_8004C990(0x66, D_826153E0[column].labels[j]);
     }
 
     if (is_first)
     {
       quotient = i;
-      if (range[1] != (-1))
+      if (range->sel != (-1))
       {
-        if (quotient < range[1])
+        if (quotient < range->sel)
         {
-          range[42 + quotient] = 1;
+          range->unk_54[quotient] = 1;
         }
         else
         {
-          range[42 + quotient] = 0;
+          range->unk_54[quotient] = 0;
         }
       }
       else
       {
-        range[42 + i] = 0;
+        range->unk_54[i] = 0;
       }
     }
     else
     {
-      range[42 + i] = 0;
+      range->unk_54[i] = 0;
     }
   }
 
@@ -630,197 +599,174 @@ void func_82604D40(void *arg0, void *arg1)
 /* mkdraft:func_82604D40 end */
 
 extern s16 D_82615504[];
-extern s32 func_82604CF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_82605110(void *arg0, void *arg1) {
-    unk_func_82605110 *desc = arg1;
+void func_82605110(BattlePrepUi *arg0, BattlePrepPanel *arg1) {
+    BattlePrepPanelHeader *desc = &arg1->h;
     u8 *state;
     s32 offset;
-    s32 *out;
+    BattlePrepPanelData2 *out;
     s32 is_first;
 
-    state = **(u8 ***)((u8 *)arg0 + 0x110);
-    offset = *(s16 *)((u8 *)arg0 + 0x16);
-    is_first = *(s16 *)arg0 == 1;
-    out = (s32 *)desc->unk_30;
-    desc->unk_10.unk_00 = 0;
-    desc->unk_24 = 554;
-    desc->unk_26 = D_82615504[desc->unk_00];
+    state = arg0->context->state;
+    offset = arg0->unk_16;
+    is_first = arg0->mode == 1;
+    out = &arg1->u.d2;
+    desc->offset.unk_00 = 0;
+    desc->width = 554;
+    desc->height = D_82615504[desc->type];
     if (is_first) {
-        desc->unk_10.unk_02 = -480;
-        desc->unk_16 = 240 - desc->unk_26;
+        desc->offset.unk_02 = -480;
+        desc->pos.unk_02 = 240 - desc->height;
     } else {
-        if (*(s16 *)((u8 *)arg0 + 0x12) != 1) {
-            desc->unk_10.unk_02 = -480;
+        if (arg0->rowCount != 1) {
+            desc->offset.unk_02 = -480;
         } else {
-            desc->unk_10.unk_02 = 480;
+            desc->offset.unk_02 = 480;
         }
-        desc->unk_16 = func_82604CF0((s32)((u8 *)arg0 + 0x3544), *(s16 *)((u8 *)arg0 + 0x14), desc->unk_00, desc->unk_02) + offset;
+        desc->pos.unk_02 = func_82604CF0(arg0->layout, arg0->layoutCount, desc->type, desc->index) + offset;
     }
-    desc->unk_14 = 44;
-    desc->unk_18 = desc->unk_10;
-    *out = func_82604720(out + 1, *(u16 *)(state + 8), *(s16 *)(state + 0xA), *(s8 *)(state + 0xF));
+    desc->pos.unk_00 = 44;
+    desc->unk_18 = desc->offset;
+    out->count = func_82604720(out->glyphs, *(u16 *)(state + 8), *(s16 *)(state + 0xA), *(s8 *)(state + 0xF));
 }
 
-// PORT: func_8004C990 is declared in port_types.h
-extern s32 func_82604CF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s16 D_82615504[];
-void func_82605218(void *arg0, void *arg1) {
-    unk_func_82605110 *desc = arg1;
+void func_82605218(BattlePrepUi *arg0, BattlePrepPanel *arg1) {
+    BattlePrepPanelHeader *desc = &arg1->h;
     u8 *state;
     s32 offset;
-    s32 *out;
+    BattlePrepPanelData2 *out;
     s32 is_first;
 
-    state = **(u8 ***)((u8 *)arg0 + 0x110);
-    offset = *(s16 *)((u8 *)arg0 + 0x16);
-    is_first = *(s16 *)arg0 == 1;
-    desc->unk_10.unk_00 = 0;
-    desc->unk_10.unk_02 = 480;
-    desc->unk_14 = 44;
-    desc->unk_24 = 554;
-    desc->unk_26 = D_82615504[desc->unk_00];
+    state = arg0->context->state;
+    offset = arg0->unk_16;
+    is_first = arg0->mode == 1;
+    desc->offset.unk_00 = 0;
+    desc->offset.unk_02 = 480;
+    desc->pos.unk_00 = 44;
+    desc->width = 554;
+    desc->height = D_82615504[desc->type];
     if (is_first) {
-        desc->unk_16 = 240;
+        desc->pos.unk_02 = 240;
     } else {
-        desc->unk_16 = func_82604CF0((s32)((u8 *)arg0 + 0x3544), *(s16 *)((u8 *)arg0 + 0x14), desc->unk_00, desc->unk_02) + offset;
+        desc->pos.unk_02 = func_82604CF0(arg0->layout, arg0->layoutCount, desc->type, desc->index) + offset;
     }
-    desc->unk_18 = desc->unk_10;
+    desc->unk_18 = desc->offset;
+    out = &arg1->u.d2;
     if (is_first) {
-        out = (s32 *)desc->unk_30;
-        out[out[0] + 1] = func_8004C990(89, 0);
-        out[0]++;
+        out->glyphs[out->count] = func_8004C990(89, 0);
+        out->count++;
     } else {
-        out = (s32 *)desc->unk_30;
         switch (*(u16 *)(state + 8) & 0xFF00) {
             case 0:
-                out[0] = func_82604814(out + 1, *(s16 *)(state + 0xA), *(s16 *)(state + 0x88), *(s16 *)(*(u8 **)((u8 *)arg0 + 0x110) + 0x14));
+                out->count = func_82604814(out->glyphs, *(s16 *)(state + 0xA), *(s16 *)(state + 0x88), arg0->context->rowCount);
                 break;
             case 0x100:
             case 0x200:
             case 0x700:
-                out[0] = func_826049A0(out + 1, *(u16 *)(state + 8));
+                out->count = func_826049A0(out->glyphs, *(u16 *)(state + 8));
                 break;
             case 0x300:
-                out[0] = func_82604A78(out + 1, *(s16 *)(state + 0xA), *(s16 *)(state + 0x88), *(s16 *)(*(u8 **)((u8 *)arg0 + 0x110) + 0x14));
+                out->count = func_82604A78(out->glyphs, *(s16 *)(state + 0xA), *(s16 *)(state + 0x88), arg0->context->rowCount);
                 break;
         }
     }
 }
 
 /* mkdraft:func_826053A4 begin */
-extern s16 D_82615504[];
 // PORT: func_8004C874 is declared in port_types.h
 
-void func_826053A4(void *arg0, void *arg1) {
-    // Declared first: IDO lays named-local home slots top-down in declaration
-    // order, and the target spills this function's entry copy to 0x3C(sp).
-    u8 *entry;
+void func_826053A4(BattlePrepUi *arg0, BattlePrepPanel *arg1) {
+    BattlePrepPanelData4 *entry;
     u8 *state;
-    u8 *desc;
-    u8 *rec;
+    BattlePrepPanelHeader *desc;
+    RecordSelectionPartyDescriptor *rec;
     u8 *data;
     u8 *sub;
     s16 other;
     s32 i;
 
-    desc = arg1;
-    state = *(u8 **)*(u8 **)((u8 *)arg0 + 0x110);
-    entry = (u8 *)arg1 + 0x30;
+    desc = &arg1->h;
+    state = arg0->context->state;
+    entry = &arg1->u.d4;
     sub = 0;
-    // Record views into the state block. The address needs the deref-then-
-    // subscript form: uopt lowers a genuine array subscript as addu rd,base,index,
-    // while "base + index * stride" puts the scaled index in rs.
-    //@matching_notes/spool/func_8000AA2C.meta
-    data = (u8 *)&(*(u8 (*)[1][0x16])state)[*(s16 *)((u8 *)arg1 + 2)] + 0x1C;
-    rec = *(s16 *)((u8 *)arg1 + 2) * 0x428 + *(u8 **)((u8 *)arg0 + 0x110) + 0xB0;
+    // Record views into the state block: 0x16-byte names from 0x1C, 12-byte titles
+    // from 0x8D0 and the per-side owner bytes at 0 and 0x74.
+    data = state + 0x1C + desc->index * 0x16;
+    rec = &arg0->context->descs[desc->index];
     other = *(s16 *)(state + 0x88);
-    if (*(u8 **)(*(u8 **)((u8 *)arg0 + 0x110) + 0xC) != 0) {
-        sub = *(s16 *)((u8 *)&(*(s16 (*)[1])*(u8 **)((u8 *)arg0 + 0x110))[other] + 0x18) * 0x98 + *(u8 **)(*(u8 **)((u8 *)arg0 + 0x110) + 0xC) + 4;
+    if (arg0->context->table != NULL) {
+        sub = arg0->context->table + 4 + arg0->context->rowIndices[other] * 0x98;
     }
-    *(s16 *)(desc + 0x10) = 0;
-    *(s16 *)(desc + 0x14) = 44;
-    if (*(s16 *)(desc + 2) == 0) {
-        *(s16 *)(desc + 0x12) = -480;
-        *(s16 *)(desc + 0x16) = 41;
+    desc->offset.unk_00 = 0;
+    desc->pos.unk_00 = 44;
+    if (desc->index == 0) {
+        desc->offset.unk_02 = -480;
+        desc->pos.unk_02 = 41;
     } else {
-        *(s16 *)(desc + 0x12) = 480;
-        *(s16 *)(desc + 0x16) = 242;
+        desc->offset.unk_02 = 480;
+        desc->pos.unk_02 = 242;
     }
-    *(Func82604D40Pair *)(desc + 0x18) = *(Func82604D40Pair *)(desc + 0x10);
-    *(s16 *)(desc + 0x24) = 554;
-    *(s16 *)(desc + 0x26) = D_82615504[*(s16 *)desc];
-    if (*(s8 *)((u8 *)&(*(u8 (*)[1])state)[*(s16 *)(desc + 2)] + 0x74) == -1) {
-        if (*(s8 *)(rec + 2) >= 0) {
-            *(s32 *)entry = *(s32 *)((u8 *)&(*(s32 (*)[1])(u8 *)arg0)[*(s16 *)(desc + 2)] + 0xC8);
+    desc->unk_18 = desc->offset;
+    desc->width = 554;
+    desc->height = D_82615504[desc->type];
+    if (*(s8 *)(state + 0x74 + desc->index) == -1) {
+        if (rec->owners[0] >= 0) {
+            entry->image = arg0->trainerImages[desc->index];
         } else {
-            *(s32 *)entry = *(s32 *)((u8 *)&(*(s32 (*)[1])(u8 *)arg0)[other] + 0xD0);
+            entry->image = arg0->rowImages[other];
         }
     } else {
-        *(s32 *)entry = *(s32 *)((u8 *)&(*(s32 (*)[1])(u8 *)arg0)[*(s16 *)(desc + 2)] + 0xC8);
+        entry->image = arg0->trainerImages[desc->index];
     }
-    if (*(s16 *)(*(u8 **)((u8 *)arg0 + 0x110) + 0x12) != 0) {
-        *(s16 *)(entry + 4) = 1;
+    if (arg0->context->wideLayout != 0) {
+        entry->wide = 1;
     } else {
-        *(s16 *)(entry + 4) = 0;
+        entry->wide = 0;
     }
-    if (*(s16 *)(entry + 4) != 0) {
-        *(s16 *)(entry + 6) = 12;
+    if (entry->wide != 0) {
+        entry->count = 12;
     } else {
-        *(s16 *)(entry + 6) = 6;
+        entry->count = 6;
     }
-    *(s16 *)(entry + 8) = (u32)*(s16 *)(desc + 2) * *(s16 *)(entry + 6);
+    entry->base = (u32)desc->index * entry->count;
     if (*(s8 *)data == 0) {
-        if (!(*(u16 *)((u8 *)arg0 + 4) & 0x400)) {
-            if (*(s8 *)&(*(u8 (*)[1])state)[*(s16 *)(desc + 2)] >= 0) {
-                *(s32 *)(entry + 0xC) = func_8004C874(72, 41);
+        if (!(arg0->flags & 0x400)) {
+            if (*(s8 *)(state + desc->index) >= 0) {
+                entry->name = func_8004C874(72, 41);
             } else if (sub != 0) {
-                *(s32 *)(entry + 0xC) = func_8004C874(72, *(u8 *)sub - 1);
+                entry->name = func_8004C874(72, *(u8 *)sub - 1);
             } else {
-                *(s32 *)(entry + 0xC) = func_8004C874(72, 41);
+                entry->name = func_8004C874(72, 41);
             }
         } else {
-            *(s32 *)(entry + 0xC) = 0;
+            entry->name = NULL;
         }
     } else {
-        *(s32 *)(entry + 0xC) = (u8 *)&(*(u8 (*)[1][0x16])state)[*(s16 *)(desc + 2)] + 0x1C;
+        entry->name = (char *)data;
     }
-    *(s32 *)(entry + 0x10) = (u8 *)&(*(u8 (*)[1][0xC])state)[*(s16 *)(desc + 2)] + 0x8D0;
-    i = 0;
-    do {
-        i += 1;
-        *(s16 *)(entry + 0x12 + i * 2) = 0xFF;
-    } while (i < 12);
-    if (*(s16 *)(entry + 6) == 6) {
-        i = 0;
-        if (*(s16 *)(entry + 6) > 0) {
-            do {
-                if (*(s16 *)(desc + 2) == 0) {
-                    *(s16 *)(entry + 0x2C + i * 2) = D_82615550[i];
-                } else {
-                    *(s16 *)(entry + 0x2C + i * 2) = D_8261555C[i];
-                }
-                i += 1;
-            } while (i < *(s16 *)(entry + 6));
+    entry->title = (char *)(state + 0x8D0 + desc->index * 0xC);
+    for (i = 0; i < 12; i++) {
+        entry->alpha[i] = 0xFF;
+    }
+    if (entry->count == 6) {
+        for (i = 0; i < entry->count; i++) {
+            if (desc->index == 0) {
+                entry->order[i] = D_82615550[i];
+            } else {
+                entry->order[i] = D_8261555C[i];
+            }
         }
-    } else if (*(s16 *)(entry + 6) == 12) {
-        i = 0;
-        if (*(s16 *)(entry + 6) > 0) {
-            do {
-                if (*(s16 *)(desc + 2) == 0) {
-                    *(s16 *)(entry + 0x2C + i * 2) = D_82615568[i];
-                } else {
-                    *(s16 *)(entry + 0x2C + i * 2) = D_82615580[i];
-                }
-                i += 1;
-            } while (i < *(s16 *)(entry + 6));
+    } else if (entry->count == 12) {
+        for (i = 0; i < entry->count; i++) {
+            if (desc->index == 0) {
+                entry->order[i] = D_82615568[i];
+            } else {
+                entry->order[i] = D_82615580[i];
+            }
         }
     } else {
-        i = 0;
-        if (*(s16 *)(entry + 6) > 0) {
-            do {
-                *(s16 *)(entry + 0x2C + i * 2) = i;
-                i += 1;
-            } while (i < *(s16 *)(entry + 6));
+        for (i = 0; i < entry->count; i++) {
+            entry->order[i] = i;
         }
     }
 }
@@ -828,41 +774,41 @@ void func_826053A4(void *arg0, void *arg1) {
 
 /* mkdraft:func_826057A8 begin */
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_80049148(s32, s32, const char *, ...);
+extern s32 func_80049148(s32 font, s32 flags, const char *format, ...); // PORT: as defined in src/47580.c
 extern s32 func_800472E0(u8 *);
 
-void func_826057A8(void *arg0, void *arg1) {
-    unk_desc_826057A8 *desc = arg1;
-    unk_out_826057A8 *out = (unk_out_826057A8 *)((u8 *)arg1 + 0x30);
-    unk_res_826057A8 *res;
+void func_826057A8(BattlePrepUi *arg0, BattlePrepPanel *arg1) {
+    BattlePrepPanelHeader *desc = &arg1->h;
+    BattlePrepPanelData5 *out = &arg1->u.d5;
+    BattlePrepContext *res;
     u8 *state;
     u8 *entry;
     u8 *tbl;
     s16 idx;
     s16 var;
 
-    res = *(unk_res_826057A8 **)((u8 *)arg0 + 0x110);
-    state = res->unk_00;
+    res = arg0->context;
+    state = res->state;
     idx = *(s16 *)(state + 0x88);
-    var = res->unk_38[idx];
-    tbl = *(u8 **)((u8 *)res + 0xC);
-    entry = res->unk_18[idx] * 0x98 + (0, tbl) + 4;
-    desc->unk_04 &= ~1;
-    desc->unk_30[0] = 0x10;
-    desc->unk_30[1] = 0x18;
-    out->unk_08 = (u8 *)func_8004C874(0x4C + entry[3], var);
-    desc->unk_10.unk_00 = 0;
-    desc->unk_10.unk_02 = 0;
-    desc->unk_18 = desc->unk_10;
-    desc->unk_14 = 0;
-    desc->unk_16 = 0;
-    desc->unk_24 = func_80049148(8, 0, (const char *)out->unk_08) + out->unk_00 * 2;
-    desc->unk_26 = func_800472E0(out->unk_08) * 0x14 + out->unk_02 * 2;
+    var = res->textIds[idx];
+    tbl = res->table;
+    entry = res->rowIndices[idx] * 0x98 + (0, tbl) + 4;
+    desc->flags &= ~1;
+    out->x = 0x10;
+    out->y = 0x18;
+    out->text = (u8 *)func_8004C874(0x4C + entry[3], var);
+    desc->offset.unk_00 = 0;
+    desc->offset.unk_02 = 0;
+    desc->unk_18 = desc->offset;
+    desc->pos.unk_00 = 0;
+    desc->pos.unk_02 = 0;
+    desc->width = func_80049148(8, 0, (const char *)out->text) + out->x * 2;
+    desc->height = func_800472E0(out->text) * 0x14 + out->y * 2;
     desc->unk_28 = 0x80;
     desc->unk_2C = 0x10;
-    desc->unk_2A = desc->unk_24;
+    desc->unk_2A = desc->width;
     desc->unk_2C = 0x10;
-    desc->unk_2E = desc->unk_26;
+    desc->unk_2E = desc->height;
 }
 /* mkdraft:func_826057A8 end */
 
@@ -886,153 +832,148 @@ s32 func_826058CC(s32 arg0) {
 }
 
 /* mkdraft:func_82605908 begin */
-extern s16 D_82615504[];
 // PORT: func_8004C874 is declared in port_types.h
 extern s32 func_826058CC(s32);
 
 // Builds the selection descriptor at arg1 (0x00..0x26) and the 0x1E0-byte block
 // at arg1 + 0x30 from the team root at *(u8 **)(arg0 + 0x110).
 
-void func_82605908(void *arg0, void *arg1) {
-    /* FAKE: duplicate base. The two 0x220 loop bounds are read through a second
-       arg1 + 0x30 pointer, which IDO keeps in $a2 (target: addiu $a2, $a1, 0x30). */
-    u8 *d2 = (u8 *)arg1 + 0x30;
+void func_82605908(BattlePrepUi *arg0, BattlePrepPanel *arg1) {
+    BattlePrepPanelHeader *desc = &arg1->h;
+    BattlePrepPanelData6 *d = &arg1->u.d6;
     u8 *state;
-    u8 *root;
+    BattlePrepContext *root;
     s32 group;
     u8 *tbl;
     u8 *value;
     s16 tmp;
     u8 *queue;
-    u8 *rows;
+    RecordSelectionPartyDescriptor *rows;
     s32 count;
     s32 i;
-    u8 *d = (u8 *)arg1 + 0x30;
 
     value = 0;
-    root = *(u8 **)((u8 *)arg0 + 0x110);
-    state = *(u8 **)root;
+    root = arg0->context;
+    state = root->state;
     count = *(s16 *)(state + 0x88);
     group = *(u8 *)(state + 7);
-    tbl = *(u8 **)(root + 0xC);
-    queue = (u8 *)((QT *)state)->q[*(s16 *)(((u8 *)arg1) + 2)];
-    rows = (u8 *)((RT *)root)->r[*(s16 *)(((u8 *)arg1) + 2)];
+    tbl = root->table;
+    queue = state + 0x1C + desc->index * 0x16;
+    rows = &root->descs[desc->index];
     if (tbl != 0) {
-        value = (u8 *)((VT *)tbl)->e[((NT *)root)->v[count]];
+        value = tbl + 4 + root->rowIndices[count] * 0x98;
     }
-    *(s16 *)(((u8 *)arg1) + 0x10) = 0;
-    *(s16 *)(((u8 *)arg1) + 0x14) = 44;
-    if (*(s16 *)(((u8 *)arg1) + 2) == 0) {
-        *(s16 *)(((u8 *)arg1) + 0x12) = -480;
-        *(s16 *)(((u8 *)arg1) + 0x16) = 41;
+    desc->offset.unk_00 = 0;
+    desc->pos.unk_00 = 44;
+    if (desc->index == 0) {
+        desc->offset.unk_02 = -480;
+        desc->pos.unk_02 = 41;
     } else {
-        *(s16 *)(((u8 *)arg1) + 0x12) = 480;
-        *(s16 *)(((u8 *)arg1) + 0x16) = 242;
+        desc->offset.unk_02 = 480;
+        desc->pos.unk_02 = 242;
     }
-    /* FAKE: the 4-byte copy goes through a byte array so IDO emits
-       lwl/lwr/swl/swr; two halfword copies score worse. */
-    *(B4 *)(((u8 *)arg1) + 0x18) = *(B4 *)(((u8 *)arg1) + 0x10);
-    *(s16 *)(((u8 *)arg1) + 0x24) = 554;
-    *(s16 *)(((u8 *)arg1) + 0x26) = D_82615504[*(s16 *)(((u8 *)arg1) + 0)];
-    if (((ST *)state)->f[*(s16 *)(((u8 *)arg1) + 2)] == -1) {
-        if (*(s8 *)(rows + 2) >= 0) {
-            *(s32 *)(d + 0) = ((s32 *)((u8 *)arg0 + 0xC8))[*(s16 *)(((u8 *)arg1) + 2)];
+    desc->unk_18 = desc->offset;
+    desc->width = 554;
+    desc->height = D_82615504[desc->type];
+    if (*(s8 *)(state + 0x74 + desc->index) == -1) {
+        if (rows->owners[0] >= 0) {
+            d->image = arg0->trainerImages[desc->index];
         } else {
-            *(s32 *)(d + 0) = ((s32 *)((u8 *)arg0 + 0xD0))[count];
+            d->image = arg0->rowImages[count];
         }
     } else {
-        *(s32 *)(d + 0) = ((s32 *)((u8 *)arg0 + 0xC8))[*(s16 *)(((u8 *)arg1) + 2)];
+        d->image = arg0->trainerImages[desc->index];
     }
-    if (*(s16 *)(*(u8 **)((u8 *)arg0 + 0x110) + 0x12) != 0) {
-        *(s16 *)(d + 4) = 1;
+    if (arg0->context->wideLayout != 0) {
+        d->wide = 1;
     } else {
-        *(s16 *)(d + 4) = 0;
+        d->wide = 0;
     }
-    *(s16 *)(d + 0xA) = 0;
+    d->total = 0;
     i = 0;
     while (i < 2) {
-        *(s16 *)(d + 0xA) += *(s8 *)(rows + 4 + i);
+        d->total += rows->member_sizes[i];
         i++;
     }
-    if (*(s16 *)(d + 4) != 0) {
-        *(s16 *)(d + 6) = 6;
+    if (d->wide != 0) {
+        d->count = 6;
     } else {
-        *(s16 *)(d + 6) = 3;
+        d->count = 3;
     }
-    *(s16 *)(d + 8) = *(s16 *)(((u8 *)arg1) + 2) * *(s16 *)(d + 6);
-    *(s16 *)(d + 0xC) = func_826058CC(group);
-    *(s16 *)(d + 0xE) = 0;
-    *(s16 *)(d + 0x10) = 0;
-    *(s16 *)(d + 0x12) = 0;
-    *(s16 *)(d + 0x14) = 0;
-    if (*(s16 *)(((u8 *)arg1) + 2) == 0 && *(u16 *)((u8 *)arg0 + 4) & 2) {
-        *(s16 *)(d + 0x16) = 1;
+    d->base = desc->index * d->count;
+    d->unk_0C = func_826058CC(group);
+    d->unk_0E = 0;
+    d->unk_10 = 0;
+    d->unk_12 = 0;
+    d->unk_14 = 0;
+    if (desc->index == 0 && arg0->flags & 2) {
+        d->unk_16 = 1;
     } else {
-        *(s16 *)(d + 0x16) = 0;
+        d->unk_16 = 0;
     }
-    *(s16 *)(d + 0x18) = 0;
-    *(s16 *)(d + 0x1A) = 0;
-    *(s16 *)(d + 0x1C) = 0;
-    *(s16 *)(d + 0x1E) = 0;
-    _bzero(d + 0x20, 0x1E0);
+    d->unk_18 = 0;
+    d->unk_1A = 0;
+    d->unk_1C = 0;
+    d->unk_1E = 0;
+    _bzero(d->sparkles, sizeof(d->sparkles));
     if (*(s8 *)queue == 0) {
-        if ((*(u16 *)((u8 *)arg0 + 4) & 0x400) == 0) {
-            if (((ZT *)state)->f[*(s16 *)(((u8 *)arg1) + 2)] >= 0) {
-                *(s32 *)(d + 0x200) = func_8004C874(72, 41);
+        if ((arg0->flags & 0x400) == 0) {
+            if (*(s8 *)(state + desc->index) >= 0) {
+                d->name = func_8004C874(72, 41);
             } else if (value != 0) {
-                *(s32 *)(d + 0x200) = func_8004C874(72, *(u8 *)value - 1);
+                d->name = func_8004C874(72, *(u8 *)value - 1);
             } else {
-                *(s32 *)(d + 0x200) = func_8004C874(72, 41);
+                d->name = func_8004C874(72, 41);
             }
         } else {
-            *(s32 *)(d + 0x200) = 0;
+            d->name = NULL;
         }
     } else {
-        *(u8 **)(d + 0x200) = (u8 *)((QT *)state)->q[*(s16 *)(((u8 *)arg1) + 2)];
+        d->name = (char *)queue;
     }
-    *(u8 **)(d + 0x204) = (u8 *)((MT *)state)->m[*(s16 *)(((u8 *)arg1) + 2)];
-    for (i = 0; i < *(s16 *)(d + 6); i++) {
-        *(s16 *)(d + 0x208 + i * 2) = 0xFF;
-        *(s16 *)(d + 0x214 + i * 2) = -1;
-        *(s16 *)(d + 0x22C + i * 2) = 0;
+    d->title = (char *)(state + 0x8D0 + desc->index * 0xC);
+    for (i = 0; i < d->count; i++) {
+        d->alpha[i] = 0xFF;
+        d->fade[i] = -1;
+        d->unk_22C[i] = 0;
     }
-    if (*(s16 *)(d + 6) == 6) {
-        for (i = 0; i < *(s16 *)(d2 + 6); i++) {
-            if (*(s16 *)(((u8 *)arg1) + 2) == 0) {
-                *(s16 *)(d + 0x220 + i * 2) = D_82615598[i];
+    if (d->count == 6) {
+        for (i = 0; i < d->count; i++) {
+            if (desc->index == 0) {
+                d->order[i] = D_82615598[i];
             } else {
-                *(s16 *)(d + 0x220 + i * 2) = D_826155A4[i];
+                d->order[i] = D_826155A4[i];
             }
         }
     } else {
-        for (i = 0; i < *(s16 *)(d2 + 6); i++) {
-            if (*(s16 *)(((u8 *)arg1) + 2) == 0) {
-                *(s16 *)(d + 0x220 + i * 2) = i;
+        for (i = 0; i < d->count; i++) {
+            if (desc->index == 0) {
+                d->order[i] = i;
             } else {
-                *(s16 *)(d + 0x220 + i * 2) = *(s16 *)(d + 6) - i - 1;
+                d->order[i] = d->count - i - 1;
             }
         }
     }
-    for (i = 0; i < *(s16 *)(d + 6); i++) {
-        *(s16 *)(d + 0x238 + i * 2) = *(u16 *)(rows + 0x2E + i * 0x58);
-        tmp = *(s16 *)(rows + 0x30 + i * 0x58);
-        *(s16 *)(d + 0x25C + i * 2) = 0;
-        *(s16 *)(d + 0x250 + i * 2) = tmp;
-        *(s16 *)(d + 0x244 + i * 2) = tmp;
+    for (i = 0; i < d->count; i++) {
+        d->targetHp[i] = rows->entries[i].current_hp;
+        tmp = rows->entries[i].maximum_hp;
+        d->unk_25C[i] = 0;
+        d->maxHp[i] = tmp;
+        d->shownHp[i] = tmp;
     }
 }
 /* mkdraft:func_82605908 end */
 
 extern s16 D_82615504[];
-void func_82605E04(void *arg0, void *arg1) {
-    unk_func_82605110 *desc = arg1;
+void func_82605E04(BattlePrepUi *arg0, BattlePrepPanel *arg1) {
+    unk_func_82605110 *desc = (unk_func_82605110 *)arg1;
     u8 *state;
     s16 count;
     s32 quotient;
     s32 remainder;
     s16 *range;
 
-    state = **(u8 ***)((u8 *)arg0 + 0x110);
+    state = arg0->context->state;
     count = *(s16 *)(state + 0x88);
     quotient = *(s16 *)(state + 0x88) / 4; // FAKE: count
     remainder = count % 4;
@@ -1063,15 +1004,15 @@ void func_82605E04(void *arg0, void *arg1) {
 
 /* mkdraft:func_82605EF4 begin */
 
-void func_82605EF4(void *arg0, void *arg1) {
+void func_82605EF4(BattlePrepUi *arg0, BattlePrepPanel *arg1) {
     s16 *d;
     u8 *pool;
-    u8 *p;
+    RecordSelectionPartyDescriptor *p;
     s32 i;
     s32 j;
 
-    d = (s16 *)((u8 *)arg1 + 0x30);
-    pool = *(u8 **)(*(u8 **)((u8 *)arg0 + 0x110));
+    d = arg1->u.raw;
+    pool = arg0->context->state;
     *(s16 *)((u8 *)arg1 + 0x10) = 0;
     *(u16 *)((u8 *)arg1 + 4) &= 0xFFFE;
     *(s16 *)((u8 *)arg1 + 0x14) = 0xA9;
@@ -1081,10 +1022,10 @@ void func_82605EF4(void *arg0, void *arg1) {
     *(s16 *)((u8 *)arg1 + 0x24) = 0x131;
     *(s16 *)((u8 *)arg1 + 0x26) = D_82615504[*(s16 *)((u8 *)arg1 + 0)];
     for (i = 0; i < 2; i++) {
-        p = *(u8 **)((u8 *)arg0 + 0x110) + i * 0x428 + 0xB0;
-        d[i] = *(s16 *)p;
+        p = &arg0->context->descs[i];
+        d[i] = p->count;
         for (j = 0; j < 2; j++) {
-            d[2 * i + 2 + j] = *(s8 *)(p + 2 + j);
+            d[2 * i + 2 + j] = p->owners[j];
         }
     }
     for (i = 0; i < 2; i++) {
@@ -1096,19 +1037,20 @@ void func_82605EF4(void *arg0, void *arg1) {
 /* mkdraft:func_82605FE4 begin */
 extern s32 func_826058CC(s32 arg0);
 
-void func_82605FE4(void *arg0, void *arg1)
+void func_82605FE4(BattlePrepUi *arg0, BattlePrepPanel *arg1)
 {
   s32 three;
   Head5FE4 *head;
+  BattlePrepMenuEntry *entry;
   u8 *state;
   int new_var;
   int two;
   s32 type;
   new_var = 1; // FAKE: constants 1, 2 and 3 stay in named locals; literals score 158-210 diffs
-  state = *(*((u8 ***) (((u8 *) arg0) + 0x110)));
+  state = arg0->context->state;
   two = 2;
   type = *((u8 *) (state + 7));
-  head = (Head5FE4 *) (((u8 *) arg1) + 0x30);
+  head = &arg1->u.d9;
   *((u16 *) (((u8 *) arg1) + 4)) &= ~new_var;
   three = 3; // also the loop index below; the switch reads it as the 0x300 value
   switch ((*((u16 *) (state + 8))) & 0xFF00)
@@ -1176,7 +1118,7 @@ void func_82605FE4(void *arg0, void *arg1)
       *((s16 *) (((u8 *) arg1) + 0x26)) = 0x58;
       head->unk_04 = 3;
       head->unk_06 = 0;
-      head->unk_08 = (Entry5FE4 *) D_82615420;
+      head->unk_08 = D_82615420;
       break;
 
     case 1:
@@ -1184,7 +1126,7 @@ void func_82605FE4(void *arg0, void *arg1)
       *((s16 *) (((u8 *) arg1) + 0x26)) = 0x81;
       head->unk_04 = two;
       head->unk_06 = new_var;
-      head->unk_08 = (Entry5FE4 *) D_82615444;
+      head->unk_08 = D_82615444;
       break;
 
     case 2:
@@ -1192,7 +1134,7 @@ void func_82605FE4(void *arg0, void *arg1)
       *((s16 *) (((u8 *) arg1) + 0x26)) = 0x95;
       head->unk_04 = 4;
       head->unk_06 = new_var;
-      head->unk_08 = (Entry5FE4 *) D_8261545C;
+      head->unk_08 = D_8261545C;
       break;
 
     case 3:
@@ -1200,7 +1142,7 @@ void func_82605FE4(void *arg0, void *arg1)
       *((s16 *) (((u8 *) arg1) + 0x26)) = 0x81;
       head->unk_04 = three;
       head->unk_06 = new_var;
-      head->unk_08 = (Entry5FE4 *) D_8261548C;
+      head->unk_08 = D_8261548C;
       break;
 
     case 4:
@@ -1208,7 +1150,7 @@ void func_82605FE4(void *arg0, void *arg1)
       *((s16 *) (((u8 *) arg1) + 0x26)) = 0x70;
       head->unk_04 = two;
       head->unk_06 = 0;
-      head->unk_08 = (Entry5FE4 *) D_82615444;
+      head->unk_08 = D_82615444;
       break;
 
     case 5:
@@ -1216,7 +1158,7 @@ void func_82605FE4(void *arg0, void *arg1)
       *((s16 *) (((u8 *) arg1) + 0x26)) = 0x5C;
       head->unk_04 = two;
       head->unk_06 = 0;
-      head->unk_08 = (Entry5FE4 *) D_826154B0;
+      head->unk_08 = D_826154B0;
       break;
 
     case 6:
@@ -1224,7 +1166,7 @@ void func_82605FE4(void *arg0, void *arg1)
       *((s16 *) (((u8 *) arg1) + 0x26)) = 0x44;
       head->unk_04 = two;
       head->unk_06 = 0;
-      head->unk_08 = (Entry5FE4 *) D_826154C8;
+      head->unk_08 = D_826154C8;
       break;
 
     case 7:
@@ -1232,28 +1174,26 @@ void func_82605FE4(void *arg0, void *arg1)
       *((s16 *) (((u8 *) arg1) + 0x26)) = 0x58;
       head->unk_04 = three;
       head->unk_06 = 0;
-      head->unk_08 = (Entry5FE4 *) D_826154E0;
+      head->unk_08 = D_826154E0;
       break;
 
   }
 
   for (three = 0; three < head->unk_04; three++)
   {
-    two = (int) &head->unk_08[three];
-    ((Entry5FE4 *) two)->unk_00 = new_var;
-    if ((((Entry5FE4 *) two)->unk_02 != 0) && (((*((s16 *) (state + 0x8C))) - 1) < 0))
+    entry = &head->unk_08[three];
+    entry->unk_00 = new_var;
+    if ((entry->unk_02 != 0) && (((*((s16 *) (state + 0x8C))) - 1) < 0))
     {
-      ((Entry5FE4 *) two)->unk_00 = 0;
+      entry->unk_00 = 0;
     }
   }
 
   head->unk_02 = 0;
   for (three = 0; three < head->unk_04; three++)
   {
-    // The element address lives in two so the second loop walks it in a0;
-    // indexing head->unk_08[three] directly scores 4 diffs.
-    two = (int) &head->unk_08[three];
-    if (((Entry5FE4 *) two)->unk_00 != 0)
+    entry = &head->unk_08[three];
+    if (entry->unk_00 != 0)
     {
       head->unk_02 = three;
       break;
@@ -1264,13 +1204,12 @@ void func_82605FE4(void *arg0, void *arg1)
 /* mkdraft:func_82605FE4 end */
 
 // PORT: func_8004C990 is declared in port_types.h
-extern s32 func_80049148(s32, s32, const char *, ...);
+extern s32 func_80049148(s32 font, s32 flags, const char *format, ...); // PORT: as defined in src/47580.c
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_82614F40(u16 *, u16 *, u16, s32);
 extern void func_826150A4(s8 *, s32, u16, s32, s32, int);
-extern s16 D_82615504[];
 
-void func_826063AC(void *arg0, void *arg1) {
+void func_826063AC(BattlePrepUi *arg0, BattlePrepPanel *arg1) {
     u8 *state;
     char *text;
     s16 x;
@@ -1284,7 +1223,7 @@ void func_826063AC(void *arg0, void *arg1) {
     u8 *asset;
 
     maxWidth = 0;
-    state = *(u8 **)*(u8 **)((u8 *)arg0 + 0x110);
+    state = arg0->context->state;
     asset = (u8 *)func_8004C990(0x11C, 0);
 
     *(u16 *)((u8 *)arg1 + 4) &= ~1;
@@ -1308,7 +1247,7 @@ void func_826063AC(void *arg0, void *arg1) {
 
     func_826150A4((s8 *)buffer, 0x80, *(u16 *)(state + 8), *(s16 *)(state + 0xA),
                   *(s16 *)(state + 0x88),
-                  *(s16 *)(*(u8 **)((u8 *)arg0 + 0x110) + 0x14));
+                  arg0->context->rowCount);
 
     width2 = func_80049148(8, 0, (const char *)buffer);
     if (maxWidth < width2) {
@@ -1330,8 +1269,8 @@ void func_826063AC(void *arg0, void *arg1) {
 }
 
 extern s16 D_82615504[];
-void func_82606548(void *arg0, void *arg1) {
-    u8 *p = arg1;
+void func_82606548(BattlePrepUi *arg0, BattlePrepPanel *arg1) {
+    u8 *p = (u8 *)arg1;
     *(s16 *)(p + 0x10) = 0;
     *(u16 *)(p + 4) &= 0xFFFE;
     *(s16 *)(p + 0x12) = -0x1E0;
@@ -1344,24 +1283,21 @@ void func_82606548(void *arg0, void *arg1) {
     *(s16 *)(p + 0x16) = 0x4B;
 }
 
-extern s32 func_82604C98(s32, s32, s32, s32);
 
-extern void func_82604D40(void *, void *);
-extern void func_82605FE4(void *, void *);
-void func_826065B0(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+void func_826065B0(BattlePrepUi *arg0, BattlePrepPanel *arg1, s32 arg2, s32 arg3) {
     u8 *pool;
-    pool = *(u8 **)(*(u8 **)((u8 *)arg0 + 0x110));
-    _bzero(arg1, 0x298);
-    *(s16 *)((u8 *)arg1 + 0) = arg2;
-    *(u16 *)((u8 *)arg1 + 4) |= 1;
-    *(u16 *)((u8 *)arg1 + 4) |= 2;
-    *(u16 *)((u8 *)arg1 + 4) |= 4;
-    if (*(s8 *)(pool + 0xF) != 0) *(u16 *)((u8 *)arg1 + 4) |= 8;
-    *(s16 *)((u8 *)arg1 + 2) = arg3;
-    *(s16 *)((u8 *)arg1 + 6) = 0;
-    *(s16 *)((u8 *)arg1 + 0xA) = func_82604C98((s32)((u8 *)arg0 + 0x3544), *(s16 *)((u8 *)arg0 + 0x14), *(s16 *)((u8 *)arg1 + 0), *(s16 *)((u8 *)arg1 + 2));
+    pool = arg0->context->state;
+    _bzero(arg1, sizeof(*arg1));
+    arg1->h.type = arg2;
+    arg1->h.flags |= 1;
+    arg1->h.flags |= 2;
+    arg1->h.flags |= 4;
+    if (*(s8 *)(pool + 0xF) != 0) arg1->h.flags |= 8;
+    arg1->h.index = arg3;
+    arg1->h.animState = 0;
+    arg1->h.layoutIndex = func_82604C98(arg0->layout, arg0->layoutCount, arg1->h.type, arg1->h.index);
 
-    switch (*(s16 *)((u8 *)arg1 + 0)) {
+    switch (arg1->h.type) {
     case 1: func_82604D40(arg0, arg1); break;
     case 2: func_82605110(arg0, arg1); break;
     case 3: func_82605218(arg0, arg1); break;
@@ -1383,7 +1319,7 @@ void func_8260675C(u8 *arg0) {
     }
 }
 
-extern void func_800226C0(s32);
+extern void func_800226C0(u32 arg0); // PORT: as defined in src/audio_cue_dispatch.c
 void func_82606784(u8*a0,s32 a1,s32 a2,s32 a3){if(*(s16*)(a0+6)==0){*(s16*)(a0+6)=1;*(s16*)(a0+8)=0;*(s16*)(a0+0x1C)=a1;*(s16*)(a0+0x1E)=a3;*(s16*)(a0+0x20)=a2;*(s16*)(a0+0x22)=a3;func_800226C0(0x6D);}}
 
 void func_826067D4(arg0)
@@ -1513,12 +1449,12 @@ void func_82606B28(Self_82606B28 *arg0) {
     }
 }
 
-void func_82606CE8(u8 *arg0) {
+void func_82606CE8(BattlePrepPanel *arg0) {
     static s32 D_826155C8 = 6;
     static s32 D_826155CC = 3;
     static s32 D_826155D0 = 4;
     static s32 D_826155D4 = 2;
-    u8 *sub;
+    BattlePrepPanelData4 *sub;
     s32 duration;
     s32 stagger;
     s32 delay;
@@ -1526,8 +1462,8 @@ void func_82606CE8(u8 *arg0) {
     s32 t;
     s16 prev;
 
-    sub = arg0 + 0x30;
-    if (*(s16 *)(sub + 4) != 0) {
+    sub = &arg0->u.d4;
+    if (sub->wide != 0) {
         duration = D_826155CC;
         stagger = D_826155D4;
     } else {
@@ -1535,20 +1471,20 @@ void func_82606CE8(u8 *arg0) {
         stagger = D_826155D0;
     }
     delay = 0;
-    if (*(s16 *)(arg0 + 8) < 0x800) {
-        (*(s16 *)(arg0 + 8))++;
+    if (arg0->h.timer < 0x800) {
+        arg0->h.timer++;
     }
-    for (i = 0; i < *(s16 *)(sub + 6); delay += stagger, i++) {
-        t = *(s16 *)(arg0 + 8) - delay;
-        prev = ((s16 *)sub)[((s16 *)sub)[i + 22] + 10];
+    for (i = 0; i < sub->count; delay += stagger, i++) {
+        t = arg0->h.timer - delay;
+        prev = sub->alpha[sub->order[i]];
         if (t < 0) {
             t = 0;
         } else if (duration < t) {
             t = duration;
         }
-        ((s16 *)sub)[((s16 *)sub)[i + 22] + 10] = 255 - t * 255 / duration;
-        if (*(s16 *)(arg0 + 2) == 0 && prev == 255 && ((s16 *)sub)[((s16 *)sub)[i + 22] + 10] < 255) {
-            if (i != *(s16 *)(sub + 6)) {
+        sub->alpha[sub->order[i]] = 255 - t * 255 / duration;
+        if (arg0->h.index == 0 && prev == 255 && sub->alpha[sub->order[i]] < 255) {
+            if (i != sub->count) {
                 func_800226C0(103);
             } else {
                 func_800226C0(104);
@@ -1572,8 +1508,7 @@ Entry5FE4* func_82606E90(Entry5FE4* arg0) {
     return result;
 }
 
-#define S16(base, o) (*(s16 *)((base) + (o)))
-void func_82606EC8(u8 *arg0) {
+void func_82606EC8(BattlePrepPanel *arg0) {
     static s32 D_826155D8 = 6;
     static s32 D_826155DC = 3;
     static s32 D_826155E0 = 4;
@@ -1581,7 +1516,7 @@ void func_82606EC8(u8 *arg0) {
     static s32 D_826155E8 = 12;
     static s32 D_826155EC = 40;
     static s32 D_826155F0 = 10;
-    u8 *sub = arg0 + 0x30;
+    BattlePrepPanelData6 *sub = &arg0->u.d6;
     s32 duration;
     s32 i;
     s32 stagger;
@@ -1597,35 +1532,35 @@ void func_82606EC8(u8 *arg0) {
     s32 n;
     s32 amp;
     s32 r;
-    u8 *e;
+    Entry5FE4 *e;
     Entry5FE4 *p;
     s32 state;
 
-    if (S16(arg0, 0x34) != 0) {
+    if (sub->wide != 0) {
         duration = D_826155DC;
         stagger = D_826155E4;
     } else {
         duration = D_826155D8;
         stagger = D_826155E0;
     }
-    if (S16(sub, 0xE) == 0) {
-        if (*(u16 *)(arg0 + 4) & 2) {
+    if (sub->unk_0E == 0) {
+        if (arg0->h.flags & 2) {
             flag = 1;
-            if (S16(arg0, 8) < 0x800) {
-                S16(arg0, 8)++;
+            if (arg0->h.timer < 0x800) {
+                arg0->h.timer++;
             }
-            for (i = 0; i < S16(sub, 6); i++) {
-                t = S16(arg0, 8) - stagger * i;
-                prev = ((s16 *)(sub + 0x208))[S16(sub, 0x220 + i * 2)];
+            for (i = 0; i < sub->count; i++) {
+                t = arg0->h.timer - stagger * i;
+                prev = sub->alpha[sub->order[i]];
                 if (t < 0) {
                     t = 0;
                 } else if (t > duration) {
                     t = duration;
                 }
                 prod = t * 0xFF;
-                ((s16 *)(sub + 0x208))[S16(sub, 0x220 + i * 2)] = 0xFF - prod / duration;
-                if (prev == 0xFF && ((s16 *)(sub + 0x208))[S16(sub, 0x220 + i * 2)] < prev) {
-                    if (i != S16(sub, 6)) {
+                sub->alpha[sub->order[i]] = 0xFF - prod / duration;
+                if (prev == 0xFF && sub->alpha[sub->order[i]] < prev) {
+                    if (i != sub->count) {
                         func_800226C0(0x67);
                     } else {
                         func_800226C0(0x68);
@@ -1636,45 +1571,45 @@ void func_82606EC8(u8 *arg0) {
                 }
             }
             if (flag != 0) {
-                *(u16 *)(arg0 + 4) &= ~2;
+                arg0->h.flags &= ~2;
             }
         }
-    } else if (*(u16 *)(arg0 + 4) & 4) {
+    } else if (arg0->h.flags & 4) {
         flag2 = 1;
-        for (i = 0; i < S16(sub, 6); i++) {
-            v = S16(sub, 0x214 + i * 2);
+        for (i = 0; i < sub->count; i++) {
+            v = sub->fade[i];
             if (v >= 0) {
                 if (v < duration) {
-                    S16(sub, 0x214 + i * 2) = v + 1;
-                    v = S16(sub, 0x214 + i * 2);
+                    sub->fade[i] = v + 1;
+                    v = sub->fade[i];
                 }
-                S16(sub, 0x208 + i * 2) = (v * 0xFF) / duration;
+                sub->alpha[i] = (v * 0xFF) / duration;
             }
             if (v < duration) {
                 flag2 = 0;
             }
         }
         if (flag2 != 0) {
-            *(u16 *)(arg0 + 4) &= ~4;
+            arg0->h.flags &= ~4;
         }
     }
 
-    state = S16(sub, 0x18);
+    state = sub->unk_18;
     switch (state) {
     case 0:
         break;
     case 1:
-        S16(sub, 0x1A)++;
+        sub->unk_1A++;
         r = D_826155E8;
         i = 0;
-        if (S16(sub, 0x1A) < r) {
+        if (sub->unk_1A < r) {
             n = 4;
-            S16(sub, 0x1C) = 0;
-            amp = 100 - (S16(sub, 0x1A) * 100) / r;
-            ang = ((S16(sub, 0x1A) * 0x4000) / r);
-            S16(sub, 0x1E) = (S16(sub, 0x1A) * 0xFF) / r;
+            sub->unk_1C = 0;
+            amp = 100 - (sub->unk_1A * 100) / r;
+            ang = ((sub->unk_1A * 0x4000) / r);
+            sub->unk_1E = (sub->unk_1A * 0xFF) / r;
             for (i = 0; i < n; i++) {
-                p = func_82606E90((Entry5FE4 *)(sub + 0x20));
+                p = func_82606E90(sub->sparkles);
                 if (p != NULL) {
                     p->unk_00 = 1;
                     p->unk_02 = 0;
@@ -1687,58 +1622,56 @@ void func_82606EC8(u8 *arg0) {
         }
         flag3 = 1;
         for (i = 0; i < 40; i++) {
-            e = sub + 0x20 + i * 12;
-            if (*(s16 *)e != 0) {
-                S16(e, 2)++;
-                if (S16(e, 2) < 8) {
-                    S16(e, 4) = S16(e, 6) - (S16(e, 2) * S16(e, 6)) / 8;
+            e = &sub->sparkles[i];
+            if (e->unk_00 != 0) {
+                e->unk_02++;
+                if (e->unk_02 < 8) {
+                    e->unk_04 = e->unk_06 - (e->unk_02 * e->unk_06) / 8;
                 } else {
-                    _bzero(e, 12);
+                    _bzero(e, sizeof(*e));
                 }
             }
-            if (*(s16 *)e != 0) {
+            if (e->unk_00 != 0) {
                 flag3 = 0;
             }
         }
         if (flag3 != 0) {
-            S16(sub, 0x18) = 2;
-            S16(sub, 0x1A) = 0;
-            S16(sub, 0x1C) = 0;
-            S16(sub, 0x1E) = 0xFF;
+            sub->unk_18 = 2;
+            sub->unk_1A = 0;
+            sub->unk_1C = 0;
+            sub->unk_1E = 0xFF;
             func_800226C0(0xE);
         }
         break;
     case 2:
-        S16(sub, 0x1A)++;
-        prod = S16(sub, 0x1A);
+        sub->unk_1A++;
+        prod = sub->unk_1A;
         t = prod - 8;
         if (prod < D_826155EC) {
-            S16(sub, 0x18) = 2;
+            sub->unk_18 = 2;
             if (prod < 0x10) {
                 if (prod < 8) {
-                    S16(sub, 0x1C) = (prod * 0xFF) / 8;
+                    sub->unk_1C = (prod * 0xFF) / 8;
                 } else {
-                    S16(sub, 0x1C) = 0xFF - (t * 0xFF) / 8;
+                    sub->unk_1C = 0xFF - (t * 0xFF) / 8;
                 }
             } else {
-                S16(sub, 0x1C) = 0;
+                sub->unk_1C = 0;
             }
-            S16(sub, 0x1E) = 0xFF;
+            sub->unk_1E = 0xFF;
         } else if (prod < D_826155EC + D_826155F0) {
-            S16(sub, 0x1C) = (prod - D_826155EC) * 0; // FAKE
-            S16(sub, 0x1E) = 0xFF - ((prod - D_826155EC) * 0xFF) / D_826155F0;
+            sub->unk_1C = (prod - D_826155EC) * 0; // FAKE
+            sub->unk_1E = 0xFF - ((prod - D_826155EC) * 0xFF) / D_826155F0;
         } else {
-            S16(sub, 0x18) = 3;
-            S16(sub, 0x1C) = 0;
-            S16(sub, 0x1E) = prod * 0; // FAKE
+            sub->unk_18 = 3;
+            sub->unk_1C = 0;
+            sub->unk_1E = prod * 0; // FAKE
         }
         break;
     }
 }
 
-void func_82607528(arg0)
-    u8 *arg0;
-{
+void func_82607528(BattlePrepPanel *arg0) {
     static s32 D_826155F4 = 5;
     static s32 D_826155F8 = 15;
     static s32 D_826155FC = 5;
@@ -1748,33 +1681,33 @@ void func_82607528(arg0)
 
     total = D_826155F4 + D_826155F8;
 
-    switch (*(s16 *)arg0) {
+    switch (arg0->h.type) {
     case 1:
-        func_82606B28(arg0); break;
+        func_82606B28((Self_82606B28 *)arg0); break;
     case 4:
         func_82606CE8(arg0); break;
     case 6:
         func_82606EC8(arg0); break;
     case 5:
-        if (*(s16 *)(arg0 + 8) < 1000) {
-            *(s16 *)(arg0 + 8) += 1;
+        if (arg0->h.timer < 1000) {
+            arg0->h.timer += 1;
         }
-        t = *(s16 *)(arg0 + 8);
+        t = arg0->h.timer;
         if (t > D_826155FC) {
             t = D_826155FC;
         }
-        *(s16 *)(arg0 + 0x34) = (t * 0xFF) / D_826155FC;
+        arg0->u.d5.alpha = (t * 0xFF) / D_826155FC;
         break;
     }
-    if (*(u16 *)(arg0 + 4) & 1) {
-        *(s16 *)(arg0 + 0xE) += 1;
-        if (*(s16 *)(arg0 + 0xE) < D_826155F4) {
-            *(s16 *)(arg0 + 0xC) = (*(s16 *)(arg0 + 0xE) * 0xFF) / D_826155F4;
+    if (arg0->h.flags & 1) {
+        arg0->h.alphaTimer += 1;
+        if (arg0->h.alphaTimer < D_826155F4) {
+            arg0->h.alpha = (arg0->h.alphaTimer * 0xFF) / D_826155F4;
         } else {
-            *(s16 *)(arg0 + 0xC) = 0xFF - ((*(s16 *)(arg0 + 0xE) - D_826155F4) * 0xFF) / D_826155F8;
+            arg0->h.alpha = 0xFF - ((arg0->h.alphaTimer - D_826155F4) * 0xFF) / D_826155F8;
         }
-        if (total == *(s16 *)(arg0 + 0xE)) {
-            *(u16 *)(arg0 + 4) &= 0xFFFE;
+        if (total == arg0->h.alphaTimer) {
+            arg0->h.flags &= 0xFFFE;
         }
     }
 }
@@ -1813,16 +1746,16 @@ void func_82607790(unk_func_82607790 *arg0) {
     }
 }
 
-extern u16 D_8261A494;
-/* Mode state block (0x35DC bytes, cleared by func_82610C84). It is defined
- * here, not extern, so as1 can share one `lui $at` across stores to its
- * fields the way the retail object does (see func_82614CE0). */
-s16 D_8261A490[0x35DC / 2];
+/* Mode state block (0x35DC bytes on the N64, cleared by func_82610C84). It is
+ * defined here, not extern, so as1 can share one `lui $at` across stores to its
+ * fields the way the retail object does (see func_82614CE0). The retail aliases
+ * D_8261A490.phase..D_8261A490.panels and D_8261A490.unk_35BC.state are its fields. */
+BattlePrepUi D_8261A490;
 void func_826078B4(void *arg0) {
     s16 *entry = arg0;
     s32 is_one;
 
-    is_one = D_8261A490[0] == 1;
+    is_one = D_8261A490.mode == 1;
     if (entry != NULL && entry[3] == 2) {
         entry[3] = 4;
         entry[4] = 0;
@@ -1872,7 +1805,7 @@ void func_826078B4(void *arg0) {
                 break;
             case 6:
                 if ((entry[1] & 1) == 1) {
-                    if (*(s32 *)(D_8261A5A0 + 0xC) != 0 && !(D_8261A494 & 0x800)) {
+                    if (D_8261A490.context->table != NULL && !(D_8261A490.flags & 0x800)) {
                         entry[12] = -640;
                     } else {
                         entry[12] = 640;
@@ -1925,18 +1858,18 @@ void func_82607AA0(s16 *arg0) {
     }
 }
 
-extern void func_826067D4();
-extern void func_82607528();
+// Steps one panel by its animation state. Retail's calls for states 1 and 2 pass no
+// argument; $a0 still holds the panel there, so the port passes it.
 void func_82607B74(void *arg0) {
     s16 temp_v0;
 
     temp_v0 = (*(s16 *)((u8 *)(arg0) + (6)));
     switch (temp_v0) {                              /* irregular */
     case 1:
-        func_826067D4(PORT_MISSING_ARG);
+        func_826067D4(arg0);
         return;
     case 2:
-        func_82607528(PORT_MISSING_ARG);
+        func_82607528(arg0);
         return;
     case 3:
         func_82607790(arg0);
@@ -2026,11 +1959,9 @@ void func_826082C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
 }
 
 /* mkdraft:func_8260850C begin */
-extern Gfx *D_800D0510;
-extern u8 D_80094E78[];
 extern s32 func_8004D1FC(u8 *);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: as defined in src/44E70.c
 // PORT: func_8004C990 is declared in port_types.h
 
 void func_8260850C(u8 *arg0, s32 arg1) {
@@ -2078,11 +2009,9 @@ void func_8260850C(u8 *arg0, s32 arg1) {
 }
 /* mkdraft:func_8260850C end */
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E78[];
 extern s32 func_8004D1FC(u8 *);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: as defined in src/44E70.c
 // PORT: func_8004C990 is declared in port_types.h
 void func_8260899C(u8 *arg0, s32 arg1) {
     u8 *tex;
@@ -2128,7 +2057,7 @@ void func_8260899C(u8 *arg0, s32 arg1) {
 }
 
 /* mkdraft:func_82608C1C begin */
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: as defined in src/44E70.c
 
 void func_82608C1C(u8 *arg0, s32 arg1) {
     s32 pad[2]; // FAKE: unused. Keeps the frame at 0xC8 so a0 has a home slot at
@@ -2219,7 +2148,7 @@ void func_82608EC4(u8 *arg0, s32 arg1) {
         }
     }
 }
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: as defined in src/44E70.c
 void func_826090F4(u8 *arg0, s32 arg1) {
     u8 *tex;
     s32 i;
@@ -2252,8 +2181,7 @@ void func_826090F4(u8 *arg0, s32 arg1) {
 
 /* mkdraft:func_8260933C begin */
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern s16 D_8261DA4C;
+// PORT: D_80094E38 is declared in a header
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 
@@ -2277,7 +2205,7 @@ void func_8260933C(u8 *arg0, s32 arg1) {
         k = *(s16 *)(arg0 + 2) * 4 + i;
         tex = func_8004C990(0x56, D_826156A8[k]);
         gDPPipeSync(D_800D0510++);
-        switch (D_8261DA4C) {
+        switch (D_8261A490.unk_35BC.state) {
         case 6:
             gDPSetRenderMode(D_800D0510++, 0x0F0A7008, 0);
             x = cx + i * 135 + 35;
@@ -2290,7 +2218,7 @@ void func_8260933C(u8 *arg0, s32 arg1) {
                 gDPSetRenderMode(D_800D0510++, 0x0F0A7008, 0);
             } else {
                 gDPSetRenderMode(D_800D0510++, 0x504240, 0);
-                gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255 - D_8261DA4E);
+                gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255 - D_8261A490.unk_35BC.alpha);
             }
             break;
         default:
@@ -2310,16 +2238,17 @@ void func_8260933C(u8 *arg0, s32 arg1) {
 extern Color_RGB8 D_826156B8;
 extern Color_RGB8 D_826156BC;
 extern void func_800459AC();
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: as defined in src/44E70.c
 extern u8 *func_8004CA60(u8 *);
-void func_82609584(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+// Draws a trainer card image (a texture file entry, header swapped at load) as two 64-row strips.
+void func_82609584(s32 arg0, s32 arg1, TextureRenderHeader *arg2, s32 arg3) {
     u8 *texture;
     Color_RGB8 *color;
     Color_RGB8 on;
     Color_RGB8 off;
     s32 i;
 
-    if (arg2 != 0) {
+    if (arg2 != NULL) {
         texture = func_8004CA60((u8 *)arg2);
         on = D_826156B8;
         off = D_826156BC;
@@ -2331,65 +2260,54 @@ void func_82609584(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++, color->r, color->g, color->b, 255);
         for (i = 0; i < 2; i++) {
-            func_800459AC(texture + i * 0x1000, *(u8 *)(arg2 + 4), *(u8 *)(arg2 + 5), *(u16 *)arg2, 32, 1, 0, 2, 2, 0, 0, 0, 0);
-            GfxRect_DrawTextured(arg0, arg1 + i * 64, *(u16 *)arg2 * 2, 64, 0, 0, 512, 512, 0);
+            func_800459AC(texture + i * 0x1000, arg2->format, arg2->size, arg2->width, 32, 1, 0, 2, 2, 0, 0, 0, 0);
+            GfxRect_DrawTextured(arg0, arg1 + i * 64, arg2->width * 2, 64, 0, 0, 512, 512, 0);
         }
     }
 }
 
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 
-void func_82609730(void *arg0, s32 arg1) {
-    s16 temp_s5;
-    s16 temp_s6;
-    s32 temp_a2;
-    s32 var_s0;
-    u8 *temp_a3;
-    u8 *var_s1;
-    u8 *var_s2;
-    temp_a3 = (u8 *)arg0 + 0x30;
+void func_82609730(BattlePrepPanel *arg0, s32 arg1) {
+    s16 x;
+    s16 y;
+    s32 i;
+    BattlePrepPanelData1 *d = &arg0->u.d1;
+
     if (arg1 != 0) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
     }
-    temp_s5 = *(s16 *)((u8 *)arg0 + 0x14) + *(s16 *)((u8 *)arg0 + 0x10);
-    temp_s6 = *(s16 *)((u8 *)arg0 + 0x16) + *(s16 *)((u8 *)arg0 + 0x12);
-    var_s0 = 0;
-    if (*(s16 *)(temp_a3 + 4) > 0) {
-        var_s1 = temp_a3;
-        var_s2 = temp_a3;
-        do {
-            temp_a2 = *(s32 *)(var_s2 + 0x24);
-            if ((*(s16 *)(var_s1 + 0xA) < 0xFF) && (temp_a2 != 0)) {
-                func_82609584(temp_s5 + (var_s0 * 0x86) + 0xB, temp_s6 + 9, temp_a2, *(s16 *)(var_s1 + 0x12));
-            }
-            var_s0 += 1;
-            var_s1 += 2;
-            var_s2 += 4;
-        } while (var_s0 < *(s16 *)(temp_a3 + 4));
+    x = arg0->h.pos.unk_00 + arg0->h.offset.unk_00;
+    y = arg0->h.pos.unk_02 + arg0->h.offset.unk_02;
+    for (i = 0; i < d->count; i++) {
+        if (d->alpha[i] < 0xFF && d->images[i] != NULL) {
+            func_82609584(x + (i * 0x86) + 0xB, y + 9, (TextureRenderHeader *)d->images[i], d->unk_12[i]);
+        }
     }
 }
 
-void func_82609868(void *arg0, s32 arg1, s32 arg2) {
-    s16 temp_s6;
-    s16 temp_s5;
+// arg2 is the panel's image (payload offset 0 of types 4 and 6).
+void func_82609868(BattlePrepPanel *arg0, s32 arg1, u8 *arg2) {
+    s16 y;
+    s16 x;
     s32 index;
-    if (arg2 != 0) {
+    if (arg2 != NULL) {
         if (arg1 != 0) {
             gSPDisplayList(D_800D0510++, D_80094E38);
             gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
         }
-        index = *(s16 *)((u8 *)arg0 + 2) * 2;
-        temp_s5 = *(s16 *)((u8 *)arg0 + 0x14) + *(s16 *)((u8 *)arg0 + 0x10);
-        temp_s6 = *(s16 *)((u8 *)arg0 + 0x16) + *(s16 *)((u8 *)arg0 + 0x12);
-        func_82609584(*(s16 *)((u8 *)D_826156C0 + index) + temp_s5, *(s16 *)((u8 *)D_826156C4 + index) + temp_s6, arg2, 1);
+        index = arg0->h.index;
+        x = arg0->h.pos.unk_00 + arg0->h.offset.unk_00;
+        y = arg0->h.pos.unk_02 + arg0->h.offset.unk_02;
+        func_82609584(((s16 *)D_826156C0)[index] + x, ((s16 *)D_826156C4)[index] + y, (TextureRenderHeader *)arg2, 1);
     }
 }
 
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: as defined in src/44E70.c
 extern void func_80046204(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_82609938(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void func_82609938(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 temp_v0;
     s32 var_s0;
     s32 var_s1;
@@ -2408,16 +2326,16 @@ void func_82609938(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 }
 
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern s32 func_8004410C();
+// PORT: D_80094E38 is declared in a header
 
-void func_82609A88(void *arg0, s32 arg1)
+// Draws a type 4 panel's Pokémon icons (party of 3 or 6, or 2x2 for a wide layout).
+void func_82609A88(BattlePrepPanel *arg0, s32 arg1)
 {
     s32 index;
-    u8 *base;
+    BattlePrepPanelData4 *d = &arg0->u.d4;
     s32 s1;
     s16 coordinates[2];
-    s32 *entries;
+    PokeIconList44300 *entries;
     s16 *ptr;
     s16 spacing;
     s32 s2;
@@ -2427,16 +2345,12 @@ void func_82609A88(void *arg0, s32 arg1)
     s32 offset_y;
     s32 selected_row;
     s32 n;
-    s32 ret;
     s32 idx;
-    s32 ybase;
-    u8 *self;
-    self = arg0;
-    base = self + 0x30;
-    entries = *((s32 **) (D_8261A5A0 + 4));
-    if ((*((s16 *) (self + 0x34))) != 0)
+
+    entries = D_8261A490.context->iconList;
+    if (d->wide != 0)
     {
-        ptr = (s16 *) D_826156CC;
+        ptr = D_826156CC;
         spacing = 0xD;
         n = 4;
         width = 0x66;
@@ -2447,7 +2361,7 @@ void func_82609A88(void *arg0, s32 arg1)
     }
     else
     {
-        ptr = (s16 *) D_826156C8;
+        ptr = D_826156C8;
         n = 3;
         spacing = 0x10;
         width = 0x87;
@@ -2461,20 +2375,11 @@ void func_82609A88(void *arg0, s32 arg1)
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
     }
-    // FAKE: base is arg0 + 0x30 and the body is empty, so this emits no code. The
-    // three short-circuit tests split the flow graph between the gSP block above and
-    // the coordinate reads below; that split is what keeps uopt from spilling self at
-    // function entry. Without this block the function scores 1958: self is stored to
-    // 0x80(sp) on entry and reloaded into t6, which rotates every t register in the
-    // constant block by one.
-    if (((!base) && (!base)) && (!base))
+    coordinates[0] = arg0->h.pos.unk_00 + arg0->h.offset.unk_00;
+    coordinates[1] = arg0->h.pos.unk_02 + arg0->h.offset.unk_02;
+    for (index = 0; index < d->count; index++)
     {
-    }
-    coordinates[0] = (*((s16 *) (self + 0x14))) + (*((s16 *) (self + 0x10)));
-    coordinates[1] = (*((s16 *) (self + 0x16))) + (*((s16 *) (self + 0x12)));
-    for (index = 0; index < (*((s16 *) (base + 6))); index++)
-    {
-        if ((*((s16 *) (base + 4))) != 0)
+        if (d->wide != 0)
         {
             s1 = ((index / 6) * 2) + (index % 2);
             s2 = (index % 6) / 2;
@@ -2484,25 +2389,23 @@ void func_82609A88(void *arg0, s32 arg1)
             s1 = index % n;
             s2 = index / n;
         }
-        if ((*((s16 *) ((base + (index * 2)) + 0x14))) < 0xFF)
+        if (d->alpha[index] < 0xFF)
         {
-            idx = D_8261A4C8[(*((s16 *) (base + 8))) + index];
-            ybase = coordinates[1] + spacing;
-            ret = func_8004410C(entries, idx);
-            func_82609938((coordinates[0] + ptr[*((s16 *) (self + 2))]) + (width * s1), ybase + ((height * s2) & 0xFFFFFFFF), ret, offset_x, offset_y, selected_row);
+            idx = D_8261A490.iconSlots[d->base + index];
+            func_82609938(coordinates[0] + ptr[arg0->h.index] + (width * s1), coordinates[1] + spacing + (height * s2),
+                          func_8004410C(entries, idx), offset_x, offset_y, selected_row);
         }
     }
 }
 
 /* mkdraft:func_82609D84 begin */
-extern s32 func_8004410C();
 
-void func_82609D84(void *arg0, s32 arg1) {
-    s32 pad; // FAKE: unused slot above the locals; diff score 76 without it.
-    u8 *base;
+// Draws a type 6 panel's Pokémon icons.
+void func_82609D84(BattlePrepPanel *arg0, s32 arg1) {
+    BattlePrepPanelData6 *d = &arg0->u.d6;
     s32 tilew;
     s16 offset_y;
-    u8 *image;
+    PokeIconList44300 *image;
     s16 *tbl;
     s16 mode;
     s32 cols;
@@ -2511,9 +2414,8 @@ void func_82609D84(void *arg0, s32 arg1) {
     s16 offset_x;
     s32 index;
 
-    base = (u8 *)arg0 + 0x30;
-    image = *(u8 **)(*(u8 **)((u8 *)&D_8261A490 + 0x110) + 4);
-    if (*(s16 *)((u8 *)arg0 + 0x34) != 0) {
+    image = D_8261A490.context->iconList;
+    if (d->wide != 0) {
         tbl = D_826156D4;
         mode = 0x10;
         rowoff = 0x5B;
@@ -2529,21 +2431,14 @@ void func_82609D84(void *arg0, s32 arg1) {
     tilew = 0x87;
     cols = 3;
     rows = 3;
-    offset_x = *(s16 *)((u8 *)arg0 + 0x14) + *(s16 *)((u8 *)arg0 + 0x10);
-    offset_y = *(s16 *)((u8 *)arg0 + 0x16) + *(s16 *)((u8 *)arg0 + 0x12);
-    for (index = 0; index < *(s16 *)(base + 6); index++) {
-        if (*(s16 *)(base + 0x208 + index * 2) < 0xFF) {
-            if (*(s16 *)(base + 4) != 0) {
-                func_82609938(tbl[*(s16 *)((u8 *)arg0 + 2)] + offset_x + tilew * (index % cols),
-                              offset_y + mode + rowoff * (index / rows),
-                              func_8004410C(image, ((s16 *)((u8 *)&D_8261A490 + 0x38))[*(s16 *)(base + 8) + index]),
-                              0x76, 0x4E, 0x10);
-            } else {
-                func_82609938(tbl[*(s16 *)((u8 *)arg0 + 2)] + offset_x + tilew * (index % cols),
-                              offset_y + mode + rowoff * (index / rows),
-                              func_8004410C(image, ((s16 *)((u8 *)&D_8261A490 + 0x38))[*(s16 *)(base + 8) + index]),
-                              0x76, 0x90, 0x10);
-            }
+    offset_x = arg0->h.pos.unk_00 + arg0->h.offset.unk_00;
+    offset_y = arg0->h.pos.unk_02 + arg0->h.offset.unk_02;
+    for (index = 0; index < d->count; index++) {
+        if (d->alpha[index] < 0xFF) {
+            func_82609938(tbl[arg0->h.index] + offset_x + tilew * (index % cols),
+                          offset_y + mode + rowoff * (index / rows),
+                          func_8004410C(image, D_8261A490.iconSlots[d->base + index]),
+                          0x76, d->wide != 0 ? 0x4E : 0x90, 0x10);
         }
     }
 }
@@ -2552,12 +2447,10 @@ void func_82609D84(void *arg0, s32 arg1) {
 // PORT: func_8004C990 is declared in port_types.h
 extern s32 func_8004D1FC(u8 *);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern Gfx *D_800D0510;
-extern u8 D_80094E78[];
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: as defined in src/44E70.c
 
-void func_8260A0B8(void *arg0, s32 arg1) {
-    u8 *rows;
+void func_8260A0B8(BattlePrepPanel *arg0, s32 arg1) {
+    BattlePrepPanelData4 *rows;
     u16 *texture;
     s32 stripWidth;
     s32 textureHeight;
@@ -2578,14 +2471,14 @@ void func_8260A0B8(void *arg0, s32 arg1) {
     s32 y;
     s32 i;
 
-    rows = ((u8 *) arg0) + 0x30;
-    texture = (u16 *) ((u32) func_8004C990(0x51, 0));
+    rows = &arg0->u.d4;
+    texture = (u16 *)func_8004C990(0x51, 0);
     stripWidth = ((s32) texture[0]) / 4;
     textureHeight = texture[1];
     if (texture != 0) {
         originX = (*((s16 *) (((u8 *) arg0) + 0x14))) + (*((s16 *) (((u8 *) arg0) + 0x10)));
         originY = (*((s16 *) (((u8 *) arg0) + 0x16))) + (*((s16 *) (((u8 *) arg0) + 0x12)));
-        if ((*((s16 *) (rows + 4))) != 0) {
+        if (rows->wide != 0) {
             offsets = D_826156DC;
             yBase = 0xA;
             cols = 4;
@@ -2611,7 +2504,7 @@ void func_8260A0B8(void *arg0, s32 arg1) {
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++, prim.r, prim.g, prim.b, 255);
         gDPSetPrimColor(D_800D0510++, 0, 0, env.r, env.g, env.b, 255);
-        for (i = 0; i < (*((s16 *) (rows + 6))); i++) {
+        for (i = 0; i < rows->count; i++) {
             x = (originX + offsets[*((s16 *) (((u8 *) arg0) + 2))]) + (stepX * (i % cols));
             y = (originY + yBase) + (stepY * (i / cols));
             GfxRect_DrawTextured((s16) x, (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth * 0), 0, 0x400, 0x400, 0);
@@ -2626,8 +2519,8 @@ void func_8260A0B8(void *arg0, s32 arg1) {
     }
 }
 
-void func_8260A6B4(void *arg0, s32 arg1) {
-    u8 *rows;
+void func_8260A6B4(BattlePrepPanel *arg0, s32 arg1) {
+    BattlePrepPanelData6 *rows;
     u16 *texture;
     s32 stripWidth;
     s32 textureHeight;
@@ -2650,8 +2543,8 @@ void func_8260A6B4(void *arg0, s32 arg1) {
     s32 y;
     s32 pad; // FAKE: unused; keeps retail frame size 0x118
 
-    rows = ((u8 *) arg0) + 0x30;
-    texture = (u16 *) ((u32) func_8004C990(0x51, 0));
+    rows = &arg0->u.d6;
+    texture = (u16 *)func_8004C990(0x51, 0);
     stripWidth = ((s32) texture[0]) / 4;
     textureHeight = texture[1];
     if (texture != 0) {
@@ -2661,7 +2554,7 @@ void func_8260A6B4(void *arg0, s32 arg1) {
         originX = (*((s16 *) (((u8 *) arg0) + 0x14))) + (*((s16 *) (((u8 *) arg0) + 0x10)));
         originY = (*((s16 *) (((u8 *) arg0) + 0x16))) + (*((s16 *) (((u8 *) arg0) + 0x12)));
         cols = 3;
-        if ((*((s16 *) (rows + 4))) != 0) {
+        if (rows->wide != 0) {
             offsets = D_826156E4;
             yBaseA = 0xC;
             yBaseB = 0xC;
@@ -2692,7 +2585,7 @@ void func_8260A6B4(void *arg0, s32 arg1) {
         gDPSetPrimColor(D_800D0510++, 0, 0, env.r, env.g, env.b, 255);
         yA = originY + yBaseA;
         yB = originY + yBaseB;
-        for (i = 0; i < (*((s16 *) (rows + 6))); i++) {
+        for (i = 0; i < rows->count; i++) {
             x = (originX + offsets[*((s16 *) (((u8 *) arg0) + 2))]) + (0x87 * (i % cols));
             xb = (originX + offsets[*((s16 *) (((u8 *) arg0) + 2))]) + (0x87 * (i % cols));
             y = yA + (stepY * (i / cols));
@@ -2831,7 +2724,7 @@ void func_8260B424(void *arg0, s32 arg1) {
 
 /* mkdraft:func_8260B8CC begin */
 // PORT: func_8004C990 is declared in port_types.h
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: as defined in src/44E70.c
 
 void func_8260B8CC(s32 x, s32 y, s32 width, s32 height) {
     void *resource; // PORT: a pointer (was 32-bit)
@@ -2865,9 +2758,7 @@ void func_8260B8CC(s32 x, s32 y, s32 width, s32 height) {
 extern s32 func_8004D1FC(u8 *);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern void func_8260B8CC(s32, s32, s32, s32);
-extern u8 D_80094E78[];
 // PORT: func_8004C990 is declared in port_types.h
-extern Gfx * D_800D0510;
 void func_8260BBA8(void *arg0, s32 arg1) {
     void *temp_v0; // PORT: a pointer (was 32-bit)
     s16 sp4A;
@@ -2895,8 +2786,7 @@ void func_8260BBA8(void *arg0, s32 arg1) {
     }
 }
 
-extern u8 D_80094D90[];
-extern void Gfx_FillRectRgb(s16, s16, s16, s16, u8, u8, u8);
+extern void Gfx_FillRectRgb(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6); // PORT: as defined in src/44E70.c
 void func_8260BD50(u8 *arg0, s32 arg1) {
     s16 x = *(s16 *)(arg0 + 0x14) + *(s16 *)(arg0 + 0x10);
     s16 y = *(s16 *)(arg0 + 0x16) + *(s16 *)(arg0 + 0x12);
@@ -2911,9 +2801,7 @@ void func_8260BD50(u8 *arg0, s32 arg1) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094D90[];
-extern void Gfx_FillRectRgb(s16, s16, s16, s16, u8, u8, u8);
+extern void Gfx_FillRectRgb(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6); // PORT: as defined in src/44E70.c
 
 void func_8260BE24(u8 *arg0, s32 arg1) {
     s16 pad;
@@ -2934,87 +2822,73 @@ extern Color_RGBA8 D_826156F0;
 extern Color_RGBA8 D_826156F4;
 extern Color_RGBA8 D_826156F8;
 
-void func_8260BEF4(u8 *arg0, s32 arg1) {
-    s32 pad0;   // FAKE: holds the frame at 0x90 so sp88/sp8A sit at 0x88/0x8A
-    s16 sp8A;
-    s16 sp88;
-    s32 pad1[2];    // FAKE: keeps sp7C at 0x7C and the words above it filled
-    s16 *sp7C;
-    s16 sp7A;
-    s32 pad3[2];    // FAKE: keeps sp6C at 0x6C; only 0x7A and 0x7C hold live values
-    s32 sp6C;
-    Color_RGBA8 *var_s0;
-    void *temp_fp; // PORT: a pointer (was 32-bit)
-    s32 temp_v0_3;
-    s32 var_s2;
-    s32 var_s3;
-    u8 *temp_s0;
-    u8 *var_s1;
+// Draws a type 6 panel's HP bars.
+void func_8260BEF4(BattlePrepPanel *arg0, s32 arg1) {
+    s16 originX;
+    s16 originY;
+    s16 *offsets;
+    s16 yBase;
+    s32 stepY;
+    Color_RGBA8 *color;
+    TextureRenderHeader *bar;
+    s32 width;
+    s32 i;
+    BattlePrepPanelData6 *d = &arg0->u.d6;
 
-    temp_s0 = arg0 + 0x30;
-    temp_fp = func_8004C990(0x52, 0);
-    if (*(s16 *)(temp_s0 + 4) != 0) {
-        sp7C = D_826156EC;
-        sp7A = 0x4F;
-        sp6C = 0x5B;
+    bar = func_8004C990(0x52, 0);
+    if (d->wide != 0) {
+        offsets = D_826156EC;
+        yBase = 0x4F;
+        stepY = 0x5B;
     } else {
-        sp7C = D_826156E8;
-        sp7A = 0xB0;
-        sp6C = 0;
+        offsets = D_826156E8;
+        yBase = 0xB0;
+        stepY = 0;
     }
-    sp88 = *(s16 *)(arg0 + 0x14) + *(s16 *)(arg0 + 0x10);
-    sp8A = *(s16 *)(arg0 + 0x16) + *(s16 *)(arg0 + 0x12);
+    originX = arg0->h.pos.unk_00 + arg0->h.offset.unk_00;
+    originY = arg0->h.pos.unk_02 + arg0->h.offset.unk_02;
     if (arg1 != 0) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
-        func_800459AC(func_8004CA60((u8 *) temp_fp), *(u8 *)(temp_fp + 4), *(u8 *)(temp_fp + 5), *(u16 *)(temp_fp + 0), (s32) *(u16 *)(temp_fp + 2), 1, 0, 0, 0, 3, 3, 0, 0);
+        func_800459AC(func_8004CA60((u8 *)bar), bar->format, bar->size, bar->width, (s32)bar->height, 1, 0, 0, 0, 3, 3, 0, 0);
     }
-    var_s3 = 0;
-    if (*(s16 *)(temp_s0 + 6) > 0) {
-        var_s1 = temp_s0;
-        do {
-            var_s0 = NULL;
-            if (*(s16 *)(var_s1 + 0x250) != 0) {
-                var_s2 = (s32) (*(s16 *)(var_s1 + 0x244) * 0x74) / *(s16 *)(var_s1 + 0x250);
-            } else {
-                var_s2 = 0;
+    for (i = 0; i < d->count; i++) {
+        color = NULL;
+        if (d->maxHp[i] != 0) {
+            width = (s32)(d->shownHp[i] * 0x74) / d->maxHp[i];
+        } else {
+            width = 0;
+        }
+        if (d->shownHp[i] != 0) {
+            if (d->shownHp[i] == d->maxHp[i] || d->shownHp[i] == d->targetHp[i]) {
+                width = (width / 4) * 4;
             }
-            if (*(s16 *)(var_s1 + 0x244) == 0) {
-
-            } else {
-                if ((*(s16 *)(var_s1 + 0x244) == *(s16 *)(var_s1 + 0x250)) || (*(s16 *)(var_s1 + 0x244) == *(s16 *)(var_s1 + 0x238))) {
-                    var_s2 = (var_s2 / 4) * 4;
-                }
-                temp_v0_3 = func_80064590(*(s16 *)(var_s1 + 0x244) & 0xFFFF, *(s16 *)(var_s1 + 0x250) & 0xFFFF) & 0xFFFFFFFF;
-                switch (temp_v0_3) {                /* irregular */
-                case 0:
-                    var_s0 = &D_826156F0;
-                    break;
-                case 1:
-                    var_s0 = &D_826156F4;
-                    break;
-                case 2:
-                    var_s0 = &D_826156F8;
-                    break;
-                }
-                if (var_s0 != NULL) {
-                    gDPPipeSync(D_800D0510++);
-                    gDPSetEnvColor(D_800D0510++, var_s0->r, var_s0->g, var_s0->b, 0xFF);
-                }
-                GfxRect_DrawTextured((s16) (sp7C[*(s16 *)(arg0 + 2)] + sp88 + ((var_s3 % 3) * 0x87)), (s16) (sp8A + sp7A + (sp6C * (var_s3 / 3))), (s16) var_s2, (s16) *(u16 *)(temp_fp + 2), 0, 0, 0x400, 0x400, 0);
+            switch (func_80064590(d->shownHp[i] & 0xFFFF, d->maxHp[i] & 0xFFFF)) {
+            case 0:
+                color = &D_826156F0;
+                break;
+            case 1:
+                color = &D_826156F4;
+                break;
+            case 2:
+                color = &D_826156F8;
+                break;
             }
-            var_s3 += 1;
-            var_s1 += 2;
-        } while (var_s3 < *(s16 *)(temp_s0 + 6));
+            if (color != NULL) {
+                gDPPipeSync(D_800D0510++);
+                gDPSetEnvColor(D_800D0510++, color->r, color->g, color->b, 0xFF);
+            }
+            GfxRect_DrawTextured((s16)(offsets[arg0->h.index] + originX + ((i % 3) * 0x87)),
+                                 (s16)(originY + yBase + (stepY * (i / 3))), (s16)width, (s16)bar->height, 0, 0,
+                                 0x400, 0x400, 0);
+        }
     }
 }
 /* mkdraft:func_8260BEF4 end */
 
 extern s32 func_8004D1FC(u8 *);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern Gfx *D_800D0510;
-extern u8 D_80094E78[];
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: as defined in src/44E70.c
 #define FRAME9(X, Y, W, H) \
     GfxRect_DrawTextured((s16) (X), (s16) (Y), (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth * 0), 0, 0x400, 0x400, 0); \
     GfxRect_DrawTextured((s16) ((X) + stripWidth), (s16) (Y), (s16) ((W) - (stripWidth * 2)), (s16) textureHeight, (s16) (stripWidth << 5), 0, 0, 0x400, 0); \
@@ -3024,7 +2898,6 @@ extern u8 D_80094E78[];
     GfxRect_DrawTextured((s16) ((X) + stripWidth), (s16) (((Y) + (H)) - textureHeight), (s16) ((W) - (stripWidth * 2)), (s16) textureHeight, (s16) ((stripWidth * 3) << 5), 0, 0, 0x400, 0); \
     GfxRect_DrawTextured((s16) (((X) + (W)) - stripWidth), (s16) (((Y) + (H)) - textureHeight), (s16) stripWidth, (s16) textureHeight, (s16) ((stripWidth * 3) << 5), 0, 0x400, 0x400, 0); \
     GfxRect_DrawTextured((s16) (((X) + (W)) - stripWidth), (s16) ((Y) + textureHeight), (s16) stripWidth, (s16) ((H) - (textureHeight * 2)), (s16) ((stripWidth * 3) << 5), 0, 0x400, 0, 0)
-extern u8 D_80094E38[];
 /* Filler for D_82615600..D_826156FB (fragment20 data blob), so
  * func_8260C2B0's statics land at D_826156FC (.data pinned in datamig_bss.ld). */
 static u8 sFragment20DataGap0[0xFC] = { 0 };
@@ -3053,13 +2926,13 @@ void func_8260C2B0(u8 *arg0, s32 arg1) {
     sub = ((u8 *) arg0) + 0x30;
     width = 0x88;
     height = 0x88;
-    texture = (u16 *) ((u32) func_8004C990(0x53, 1));
+    texture = (u16 *)func_8004C990(0x53, 1);
     stripWidth = ((s32) texture[0]) / 4;
     textureHeight = texture[1];
     if (arg1 != 0) {
         phase = D_826156FC % (u32) (D_82615700 + D_82615704);
         gfx = D_800D0510++;
-        gfx->words.w0 = 0xDE000000; gfx->words.w1 = (u32)D_80094E38;
+        gfx->words.w0 = 0xDE000000; gfx->words.w1 = (uintptr_t)((u8 *)D_80094E38);
         func_8004D1FC((u8 *) texture);
         if (phase < D_82615700) {
             alpha = (phase * 0xFF) / D_82615700;
@@ -3084,33 +2957,28 @@ void func_8260C2B0(u8 *arg0, s32 arg1) {
 
 // PORT: func_8004D150 is declared in port_types.h
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 D_80094E78[];
+// PORT: D_80094E78 is declared in a header
 extern Gfx * D_800D0510;
-void func_8260C7D4(void *arg0, s32 arg1) {
-    s16 y; s16 x; s32 result; void *base; s32 index; s32 stride;
-    base = (u8 *)arg0 + 0x30; stride = 0x86; result = func_8004C990(0x58, 1);
-    x = *(s16 *)((u8 *)arg0 + 0x14) + *(s16 *)((u8 *)arg0 + 0x10);
-    y = *(s16 *)((u8 *)arg0 + 0x16) + *(s16 *)((u8 *)arg0 + 0x12);
+void func_8260C7D4(BattlePrepPanel *arg0, s32 arg1) {
+    s16 y; s16 x; void *result; BattlePrepPanelData1 *d = &arg0->u.d1; s32 index; s32 stride;
+    stride = 0x86; result = func_8004C990(0x58, 1);
+    x = arg0->h.pos.unk_00 + arg0->h.offset.unk_00;
+    y = arg0->h.pos.unk_02 + arg0->h.offset.unk_02;
     if (arg1 != 0) { gSPDisplayList(D_800D0510++, D_80094E78); gDPSetRenderMode(D_800D0510++, 0x0F0A7008, 0); }
     gDPPipeSync(D_800D0510++); gDPSetEnvColor(D_800D0510++, 255,255,255,255); gDPSetPrimColor(D_800D0510++,0,0,0x32,0,0,255);
-    index = 0; if (*(s16 *)((u8 *)base + 4) > 0) do {
-        if (*(s16 *)((u8 *)base + index * 2 + 0x54) != 0 && *(s16 *)((u8 *)base + index * 2 + 0xA) < 0xFF) func_8004D150(x + stride * index + 0x1B, y + 0x1B, result, 0, 0x100, 0);
-        index++;
-    } while (index < *(s16 *)((u8 *)base + 4));
+    for (index = 0; index < d->count; index++) {
+        if (d->unk_54[index] != 0 && d->alpha[index] < 0xFF) func_8004D150(x + stride * index + 0x1B, y + 0x1B, result, 0, 0x100, 0);
+    }
 }
 
 /* mkdraft:func_8260C988 begin */
 // PORT: func_8004D150 is declared in port_types.h
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 D_80094E78[];
-extern Gfx * D_800D0510;
 
-void func_8260C988(void *arg0, s32 arg1) {
-    s32 pad1; // FAKE: keeps the 0x70 frame; differ score 38 without it
-    s32 px; s32 yoff; volatile s16 y; s16 x; s32 result;
-    u8 *base; s32 index; s16 *table; s32 row; s32 cols; s32 step = 0x87;
-    base = (u8 *)arg0 + 0x30;
-    if (*(s16 *)((u8 *)arg0 + 0x34) != 0) {
+void func_8260C988(BattlePrepPanel *arg0, s32 arg1) {
+    s32 px; s32 yoff; s16 y; s16 x; void *result;
+    BattlePrepPanelData6 *d = &arg0->u.d6; s32 index; s16 *table; s32 row; s32 cols; s32 step = 0x87;
+    if (d->wide != 0) {
         result = func_8004C990(0x58, 0);
         table = D_8261570C;
         yoff = 0x12;
@@ -3121,31 +2989,25 @@ void func_8260C988(void *arg0, s32 arg1) {
         yoff = 0x2C;
         row = 0;
     }
-    x = *(s16 *)((u8 *)arg0 + 0x14) + *(s16 *)((u8 *)arg0 + 0x10);
-    y = *(s16 *)((u8 *)arg0 + 0x16) + *(s16 *)((u8 *)arg0 + 0x12);
+    x = arg0->h.pos.unk_00 + arg0->h.offset.unk_00;
+    y = arg0->h.pos.unk_02 + arg0->h.offset.unk_02;
     if (arg1 != 0) { gSPDisplayList(D_800D0510++, D_80094E78); gDPSetRenderMode(D_800D0510++, 0x0F0A7008, 0); }
     gDPPipeSync(D_800D0510++); gDPSetEnvColor(D_800D0510++, 255,255,255,255); gDPSetPrimColor(D_800D0510++,0,0,0x32,0,0,255);
     cols = 3;
-    index = 0;
-    if (*(s16 *)(base + 6) > 0) do {
-        px = x + table[*(s16 *)((u8 *)arg0 + 2)] + step * (index % cols);
-        if (*(s16 *)(base + index * 2 + 0x25C) == 0) goto next;
-        if (*(s16 *)(base + index * 2 + 0x208) < 0xFF) {
+    for (index = 0; index < d->count; index++) {
+        px = x + table[arg0->h.index] + step * (index % cols);
+        if (d->unk_25C[index] != 0 && d->alpha[index] < 0xFF) {
             func_8004D150(px, y + yoff + row * (index / cols), result, 0, 0x100, 0);
         }
-    next:
-        index++;
-    } while (index < *(s16 *)(base + 6));
+    }
 }
 /* mkdraft:func_8260C988 end */
 
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC();
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: as defined in src/44E70.c
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
-extern u8 D_80094E78[];
-extern Gfx * D_800D0510;
 void func_8260CC24(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *base;
     u8 *tex;
@@ -3191,12 +3053,13 @@ extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s32);
 // PORT: func_80008494 is declared in port_types.h
 // PORT: func_8004D1C4 is declared in port_types.h
 
+// Draws a type 4 panel's Poké Ball covers, raised as each icon fades in.
 void func_8260CF84(u8 *arg0, s32 arg1)
 {
-  u8 *base;
+  BattlePrepPanelData4 *base;
   s32 i;
   s32 col;
-  s32 ctx;
+  s16 *ctx; // func_80008494: screen width, height
   s32 flag;
   s16 y;
   s16 x;
@@ -3226,10 +3089,10 @@ void func_8260CF84(u8 *arg0, s32 arg1)
   s32 ypos;
   s32 xpos;
   s32 dy;
-  base = arg0 + 0x30;
+  base = &((BattlePrepPanel *)arg0)->u.d4;
   ctx = func_80008494();
   flag = 0;
-  if ((*((s16 *) (base + 4))) != 0)
+  if (base->wide != 0)
   {
     tex = (u8 *) func_8004C990(0x6D, 2);
     tbl = D_82615714;
@@ -3260,11 +3123,11 @@ void func_8260CF84(u8 *arg0, s32 arg1)
   gDPSetEnvColor(D_800D0510++, env.r, env.g, env.b, 255);
   gDPSetPrimColor(D_800D0510++, 0, 0, prim.r, prim.g, prim.b, 255);
   i = 0;
-  if ((*((s16 *) (base + 6))) > 0)
+  if (base->count > 0)
   {
     do
     {
-      if ((*((s16 *) (base + 4))) != 0)
+      if (base->wide != 0)
       {
         col = ((i / 6) * 2) + (i % 2);
         row = (i % 6) / 2;
@@ -3274,12 +3137,12 @@ void func_8260CF84(u8 *arg0, s32 arg1)
         col = i % cols;
         row = i / cols;
       }
-      dy = (*((u16 *) (tex + 2))) - (((*((u16 *) (tex + 2))) * (*((s16 *) ((base + 0x14) + (i * 2))))) / 255);
+      dy = (*((u16 *) (tex + 2))) - (((*((u16 *) (tex + 2))) * base->alpha[i]) / 255);
       xpos = (x + tbl[*((s16 *) (arg0 + 2))]) + (xstride * col);
       // FAKE: the "* 0" nudge is a no-op; it forces IDO/uopt to reuse the dy quotient and compare v directly (removing it ripples, score 420).
-      if ((*((s16 *) ((base + 0x14) + (i * 2)))) > ((((*((s16 *) ((base + 0x14) + (i * 2)))) * (*((u16 *) (tex + 2)))) / 255) * 0))
+      if (base->alpha[i] > (((base->alpha[i] * (*((u16 *) (tex + 2)))) / 255) * 0))
       {
-        if ((*((s16 *) ((base + 0x14) + (i * 2)))) < 0xFF)
+        if (base->alpha[i] < 0xFF)
         {
           flag = 1;
           ypos = (y + yoff) + (ystride * row);
@@ -3288,24 +3151,24 @@ void func_8260CF84(u8 *arg0, s32 arg1)
         else
         {
           flag = 0;
-          Gfx_SetScissorRect(&D_800D0510, 0, 0, *((s16 *) (ctx + 0)), *((s16 *) (ctx + 2)));
+          Gfx_SetScissorRect(&D_800D0510, 0, 0, ctx[0], ctx[1]);
           ypos = (y + yoff) + (ystride * row);
         }
         func_8004D1C4(xpos, ypos - dy, 0xA, 0, tex, 0, 0);
       }
       i++;
     }
-    while (i < (*((s16 *) (base + 6))));
+    while (i < base->count);
   }
   if (flag != 0)
   {
-    Gfx_SetScissorRect(&D_800D0510, 0, 0, *((s16 *) (ctx + 0)), *((s16 *) (ctx + 2)));
+    Gfx_SetScissorRect(&D_800D0510, 0, 0, ctx[0], ctx[1]);
   }
 }
 
 // PORT: func_8004C990 is declared in port_types.h
 
-s32 func_8260D3F4(s32 arg0, s32 arg1, s32 arg2) {
+void *func_8260D3F4(s32 arg0, s32 arg1, s32 arg2) {
     void *var_v0; // PORT: a pointer (was 32-bit)
 
     if (arg0 != 0) {
@@ -3321,11 +3184,11 @@ extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s32);
 // PORT: func_8004D1C4 is declared in port_types.h
 // PORT: func_80008494 is declared in port_types.h
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
-extern u8 D_80094E78[];
+// PORT: D_80094E78 is declared in a header
 extern Gfx * D_800D0510;
 
+// Draws a type 6 panel's Poké Ball covers.
 void func_8260D440(void *arg0, s32 arg1) {
-    u8 *base;
     s32 unused; /* FAKE: reserves 0xB8; 192 without it */
     s16 *img;
     s32 flag;
@@ -3341,15 +3204,13 @@ void func_8260D440(void *arg0, s32 arg1) {
     s32 i;
     s32 xpos;
     s32 ypos;
-    u8 *walker;
     s32 sub;
-    u8 *state;
+    BattlePrepPanelData6 *state;
 
-    base = (u8 *)arg0 + 0x30;
-    state = (u8 *)arg0 + 0x30;
+    state = &((BattlePrepPanel *)arg0)->u.d6;
     img = func_80008494();
     flag = 0;
-    if (*(s16 *)(state + 4) != 0) {
+    if (state->wide != 0) {
         tbl = D_8261571C;
         yofs = 0x10;
         dy = 0x5B;
@@ -3369,15 +3230,14 @@ void func_8260D440(void *arg0, s32 arg1) {
     gDPSetEnvColor(D_800D0510++, prim.r, prim.g, prim.b, 255);
     gDPSetPrimColor(D_800D0510++, 0, 0, env.r, env.g, env.b, 255);
     i = 0;
-    if (*(s16 *)(state + 6) > 0) {
-        walker = state;
+    if (state->count > 0) {
         do {
-            tex = (s16 *)func_8260D3F4(*(s16 *)(state + 4), *(s16 *)(state + 0xE), i);
-            cells = (s32)((u32)*(u16 *)((u8 *)tex + 2) * (u32)*(s16 *)(walker + 0x208)) / 255;
+            tex = (s16 *)func_8260D3F4(state->wide, state->unk_0E, i);
+            cells = (s32)((u32)*(u16 *)((u8 *)tex + 2) * (u32)state->alpha[i]) / 255;
             sub = *(u16 *)((u8 *)tex + 2) - cells;
             xpos = tbl[*(s16 *)((u8 *)arg0 + 2)] + pos.x + (i % 3) * 0x87;
-            if (*(s16 *)(walker + 0x208) > 0) {
-                if (*(s16 *)(walker + 0x208) < 0xFF) {
+            if (state->alpha[i] > 0) {
+                if (state->alpha[i] < 0xFF) {
                     flag = 1;
                     ypos = pos.y + yofs + dy * (i / 3);
                     Gfx_SetScissorRect(&D_800D0510, xpos, ypos, tex[0], *(u16 *)((u8 *)tex + 2));
@@ -3389,8 +3249,7 @@ void func_8260D440(void *arg0, s32 arg1) {
                 func_8004D1C4(xpos, ypos - sub, 0xA, 0, tex, 0, 0);
             }
             i++;
-            walker += 2;
-        } while (i < *(s16 *)(base + 6));
+        } while (i < state->count);
     }
     if (flag != 0) {
         Gfx_SetScissorRect(&D_800D0510, 0, 0, img[0], img[1]);
@@ -3401,18 +3260,16 @@ void func_8260D440(void *arg0, s32 arg1) {
 /* mkdraft:func_8260D820 begin */
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
-extern u8 D_80094E78[];
-extern Gfx *D_800D0510;
 extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s32);
 // PORT: func_8004D19C is declared in port_types.h
 // PORT: func_80008494 is declared in port_types.h
 
 void func_8260D820(u8 *arg0, s32 arg1) {
-    u8 *base;
+    BattlePrepPanelData1 *base;
     u8 *tex;
     s32 sum;
     s32 xpos;
-    u8 *screen;
+    s16 *screen; // func_80008494: screen width, height
     s32 flag;
     s16 y;
     s16 x;
@@ -3422,11 +3279,10 @@ void func_8260D820(u8 *arg0, s32 arg1) {
     s32 clipped;
     s32 i;
     s32 j;
-    u32 p;
-    u32 elem;
-    base = arg0 + 0x30;
+    TextureRenderHeader *elem;
+    base = &((BattlePrepPanel *)arg0)->u.d1;
     tex = (u8 *)func_8004C990(0x51, 2);
-    screen = (u8 *)func_80008494();
+    screen = func_80008494();
     flag = 0;
     x = *(s16 *)(arg0 + 0x14) + *(s16 *)(arg0 + 0x10);
     y = *(s16 *)(arg0 + 0x16) + *(s16 *)(arg0 + 0x12);
@@ -3439,40 +3295,38 @@ void func_8260D820(u8 *arg0, s32 arg1) {
     gDPSetEnvColor(D_800D0510++, prim.r, prim.g, prim.b, 255);
     gDPSetPrimColor(D_800D0510++, 0, 0, env.r, env.g, env.b, 255);
     i = 0;
-    if (*(s16 *)(base + 4) > 0) do {
-        shade = (*(u16 *)(tex + 2) * *(s16 *)(base + 0xA + i * 2)) / 255;
+    if (base->count > 0) do {
+        shade = (*(u16 *)(tex + 2) * base->alpha[i]) / 255;
         clipped = *(u16 *)(tex + 2) - shade;
         sum = 0;
-        for (j = 0; j < *(s16 *)(base + 0x1A + i * 2); j++) {
-            p = *(u32 *)(base + 0x34 + i * 8 + j * 4);
-            sum += *(u16 *)p;
+        for (j = 0; j < base->labelCounts[i]; j++) {
+            elem = base->labels[i][j];
+            sum += elem->width;
         }
         xpos = x + i * 0x86 + (0x80 - sum) / 2 + 0xB;
-        if (*(s16 *)(base + 0xA + i * 2) > 0) {
-            if (*(s16 *)(base + 0xA + i * 2) < 0xFF) {
+        if (base->alpha[i] > 0) {
+            if (base->alpha[i] < 0xFF) {
                 flag = 1;
                 Gfx_SetScissorRect(&D_800D0510, (s16)(x + i * 0x86 + 0xB), (s16)(y + 9), 0x80, 0x80);
             } else {
                 flag = 0;
-                Gfx_SetScissorRect(&D_800D0510, 0, 0, *(s16 *)screen, *(s16 *)(screen + 2));
+                Gfx_SetScissorRect(&D_800D0510, 0, 0, screen[0], screen[1]);
             }
             {
-                for (j = 0; j < *(s16 *)(base + 0x1A + i * 2); j++) {
-                    elem = *(u32 *)(base + 0x34 + i * 8 + j * 4);
+                for (j = 0; j < base->labelCounts[i]; j++) {
+                    elem = base->labels[i][j];
                     func_8004D19C(xpos, y - clipped + 0x67, elem, 0, 0);
-                    xpos += *(u16 *)elem;
+                    xpos += elem->width;
                 }
             }
         }
         i++;
-    } while (i < *(s16 *)(base + 4));
-    flag != 0 && (Gfx_SetScissorRect(&D_800D0510, 0, 0, *(s16 *)screen, *(s16 *)(screen + 2)), 1);
+    } while (i < base->count);
+    flag != 0 && (Gfx_SetScissorRect(&D_800D0510, 0, 0, screen[0], screen[1]), 1);
 }
 /* mkdraft:func_8260D820 end */
 
 /* mkdraft:func_8260DB98 begin */
-extern u8 D_80094E78[];
-extern Gfx * D_800D0510;
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
 
@@ -3486,16 +3340,14 @@ void func_8260DB98(u8 *arg0, s32 arg1) {
     s16 y;
     s16 *tbl;
     s32 yoff;
-    unk_func_8260DB98 *sub;
-    s16 *p3c;
+    BattlePrepPanelData6 *sub;
 
     tex = 0;
     env = 0;
     prim = 0;
-    sub = (unk_func_8260DB98 *)(arg0 + 0x30);
-    p3c = (s16 *)(arg0 + 0x3C);
-    if (*(s16 *)(arg0 + 0x3C) != -1) {
-        if (*(s16 *)(arg0 + 2) == *p3c) {
+    sub = &((BattlePrepPanel *)arg0)->u.d6;
+    if (sub->unk_0C != -1) {
+        if (*(s16 *)(arg0 + 2) == sub->unk_0C) {
             tex = func_8004C990(0x61, 0);
             env = (Color_RGBA8 *)&D_82615720;
             prim = (Color_RGBA8 *)&D_82615724;
@@ -3516,11 +3368,11 @@ void func_8260DB98(u8 *arg0, s32 arg1) {
         gDPSetPrimColor(D_800D0510++, 0, 0, prim->r, prim->g, prim->b, 255);
     }
     if (tex != 0) {
-        if (sub->unk_04 != 0) {
-            tbl = (s16 *)D_82615734;
+        if (sub->wide != 0) {
+            tbl = D_82615734;
             yoff = 0x1F;
         } else {
-            tbl = (s16 *)D_82615730;
+            tbl = D_82615730;
             yoff = 0x11;
         }
         func_8004D19C(tbl[*(s16 *)(arg0 + 2)] + x, y + yoff, tex, 0, 0);
@@ -3532,8 +3384,6 @@ void func_8260DB98(u8 *arg0, s32 arg1) {
 
 // PORT: func_8004D19C is declared in port_types.h
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 D_80094E78[];
-extern Gfx * D_800D0510;
 void func_8260DD84(u8 *arg0, s32 arg1) {
     u8 *tex;
     s32 i;
@@ -3542,14 +3392,14 @@ void func_8260DD84(u8 *arg0, s32 arg1) {
     s16 y;
     Entry5FE4 *entry;
     s16 x;
-    unk_func_8260DD84 *sub;
+    BattlePrepPanelData6 *sub;
     s32 flag;
 
     tex = (u8 *)func_8004C990(103, 0);
     flag = 0;
     x = *(s16 *)(arg0 + 0x14) + *(s16 *)(arg0 + 0x10);
     y = *(s16 *)(arg0 + 0x16) + *(s16 *)(arg0 + 0x12);
-    sub = (unk_func_8260DD84 *)(arg0 + 0x30);
+    sub = &((BattlePrepPanel *)arg0)->u.d6;
     if (arg1 != 0) {
         gSPDisplayList(D_800D0510++, D_80094E78);
     }
@@ -3561,7 +3411,7 @@ void func_8260DD84(u8 *arg0, s32 arg1) {
     }
     func_82608054((u8 *)&prim, (u8 *)&env, sub->unk_1C);
     for (i = 0; i < 40; i++) {
-        entry = &sub->unk_20[i];
+        entry = &sub->sparkles[i];
         if (entry->unk_00 != 0) {
             gDPPipeSync(D_800D0510++);
             gDPSetEnvColor(D_800D0510++, prim.r, prim.g, prim.b, entry->unk_04);
@@ -3620,7 +3470,7 @@ void func_8260E140(u8 *arg0, s32 arg1) {
 
     x = *(s16 *)(arg0 + 0x14) + *(s16 *)(arg0 + 0x10);
     y = *(s16 *)(arg0 + 0x16) + *(s16 *)(arg0 + 0x12);
-    Ui_DrawAnimatedTextureMarker((s16)(x + 0x3C), (s16)(y + D_8261A4AE * 0x1F + 0xBC));
+    Ui_DrawAnimatedTextureMarker((s16)(x + 0x3C), (s16)(y + D_8261A490.unk_1E * 0x1F + 0xBC));
 }
 
 extern void func_800498C4(void);
@@ -3628,7 +3478,7 @@ extern void func_800499EC(void);
 void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
 void func_800496A4(s32 a0, s32 a1);
 void func_8004989C(s32 arg0);
-extern void func_800495BC(s32, s32, s32 *);
+extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...); // PORT: as defined in src/47580.c
 void func_8260E1B4(void *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     s16 sp26;
     s16 sp24;
@@ -3643,17 +3493,17 @@ void func_8260E1B4(void *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     func_8004989C(0x10);
     if (arg2 != NULL) {
         idx = *(s16 *)((u8 *)arg0 + 2) * 2;
-        func_800495BC(*(s16 *)(D_82615738 + idx) + sp24, *(s16 *)(D_8261573C + idx) + sp26, arg2);
+        func_800495BC(D_82615738[idx / 2] + sp24, D_8261573C[idx / 2] + sp26, arg2);
     }
     func_800496A4(8, 0);
     if (arg3 != NULL) {
         idx2 = *(s16 *)((u8 *)arg0 + 2) * 2;
-        func_800495BC(*(s16 *)(D_82615738 + idx2) + sp24, *(s16 *)(D_82615740 + idx2) + sp26, arg3);
+        func_800495BC(D_82615738[idx2 / 2] + sp24, D_82615740[idx2 / 2] + sp26, arg3);
     }
     func_800499EC();
 }
 
-extern void func_800495BC(s32, s32, s32 *);
+extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...); // PORT: as defined in src/47580.c
 extern void func_800496A4(s32 a0, s32 a1);
 extern void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_8004989C(s32 arg0);
@@ -3664,19 +3514,19 @@ void func_8260E2C4(void *arg0, s32 arg1) {
     s16 pad1;
     s16 sp22;
     s16 sp20;
-    struct Entry { s16 x; s16 y; s16 count; s16 pad; } *base;
+    BattlePrepPanelData5 *base;
 
     sp20 = *(s16 *)((u8 *)arg0 + 0x14) + *(s16 *)((u8 *)arg0 + 0x10);
     sp22 = *(s16 *)((u8 *)arg0 + 0x16) + *(s16 *)((u8 *)arg0 + 0x12);
     if (*(s16 *)((u8 *)arg0 + 0x2A) == *(s16 *)((u8 *)arg0 + 0x24)) {
-        base = (struct Entry *)((u8 *)arg0 + 0x30);
-        if (*(s16 *)((u8 *)arg0 + 0x2E) == *(s16 *)((u8 *)arg0 + 0x26) && base->count > 0) {
+        base = &((BattlePrepPanel *)arg0)->u.d5;
+        if (*(s16 *)((u8 *)arg0 + 0x2E) == *(s16 *)((u8 *)arg0 + 0x26) && base->alpha > 0) {
             func_800498C4();
-            func_8004972C(0xFF, 0xFF, 0xFF, base->count);
+            func_8004972C(0xFF, 0xFF, 0xFF, base->alpha);
             func_800496A4(8, 0);
             func_8004989C(0x14);
-            if (*(s32 **)((u8 *)base + 8) != NULL) {
-                func_800495BC(sp20 + base->x, sp22 + base->y, *(s32 **)((u8 *)base + 8));
+            if ((s32 *)base->text != NULL) {
+                func_800495BC(sp20 + base->x, sp22 + base->y, (s32 *)base->text);
             }
             func_800499EC();
         }
@@ -3754,7 +3604,7 @@ void func_8260E684(void *arg0, s32 arg1) {
     s32 draw_y;
     s32 info_draw_x, info_draw_y;
     s32 label_x, label_y;
-    s32 info_text;
+    void *info_text;
     s32 shadow_y;
     s32 draw_x;
     u8 *info;
@@ -3763,7 +3613,7 @@ void func_8260E684(void *arg0, s32 arg1) {
     config = (s16 *)((u8 *)arg0 + 48);
     info_x = 0;
     info_y = 0;
-    entries = *(u8 **)((u8 *)arg0 + 56);
+    entries = (u8 *)((BattlePrepPanel *)arg0)->u.d9.unk_08; // Entry5FE4[], 12 bytes each
     coords[0] = *(s16 *)((u8 *)arg0 + 20) + *(s16 *)((u8 *)arg0 + 16);
     coords[1] = *(s16 *)((u8 *)arg0 + 22) + *(s16 *)((u8 *)arg0 + 18);
     offset_x = 0;
@@ -3844,7 +3694,7 @@ void func_8260E684(void *arg0, s32 arg1) {
         } while (i < config[2]);
     }
     if (config[3] != 0) {
-        info = *(u8 **)D_8261A5A0;
+        info = D_8261A490.context->state;
         func_8004C594(2,*(s16 *)(info+140));
         info_text=func_8004C8A0(buffer,128,18,19);
         if (info_text != 0) {
@@ -3871,7 +3721,7 @@ void func_8260EA60(void *arg0, s32 arg1) {
     char buffer[128];
     u16 *asset;
 
-    state = *(u8 **)D_8261A5A0;
+    state = D_8261A490.context->state;
     half_width = *(s16 *)((u8 *)arg0 + 0x24) / 2;
     offset = 0;
     asset = (u16 *)func_8004C990(284, 0);
@@ -3892,7 +3742,7 @@ void func_8260EA60(void *arg0, s32 arg1) {
         D_800D0510 = packet + 1;
         gDPSetRenderMode(packet++, 0x0F0A7008, 0);
         func_8004D19C(coords[2] + half_width + offset - width / 2 - asset[0] - 4,
-                      coords[3] + 18, (s32)asset, 0, 0);
+                      coords[3] + 18, asset, 0, 0);
     }
     {
         s32 draw_pad; // FAKE: places the draw coordinates in the retail frame slots.
@@ -3907,20 +3757,20 @@ void func_8260EA60(void *arg0, s32 arg1) {
             // FAKE: keeping the assignments together preserves the retail delay-slot store.
             text_coord = center + offset; shadow_coord = coords[3] + 20;
             func_8004972C(128, 128, 128, 128);
-            func_800495F8(center + offset + 2, shadow_coord + 2, 1, (s32)text);
+            func_800495F8(center + offset + 2, shadow_coord + 2, 1, text);
             func_8004972C(255, 255, 255, 255);
-            func_800495F8(text_coord, shadow_coord, 1, (s32)text);
+            func_800495F8(text_coord, shadow_coord, 1, text);
         }
         shadow_coord = center + 2;
         _bzero(buffer, 128);
         func_826150A4((s8 *)buffer, 128, *(u16 *)(state + 8), *(s16 *)(state + 10),
-                      *(s16 *)(state + 136), *(s16 *)(D_8261A5A0 + 20));
+                      *(s16 *)(state + 136), D_8261A490.context->rowCount);
         arg0 = buffer; // FAKE: reuses a variable for the buffer pointer to preserve the frame size.
         func_8004972C(128, 128, 128, 128);
         text_coord = coords[3] + 48;
-        func_800495F8(shadow_coord, text_coord + 2, 1, (s32)arg0);
+        func_800495F8(shadow_coord, text_coord + 2, 1, arg0);
         func_8004972C(255, 255, 255, 255);
-        func_800495F8(center, text_coord, 1, (s32)arg0);
+        func_800495F8(center, text_coord, 1, arg0);
         func_800499EC();
     }
 }
@@ -3930,8 +3780,8 @@ extern s32 func_8006CF70(s16);
 void func_8006D068(void *, s32, u16, s16, s32, s32);
 
 // Draw the panel anchored at (arg0->0x14 + arg0->0x10, arg0->0x16 + arg0->0x12) from the
-// sub-block at D_8261A5A0 + 0x900: three fixed labels (string ids 0x33/0x34/0x37 of group
-// 0x12), a two-row list (0x35/0x36 via D_8261552C, highlighted row D_8261A4AE), the block's
+// sub-block at D_8261A490.context + 0x900: three fixed labels (string ids 0x33/0x34/0x37 of group
+// 0x12), a two-row list (0x35/0x36 via D_8261552C, highlighted row D_8261A490.unk_1E), the block's
 // two status strings, and the 0x80-byte text built by func_8006D068.
 
 void func_8260ED40(void *arg0, s32 arg1) {
@@ -3952,7 +3802,7 @@ void func_8260ED40(void *arg0, s32 arg1) {
     u8 buf[0x80];
     s32 sp38;
 
-    spD4 = (u8 *)D_8261A5A0 + 0x900;
+    spD4 = D_8261A490.context->unk_900;
     spD0 = *(s16 *)((u8 *)arg0 + 0x14) + *(s16 *)((u8 *)arg0 + 0x10);
     spD2 = *(s16 *)((u8 *)arg0 + 0x16) + *(s16 *)((u8 *)arg0 + 0x12);
     if (*((u8 *)spD4 + 4) != 0) {
@@ -3970,7 +3820,7 @@ void func_8260ED40(void *arg0, s32 arg1) {
                   func_8004C874(0x12, 0x37));
     sp38 = spD0 + 0x66;
     for (arg1 = 0; arg1 != 2; arg1++) {
-        if (arg1 == D_8261A4AE) {
+        if (arg1 == D_8261A490.unk_1E) {
             func_8004972C(0xFF, 0xFF, 0, 0xFF);
         } else {
             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
@@ -3986,12 +3836,12 @@ void func_8260ED40(void *arg0, s32 arg1) {
     bufp = buf;
     func_8006D068(bufp, 0x80, *(u16 *)((u8 *)spD4 + 0), *(s16 *)((u8 *)spD4 + 2),
                   *(u8 *)((u8 *)spD4 + 5), *(u8 *)((u8 *)spD4 + 7));
-    func_800495F8(spD0 + 0x5C, spD2 + 0x56, 0, (s32)bufp);
+    func_800495F8(spD0 + 0x5C, spD2 + 0x56, 0, (const char *)bufp);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     if (!(*(u16 *)((u8 *)spD4 + 0) & 0xFF00)) {
         func_8004C594(1, *(u8 *)((u8 *)spD4 + 6));
         func_8004C8A0(bufp, 0x80, 0x12, 0x32);
-        func_800495F8(spD0 + 0x139, spD2 + 0x6C, 2, (s32)bufp);
+        func_800495F8(spD0 + 0x139, spD2 + 0x6C, 2, (const char *)bufp);
     }
     func_800499EC();
 }
@@ -4037,7 +3887,7 @@ void func_8260F108(unk_func_8260F108 *state) {
     s32 column;
     s32 row;
     u32 phase;
-    u8 *entry;
+    BattlePrepPanel *entry;
     if (state->state != 0) {
         switch (state->state) {
         case 0: break;
@@ -4057,12 +3907,12 @@ void func_8260F108(unk_func_8260F108 *state) {
             if (state->timer >= D_826153C8) {
                 row = state->selection / 4;
                 column = state->selection % 4;
-                entry = func_82604C40(7, row, D_8261A5A4, 20);
+                entry = func_82604C40(7, row, D_8261A490.panels, 20);
                 state->state = 3;
                 state->timer = 0;
                 state->origin = state->position;
-                state->target.unk_00 = *(s16 *)(entry + 20) + *(s16 *)(entry + 16) + column * 135 + 27;
-                state->target.unk_02 = *(s16 *)(entry + 22) + *(s16 *)(entry + 18) + 28;
+                state->target.unk_00 = entry->h.pos.unk_00 + entry->h.offset.unk_00 + column * 135 + 27;
+                state->target.unk_02 = entry->h.pos.unk_02 + entry->h.offset.unk_02 + 28;
             }
             break;
         case 3:
@@ -4115,31 +3965,30 @@ void func_8260F108(unk_func_8260F108 *state) {
     }
 }
 extern u8* func_8004E0F0(u8* destination, s32 id, s32 index);// PORT: as defined in game/src/4CC20.c
-s32 func_8260F49C(s32 arg0, s32 arg1) {
+// Loads row arg1's trainer image; in this mode the context's 0x58 pairs hold
+// (image id, index) per row.
+u8 *func_8260F49C(BattlePrepContext *arg0, s32 arg1) {
     s32 value;
-    s32 result;
-    void *record;
+    u8 *result;
 
-    record = (void *)((u8 *)(u32)arg0 + (arg1 * 4));
-    value = *(s16 *)((u8 *)record + 0x58);
-    result = 0;
+    value = arg0->textSizes[arg1].width;
+    result = NULL;
     if (value != -1) {
-        result = func_8004E0F0(0, value, *(s16 *)((u8 *)record + 0x5A));
+        result = func_8004E0F0(NULL, value, arg0->textSizes[arg1].height);
     }
     return result;
 }
 
-void func_8260F4E4(void *arg0) {
+// Icon-slot callback (func_80043BD4): draws the backdrop texture over the slot's image.
+void func_8260F4E4(PokeIconSlot44300 *arg0) {
     s32 width;
     s32 height;
     u8 *tex;
-    u16 *size;
     f32 step;
     f32 scale;
 
-    size = *(u16 **)((u8 *)arg0 + 0x18);
-    width = size[2];
-    height = size[3];
+    width = arg0->image->width;
+    height = arg0->image->height;
     tex = (u8 *)func_8004C990(104, 0);
     if (tex != NULL) {
         scale = (f32)height / (f32)(u32)*(u16 *)tex;
@@ -4157,7 +4006,7 @@ void func_8260F4E4(void *arg0) {
 extern s32 func_8006456C(s32);
 extern s32 Pokemon_GetDisplaySpecies(void *);
 extern s32 func_8003F970(s32, u16);
-s32 func_8260F6C8(void *arg0, void **arg1, s32 arg2) {
+s32 func_8260F6C8(void *arg0, u8 **arg1, s32 arg2) {
     struct ResultSlot {
         s32 value;
         s32 pad;
@@ -4169,7 +4018,7 @@ s32 func_8260F6C8(void *arg0, void **arg1, s32 arg2) {
     s32 temp_s7;
     s32 temp_v0;
     s32 i;
-    void **ptr;
+    u8 **ptr;
     void *entry;
 
     result.value = -1;
@@ -4210,21 +4059,15 @@ s32 func_8260F7C4(s32 arg0, s32 arg1) {
     return var_v1;
 }
 
-#define sState8261A490 (*(State8261A490 *)&D_8261A490)
 
-extern u8 D_8261A5A4[];
-extern s16 D_8261DA4C;
-extern s32 func_8260F49C(s32, s32);
-extern s32 func_8260F6C8(void *, void **, s32);
+extern s32 func_8260F6C8(void *arg0, u8 **arg1, s32 arg2); // PORT: as defined in src/fragments/battle_prep/fragment20_12C460.c
 extern s32 func_8260F7C4(s32, s32);
 extern void func_8260F084(void *, s32);
-extern s16 *func_82604C08(s16 *, s32);
-extern void func_826065B0(void *, void *, s32, s32);
 
-s32 func_8260F7FC(s32 arg0) {
+s32 func_8260F7FC(BattlePrepContext *arg0) {
     u8 *unused;
     s32 ok;
-    State8261A490 *st;
+    BattlePrepUi *st;
     u8 *B;
     s32 flags;
     s32 i;
@@ -4233,11 +4076,11 @@ s32 func_8260F7FC(s32 arg0) {
     s32 v;
     s32 s2;
     s32 pos;
-    s16 *e;
+    BattlePrepPanel *e;
     u8 *p;
 
-    st = &sState8261A490;
-    B = *(u8 **)arg0;
+    st = &D_8261A490;
+    B = arg0->state;
     ok = 1;
     flags = 0;
     if (func_8004C8C0(0x51)) {
@@ -4275,167 +4118,154 @@ s32 func_8260F7FC(s32 arg0) {
         s8 a1 = *(s8 *)(B + i + 0x74);
         s8 a2 = *(s8 *)(B + i + 0x78);
         if (a1 == -1) {
-            u8 *rec = (u8 *)arg0 + i * 0x428;
+            RecordSelectionPartyDescriptor *rec = &arg0->descs[i];
 
-            rec += 0xB0;
-            if (*(s16 *)rec >= 2) {
-                if ((sState8261A490.unk_C8[i] = func_8004E0F0(0, 0x41, 0)) == 0) {
+            if (rec->count >= 2) {
+                if ((st->trainerImages[i] = func_8004E0F0(0, 0x41, 0)) == 0) {
                     ok = 0;
                 }
             } else {
-                if ((sState8261A490.unk_C8[i] = func_8004E0F0(0, 0x40, *(u8 *)(rec + 6) != 0 ? 0 : 1)) == 0) {
+                if ((st->trainerImages[i] = func_8004E0F0(0, 0x40, rec->unk_06[0] != 0 ? 0 : 1)) == 0) {
                     ok = 0;
                 }
             }
         } else {
-            if ((sState8261A490.unk_C8[i] = func_8004E0F0(0, a1, a2)) == 0) {
+            if ((st->trainerImages[i] = func_8004E0F0(0, a1, a2)) == 0) {
                 ok = 0;
             }
         }
     }
-    for (i = 0; i < *(s16 *)(st->unk_110 + 0x14); i++) {
+    for (i = 0; i < st->context->rowCount; i++) {
         if (ok != 0) {
-            sState8261A490.unk_D0[i] = func_8260F49C(arg0, i);
+            st->rowImages[i] = func_8260F49C(arg0, i);
         }
     }
-    for (i = 0; i < *(s16 *)(*(u8 **)(st->unk_110 + 4) + 2); i++) {
-        sState8261A490.unk_38[i] = i;
+    for (i = 0; i < st->context->iconList->count; i++) {
+        st->iconSlots[i] = i;
         p = ((u8 (*)[6][0x58])(B + 0x90))[i / 6][i % 6];
-        sState8261A490.unk_68[i] = p;
+        st->iconMons[i] = p;
         if (*p != 0) {
-            v = func_8260F6C8(p, D_8261A4F8, i - 1);
+            v = func_8260F6C8(p, D_8261A490.iconMons, i - 1);
             if (v != -1) {
-                sState8261A490.unk_38[i] = v;
+                st->iconSlots[i] = v;
             } else {
-                func_80043A30(*(void **)(D_8261A5A0 + 4), (void *)i, (s32)p);
-                func_8004418C(*(void **)(D_8261A5A0 + 4), i, *(s32 *)((u8 *)arg0 + 8), *p);
-                func_80043BD4(*(void **)(D_8261A5A0 + 4), i, (s32)func_8260F4E4);
+                func_80043A30(D_8261A490.context->iconList, i, p);
+                func_8004418C(D_8261A490.context->iconList, i, arg0->unk_08, *p);
+                func_80043BD4(D_8261A490.context->iconList, i, func_8260F4E4);
             }
         }
     }
     n = 0;
     if (ok != 0) {
-        st->unk_02 = 0;
-        st->unk_04 |= 1;
-        func_8260F084(&D_8261DA4C, *(s16 *)(B + 0x88));
-        st->unk_12 = func_8260F7C4(*(s8 *)(B + 1), *(s16 *)(D_8261A5A0 + 0x14));
+        st->phase = 0;
+        st->flags |= 1;
+        func_8260F084(&D_8261A490.unk_35BC, *(s16 *)(B + 0x88));
+        st->rowCount = func_8260F7C4(*(s8 *)(B + 1), D_8261A490.context->rowCount);
         switch (*(u16 *)(B + 8) & 0xFF00) {
         default:
-            st->unk_04 |= 0x80;
+            st->flags |= 0x80;
             s2 = 1;
             break;
         case 0x300:
-            st->unk_04 &= 0xFF7F;
+            st->flags &= 0xFF7F;
             s2 = 1;
             break;
         case 0x400:
-            st->unk_04 &= 0xFF7F;
+            st->flags &= 0xFF7F;
             s2 = 0;
             break;
         case 0x600:
-            st->unk_04 |= 0x80;
+            st->flags |= 0x80;
             s2 = 0;
             break;
         case 0x500:
-            st->unk_04 |= 0x80;
+            st->flags |= 0x80;
             s2 = 0;
             break;
         case 0x200:
-            st->unk_04 |= 0x80;
+            st->flags |= 0x80;
             s2 = 1;
             break;
         }
-        st->unk_14 = 0;
-        if (st->unk_12 > 0) {
-            st->layout[st->unk_14].type = 1;
-            st->layout[st->unk_14].index = 0;
-            st->unk_14++;
+        st->layoutCount = 0;
+        if (st->rowCount > 0) {
+            st->layout[st->layoutCount].type = 1;
+            st->layout[st->layoutCount].index = 0;
+            st->layoutCount++;
             n = 1;
         }
-        st->layout[st->unk_14].type = 2;
-        st->layout[st->unk_14].index = 0;
-        st->unk_14++;
+        st->layout[st->layoutCount].type = 2;
+        st->layout[st->layoutCount].index = 0;
+        st->layoutCount++;
         if (s2 != 0) {
-            st->layout[st->unk_14].type = 3;
-            st->layout[st->unk_14].index = 0;
-            st->unk_14++;
+            st->layout[st->layoutCount].type = 3;
+            st->layout[st->layoutCount].index = 0;
+            st->layoutCount++;
         }
-        if (n < st->unk_12) {
-            st->layout[st->unk_14].type = 1;
-            st->layout[st->unk_14].index = n;
-            st->unk_14++;
+        if (n < st->rowCount) {
+            st->layout[st->layoutCount].type = 1;
+            st->layout[st->layoutCount].index = n;
+            st->layoutCount++;
         }
         {
-            extern s16 D_82615504[];
             s32 total = D_82615504[1] * 2 + D_82615504[2] + D_82615504[3];
             pos = 0;
-            for (i = 0; i < st->unk_14; i++) {
+            for (i = 0; i < st->layoutCount; i++) {
                 st->layout[i].offset = pos;
                 pos += D_82615504[st->layout[i].type];
             }
             st->unk_16 = (total - pos) / 2;
         }
-        for (i = 0; i < st->unk_12; i++) {
-            e = func_82604C08((s16 *)D_8261A5A4, 0x14);
+        for (i = 0; i < st->rowCount; i++) {
+            e = func_82604C08(D_8261A490.panels, 0x14);
             if (e != NULL) {
                 func_826065B0(st, e, 1, i);
             }
         }
-        e = func_82604C08((s16 *)D_8261A5A4, 0x14);
+        e = func_82604C08(D_8261A490.panels, 0x14);
         if (e != NULL) {
             func_826065B0(st, e, 2, 0);
         }
         if (s2 != 0) {
-            e = func_82604C08((s16 *)D_8261A5A4, 0x14);
+            e = func_82604C08(D_8261A490.panels, 0x14);
             if (e != NULL) {
                 func_826065B0(st, e, 3, 0);
             }
         }
         for (i = 0; i < 2; i++) {
-            e = func_82604C08((s16 *)D_8261A5A4, 0x14);
+            e = func_82604C08(D_8261A490.panels, 0x14);
             if (e != NULL) {
                 func_826065B0(st, e, 4, i);
             }
         }
-        if (*(s32 *)((u8 *)arg0 + 0xC) != 0) {
-            e = func_82604C08((s16 *)D_8261A5A4, 0x14);
+        if (arg0->table != NULL) {
+            e = func_82604C08(D_8261A490.panels, 0x14);
             if (e != NULL) {
                 func_826065B0(st, e, 5, 0);
             }
         }
     }
-    return (st->unk_04 & 1) != 0;
+    return (st->flags & 1) != 0;
 }
 
-void func_8260FFE8(void *arg0, u32 arg1)
+void func_8260FFE8(BattlePrepUi *arg0, u32 arg1)
 {
-  u8 *state;
   s32 count;
   u8 *table;
   u8 *p;
-  s32 used[12];
+  s32 used[24]; // PORT: retail has 12; a wide (2-trainer) layout indexes up to 23
   s32 i;
   s32 slot;
   u8 b;
   u8 c;
   u8 d;
-  count = *((s16 *) ((*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x110))) + 4))) + 2));
-  state = *((u8 **) (((u8 *) arg0) + 0x110));
-  table = *((u8 **) state);
-  i = 0;
-  if (i < count)
+  count = arg0->context->iconList->count;
+  table = arg0->context->state;
+  for (i = 0; i < count; i++)
   {
-    do
-    {
-      used[i] = 0;
-      i++;
-    }
-    while (i < count);
+    used[i] = 0;
   }
   slot = 0;
-  // FAKE: reads uninitialized b; without it the score is 55 (keeps b in v1 across the prologue)
-  if (b) {
-  }
   p = table;
   for (i = 0; i < 12; i++, p++)
   {
@@ -4444,49 +4274,41 @@ void func_8260FFE8(void *arg0, u32 arg1)
     {
       c = ((b >> 4) & 0xF);
       d = (b & 0xF);
-      ((u16 *) (((u8 *) arg0) + 0x20))[slot] = (c * arg1) + d;
+      arg0->unk_20[slot] = (c * arg1) + d;
       used[(c * arg1) + d] = 1;
       slot++;
     }
     else
     {
-      i = 0;
       break;
     }
   }
 
-  i = 0;
-  ((u16 *) (((u8 *) arg0) + 0x1C))[0] = slot;
-  for (; i < count; i++)
+  arg0->unk_1C = slot;
+  for (i = 0; i < count; i++)
   {
     if (used[i] == 0)
     {
-      ((u16 *) (((u8 *) arg0) + 0x20))[slot++] = i;
+      arg0->unk_20[slot++] = i;
     }
   }
 }
 
-s32 func_826101B4(s32 arg0) {
+s32 func_826101B4(BattlePrepContext *arg0) {
     s32 ok;
     s32 flags;
-    State8261A490 *st;
+    BattlePrepUi *st;
     u8 *B;
     s32 i;
     s32 v;
-    volatile s32 m;
-    Sub826 *rec;
-    Sub826 *sub;
-    Rec826 *r3;
+    s32 m;
+    BattlePrepPanel *e;
     u8 *p;
-    s16 *e;
     u16 *fp;
-    s32 pad1; // FAKE
-    s32 pad2; // FAKE
-    s32 cb;
 
     ok = 1;
-    st = &sState8261A490;
-    B = *(u8 **)arg0;
+    st = &D_8261A490;
+    B = arg0->state;
     flags = 0;
     if (func_8004C8C0(0x51)) {
         flags = 1;
@@ -4546,57 +4368,53 @@ s32 func_826101B4(s32 arg0) {
         flags |= 0x40000;
     }
 
-    rec = ((Root826 *)arg0)->unkB0[i].unk0; // FAKE: dead store, orders uopt's spill slots
     for (i = 0; i != 2; i++) {
         s8 a1 = *(s8 *)(B + i + 0x74);
         s8 a2 = *(s8 *)(B + i + 0x78);
 
         if (a1 == -1) {
-            rec = ((Root826 *)arg0)->unkB0[i].unk0;
-            if (rec) {} // FAKE
-            if (rec->unk0 >= 2) {
-                if ((sState8261A490.unk_C8[i] = func_8004E0F0(0, 0x41, 0)) == 0) {
+            RecordSelectionPartyDescriptor *rec = &arg0->descs[i];
+
+            if (rec->count >= 2) {
+                if ((st->trainerImages[i] = func_8004E0F0(0, 0x41, 0)) == 0) {
                     ok = 0;
                 }
             } else {
-                a2 = rec->unk6 ? 0 : 1;
-                if ((sState8261A490.unk_C8[i] = func_8004E0F0(0, 0x40, a2)) == 0) {
+                a2 = rec->unk_06[0] ? 0 : 1;
+                if ((st->trainerImages[i] = func_8004E0F0(0, 0x40, a2)) == 0) {
                     ok = 0;
                 }
             }
         } else {
-            if ((sState8261A490.unk_C8[i] = func_8004E0F0(0, a1, a2)) == 0) {
+            if ((st->trainerImages[i] = func_8004E0F0(0, a1, a2)) == 0) {
                 ok = 0;
             }
         }
     }
-    for (i = 0; i < *(s16 *)(st->unk_110 + 0x14); i++) {
+    for (i = 0; i < st->context->rowCount; i++) {
         if (ok) {
-            sState8261A490.unk_D0[i] = func_8260F49C(arg0, i);
+            st->rowImages[i] = func_8260F49C(arg0, i);
         }
     }
-    m = (*(s16 *)(arg0 + 0x12) == 0) ? 3 : 6;
-    for (i = 0; i < *(s16 *)(*(u8 **)(st->unk_110 + 4) + 2); i++) {
-        r3 = &((Root826 *)D_8261A5A0)->unkB0[i / m];
-        sub = &r3->unk0[i % m];
-        p = &sub->unk8;
-        cb = (s32)func_8260F4E4;
-        sState8261A490.unk_38[i] = i;
-        sState8261A490.unk_68[i] = p;
-        if (sub->unk8 != 0) {
-            v = func_8260F6C8(p, D_8261A4F8, i - 1);
+    m = (arg0->wideLayout == 0) ? 3 : 6;
+    for (i = 0; i < st->context->iconList->count; i++) {
+        p = (u8 *)&D_8261A490.context->descs[i / m].entries[i % m];
+        st->iconSlots[i] = i;
+        st->iconMons[i] = p;
+        if (*p != 0) {
+            v = func_8260F6C8(p, D_8261A490.iconMons, i - 1);
             if (v != -1) {
-                sState8261A490.unk_38[i] = v;
+                st->iconSlots[i] = v;
             } else {
-                func_80043A30(*(void **)(D_8261A5A0 + 4), (void *)i, (s32)p);
-                func_8004418C(*(void **)(D_8261A5A0 + 4), i, *(s32 *)(arg0 + 8), *p);
-                func_80043BD4(*(void **)(D_8261A5A0 + 4), i, cb);
+                func_80043A30(D_8261A490.context->iconList, i, p);
+                func_8004418C(D_8261A490.context->iconList, i, arg0->unk_08, *p);
+                func_80043BD4(D_8261A490.context->iconList, i, func_8260F4E4);
             }
         }
     }
-    fp = &sState8261A490.unk_04;
+    fp = &st->flags;
     if (ok) {
-        sState8261A490.unk_02 = 0;
+        st->phase = 0;
         *fp |= 1;
         switch (*(u16 *)(B + 8) & 0xFF00) {
         case 0x000:
@@ -4605,7 +4423,7 @@ s32 func_826101B4(s32 arg0) {
             } else {
                 *fp &= 0xFFFB;
             }
-            if (*(s16 *)(arg0 + 0x10) != 0) {
+            if (arg0->unk_10 != 0) {
                 *fp |= 2;
             } else {
                 *fp &= 0xFFFD;
@@ -4630,7 +4448,7 @@ s32 func_826101B4(s32 arg0) {
             *fp |= 0x20;
             *fp &= 0xFFBF;
             *fp &= ~0x100;
-            if (*(s8 *)(arg0 + 0x4DA) != -1) {
+            if (arg0->descs[1].owners[0] != -1) {
                 *fp |= 0x800;
             }
             break;
@@ -4663,7 +4481,7 @@ s32 func_826101B4(s32 arg0) {
         case 0x200:
             *fp |= 0x10;
             *fp |= 8;
-            if (*(s8 *)(arg0 + 0x4DA) != -1) {
+            if (arg0->descs[1].owners[0] != -1) {
                 *fp |= 0x800;
             }
             break;
@@ -4686,68 +4504,68 @@ s32 func_826101B4(s32 arg0) {
             *fp &= 0xFEFF;
             break;
         }
-        func_8260F084(&D_8261DA4C, *(s16 *)(B + 0x88));
+        func_8260F084(&D_8261A490.unk_35BC, *(s16 *)(B + 0x88));
         if (*fp & 0x100) {
-            D_8261A4A2 = func_8260F7C4(*(s8 *)(B + 1), *(s16 *)(D_8261A5A0 + 0x14));
+            D_8261A490.rowCount = func_8260F7C4(*(s8 *)(B + 1), D_8261A490.context->rowCount);
         } else {
-            D_8261A4A2 = 0;
+            D_8261A490.rowCount = 0;
         }
-        st->unk_14 = 0;
+        st->layoutCount = 0;
         st->unk_16 = 0;
         st->unk_1A = 0;
         st->unk_1C = 0;
         func_8260FFE8(&D_8261A490, m);
-        for (i = 0; i < st->unk_12; i++) {
-            e = func_82604C08((s16 *)D_8261A5A4, 0x14);
+        for (i = 0; i < st->rowCount; i++) {
+            e = func_82604C08(D_8261A490.panels, 0x14);
             if (e != NULL) {
                 func_826065B0(&D_8261A490, e, 1, i);
             }
         }
         if (*fp & 0x200) {
-            e = func_82604C08((s16 *)D_8261A5A4, 0x14);
+            e = func_82604C08(D_8261A490.panels, 0x14);
             if (e != NULL) {
                 func_826065B0(&D_8261A490, e, 2, 0);
             }
-            e = func_82604C08((s16 *)D_8261A5A4, 0x14);
+            e = func_82604C08(D_8261A490.panels, 0x14);
             if (e != NULL) {
                 func_826065B0(&D_8261A490, e, 3, 0);
             }
         }
         for (i = 0; i < 2; i++) {
-            e = func_82604C08((s16 *)D_8261A5A4, 0x14);
+            e = func_82604C08(D_8261A490.panels, 0x14);
             if (e != NULL) {
                 func_826065B0(&D_8261A490, e, 6, i);
             }
         }
-        if (*(s32 *)(arg0 + 0xC) != 0) {
-            e = func_82604C08((s16 *)D_8261A5A4, 0x14);
+        if (arg0->table != NULL) {
+            e = func_82604C08(D_8261A490.panels, 0x14);
             if (e != NULL) {
                 func_826065B0(&D_8261A490, e, 5, 0);
             }
         }
         for (i = 0; i < 2; i++) {
-            e = func_82604C08((s16 *)D_8261A5A4, 0x14);
+            e = func_82604C08(D_8261A490.panels, 0x14);
             if (e != NULL) {
                 func_826065B0(&D_8261A490, e, 7, i);
             }
         }
-        e = func_82604C08((s16 *)D_8261A5A4, 0x14);
+        e = func_82604C08(D_8261A490.panels, 0x14);
         if (e != NULL) {
             func_826065B0(&D_8261A490, e, 8, 0);
         }
         if (*fp & 0x10) {
-            e = func_82604C08((s16 *)D_8261A5A4, 0x14);
+            e = func_82604C08(D_8261A490.panels, 0x14);
             if (e != NULL) {
                 func_826065B0(&D_8261A490, e, 9, 0);
             }
         }
         if (*fp & 0x40) {
-            e = func_82604C08((s16 *)D_8261A5A4, 0x14);
+            e = func_82604C08(D_8261A490.panels, 0x14);
             if (e != NULL) {
                 func_826065B0(&D_8261A490, e, 10, 0);
             }
         }
-        e = func_82604C08((s16 *)D_8261A5A4, 0x14);
+        e = func_82604C08(D_8261A490.panels, 0x14);
         if (e != NULL) {
             func_826065B0(&D_8261A490, e, 11, 0);
         }
@@ -4756,17 +4574,15 @@ s32 func_826101B4(s32 arg0) {
 }
 
 
-extern s32 func_826101B4(s32);
-extern s16 D_8261A490[];
-s32 func_82610C84(s32 arg0, s32 arg1) {
+s32 func_82610C84(BattlePrepContext *arg0, s32 arg1) {
     s32 result;
     s32 mode;
 
     result = 1;
-    _bzero((void *)&D_8261A490, 0x35DC);
-    D_8261A5A0 = arg0;
-    mode = *(s16 *)((u8 *)&arg1 + 2);
-    D_8261A490[0] = mode;
+    _bzero((void *)&D_8261A490, sizeof(D_8261A490));
+    D_8261A490.context = arg0;
+    mode = (s16)arg1;
+    D_8261A490.mode = mode;
     switch (mode) {
     case 0:
         result = func_8260F7FC(arg0);
@@ -4778,14 +4594,12 @@ s32 func_82610C84(s32 arg0, s32 arg1) {
     return result;
 }
 
-extern s16 D_8261A490[];
 s32 func_82610D14(void) {
-    u8 *base = (u8 *)&D_8261A490;
     s32 result = 1;
     s32 i;
 
-    for (i = 0; i < *(s16 *)(base + 0x18); i++) {
-        if (((s16 **)(base + 0x34F4))[i][3] != 0) {
+    for (i = 0; i < D_8261A490.activeCount; i++) {
+        if (D_8261A490.activePanels[i]->h.animState != 0) {
             result = 0;
             break;
         }
@@ -4794,26 +4608,19 @@ s32 func_82610D14(void) {
 }
 
 /* Retail takes one argument; func_82610EE8 passes a second one that is ignored. */
-#ifdef CC_CHECK
-s32 func_82610D6C(s16 *arg0, s32 arg1) {
-#else
-s32 func_82610D6C(arg0)
-s16 *arg0;
-{
-#endif
+// Nonzero once every type 1 card row has faded its cards in.
+s32 func_82610D6C(BattlePrepUi *arg0) {
     s32 result;
     s32 i;
     s32 j;
-    u8 *entry;
-    s16 *sub;
+    BattlePrepPanel *entry;
 
     result = 1;
-    for (i = 0; i < arg0[9]; i++) {
-        entry = func_82604C40(1, i, (u8 *)arg0 + 0x114, 0x14);
+    for (i = 0; i < arg0->rowCount; i++) {
+        entry = func_82604C40(1, i, arg0->panels, 0x14);
         if (entry != NULL) {
-            sub = (s16 *)(entry + 0x30);
-            for (j = 0; j < sub[3]; j++) {
-                if (sub[j + 5] > 0) {
+            for (j = 0; j < entry->u.d1.limit; j++) {
+                if (entry->u.d1.alpha[j] > 0) {
                     result = 0;
                 }
             }
@@ -4821,54 +4628,28 @@ s16 *arg0;
                 break;
             }
         }
-        if (1) {} // karodo
     }
     return result;
 }
 
-void *func_82604C40(s32 arg0, s32 arg1, void *arg2, s32 arg3);
-s32 func_82610E34(s32 arg0)
+// Nonzero once both type 6 team panels have faded their icons in.
+s32 func_82610E34(BattlePrepUi *arg0)
 {
-  s16 new_var2;
-  s32 new_var;
   s32 found;
   s32 i;
   s32 j;
-  u8 *entry;
-  u8 *sub;
-  u8 *walker;
+  BattlePrepPanel *entry;
+
   found = 1;
-  i = 0;
-  // FAKE: 0xFF & 2 is the constant 2.
-  while (i != (0xFF & 2))
+  for (i = 0; i < 2; i++)
   {
-    entry = func_82604C40(6, i, ((u8 *) arg0) + 0x114, 0x14);
-    i += 1;
-    sub = entry + 0x30;
-    // FAKE: new_var is a second name for 0; j starts from it below.
-    new_var = 0;
-    // FAKE: - (-0x36) is + 0x36.
-    if ((*((s16 *) (((u8 *) entry) - (-0x36)))) > 0)
+    entry = func_82604C40(6, i, arg0->panels, 0x14);
+    for (j = 0; j < entry->u.d6.count; j++)
     {
-      j = new_var;
-      new_var2 = *((s16 *) (sub + 6));
-      walker = sub;
-      do
+      if (entry->u.d6.alpha[j] > 0)
       {
-        j += 2;
-        if ((*((s16 *) (walker + 0x208))) > 0)
-        {
-          found = 0;
-        }
-        // FAKE: arithmetic nop; new_var stays 0.
-        new_var++;
-        new_var--;
-        walker += 2;
+        found = 0;
       }
-      while (j < (new_var2 * 2));
-      // FAKE: arithmetic nop; sub is not read again.
-      sub++;
-      sub--;
     }
     if (found == 0)
     {
@@ -4879,31 +4660,26 @@ s32 func_82610E34(s32 arg0)
   return found;
 }
 extern s32 func_80001FF0(void);
-#ifdef CC_CHECK
-extern s32 func_82610D6C(s16 *, s32);
-#else
-extern s32 func_82610D6C();
-#endif
-// arg0[0] selects the check, arg0[3] counts frames, and arg0[1] receives the
+// arg0->mode selects the check, timer counts frames, and phase receives the
 // next state (2 or 7) when the check passes.
-void func_82610EE8(s16 *arg0) {
+void func_82610EE8(BattlePrepUi *arg0) {
     s32 frames;
 
     // Rounds func_80001FF0() * 0.75 to the nearest integer; the sign test
     // calls func_80001FF0 a second time.
     frames = (func_80001FF0() * 0.5f * 1.5f) + ((func_80001FF0() * 0.5f * 1.5f > 0.0f) ? 0.5f : -0.5f);
-    switch (arg0[0]) {
+    switch (arg0->mode) {
         case 0:
-            arg0[3]++;
-            if (func_82610D6C(arg0 /* PORT: extra argument dropped: frames */) && (arg0[3] >= frames)) {
-                arg0[1] = 2;
-                arg0[3] = 0;
+            arg0->timer++;
+            if (func_82610D6C(arg0) && (arg0->timer >= frames)) {
+                arg0->phase = 2;
+                arg0->timer = 0;
             }
             break;
         case 1:
-            if (func_82610E34((s32)arg0)) {
-                arg0[1] = 7;
-                arg0[3] = 0;
+            if (func_82610E34(arg0)) {
+                arg0->phase = 7;
+                arg0->timer = 0;
             }
             break;
     }
@@ -4911,164 +4687,123 @@ void func_82610EE8(s16 *arg0) {
 
 extern s32 D_82615768;
 extern void func_826078B4(void *);
-void func_82610FF8(s16 *arg0) {
+void func_82610FF8(BattlePrepUi *arg0) {
     s32 i;
-    u8 *entry;
+    BattlePrepPanel *entry;
 
     i = 0;
-    arg0[3]++;
-    if (D_82615768 < arg0[3]) {
-        if (arg0[9] > 0) {
-            arg0[1] = 3;
+    arg0->timer++;
+    if (D_82615768 < arg0->timer) {
+        if (arg0->rowCount > 0) {
+            arg0->phase = 3;
         } else {
-            arg0[1] = 5;
+            arg0->phase = 5;
         }
-        arg0[3] = 0;
-        arg0[4] = 0;
-        arg0[12] = 0;
-        for (i = 0; i < arg0[9]; i++) {
-            entry = func_82604C40(1, i, (u8 *)arg0 + 0x114, 0x14);
-            if (*(s16 *)(entry + 0x32) == -1) {
-                ((void **)((u8 *)arg0 + 0x34F4))[arg0[12]] = entry;
-                arg0[12]++;
+        arg0->timer = 0;
+        arg0->unk_08 = 0;
+        arg0->activeCount = 0;
+        for (i = 0; i < arg0->rowCount; i++) {
+            entry = func_82604C40(1, i, arg0->panels, 0x14);
+            if (entry->u.d1.sel == -1) {
+                arg0->activePanels[arg0->activeCount] = entry;
+                arg0->activeCount++;
             }
         }
-        ((void **)((u8 *)arg0 + 0x34F4))[arg0[12]] = func_82604C40(2, 0, (u8 *)arg0 + 0x114, 0x14);
-        arg0[12]++;
-        entry = func_82604C40(3, 0, (u8 *)arg0 + 0x114, 0x14);
+        arg0->activePanels[arg0->activeCount] = func_82604C40(2, 0, arg0->panels, 0x14);
+        arg0->activeCount++;
+        entry = func_82604C40(3, 0, arg0->panels, 0x14);
         if (entry != NULL) {
-            ((void **)((u8 *)arg0 + 0x34F4))[arg0[12]] = entry;
-            arg0[12]++;
+            arg0->activePanels[arg0->activeCount] = entry;
+            arg0->activeCount++;
         }
-        for (i = 0; i < arg0[12]; i++) {
-            func_826078B4(((void **)((u8 *)arg0 + 0x34F4))[i]);
+        for (i = 0; i < arg0->activeCount; i++) {
+            func_826078B4(arg0->activePanels[i]);
         }
         func_800226C0(105);
     }
 }
 
 extern void func_82607734(void *, s32);
-void func_82611184(u8 *arg0)
+// Waits for the active panels to settle, then slides in the first card row that
+// has a pick (d1.sel != -1) and the speech line beside it.
+void func_82611184(BattlePrepUi *arg0)
 {
-  s32 pad[2];
-  u8 *sp34;
-  s16 temp_v1;
-  s32 var_a1;
-  s32 var_s0;
-  s32 var_s2;
-  u8 *temp_s3;
-  u8 *temp_v0;
-  u8 *var_v0;
-  temp_v1 = *((s16 *) (arg0 + 0x18));
-  var_a1 = 1;
-  var_s0 = 0;
-  if ((temp_v1 - 1) >= 0)
-  {
-    var_v0 = arg0;
-    loop_2:
-    var_s0 += 1;
+  BattlePrepPanel *speech;
+  BattlePrepPanel *row;
+  s32 settled;
+  s32 i;
 
-    if ((*((s16 *) ((*((u8 **) (var_v0 + 0x34F4))) + 6))) != 0)
+  settled = 1;
+  for (i = 0; i < arg0->activeCount; i++)
+  {
+    if (arg0->activePanels[i]->h.animState != 0)
     {
-      var_a1 = 0;
-    }
-    else
-    {
-      var_v0 += 4;
-      if (var_s0 < temp_v1)
-      {
-        goto loop_2;
-      }
+      settled = 0;
+      break;
     }
   }
-  if (var_a1 != (0 ^ 0))
+  if (settled)
   {
-    temp_s3 = arg0 + 0x114;
-    sp34 = func_82604C40(5, 0, temp_s3, 0x14);
-    var_s0 = 0;
-    *((s16 *) (arg0 + 2)) = 4;
-    *((s16 *) (arg0 + 6)) = 0;
-    if ((*((s16 *) (arg0 + 0x12))) > 0)
+    speech = func_82604C40(5, 0, arg0->panels, 0x14);
+    arg0->phase = 4;
+    arg0->timer = 0;
+    for (i = 0; i < arg0->rowCount; i++)
     {
-      var_s2 = -1;
-      do
+      row = func_82604C40(1, i, arg0->panels, 0x14);
+      if (row->u.d1.sel != -1)
       {
-        temp_v0 = func_82604C40(1, var_s0, temp_s3, 0x14);
-        if ((*((s16 *) (temp_v0 + 0x32))) != var_s2)
-        {
-          *((u8 **) ((arg0 + 0x34F4) + ((*((s16 *) (arg0 + 0x18))) * 4))) = func_82604C40(1, var_s0, temp_s3, 0x14);
-          *((s16 *) (arg0 + 0x18)) = (*((s16 *) (arg0 + 0x18))) + 1;
-          func_82607734(temp_v0, (*((s16 *) (sp34 + 0x26))) / 2);
-          return;
-        }
-        var_s0 += 1;
+        arg0->activePanels[arg0->activeCount] = func_82604C40(1, i, arg0->panels, 0x14);
+        arg0->activeCount++;
+        func_82607734(row, speech->h.height / 2);
+        return;
       }
-      while (var_s0 < (*((s16 *) (arg0 + 0x12))));
     }
   }
 }
 
 extern s32 D_826153C4;
-extern void *D_80087200;
 extern void func_826078B4(void *);
-extern void func_800226C0(s32);
-extern void * func_82604C40(s32 arg0, s32 arg1, void *arg2, s32 arg3);
+extern void func_800226C0(u32 arg0); // PORT: as defined in src/audio_cue_dispatch.c
 extern void func_82606784(u8*a0,s32 a1,s32 a2,s32 a3);
-void func_826112CC(u8 *arg0) {
-    s32 pad;
-    u8 *sp28;
-    s16 temp_t1;
-    s32 var_s0;
-    u8 *temp_s1;
-    u8 *temp_v0;
-    u8 *var_s1;
-    u8 *var_t0;
-    u8 *var_v1;
+// Points the speech line's arrow at the picked card, then waits for A or a timeout.
+void func_826112CC(BattlePrepUi *arg0) {
+    BattlePrepPanel *speech;
+    BattlePrepPanel *row;
+    BattlePrepPanelData1 *d;
+    s32 i;
 
-    temp_s1 = arg0 + 0x114;
-    sp28 = func_82604C40(5, 0, temp_s1, 0x14);
-    var_t0 = NULL;
-    var_v1 = NULL;
-    var_s0 = 0;
-    if (*(s16 *)(arg0 + 0x12) > 0) {
-        do {
-            temp_v0 = func_82604C40(1, var_s0, temp_s1, 0x14);
-            var_t0 = temp_v0;
-            var_v1 = temp_v0 + 0x30;
-            if (*(s16 *)(temp_v0 + 0x32) != -1) {
-                break;
-            }
-            var_s0++;
-        } while (var_s0 < *(s16 *)(arg0 + 0x12));
+    speech = func_82604C40(5, 0, arg0->panels, 0x14);
+    row = NULL;
+    d = NULL;
+    for (i = 0; i < arg0->rowCount; i++) {
+        row = func_82604C40(1, i, arg0->panels, 0x14);
+        d = &row->u.d1;
+        if (d->sel != -1) {
+            break;
+        }
     }
-    switch (*(s16 *)(sp28 + 6)) {
+    switch (speech->h.animState) {
     case 0:
-        if (*(s16 *)(var_v1 + 2) != -1 && *(s16 *)(var_t0 + 6) == 2) {
-            func_82606784(sp28,
-                          (*(s16 *)(var_v1 + 2) * 0x86) + *(s16 *)(var_t0 + 0x14) + 0xB,
-                          ((*(s16 *)(var_t0 + 0x24) - *(s16 *)(sp28 + 0x24)) / 2) + *(s16 *)(var_t0 + 0x14),
-                          *(s16 *)(var_t0 + 0x26) + *(s16 *)(var_t0 + 0x16));
+        if (d->sel != -1 && row->h.animState == 2) {
+            func_82606784((u8 *)speech,
+                          (d->sel * 0x86) + row->h.pos.unk_00 + 0xB,
+                          ((row->h.width - speech->h.width) / 2) + row->h.pos.unk_00,
+                          row->h.height + row->h.pos.unk_02);
         }
         break;
     case 2:
-        *(s16 *)(arg0 + 6) += 1;
-        if ((*(s16 *)(arg0 + 6) >= D_826153C4) || (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000)) {
-            *(s16 *)(arg0 + 0x18) = 0;
-            *(s16 *)(arg0 + 2) = 5;
-            *(s16 *)(arg0 + 6) = 0;
-            *(s16 *)(arg0 + 8) = 0;
-            *(u8 **)(arg0 + 0x34F4 + (*(s16 *)(arg0 + 0x18)) * 4) = var_t0;
-            *(s16 *)(arg0 + 0x18) += 1;
-            *(u8 **)(arg0 + 0x34F4 + (*(s16 *)(arg0 + 0x18)) * 4) = sp28;
-            *(s16 *)(arg0 + 0x18) += 1;
-            var_s0 = 0;
-            var_s1 = arg0;
-            if (*(s16 *)(arg0 + 0x18) > 0) {
-                do {
-                    func_826078B4(*(void **)(var_s1 + 0x34F4));
-                    var_s0++;
-                    var_s1 += 4;
-                } while (var_s0 < *(s16 *)(arg0 + 0x18));
+        arg0->timer += 1;
+        if ((arg0->timer >= D_826153C4) || (D_80087200->buttonsPressed & 0x8000)) {
+            arg0->activeCount = 0;
+            arg0->phase = 5;
+            arg0->timer = 0;
+            arg0->unk_08 = 0;
+            arg0->activePanels[arg0->activeCount] = row;
+            arg0->activeCount += 1;
+            arg0->activePanels[arg0->activeCount] = speech;
+            arg0->activeCount += 1;
+            for (i = 0; i < arg0->activeCount; i++) {
+                func_826078B4(arg0->activePanels[i]);
             }
             func_800226C0(0x69);
         }
@@ -5081,12 +4816,8 @@ extern s32 D_8261576C;
 extern s32 D_82615770;
 extern s32 D_82615774;
 extern s32 D_82615778;
-extern void *D_80087200;
 extern void func_826078B4(void *arg0);
-extern void func_826026E8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);// PORT: as defined in game/src/fragments/battle_prep/fragment20_128B10.c
-extern void func_82602708(u8 *arg0);// PORT: as defined in game/src/fragments/battle_prep/fragment20_128B10.c
-extern void func_800226C0(s32 arg0);
-extern void *func_82604C40(s32 arg0, s32 arg1, void *arg2, s32 arg3);
+extern void func_800226C0(u32 arg0); // PORT: as defined in src/audio_cue_dispatch.c
 extern void func_8260675C(u8 *arg0);
 
 // Drives the fade/spawn timer of one arena entry. arg0+0xA is the current alpha,
@@ -5095,162 +4826,114 @@ extern void func_8260675C(u8 *arg0);
 // over arg0+0x34F4 in the completed branch. D_8261576C is the start timestamp,
 // D_82615770/74/78 are the fade-in, fade-out and hold lengths.
 
-void func_826114DC(u8 *arg0) {
+void func_826114DC(BattlePrepUi *arg0) {
     s32 i;
+    s32 j;
     s32 flag;
-    u8 *entry;
-    u8 *base;
+    BattlePrepPanel *entry;
     s32 ready;
     s32 elapsed;
     s32 p;
     s32 q;
     s16 old_alpha;
-    s32 k;
-    u8 *walk;
-    u8 *spot;
-    s16 raw;
-    s32 zero;
-    u8 *sub;
 
-    base = arg0 + 0x114;
     ready = 1;
     flag = 1;
-    entry = func_82604C40(5, 0, base, 0x14);
-    if (entry != 0 && *(s16 *)(entry + 6) != 0) {
+    entry = func_82604C40(5, 0, arg0->panels, 0x14);
+    if (entry != NULL && entry->h.animState != 0) {
         return;
     }
-    i = 0;
-    do {
-        entry = func_82604C40(4, i, base, 0x14);
-        func_8260675C(entry);
-        if (*(s16 *)(entry + 6) != 2) {
+    for (i = 0; i < 2; i++) {
+        entry = func_82604C40(4, i, arg0->panels, 0x14);
+        func_8260675C((u8 *)entry);
+        if (entry->h.animState != 2) {
             flag = 0;
         }
-        i++;
-    } while (i != 2);
-    *(s16 *)(arg0 + 6) += 1;
-    elapsed = *(s16 *)(arg0 + 6) - D_8261576C;
+    }
+    arg0->timer += 1;
+    elapsed = arg0->timer - D_8261576C;
+    p = D_82615770;
+    q = D_82615774;
     if (elapsed < 0) {
-        // FAKE: p and q are re-read here and in the positive arm even though no
-        // call separates the two reads; the target contains both load pairs.
-        // The comma form with q first and the empty do/while are load-bearing:
-        // plain `p = ...; q = ...;` scores 105 here (uopt colors p into the
-        // wrong register and emits the two address lui in source order).
-        (q = D_82615774), (p = D_82615770);
-        do {
-        } while (0);
         elapsed = 0;
-    } else {
-        p = D_82615770;
-        q = D_82615774;
-        if (p + q + D_82615778 < elapsed) {
-            elapsed = p + q + D_82615778;
-        }
+    } else if (p + q + D_82615778 < elapsed) {
+        elapsed = p + q + D_82615778;
     }
     if (elapsed < p) {
-        *(s16 *)(arg0 + 0xA) = 0xFF;
-        *(s16 *)(arg0 + 0xC) = (s32)(elapsed * 0xFF) / p;
+        arg0->unk_0A = 0xFF;
+        arg0->unk_0C = (s32)(elapsed * 0xFF) / p;
     } else if (elapsed < p + q) {
-        old_alpha = *(s16 *)(arg0 + 0xA);
+        old_alpha = arg0->unk_0A;
         if (elapsed - p < q / 2) {
-            *(s16 *)(arg0 + 0xA) = 0xFF - (s32)((elapsed - p) * 0xFF) / (q / 2);
+            arg0->unk_0A = 0xFF - (s32)((elapsed - p) * 0xFF) / (q / 2);
         } else {
-            *(s16 *)(arg0 + 0xA) = (s32)((elapsed - p - q / 2) * 0xFF) / (q / 2);
+            arg0->unk_0A = (s32)((elapsed - p - q / 2) * 0xFF) / (q / 2);
         }
-        *(s16 *)(arg0 + 0xC) = 0xFF;
+        arg0->unk_0C = 0xFF;
         if (old_alpha == 0xFF) {
-            if (*(s16 *)(arg0 + 0xA) < old_alpha) {
+            if (arg0->unk_0A < old_alpha) {
                 func_800226C0(0x70);
             }
         }
     } else {
         if (elapsed == p + q) {
-            s32 blocked;
-            // FAKE: the 1/0 value is written through a second local so that the
-            // join keeps the flag in memory as the target does.
-            blocked = 0;
-            // D_80087200 is the port-1 ControllerState; +8 is buttonsPressed, so
-            // 0x8000 is the A button (include/controller.h). Holding it keeps the
-            // frame counter from being held back.
-            if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
+            s32 blocked = 0;
+            // D_80087200 is the port-1 ControllerState: holding A keeps the frame
+            // counter from being held back.
+            if (D_80087200->buttonsPressed & 0x8000) {
                 blocked = 1;
             } else {
-                if (*(s16 *)(arg0 + 8) < D_826153C0) {
-                    *(s16 *)(arg0 + 8) += 1;
+                if (arg0->unk_08 < D_826153C0) {
+                    arg0->unk_08 += 1;
                 } else {
                     blocked = 1;
                 }
             }
             if (blocked == 0) {
-                *(s16 *)(arg0 + 6) -= 1;
+                arg0->timer -= 1;
             }
         }
-        *(s16 *)(arg0 + 0xA) = 0xFF;
-        *(s16 *)(arg0 + 0xC) = 0xFF - (s32)((elapsed - p - q) * 0xFF) / D_82615778;
+        arg0->unk_0A = 0xFF;
+        arg0->unk_0C = 0xFF - (s32)((elapsed - p - q) * 0xFF) / D_82615778;
     }
     for (i = 0; i < 2; i++) {
-        entry = func_82604C40(4, i, base, 0x14);
-        walk = entry + 0x30;
-        // FAKE: zero is a second name for 0; k counts bytes and spot walks the
-        // same s16 records, both advancing by 2 per element.
-        zero = 0;
-        if (*(s16 *)(entry + 0x36) > 0) {
-            k = zero;
-            raw = *(s16 *)(walk + 6);
-            spot = walk;
-            do {
-                k += 2;
-                if (*(s16 *)(spot + 0x14) > 0) {
-                    ready = 0;
-                }
-                // FAKE: arithmetic nop; zero stays 0.
-                zero++;
-                zero--;
-                spot += 2;
-            } while (k < raw * 2);
-            // FAKE: arithmetic nop; walk is not read again.
-            walk++;
-            walk--;
+        entry = func_82604C40(4, i, arg0->panels, 0x14);
+        for (j = 0; j < entry->u.d4.count; j++) {
+            if (entry->u.d4.alpha[j] > 0) {
+                ready = 0;
+            }
         }
         if (ready == 0) {
             break;
         }
     }
-    if (ready != 0 && *(s16 *)(arg0 + 0xC) == 0) {
-        *(s16 *)(arg0 + 2) = 0x13;
-        *(s16 *)(arg0 + 6) = 0;
-        *(s16 *)(arg0 + 0x18) = 0;
+    if (ready != 0 && arg0->unk_0C == 0) {
+        arg0->phase = 0x13;
+        arg0->timer = 0;
+        arg0->activeCount = 0;
         for (i = 0; i < 2; i++) {
-            entry = func_82604C40(4, i, base, 0x14);
-            *(u8 **)(arg0 + 0x34F4 + *(s16 *)(arg0 + 0x18) * 4) = entry;
-            *(s16 *)(arg0 + 0x18) += 1;
+            entry = func_82604C40(4, i, arg0->panels, 0x14);
+            arg0->activePanels[arg0->activeCount] = entry;
+            arg0->activeCount += 1;
         }
-        i = 0;
-        entry = arg0;
-        if (*(s16 *)(arg0 + 0x18) > 0) {
-            do {
-                sub = *(u8 **)(entry + 0x34F4);
-                if (*(s16 *)(sub + 6) == 2) {
-                    func_826078B4(sub);
-                    func_800226C0(0x69);
-                }
-                i++;
-                entry += 4;
-            } while (i < *(s16 *)(arg0 + 0x18));
+        for (i = 0; i < arg0->activeCount; i++) {
+            entry = arg0->activePanels[i];
+            if (entry->h.animState == 2) {
+                func_826078B4(entry);
+                func_800226C0(0x69);
+            }
         }
     }
-    if (flag != 0 && *(s16 *)(arg0 + 2) != 5) {
+    if (flag != 0 && arg0->phase != 5) {
         flag = 0;
     }
     if (flag != 0) {
-        entry = func_82604C40(4, 0, base, 0x14);
-        // Written reverse to field order: field order loads +0x14 into t5 and
-        // +0x10 into t6, while the target has t5 = +0x10 and t6 = +0x14.
-        func_826026E8(*(s32 *)(arg0 + 0x110), *(s16 *)(entry + 0x14) + *(s16 *)(entry + 0x10),
-                      *(s16 *)(entry + 0x16) + *(s16 *)(entry + 0x12), *(s16 *)(entry + 0x24),
-                      *(s16 *)(entry + 0x26) << 1);
+        entry = func_82604C40(4, 0, arg0->panels, 0x14);
+        func_826026E8(arg0->context, entry->h.pos.unk_00 + entry->h.offset.unk_00,
+                      entry->h.pos.unk_02 + entry->h.offset.unk_02, entry->h.width,
+                      entry->h.height << 1);
     } else {
-        func_82602708(*(s32 *)(arg0 + 0x110));
+        func_82602708(arg0->context);
     }
 }
 
@@ -5272,64 +4955,57 @@ s32 func_826119A4(s32 arg0, s32 arg1, s16 *arg2) {
 extern s32 D_826153D4;
 extern s32 D_826153D8;
 extern s32 D_826153DC;
-void func_826119DC(void *arg0_) {
-#define arg0 ((u8 *)arg0_)
+// Drains or refills each team's HP bars toward their targets, a few icons at a time.
+void func_826119DC(BattlePrepUi *arg0) {
     s32 flag;
     s32 lim;
     s32 k;
-    u8 *sub;
     s32 sc;
     s16 o;
-    u8 *entry;
-    s16 *p;
+    BattlePrepPanel *entry;
+    BattlePrepPanelData6 *d;
     s32 i;
     s32 idx;
     s32 t;
-    s32 pad2;
-    s32 pad3;
-    if (k == 2) {} // FAKE
+
     flag = 1;
-    lim = (*(s16 **)(*(u8 **)(arg0 + 0x110) + 4))[1];
-    if (*(s16 *)(arg0 + 6) < 0x7530) {
-        *(s16 *)(arg0 + 6) += 1;
+    lim = arg0->context->iconList->count;
+    if (arg0->timer < 0x7530) {
+        arg0->timer += 1;
     }
-    if (*(s16 *)(arg0 + 6) % D_826153D4 == 0) {
-        if (*(s16 *)(arg0 + 0x1A) < lim) {
-            *(s16 *)(arg0 + 0x1A) += 1;
-            if (*(s16 *)(arg0 + 0x1C) < *(s16 *)(arg0 + 0x1A)) {
-                *(s16 *)(arg0 + 0x1A) = lim;
+    if (arg0->timer % D_826153D4 == 0) {
+        if (arg0->unk_1A < lim) {
+            arg0->unk_1A += 1;
+            if (arg0->unk_1C < arg0->unk_1A) {
+                arg0->unk_1A = lim;
             }
         }
     }
     for (k = 0; k < 2; k++) {
-        entry = func_82604C40(6, k, arg0 + 0x114, 0x14);
-        p = (s16 *)(entry + 0x30);
-        sub = entry + 0x30;
-        for (i = 0; i < *(s16 *)(sub + 6); i++, p++) {
-            idx = *(s16 *)(sub + 8) + i;
-            if (*(s16 *)((u8 *)p + 0x214) < 0) {
-                if (func_826119A4(idx, *(s16 *)(arg0 + 0x1A), (s16 *)(arg0 + 0x20)) != -1) {
-                    if (*(s16 *)((u8 *)p + 0x22C) < D_826153D8 + D_826153DC) {
-                        sc = *(s16 *)((u8 *)p + 0x22C);
+        entry = func_82604C40(6, k, arg0->panels, 0x14);
+        d = &entry->u.d6;
+        for (i = 0; i < d->count; i++) {
+            idx = d->base + i;
+            if (d->fade[i] < 0) {
+                if (func_826119A4(idx, arg0->unk_1A, arg0->unk_20) != -1) {
+                    if (d->unk_22C[i] < D_826153D8 + D_826153DC) {
+                        sc = d->unk_22C[i];
                         if (D_826153D8 < sc) {
                             sc = D_826153D8;
                         }
-                        *(s16 *)((u8 *)p + 0x22C) += 1;
-                        t = *(s16 *)((u8 *)p + 0x238);
-                        o = *(s16 *)((u8 *)p + 0x250);
-                        if (t < o && *(s16 *)((u8 *)p + 0x22C) == 1) {
+                        d->unk_22C[i] += 1;
+                        t = d->targetHp[i];
+                        o = d->maxHp[i];
+                        if (t < o && d->unk_22C[i] == 1) {
                             func_800226C0(0x71);
-                            t = *(s16 *)((u8 *)p + 0x238);
-                            o = *(s16 *)((u8 *)p + 0x250);
                         }
-                        *(s16 *)((u8 *)p + 0x244) = o + (t - o) * sc / D_826153D8;
+                        d->shownHp[i] = o + (t - o) * sc / D_826153D8;
                     } else {
-                        *(s16 *)((u8 *)p + 0x214) = 0;
-                        *(s16 *)((u8 *)p + 0x244) = *(s16 *)((u8 *)p + 0x238);
+                        d->fade[i] = 0;
+                        d->shownHp[i] = d->targetHp[i];
                     }
-                    if (*(s16 *)((u8 *)p + 0x250) != 0 && *(s16 *)((u8 *)p + 0x244) == 0 &&
-                        *(s16 *)((u8 *)p + 0x25C) == 0) {
-                        *(s16 *)((u8 *)p + 0x25C) = 1;
+                    if (d->maxHp[i] != 0 && d->shownHp[i] == 0 && d->unk_25C[i] == 0) {
+                        d->unk_25C[i] = 1;
                         func_800226C0(0x77);
                     }
                 }
@@ -5337,42 +5013,36 @@ void func_826119DC(void *arg0_) {
         }
     }
     for (k = 0; k < 2; k++) {
-        entry = func_82604C40(6, k, arg0 + 0x114, 0x14);
-        sub = entry + 0x30;
-        for (i = 0; i < *(s16 *)(sub + 6); i++) {
-            if (((s16 *)(sub + 0x214))[i] < 0) {
+        entry = func_82604C40(6, k, arg0->panels, 0x14);
+        for (i = 0; i < entry->u.d6.count; i++) {
+            if (entry->u.d6.fade[i] < 0) {
                 flag = 0;
             }
         }
     }
     if (flag != 0) {
-        if (*(u8 *)(**(u8 ***)(arg0 + 0x110) + 7) != 2) {
-            sub++; // FAKE
-            sub--; // FAKE
-            *(s16 *)(arg0 + 2) = 8;
+        if (arg0->context->state[7] != 2) {
+            arg0->phase = 8;
         } else {
-            *(s16 *)(arg0 + 2) = 10;
+            arg0->phase = 10;
         }
-        *(s16 *)(arg0 + 6) = 0;
+        arg0->timer = 0;
     }
-    entry = func_82604C40(6, 0, arg0 + 0x114, 0x14);
-    func_826026E8(*(s32 *)(arg0 + 0x110), *(s16 *)(entry + 0x14) + *(s16 *)(entry + 0x10),
-                  *(s16 *)(entry + 0x16) + *(s16 *)(entry + 0x12), *(s16 *)(entry + 0x24),
-                  *(s16 *)(entry + 0x26) << 1);
+    entry = func_82604C40(6, 0, arg0->panels, 0x14);
+    func_826026E8(arg0->context, entry->h.pos.unk_00 + entry->h.offset.unk_00,
+                  entry->h.pos.unk_02 + entry->h.offset.unk_02, entry->h.width,
+                  entry->h.height << 1);
 }
-#undef arg0
-#undef arg0
 
 /* Filler for D_82615708..D_8261577B, which stay in the fragment20 data blob.
  * It keeps func_82611D44's timing statics at their retail offset from
  * func_8260C2B0's statics (this .data is pinned in datamig_bss.ld). */
 static u8 sFragment20DataGap[0x74] = { 0 };
 
-extern void *D_80087200;
-extern void func_82602708(u8 *arg0);// PORT: as defined in game/src/fragments/battle_prep/fragment20_128B10.c
 extern void func_826078B4(void *);
 
-void func_82611D44(u8 *a) {
+void func_82611D44(BattlePrepUi *ui) {
+    u8 *a = (u8 *)ui; // BattlePrepUi s16 fields below 0x38 match the N64 layout
     static s32 D_8261577C = 0xA;
     static s32 D_82615780 = 0x14;
     static s32 D_82615784 = 0xA;
@@ -5381,23 +5051,23 @@ void func_82611D44(u8 *a) {
     static s32 D_82615790 = 0xF;
     s32 s3;
     s32 s5;
-    u8 *q;
-    u8 *r;
+    BattlePrepPanelData6 *q;
+    BattlePrepPanel *r;
     s32 i;
     s32 f;
     s32 v;
     s32 go;
-    u8 *p;
+    BattlePrepPanelData6 *p;
 
     go = 1;
-    r = func_82604C40(6, 0, a + 0x114, 0x14);
-    q = r + 0x30;
-    if ((*(u16 *)(a + 4) & 2) && *(s16 *)(q + 0x16) != 0) {
+    r = func_82604C40(6, 0, D_8261A490.panels, 0x14);
+    q = &r->u.d6;
+    if ((*(u16 *)(a + 4) & 2) && q->unk_16 != 0) {
         go = 0;
-        switch (*(s16 *)(q + 0x18)) {
+        switch (q->unk_18) {
             case 0:
-                *(s16 *)(q + 0x18) = 1;
-                *(s16 *)(q + 0x1A) = 0;
+                q->unk_18 = 1;
+                q->unk_1A = 0;
                 func_800226C0(0x11F);
                 break;
             case 3:
@@ -5410,80 +5080,80 @@ void func_82611D44(u8 *a) {
         s5 = 0;
         s3 = D_8261578C;
         for (i = 0; i < 2; i++) {
-            r = func_82604C40(6, i, a + 0x114, 0x14);
-            p = r + 0x30;
-            switch (*(u16 *)(p + 0x10)) {
+            r = func_82604C40(6, i, D_8261A490.panels, 0x14);
+            p = &r->u.d6;
+            switch ((u16)p->unk_10) {
             case 0:
-                *(s16 *)(p + 0x10) = 1;
-                *(s16 *)(p + 0x12) = 0;
-                *(s16 *)(p + 0x14) = 0;
+                p->unk_10 = 1;
+                p->unk_12 = 0;
+                p->unk_14 = 0;
                 func_800226C0(0x74);
                 s3 = D_8261578C;
                 break;
             case 1:
-                *(s16 *)(p + 0x12) += 1;
-                if (*(s16 *)(p + 0x12) < D_8261577C) {
-                    *(s16 *)(p + 0x14) = *(s16 *)(p + 0x12) * 0xFF / D_8261577C;
+                p->unk_12 += 1;
+                if (p->unk_12 < D_8261577C) {
+                    p->unk_14 = p->unk_12 * 0xFF / D_8261577C;
                 } else {
-                    *(s16 *)(p + 0x10) = 2;
-                    *(s16 *)(p + 0x12) = 0;
-                    *(s16 *)(p + 0x14) = 0xFF;
+                    p->unk_10 = 2;
+                    p->unk_12 = 0;
+                    p->unk_14 = 0xFF;
                 }
                 break;
             case 2:
-                *(s16 *)(p + 0x12) += 1;
-                if (*(s16 *)(p + 0x12) < D_82615780) {
-                    *(s16 *)(p + 0x14) = 0xFF;
+                p->unk_12 += 1;
+                if (p->unk_12 < D_82615780) {
+                    p->unk_14 = 0xFF;
                 } else {
-                    *(s16 *)(p + 0x10) = 3;
-                    *(s16 *)(p + 0x12) = 0;
-                    *(s16 *)(p + 0x14) = 0xFF;
+                    p->unk_10 = 3;
+                    p->unk_12 = 0;
+                    p->unk_14 = 0xFF;
                 }
                 break;
             case 3:
-                *(s16 *)(p + 0x12) += 1;
-                if ((v = *(s16 *)(p + 0x12)) < D_82615784) {
-                    *(s16 *)(p + 0x14) = (s3 - 0xFF) * v / D_82615784 + 0xFF;
+                p->unk_12 += 1;
+                if ((v = p->unk_12) < D_82615784) {
+                    p->unk_14 = (s3 - 0xFF) * v / D_82615784 + 0xFF;
                 } else {
-                    *(s16 *)(p + 0x10) = 4;
-                    *(s16 *)(p + 0x12) = 0;
-                    *(s16 *)(p + 0x14) = s3;
+                    p->unk_10 = 4;
+                    p->unk_12 = 0;
+                    p->unk_14 = s3;
                 }
                 break;
             case 4:
                 if (*(u16 *)(a + 4) & 0x20) {
-                    if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
+                    if (D_80087200->buttonsPressed & 0x8000) {
                         s5 = 1;
                     }
                 } else {
                     s5 = 1;
                 }
                 if (s5 != 0) {
-                    *(s16 *)(p + 0x10) = 5;
-                    *(s16 *)(p + 0x12) = 0;
+                    p->unk_10 = 5;
+                    p->unk_12 = 0;
                 }
                 break;
             case 5:
-                *(s16 *)(p + 0x12) += 1;
-                if (*(s16 *)(p + 0x12) < D_82615788) {
-                    *(s16 *)(p + 0x14) = s3 - *(s16 *)(p + 0x12) * s3 / D_82615788;
+                p->unk_12 += 1;
+                if (p->unk_12 < D_82615788) {
+                    p->unk_14 = s3 - p->unk_12 * s3 / D_82615788;
                 } else {
-                    *(s16 *)(p + 0x10) = 6;
-                    *(s16 *)(p + 0x12) = 0;
-                    *(s16 *)(p + 0x14) = 0;
+                    p->unk_10 = 6;
+                    p->unk_12 = 0;
+                    p->unk_14 = 0;
                 }
                 break;
             case 6:
-                *(s16 *)(p + 0x12) += 1;
-                if (*(s16 *)(p + 0x12) >= D_82615790) {
-                    *(s16 *)(p + 0x10) = 7;
-                    *(s16 *)(p + 0x12) = 0;
+                p->unk_12 += 1;
+                if (p->unk_12 >= D_82615790) {
+                    p->unk_10 = 7;
+                    p->unk_12 = 0;
                 }
                 break;
             case 7:
                 break;
             }
-            if (*(s16 *)(p + 0x10) != 7) {
+            if (p->unk_10 != 7) {
                 f = 0;
             }
         }
@@ -5494,14 +5164,14 @@ void func_82611D44(u8 *a) {
             }
         }
         if (f != 0) {
-            if (*(s32 *)(*(u8 **)(a + 0x110) + 0xC) != 0 && !(*(u16 *)(a + 4) & 0x800)) {
+            if ((D_8261A490.context->table != NULL) != 0 && !(*(u16 *)(a + 4) & 0x800)) {
                 *(s16 *)(a + 2) = 9;
                 *(s16 *)(a + 6) = 0;
                 *(s16 *)(a + 0x18) = 0;
-                *(void **)(a + 0x34F4 + *(s16 *)(a + 0x18) * 4) = func_82604C40(6, 0, a + 0x114, 0x14);
+                D_8261A490.activePanels[D_8261A490.activeCount] = func_82604C40(6, 0, D_8261A490.panels, 0x14);
                 *(s16 *)(a + 0x18) += 1;
                 for (i = 0; i < *(s16 *)(a + 0x18); i++) {
-                    func_826078B4(*(void **)(a + 0x34F4 + i * 4));
+                    func_826078B4(D_8261A490.activePanels[i]);
                 }
             } else {
                 if (*(u16 *)(a + 4) & 0x10) {
@@ -5511,46 +5181,43 @@ void func_82611D44(u8 *a) {
                 }
                 *(s16 *)(a + 6) = 0;
                 *(s16 *)(a + 0x18) = 0;
-                *(void **)(a + 0x34F4 + *(s16 *)(a + 0x18) * 4) = func_82604C40(6, 0, a + 0x114, 0x14);
+                D_8261A490.activePanels[D_8261A490.activeCount] = func_82604C40(6, 0, D_8261A490.panels, 0x14);
                 *(s16 *)(a + 0x18) += 1;
-                *(void **)(a + 0x34F4 + *(s16 *)(a + 0x18) * 4) = func_82604C40(6, 1, a + 0x114, 0x14);
+                D_8261A490.activePanels[D_8261A490.activeCount] = func_82604C40(6, 1, D_8261A490.panels, 0x14);
                 *(s16 *)(a + 0x18) += 1;
                 for (i = 0; i < *(s16 *)(a + 0x18); i++) {
-                    func_826078B4(*(void **)(a + 0x34F4 + i * 4));
+                    func_826078B4(D_8261A490.activePanels[i]);
                 }
             }
             func_800226C0(0x69);
         }
     }
     if (*(s16 *)(a + 2) != 8) {
-        func_82602708(*(s32 *)(a + 0x110));
+        func_82602708(D_8261A490.context);
     }
 }
 
-void func_826122A4(u8 *arg0) {
+void func_826122A4(BattlePrepUi *arg0) {
     s32 ready;
     s32 i;
-    u8 *first;
-    u8 *second;
-    u8 *sub;
+    BattlePrepPanel *first;
+    BattlePrepPanel *second;
 
     ready = 1;
-    for (i = 0; i < *(s16 *)(arg0 + 0x18); i++) {
-        if (*(s16 *)(*(u8 **)(arg0 + 0x34F4 + i * 4) + 6) != 0) {
+    for (i = 0; i < arg0->activeCount; i++) {
+        if (arg0->activePanels[i]->h.animState != 0) {
             ready = 0;
             break;
         }
     }
     if (ready) {
-        i = 0;
-        first = func_82604C40(5, 0, arg0 + 0x114, 0x14);
-        second = func_82604C40(6, 1, arg0 + 0x114, 0x14);
-        *(s16 *)(arg0 + 2) = 11;
-        *(s16 *)(arg0 + 6) = 0;
-        sub = second + 0x30;
-        func_82607734(second, *(s16 *)(first + 0x26) / 2);
-        for (i = 0; i < *(s16 *)(sub + 6); i++) {
-            *(s16 *)(sub + 0x214 + i * 2) = 0;
+        first = func_82604C40(5, 0, arg0->panels, 0x14);
+        second = func_82604C40(6, 1, arg0->panels, 0x14);
+        arg0->phase = 11;
+        arg0->timer = 0;
+        func_82607734(second, first->h.height / 2);
+        for (i = 0; i < second->u.d6.count; i++) {
+            second->u.d6.fade[i] = 0;
         }
     }
 }
@@ -5559,10 +5226,9 @@ void func_826122A4(u8 *arg0) {
 extern s32 D_82615794;
 extern s32 D_82615798;
 extern s32 D_8261579C;
-extern void func_82602708(u8 *arg0);// PORT: as defined in game/src/fragments/battle_prep/fragment20_128B10.c
 
 void func_826123B0(void *arg0) {
-    u8 *records;
+    BattlePrepPanel *records;
     s32 seg1;
     s32 seg2;
     s32 seg3;
@@ -5574,7 +5240,6 @@ void func_826123B0(void *arg0) {
     s32 i;
     s32 prev;
     s32 hold;
-    u8 *cursor;
 
     seg1 = D_82615794; seg2 = D_82615798; // FAKE: one source line gives both loads the same .loc, which fixes the lui/lw interleaving; diff score 30 without it.
     seg3 = D_8261579C;
@@ -5609,7 +5274,7 @@ void func_826123B0(void *arg0) {
         if (diff == mid) {
             hold = 0;
             if (*(u16 *)((u8 *)arg0 + 4) & 0x20) {
-                if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
+                if (D_80087200->buttonsPressed & 0x8000) {
                     hold = 1;
                 }
             } else {
@@ -5624,20 +5289,18 @@ void func_826123B0(void *arg0) {
     }
     seg1 = 0;
     if (*(s16 *)((u8 *)arg0 + 6) >= total) {
-        records = (u8 *)arg0 + 0x114;
-        if ((*(s32 *)(*(u8 **)((u8 *)arg0 + 0x110) + 0xC) != 0) && !(*(u16 *)((u8 *)arg0 + 4) & 0x800)) {
+        records = D_8261A490.panels;
+        if (((D_8261A490.context->table != NULL) != 0) && !(*(u16 *)((u8 *)arg0 + 4) & 0x800)) {
             *(s16 *)((u8 *)arg0 + 2) = 9;
             *(s16 *)((u8 *)arg0 + 6) = 0;
             *(s16 *)((u8 *)arg0 + 0x18) = 0;
-            ((u8 **)((u8 *)arg0 + 0x34F4))[*(s16 *)((u8 *)arg0 + 0x18)] = func_82604C40(6, 0, records, 0x14);
+            D_8261A490.activePanels[*(s16 *)((u8 *)arg0 + 0x18)] = func_82604C40(6, 0, records, 0x14);
             (*(s16 *)((u8 *)arg0 + 0x18))++;
             i = 0;
-            cursor = (u8 *)arg0;
             if (*(s16 *)((u8 *)arg0 + 0x18) > 0) {
                 do {
-                    func_826078B4(*(void **)(cursor + 0x34F4));
+                    func_826078B4(D_8261A490.activePanels[i]);
                     i++;
-                    cursor += 4;
                 } while (i < *(s16 *)((u8 *)arg0 + 0x18));
             }
         } else {
@@ -5648,32 +5311,28 @@ void func_826123B0(void *arg0) {
             }
             *(s16 *)((u8 *)arg0 + 6) = 0;
             *(s16 *)((u8 *)arg0 + 0x18) = 0;
-            ((u8 **)((u8 *)arg0 + 0x34F4))[*(s16 *)((u8 *)arg0 + 0x18)] = func_82604C40(6, 0, records, 0x14);
+            D_8261A490.activePanels[*(s16 *)((u8 *)arg0 + 0x18)] = func_82604C40(6, 0, records, 0x14);
             (*(s16 *)((u8 *)arg0 + 0x18))++;
-            ((u8 **)((u8 *)arg0 + 0x34F4))[*(s16 *)((u8 *)arg0 + 0x18)] = func_82604C40(6, 1, records, 0x14);
+            D_8261A490.activePanels[*(s16 *)((u8 *)arg0 + 0x18)] = func_82604C40(6, 1, records, 0x14);
             (*(s16 *)((u8 *)arg0 + 0x18))++;
             i = 0;
-            cursor = (u8 *)arg0;
             if (*(s16 *)((u8 *)arg0 + 0x18) > 0) {
                 do {
-                    func_826078B4(*(void **)(cursor + 0x34F4));
+                    func_826078B4(D_8261A490.activePanels[i]);
                     i++;
-                    cursor += 4;
                 } while (i < *(s16 *)((u8 *)arg0 + 0x18));
             }
         }
         func_800226C0(0x69);
     }
     if (*(s16 *)((u8 *)arg0 + 2) != 0xA) {
-        func_82602708(*(u8 **)((u8 *)arg0 + 0x110));
+        func_82602708(D_8261A490.context);
     }
 }
 /* mkdraft:func_826123B0 end */
 
 extern s32 D_826153C4;
-extern void *D_80087200;
-extern void func_800226C0(s32);
-extern void * func_82604C40(s32 arg0, s32 arg1, void *arg2, s32 arg3);
+extern void func_800226C0(u32 arg0); // PORT: as defined in src/audio_cue_dispatch.c
 extern void func_82606784(u8*a0,s32 a1,s32 a2,s32 a3);
 extern void func_826078B4(void *arg0);
 void func_826127A4(void *arg0) {
@@ -5683,8 +5342,8 @@ void func_826127A4(void *arg0) {
     u16 flags;
     u32 state;
 
-    first = func_82604C40(5, 0, (u8 *)arg0 + 0x114, 0x14);
-    second = func_82604C40(6, 1, (u8 *)arg0 + 0x114, 0x14);
+    first = (void *)func_82604C40(5, 0, D_8261A490.panels, 0x14);
+    second = (void *)func_82604C40(6, 1, D_8261A490.panels, 0x14);
     switch (*(s16 *)(first + 6)) {
         case 0:
             if (*(s16 *)(second + 6) == 2) {
@@ -5693,7 +5352,7 @@ void func_826127A4(void *arg0) {
             break;
         case 2:
             (*(s16 *)((u8 *)arg0 + 6))++;
-            if (*(s16 *)((u8 *)arg0 + 6) >= D_826153C4 || (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000)) {
+            if (*(s16 *)((u8 *)arg0 + 6) >= D_826153C4 || (D_80087200->buttonsPressed & 0x8000)) {
                 flags = *(u16 *)((u8 *)arg0 + 4);
                 if (flags & 0x200) {
                     *(s16 *)((u8 *)arg0 + 2) = 17;
@@ -5712,15 +5371,15 @@ void func_826127A4(void *arg0) {
                     if (!arg0) {} // FAKE
                     *(s16 *)((u8 *)arg0 + 2) = 19;
                     *(s16 *)((u8 *)arg0 + 6) = 0;
-                    *(s32 *)(*(u8 **)((u8 *)arg0 + 0x110) + 0x9C) = state;
+                    D_8261A490.context->result = state;
                 }
                 *(s16 *)((u8 *)arg0 + 0x18) = 0;
-                ((u8 **)((u8 *)arg0 + 0x34F4))[*(s16 *)((u8 *)arg0 + 0x18)] = second;
+                D_8261A490.activePanels[*(s16 *)((u8 *)arg0 + 0x18)] = (BattlePrepPanel *)second;
                 (*(s16 *)((u8 *)arg0 + 0x18))++;
-                ((u8 **)((u8 *)arg0 + 0x34F4))[*(s16 *)((u8 *)arg0 + 0x18)] = first;
+                D_8261A490.activePanels[*(s16 *)((u8 *)arg0 + 0x18)] = (BattlePrepPanel *)first;
                 (*(s16 *)((u8 *)arg0 + 0x18))++;
                 for (i = 0; i < *(s16 *)((u8 *)arg0 + 0x18); i++) {
-                    func_826078B4(((u8 **)((u8 *)arg0 + 0x34F4))[i]);
+                    func_826078B4(D_8261A490.activePanels[i]);
                 }
                 func_800226C0(105);
             }
@@ -5737,10 +5396,10 @@ void func_826129AC(void *arg0) {
     u32 mode;
 
     ready = 1;
-    first = func_82604C40(7, 0, (u8 *)arg0 + 0x114, 0x14);
-    state = **(u8 ***)((u8 *)arg0 + 0x110);
+    first = (void *)func_82604C40(7, 0, D_8261A490.panels, 0x14);
+    state = D_8261A490.context->state;
     for (i = 0; i < *(s16 *)((u8 *)arg0 + 0x18); i++) {
-        if (*(s16 *)(((u8 **)((u8 *)arg0 + 0x34F4))[i] + 6) != 0) {
+        if (*(s16 *)((u8 *)D_8261A490.activePanels[i] + 6) != 0) {
             ready = 0;
             break;
         }
@@ -5749,16 +5408,16 @@ void func_826129AC(void *arg0) {
         switch (*(s16 *)(first + 6)) {
             case 0:
                 for (i = 0; i != 2; i++) {
-                    func_8260675C(func_82604C40(7, i, (u8 *)arg0 + 0x114, 0x14));
+                    func_8260675C((u8 *)func_82604C40(7, i, D_8261A490.panels, 0x14));
                 }
                 if (*(s16 *)(state + 0x88) == 7) {
                     func_80021ED8(96);
                 }
                 break;
             case 2:
-                switch (*(s16 *)((u8 *)arg0 + 0x35BC)) {
+                switch (D_8261A490.unk_35BC.state) {
                     case 0:
-                        func_8260F0DC((u8 *)arg0 + 0x35BC);
+                        func_8260F0DC((u8 *)&D_8261A490.unk_35BC);
                         *(s16 *)((u8 *)arg0 + 8) = 0;
                         break;
                     case 6:
@@ -5770,16 +5429,16 @@ void func_826129AC(void *arg0) {
                                 mode = 2;
                                 if (!arg0) {} // FAKE
                                 *(s16 *)((u8 *)arg0 + 2) = 19;
-                                *(s32 *)(*(u8 **)((u8 *)arg0 + 0x110) + 0x9C) = mode;
+                                D_8261A490.context->result = mode;
                             }
                             *(s16 *)((u8 *)arg0 + 6) = 0;
                             *(s16 *)((u8 *)arg0 + 0x18) = 0;
                             for (i = 0; i < 2; i++) {
-                                ((u8 **)((u8 *)arg0 + 0x34F4))[*(s16 *)((u8 *)arg0 + 0x18)] = func_82604C40(7, i, (u8 *)arg0 + 0x114, 0x14);
+                                D_8261A490.activePanels[*(s16 *)((u8 *)arg0 + 0x18)] = func_82604C40(7, i, D_8261A490.panels, 0x14);
                                 (*(s16 *)((u8 *)arg0 + 0x18))++;
                             }
                             for (i = 0; i < *(s16 *)((u8 *)arg0 + 0x18); i++) {
-                                func_826078B4(((u8 **)((u8 *)arg0 + 0x34F4))[i]);
+                                func_826078B4(D_8261A490.activePanels[i]);
                             }
                             func_800226C0(105);
                         }
@@ -5799,13 +5458,13 @@ void func_82612BD0(void *arg0) {
     s32 total;
     s32 i;
 
-    first = func_82604C40(1, 0, (u8 *)arg0 + 0x114, 0x14);
+    first = (void *)func_82604C40(1, 0, D_8261A490.panels, 0x14);
     total = D_826157A8 + D_826157AC;
     if (func_82610D14() != 0) {
         switch (*(s16 *)(first + 6)) {
             case 0:
                 for (i = 0; i < *(s16 *)((u8 *)arg0 + 0x12); i++) {
-                    func_8260675C(func_82604C40(1, i, (u8 *)arg0 + 0x114, 0x14));
+                    func_8260675C((u8 *)func_82604C40(1, i, D_8261A490.panels, 0x14));
                 }
                 break;
             case 2:
@@ -5823,20 +5482,20 @@ void func_82612BD0(void *arg0) {
                     }
                     *(s16 *)((u8 *)arg0 + 0x18) = 0;
                     for (i = 0; i < *(s16 *)((u8 *)arg0 + 0x12); i++) {
-                        ((u8 **)((u8 *)arg0 + 0x34F4))[*(s16 *)((u8 *)arg0 + 0x18)] = func_82604C40(1, i, (u8 *)arg0 + 0x114, 0x14);
+                        D_8261A490.activePanels[*(s16 *)((u8 *)arg0 + 0x18)] = func_82604C40(1, i, D_8261A490.panels, 0x14);
                         (*(s16 *)((u8 *)arg0 + 0x18))++;
                     }
                     for (i = 0; i < *(s16 *)((u8 *)arg0 + 0x18); i++) {
-                        func_826078B4(((u8 **)((u8 *)arg0 + 0x34F4))[i]);
+                        func_826078B4(D_8261A490.activePanels[i]);
                     }
                     func_800226C0(106);
                 } else if (D_826157A8 == *(s16 *)((u8 *)arg0 + 6)) {
                     for (i = 0; i < *(s16 *)((u8 *)arg0 + 0x12); i++) {
-                        entry = func_82604C40(1, i, (u8 *)arg0 + 0x114, 0x14);
-                        sub = entry + 0x30;
-                        if (*(s16 *)(entry + 0x32) != -1) {
-                            ((s16 *)(sub + 0x12))[*(s16 *)(sub + 2)] = 0;
-                            ((s16 *)(sub + 0x54))[*(s16 *)(sub + 2)] = 1;
+                        entry = (void *)func_82604C40(1, i, D_8261A490.panels, 0x14);
+                        sub = (u8 *)&((BattlePrepPanel *)entry)->u.d1;
+                        if (((BattlePrepPanel *)entry)->u.d1.sel != -1) {
+                            ((BattlePrepPanel *)entry)->u.d1.unk_12[((BattlePrepPanel *)entry)->u.d1.sel] = 0;
+                            ((BattlePrepPanel *)entry)->u.d1.unk_54[((BattlePrepPanel *)entry)->u.d1.sel] = 1;
                             func_800226C0(119);
                         }
                     }
@@ -5847,9 +5506,10 @@ void func_82612BD0(void *arg0) {
 }
 
 #include "global.h"
+#include "C180.h"
 
-extern void *D_80087200;
-extern void func_800226C0(s32);
+
+extern void func_800226C0(u32 arg0); // PORT: as defined in src/audio_cue_dispatch.c
 extern s32 func_82604390(s32);
 extern s32 func_82610D14(void);
 extern s32 func_80054E10(void *);
@@ -5866,10 +5526,10 @@ void func_82612E1C(u8 *arg0) {
     s32 ready;
     s32 i;
 
-    first = func_82604C40(8, 0, arg0 + 0x114, 0x14);
-    second = func_82604C40(9, 0, arg0 + 0x114, 0x14);
-    third = func_82604C40(10, 0, arg0 + 0x114, 0x14);
-    player = **(u8 ***)(arg0 + 0x110);
+    first = (void *)func_82604C40(8, 0, D_8261A490.panels, 0x14);
+    second = (void *)func_82604C40(9, 0, D_8261A490.panels, 0x14);
+    third = (void *)func_82604C40(10, 0, D_8261A490.panels, 0x14);
+    player = D_8261A490.context->state;
     flag = 0;
     if (func_82610D14() != 0) {
         sub = second + 0x30;
@@ -5884,36 +5544,37 @@ void func_82612E1C(u8 *arg0) {
             func_8260675C(second);
             break;
         case 2: {
-            u8 *elem;
+            BattlePrepMenuEntry *elem;
+            Head5FE4 *menu = &((BattlePrepPanel *)second)->u.d9;
 
             prev = *(s16 *)(sub + 2);
-            if (*(u16 *)((u8 *)D_80087200 + 0xC) & 0x800) {
+            if (D_80087200->buttonsRepeat & 0x800) {
                 (*(s16 *)(sub + 2))--;
                 if (*(s16 *)(sub + 2) < 0) {
                     *(s16 *)(sub + 2) = 0;
                 }
             }
-            if (*(u16 *)((u8 *)D_80087200 + 0xC) & 0x400) {
+            if (D_80087200->buttonsRepeat & 0x400) {
                 (*(s16 *)(sub + 2))++;
                 if (*(s16 *)(sub + 4) - 1 < *(s16 *)(sub + 2)) {
                     *(s16 *)(sub + 2) = *(s16 *)(sub + 4) - 1;
                 }
             }
-            elem = *(s16 *)(sub + 2) * 12 + *(u8 **)(sub + 8);
-            if (*(s16 *)elem == 0) {
+            elem = &menu->unk_08[menu->unk_02];
+            if (elem->unk_00 == 0) {
                 *(s16 *)(sub + 2) = prev;
-                elem = *(s16 *)(sub + 2) * 12 + *(u8 **)(sub + 8);
+                elem = &menu->unk_08[menu->unk_02];
             }
             if (prev != *(s16 *)(sub + 2)) {
                 func_800226C0(1);
             }
-            if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
+            if (D_80087200->buttonsPressed & 0x8000) {
                 flag = 1;
                 *(s16 *)(arg0 + 6) = 0;
-                *(s32 *)(*(u8 **)(arg0 + 0x110) + 0x9C) = func_82604390(*(u16 *)(elem + 6));
-                if (*(s32 *)(*(u8 **)(arg0 + 0x110) + 0x9C) == 7) {
-                    if (func_80054E10(*(u8 **)(arg0 + 0x110) + 0x900) == 0) {
-                        if (*(s16 *)(elem + 2) != 0) {
+                D_8261A490.context->result = func_82604390(elem->unk_06);
+                if (D_8261A490.context->result == 7) {
+                    if (func_80054E10(D_8261A490.context->unk_900) == 0) {
+                        if (elem->unk_02 != 0) {
                             if (*(s16 *)(player + 0x8C) > 0) {
                                 (*(s16 *)(player + 0x8C))--;
                             }
@@ -5926,13 +5587,13 @@ void func_82612E1C(u8 *arg0) {
                         func_8006CC18(ready, *(s16 *)(player + 0x8C));
                     }
                 } else {
-                    if (*(s16 *)(elem + 2) != 0) {
+                    if (elem->unk_02 != 0) {
                         if (*(s16 *)(player + 0x8C) > 0) {
                             (*(s16 *)(player + 0x8C))--;
                         }
                     }
                 }
-                func_800226C0(*(s32 *)(elem + 8));
+                func_800226C0(elem->sound);
             }
             break;
         }
@@ -5941,15 +5602,15 @@ void func_82612E1C(u8 *arg0) {
             *(s16 *)(arg0 + 2) = 0xF;
             *(s16 *)(arg0 + 6) = 0;
             *(s16 *)(arg0 + 0x18) = 0;
-            ((void **)(arg0 + 0x34F4))[*(s16 *)(arg0 + 0x18)] = func_82604C40(8, 0, arg0 + 0x114, 0x14);
+            D_8261A490.activePanels[*(s16 *)(arg0 + 0x18)] = func_82604C40(8, 0, D_8261A490.panels, 0x14);
             (*(s16 *)(arg0 + 0x18))++;
-            ((void **)(arg0 + 0x34F4))[*(s16 *)(arg0 + 0x18)] = func_82604C40(10, 0, arg0 + 0x114, 0x14);
+            D_8261A490.activePanels[*(s16 *)(arg0 + 0x18)] = func_82604C40(10, 0, D_8261A490.panels, 0x14);
             (*(s16 *)(arg0 + 0x18))++;
-            ((void **)(arg0 + 0x34F4))[*(s16 *)(arg0 + 0x18)] = func_82604C40(9, 0, arg0 + 0x114, 0x14);
+            D_8261A490.activePanels[*(s16 *)(arg0 + 0x18)] = func_82604C40(9, 0, D_8261A490.panels, 0x14);
             (*(s16 *)(arg0 + 0x18))++;
             for (i = 0; i < *(s16 *)(arg0 + 0x18); i++) {
-                if (((void **)(arg0 + 0x34F4))[i] != NULL) {
-                    *(u16 *)(((u8 **)(arg0 + 0x34F4))[i] + 4) |= 1;
+                if (D_8261A490.activePanels[i] != NULL) {
+                    D_8261A490.activePanels[i]->h.flags |= 1;
                 }
             }
         }
@@ -5965,14 +5626,14 @@ void func_826131A4(u8 *arg0) {
     done = 1;
     *(s16 *)(arg0 + 6) += 1;
     for (i = 0; i < *(s16 *)(arg0 + 0x18); i++) {
-        if ((((u8 **)(arg0 + 0x34F4))[i] != NULL) && (*(s16 *)(((u8 **)(arg0 + 0x34F4))[i] + 0xC) > 0)) {
+        if ((D_8261A490.activePanels[i] != NULL) && (*(s16 *)((u8 *)D_8261A490.activePanels[i] + 0xC) > 0)) {
             done = 0;
             break;
         }
     }
     if ((*(s16 *)(arg0 + 6) >= D_826157B0) && (done != 0)) {
-        if (*(s32 *)(*(u8 **)(arg0 + 0x110) + 0x9C) == 7) {
-            if (func_80054E10(*(u8 **)(arg0 + 0x110) + 0x900) != 0) {
+        if (D_8261A490.context->result == 7) {
+            if (func_80054E10(D_8261A490.context->unk_900) != 0) {
                 ready = 1;
             } else {
                 ready = 0;
@@ -5988,7 +5649,7 @@ void func_826131A4(u8 *arg0) {
             *(s16 *)(arg0 + 6) = 0;
         }
         for (i = 0; i < *(s16 *)(arg0 + 0x18); i++) {
-            func_826078B4(((void **)(arg0 + 0x34F4))[i]);
+            func_826078B4(D_8261A490.activePanels[i]);
         }
         func_800226C0(0x69);
     }
@@ -6003,9 +5664,9 @@ void func_826132D8(void *arg0) {
     s32 i;
     u8 *state;
 
-    first = func_82604C40(2, 0, (u8 *)arg0 + 0x114, 0x14);
-    second = func_82604C40(3, 0, (u8 *)arg0 + 0x114, 0x14);
-    state = **(u8 ***)((u8 *)arg0 + 0x110);
+    first = (void *)func_82604C40(2, 0, D_8261A490.panels, 0x14);
+    second = (void *)func_82604C40(3, 0, D_8261A490.panels, 0x14);
+    state = D_8261A490.context->state;
     if ((*(u16 *)(state + 8) & 0xFF00) == 0x600) {
         limit = func_80001FF0() * 130 / 60;
     } else {
@@ -6016,7 +5677,7 @@ void func_826132D8(void *arg0) {
             case 0:
                 func_8260675C(first);
                 func_8260675C(second);
-                kind = *(u16 *)(**(u8 ***)((u8 *)arg0 + 0x110) + 8) & 0xFF00;
+                kind = *(u16 *)(D_8261A490.context->state + 8) & 0xFF00;
                 if (kind == 0x300 || kind == 0x600) {
                     Audio_RequestIfChanged(83);
                 }
@@ -6027,15 +5688,15 @@ void func_826132D8(void *arg0) {
                     *(s16 *)((u8 *)arg0 + 0x18) = 0;
                     *(s16 *)((u8 *)arg0 + 2) = 19;
                     *(s16 *)((u8 *)arg0 + 6) = 0;
-                    ((u8 **)((u8 *)arg0 + 0x34F4))[*(s16 *)((u8 *)arg0 + 0x18)] = first;
+                    D_8261A490.activePanels[*(s16 *)((u8 *)arg0 + 0x18)] = (BattlePrepPanel *)first;
                     (*(s16 *)((u8 *)arg0 + 0x18))++;
-                    ((u8 **)((u8 *)arg0 + 0x34F4))[*(s16 *)((u8 *)arg0 + 0x18)] = second;
+                    D_8261A490.activePanels[*(s16 *)((u8 *)arg0 + 0x18)] = (BattlePrepPanel *)second;
                     (*(s16 *)((u8 *)arg0 + 0x18))++;
                     for (i = 0; i < *(s16 *)((u8 *)arg0 + 0x18); i++) {
-                        func_826078B4(((u8 **)((u8 *)arg0 + 0x34F4))[i]);
+                        func_826078B4(D_8261A490.activePanels[i]);
                     }
                     func_800226C0(105);
-                    *(s32 *)(*(u8 **)((u8 *)arg0 + 0x110) + 0x9C) = 2;
+                    D_8261A490.context->result = 2;
                 }
                 break;
         }
@@ -6054,13 +5715,13 @@ void func_826134DC(void *arg0) {
     s32 flag;
     u8 *state;
 
-    first = func_82604C40(11, 0, (u8 *)arg0 + 0x114, 0x14);
-    second = func_82604C40(9, 0, (u8 *)arg0 + 0x114, 0x14);
+    first = (void *)func_82604C40(11, 0, D_8261A490.panels, 0x14);
+    second = (void *)func_82604C40(9, 0, D_8261A490.panels, 0x14);
     sub = second + 0x30;
     done = 0;
     prev = *(s16 *)((u8 *)arg0 + 0x1E);
-    slot = *(s16 *)(second + 0x32) * 12 + *(u8 **)(second + 0x38);
-    state = **(u8 ***)((u8 *)arg0 + 0x110);
+    slot = (u8 *)&((BattlePrepPanel *)second)->u.d9.unk_08[((BattlePrepPanel *)second)->u.d9.unk_02];
+    state = D_8261A490.context->state;
     if (func_82610D14() != 0) {
         switch (*(s16 *)(first + 6)) {
             case 0:
@@ -6068,13 +5729,13 @@ void func_826134DC(void *arg0) {
                 func_800226C0(169);
                 break;
             case 2:
-                if (*(u16 *)((u8 *)D_80087200 + 0xC) & 0x800) {
+                if (D_80087200->buttonsRepeat & 0x800) {
                     (*(s16 *)((u8 *)arg0 + 0x1E))--;
                     if (*(s16 *)((u8 *)arg0 + 0x1E) < 0) {
                         *(s16 *)((u8 *)arg0 + 0x1E) = 0;
                     }
                 }
-                if (*(u16 *)((u8 *)D_80087200 + 0xC) & 0x400) {
+                if (D_80087200->buttonsRepeat & 0x400) {
                     (*(s16 *)((u8 *)arg0 + 0x1E))++;
                     if (*(s16 *)((u8 *)arg0 + 0x1E) >= 2) {
                         *(s16 *)((u8 *)arg0 + 0x1E) = 1;
@@ -6083,7 +5744,7 @@ void func_826134DC(void *arg0) {
                 if (prev != *(s16 *)((u8 *)arg0 + 0x1E)) {
                     func_800226C0(1);
                 }
-                if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
+                if (D_80087200->buttonsPressed & 0x8000) {
                     done = 1;
                     if (func_826058CC(state[7]) == 0) {
                         flag = 1;
@@ -6099,7 +5760,7 @@ void func_826134DC(void *arg0) {
                         func_8006CC18(flag, *(s16 *)(state + 0x8C));
                         func_800226C0(131);
                     } else {
-                        *(s32 *)(*(u8 **)((u8 *)arg0 + 0x110) + 0x9C) = *(u16 *)(*(u8 **)(sub + 8) + 6);
+                        D_8261A490.context->result = ((BattlePrepPanel *)second)->u.d9.unk_08->unk_06;
                         func_800226C0(147);
                     }
                 }
@@ -6113,10 +5774,10 @@ void func_826134DC(void *arg0) {
             }
             *(s16 *)((u8 *)arg0 + 0x18) = 0;
             *(s16 *)((u8 *)arg0 + 6) = 0;
-            ((u8 **)((u8 *)arg0 + 0x34F4))[*(s16 *)((u8 *)arg0 + 0x18)] = first;
+            D_8261A490.activePanels[*(s16 *)((u8 *)arg0 + 0x18)] = (BattlePrepPanel *)first;
             (*(s16 *)((u8 *)arg0 + 0x18))++;
             for (i = 0; i < *(s16 *)((u8 *)arg0 + 0x18); i++) {
-                func_826078B4(((u8 **)((u8 *)arg0 + 0x34F4))[i]);
+                func_826078B4(D_8261A490.activePanels[i]);
             }
             func_800226C0(167);
         }
@@ -6136,39 +5797,24 @@ void func_82613764(void *arg0) {
     }
 }
 
-void func_826137B8(s16 *arg0) {
+void func_826137B8(BattlePrepUi *arg0) {
     s32 found;
     s32 i;
-    u8 *ptr;
-    s16 *entry;
 
     found = 1;
-    i = 0;
-    if (arg0[0xC] > 0) {
-        ptr = (u8 *)arg0;
-        do {
-            entry = *(s16 **)(ptr + 0x34F4);
-            i++;
-            if (entry != NULL && entry[3] != 0) {
-                found = 0;
-                break;
-            }
-            ptr += 4;
-        } while (i < arg0[0xC]);
+    for (i = 0; i < arg0->activeCount; i++) {
+        if (arg0->activePanels[i] != NULL && arg0->activePanels[i]->h.animState != 0) {
+            found = 0;
+            break;
+        }
     }
     if (found != 0) {
-        arg0[1] = 0;
-        arg0[3] = 0;
+        arg0->phase = 0;
+        arg0->timer = 0;
     }
 }
 
-extern s16 D_8261A492;
-extern u16 D_8261A494;
-extern s16 D_8261DA4C;
 extern void func_8260F108(unk_func_8260F108 *);
-void func_826114DC(u8 *arg0);
-extern void func_826119DC(void *);
-extern void func_82611D44(u8 *);
 extern void func_826123B0(void *);
 extern void func_826127A4(void *);
 extern void func_826129AC(void *);
@@ -6182,7 +5828,7 @@ s32 func_82613814(void) {
     s32 i;
 
     if (*(u16 *)((u8 *)s0 + 4) & 1) {
-        switch (D_8261A492) {
+        switch (D_8261A490.phase) {
             case 1:
                 func_82610EE8(s0);
                 break;
@@ -6239,14 +5885,13 @@ s32 func_82613814(void) {
                 break;
         }
         for (i = 0; i < 20; i++) {
-            entry = (u8 *)&D_8261A490 + i * 0x298;
-            if (*(s16 *)(entry + 0x114) != 0) {
-                func_82607B74(entry + 0x114);
+            if (D_8261A490.panels[i].h.type != 0) {
+                func_82607B74(&D_8261A490.panels[i]);
             }
         }
-        func_8260F108(&D_8261DA4C);
+        func_8260F108(&D_8261A490.unk_35BC);
     }
-    return (D_8261A494 & 1) != 0;
+    return (D_8261A490.flags & 1) != 0;
 }
 
 extern void func_8260850C(u8 *, s32);
@@ -6254,586 +5899,369 @@ extern void func_8260899C(u8 *, s32);
 extern void func_82608C1C(u8 *, s32);
 extern void func_826090F4(u8 *, s32);
 extern void func_8260933C(u8 *, s32);
-extern void func_8260BEF4(u8 *, s32);
-extern void func_8260C2B0(u8 *, s32);
 extern void func_8260D820(u8 *, s32);
 extern void func_8260DB98(u8 *, s32);
 extern void func_8260DD84(u8 *, s32);
-void func_826139D4(void *arg0) {
-    s32 temp_a1;
-    s32 var_s2;
-    s32 var_s1;
-    u8 *temp_a0;
-    u8 *var_s0;
-
-    var_s2 = 1;
-    var_s0 = arg0;
-    var_s1 = 0;
-    do {
-        temp_a0 = var_s0 + 0x114;
-        if (*(s16 *)(var_s0 + 0x114) != 0) {
-            temp_a1 = var_s2;
-            if (*(s16 *)(temp_a0 + 6) != 0) {
-                var_s2 = 0;
-                func_8260850C(temp_a0, temp_a1);
-            }
-        }
-        var_s1 += 0x298;
-        var_s0 += 0x298;
-    } while (var_s1 != 0x33E0);
-}
-
-void func_82613A4C(void *arg0) {
-    s32 temp_a1;
-    s32 var_s2;
-    s32 var_s1;
-    u8 *temp_a0;
-    u8 *var_s0;
-
-    var_s2 = 1;
-    var_s0 = arg0;
-    var_s1 = 0;
-    do {
-        temp_a0 = var_s0 + 0x114;
-        if (*(s16 *)(var_s0 + 0x114) != 0) {
-            temp_a1 = var_s2;
-            if (*(s16 *)(temp_a0 + 6) != 0) {
-                var_s2 = 0;
-                func_8260899C(temp_a0, temp_a1);
-            }
-        }
-        var_s1 += 0x298;
-        var_s0 += 0x298;
-    } while (var_s1 != 0x33E0);
-}
-
-void func_82613AC4(void *arg0) {
-    s32 temp_a1;
-    s32 var_s2;
-    s32 var_s1;
-    u8 *temp_a0;
-    u8 *var_s0;
-
-    var_s2 = 1;
-    var_s0 = arg0;
-    var_s1 = 0;
-    do {
-        temp_a0 = var_s0 + 0x114;
-        if (*(s16 *)(var_s0 + 0x114) == 7) {
-            temp_a1 = var_s2;
-            if (*(s16 *)(temp_a0 + 6) != 0) {
-                var_s2 = 0;
-                func_82608C1C(temp_a0, temp_a1);
-            }
-        }
-        var_s1 += 0x298;
-        var_s0 += 0x298;
-    } while (var_s1 != 0x33E0);
-}
-
 extern void func_82608EC4(u8 *, s32);
-void func_82613B48(void *arg0) {
-    s32 temp_a1;
-    s32 var_s2;
-    s16 temp_v0;
-    s32 var_s1;
-    u8 *temp_a0;
-    u8 *var_s0;
-
-    var_s2 = 1;
-    var_s0 = arg0;
-    var_s1 = 0;
-    do {
-        temp_v0 = *(s16 *)(var_s0 + 0x114);
-        temp_a0 = var_s0 + 0x114;
-        if ((temp_v0 == 2) || (temp_v0 == 3)) {
-            temp_a1 = var_s2;
-            if (*(s16 *)(temp_a0 + 6) != 0) {
-                var_s2 = 0;
-                func_82608EC4(temp_a0, temp_a1);
-            }
-        }
-        var_s1 += 0x298;
-        var_s0 += 0x298;
-    } while (var_s1 != 0x33E0);
-}
-
-void func_82613BE0(void *arg0) {
-    s32 temp_a1;
-    s32 var_s2;
-    s32 var_s1;
-    u8 *temp_a0;
-    u8 *var_s0;
-
-    var_s2 = 1;
-    var_s0 = arg0;
-    var_s1 = 0;
-    do {
-        temp_a0 = var_s0 + 0x114;
-        if (*(s16 *)(var_s0 + 0x114) == 7) {
-            temp_a1 = var_s2;
-            if (*(s16 *)(temp_a0 + 6) != 0) {
-                var_s2 = 0;
-                func_826090F4(temp_a0, temp_a1);
-            }
-        }
-        var_s1 += 0x298;
-        var_s0 += 0x298;
-    } while (var_s1 != 0x33E0);
-}
-
-extern void func_82609868(void *, s32, s32);
-extern void func_82609730(void *arg0, s32 arg1);
-void func_82613C64(void *arg0) {
-    s32 temp_a1;
-    s32 temp_a2;
-    s32 var_s1;
-    s32 var_s2;
-    s16 temp_v0;
-    u8 *temp_a0;
-    u8 *var_s0;
-
-    var_s1 = 1;
-    var_s0 = arg0;
-    var_s2 = 0;
-    do {
-        temp_v0 = *(s16 *)(var_s0 + 0x114);
-        temp_a0 = var_s0 + 0x114;
-        switch (temp_v0) {
-        case 1:
-            temp_a1 = var_s1;
-            if (*(s16 *)(temp_a0 + 6) != 0) {
-                var_s1 = 0;
-                func_82609730(temp_a0, temp_a1);
-            }
-            break;
-        case 4:
-            temp_a1 = var_s1;
-            if (*(s16 *)(temp_a0 + 6) != 0) {
-                temp_a2 = *(s32 *)(var_s0 + 0x144);
-                var_s1 = 0;
-                func_82609868(temp_a0, temp_a1, temp_a2);
-            }
-            break;
-        case 6:
-            temp_a1 = var_s1;
-            if (*(s16 *)(temp_a0 + 6) != 0) {
-                temp_a2 = *(s32 *)(var_s0 + 0x144);
-                var_s1 = 0;
-                func_82609868(temp_a0, temp_a1, temp_a2);
-            }
-            break;
-        }
-        var_s2 += 0x298;
-        var_s0 += 0x298;
-    } while (var_s2 != 0x33E0);
-}
-
-extern void func_82609A88(void *, s32);
-extern void func_82609D84(void *, s32);
-void func_82613D60(void *arg0) {
-    s32 temp_a1;
-    s32 var_s2;
-    s32 var_s1;
-    s16 temp_v0;
-    u8 *temp_a0;
-    u8 *var_s0;
-
-    var_s1 = 1;
-    var_s0 = arg0;
-    var_s2 = 0;
-    do {
-        temp_v0 = *(s16 *)(var_s0 + 0x114);
-        temp_a0 = var_s0 + 0x114;
-        switch (temp_v0) {
-        case 4:
-            temp_a1 = var_s1;
-            if (*(s16 *)(temp_a0 + 6) != 0) {
-                var_s1 = 0;
-                func_82609A88(temp_a0, temp_a1);
-            }
-            break;
-        case 6:
-            temp_a1 = var_s1;
-            if (*(s16 *)(temp_a0 + 6) != 0) {
-                var_s1 = 0;
-                func_82609D84(temp_a0, temp_a1);
-            }
-            break;
-        }
-        var_s2 += 0x298;
-        var_s0 += 0x298;
-    } while (var_s2 != 0x33E0);
-}
-
-void func_82613E20(void *arg0) {
-    s32 temp_a1;
-    s32 var_s2;
-    s32 var_s1;
-    u8 *temp_a0;
-    u8 *var_s0;
-
-    var_s2 = 1;
-    var_s0 = arg0;
-    var_s1 = 0;
-    do {
-        temp_a0 = var_s0 + 0x114;
-        if (*(s16 *)(var_s0 + 0x114) == 7) {
-            temp_a1 = var_s2;
-            if (*(s16 *)(temp_a0 + 6) != 0) {
-                var_s2 = 0;
-                func_8260933C(temp_a0, temp_a1);
-            }
-        }
-        var_s1 += 0x298;
-        var_s0 += 0x298;
-    } while (var_s1 != 0x33E0);
-}
-
 extern void func_8260BE24(u8 *arg0, s32 arg1);
-void func_82613EA4(void *arg0) {
-    s32 temp_a1;
-    s32 var_s2;
-    s32 var_s1;
-    s16 temp_v0;
-    u8 *temp_a0;
-    u8 *var_s0;
+extern void func_8260E140(u8 *arg0, s32 arg1);
 
-    var_s1 = 1;
-    var_s0 = arg0;
-    var_s2 = 0;
-    do {
-        temp_v0 = *(s16 *)(var_s0 + 0x114);
-        temp_a0 = var_s0 + 0x114;
-        switch (temp_v0) {
-        case 8:
-            temp_a1 = var_s1;
-            if (*(s16 *)(temp_a0 + 6) != 0) {
-                var_s1 = 0;
-                func_8260BD50(temp_a0, temp_a1);
-            }
-            break;
-        case 0xB:
-            temp_a1 = var_s1;
-            if (*(s16 *)(temp_a0 + 6) != 0) {
-                var_s1 = 0;
-                func_8260BE24(temp_a0, temp_a1);
-            }
-            break;
-        }
-        var_s2 += 0x298;
-        var_s0 += 0x298;
-    } while (var_s2 != 0x33E0);
-}
-
-extern void func_8260A0B8(void *, s32);
-extern void func_8260A6B4(void *, s32);
-extern void func_8260AF30(void *, s32);
-extern void func_8260B424(void *, s32);
-void func_82613F64(u8 *arg0) {
-    s32 first;
+/* Draw passes over the 20 panels of D_8261A490 (retail walks them with a 0x298 stride).
+ * Each pass draws one layer; `first` is set for the first panel drawn so the callee
+ * sets up the shared render state once. */
+void func_826139D4(BattlePrepUi *arg0) {
+    s32 first = 1;
     s32 i;
-    u8 *entry;
+    BattlePrepPanel *p;
 
-    first = 1;
     for (i = 0; i < 20; i++) {
-        entry = arg0 + i * 0x298 + 0x114;
-        switch (*(s16 *)entry) {
-            case 4:
-                if (*(s16 *)(entry + 6) != 0) {
-                    func_8260A0B8(entry, first);
-                    first = 0;
-                }
-                break;
-            case 6:
-                if (*(s16 *)(entry + 6) != 0) {
-                    func_8260A6B4(entry, first);
-                    first = 0;
-                }
-                break;
-            case 7:
-                if (*(s16 *)(entry + 6) != 0) {
-                    func_8260AF30(entry, first);
-                    first = 0;
-                }
-                break;
-            case 8:
-                if (*(s16 *)(entry + 6) != 0) {
-                    func_8260B424(entry, first);
-                    first = 0;
-                }
-                break;
-            case 11:
-                if (*(s16 *)(entry + 6) != 0) {
-                    func_8260BBA8(entry, first);
-                    first = 0;
-                }
-                break;
+        p = &arg0->panels[i];
+        if ((p->h.type != 0) && p->h.animState != 0) {
+            func_8260850C((u8 *)p, first);
+            first = 0;
         }
     }
 }
+void func_82613A4C(BattlePrepUi *arg0) {
+    s32 first = 1;
+    s32 i;
+    BattlePrepPanel *p;
 
-void func_82614088(void *arg0) {
-    s32 temp_a1;
-    s32 var_s2;
-    s32 var_s1;
-    u8 *temp_a0;
-    u8 *var_s0;
-
-    var_s2 = 1;
-    var_s0 = arg0;
-    var_s1 = 0;
-    do {
-        temp_a0 = var_s0 + 0x114;
-        if (*(s16 *)(var_s0 + 0x114) == 6) {
-            temp_a1 = var_s2;
-            if (*(s16 *)(temp_a0 + 6) != 0) {
-                var_s2 = 0;
-                func_8260BEF4(temp_a0, temp_a1);
-            }
+    for (i = 0; i < 20; i++) {
+        p = &arg0->panels[i];
+        if ((p->h.type != 0) && p->h.animState != 0) {
+            func_8260899C((u8 *)p, first);
+            first = 0;
         }
-        var_s1 += 0x298;
-        var_s0 += 0x298;
-    } while (var_s1 != 0x33E0);
+    }
 }
+void func_82613AC4(BattlePrepUi *arg0) {
+    s32 first = 1;
+    s32 i;
+    BattlePrepPanel *p;
 
-void func_8261410C(void *arg0) {
-    s32 temp_a1;
-    s32 var_s2;
-    s32 var_s1;
-    u8 *temp_a0;
-    u8 *var_s0;
-
-    var_s2 = 1;
-    var_s0 = arg0;
-    var_s1 = 0;
-    do {
-        temp_a0 = var_s0 + 0x114;
-        if (*(s16 *)(var_s0 + 0x114) == 1) {
-            temp_a1 = var_s2;
-            if (*(s16 *)(temp_a0 + 6) != 0) {
-                var_s2 = 0;
-                func_8260C2B0(temp_a0, temp_a1);
-            }
+    for (i = 0; i < 20; i++) {
+        p = &arg0->panels[i];
+        if ((p->h.type == 7) && p->h.animState != 0) {
+            func_82608C1C((u8 *)p, first);
+            first = 0;
         }
-        var_s1 += 0x298;
-        var_s0 += 0x298;
-    } while (var_s1 != 0x33E0);
+    }
 }
+void func_82613B48(BattlePrepUi *arg0) {
+    s32 first = 1;
+    s32 i;
+    BattlePrepPanel *p;
 
-void func_82614190(void *arg0) {
-    s32 temp_a1;
-    s32 temp_a1_2;
-    s32 var_s1;
-    s16 temp_v0;
-    s32 var_s2;
-    u8 *new_var;
-    u8 *temp_a0;
-    u8 *var_s0;
-    s32 var_s3;
-    s32 var_s4;
-    s32 var_s5;
-    var_s1 = 1;
-    var_s0 = arg0;
-    var_s2 = 0;
-    var_s3 = 1;
-    var_s4 = 6;
-    ;
-    do {
-        temp_v0 = *((s16 *)(var_s0 + 0x114));
-        temp_a0 = var_s0 + 0x114;
-        switch (temp_v0) {
+    for (i = 0; i < 20; i++) {
+        p = &arg0->panels[i];
+        if ((p->h.type == 2 || p->h.type == 3) && p->h.animState != 0) {
+            func_82608EC4((u8 *)p, first);
+            first = 0;
+        }
+    }
+}
+void func_82613BE0(BattlePrepUi *arg0) {
+    s32 first = 1;
+    s32 i;
+    BattlePrepPanel *p;
+
+    for (i = 0; i < 20; i++) {
+        p = &arg0->panels[i];
+        if ((p->h.type == 7) && p->h.animState != 0) {
+            func_826090F4((u8 *)p, first);
+            first = 0;
+        }
+    }
+}
+void func_82613C64(BattlePrepUi *arg0) {
+    s32 first = 1;
+    s32 i;
+    BattlePrepPanel *p;
+
+    for (i = 0; i < 20; i++) {
+        p = &arg0->panels[i];
+        switch (p->h.type) {
         case 1:
-            temp_a1_2 = var_s1;
-            if ((*((s16 *)(temp_a0 + 6))) != 0) {
-                var_s1 = 0;
-                func_8260C7D4(temp_a0, temp_a1_2);
+            if (p->h.animState != 0) {
+                func_82609730(p, first);
+                first = 0;
             }
             break;
-        case 6:
-            temp_a1 = var_s1;
-            if ((*((s16 *)((new_var = temp_a0 + 6)))) != 0) {
-                var_s1 = 0;
-                func_8260C988(temp_a0, temp_a1);
-            }
-            break;
-        }
-        var_s2 += 0x298;
-        var_s0 += 0x298;
-    } while (var_s2 != 0x33E0);
-}
-
-void func_82614250(void *arg0) {
-    unsigned short state1;
-    s16 state2;
-    s32 index;
-    void *entry;
-    u8 *new_var;
-    void *record;
-    unsigned int one;
-    state1 = 1;
-    entry = arg0;
-    index = 0;
-    one = 1;
-    do {
-        record = ((u8 *)entry) + 0x114;
-        new_var = ((u8 *)entry) + 0x114;
-        if ((*((s16 *)new_var)) == one) {
-            if (1) {
-                if ((*((s16 *)(((u8 *)record) + 6))) != 0) {
-                    func_8260CC24(record, 0, state1);
-                    state1 = 0;
-                }
-            }
-        }
-        index += 0x298;
-        entry = ((u8 *)entry) - -0x298;
-    } while (index < 0x33E0);
-    entry = arg0;
-    state2 = 1;
-    index = 0; do { record = ((u8 *)entry) + 0x114; if ((*((s16 *)(((u8 *)entry) + 0x114))) == one) {
-        if ((*((s16 *)(((u8 *)record) + 6))) != 0) {
-            func_8260CC24(record, one, state2);
-            state2 = 0;
-        }
-      }
-      index += 0x298;
-      entry = ((u8 *)entry) + 0x298;
-    } while (index != 0x33E0);
-}
-
-void func_82614324(void *arg0) {
-    s32 var_s1;
-    s32 var_s2;
-    void *var_s0;
-    s16 temp_v0;
-    void *temp_a0;
-    void *temp_a0_2;
-    s32 temp_a1;
-    var_s1 = 1;
-    var_s0 = arg0;
-    var_s2 = 0;
-    do {
-        temp_v0 = *(s16 *)((u8 *)var_s0 + 0x114);
-        temp_a0 = (u8 *)var_s0 + 0x114;
-        switch (temp_v0) {
         case 4:
-            temp_a1 = var_s1;
-            if (*(s16 *)((u8 *)temp_a0 + 6) != 0) { var_s1 = 0; func_8260CF84(temp_a0, temp_a1); }
+            if (p->h.animState != 0) {
+                func_82609868(p, first, p->u.d4.image);
+                first = 0;
+            }
             break;
         case 6:
-            temp_a0_2 = temp_a0;
-            temp_a1 = var_s1;
-            if (*(s16 *)((u8 *)temp_a0_2 + 6) != 0) { var_s1 = 0; func_8260D440(temp_a0_2, temp_a1); }
+            if (p->h.animState != 0) {
+                func_82609868(p, first, p->u.d6.image);
+                first = 0;
+            }
             break;
         }
-        var_s2 += 0x298;
-        var_s0 = (u8 *)var_s0 + 0x298;
-    } while (var_s2 != 0x33E0);
+    }
 }
+void func_82613D60(BattlePrepUi *arg0) {
+    s32 first = 1;
+    s32 i;
+    BattlePrepPanel *p;
 
-void func_826143E4(void *arg0) {
-    s32 temp_a1;
-    s32 var_s2;
-    s32 var_s1;
-    u8 *temp_a0;
-    u8 *var_s0;
-
-    var_s2 = 1;
-    var_s0 = arg0;
-    var_s1 = 0;
-    do {
-        temp_a0 = var_s0 + 0x114;
-        if (*(s16 *)(var_s0 + 0x114) == 1) {
-            temp_a1 = var_s2;
-            if (*(s16 *)(temp_a0 + 6) != 0) {
-                var_s2 = 0;
-                func_8260D820(temp_a0, temp_a1);
+    for (i = 0; i < 20; i++) {
+        p = &arg0->panels[i];
+        switch (p->h.type) {
+        case 4:
+            if (p->h.animState != 0) {
+                func_82609A88(p, first);
+                first = 0;
             }
-        }
-        var_s1 += 0x298;
-        var_s0 += 0x298;
-    } while (var_s1 != 0x33E0);
-}
-
-void func_82614468(void *arg0) {
-    s32 temp_a1;
-    s32 var_s2;
-    s32 var_s1;
-    u8 *temp_a0;
-    u8 *var_s0;
-
-    var_s2 = 1;
-    var_s0 = arg0;
-    var_s1 = 0;
-    do {
-        temp_a0 = var_s0 + 0x114;
-        if (*(s16 *)(var_s0 + 0x114) == 6) {
-            temp_a1 = var_s2;
-            if (*(s16 *)(temp_a0 + 6) != 0) {
-                var_s2 = 0;
-                func_8260DB98(temp_a0, temp_a1);
+            break;
+        case 6:
+            if (p->h.animState != 0) {
+                func_82609D84(p, first);
+                first = 0;
             }
+            break;
         }
-        var_s1 += 0x298;
-        var_s0 += 0x298;
-    } while (var_s1 != 0x33E0);
+    }
 }
+void func_82613E20(BattlePrepUi *arg0) {
+    s32 first = 1;
+    s32 i;
+    BattlePrepPanel *p;
 
-void func_826144EC(void *arg0) {
-    s32 temp_a1;
-    s32 var_s2;
-    s32 var_s1;
-    u8 *temp_a0;
-    u8 *var_s0;
+    for (i = 0; i < 20; i++) {
+        p = &arg0->panels[i];
+        if ((p->h.type == 7) && p->h.animState != 0) {
+            func_8260933C((u8 *)p, first);
+            first = 0;
+        }
+    }
+}
+void func_82613EA4(BattlePrepUi *arg0) {
+    s32 first = 1;
+    s32 i;
+    BattlePrepPanel *p;
 
-    var_s2 = 1;
-    var_s0 = arg0;
-    var_s1 = 0;
-    do {
-        temp_a0 = var_s0 + 0x114;
-        if (*(s16 *)(var_s0 + 0x114) == 6) {
-            temp_a1 = var_s2;
-            if (*(s16 *)(temp_a0 + 6) != 0) {
-                var_s2 = 0;
-                func_8260DD84(temp_a0, temp_a1);
+    for (i = 0; i < 20; i++) {
+        p = &arg0->panels[i];
+        switch (p->h.type) {
+        case 8:
+            if (p->h.animState != 0) {
+                func_8260BD50((u8 *)p, first);
+                first = 0;
             }
-        }
-        var_s1 += 0x298;
-        var_s0 += 0x298;
-    } while (var_s1 != 0x33E0);
-}
-
-extern void func_8260E140(u8 *arg0, s32 arg1);
-void func_82614570(void *arg0) {
-    void *var_s0;
-    s32 var_s1;
-    s32 var_s2;
-    s16 temp_v0;
-    void *temp_a0;
-    s32 temp_a1;
-
-    var_s1 = 1;
-    var_s0 = arg0;
-    var_s2 = 0;
-    do {
-        temp_v0 = *(s16 *)((u8 *)var_s0 + 0x114);
-        temp_a0 = (u8 *)var_s0 + 0x114;
-        switch (temp_v0) {
-        case 9:
-            if (*(s16 *)((u8 *)temp_a0 + 6)) { temp_a1 = var_s1; var_s1 = 0; func_8260E03C(temp_a0, temp_a1); }
             break;
         case 0xB:
-            if (*(s16 *)((u8 *)temp_a0 + 6)) { temp_a1 = var_s1; var_s1 = 0; func_8260E140(temp_a0, temp_a1); }
+            if (p->h.animState != 0) {
+                func_8260BE24((u8 *)p, first);
+                first = 0;
+            }
             break;
         }
-        var_s2 += 0x298;
-        var_s0 = (u8 *)var_s0 + 0x298;
-    } while (var_s2 != 0x33E0);
+    }
 }
+void func_82613F64(BattlePrepUi *arg0) {
+    s32 first = 1;
+    s32 i;
+    BattlePrepPanel *p;
 
+    for (i = 0; i < 20; i++) {
+        p = &arg0->panels[i];
+        switch (p->h.type) {
+        case 4:
+            if (p->h.animState != 0) {
+                func_8260A0B8(p, first);
+                first = 0;
+            }
+            break;
+        case 6:
+            if (p->h.animState != 0) {
+                func_8260A6B4(p, first);
+                first = 0;
+            }
+            break;
+        case 7:
+            if (p->h.animState != 0) {
+                func_8260AF30(p, first);
+                first = 0;
+            }
+            break;
+        case 8:
+            if (p->h.animState != 0) {
+                func_8260B424(p, first);
+                first = 0;
+            }
+            break;
+        case 11:
+            if (p->h.animState != 0) {
+                func_8260BBA8(p, first);
+                first = 0;
+            }
+            break;
+        }
+    }
+}
+void func_82614088(BattlePrepUi *arg0) {
+    s32 first = 1;
+    s32 i;
+    BattlePrepPanel *p;
+
+    for (i = 0; i < 20; i++) {
+        p = &arg0->panels[i];
+        if ((p->h.type == 6) && p->h.animState != 0) {
+            func_8260BEF4(p, first);
+            first = 0;
+        }
+    }
+}
+void func_8261410C(BattlePrepUi *arg0) {
+    s32 first = 1;
+    s32 i;
+    BattlePrepPanel *p;
+
+    for (i = 0; i < 20; i++) {
+        p = &arg0->panels[i];
+        if ((p->h.type == 1) && p->h.animState != 0) {
+            func_8260C2B0((u8 *)p, first);
+            first = 0;
+        }
+    }
+}
+void func_82614190(BattlePrepUi *arg0) {
+    s32 first = 1;
+    s32 i;
+    BattlePrepPanel *p;
+
+    for (i = 0; i < 20; i++) {
+        p = &arg0->panels[i];
+        switch (p->h.type) {
+        case 1:
+            if (p->h.animState != 0) {
+                func_8260C7D4(p, first);
+                first = 0;
+            }
+            break;
+        case 6:
+            if (p->h.animState != 0) {
+                func_8260C988(p, first);
+                first = 0;
+            }
+            break;
+        }
+    }
+}
+// Two passes over the type 1 card rows: func_8260CC24 draws the cards' lower then upper part.
+void func_82614250(BattlePrepUi *arg0) {
+    s32 first;
+    s32 i;
+    BattlePrepPanel *p;
+
+    first = 1;
+    for (i = 0; i < 20; i++) {
+        p = &arg0->panels[i];
+        if (p->h.type == 1 && p->h.animState != 0) {
+            func_8260CC24((u8 *)p, 0, first);
+            first = 0;
+        }
+    }
+    first = 1;
+    for (i = 0; i < 20; i++) {
+        p = &arg0->panels[i];
+        if (p->h.type == 1 && p->h.animState != 0) {
+            func_8260CC24((u8 *)p, 1, first);
+            first = 0;
+        }
+    }
+}
+void func_82614324(BattlePrepUi *arg0) {
+    s32 first = 1;
+    s32 i;
+    BattlePrepPanel *p;
+
+    for (i = 0; i < 20; i++) {
+        p = &arg0->panels[i];
+        switch (p->h.type) {
+        case 4:
+            if (p->h.animState != 0) {
+                func_8260CF84((u8 *)p, first);
+                first = 0;
+            }
+            break;
+        case 6:
+            if (p->h.animState != 0) {
+                func_8260D440(p, first);
+                first = 0;
+            }
+            break;
+        }
+    }
+}
+void func_826143E4(BattlePrepUi *arg0) {
+    s32 first = 1;
+    s32 i;
+    BattlePrepPanel *p;
+
+    for (i = 0; i < 20; i++) {
+        p = &arg0->panels[i];
+        if ((p->h.type == 1) && p->h.animState != 0) {
+            func_8260D820((u8 *)p, first);
+            first = 0;
+        }
+    }
+}
+void func_82614468(BattlePrepUi *arg0) {
+    s32 first = 1;
+    s32 i;
+    BattlePrepPanel *p;
+
+    for (i = 0; i < 20; i++) {
+        p = &arg0->panels[i];
+        if ((p->h.type == 6) && p->h.animState != 0) {
+            func_8260DB98((u8 *)p, first);
+            first = 0;
+        }
+    }
+}
+void func_826144EC(BattlePrepUi *arg0) {
+    s32 first = 1;
+    s32 i;
+    BattlePrepPanel *p;
+
+    for (i = 0; i < 20; i++) {
+        p = &arg0->panels[i];
+        if ((p->h.type == 6) && p->h.animState != 0) {
+            func_8260DD84((u8 *)p, first);
+            first = 0;
+        }
+    }
+}
+void func_82614570(BattlePrepUi *arg0) {
+    s32 first = 1;
+    s32 i;
+    BattlePrepPanel *p;
+
+    for (i = 0; i < 20; i++) {
+        p = &arg0->panels[i];
+        switch (p->h.type) {
+        case 9:
+            if (p->h.animState != 0) {
+                func_8260E03C((u8 *)p, first);
+                first = 0;
+            }
+            break;
+        case 0xB:
+            if (p->h.animState != 0) {
+                func_8260E140((u8 *)p, first);
+                first = 0;
+            }
+            break;
+        }
+    }
+}
 extern Gfx *D_800D0510;
-extern u8 D_80094E78[];
+// PORT: D_80094E78 is declared in a header
 extern s16 D_826157B8[];
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_826082C0(u8 *, u8 *, s32, s32);
@@ -6865,7 +6293,6 @@ void func_82614630(void *arg0) {
 
 // PORT: func_8004D19C is declared in port_types.h
 extern void func_82607E40(u8 *, u8 *, u8 *, u8 *, s32);
-extern u8 D_80094E78[];
 extern u8 D_8261551C[];
 extern u8 D_82615520[];
 void func_8261479C(void *arg0) {
@@ -6900,99 +6327,75 @@ void func_826148D4(void *arg0) {
     func_8004D19C(0x141, 0xD4, result, 1, 0);
 }
 
-typedef struct unk_func_82614A0C {
-    /* 0x000 */ u8 unk_000[0x114];
-    /* 0x114 */ u8 unk_114[0x30];
-    /* 0x144 */ u8 unk_144[0x154];
-} unk_func_82614A0C;
 extern void func_8260E4A8(void *, s32);
 extern void func_8260E684(void *, s32);
 extern void func_8260EA60(void *, s32);
 extern void func_8260ED40(void *, s32);
-void func_82614A0C(void *arg0) {
-    s32 first;
+void func_82614A0C(BattlePrepUi *arg0) {
+    s32 first = 1;
     s32 i;
-    u8 *entry;
-    u8 *sub;
+    BattlePrepPanel *p;
 
-    first = 1;
     for (i = 0; i < 20; i++) {
-        entry = ((unk_func_82614A0C *)arg0)[i].unk_114;
-        switch (*(s16 *)entry) {
-            case 4:
-                sub = ((unk_func_82614A0C *)arg0)[i].unk_144;
-                if (*(s16 *)(entry + 6) != 0) {
-                    func_8260E1B4(entry, first, *(s32 **)(sub + 0xC), *(s32 **)(sub + 0x10), 255);
-                    first = 0;
-                }
-                break;
-            case 6:
-                sub = ((unk_func_82614A0C *)arg0)[i].unk_144;
-                if (*(s16 *)(entry + 6) != 0) {
-                    func_8260E1B4(entry, first, *(s32 **)(sub + 0x200), *(s32 **)(sub + 0x204), 255 - *(s16 *)(sub + 0x1E));
-                    first = 0;
-                }
-                break;
-            case 5:
-                if (*(s16 *)(entry + 6) != 0) {
-                    func_8260E2C4(entry, first);
-                    first = 0;
-                }
-                break;
-            case 7:
-                if (*(s16 *)(entry + 6) != 0) {
-                    func_8260E398(entry, first);
-                    first = 0;
-                }
-                break;
-            case 8:
-                if (*(s16 *)(entry + 6) != 0) {
-                    func_8260E4A8(entry, first);
-                    first = 0;
-                }
-                break;
-            case 9:
-                if (*(s16 *)(entry + 6) != 0) {
-                    func_8260E684(entry, first);
-                    first = 0;
-                }
-                break;
-            case 10:
-                if (*(s16 *)(entry + 6) != 0) {
-                    func_8260EA60(entry, first);
-                    first = 0;
-                }
-                break;
-            case 11:
-                if (*(s16 *)(entry + 6) != 0) {
-                    func_8260ED40(entry, first);
-                    first = 0;
-                }
-                break;
+        p = &arg0->panels[i];
+        switch (p->h.type) {
+        case 4:
+            if (p->h.animState != 0) {
+                func_8260E1B4(p, first, (s32 *)p->u.d4.name, (s32 *)p->u.d4.title, 255);
+                first = 0;
+            }
+            break;
+        case 6:
+            if (p->h.animState != 0) {
+                func_8260E1B4(p, first, (s32 *)p->u.d6.name, (s32 *)p->u.d6.title, 255 - p->u.d6.unk_1E);
+                first = 0;
+            }
+            break;
+        case 5:
+            if (p->h.animState != 0) {
+                func_8260E2C4(p, first);
+                first = 0;
+            }
+            break;
+        case 7:
+            if (p->h.animState != 0) {
+                func_8260E398(p, first);
+                first = 0;
+            }
+            break;
+        case 8:
+            if (p->h.animState != 0) {
+                func_8260E4A8(p, first);
+                first = 0;
+            }
+            break;
+        case 9:
+            if (p->h.animState != 0) {
+                func_8260E684(p, first);
+                first = 0;
+            }
+            break;
+        case 10:
+            if (p->h.animState != 0) {
+                func_8260EA60(p, first);
+                first = 0;
+            }
+            break;
+        case 11:
+            if (p->h.animState != 0) {
+                func_8260ED40(p, first);
+                first = 0;
+            }
+            break;
         }
     }
 }
 
-extern s16 D_8261A490[];
-extern u16 D_8261A494;
-extern s16 D_8261DA4C;
-extern void func_82614A0C(void *arg0);
 extern void func_82614630(void *arg0);
 extern void func_8261479C(void *arg0);
 extern void func_826148D4(void *arg0);
-extern void func_826139D4(void *arg0);
-extern void func_82613A4C(void *arg0);
-extern void func_82613AC4(void *arg0);
-extern void func_82613B48(void *arg0);
-extern void func_82613BE0(void *arg0);
-extern void func_82613E20(void *arg0);
-extern void func_82614088(void *arg0);
-extern void func_8261410C(void *arg0);
-extern void func_826143E4(void *arg0);
-extern void func_82614468(void *arg0);
-extern void func_826144EC(void *arg0);
 s32 func_82614BD0(void) {
-    void *s0 = &D_8261A490;
+    BattlePrepUi *s0 = &D_8261A490;
 
     if (*(u16 *)((u8 *)s0 + 4) & 1) {
         func_82613A4C(s0);
@@ -7015,79 +6418,62 @@ s32 func_82614BD0(void) {
         func_82614570(s0);
         func_82614A0C(s0);
         func_826144EC(s0);
-        if (D_8261DA4C != 0) {
-            func_82614630(&D_8261DA4C);
+        if (D_8261A490.unk_35BC.state != 0) {
+            func_82614630(&D_8261A490.unk_35BC);
         }
         func_8261479C(s0);
-        if (D_8261DA4C) {
+        if (D_8261A490.unk_35BC.state) {
         }
         func_826148D4(s0);
     }
-    return (D_8261A494 & 1) != 0;
+    return (D_8261A490.flags & 1) != 0;
 }
-
-typedef struct {
-    s16 mode;
-    s16 unk2;
-    u16 flags;
-    s16 unk6;
-    u8 pad8[0xA];
-    s16 unk12;
-    u8 pad14[4];
-    s16 count;
-    u8 pad1A[0x34F4 - 0x1A];
-    void *entries[1];
-} S_82614CE0;
-extern u8 D_8261A5A4[];
 
 s32 func_82614CE0(void) {
     s32 ret = 0;
-    s16 *fields = D_8261A490;
-    S_82614CE0 *base = (S_82614CE0 *)&D_8261A490;
+    BattlePrepUi *st = &D_8261A490;
     s32 i;
-    void *entry;
+    BattlePrepPanel *entry;
 
-    if ((base->flags & 1) && fields[1] == 0) {
-        fields[1] = 1;
-        fields[3] = 0;
-        fields[12] = 0;
-        switch (fields[0]) {
+    if ((st->flags & 1) && st->phase == 0) {
+        st->phase = 1;
+        st->timer = 0;
+        st->activeCount = 0;
+        switch (st->mode) {
             case 0:
-                for (i = 0; i < fields[9]; i++) {
-                    base->entries[fields[12]] = func_82604C40(1, i, D_8261A5A4, 0x14);
-                    fields[12]++;
+                for (i = 0; i < st->rowCount; i++) {
+                    st->activePanels[st->activeCount] = func_82604C40(1, i, st->panels, 0x14);
+                    st->activeCount++;
                 }
-                base->entries[fields[12]] = func_82604C40(2, 0, D_8261A5A4, 0x14);
-                fields[12]++;
-                entry = func_82604C40(3, 0, D_8261A5A4, 0x14);
+                st->activePanels[st->activeCount] = func_82604C40(2, 0, st->panels, 0x14);
+                st->activeCount++;
+                entry = func_82604C40(3, 0, st->panels, 0x14);
                 if (entry != NULL) {
-                    base->entries[fields[12]] = entry;
-                    fields[12]++;
+                    st->activePanels[st->activeCount] = entry;
+                    st->activeCount++;
                 }
                 break;
             case 1:
                 for (i = 0; i < 2; i++) {
-                    base->entries[fields[12]] = func_82604C40(6, i, D_8261A5A4, 0x14);
-                    fields[12]++;
+                    st->activePanels[st->activeCount] = func_82604C40(6, i, st->panels, 0x14);
+                    st->activeCount++;
                 }
                 break;
         }
-        for (i = 0; i < base->count; i++) {
-            func_8260675C(base->entries[i]);
+        for (i = 0; i < st->activeCount; i++) {
+            func_8260675C((u8 *)st->activePanels[i]);
         }
         ret = 1;
     }
     return ret;
 }
 
-extern s16 D_8261A492;
-extern u16 D_8261A494;
 
 s32 func_82614F0C(void) {
     s32 var_v1;
 
     var_v1 = 0;
-    if ((D_8261A494 & 1) && (D_8261A492 == 0)) {
+    if ((D_8261A490.flags & 1) && (D_8261A490.phase == 0)) {
         var_v1 = 1;
     }
     return var_v1;
@@ -7139,7 +6525,6 @@ void func_82614F40(u16 *arg0, u16 *arg1, u16 arg2, s32 arg3) {
 }
 
 /* mkdraft:func_826150A4 begin */
-extern s8 *HAL_Strcpy(s8 *, s8 *);
 // PORT: func_8004C54C is declared in port_types.h
 
 // FAKE: arg5 is int rather than the s32 (long) used elsewhere in this file; the comparison

@@ -2,7 +2,8 @@
 #include "fragment47.h"
 
 
-extern s32 func_87F04314(s16, s8, s8, s32, s8, s8, s8, s8, s8, void *, void *, void *);
+extern s32 func_87F04314(s16 bank, s8 labelColumn, s8 labelRow, const char *label, s8 column, s8 row, s8 kind, s8 width,
+                  s8 decimals, void *value, void *min, void *max);
 void func_8600B610(void) {
     *(s32 *)(D_8600DE30 + 0x0) = 6;
     *(f64 *)(D_8600DE30 + 0x8) = 1.0;
@@ -97,23 +98,18 @@ void func_8600B610(void) {
 extern u8 D_8600DE60[];
 extern u8 D_8600DEA0[];
 extern u8 D_8600DEA8[];
-extern u8 D_8600DEB0[];
 extern u8 D_8600DEF0[];
 extern u8 D_8600DEF8[];
 extern u8 D_8600DF10[];
 extern u8 D_8600DF00[];
 extern u8 D_8600DF18[];
-extern u8 D_8600DF20[];
 extern u8 D_8600E0DC[];
-extern u8 D_87F0FB30[];
 extern u8 D_8600E100[];
 extern u8 D_8600DED8[];
-extern u8 D_8600DEE0[];
 extern u8 D_8600DED0[];
 extern u8 D_8600DE58[];
 extern u8 D_8600DFF8[];
 extern u8 D_8600E000[];
-extern u8 D_8600E038[];
 extern u8 D_8600E03C[];
 
 void func_8600BA50(void) {
@@ -126,71 +122,74 @@ void func_8600BA50(void) {
     page = 0;
     group = page;
     row = 0;
-    func_87F04314(group, 0, (s8)row, (s32)D_8600D9F0, 28, (s8)row++, 11, 16, 0, D_8600DE50, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600D9FC, 28, (s8)row++, 11, 16, 0, D_8600DE60, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DA08, 28, (s8)row++, 11, 13, 3, D_8600DF48, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DA18, 28, (s8)row++, 11, 13, 3, D_8600DF98, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DA2C, 28, (s8)row++, 11, 13, 3, D_8600DFA0, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DA40, 28, (s8)row++, 11, 13, 3, D_8600DFA0, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DA54, 28, (s8)row++, 11, 16, 0, D_8600DEA0, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DA60, 28, (s8)row++, 11, 16, 0, D_8600DEA8, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DA74, 28, (s8)row++, 11, 16, 0, D_8600DEB0, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DA88, 28, (s8)row++, 11, 13, 3, D_8600DEF0, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DA94, 28, (s8)row++, 11, 13, 3, D_8600DEF8, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DAA4, 28, (s8)row++, 11, 16, 1, D_8600DF08, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DAB4, 28, (s8)row++, 11, 13, 3, D_8600DF10, D_8600D4C0, D_87F0FB98);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600D9F0, 28, (s8)row++, 11, 16, 0, D_8600DE50, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600D9FC, 28, (s8)row++, 11, 16, 0, D_8600DE60, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DA08, 28, (s8)row++, 11, 13, 3, D_8600DF48, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DA18, 28, (s8)row++, 11, 13, 3, D_8600DF98, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DA2C, 28, (s8)row++, 11, 13, 3, D_8600DFA0, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DA40, 28, (s8)row++, 11, 13, 3, D_8600DFA0, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DA54, 28, (s8)row++, 11, 16, 0, D_8600DEA0, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DA60, 28, (s8)row++, 11, 16, 0, D_8600DEA8, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DA74, 28, (s8)row++, 11, 16, 0, (void *)&D_8600DEB0, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DA88, 28, (s8)row++, 11, 13, 3, D_8600DEF0, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DA94, 28, (s8)row++, 11, 13, 3, D_8600DEF8, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DAA4, 28, (s8)row++, 11, 16, 1, D_8600DF08, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DAB4, 28, (s8)row++, 11, 13, 3, D_8600DF10, D_8600D4C0, D_87F0FB98);
     page++;
     group = page;
     row = 0;
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DAC4, 28, (s8)row++, 11, 13, 3, D_8600DF00, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DAD4, 28, (s8)row++, 11, 13, 3, D_8600DF18, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DAE0, 28, (s8)row++, 11, 13, 3, D_8600DF20, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DAEC, 28, (s8)row++, 11, 3, 5, D_8600E0E0, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DAF8, 28, (s8)row++, 11, 3, 5, D_8600E0E8, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DB04, 28, (s8)row++, 11, 3, 5, D_8600E0F0, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DB14, 28, (s8)row++, 11, 3, 5, D_8600E0F8, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DB28, 28, (s8)row++, 6, 16, 0, D_8600E0DC, D_87F0FB30, D_87F0FB34);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DB30, 28, (s8)row++, 11, 3, 5, D_8600E100, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DB3C, 28, (s8)row++, 11, 3, 5, D_8600E108, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DB48, 28, (s8)row++, 11, 16, 0, D_8600DED8, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DB58, 28, (s8)row++, 11, 16, 0, D_8600DEE0, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DB68, 28, (s8)row++, 11, 16, 0, D_8600DEE8, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DB78, 25, (s8)row++, 6, 16, 0, D_8600DE30, D_87F0FB30, D_87F0FB2C);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DAC4, 28, (s8)row++, 11, 13, 3, D_8600DF00, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DAD4, 28, (s8)row++, 11, 13, 3, D_8600DF18, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DAE0, 28, (s8)row++, 11, 13, 3, (void *)&D_8600DF20, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DAEC, 28, (s8)row++, 11, 3, 5, D_8600E0E0, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DAF8, 28, (s8)row++, 11, 3, 5, D_8600E0E8, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DB04, 28, (s8)row++, 11, 3, 5, D_8600E0F0, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DB14, 28, (s8)row++, 11, 3, 5, D_8600E0F8, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DB28, 28, (s8)row++, 6, 16, 0, D_8600E0DC, D_87F0FB30, D_87F0FB34);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DB30, 28, (s8)row++, 11, 3, 5, D_8600E100, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DB3C, 28, (s8)row++, 11, 3, 5, D_8600E108, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DB48, 28, (s8)row++, 11, 16, 0, D_8600DED8, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DB58, 28, (s8)row++, 11, 16, 0, (void *)&D_8600DEE0, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DB68, 28, (s8)row++, 11, 16, 0, D_8600DEE8, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DB78, 25, (s8)row++, 6, 16, 0, D_8600DE30, D_87F0FB30, D_87F0FB2C);
     row++;
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DB8C, 25, (s8)row++, 11, 14, 1, D_8600DEB8, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DB98, 25, (s8)row++, 11, 14, 1, D_8600DEC0, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DBAC, 25, (s8)row++, 11, 14, 1, D_8600DEC8, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DBBC, 25, (s8)row++, 11, 14, 1, D_8600DED0, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DB8C, 25, (s8)row++, 11, 14, 1, D_8600DEB8, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DB98, 25, (s8)row++, 11, 14, 1, D_8600DEC0, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DBAC, 25, (s8)row++, 11, 14, 1, D_8600DEC8, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DBBC, 25, (s8)row++, 11, 14, 1, D_8600DED0, D_87F0FB90, D_87F0FB88);
     page++;
     group = page;
     row = 0;
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DBCC, 28, (s8)row++, 11, 16, 0, D_8600DF28, D_87F0FB98, D_8600D4A0);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DBD8, 28, (s8)row++, 11, 16, 0, D_8600DE58, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DBE4, 28, (s8)row++, 11, 13, 5, D_8600DFF8, D_8600D490, D_8600D498);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DBF4, 28, (s8)row++, 11, 13, 5, D_8600E000, D_87F0FB90, D_87F0FB98);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DBCC, 28, (s8)row++, 11, 16, 0, D_8600DF28, D_87F0FB98, D_8600D4A0);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DBD8, 28, (s8)row++, 11, 16, 0, D_8600DE58, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DBE4, 28, (s8)row++, 11, 13, 5, D_8600DFF8, D_8600D490, D_8600D498);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DBF4, 28, (s8)row++, 11, 13, 5, D_8600E000, D_87F0FB90, D_87F0FB98);
     row++;
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DC08, 28, (s8)row++, 11, 1, 4, D_8600DF78, D_87F0FB90, D_8600E008);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DC18, 28, (s8)row++, 11, 1, 4, D_8600DF70, D_87F0FB90, D_8600E008);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DC28, 28, (s8)row++, 11, 1, 4, D_8600DF88, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DC34, 28, (s8)row++, 11, 1, 4, D_8600DF80, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DC40, 28, (s8)row++, 11, 1, 4, D_8600DF50, D_87F0FB90, D_8600E008);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DC58, 28, (s8)row++, 11, 1, 4, D_8600DF58, D_87F0FB90, D_8600E008);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DC70, 28, (s8)row++, 11, 1, 4, D_8600DF68, D_87F0FB90, D_87F0FB88);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DC84, 28, (s8)row++, 11, 1, 4, D_8600DF60, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DC08, 28, (s8)row++, 11, 1, 4, D_8600DF78, D_87F0FB90, D_8600E008);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DC18, 28, (s8)row++, 11, 1, 4, D_8600DF70, D_87F0FB90, D_8600E008);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DC28, 28, (s8)row++, 11, 1, 4, D_8600DF88, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DC34, 28, (s8)row++, 11, 1, 4, D_8600DF80, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DC40, 28, (s8)row++, 11, 1, 4, D_8600DF50, D_87F0FB90, D_8600E008);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DC58, 28, (s8)row++, 11, 1, 4, D_8600DF58, D_87F0FB90, D_8600E008);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DC70, 28, (s8)row++, 11, 1, 4, D_8600DF68, D_87F0FB90, D_87F0FB88);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DC84, 28, (s8)row++, 11, 1, 4, D_8600DF60, D_87F0FB90, D_87F0FB88);
     row++;
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DC98, 25, (s8)row++, 6, 16, 0, D_8600E040, D_87F0FB30, D_87F0FB2C);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DCA8, 28, (s8)row++, 6, 16, 0, D_8600E038, D_87F0FB30, D_87F0FB2C);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DCB8, 25, (s8)row++, 6, 16, 0, D_8600E03C, D_87F0FB30, D_8600D4A8);
-    func_87F04314(group, 0, (s8)row, (s32)D_8600DCC4, 25, (s8)row++, 6, 16, 0, D_8600E044, D_87F0FB34, D_8600D4AC);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DC98, 25, (s8)row++, 6, 16, 0, D_8600E040, D_87F0FB30, D_87F0FB2C);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DCA8, 28, (s8)row++, 6, 16, 0, (void *)&D_8600E038, D_87F0FB30, D_87F0FB2C);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DCB8, 25, (s8)row++, 6, 16, 0, D_8600E03C, D_87F0FB30, D_8600D4A8);
+    func_87F04314(group, 0, (s8)row, (const char *)D_8600DCC4, 25, (s8)row++, 6, 16, 0, D_8600E044, D_87F0FB34, D_8600D4AC);
 }
 
 #include "color_adjustment.h"
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern void *func_8004DDF4(s32);
-extern void *func_8004DFEC(s32, s32, ColorAdjustment);
-extern ColorAdjustment func_87F0AD50(s32, s32, s32);
+// PORT: func_8004DDF4 is declared in 4CC20.h
+#include "3A00.h"
+#include "4CC20.h"
+#include "3280.h"
+extern void *func_8004DFEC(void *, s32, ColorAdjustment);
+extern ColorAdjustment func_87F0AD50(void *, s32, s32);
 void func_8600CD10(void **arg0, s32 arg1) {
     u8 *pool;
     s32 i;

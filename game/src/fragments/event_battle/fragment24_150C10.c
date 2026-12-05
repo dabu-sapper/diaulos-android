@@ -2,7 +2,7 @@
 #include "fragment24.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-s32 func_800718B8(s32);
+// PORT: func_800718B8 is declared in port_types.h
 
 
 
@@ -233,7 +233,7 @@ s32 func_82B01254(void *arg0, s32 arg1) {
     return 0;
 }
 
-extern s32 func_80071CD0(s32, s32);
+extern s32 func_80071CD0(u8 *, s32); // PORT: the bit array is a pointer
 extern s32 func_80071210(u8 *);
 extern s32 func_80071230(u8 *);
 extern s32 func_80071890(void *, s32);
@@ -260,7 +260,7 @@ s32 TeamRules_ValidateSelection(s16 *per_mon, s16 *team_error, u8 *rules, s32 co
             record = i * 88 + (u8 *)records;
             species = record[0];
             if (species != 0) {
-                if (((record[30]) & 1) || func_80071CD0((s32)(rules + 0x14), species - 1) == 0) {
+                if (((record[30]) & 1) || func_80071CD0((u8 *)(rules + 0x14), species - 1) == 0) {
                     flags = 1;
                 }
                 if (func_82B01254(rules, (record[29])) == 0) flags |= 2;
@@ -315,7 +315,7 @@ s32 TeamRules_ValidateSelection(s16 *per_mon, s16 *team_error, u8 *rules, s32 co
 
 // PORT: func_8004C874 is declared in port_types.h
 
-s32 func_82B0173C(s32 arg0, s32 arg1) {
+void *func_82B0173C(s32 arg0, s32 arg1) { // PORT: returns text (was s32)
     void *result = 0; // PORT: a pointer (was 32-bit)
 
     switch (arg0) {
@@ -355,8 +355,8 @@ s32 func_82B0173C(s32 arg0, s32 arg1) {
     return result;
 }
 
-extern s32 func_82B0173C(s32, s32);
-void func_82B01850(s32 arg0, s32 arg1) {
+extern void *func_82B0173C(s32, s32);
+void *func_82B01850(s32 arg0, s32 arg1) { // PORT: was void; callers read v0 (text)
     s32 mode;
     switch (arg1 & 0xFFFF0000) {
     case 0x10000:
@@ -378,7 +378,7 @@ void func_82B01850(s32 arg0, s32 arg1) {
         mode = 0;
         break;
     }
-    func_82B0173C(arg0, mode);
+    return func_82B0173C(arg0, mode);
 }
 
 /* mkdraft:func_82B018CC begin */
@@ -574,7 +574,7 @@ void func_82B01F14(void *arg0) {
     *(Color_RGB8 *)((u8 *)arg0 + 0x4C) = D_82B085BC;
 }
 
-extern s32 func_80049148(s32, s32, void *);
+extern s32 func_80049148(s32 font, s32 flags, const char *format, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 // PORT: func_8004C874 is declared in port_types.h
 
 // Same code as func_82B02198, but GS takes the widest of the four strings
@@ -1071,7 +1071,7 @@ void func_82B02EDC(void *arg0) {
     }
 }
 
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 extern s32 func_8004D1FC(u8 *arg0);
 // PORT: func_8004C990 is declared in port_types.h
@@ -1120,7 +1120,7 @@ void func_82B02F78(u8 *arg0) {
 
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 extern Gfx * D_800D0510;
 void func_82B0341C(u8 *arg0, s32 arg1) {
     s16 *table;
@@ -1270,7 +1270,7 @@ void func_82B038BC(void *arg0) {
 
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_8004B35C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4);// PORT: as defined in game/src/4AC10.c
-void func_82B03934(s32 arg0, s32 arg1) { s32 temp = func_8004C990(0x156, 0); func_8004B35C(arg0, arg1, 0x78, 0x20, temp); }
+void func_82B03934(s32 arg0, s32 arg1) { void *temp = func_8004C990(0x156, 0); /* PORT: a texture pointer (was s32) */ func_8004B35C(arg0, arg1, 0x78, 0x20, temp); }
 
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
@@ -1284,7 +1284,7 @@ extern void func_82B03934(s32, s32);
 extern void func_8004C594(s32, s32);
 extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
 extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 extern f32 D_80087E50[];
 extern s16 D_82B08650[];
 extern u8 D_82B12450[];
@@ -1625,7 +1625,7 @@ void func_82B04624(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4)
 // PORT: func_8004C990 is declared in port_types.h
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern f32 D_80087E50[];
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 // PORT: func_8004C54C is declared in port_types.h
 extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
 extern void func_800498C4(void);
@@ -2057,7 +2057,7 @@ void func_82B05F60(void) {
 extern u8 D_82B12450[0xFF8];
 extern void func_82B05F60(void);
 extern void *func_82B02800(s32, s32);
-extern s32 func_82B0173C(s32, s32);
+extern void *func_82B0173C(s32, s32);
 extern s32 func_81700B8C(s32 arg0, const char *arg1);// PORT: as defined in game/src/fragments/battle_setup_ui_support/fragment18_code.c
 extern void func_81700CDC(s32 arg0);
 extern void func_82B02924(void *, s32);
@@ -2176,7 +2176,7 @@ void func_82B062F8(void *arg0, s32 arg1) {
 }
 
 extern u8 D_82B12450[0xFF8];
-extern s32 func_82B0173C(s32, s32);
+extern void *func_82B0173C(s32, s32);
 extern s32 func_81700B8C(s32 arg0, const char *arg1);// PORT: as defined in game/src/fragments/battle_setup_ui_support/fragment18_code.c
 extern void func_81700CDC(s32 arg0);
 extern void *func_82B02800(s32, s32);
@@ -2276,7 +2276,7 @@ extern void func_82B070B8(s32, s32);
 extern void func_82B01054(s32);
 extern void func_82B05F60(void);
 extern void func_82B06360(s32);
-extern s32 func_82B0173C(s32, s32);
+extern void *func_82B0173C(s32, s32);
 extern s32 func_81700B8C(s32 arg0, const char *arg1);// PORT: as defined in game/src/fragments/battle_setup_ui_support/fragment18_code.c
 extern void func_81700CDC(s32 arg0);
 extern void *func_82B02800(s32, s32);
@@ -2535,7 +2535,7 @@ void func_82B06C98(void) {
 extern u8 D_82B12450[0xFF8];
 
 extern void func_82B05F60();
-extern s32 func_82B0173C(s32, s32);
+extern void *func_82B0173C(s32, s32);
 extern void *func_82B02800(s32, s32);
 extern void func_82B02924(void *, s32);
 extern void func_82B029B8(u8 *, s32);
@@ -2977,7 +2977,7 @@ void func_82B07BEC(void) {
     }
 }
 
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);

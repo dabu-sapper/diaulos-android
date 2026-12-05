@@ -1,0 +1,59 @@
+# Title -> main menu -> White City -> Mini-Game Park -> 1P Quiz (RIGHT on the park menu).
+# Answers 30 questions with the C buttons, waits for time-up, then goes through results, the "That's it!" menu and
+# Play again. @rng seeds the quiz's question order (its osGetCount seed) alike on both sides, so the questions match ares.
+@rng 1234
+2050
+50 START
+350
+50 A
+300
+A 400
+RIGHT 60 UP 60 LEFT 60
+A 700 shot:park_menu
+RIGHT 60 shot:park_quiz_cursor
+A 600 shot:quiz_enter
+600 shot:quiz_later
+A 400 shot:quiz_a
+A 400 shot:quiz_aa
+A 600 shot:quiz_aaa
+600 shot:quiz_q
+A 400 shot:quiz_answer
+CU 200 shot:quiz_pick1
+300 shot:quiz_q2
+CL 220
+CR 220
+CD 220
+CU 220
+CL 220
+CR 220
+CD 220
+CU 220
+CL 220
+CR 220
+CD 220
+CU 220
+CL 220
+CR 220
+CD 220
+CU 220
+CL 220
+CR 220
+CD 220
+CU 220
+CL 220
+CR 220
+CD 220
+CU 220
+CL 220
+CR 220
+CD 220
+CU 220
+CL 220
+CR 220
+shot:quiz_midgame
+2400 shot:quiz_timeup
+A 400 shot:quiz_res_a
+A 400 shot:quiz_res_aa
+A 600 shot:quiz_res_aaa
+A 600 shot:quiz_after
+A 600 shot:quiz_after_a

@@ -1,5 +1,8 @@
 #include "global.h"
 #include "57C0.h"
+#include "65820.h"
+#include "35D60.h"
+#include "AC80.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void profiler_log_vblank_time(void);
@@ -21,7 +24,6 @@ s32 func_80004BEC(u8 *arg0) {
     OSMesg msg;
 }
 
-extern s32 profiler_log_gfx_time(s32);
 s32 func_80004C14(S1_UnkStruct80001380 *arg0) {
     s32 var_v1 = 0;
 
@@ -73,7 +75,6 @@ s32 Sched_RequestTaskYield(void *arg) { // PORT: the task (was u32)
     return var_v1;
 }
 
-extern s32 profiler_log_gfx_time(s32);
 s32 Sched_HandleRspCompletion(u8 *arg) {
     S1_UnkStruct80001380 *arg0 = (S1_UnkStruct80001380 *)arg; // PORT: typed (were N64 offsets)
     s32 result;
@@ -123,7 +124,6 @@ s32 Sched_HandleRspCompletion(u8 *arg) {
     return result;
 }
 
-extern s32 profiler_log_gfx_time(s32);
 
 void Sched_HandleRdpCompletion(u8 *arg) {
     S1_UnkStruct80001380 *arg0 = (S1_UnkStruct80001380 *)arg; // PORT: typed (were N64 offsets)
@@ -289,8 +289,6 @@ s32 Sched_TryYieldActiveTask(void) {
     return var_v1;
 }
 
-extern void func_80064DF4(void);
-extern void Audio_StopProcessing(void);
 void Sched_HandlePreNMI(void) {
     S1_unk_D_800AA660 *var_s0;
     var_s0 = gSched.clients;
@@ -379,13 +377,13 @@ void Sched_HandleRspEvent(void) {
 
 void Sched_HandleRdpEvent(void) {
     Sched_HandleRdpCompletion((u8 *)gSched.gfxTask);
-    if (*(u16 *)((u8 *)gSched.gfxTask + 0x1C) == 3) {
+    if (((S1_UnkStruct80001380 *)gSched.gfxTask)->state == 3) { // PORT: was the u16 at 0x1C
         gSched.gfxTask = 0;
         gSched.unkA2C = 0;
     }
 }
 
-extern u8 D_800CD020[]; // the scheduler thread (an OSThread)
+// PORT: D_800CD020 is declared in a header
 void func_800053D4(void *arg0) {
     s32 sp24;
 
@@ -425,7 +423,7 @@ void func_800053D4(void *arg0) {
     }
 }
 
-extern u8 D_800CD020[]; // the scheduler thread (an OSThread)
+// PORT: D_800CD020 is declared in a header
 void Thread3_CreateThread(void) {
     gSched.clients = 0;
     gSched.running = 0;
@@ -475,7 +473,9 @@ void Sched_SubmitTask(void *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         Sched_ResetTaskState((u8 *)arg0);
-        taskType = *(s32 *)((u8 *)arg0 + 0x20);
+        // PORT: was the s32 at 0x20 (task.t.type on the N64); on the host that offset is inside the message queue
+        // (its msgCount, 1 for every task), which made the audio task look like a graphics task
+        taskType = ((S1_UnkStruct80001380 *)arg0)->task.t.type;
         switch (taskType) {
         case 2:
             gSched.nextAudioTask = arg0;

@@ -1,5 +1,12 @@
 #include "global.h"
 #include "fragment79.h"
+#include "6AA80.h" // PORT: unk_D_8009DF70_1C, the battle block D_841951F0 points to
+extern u8 func_80063454(u8, u8, u8, s32); // PORT: declaration kept from the port branch (merge)
+extern u8 func_80063660(u8); // PORT: declaration kept from the port branch (merge)
+extern s32 func_800632CC(s32 *, u8, u8, u8, s32); // PORT: declaration kept from the port branch (merge)
+extern u8 func_80063690(u8); // PORT: declaration kept from the port branch (merge)
+extern s32 func_800636C0(u8, u8); // PORT: declaration kept from the port branch (merge)
+extern s32 func_800643CC(s32, s32, s32); // PORT: declaration kept from the port branch (merge)
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8 Audio_LookupScaledRatio_fragment79(u16, u16);
@@ -13,7 +20,6 @@ const char D_8418B780[] = "maxHitWaza = %11s\n";
 const char D_8418B794[] = "now %11s atk %d dmg %d aph %d dph %d\n";
 const char D_8418B7BC[] = "candidate %11s atk %d dmg %d maph %d mdph %d val %d\n";
 const char D_8418B7F4[] = "change to %11s %3d\n";
-extern void func_8414C18C(void);
 void func_84148610(void) {
     func_84149400();
     func_8414C18C();
@@ -22,7 +28,6 @@ void func_84148610(void) {
     func_8414C4AC();
 }
 
-extern void func_84154948(u8);
 void func_84148650(u8 arg0) {
     func_84155A1C();
     func_84154948(arg0);
@@ -35,7 +40,6 @@ void func_84148680(void) {
     func_8414BEE8();
 }
 
-extern u8 *func_84154B30(u8);
 extern s32 func_84156618(u8, u8, u8);
 extern s32 func_800630C0(u8);
 
@@ -64,16 +68,15 @@ s32 func_841486B0(u8 arg0, u8 arg1) {
     }
     return v1;
 }
-extern u8 *func_84154B64(u8);
 extern void func_8414A180(void *, u8, u8);
-extern void func_84149D54(void *, u8, u8);
+extern void func_84149D54(Fragment79DamageContext *arg0, u8 arg1, u8 arg2);
 extern s32 BattleRecord_HasMove(u8 *, u8);
 void func_841487A8(u8 *arg0) {
     u8 side;
     u8 other;
     u8 move;
-    Calc_841487A8 calc;
-    u8 info[0xC];
+    Fragment79DamageContext calc;
+    Fragment79AccuracyContext info; // PORT: typed (was u8[0xC]; holds two pointers)
     u8 *rec;
     u8 *otherRec;
     s32 v;
@@ -88,7 +91,7 @@ void func_841487A8(u8 *arg0) {
         return;
     }
     func_84149D54(&calc, side, move);
-    func_8414A180(info, side, move);
+    func_8414A180(&info, side, move);
     switch (calc.effect) {
         case 0x07:
             return;
@@ -115,7 +118,7 @@ void func_841487A8(u8 *arg0) {
             if ((*(u16 *)(rec + 0x26) & 7) && !BattleRecord_HasMove(rec, 0xD6)) {
                 return;
             }
-            if (calc.unk_03 == 0) {
+            if (calc.power == 0) {
                 return;
             }
             break;
@@ -124,28 +127,28 @@ void func_841487A8(u8 *arg0) {
         return;
     }
     func_84149D0C(&calc);
-    func_8414A144(info);
+    func_8414A144((u8 *)&info);
     switch (calc.effect) {
         case 0x27:
         case 0x4B:
         case 0x50:
         case 0x91:
-            calc.amount = calc.amount * 0.4;
+            calc.damage = calc.damage * 0.4;
             break;
         case 0x97:
             if (func_84154B0C()[0x198] != 2) {
-                calc.amount = calc.amount * 0.4;
+                calc.damage = calc.damage * 0.4;
             }
             break;
         case 0x9B:
-            calc.amount = calc.amount * 0.65;
+            calc.damage = calc.damage * 0.65;
             break;
     }
-    if (*(u16 *)(arg0 + 4) < calc.amount) {
+    if (*(u16 *)(arg0 + 4) < calc.damage) {
         arg0[2] = move;
-        *(u16 *)(arg0 + 4) = calc.amount;
+        *(u16 *)(arg0 + 4) = calc.damage;
     }
-    v = info[2] * calc.amount / 255;
+    v = info.accuracy * calc.damage / 255;
     if (arg0 == 0) {} // FAKE
     if (*(u16 *)(arg0 + 6) < v) {
         arg0[3] = move;
@@ -153,8 +156,6 @@ void func_841487A8(u8 *arg0) {
     }
 }
 
-extern u8 *func_84154B64(u8);
-extern s32 func_800643CC(s32, s32, s32);
 void func_84148A4C(u8 *arg0) {
     s32 i;
     u8 *value;
@@ -170,7 +171,6 @@ void func_84148A4C(u8 *arg0) {
     } while (i != 0xFC);
 }
 
-extern u8 *D_84195208[];
 void func_84148AC8(u8 *arg0) {
     s32 i;
 
@@ -193,7 +193,6 @@ void func_84148B40(u8 *arg0) {
     }
 }
 
-extern u8 *D_841951F8[];
 u8 func_84148BB4(u8 arg0) {
     u8 index;
     s32 result;
@@ -257,15 +256,13 @@ s32 func_84148C74(u8 arg0) {
 }
 /* mkdraft:func_84148C74 end */
 
-extern u8 *D_841951F8[];
-extern u8 func_80062CE0(u8);
-extern s32 func_84156800(u8 *, s32);
-extern void func_84149D54(void *, u8, u8);
+extern s32 *func_80062CE0(u8); // PORT: returns a pointer (was declared u8)
+extern s32 func_84156800(void *, s32);
+extern void func_84149D54(Fragment79DamageContext *arg0, u8 arg1, u8 arg2);
 extern void func_841485A4(u8 *, u16, u16);
 extern void func_84154820(u8, u8);
 extern u32 func_8003570C(void);
 extern void func_841557B0(void);
-extern u8 *D_84195200[];
 void func_84148D54(u8 arg0) {
     u8 m;
     u8 r3;
@@ -286,7 +283,7 @@ void func_84148D54(u8 arg0) {
     u8 *own;
     u16 dmg;
     u8 other;
-    F84148D54_Ctx sp70;
+    Fragment79DamageContext sp70;
     u8 sp68[8];
 
     if (&move) {} // FAKE: keeps move in memory so m below is a real per-pass copy
@@ -304,14 +301,14 @@ void func_84148D54(u8 arg0) {
     func_84156800((u8 *)func_80062CE0(sp68[3]), 0);
     func_84149D54(&sp70, other, move);
     func_84149D0C(&sp70);
-    func_841485A4(&r0, sp70.dmg, *(u16 *)(sp70.unk_14 + 0x2A));
+    func_841485A4(&r0, sp70.damage, *(u16 *)(sp70.defender + 0x2A));
     _bzero(sp68, 8);
     sp68[0] = arg0;
     func_84148A4C(sp68);
     func_84149D54(&sp70, arg0, sp68[3]);
     func_84149D0C(&sp70);
-    hp = sp70.dmg;
-    func_841485A4(&r1, sp70.dmg, *(u16 *)(sp70.unk_14 + 0x2A));
+    hp = sp70.damage;
+    func_841485A4(&r1, sp70.damage, *(u16 *)(sp70.defender + 0x2A));
     func_84156800(D_84195200[arg0] + 0x34, 0);
     if (arg0 * 4) {} // FAKE: orders the arg0 * 4 spill slot
     for (i = 0; i < D_841951F8[arg0][8]; i++) {
@@ -323,7 +320,7 @@ void func_84148D54(u8 arg0) {
                 func_84154820(arg0, i);
                 func_84149D54(&sp70, other, move);
                 func_84149D0C(&sp70);
-                dmg = sp70.dmg * 1.5;
+                dmg = sp70.damage * 1.5;
                 if (own[3] & 1) {
                     dmg += *(u16 *)(ent + 0x28) >> 3;
                 }
@@ -333,7 +330,7 @@ void func_84148D54(u8 arg0) {
                 func_84148A4C(sp68);
                 func_84149D54(&sp70, arg0, sp68[3]);
                 func_84149D0C(&sp70);
-                func_841485A4(&r3, sp70.dmg, *(u16 *)(sp70.unk_14 + 0x2A));
+                func_841485A4(&r3, sp70.damage, *(u16 *)(sp70.defender + 0x2A));
                 if (!(dmg < *(u16 *)(ent + 0x26))) {
                     score = -200;
                 }
@@ -379,14 +376,12 @@ void func_84148D54(u8 arg0) {
 
 
 /* mkdraft:func_84149294 begin */
-extern u8 *D_841951F8[];
-extern u8 *D_84195208[];
 extern void func_84148D54(u8);
 // The definition takes a u8 battler index (//@src/fragments/79/fragment79_3B9B80.c),
 // but this prototype is s32 so that IDO passes the index through instead of
 // masking it with andi at each call site.
 extern s32 func_8414A3C0(s32, u32);
-extern s32 func_84156800(u8 *, s32);
+extern s32 func_84156800(void *, s32);
 
 
 void func_84149294(u8 arg0) {
@@ -427,7 +422,6 @@ u8 func_841493E8(void) {
 
 u8 func_841493F4(void) { return D_8419D7B1; }
 
-extern u32 func_8003570C(void);
 void func_84149400(void) {
     D_8419D7B2 = func_8003570C();
 }
@@ -470,10 +464,8 @@ void func_84149430(Fragment79DamageContext *arg0) {
 }
 
 /* mkdraft:MoveDamage_ComputeBase_fragment79 begin */
-extern s32 func_800636C0(u8, u8);
-extern u8 func_80063690(u8);
 
-void MoveDamage_ComputeBase_fragment79(void *arg0) {
+void MoveDamage_ComputeBase_fragment79(Fragment79DamageContext *arg0) {
     Fragment79DamageContext *ctx = arg0;
     if (ctx->power != 0) {
         if (ctx->effect == 7) {
@@ -497,8 +489,8 @@ void MoveDamage_ComputeBase_fragment79(void *arg0) {
 
 extern void func_84124360(s32 *, u8, u8);
 extern s32 func_800632CC(s32 *, u8, u8, u8, s32);
-void func_841496C0(u8 *arg0) {
-    Fragment79DamageContext *ctx = (Fragment79DamageContext *)arg0;
+void func_841496C0(Fragment79DamageContext *arg0) {
+    Fragment79DamageContext *ctx = arg0;
 
     if (ctx->unk_01 == 0xA5) {
         return;
@@ -514,62 +506,58 @@ void func_841496C0(u8 *arg0) {
 }
 
 extern u8 func_80063454(u8, u8, u8, s32);
-void func_8414978C(u8 *arg0) {
-    u8 *ptr;
-    if (arg0[1] == 0xA5) {
+void func_8414978C(Fragment79DamageContext *ctx) { // PORT: typed (was raw N64 offsets)
+    if (ctx->unk_01 == 0xA5) {
         return;
     }
-    ptr = arg0;
-    if (func_80063454(ptr[4], (*(u8 **)(ptr + 0x14))[2], (*(u8 **)(ptr + 0x14))[3],
-                       ((*(u8 **)(ptr + 0x14))[0x15] & 8) != 0) == 0) {
-        *(s32 *)(ptr + 0xC) = 0;
+    if (func_80063454(ctx->type, ctx->defender[2], ctx->defender[3],
+                       (ctx->defender[0x15] & 8) != 0) == 0) {
+        ctx->damage = 0;
     }
 }
 
-void func_841497E8(void *arg0) {
-    u8 *state = arg0;
+void func_841497E8(Fragment79DamageContext *ctx) { // PORT: typed (was raw N64 offsets)
 
-    switch (state[2]) {
+    switch (ctx->effect) {
         case 99:
-            state[3] = Audio_LookupScaledRatio_fragment79(*(u16 *)(*(u8 **)(state + 0x10) + 0x28),
-                                                          *(u16 *)(*(u8 **)(state + 0x10) + 0x2A));
-            func_84149430(state);
+            ctx->power = Audio_LookupScaledRatio_fragment79(*(u16 *)(ctx->attacker + 0x28),
+                                                          *(u16 *)(ctx->attacker + 0x2A));
+            func_84149430(ctx);
             break;
         case 121:
-            func_84149430(state);
-            state[3] = (*(u8 **)(state + 0x10))[0x14] * 10 / 25;
+            func_84149430(ctx);
+            ctx->power = ctx->attacker[0x14] * 10 / 25;
             break;
         case 122:
-            func_84149430(state);
-            state[3] = 52;
+            func_84149430(ctx);
+            ctx->power = 52;
             break;
         case 123:
-            func_84149430(state);
-            state[3] = (-(*(u8 **)(state + 0x10))[0x14] * 10 + 2550) / 25;
+            func_84149430(ctx);
+            ctx->power = (-ctx->attacker[0x14] * 10 + 2550) / 25;
             break;
         case 126:
-            func_84149430(state);
-            state[3] = 64;
+            func_84149430(ctx);
+            ctx->power = 64;
             break;
         case 135:
-            state[4] = func_84126EDC(*(u16 *)(*(u8 **)(state + 0x10) + 0x40));
-            state[3] = func_84126E88(*(u16 *)(*(u8 **)(state + 0x10) + 0x40));
-            func_84149430(state);
+            ctx->type = func_84126EDC(*(u16 *)(ctx->attacker + 0x40));
+            ctx->power = func_84126E88(*(u16 *)(ctx->attacker + 0x40));
+            func_84149430(ctx);
             break;
         default:
-            func_84149430(state);
+            func_84149430(ctx);
             break;
     }
 }
 
 
-extern u8 *D_841951F0;
 
 // Same code as fragment80's MoveDamage_ApplyEffect_fragment80; GS reads the level at
 // 0xC and HP at 0x28 of the Pokemon records, and effect 41 deals the move's power only
-// while bit 27 of the word at (D_841951F0 + 0x9D4)->0x40 is set (0 damage otherwise).
+// while bit 27 of the rules flags (D_841951F0->unk_9D4->unk_40) is set (0 damage otherwise).
 //@src/fragments/80/fragment80_41A5F0.c
-void func_84149928(void *arg0) {
+void func_84149928(Fragment79DamageContext *arg0) {
     Fragment79DamageContext *ctx = arg0;
     switch (ctx->effect) {
     case 38:
@@ -584,7 +572,7 @@ void func_84149928(void *arg0) {
         }
         return;
     case 41:
-        if ((*(unk_D_841951F0_9D4 **)(D_841951F0 + 0x9D4))->unk_40_27) {
+        if ((((unk_D_8009DF70_1C *)D_841951F0)->unk_9D4->unk_40 >> 27) & 1) { // PORT: typed battle block; MSB-first flag bit
             ctx->damage = ctx->power;
         } else {
             ctx->damage = 0;
@@ -601,77 +589,75 @@ void func_84149928(void *arg0) {
         return;
     }
 }
-void func_84149A50(void *arg0) {
-    u8 *value;
-    value = arg0;
-    if (value[0] & 1) {
+void func_84149A50(Fragment79DamageContext *ctx) { // PORT: typed (was raw N64 offsets)
+    if (ctx->unk_00 & 1) {
         return;
     }
-    if (value[2] == 0x26 || value[2] == 0x28 || value[2] == 0x29 || value[2] == 0x57 || value[2] == 0x58 || value[2] == 0x94) {
-        func_8414978C(value);
+    if (ctx->effect == 0x26 || ctx->effect == 0x28 || ctx->effect == 0x29 || ctx->effect == 0x57 || ctx->effect == 0x58 || ctx->effect == 0x94) {
+        func_8414978C(ctx);
     } else {
-        func_841496C0(value);
+        func_841496C0(ctx);
     }
 }
 
 /* mkdraft:func_84149AC8 begin */
 
 
-void func_84149AC8(void *arg0) {
+void func_84149AC8(Fragment79DamageContext *ctx) { // PORT: typed (was raw N64 offsets)
     s32 mask;
 
-    if (((u8 *)arg0)[0] & 2) {
+    if (ctx->unk_00 & 2) {
         return;
     }
-    switch (((u8 *)arg0)[2]) {
+    switch (ctx->effect) {
     case 92:
-        if ((*(u16 *)(*(u8 **)(((u8 *)arg0) + 0x10) + 0x26) & 7) == 0) {
-            *(s32 *)(((u8 *)arg0) + 0xC) = 0;
+        if ((*(u16 *)(ctx->attacker + 0x26) & 7) == 0) {
+            ctx->damage = 0;
         }
         break;
     case 101:
-        if (*(s32 *)(((u8 *)arg0) + 0xC) >= *(u16 *)(*(u8 **)(((u8 *)arg0) + 0x14) + 0x28)) {
-            *(s32 *)(((u8 *)arg0) + 0xC) = *(u16 *)(*(u8 **)(((u8 *)arg0) + 0x14) + 0x28) - 1;
+        if (ctx->damage >= *(u16 *)(ctx->defender + 0x28)) {
+            ctx->damage = *(u16 *)(ctx->defender + 0x28) - 1;
         }
         break;
     case 117:
-        mask = (*(u8 *)(*(u8 **)(((u8 *)arg0) + 0x10) + 0x16) & 1) ? 1 : 0;
-        *(s32 *)(((u8 *)arg0) + 0xC) <<= *(u8 *)(*(u8 **)(((u8 *)arg0) + 0x10) + 0x1A) + mask;
-        if (*(s32 *)(((u8 *)arg0) + 0xC) >= 0x10000) {
-            *(s32 *)(((u8 *)arg0) + 0xC) = 0xFFFF;
+        mask = (*(u8 *)(ctx->attacker + 0x16) & 1) ? 1 : 0;
+        ctx->damage <<= *(u8 *)(ctx->attacker + 0x1A) + mask;
+        if (ctx->damage >= 0x10000) {
+            ctx->damage = 0xFFFF;
         }
         break;
     case 119:
-        if (*(u8 *)(*(u8 **)(((u8 *)arg0) + 0x10) + 0x20) != 0) {
-            *(s32 *)(((u8 *)arg0) + 0xC) <<= *(u8 *)(*(u8 **)(((u8 *)arg0) + 0x10) + 0x20) + 0x1F;
+        if (*(u8 *)(ctx->attacker + 0x20) != 0) {
+            ctx->damage <<= (*(u8 *)(ctx->attacker + 0x20) + 0x1F) & 31; // PORT: MIPS sllv masks the amount (shift by count - 1)
         }
-        if (*(s32 *)(((u8 *)arg0) + 0xC) >= 0x10000) {
-            *(s32 *)(((u8 *)arg0) + 0xC) = 0xFFFF;
+        if (ctx->damage >= 0x10000) {
+            ctx->damage = 0xFFFF;
         }
         break;
     case 126:
     case 147:
-        if (*(u8 *)(*(u8 **)(((u8 *)arg0) + 0x14) + 0x17) & 0x20) {
-            *(s32 *)(((u8 *)arg0) + 0xC) <<= 1;
-            if (*(s32 *)(((u8 *)arg0) + 0xC) >= 0x10000) {
-                *(s32 *)(((u8 *)arg0) + 0xC) = 0xFFFF;
+        if (*(u8 *)(ctx->defender + 0x17) & 0x20) {
+            ctx->damage <<= 1;
+            if (ctx->damage >= 0x10000) {
+                ctx->damage = 0xFFFF;
             }
         }
         break;
     case 146:
     case 149:
-        if (*(u8 *)(*(u8 **)(((u8 *)arg0) + 0x14) + 0x17) & 0x40) {
-            *(s32 *)(((u8 *)arg0) + 0xC) <<= 1;
-            if (*(s32 *)(((u8 *)arg0) + 0xC) >= 0x10000) {
-                *(s32 *)(((u8 *)arg0) + 0xC) = 0xFFFF;
+        if (*(u8 *)(ctx->defender + 0x17) & 0x40) {
+            ctx->damage <<= 1;
+            if (ctx->damage >= 0x10000) {
+                ctx->damage = 0xFFFF;
             }
         }
         break;
     case 150:
-        if (*(s32 *)(*(u8 **)(((u8 *)arg0) + 0x14) + 0x48) != 0) {
-            *(s32 *)(((u8 *)arg0) + 0xC) <<= 1;
-            if (*(s32 *)(((u8 *)arg0) + 0xC) >= 0x10000) {
-                *(s32 *)(((u8 *)arg0) + 0xC) = 0xFFFF;
+        if (*(s32 *)(ctx->defender + 0x48) != 0) {
+            ctx->damage <<= 1;
+            if (ctx->damage >= 0x10000) {
+                ctx->damage = 0xFFFF;
             }
         }
         break;
@@ -679,19 +665,17 @@ void func_84149AC8(void *arg0) {
 }
 /* mkdraft:func_84149AC8 end */
 
-void func_84149C70(void *arg0) {
-    u8 *value;
-    value = arg0;
-    if (value[2] == 0x26 || value[2] == 0x28 || value[2] == 0x29 || value[2] == 0x57 || value[2] == 0x58) {
+void func_84149C70(Fragment79DamageContext *ctx) { // PORT: typed (was raw N64 offsets)
+    if (ctx->effect == 0x26 || ctx->effect == 0x28 || ctx->effect == 0x29 || ctx->effect == 0x57 || ctx->effect == 0x58) {
         return;
     }
-    if (value[1] == 2 || value[1] == 0xD || value[1] == 0x4B || value[1] == 0x98 || value[1] == 0xA3 || value[1] == 0xB1 || value[1] == 0xEE) {
+    if (ctx->unk_01 == 2 || ctx->unk_01 == 0xD || ctx->unk_01 == 0x4B || ctx->unk_01 == 0x98 || ctx->unk_01 == 0xA3 || ctx->unk_01 == 0xB1 || ctx->unk_01 == 0xEE) {
         return;
     }
-    *(s32 *)(value + 0xC) = (s32)((f64)*(s32 *)(value + 0xC) * D_8418B9A0);
+    ctx->damage = (s32)((f64)ctx->damage * D_8418B9A0);
 }
 
-void func_84149D0C(void *arg0) {
+void func_84149D0C(Fragment79DamageContext *arg0) {
     func_841497E8(arg0);
     func_84149928(arg0);
     func_84149A50(arg0);
@@ -706,7 +690,7 @@ extern s8 func_80062D5C(u8);
 extern u8 func_80062D98(u8);
 
 
-void func_84149D54(void *arg0, u8 arg1, u8 arg2) {
+void func_84149D54(Fragment79DamageContext *arg0, u8 arg1, u8 arg2) { // PORT: typed
     u8 *records;
     s32 *info;
     u8 *defender;
@@ -716,15 +700,15 @@ void func_84149D54(void *arg0, u8 arg1, u8 arg2) {
 
     records = func_84154B0C();
     info = func_8414A3A0(arg1);
-    _bzero(arg0, 0x20);
+    _bzero(arg0, sizeof(*arg0));
     if (*info & 1) {
-        *(u8 *)((u8 *)arg0 + 0) = (u8)(*(u8 *)((u8 *)arg0 + 0) | 1);
+        arg0->unk_00 |= 1;
     }
-    *(u8 *)((u8 *)arg0 + 1) = arg2;
-    *(s8 *)((u8 *)arg0 + 2) = func_80062D20(arg2);
-    *(s8 *)((u8 *)arg0 + 3) = func_80062D5C(arg2);
-    *(u8 *)((u8 *)arg0 + 4) = func_80062D98(arg2);
-    *(u8 *)((u8 *)arg0 + 6) = *(u8 *)(records + 0x198);
+    arg0->unk_01 = arg2;
+    arg0->effect = func_80062D20(arg2);
+    arg0->power = func_80062D5C(arg2);
+    arg0->type = func_80062D98(arg2);
+    arg0->unk_06 = *(u8 *)(records + 0x198);
     // One 0xCC-byte record per side: the attacker at arg1, the defender at
     // 1 - arg1, i.e. -(arg1 * 0xCC) + 0xCC from the base. The typed index gives
     // the attacker pointer a multiply chain separate from the negated one.
@@ -733,20 +717,20 @@ void func_84149D54(void *arg0, u8 arg1, u8 arg2) {
     negated_offset = record_offset * -1;
     defender = &records[negated_offset];
     defender += 0xCC;
-    *(u8 **)((u8 *)arg0 + 0x18) = attacker;
-    *(u8 **)((u8 *)arg0 + 0x1C) = defender;
-    *(u8 **)((u8 *)arg0 + 0x10) = attacker + 8;
-    *(u8 **)((u8 *)arg0 + 0x14) = defender + 8;
+    arg0->unk_18 = attacker;
+    arg0->unk_1C = defender;
+    arg0->attacker = attacker + 8;
+    arg0->defender = defender + 8;
 }
 /* mkdraft:func_84149D54 end */
 
 u8 func_84149E58(u8 *arg0) {
     if (arg0[1] == 8) {
-        if ((*(u16 *)(*(u8 **)(arg0 + 8) + 0x26) & 7) == 0) {
+        if ((*(u16 *)(((Fragment79AccuracyContext *)arg0)->defender + 0x26) & 7) == 0) {
             return 1;
         }
     }
-    if ((*(u8 **)(arg0 + 8))[0x18] & 0x10) {
+    if ((((Fragment79AccuracyContext *)arg0)->defender)[0x18] & 0x10) {
         if (arg0[1] == 3) {
             return 1;
         }
@@ -759,7 +743,7 @@ u8 func_84149E58(u8 *arg0) {
 
 s32 func_84149EC8(u8 *arg0) {
     u8 *value;
-    value = *(u8 **)(arg0 + 8);
+    value = ((Fragment79AccuracyContext *)arg0)->defender;
     if (value[0x19] & 0x20) {
         if (value[0x17] & 0x40) {
             if (arg0[0] == 0x59 || arg0[0] == 0x5A || arg0[0] == 0xDE) {
@@ -786,14 +770,13 @@ u8 func_84149F30(u8 *arg0) {
 
 // PORT: Battle_ApplyAccuracyEvasionStages is declared in fragment79.h
 void func_84149F74(u8 *arg0) {
-    u8 *value = *(u8 **)(arg0 + 8);
+    u8 *value = ((Fragment79AccuracyContext *)arg0)->defender;
     if (!(value[0x15] & 8)) {
-        Battle_ApplyAccuracyEvasionStages(arg0 + 2, (*(u8 **)(arg0 + 4))[0x12], value[0x13]); // PORT: the definition takes 3 arguments
+        Battle_ApplyAccuracyEvasionStages(arg0 + 2, (((Fragment79AccuracyContext *)arg0)->attacker)[0x12], value[0x13]); // PORT: the definition takes 3 arguments
     }
 }
 
 /* mkdraft:func_84149FB8 begin */
-extern u8 func_80063660(u8);
 
 
 void func_84149FB8(u8 *arg0) {
@@ -814,7 +797,7 @@ void func_84149FB8(u8 *arg0) {
         arg0[2] = 0xFF;
         return;
     }
-    temp_v0 = *(void **)(arg0 + 4);
+    temp_v0 = ((Fragment79AccuracyContext *)arg0)->attacker;
     if (*(u8 *)((u8 *)temp_v0 + 0x18) & 1) {
         arg0[2] = 0xFF;
         return;
@@ -831,8 +814,8 @@ void func_84149FB8(u8 *arg0) {
         }
     }
     func_84149F74(arg0);
-    if (func_80063660(*(*(u8 **)(arg0 + 8) + 1)) == 0x4D) {
-        temp_v0_2 = func_80063690(*(*(u8 **)(arg0 + 8) + 1));
+    if (func_80063660(*(((Fragment79AccuracyContext *)arg0)->defender + 1)) == 0x4D) {
+        temp_v0_2 = func_80063690(*(((Fragment79AccuracyContext *)arg0)->defender + 1));
         temp_v1_2 = arg0[2];
         if ((s32)temp_v1_2 >= temp_v0_2) {
             // FAKE: the mask folds to nothing but consumes the temp-register slot
@@ -850,8 +833,8 @@ extern s32 func_84155574(u8 *, u8);
 void func_8414A0C8(u8 *arg0) {
     s32 difference;
     s32 result;
-    difference = (*(u8 **)(arg0 + 4))[0xC] - (*(u8 **)(arg0 + 8))[0xC];
-    result = func_84155574(*(u8 **)(arg0 + 8), func_80062D98(arg0[0]));
+    difference = (((Fragment79AccuracyContext *)arg0)->attacker)[0xC] - (((Fragment79AccuracyContext *)arg0)->defender)[0xC];
+    result = func_84155574(((Fragment79AccuracyContext *)arg0)->defender, func_80062D98(arg0[0]));
     if (result != 0 && difference >= 0) {
         arg0[2] += difference * 2;
     } else {
@@ -876,15 +859,15 @@ void func_8414A180(void *arg0, unsigned char arg1, u8 arg2)
   int new_var2;
   unsigned char new_var;
   sp24 = func_84154B0C();
-  _bzero(arg0, 0xC);
+  _bzero(arg0, sizeof(Fragment79AccuracyContext)); // PORT: host size
   *((u8 *) (((u8 *) arg0) + 0)) = arg2;
   new_var = arg1;
   *((s8 *) (((u8 *) arg0) + 1)) = func_80062D20(arg2);
   *((s8 *) (((u8 *) arg0) + 2)) = func_80062DD4(arg2);
   *((u8 *) (((u8 *) arg0) + 3)) = sp24[0x198];
   new_var2 = new_var * 0xCC;
-  *((void **) (((u8 *) arg0) + 4)) = (&sp24[new_var2]) + 8;
-  *((void **) (((u8 *) arg0) + 8)) = (&sp24[((s32) arg1) * (-((0, 0xCC)))]) + ((0, 0xD4));
+  ((Fragment79AccuracyContext *)arg0)->attacker = (&sp24[new_var2]) + 8;
+  ((Fragment79AccuracyContext *)arg0)->defender = (&sp24[((s32) arg1) * (-((0, 0xCC)))]) + ((0, 0xD4));
 }
 /* mkdraft:func_8414A180 end */
 

@@ -1,95 +1,109 @@
 #include "global.h"
+#include "geo_camera.h" // PORT: SceneDirectionalLight, the camera
 #include "fragment67.h"
+#include "40600.h"
+#include "geo.h"
 
+typedef struct {
+    u8 r, g, b, a;
+} Fragment67Color;
 
-s32 func_829057F0(s32 arg0, u8 *arg1) {
+extern s16 D_82919D2E;
+extern s16 D_82919D30;
+s32 func_829057F0(s32 arg0, SceneDirectionalLight *arg1) {
     if (arg0 == 2) {
-        arg1[0x18] = 0xFF;
-        arg1[0x19] = 0xFF;
-        arg1[0x1A] = 0xFF;
-        *(s16 *)(arg1 + 0x1C) = D_82919D2E + 0x2000;
-        *(s16 *)(arg1 + 0x1E) = D_82919D30 + 0x2000;
+        ((SceneDirectionalLight *)arg1)->color.r = 0xFF;
+        ((SceneDirectionalLight *)arg1)->color.g = 0xFF;
+        ((SceneDirectionalLight *)arg1)->color.b = 0xFF;
+        ((SceneDirectionalLight *)arg1)->pitch = D_82919D2E + 0x2000;
+        ((SceneDirectionalLight *)arg1)->yaw = D_82919D30 + 0x2000;
     }
     return 0;
 }
 
 
-extern void *D_80094908;
 // PORT: func_80037120 is declared in 229E0.h
+extern s32 D_82919D24;
+extern u8 D_82919DD0[];
+extern u8 D_829120C0[];
+extern void func_80037120(S1_Vec3f *arg0, S1_Vec3f *arg1, f32 *arg2, s16 *arg3, s16 *arg4); // PORT: as defined in src/36300.c
 
 // D_829120C0 holds 12-byte rows of three 4-byte colors, indexed by D_82919D24, and
 // D_82919DD0 holds three 4-byte tints (func_82906170 resets them to white). This writes the
 // row's first color into arg1, scaled by the first tint unless that tint is white.
-s32 func_82905830(s32 arg0, u8 *arg1) {
+s32 func_82905830(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad0;
     s16 pad1;
     s16 pad2;
-    s16 sp30;
+    f32 sp30; // PORT: the distance func_80037120 stores (was s16, which the f32 store overran)
     s16 sp2E;
     s16 sp2C;
 
     if (arg0 == 0) {
-        arg1[0x18] = D_829120C0[D_82919D24 * 12];
-        arg1[0x19] = D_829120C0[D_82919D24 * 12 + 1];
-        arg1[0x1A] = D_829120C0[D_82919D24 * 12 + 2];
+        ((SceneDirectionalLight *)arg1)->color.r = D_829120C0[D_82919D24 * 12];
+        ((SceneDirectionalLight *)arg1)->color.g = D_829120C0[D_82919D24 * 12 + 1];
+        ((SceneDirectionalLight *)arg1)->color.b = D_829120C0[D_82919D24 * 12 + 2];
     }
     if (arg0 == 2) {
         if ((((Color_RGBA8 *)D_82919DD0)->r & ((Color_RGBA8 *)D_82919DD0)->g &
              ((Color_RGBA8 *)D_82919DD0)->b) == 0xFF) {
-            arg1[0x18] = D_829120C0[D_82919D24 * 12];
-            arg1[0x19] = D_829120C0[D_82919D24 * 12 + 1];
-            arg1[0x1A] = D_829120C0[D_82919D24 * 12 + 2];
+            ((SceneDirectionalLight *)arg1)->color.r = D_829120C0[D_82919D24 * 12];
+            ((SceneDirectionalLight *)arg1)->color.g = D_829120C0[D_82919D24 * 12 + 1];
+            ((SceneDirectionalLight *)arg1)->color.b = D_829120C0[D_82919D24 * 12 + 2];
         } else {
-            arg1[0x18] = (((Color_RGBA8 *)D_82919DD0)->r * D_829120C0[D_82919D24 * 12]) / 255;
-            arg1[0x19] = (((Color_RGBA8 *)D_82919DD0)->g * D_829120C0[D_82919D24 * 12 + 1]) / 255;
-            arg1[0x1A] = (((Color_RGBA8 *)D_82919DD0)->b * D_829120C0[D_82919D24 * 12 + 2]) / 255;
+            ((SceneDirectionalLight *)arg1)->color.r = (((Color_RGBA8 *)D_82919DD0)->r * D_829120C0[D_82919D24 * 12]) / 255;
+            ((SceneDirectionalLight *)arg1)->color.g = (((Color_RGBA8 *)D_82919DD0)->g * D_829120C0[D_82919D24 * 12 + 1]) / 255;
+            ((SceneDirectionalLight *)arg1)->color.b = (((Color_RGBA8 *)D_82919DD0)->b * D_829120C0[D_82919D24 * 12 + 2]) / 255;
         }
-        func_80037120((u8 *)D_80094908 + 0xB4, (u8 *)D_80094908 + 0xA8, &sp30, &sp2E, &sp2C);
-        *(s16 *)(arg1 + 0x1C) = sp2E + 0x2000;
-        *(s16 *)(arg1 + 0x1E) = sp2C - 0x2000;
+        func_80037120(&((S1_unk_D_86002F34_00C *)((void *)D_80094908))->unk_60.at, &((S1_unk_D_86002F34_00C *)((void *)D_80094908))->unk_60.eye, /* PORT: typed (N64 +0xB4 / +0xA8) */ &sp30, &sp2E, &sp2C);
+        ((SceneDirectionalLight *)arg1)->pitch = sp2E + 0x2000;
+        ((SceneDirectionalLight *)arg1)->yaw = sp2C - 0x2000;
     }
     return 0;
 }
 
 /* mkdraft:func_82905A88 begin */
 
-extern void *D_80094908;
 // PORT: func_80037120 is declared in 229E0.h
+extern s32 D_82919D24;
+extern u8 D_82919DD0[];
+extern u8 D_829120C0[];
+extern void func_80037120(S1_Vec3f *arg0, S1_Vec3f *arg1, f32 *arg2, s16 *arg3, s16 *arg4); // PORT: as defined in src/36300.c
 
 // Second color of D_829120C0's 12-byte row for D_82919D24, scaled by the second tint in
 // D_82919DD0 unless that tint is white, then writes the second anchored screen point.
 
 
-s32 func_82905A88(s32 arg0, u8 *arg1) {
+s32 func_82905A88(s32 arg0, SceneDirectionalLight *arg1) {
     // FAKE: the three pads are unused. Together with the three temporaries below they make the
     // 12-byte s16 block IDO places at 0x2C..0x37, which puts sp30/sp2E/sp2C at 0x30/0x2E/0x2C.
     // Diff score 27 without them (only the three stack offsets differ).
     s16 pad0;
     s16 pad1;
     s16 pad2;
-    s16 sp30;
+    f32 sp30; // PORT: the distance func_80037120 stores (was s16, which the f32 store overran)
     s16 sp2E;
     s16 sp2C;
 
     if (arg0 == 0) {
-        arg1[0x18] = D_829120C0[D_82919D24 * 12 + 4];
-        arg1[0x19] = D_829120C0[D_82919D24 * 12 + 5];
-        arg1[0x1A] = D_829120C0[D_82919D24 * 12 + 6];
+        ((SceneDirectionalLight *)arg1)->color.r = D_829120C0[D_82919D24 * 12 + 4];
+        ((SceneDirectionalLight *)arg1)->color.g = D_829120C0[D_82919D24 * 12 + 5];
+        ((SceneDirectionalLight *)arg1)->color.b = D_829120C0[D_82919D24 * 12 + 6];
     }
     if (arg0 == 2) {
         if ((((Color_RGBA8 *)(D_82919DD0 + 4))->r & ((Color_RGBA8 *)(D_82919DD0 + 4))->g &
              ((Color_RGBA8 *)(D_82919DD0 + 4))->b) == 0xFF) {
-            arg1[0x18] = D_829120C0[D_82919D24 * 12 + 4];
-            arg1[0x19] = D_829120C0[D_82919D24 * 12 + 5];
-            arg1[0x1A] = D_829120C0[D_82919D24 * 12 + 6];
+            ((SceneDirectionalLight *)arg1)->color.r = D_829120C0[D_82919D24 * 12 + 4];
+            ((SceneDirectionalLight *)arg1)->color.g = D_829120C0[D_82919D24 * 12 + 5];
+            ((SceneDirectionalLight *)arg1)->color.b = D_829120C0[D_82919D24 * 12 + 6];
         } else {
-            arg1[0x18] = (((Color_RGBA8 *)(D_82919DD0 + 4))->r * D_829120C0[D_82919D24 * 12 + 4]) / 255;
-            arg1[0x19] = (((Color_RGBA8 *)(D_82919DD0 + 4))->g * D_829120C0[D_82919D24 * 12 + 5]) / 255;
-            arg1[0x1A] = (((Color_RGBA8 *)(D_82919DD0 + 4))->b * D_829120C0[D_82919D24 * 12 + 6]) / 255;
+            ((SceneDirectionalLight *)arg1)->color.r = (((Color_RGBA8 *)(D_82919DD0 + 4))->r * D_829120C0[D_82919D24 * 12 + 4]) / 255;
+            ((SceneDirectionalLight *)arg1)->color.g = (((Color_RGBA8 *)(D_82919DD0 + 4))->g * D_829120C0[D_82919D24 * 12 + 5]) / 255;
+            ((SceneDirectionalLight *)arg1)->color.b = (((Color_RGBA8 *)(D_82919DD0 + 4))->b * D_829120C0[D_82919D24 * 12 + 6]) / 255;
         }
-        func_80037120((u8 *)D_80094908 + 0xB4, (u8 *)D_80094908 + 0xA8, &sp30, &sp2E, &sp2C);
-        *(s16 *)(arg1 + 0x1C) = -0x2000 - sp2E;
-        *(s16 *)(arg1 + 0x1E) = sp2C + 0x6000;
+        func_80037120(&((S1_unk_D_86002F34_00C *)((void *)D_80094908))->unk_60.at, &((S1_unk_D_86002F34_00C *)((void *)D_80094908))->unk_60.eye, /* PORT: typed (N64 +0xB4 / +0xA8) */ &sp30, &sp2E, &sp2C);
+        ((SceneDirectionalLight *)arg1)->pitch = -0x2000 - sp2E;
+        ((SceneDirectionalLight *)arg1)->yaw = sp2C + 0x6000;
     }
     return 0;
 }
@@ -98,36 +112,34 @@ s32 func_82905A88(s32 arg0, u8 *arg1) {
 // func_82905830's color step for the row's third color and the third tint.
 s32 func_82905CE4(s32 arg0, u8 *arg1) {
     if (arg0 == 0) {
-        arg1[0x18] = D_829120C0[D_82919D24 * 12 + 8];
-        arg1[0x19] = D_829120C0[D_82919D24 * 12 + 9];
-        arg1[0x1A] = D_829120C0[D_82919D24 * 12 + 10];
+        ((SceneDirectionalLight *)arg1)->color.r = D_829120C0[D_82919D24 * 12 + 8];
+        ((SceneDirectionalLight *)arg1)->color.g = D_829120C0[D_82919D24 * 12 + 9];
+        ((SceneDirectionalLight *)arg1)->color.b = D_829120C0[D_82919D24 * 12 + 10];
     }
     if (arg0 == 2) {
         if ((((Color_RGBA8 *)(D_82919DD0 + 8))->r & ((Color_RGBA8 *)(D_82919DD0 + 8))->g &
              ((Color_RGBA8 *)(D_82919DD0 + 8))->b) == 0xFF) {
-            arg1[0x18] = D_829120C0[D_82919D24 * 12 + 8];
-            arg1[0x19] = D_829120C0[D_82919D24 * 12 + 9];
-            arg1[0x1A] = D_829120C0[D_82919D24 * 12 + 10];
+            ((SceneDirectionalLight *)arg1)->color.r = D_829120C0[D_82919D24 * 12 + 8];
+            ((SceneDirectionalLight *)arg1)->color.g = D_829120C0[D_82919D24 * 12 + 9];
+            ((SceneDirectionalLight *)arg1)->color.b = D_829120C0[D_82919D24 * 12 + 10];
         } else {
-            arg1[0x18] = (((Color_RGBA8 *)(D_82919DD0 + 8))->r * D_829120C0[D_82919D24 * 12 + 8]) / 255;
-            arg1[0x19] = (((Color_RGBA8 *)(D_82919DD0 + 8))->g * D_829120C0[D_82919D24 * 12 + 9]) / 255;
-            arg1[0x1A] = (((Color_RGBA8 *)(D_82919DD0 + 8))->b * D_829120C0[D_82919D24 * 12 + 10]) / 255;
+            ((SceneDirectionalLight *)arg1)->color.r = (((Color_RGBA8 *)(D_82919DD0 + 8))->r * D_829120C0[D_82919D24 * 12 + 8]) / 255;
+            ((SceneDirectionalLight *)arg1)->color.g = (((Color_RGBA8 *)(D_82919DD0 + 8))->g * D_829120C0[D_82919D24 * 12 + 9]) / 255;
+            ((SceneDirectionalLight *)arg1)->color.b = (((Color_RGBA8 *)(D_82919DD0 + 8))->b * D_829120C0[D_82919D24 * 12 + 10]) / 255;
         }
     }
     return 0;
 }
 
 s32 func_82905EE4(s32 arg0, u8 *arg1) {
-    arg1[0x18] = 100;
-    arg1[0x19] = 100;
-    arg1[0x1A] = 100;
+    ((SceneDirectionalLight *)arg1)->color.r = 100;
+    ((SceneDirectionalLight *)arg1)->color.g = 100;
+    ((SceneDirectionalLight *)arg1)->color.b = 100;
     return 0;
 }
 
 s32 func_82905F00(s32 arg0, u8 *arg1) { if (arg0 == 0) *(s16 *)(arg1 + 0x1A) = 0; if (arg0 == 2) { if (D_829199F8 >= 7) *(s16 *)(arg1 + 0x1A) = 1; else *(s16 *)(arg1 + 0x1A) = 0; } return 0; }
 
-extern f32 D_80128C54[];
-extern u8 D_80128C5C[];
 
 
 s32 func_82905F40(s32 arg0) {
@@ -140,11 +152,11 @@ s32 func_82905F40(s32 arg0) {
     r = (v >> 11) & 0x1F;
     g = (v >> 6) & 0x1F;
     b = (v >> 1) & 0x1F;
-    alpha = ((Color_RGBA8 *)D_80128C5C)->a;
+    alpha = ((Color_RGBA8 *)&D_80128C5C)->a;
     if (alpha) {
-        r = (((((r * 8) + (r >> 2)) * (0xFF - alpha)) + (((Color_RGBA8 *)D_80128C5C)->r * alpha)) / 255) >> 3;
-        g = (((((g * 8) + (g >> 2)) * (0xFF - alpha)) + (((Color_RGBA8 *)D_80128C5C)->g * alpha)) / 255) >> 3;
-        b = (((((b * 8) + (b >> 2)) * (0xFF - alpha)) + (((Color_RGBA8 *)D_80128C5C)->b * alpha)) / 255) >> 3;
+        r = (((((r * 8) + (r >> 2)) * (0xFF - alpha)) + (((Color_RGBA8 *)&D_80128C5C)->r * alpha)) / 255) >> 3;
+        g = (((((g * 8) + (g >> 2)) * (0xFF - alpha)) + (((Color_RGBA8 *)&D_80128C5C)->g * alpha)) / 255) >> 3;
+        b = (((((b * 8) + (b >> 2)) * (0xFF - alpha)) + (((Color_RGBA8 *)&D_80128C5C)->b * alpha)) / 255) >> 3;
     }
     return ((((r << 11) | (g << 6)) | (b << 1)) | 1) & 0xFFFF;
 }
@@ -170,16 +182,14 @@ void func_829060BC(void) {
 }
 /* mkdraft:func_829060BC end */
 
-extern f32 D_80128C54[];
 
 void func_82906164(f32 arg0) {
     D_80128C54[1] = arg0;
 }
 
-extern u8 D_80128C5C[];
 
 void func_82906170(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
-    u8 *ptr = D_80128C5C;
+    u8 *ptr = (u8 *)&D_80128C5C;
     u8 *color = D_82919DD0;
 
     ptr[0] = arg0;

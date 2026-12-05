@@ -1,16 +1,17 @@
 #include "global.h"
 #include "fragment17.h"
 #include "port_endian.h" // PORT
+extern void* D_8220DA08; // PORT: declaration kept from the port branch (merge)
+extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32); // PORT: declaration kept from the port branch (merge)
+extern u8 *func_8004CA60(u8 *); // PORT: declaration kept from the port branch (merge)
+extern void func_800503A4(u8 *arg0); // PORT: declaration kept from the port branch (merge)
 
 
 // The fragment loader clears these two-halfword transition-control records.
 //@src/2CA0.c
-static F17TransitionState sTransition105E8;
-static F17TransitionState sTransition105EC;
-/* Transition fade state at D_822105F0: mode, step, current x/y/z/w and the
- * x/y/z/w targets. Local storage (not extern) is what lets as1 share one
- * `lui $at` across the field stores, as the retail object does. */
-static s16 sFade105F0[14];
+/* PORT: the transition records at D_822105E8/D_822105EC and the window fade state at D_822105F0 (mode, step, current
+ * x/y/z/w and the x/y/z/w targets) were static copies here, while func_82206804, func_822040A0 and the node callbacks
+ * use the lifted symbols: the window animation and the "mo_l" flash never reached the screen. All use D_822105xx now. */
 
 // PORT: extern s16 D_822106B4; (now fields of sTransitionRecord, fragment17.h)
 // PORT: extern s16 D_822106CC, D_822106CE; (now fields of sTransitionRecord, fragment17.h)
@@ -24,8 +25,8 @@ void func_822040A0(s16 *arg0) {
     v0[9] = arg0[5];
     v0[10] = arg0[6];
     v0[11] = arg0[7];
-    v0[12] = arg0[6] - arg0[0x14];
-    v0[13] = arg0[7] - arg0[0x15];
+    v0[12] = arg0[6] - ((UiPanelNode *)arg0)->fillWidth; // PORT: typed (was arg0[0x14], the N64 offset 0x28)
+    v0[13] = arg0[7] - ((UiPanelNode *)arg0)->fillHeight; // PORT: typed (was arg0[0x15])
     *(Pair16_b2 *)&D_822105F4 = *(Pair16_b2 *)&v0[8];
     v0[4] = v0[10];
     v0[5] = v0[11];
@@ -37,7 +38,7 @@ void func_82204148(void) {
     s16 step;
     s16 y;
     s32 z;
-    s16 *st = sFade105F0;
+    s16 *st = &D_822105F0; // PORT: the lifted record the other users read (was a separate static copy)
 
     switch (st[0]) {
         case 1:
@@ -95,7 +96,7 @@ void func_82204430(s32 arg0) {
     ((s16 *)&D_822105F0)[1] = 0;
 }
 
-extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
+// PORT: func_800503A4 is declared in 4F800.h
 void func_82204444(void) {
     func_800503A4(D_8220DA18);
     if (D_822105F0 == 2) {
@@ -165,9 +166,9 @@ void func_82204494(s16 *arg0, UiImageNode *arg1) { // PORT: prototyped; arg1 is 
 /* mkdraft:func_82204744 begin */
 
 void func_82204744(void) {
-    F17TransitionState *state = &sTransition105E8;
+    F17TransitionState *state = (F17TransitionState *)&D_822105E8; // PORT: the record func_82206804 steps (was a separate static copy)
 
-    if (*(s16 *)(D_822105DC + 12) == 0) {
+    if (D_822105E8 == 0) { // PORT: was *(s16 *)(D_822105DC + 12), the word after that 0xC-byte cursor
         state->state = 1;
         state->unk_02 = 0;
         func_800226C0(62);
@@ -191,13 +192,10 @@ s32 func_822047BC(s32 arg0, s32 arg1) {
     return var_v1;
 }
 
-extern Gfx *D_800D0510;
 
 // PORT: func_8004C990 is declared in port_types.h
-extern u8 *func_8004CA60(u8 *);
 extern void GfxImage_SetRenderTarget(Gfx **, void *, s32, u8 *); // PORT: void * where the definition takes a pointer; the call count differs from the definition
 extern void func_80045DB4(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 // The retail words pack the colour bytes as g, b, r with alpha in the low byte;
 // PR/gbi.h's gDPSetPrimColor and gDPSetEnvColor write r, g, b, a, which makes IDO
@@ -293,7 +291,6 @@ void func_82204804(s32 arg0) {
     }
 }
 
-extern u8 D_80094EC0[];
 extern void BgStage_DrawFrame(void);
 void func_8220510C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *base;
@@ -339,7 +336,7 @@ void func_8220510C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-void func_822056C0(u8 *arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4) {
+void func_822056C0(UiImageNode *arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4) { // PORT: arg0 is the image node (was u8 * read at N64 offsets)
     s32 pad1;
     u16 *tex2;
     s16 x;
@@ -370,9 +367,9 @@ void func_822056C0(u8 *arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4) {
         tex2 = (u16 *)func_8004C990(9, (s16)Port_ReadBE16(base + 6) /* PORT: BE */);
     }
     if (tex2 == NULL) {
-        tex2 = (u16 *)func_8004C990(*(u16 *)(arg0 + 0x24), *(u16 *)(arg0 + 0x26));
+        tex2 = (u16 *)func_8004C990(arg0->archive, arg0->entry); // PORT: N64 +0x24, +0x26
     }
-    c = arg0 + 0x2C;
+    c = arg0->primColor; // PORT: N64 +0x2C
     img2 = func_8004CA60((u8 *)tex2);
     gSPDisplayList(D_800D0510++, D_80094EC0);
     gDPSetEnvColor2(D_800D0510++, c[0], c[1], c[2], 0xFF);

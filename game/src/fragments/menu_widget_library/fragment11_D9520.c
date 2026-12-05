@@ -1,17 +1,19 @@
 #include "global.h"
 #include "fragment11.h"
+#include "585D0.h"
+#include "615D0.h"
+#include "4CC20.h"
 
 
 s32 func_81601980(s32 *arg0, s32 arg1) {
     return arg0[arg1 / 32] & (1 << (arg1 % 32));
 }
 
-void func_816019C0(s32 *arg0, s32 arg1, s32 arg2)
-{
-    s32 mask;
-    s32 value;
-    ;
-    arg0[arg1 / 32] = (arg0[arg1 / 32] & (~mask)) | ((arg2) ? (mask = 1 << (arg1 % 32)) : ((mask = 1 << (arg1 % 32), 0)));
+void func_816019C0(s32 *arg0, s32 arg1, s32 arg2) {
+    // PORT: the draft read `mask` before assigning it; this sets or clears bit arg1 of the bitset.
+    s32 mask = 1 << (arg1 % 32);
+
+    arg0[arg1 / 32] = arg2 ? (arg0[arg1 / 32] | mask) : (arg0[arg1 / 32] & ~mask);
 }
 
 void func_81601A38(s32 *arg0, s32 arg1) {
@@ -23,18 +25,13 @@ void func_81601A38(s32 *arg0, s32 arg1) {
     }
 }
 
-void func_81601A78(s32 arg0, s32 arg1) { func_816019C0(arg0, 0xAD, arg1); func_816019C0(arg0, 0x4F, arg1); func_816019C0(arg0, 0x4E, arg1); func_816019C0(arg0, 0x50, arg1); func_816019C0(arg0, 0x54, arg1); func_816019C0(arg0, 0x53, arg1); }
+void func_81601A78(s32 *arg0, s32 arg1) { func_816019C0(arg0, 0xAD, arg1); func_816019C0(arg0, 0x4F, arg1); func_816019C0(arg0, 0x4E, arg1); func_816019C0(arg0, 0x50, arg1); func_816019C0(arg0, 0x54, arg1); func_816019C0(arg0, 0x53, arg1); }
 
 
 /* mkdraft:func_81601B00 begin */
-extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
-extern s32 GbSave_GetPortAvailability(s32);
-extern s32 func_8005CB38(s32, s32);
-extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s32 func_80062304(u8 *);
 
 
-void func_81601B00(s32 arg0, s32 arg1, s32 arg2) {
+void func_81601B00(s32 *arg0, s32 arg1, s32 arg2) {
     GbBoxEntry box;
     u8 *handle;
     s32 port;
@@ -98,7 +95,7 @@ void func_81601B00(s32 arg0, s32 arg1, s32 arg2) {
 }
 /* mkdraft:func_81601B00 end */
 
-void func_81601D24(s32 arg0, s32 arg1) {
+void func_81601D24(s32 *arg0, s32 arg1) {
     if (arg1 != 0x19) func_816019C0(arg0, 0xA3, 1);
     if (arg1 != 0x71) func_816019C0(arg0, 0x1E, 1);
     if (arg1 != 0x53) func_816019C0(arg0, 0x69, 1);
@@ -108,7 +105,6 @@ void func_81601D24(s32 arg0, s32 arg1) {
 
 s32 func_81601DE8(u8 arg0, u8 arg1) { if ((arg1 == 0x19) && (arg0 == 0xA3)) return 1; if ((arg1 == 0x71) && (arg0 == 0x1E)) return 1; if ((arg1 == 0x68) && (arg0 == 0x76)) return 1; if ((arg1 == 0x69) && (arg0 == 0x76)) return 1; if ((arg1 == 0x53) && (arg0 == 0x69)) return 1; if ((arg1 == 0x84) && (arg0 == 0x23)) return 1; return 0; }
 
-extern s32 func_81601FA0(u8);
 s32 func_81601EAC(u8 arg0, u8 arg1)
 {
     s32 value;

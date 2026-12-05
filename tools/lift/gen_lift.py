@@ -228,23 +228,27 @@ class Gen:
         return out
 
     # ---- offset translation (generation time, for aliases into the middle of a symbol) ---------------------------
-    def translate(s, ti, off):
+    def translate(s, ti, off, w=None):
+        # w: N64 width of the alias's scalar, when it is one. A narrower scalar inside a byte-swapped wider one starts
+        # at the host address of its last N64 byte (D_8AF2BDC6, the low u16 of the u32 counter D_8AF2BDC4: +0, not +1)
         key, n64s, hs, _, ops = s.tab[ti]
         if n64s and off >= n64s:
-            return (off // n64s) * hs + s.translate(ti, off % n64s)
+            return (off // n64s) * hs + s.translate(ti, off % n64s, w)
         for o in ops:
             kind, n, h, size, count, ns, hst, sub = o[:8]
             if kind == K_REC:
                 ext = ns * count
                 if n <= off < n + ext:
                     i = (off - n) // ns
-                    return h + i * hst + s.translate(sub, (off - n) % ns)
+                    return h + i * hst + s.translate(sub, (off - n) % ns, w)
             else:
                 ext = ns * (count - 1) + size
                 if n <= off < n + ext:
                     i = (off - n) // ns; r = (off - n) % ns
                     if r >= size: return None
-                    if kind == K_SCALAR: return h + i * hst + (size - 1 - r if r else 0)
+                    if kind == K_SCALAR:
+                        if w and w > 1 and r and r + w <= size: return h + i * hst + (size - r - w)
+                        return h + i * hst + (size - 1 - r if r else 0)
                     if kind in (K_PTR, K_FNPTR, K_MAYBEPTR): return h + i * hst + (r if r == 0 else 0)
                     return h + i * hst + r
         return None
@@ -363,8 +367,12 @@ def main():
         by_image[owner(a) or ('-' if a >= 0x10000000 else 'abs')].append((name, a))
     # Data blobs (models, ...) share one vram slot and stay raw big-endian images, as in stadion: the port relocates
     # them to pseudo addresses when the game loads them (Port_RelocateDataBlob). Their symbols stay link addresses.
-    slots = collections.Counter(images[im]['vram'] & 0xFFF00000 for im in image_names if im != 'resident')
-    blob_images = {im for im in image_names if im != 'resident' and slots[images[im]['vram'] & 0xFFF00000] > 1}
+    # A fragment's extra data segment (fragment25_data2) sits in its own fragment's slot: that is one image, not a blob.
+    base_of = lambda im: re.sub(r'_data\d*$', '', im)
+    slot_owners = collections.defaultdict(set)
+    for im in image_names:
+        if im != 'resident': slot_owners[images[im]['vram'] & 0xFFF00000].add(base_of(im))
+    blob_images = {im for im in image_names if im != 'resident' and len(slot_owners[images[im]['vram'] & 0xFFF00000]) > 1}
     for im in image_names + ['-', 'abs']:
         v = images.get(im, {'rom': 0, 'parts': [], 'nobits': []})
         for name, a in sorted(by_image[im], key=lambda x: x[1]):
@@ -470,14 +478,22 @@ def main():
             # a symbol the C code declares on its own, past the end of what the earlier one declares, gets its own
             # storage: the earlier extent only grew into it from the gap rule, and as an alias it would sit at its
             # N64 offset inside storage laid out for the host (D_800AB050, the OSPfs[4] after gControllerPads)
-            if (p['declared'] and sy['addr'] > p['addr'] and p['addr'] + p['declared'] * p['en'] <= sy['addr']
+            # An unsized bss array has no bound but the gap to the next map symbol, which can lie far past C globals
+            # the code declares in between (fragment44's D_8AF36F30 ran over 0x200 bytes of node pointers). A
+            # neighbour laid out differently on the host (pointers, host structs) gets its own storage the same way;
+            # one with the N64 layout stays an alias, so code that indexes past the array still reaches it.
+            stretched = (not p['declared'] and p['bss'] and sy['bss'] and sy['tid'] >= 0
+                         and g.tab[sy['tid']][1] != g.tab[sy['tid']][2])
+            if ((p['declared'] or stretched) and sy['addr'] > p['addr'] and p['addr'] + p['declared'] * p['en'] <= sy['addr']
                     and p['bss'] == sy['bss']):
                 n = (sy['addr'] - p['addr']) // p['en']
                 p['count'] = n; p['n64ext'] = n * p['en']; p['hostsize'] = max(n * g.tab[p['tid']][2], (sy['addr'] - p['addr']) if p['bss'] else 0)
                 report['extent clipped at a declared symbol'] += 1
                 kept.append(sy)
                 continue
-            ho = g.translate(p['tid'], sy['addr'] - p['addr'])
+            sops = g.tab[sy['tid']][4] if sy['tid'] >= 0 else []
+            aw = sy['en'] if (len(sops) == 1 and sops[0][0] == K_SCALAR and sops[0][3] == sy['en']) else None
+            ho = g.translate(p['tid'], sy['addr'] - p['addr'], aw)
             if ho is None:
                 ho = 0; report['inner alias at padding'] += 1
             aliases.append((sy['name'], p['name'], ho)); report['inner alias'] += 1
@@ -568,6 +584,13 @@ def main():
             if n in host_data and n not in host_funcs: hdata.append((a, n))
     hdata = sorted(dict(sorted(set(hdata), reverse=True)).items())
 
+    # Types the port lifts data as by name (PORT_LIFT_AS in port_types.h): data reached only through raw words, such as
+    # the battle effect scripts' descriptor trees, is lifted lazily as that type (Lift_ResolveAs).
+    named_types = []
+    for n, ds in sorted(decls['ext'].items()):
+        if n.startswith('gLiftTypeProbe_'):
+            named_types.append((n[len('gLiftTypeProbe_'):], g.tid(ds[0]['t'])))
+
     with open(out_c, 'w') as f:
         w = f.write
         w('// Generated by tools/lift/gen_lift.py from the decomp\'s link maps and C declarations. Do not edit.\n')
@@ -585,6 +608,9 @@ def main():
         w('};\nconst uint32_t gLiftTypeCount = %d;\n' % len(g.tab))
         gfx = [i for i, t in enumerate(g.tab) if t[0].startswith('r:union Gfx@')]
         w('const int32_t gLiftGfxType = %d; // display-list commands (data_lift.c liftElems)\n\n' % (gfx[0] if gfx else -1))
+        for n, ti in named_types:
+            w('const int32_t gLiftTypeOf_%s = %d;\n' % (n, ti))
+        if named_types: w('\n')
         w('const LiftOp gLiftOps[] = {\n')
         for o in allops:
             w('    { %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d, %d },\n' % tuple(o))

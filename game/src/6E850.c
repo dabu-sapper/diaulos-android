@@ -1263,10 +1263,10 @@ Gfx *Model_Draw(Gfx *arg0, void *arg1, void *arg2) { // PORT: arg2 is the vertex
 }
 
 // PORT: func_80003240 is declared in memmap.h
-extern void *D_8009491C; // PORT: the current model part (was s32)
+// PORT: D_8009491C (the current model part) is declared in geo.h
 s16 ModelRenderer_GetObjectType(void) {
     s16 result;
-    result = ((S1_unk_D_86002F58_004_000 *)D_8009491C)->modelId; // PORT: typed (was N64 offset 0x1A)
+    result = ((S1_unk_D_86002F58_004_000 *)((void *)D_8009491C))->modelId; // PORT: typed (was N64 offset 0x1A)
     return result;
 }
 

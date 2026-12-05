@@ -1,9 +1,16 @@
 #include "global.h"
 #include "728D0.h"
+#include "port_endian.h"
+#include "615D0.h"
+#include "638E0.h"
+#include "C180.h"
+#include "4C2E0.h"
+extern void _bzero(void *, s32);
+extern void _bzero(void *, s32);
 
 
-s32 func_80071CD0(s32 arg0, s32 arg1) {
-    return *((u8 *)arg0 + (arg1 / 8)) & (1 << (7 - (arg1 % 8)));
+s32 func_80071CD0(u8 *arg0, s32 arg1) { // PORT: arg0 is the bit array
+    return *(arg0 + (arg1 / 8)) & (1 << (7 - (arg1 % 8)));
 }
 
 // Sets or clears one bit of a byte-backed bit array: bit arg1 of the array
@@ -26,7 +33,7 @@ s32 func_80071CD0(s32 arg0, s32 arg1) {
 // The pointer arithmetic stays inline (no temp_a2 local): the store is one
 // statement, so IDO evaluates the branchy ternary before the and-tree's
 // arg1/8 division, matching the target's branch-first layout.
-void func_80071D14(s32 arg0, s32 arg1, s32 arg2)
+void func_80071D14(u8 *arg0, s32 arg1, s32 arg2) // PORT: arg0 is the bit array
 {
   s32 var_v0;
   *((u8 *)arg0 + (arg1 / 8)) = ((*(((u8 *)arg0) + (arg1 / 8))) & (~var_v0)) | ((arg2 != 0) ? (var_v0 = 1 << (7 - (arg1 % 8))) : (var_v0 = 1 << (7 - (arg1 % 8)), 0));
@@ -48,7 +55,7 @@ void func_80071D98(u8 *arg0, s32 arg1) {
 /* mkdraft:func_80071DD8 begin */
 extern void *func_8004B7A4(s32 arg0);// PORT: as defined in game/src/4C2E0.c
 
-void func_80071DD8(s32 arg0) {
+void func_80071DD8(u8 *arg0) { // PORT: arg0 is the bit array
     s32 i;
     s32 name;
     s32 bit;
@@ -67,49 +74,47 @@ void func_80071DD8(s32 arg0) {
 }
 /* mkdraft:func_80071DD8 end */
 
-extern s32 func_80061B88(s32, s32);
-extern u32 Pokemon_CalculateStat(s32, s32, u16, u16, u16);
-extern char *HAL_Strcpy(char *, const char *);
-extern u8 func_80062EB0(u8, u8);
 
 void func_80071E48(u8 *dst, u8 *src) {
     char *name;
     s32 shift;
     s32 i;
 
-    _bzero(dst, 0x58);
-    dst[0] = src[1];
-    dst[1] = src[2];
-    dst[0x1D] = src[0];
+    _bzero(dst, sizeof(unk_func_80071E48_arg0));
+    ((unk_func_80071E48_arg0 *)dst)->unk_00 = ((unk_func_80071E48_arg1 *)src)->unk_01;
+    ((unk_func_80071E48_arg0 *)dst)->unk_01 = ((unk_func_80071E48_arg1 *)src)->unk_02;
+    ((unk_func_80071E48_arg0 *)dst)->unk_1D = ((unk_func_80071E48_arg1 *)src)->unk_00;
 
     for (i = 0; i < 4; i++) {
-        dst[i + 2] = src[i + 4];
+        ((unk_func_80071E48_arg0 *)dst)->unk_02[i] = ((unk_func_80071E48_arg1 *)src)->unk_04[i];
     }
 
-    *(u32 *)(dst + 8) = func_80061B88(dst[0], dst[0x1D]);
+    ((unk_func_80071E48_arg0 *)dst)->unk_08 = func_80061B88(((unk_func_80071E48_arg0 *)dst)->unk_00, ((unk_func_80071E48_arg0 *)dst)->unk_1D);
 
-    *(u16 *)(dst + 0xC) = *(u16 *)(src + 0xA);
-    *(u16 *)(dst + 0xE) = *(u16 *)(src + 0xC);
-    *(u16 *)(dst + 0x10) = *(u16 *)(src + 0xE);
-    *(u16 *)(dst + 0x12) = *(u16 *)(src + 0x10);
-    *(u16 *)(dst + 0x14) = *(u16 *)(src + 0x12);
-    *(u16 *)(dst + 0x16) = *(u16 *)(src + 0x14);
-    dst[0x1C] = src[9];
+    // PORT: src is a rental record straight from a ROM archive (fragment14/20 tables, 72720.c): its stat exp and DV
+    // words are big-endian. Read natively they came out byte-swapped (Arbok's HP 294 instead of 287).
+    ((unk_func_80071E48_arg0 *)dst)->unk_0C = Port_ReadBE16(&((unk_func_80071E48_arg1 *)src)->unk_0A);
+    ((unk_func_80071E48_arg0 *)dst)->unk_0E = Port_ReadBE16(&((unk_func_80071E48_arg1 *)src)->unk_0C);
+    ((unk_func_80071E48_arg0 *)dst)->unk_10 = Port_ReadBE16(&((unk_func_80071E48_arg1 *)src)->unk_0E);
+    ((unk_func_80071E48_arg0 *)dst)->unk_12 = Port_ReadBE16(&((unk_func_80071E48_arg1 *)src)->unk_10);
+    ((unk_func_80071E48_arg0 *)dst)->unk_14 = Port_ReadBE16(&((unk_func_80071E48_arg1 *)src)->unk_12);
+    ((unk_func_80071E48_arg0 *)dst)->unk_16 = Port_ReadBE16(&((unk_func_80071E48_arg1 *)src)->unk_14);
+    ((unk_func_80071E48_arg0 *)dst)->unk_1C = ((unk_func_80071E48_arg1 *)src)->unk_09;
 
-    *(u16 *)(dst + 0x28) = Pokemon_CalculateStat(0, dst[0], *(u16 *)(dst + 0xC), dst[0x1D], *(u16 *)(dst + 0x16));
-    *(u16 *)(dst + 0x2A) = Pokemon_CalculateStat(1, dst[0], *(u16 *)(dst + 0xE), dst[0x1D], *(u16 *)(dst + 0x16));
-    *(u16 *)(dst + 0x2C) = Pokemon_CalculateStat(2, dst[0], *(u16 *)(dst + 0x10), dst[0x1D], *(u16 *)(dst + 0x16));
-    *(u16 *)(dst + 0x2E) = Pokemon_CalculateStat(3, dst[0], *(u16 *)(dst + 0x12), dst[0x1D], *(u16 *)(dst + 0x16));
-    *(u16 *)(dst + 0x30) = Pokemon_CalculateStat(4, dst[0], *(u16 *)(dst + 0x14), dst[0x1D], *(u16 *)(dst + 0x16));
-    *(u16 *)(dst + 0x32) = Pokemon_CalculateStat(5, dst[0], *(u16 *)(dst + 0x14), dst[0x1D], *(u16 *)(dst + 0x16));
+    ((unk_func_80071E48_arg0 *)dst)->unk_28 = Pokemon_CalculateStat(0, ((unk_func_80071E48_arg0 *)dst)->unk_00, ((unk_func_80071E48_arg0 *)dst)->unk_0C, ((unk_func_80071E48_arg0 *)dst)->unk_1D, ((unk_func_80071E48_arg0 *)dst)->unk_16);
+    ((unk_func_80071E48_arg0 *)dst)->unk_2A = Pokemon_CalculateStat(1, ((unk_func_80071E48_arg0 *)dst)->unk_00, ((unk_func_80071E48_arg0 *)dst)->unk_0E, ((unk_func_80071E48_arg0 *)dst)->unk_1D, ((unk_func_80071E48_arg0 *)dst)->unk_16);
+    ((unk_func_80071E48_arg0 *)dst)->unk_2C = Pokemon_CalculateStat(2, ((unk_func_80071E48_arg0 *)dst)->unk_00, ((unk_func_80071E48_arg0 *)dst)->unk_10, ((unk_func_80071E48_arg0 *)dst)->unk_1D, ((unk_func_80071E48_arg0 *)dst)->unk_16);
+    ((unk_func_80071E48_arg0 *)dst)->unk_2E = Pokemon_CalculateStat(3, ((unk_func_80071E48_arg0 *)dst)->unk_00, ((unk_func_80071E48_arg0 *)dst)->unk_12, ((unk_func_80071E48_arg0 *)dst)->unk_1D, ((unk_func_80071E48_arg0 *)dst)->unk_16);
+    ((unk_func_80071E48_arg0 *)dst)->unk_30 = Pokemon_CalculateStat(4, ((unk_func_80071E48_arg0 *)dst)->unk_00, ((unk_func_80071E48_arg0 *)dst)->unk_14, ((unk_func_80071E48_arg0 *)dst)->unk_1D, ((unk_func_80071E48_arg0 *)dst)->unk_16);
+    ((unk_func_80071E48_arg0 *)dst)->unk_32 = Pokemon_CalculateStat(5, ((unk_func_80071E48_arg0 *)dst)->unk_00, ((unk_func_80071E48_arg0 *)dst)->unk_14, ((unk_func_80071E48_arg0 *)dst)->unk_1D, ((unk_func_80071E48_arg0 *)dst)->unk_16);
 
-    name = (char *)func_8004B7A4(dst[0]);
-    HAL_Strcpy((char *)(dst + 0x34), name);
+    name = (char *)func_8004B7A4(((unk_func_80071E48_arg0 *)dst)->unk_00);
+    HAL_Strcpy((s8 *)((unk_func_80071E48_arg0 *)dst)->unk_34, (s8 *)name);
 
     for (i = 0; i < 4; i++) {
         shift = 8 - i * 2;
-        dst[0x18 + i] = func_80062EB0(dst[2 + i], (u8)((src[8] & (3 << shift)) << 6));
+        ((unk_func_80071E48_arg0 *)dst)->unk_18[i] = func_80062EB0(((unk_func_80071E48_arg0 *)dst)->unk_02[i], (u8)((((unk_func_80071E48_arg1 *)src)->unk_08 & (3 << shift)) << 6));
     }
 
-    *(u16 *)(dst + 0x26) = *(u16 *)(dst + 0x28);
+    ((unk_func_80071E48_arg0 *)dst)->unk_26 = ((unk_func_80071E48_arg0 *)dst)->unk_28;
 }

@@ -317,7 +317,6 @@ void func_80033F5C(s32 arg0, s32 arg1) {}
 
 void func_80033F68(s32 arg0, s32 arg1) {}
 
-extern u8 func_800347E8(u8 arg0);
 void func_80033F74(u8 channel, u8 arg1) {
     u8 *entry;
 
@@ -513,7 +512,6 @@ void func_80034654(u8 arg0, u8 arg1) {
 }
 
 void func_800346A4(u8 arg0, u8 arg1) {
-    extern void func_80034A50(u8);
     func_80034A50(arg0);
     (&D_800D2B78 + arg0 * 0x3C)[0x24] &= func_800347E8(arg0);
 }
@@ -560,18 +558,22 @@ s32 func_80034838(u8 arg0, u8 arg1, u8 arg2)
   u16 value;
   u32 i;
   u16 bit;
+  u32 v0; // PORT: the decomp has no return; v0 is the shift when the loop is skipped, else the last bit
   shift = ((u32) ((&D_800D2B94)[arg0 * 0x3C] & 0xFF)) >> 4;
   shift = shift + arg2;
   index = (&D_800D2B94)[arg0 * 0x3C] & 0xF;
   index = index + arg1;
   value = D_800925EC[index];
+  v0 = shift;
   for (i = shift; i < 7U; i++)
   {
     bit = value;
     bit = bit & 0x8000;
+    v0 = bit;
     value = ((u32) value) >> 1;
     value = value | bit;
   }
+  return v0;
 }
 /* mkdraft:func_80034838 end */
 

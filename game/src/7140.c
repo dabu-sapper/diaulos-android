@@ -1,5 +1,6 @@
 #include "global.h"
 #include "7140.h"
+extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 
@@ -26,8 +27,6 @@ OSPiHandle *func_80006540(void) {
     return &sramHandle;
 }
 s32 Storage_ReadSram(void *arg0) {
-    extern OSMesgQueue D_800D0474;
-    extern OSMesg D_800D0440;
     OSIoMesg msg;
     OSPiHandle *handle;
     StorageRequest *p = arg0;
@@ -44,8 +43,6 @@ s32 Storage_ReadSram(void *arg0) {
 }
 
 s32 func_80006664(void *arg0) {
-    extern OSMesgQueue D_800D0474;
-    extern OSMesg D_800D0440;
     OSIoMesg msg;
     OSPiHandle *handle;
     StorageRequest *p = arg0;
@@ -62,8 +59,6 @@ s32 func_80006664(void *arg0) {
 }
 
 s32 func_800066EC(void *arg0, s32 arg1) {
-    extern OSMesgQueue D_800D0474;
-    extern OSMesg D_800D0440;
     OSIoMesg msg;
     OSPiHandle *handle;
     StorageRequest *p = arg0;
@@ -80,8 +75,6 @@ s32 func_800066EC(void *arg0, s32 arg1) {
 }
 
 s32 func_80006778(void *arg0) {
-    extern OSMesgQueue D_800D0474;
-    extern OSMesg D_800D0440;
     OSIoMesg msg;
     OSPiHandle *handle;
     StorageRequest *p = arg0;
@@ -98,8 +91,6 @@ s32 func_80006778(void *arg0) {
 }
 
 s32 Storage_ReadFlashArray(u8 *arg0) {
-    extern OSMesgQueue D_800D0474;
-    extern OSMesg D_800D0440;
     OSIoMesg msg;
     osInvalDCache(((StorageRequest *)arg0)->dramAddr, 0x80);
     osFlashReadArray(&msg, 0, ((StorageRequest *)arg0)->devAddr, ((StorageRequest *)arg0)->dramAddr, 1, &D_800D0474);
@@ -108,8 +99,6 @@ s32 Storage_ReadFlashArray(u8 *arg0) {
 }
 
 s32 Storage_StartFlashWriteBuffer(void *arg0) {
-    extern OSMesgQueue D_800D0474;
-    extern OSMesg D_800D0440;
     OSIoMesg msg;
     StorageRequest *p = arg0;
     osFlashWriteBuffer(&msg, 0, p->dramAddr, &D_800D0474);
@@ -118,7 +107,6 @@ s32 Storage_StartFlashWriteBuffer(void *arg0) {
 }
 
 void func_800068C4(void *arg0) {
-    extern OSMesgQueue D_800D045C;
     StorageRequest *req;
     OSMesg result;
 
@@ -155,8 +143,6 @@ void func_800068C4(void *arg0) {
         Util_Free(req);
     }
 }
-extern OSMesgQueue D_800D045C;
-extern OSMesgQueue D_800D0474;
 void rsp_init(void) {
     osCreateMesgQueue(&D_800D0474, &D_800D043C, 1);
     osCreateMesgQueue(&D_800D045C, &D_800D03FC, 0x10);
@@ -166,7 +152,6 @@ void rsp_init(void) {
 }
 
 void Dma_QueueRequestMessage(void *arg0, s32 arg1) {
-    extern OSMesgQueue D_800D045C;
     if (arg1 == 1) {
         osJamMesg(&D_800D045C, arg0, OS_MESG_BLOCK);
         return;

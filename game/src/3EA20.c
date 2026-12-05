@@ -348,6 +348,17 @@ void func_8003E8C8(S1_Vec3f *arg0, S1_Vec3s *arg1, S1_Vec3f *arg2, s32 arg3) {
 // PORT: the model object's channels are typed (S1_unk_D_86002F58_004_000.unk_040 / unk_054; were raw N64 offsets)
 void ModelAnim_ClearTransformChannel(u8 *arg0) { ((S1_unk_D_86002F58_004_000 *)arg0)->unk_040.unk_00 = -1; ((S1_unk_D_86002F58_004_000 *)arg0)->unk_040.unk_04 = NULL; }
 
+// PORT: a bound curve's last frame (header +0xA, big-endian while the curve is still raw ROM data), for callers that
+// read it at N64 offsets (fragment79's BattleAnim_BindModelAnimReversed / func_841049B4)
+u16 Port_ModelAnimEndFrame(const void *curve) {
+    return HDR_END(curve);
+}
+
+// PORT: an animation curve's flags (its first halfword), raw or host data
+s16 Port_ModelAnimFlags(const void *curve) {
+    return HDR_FLAGS(curve);
+}
+
 s32 ModelAnim_BindTransformCurve(S1_unk_D_86002F58_004_000* arg0, s16 arg1, void* arg2, s32 arg3) {
     S1_unk_D_86002F58_004_000_040_004* temp_v0 = (void *)func_80003240((uintptr_t)arg2);
     S1_unk_D_86002F58_004_000_040* ptr = &arg0->unk_040;

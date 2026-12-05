@@ -2,31 +2,30 @@
 #include "fragment52.h"
 
 
-extern BE0State *D_86416C00;
 void func_86408BE0(void) {
-    D_86416C00->a = 0;
-    D_86416C00->b = 0;
-    D_86416C00->c = 0;
-    D_86416C00->d = 0;
+    D_86416C00->unk_CEB8[0] = 0;
+    D_86416C00->unk_CEB8[1] = 0;
+    D_86416C00->unk_CEB8[2] = 0;
+    D_86416C00->unk_CEB8[3] = 0;
 }
 
 extern void func_80021ED8(s32);
 void func_86408C1C(void) {
-    if (D_86416C00->a == D_86416C00->b) {
+    if (D_86416C00->unk_CEB8[0] == D_86416C00->unk_CEB8[1]) {
         return;
     }
-    D_86416C00->c++;
-    if (D_86416C00->c <= D_86416C00->d) {
+    D_86416C00->unk_CEB8[2]++;
+    if (D_86416C00->unk_CEB8[2] <= D_86416C00->unk_CEB8[3]) {
         return;
     }
-    D_86416C00->a = D_86416C00->b;
-    func_80021ED8(D_86416C00->a);
+    D_86416C00->unk_CEB8[0] = D_86416C00->unk_CEB8[1];
+    func_80021ED8(D_86416C00->unk_CEB8[0]);
 }
 
 extern void func_800225C4(s32);
 void func_86408CA0(s32 arg0, s32 arg1) {
     func_800225C4(arg1);
-    D_86416C00->b = arg0;
-    D_86416C00->c = 0;
-    D_86416C00->d = arg1;
+    D_86416C00->unk_CEB8[1] = arg0;
+    D_86416C00->unk_CEB8[2] = 0;
+    D_86416C00->unk_CEB8[3] = arg1;
 }

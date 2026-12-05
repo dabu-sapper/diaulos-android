@@ -1,14 +1,12 @@
 #include "global.h"
 #include "fragment79.h"
+#include "6E850.h"
+extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *); // PORT: declaration kept from the port branch (merge)
 
 extern Fragment79PhaseGridState *D_841876E0;
 // PORT: Gfx_AllocDisplayList is declared in port_types.h
-extern void func_80070C14(f32 *, f32 *, f32 *);
-extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *);
-extern void func_80070C68(Mtx *, f32, f32, f32, f32, f32, f32);
 extern f32 sqrtf(f32);
 extern f32 __sinf(f32);
-extern void PhaseGrid16_RecomputeNormal(s32, s32);
 void PhaseGrid16_AddRipple(s16 origin_column, s16 origin_row) {
     Fragment79PhaseGridNode* node = &D_841876E0->nodes[0][0];
     s32 row;
@@ -31,7 +29,6 @@ void PhaseGrid16_AddRipple(s16 origin_column, s16 origin_row) {
     }
 }
 
-extern void PhaseGrid16_AddRipple(s16, s16);
 void PhaseGrid16_Initialize(s16 duration) {
     s32 row;
     s32 column;
@@ -277,7 +274,7 @@ s32 PhaseGrid16_Update(void) {
 }
 
 void PhaseGrid16_BuildViewMatrix(void) {
-    Fragment79PhaseGridCamera * camera;
+    S1_unk_D_86002F34_00C *camera;
     f32 eye_x;
     f32 eye_y;
     f32 eye_z;
@@ -294,17 +291,17 @@ void PhaseGrid16_BuildViewMatrix(void) {
     f32 offset_x;
 
     D_841876E0->matrix = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
-    camera = (Fragment79PhaseGridCamera *)func_841094A4();
+    camera = func_841094A4();
 
-    at_x = camera->at.x;
-    at_y = camera->at.y;
-    at_z = camera->at.z;
+    at_x = camera->unk_60.at.x;
+    at_y = camera->unk_60.at.y;
+    at_z = camera->unk_60.at.z;
 
-    eye_x = camera->eye.x;
-    eye_y = camera->eye.y;
-    eye_z = camera->eye.z;
+    eye_x = camera->unk_60.eye.x;
+    eye_y = camera->unk_60.eye.y;
+    eye_z = camera->unk_60.eye.z;
 
-    fovy = camera->fovy;
+    fovy = camera->unk_24.fovy;
     direction_x = at_x - eye_x;
     direction_y = at_y - eye_y;
     direction_z = at_z - eye_z;

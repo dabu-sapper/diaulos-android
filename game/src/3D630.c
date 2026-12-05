@@ -1,5 +1,6 @@
 #include "229E0.h"
 #include "3D630.h"
+extern u8 D_801261B1; // PORT: declaration kept from the port branch (merge)
 
 
 void func_8003CA30(Gfx* arg0, S1_arg1_func_81407874_014_000_010* arg1) {
@@ -75,7 +76,7 @@ void GeoRender_ApplyMaterialState(void) {
 void GeoRender_SetFogColor(SceneMaterialParameters *node) {
     if (node->fogColor.rgba != ((SceneMaterialState *)D_801263A8)->fogColor.rgba) {
         func_8003CBD4();
-        gDPSetColor(D_800D0510++, G_SETFOGCOLOR, PORT_BE32(node->fogColor.rgba)); // PORT: .rgba holds r, g, b, a in memory order
+        gDPSetColor(D_800D0510++, G_SETFOGCOLOR, node->fogColor.rgba);
         gDPSetRenderMode(D_800D0510++, D_800949A4[D_801261A0][((SceneMaterialState *)D_801263A8)->unknown24], 0xC4000000);
         ((SceneMaterialState *)D_801263A8)->fogColor.rgba = node->fogColor.rgba;
     }
@@ -203,7 +204,7 @@ void func_8003D7B8(s16 arg0) {
 s16 func_8003D808(s16 arg0) {
     s16 value = arg0 & 0xF;
     s16 result = value;
-    if (D_801261B1 < 0xFF) {
+    if (D_801261B0.level < 0xFF) { // PORT: D_801261B1 aliases D_801261B0.level
         switch (value) {
         case 1: result = 5; break;
         case 2: result = 7; break;
@@ -224,7 +225,7 @@ void GeoRender_SubmitMaterial(s16 format, Mtx *matrix) {
             GeoRender_ApplyMaterialState();
             ((SceneMaterialState *)D_801263A8)->unknown00 = 1;
         }
-        if (D_801261B0.fogColor.a) { // PORT: the alpha byte (was the low byte of .rgba, which holds memory order)
+        if (D_801261B0.fogColor.a) { // PORT: the alpha byte by name (was .rgba & 0xFF)
             GeoRender_SetFogColor((&D_801261B0));
         } else {
             GeoRender_RestoreRenderMode((s32)(&D_801261B0));
@@ -252,7 +253,7 @@ void GeoRender_SubmitMaterial(s16 format, Mtx *matrix) {
 
 // PORT: arg0 is the display list (was s32), as Stadion's GeoRender_SubmitDisplayList
 void func_8003DA20(Gfx *arg0, s32 arg1) {
-    if (D_800949A0 != 0 && !(D_801261A4 & 2) && D_801261B1 > 0) {
+    if (D_800949A0 != 0 && !(D_801261A4 & 2) && D_801261B0.level > 0) { // PORT: D_801261B1 aliases D_801261B0.level
         if (arg0 != NULL) {
             if ((uintptr_t)arg0 >= 0x81000000U && (uintptr_t)arg0 < 0x90000000U) {
                 gSPDisplayList(D_800D0510++, (Gfx *)Memmap_GetFragmentVaddr((uintptr_t)arg0));
@@ -294,7 +295,7 @@ void GeoRender_InitMaterialState(s32 mode, s32 flags) {
         entry->unknown00 = 0;
         entry->unknown0C = NULL;
         entry->primitiveColor.rgba = 0xFFFFFFFF;
-        entry->fogColor.rgba = PORT_BE32(0xFFFFFF00); // PORT: .rgba holds r, g, b, a in memory order
+        entry->fogColor.rgba = 0xFFFFFF00;
         entry->unknown18 = NULL;
         entry->unknown1C = NULL;
         entry->unknown20 = NULL;
@@ -308,7 +309,7 @@ void GeoRender_InitMaterialState(s32 mode, s32 flags) {
     D_801261B0.unknown02 = 0;
     D_801261B0.textureVariant = 0;
     D_801261B0.primitiveColor.rgba = 0xFFFFFFFF;
-    D_801261B0.fogColor.rgba = PORT_BE32(0xFFFFFF00); // PORT: .rgba holds r, g, b, a in memory order
+    D_801261B0.fogColor.rgba = 0xFFFFFF00;
     D_801261B0.texture = NULL;
     D_801261B0.material = NULL;
     D_801261B0.displayList = NULL;

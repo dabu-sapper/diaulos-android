@@ -1,5 +1,18 @@
 #include "global.h"
 #include "fragment31.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4AAD0.h"
+#include "4CC20.h"
+#include "C180.h"
+#include "dp_intro.h"
+#include "fragments/lab_widget_tree/fragment38.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
+#include "controller.h"
+#include "fragment30_globals.h"
+extern void _bzero(void *, s32);
+extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_800226C0(u32);
@@ -8,7 +21,6 @@ void func_8820C114(u8, s32);
 
 
 
-extern s32 D_880068B8;
 void func_8822C2F0(void) {
     D_880068B8 = 0;
 }
@@ -17,13 +29,9 @@ void func_8822C2FC(void) {
     D_880068B8 = 1;
 }
 
-extern u8 *fragment38_main(void);
-extern s8 *HAL_Strcpy(s8 *, s8 *);
-extern void func_88900494(void);
 extern s32 func_8821C0B0(void);
 extern void func_8822AF00(s8 *);
-extern void func_88001900(void);
-extern s32 D_880068B4;
+
 
 void func_8822C30C(void) {
     s8 text[0x20];
@@ -38,12 +46,10 @@ void func_8822C30C(void) {
     }
 }
 
-extern u8 *D_882345F4;
-extern s8 D_88006868;
-extern s32 func_80001FF0(void);
-extern void LabPC_InitEvolutionView(void);
+
+
 extern u8 LabPC_OpenEvolutionView(s32, u8 *, s32, s32, void *, void *, void *, s32);
-extern s32 D_880068B4;
+
 void func_8822C374(s32 arg0) {
     LabPC_InitEvolutionView();
     LabPC_OpenEvolutionView(arg0, D_882345F4 + 8, D_88006868, (**(u8 ***)D_882345F4)[8] == 2,
@@ -52,9 +58,7 @@ void func_8822C374(s32 arg0) {
     D_880068B4 = 0;
 }
 
-extern void func_80049064(s32, s32, s32, const char *);
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_8800005C(void);
 
 void func_8822C4A0(void) {
     s32 sp1C;
@@ -84,7 +88,7 @@ void func_8822C4A0(void) {
     func_80049064(0x140, 0x183, 1, func_8004C874(0x21, var_a1));
 }
 extern void Input_SetRepeatController(void *);
-extern void *D_80087200;
+
 void func_8822C53C(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B8 = 0;
@@ -92,14 +96,12 @@ void func_8822C53C(void) {
 }
 
 // PORT: Util_Free is declared in port_types.h
-extern s32 D_880068B4;
+
 void func_8822C570(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B4 = 1;
     Util_Free(*(volatile void **)(&D_88234920));
 }
-
-extern void func_88004990(u8, s32);
 
 void func_8822C5AC(void) {
     func_88004990(**D_88234920, 0);
@@ -107,7 +109,7 @@ void func_8822C5AC(void) {
     D_88234714 = 0;
 }
 
-extern u8 D_88006020[];
+
 // A plays sound 73 if unk_4C[cursor] is set, otherwise passes cursor to func_8820C114 and
 // closes; B closes; any other input goes to func_88002720 to move the cursor.
 void func_8822C5EC(void) {
@@ -130,7 +132,7 @@ void func_8822C5EC(void) {
     }
 }
 
-extern void LabPC_DrawSelectableTextList(void *, void *);
+// PORT: LabPC_DrawSelectableTextList is declared in fragment38.h
 void func_8822C6AC(void) {
     LabPC_DrawSelectableTextList(*D_88234920, (u8 *)D_88234920 + 0x18);
 }
@@ -138,7 +140,7 @@ void func_8822C6AC(void) {
 // PORT: Util_Malloc is declared in port_types.h
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
 extern u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8, s32 *, s32 *, s32 *, s32 *, u8, u8);
-extern u8 D_8800ED50[];
+
 void func_8822C6D8(u8 arg0, s32 *arg1, u8 *arg2) {
     s32 i;
     s32 x;
@@ -176,16 +178,14 @@ void func_8822C6D8(u8 arg0, s32 *arg1, u8 *arg2) {
     slot = func_88004804((s32)((u8 *)D_88234920 + 24), 0, (s16)x, 104, 1, 1,
                          220, 220, 180, (s32 *)func_8822C5EC, (s32 *)func_8822C6AC,
                          (s32 *)func_8822C53C, (s32 *)func_8822C570, 0, 0);
-    *D_88234920 = D_8800ED50 + slot * 76;
+    *D_88234920 = (u8 *)D_8800ED50 + slot * 76;
     D_880068B4 = 0;
 }
 
-extern void * D_80087200;
+
 void func_8822C8E0(void) {
     Input_SetRepeatController(D_80087200);
 }
-
-extern void func_88001900();
 
 void func_8822C904(void) {
     func_88001900();
@@ -194,12 +194,8 @@ void func_8822C904(void) {
 }
 
 /* mkdraft:func_8822C93C begin */
-extern s32 D_880068B4;
+
 extern void Input_SetRepeatController(void *);
-extern void *D_80087200;
-extern void func_88004990(u8, s32);
-extern s8 D_88234934;
-extern s32 Input_GetRepeatedDPad(void);
 
 
 void func_8822C93C(void)
@@ -322,23 +318,9 @@ void func_8822C93C(void)
 }
 /* mkdraft:func_8822C93C end */
 
-extern f32 D_80087E50[];
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-extern Gfx *D_800D0510;
-extern void *D_8800687C;
-extern s32 D_882345D0;
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
+
 // PORT: func_8004C874 is declared in port_types.h
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
-extern void func_88000EC0(s8 *, s16, s32);
-extern void func_80049628(s32, s32, s32);
-extern void func_800499EC(void);
-extern s32 func_8004D1FC(u8 *);
-extern void func_88002BA0(u8, u8, u8);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-
 
 void func_8822CC50(void) {
     s32 x;
@@ -350,12 +332,12 @@ void func_8822CC50(void) {
     s8 *digit;
 
     shade = (s8)(D_80087E50[(*(u16 *)((u8 *)D_88234930 + 0x10)) >> 4] * 2);
-    y = *(s16 *)(*(u8 **)((u8 *)D_88234930) + 0xE);
+    y = *(s16 *)(*(u8 **)((u8 *)D_88234930 + 0) + 0xE);
     func_800498C4();
     func_800496A4(8, 1);
-    func_80048E30(D_8800687C, *(s16 *)((u8 *)D_88234930 + 8), y + 19,
+    func_80048E30(D_8800687C, D_88234930->unk_08, y + 19,
                   func_8004C874(33, 30), 1);
-    func_88000EC0(digits, *(s16 *)((u8 *)D_88234930 + 4), 1);
+    func_88000EC0(digits, D_88234930->unk_04, 1);
     i = 2;
     digit = &digits[1];
     do {
@@ -370,11 +352,11 @@ void func_8822CC50(void) {
         func_88002BA0(0xFF, 0xFF, 0);
     default:
         func_8004D1FC((u8 *)D_882345D0);
-        x = ((s16 *)((u8 *)D_88234930 + 0xC))[0 - ((*(s16 *)((u8 *)D_88234930 + 0xE)))] + 1;
-        GfxRect_DrawTextured(x, (y + 9) + shade, *(s16 *)((u8 *)D_882345D0),
+        x = ((s16 *)((u8 *)D_88234930 + 0xC))[0 - ((D_88234930->unk_0E))] + 1;
+        GfxRect_DrawTextured(x, (y + 9) + shade, D_882345D0->unk_00,
                              *(s16 *)((u8 *)D_882345D0 + 2), 0, 0, 0x400, 0x400, 0);
-        height = *(u16 *)((u8 *)D_882345D0 + 2);
-        GfxRect_DrawTextured(x, (y - shade) + 40, *(s16 *)((u8 *)D_882345D0),
+        height = D_882345D0->unk_02;
+        GfxRect_DrawTextured(x, (y - shade) + 40, D_882345D0->unk_00,
                              height, 0, (height - 1) << 5, 0x400, -0x400, 0);
     { Gfx *_g = (Gfx *)(D_800D0510++); _g->words.w0 = 0xDE000000; _g->words.w1 = (u32)D_80094F50; }
         break;
@@ -384,7 +366,6 @@ void func_8822CC50(void) {
 }
 
 extern s32 func_80049290(s32, s32, const char *);
-extern void func_88003480(s32, u16, u16, s16 *, s16 *);
 
 u8 *func_8822CED0(u8 arg0, s16 arg1, u8 arg2, void (*arg3)(void)) {
     s32 i;
@@ -413,20 +394,20 @@ u8 *func_8822CED0(u8 arg0, s16 arg1, u8 arg2, void (*arg3)(void)) {
     } else {
         y = arg1 + 27;
     }
-    *(s16 *)((u8 *)D_88234930 + 8) = x + 13;
-    position = *(s16 *)((u8 *)D_88234930 + 8) + label_width + 1;
+    D_88234930->unk_08 = x + 13;
+    position = D_88234930->unk_08 + label_width + 1;
     for (i = 1; i >= 0; position += digit_width + 1, i--) {
         ((s16 *)((u8 *)D_88234930 + 10))[i] = position;
     }
-    *(s16 *)((u8 *)D_88234930 + 14) = 1;
-    *(s16 *)((u8 *)D_88234930 + 4) = arg2;
+    D_88234930->unk_0E = 1;
+    D_88234930->unk_04 = arg2;
     *((u8 *)D_88234930 + 6) = arg2;
-    *(s16 *)((u8 *)D_88234930 + 16) = 0;
+    D_88234930->unk_10 = 0;
     *(void (**)(void))((u8 *)D_88234930 + 20) = arg3;
     slot = func_88004804(0, 3, x, y, 0, 1, 220, 220, 180,
                          (s32 *)func_8822C93C, (s32 *)func_8822CC50,
                          (s32 *)func_8822C8E0, (s32 *)func_8822C904, 2, 0);
-    *(u8 **)D_88234930 = D_8800ED50 + slot * 76;
+    *(u8 **)D_88234930 = (u8 *)D_8800ED50 + slot * 76;
     *(s16 *)(*(u8 **)D_88234930 + 16) = width;
     *(s16 *)(*(u8 **)D_88234930 + 18) = 61;
     D_880068B4 = 0;

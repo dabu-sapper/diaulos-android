@@ -1,9 +1,14 @@
 #include "global.h"
 #include "fragment31.h"
+#include "47580.h"
+#include "641E0.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
+#include "fragment30_globals.h"
 
 
-extern void func_88001900();
-extern s32 D_880068B4;
+
 
 void func_8822AA20(void) {
     func_88001900();
@@ -20,9 +25,7 @@ void func_8822AA50(void) {
     Util_Free(D_882348E0);
 }
 
-extern void func_800226C0(s32);
-extern void func_88004990(u8, s32);
-extern s32 D_8800EF54;
+
 void func_8822AA9C(s32 arg0) {
     func_88004990(*(*(u8 **)((u8 *)(u32)D_882348E0 + (0))), 0);
     if (arg0 != 0) {
@@ -38,15 +41,10 @@ void func_8822AA9C(s32 arg0) {
     (*(s32 *)((u8 *)(u32)D_882348E0 + (0x204))) = arg0;
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094DE0[];
-extern u8 *D_8800687C;
-extern void func_880008B0(s16, s16, s16);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
-extern void func_800499EC(void);
+
+extern void *func_8004C874(s32 arg0, s32 arg1); // PORT: as defined in src/4CC20.c
+extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw); // PORT: as defined in src/47580.c
 
 void func_8822AB28(void) {
     gSPDisplayList(D_800D0510++, D_80094DE0);
@@ -58,15 +56,13 @@ void func_8822AB28(void) {
     func_800499EC();
 }
 // PORT: Util_Malloc is declared in port_types.h
-extern void D_88000E4C(void);
 extern s32 func_88004804(s32, s32, s16, s16, s32, s32, s32, s32, s32,
                          void (*)(void), void (*)(void), void (*)(void),
                          void (*)(void), s32, s32);
-extern u8 D_8800ED50[];
 // PORT: func_8004C54C is declared in port_types.h
-extern void *func_800635E0(u8);
-extern void func_8004C8A0(void *, s32, s32, s32);
-extern u8 D_88234746;
+
+extern s32 func_8004C54C(s32 index, const void *value); // PORT: as defined in src/4CC20.c
+extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3); // PORT: as defined in src/4CC20.c
 
 void func_8822ABE8(u8 *arg0) {
     s32 result;
@@ -74,7 +70,7 @@ void func_8822ABE8(u8 *arg0) {
     D_882348E0 = (s32)Util_Malloc(0x208);
     result = func_88004804(0, 3, 0xA7, 0x92, 0, 1, 0xDC, 0xDC, 0xB4,
                            D_88000E4C, func_8822AB28, func_8822AA20, func_8822AA50, 2, 0);
-    *(void **)D_882348E0 = D_8800ED50 + (result * 0x4C);
+    *(void **)D_882348E0 = (u8 *)D_8800ED50 + (result * 0x4C);
     *(s16 *)(*(s32 *)D_882348E0 + 0x10) = 0xE5;
     *(s16 *)(*(s32 *)D_882348E0 + 0x12) = 0x81;
     *(s32 *)(*(s32 *)D_882348E0 + 0x2C) = 0;

@@ -2,8 +2,6 @@
 #include "fragment64.h"
 
 
-extern Gfx *D_800D0510;
-
 // D_87F11190 is the mode-setting Gfx display list in this fragment's data
 // (asm/us/data/fragments/64/fragment64_data.data.s:2071, ends with G_ENDDL);
 // D_800D0510 is the shared display-list cursor (the file-idiom Gfx * extern).
@@ -20,7 +18,6 @@ void func_87F08FA0(u8 arg0) {
     gDPSetEnvColor(D_800D0510++, 0, 0, 0, arg0);
     gSPTextureRectangle(D_800D0510++, 0, 0, 320 << 2, 240 << 2, G_TX_RENDERTILE, 0, 0, 1024, 1024);
 }
-extern Gfx D_80094DE0[];
 void func_87F09040(void) {
     gSPDisplayList(D_800D0510++, D_80094DE0);
     gDPPipeSync(D_800D0510++);
@@ -34,7 +31,7 @@ void func_87F09040(void) {
 /* mkdraft:func_87F09120 begin */
 
 
-void func_87F09120(void **arg0, s32 image, s32 format, s32 size, u32 width, u32 height, s32 swapped,
+void func_87F09120(void **arg0, u8 *image, s32 format, s32 size, u32 width, u32 height, s32 swapped,
                    s32 palette, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt) {
     Gfx *cmd;
     u32 loadSize;
@@ -83,7 +80,7 @@ void func_87F09120(void **arg0, s32 image, s32 format, s32 size, u32 width, u32 
     if (swapped != 0) {
         dxt = 0;
     }
-    gDPSetTextureImage(cmd++, format, loadSize, 1, (u8 *)image);
+    gDPSetTextureImage(cmd++, format, loadSize, 1, image);
     gDPSetTile(cmd++, format, loadSize, 0, 0, G_TX_LOADTILE, 0, cmt, maskt, shiftt, cms, masks, shifts);
     gDPLoadSync(cmd++);
     gDPLoadBlock(cmd++, G_TX_LOADTILE, 0, 0, ((((u32)width * height + increment) >> shift) - 1), dxt);

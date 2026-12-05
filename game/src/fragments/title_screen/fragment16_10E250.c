@@ -2,8 +2,6 @@
 #include "port_endian.h" // PORT
 #include "controller.h"
 #include "fragment16.h"
-#include "4420.h"
-
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8 StageContext_GetFadeMode(void);
 void StageContext_SetClearColor(u16);
@@ -16,21 +14,30 @@ void func_80064D28(void);
 s32 func_82000098(void);
 void func_82000CB0(void);
 void func_82000CE0(void);
-
+#include "3280.h"
+#include "4420.h"
+#include "47580.h"
+#include "4AC10.h"
+#include "4CC20.h"
+#include "517E0.h"
+#include "6DDA0.h"
+#include "78D0.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "26850.h"
+#include "36220.h"
+#include "3A00.h"
+#include "4F800.h"
+#include "4EE50.h"
 
 // Shared fragment 16 state owned by fragment16_code.c and the fragment data.
-extern Gfx *D_800D0510;
-
 void func_82000DE0(void) {
 }
 
-extern s32 D_82001EB0;
 extern s32 D_82001EB4;
 // PORT: BinArchive_Open is declared in port_types.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern s32 func_80001FF0(void);
-extern s32 func_800356CC(s32);
 // PORT: the UI layout functions (func_8004E308, func_8004EB58, func_8005049C) are declared in 4EE50.h and 4F800.h
 #include "4F800.h"
 extern void *func_8004DC6C(s32); // PORT: as defined in game/src/4CC20.c (the decomp passed a second argument)
@@ -86,15 +93,6 @@ extern s32 D_82001EB0, D_82001EB4;
 extern Color_RGB8 D_82001CF0, D_82001CF4, D_82001CF8, D_82001CFC;
 extern char D_82001D10[], D_82001D24[], D_82001D2C[];
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495F8(s32, s32, s32, const char *, ...);
-extern void func_800495BC(s32, s32, const char *, ...);
-extern s32 func_80049148(s32, s32, const char *, ...);
-extern void Ui_DrawGradientPanel(s32, s32, s32, s32, s32, s32);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
-extern void func_800226C0(s32);
 void Fragment16_DrawVersionStamp(void) {
     s8 month[4];
     s8 day[4];
@@ -217,7 +215,6 @@ void func_82001344(void) {
     }
 }
 
-extern s32 func_8006D268(s32);
 extern void BgStage_DrawFrame(void);
 // PORT: func_800503A4 is declared in 4F800.h
 extern void func_80008648(void);
@@ -269,7 +266,6 @@ s32 Fragment16_HandleSelectionInput(void) {
     return result;
 }
 
-extern s32 func_80025D44(void);
 s32 func_82001688(void) {
     s32 result = 0;
     if (func_80025D44() == 0) {
@@ -414,9 +410,6 @@ s32 func_8200182C(s32 arg0) {
 }
 /* mkdraft:func_8200182C end */
 
-extern void Fragment16_UpdateGridFill();
-extern void func_82000794();
-extern void func_820014C4();
 s32 func_8200182C(s32);
 void func_820019EC(void) {
     s32 temp_v0;
@@ -439,7 +432,6 @@ void func_820019EC(void) {
 }
 
 /* mkdraft:func_82001A78 begin */
-extern s32 D_82001EB0;
 s32 func_82001A78(void) {
     s32 result;
 
@@ -462,19 +454,13 @@ extern u8 D_446E30[], D_447D00[];
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern s32 func_80055948(s32);
 extern void func_8005487C(void *);
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern void Gfx_FreeDisplayListBuffers(void);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
 extern void func_8004C4B0(s32);
-extern s32 func_8004C8C0(u16);
-extern u8 *func_80047588(s32, s32);
-extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 // PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_80051D64(s32, s32);
-extern s32 func_80055028(void);
 s32 fragment16_main(s32 arg0, s32 arg1) {
     void *context; // PORT: a pointer (was 32-bit)
 

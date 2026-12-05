@@ -1,5 +1,6 @@
 #include "global.h"
 #include "2CA0.h"
+extern void _bzero(void *, s32);
 
 // PORT: the segment and fragment maps hold host pointers. On the N64 they are s32 pairs at D_800CC5B0 (16 segments)
 // and D_800CC630 (240 fragments); the port keeps its own typed tables (game/include/memmap.h), and the code below is
@@ -130,6 +131,7 @@ void Memmap_SetFragmentMap(u32 id, uintptr_t vaddr, size_t size) {
     Port_GfxFlushCache(); // PORT: translated display lists depend on these maps
     gFragments[id].vaddr = vaddr;
     gFragments[id].size = size;
+    Port_XcheckFragmentMapped(id); // PORT: mini-game cross-check (src/port/xcheck.c)
 }
 
 uintptr_t Memmap_GetFragmentBaseVaddr(u32 id) {

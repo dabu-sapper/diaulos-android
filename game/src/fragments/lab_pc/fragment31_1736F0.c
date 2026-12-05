@@ -1,5 +1,11 @@
 #include "global.h"
 #include "fragment31.h"
+#include "517E0.h"
+#include "615D0.h"
+#include "C180.h"
+#include "fragments/lab_common_support/fragment39.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+extern void _bzero(void *, s32);
 
 
 /* mkdraft:func_88200470 begin */
@@ -68,7 +74,6 @@ void func_88200470(s32 arg0, u8 arg1) {
 }
 /* mkdraft:func_88200470 end */
 
-extern s32 func_8005370C(s32, s32);
 extern s32 func_8005CF20(s32, s32, s32);
 
 s32 func_88200598(s32 arg0, s32 arg1, s32 arg2) {
@@ -96,11 +101,6 @@ s32 func_88200598(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 /* mkdraft:func_882005F8 begin */
-extern s32 D_88A01C30;
-extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
-extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s32 func_8006229C(u8 *);
-extern void func_88200470(s32, u8);
 
 
 s32 func_882005F8(void) {
@@ -161,10 +161,7 @@ s32 func_882005F8(void) {
 /* mkdraft:func_882005F8 end */
 
 extern u8 D_88A01C60[];
-extern u8 D_88A01C64[];
-extern u8 *func_88A00710(s32, s16);
 extern s32 func_88A00978(u8 *, u8 *);
-extern void func_88200470(s32, u8);
 
 // For each of the four slots marked changed, reloads the current byte/word and
 // the previous copy, compares them, and either marks the slot again (cur != prev)
@@ -183,34 +180,34 @@ s32 func_882007B0(void) {
     u16 prev;
 
     for (group = 0; group != 4; group++) {
-        if (*(s32 *)((u8 *)(u32)*(u32 *)D_88A01C64 + group * 4 + 0x104) != 0) {
-            *(s32 *)((u8 *)(u32)*(u32 *)D_88A01C64 + group * 4 + 0x104) = 0;
+        if (*(s32 *)((u8 *)(u32)*(u32 *)&D_88A01C64 + group * 4 + 0x104) != 0) {
+            *(s32 *)((u8 *)(u32)*(u32 *)&D_88A01C64 + group * 4 + 0x104) = 0;
             switch (group) {
                 case 0:
                     func_88A00978(*(u8 **)(u32 *)D_88A01C60, buf);
                     data = buf + 9;
                     cur = buf[0];
-                    prev = *(u8 *)(u32 *)*(u32 *)D_88A01C64;
+                    prev = *(u8 *)(u32 *)*(u32 *)&D_88A01C64;
                     break;
                 case 1:
                     cur = *(u8 *)((u8 *)*(u32 *)D_88A01C60 + 0x98);
-                    prev = *(u8 *)((u8 *)*(u32 *)D_88A01C64 + 0xEF);
+                    prev = *(u8 *)((u8 *)*(u32 *)&D_88A01C64 + 0xEF);
                     data = *(u8 **)((u8 *)*(u32 *)D_88A01C60 + 0x9C);
                     break;
                 case 2:
                     cur = *(u8 *)((u8 *)*(u32 *)D_88A01C60 + 0xA0);
-                    prev = *(u8 *)((u8 *)*(u32 *)D_88A01C64 + 0xF4);
+                    prev = *(u8 *)((u8 *)*(u32 *)&D_88A01C64 + 0xF4);
                     data = *(u8 **)((u8 *)*(u32 *)D_88A01C60 + 0xA4);
                     break;
                 case 3:
                     cur = *(u8 *)((u8 *)*(u32 *)D_88A01C60 + 0xA8);
-                    prev = *(u8 *)((u8 *)*(u32 *)D_88A01C64 + 0xFC);
+                    prev = *(u8 *)((u8 *)*(u32 *)&D_88A01C64 + 0xFC);
                     data = *(u8 **)((u8 *)*(u32 *)D_88A01C60 + 0xAC);
                     break;
             }
             if (cur != prev) {
-                *(s32 *)((u8 *)(u32)*(u32 *)D_88A01C64 + group * 4 + 0x104) = 1;
-                result = *(s32 *)((u8 *)(u32)*(u32 *)D_88A01C64 + group * 4 + 0x104);
+                *(s32 *)((u8 *)(u32)*(u32 *)&D_88A01C64 + group * 4 + 0x104) = 1;
+                result = *(s32 *)((u8 *)(u32)*(u32 *)&D_88A01C64 + group * 4 + 0x104);
             } else {
                 p = func_88A00710(group, 0);
                 // FAKE: the xor-zero on the bound is an arithmetic no-op that makes
@@ -218,13 +215,13 @@ s32 func_882007B0(void) {
                 // 190 without it.
                 for (i = 0; i != (prev ^ 0); i++, p += 2, data += 2) {
                     if (_bcmp(p, data, 2) != 0) {
-                        *(s32 *)((u8 *)(u32)*(u32 *)D_88A01C64 + group * 4 + 0x104) = 1;
-                        result = *(s32 *)((u8 *)(u32)*(u32 *)D_88A01C64 + group * 4 + 0x104);
+                        *(s32 *)((u8 *)(u32)*(u32 *)&D_88A01C64 + group * 4 + 0x104) = 1;
+                        result = *(s32 *)((u8 *)(u32)*(u32 *)&D_88A01C64 + group * 4 + 0x104);
                         break;
                     }
                 }
             }
-            if (*(s32 *)((u8 *)(u32)*(u32 *)D_88A01C64 + group * 4 + 0x104) != 0) {
+            if (*(s32 *)((u8 *)(u32)*(u32 *)&D_88A01C64 + group * 4 + 0x104) != 0) {
                 func_88200470(2, group);
             }
         }
@@ -234,14 +231,6 @@ s32 func_882007B0(void) {
 
 
 extern s8 D_88006868;
-extern LabPCStorageList D_88234630[];
-extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
-extern s32 Deck_WriteEntries(void *, s32, u8 *);
-extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s32 func_8006229C(u8 *);
-extern s32 func_8800005C(void);
-extern void func_88200470(s32, u8);
-extern void func_88203670(s32, u8 *, u8);
 // Reloads each of the four D_88234630 lists that the deck reports as changed and
 // compares the deck's entries against memory. func_8006218C opens deck type
 // D_88233760[i] (lists 0/1 on port D_88006868, lists 2/3 on port 0),
@@ -326,12 +315,7 @@ s32 func_882009D4(void) {
 }
 
 extern s8 D_88006868;
-extern s8 **D_88234670[];
-extern s32 D_88A01C30;
-extern s32 HAL_Strcmp(const s8 *a, const s8 *b);
-extern s32 func_80053524(s32 arg0, u8 *arg1);
 extern void *func_8005EE88(s32 arg0, s32 arg1, void *arg2);
-extern void func_88200470(s32 arg0, u8 arg1);
 
 
 s32 func_88200BC4(void) {
@@ -398,10 +382,6 @@ s32 func_88200D04(u8 arg0) {
 //@src/fragments/31/fragment31_1A5E10.c
 
 extern s8 D_88006868;
-extern LabPCStorageList D_88234630[];
-extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s32 Deck_WriteEntries(void *, s32, u8 *);
-extern s32 func_8006229C(u8 *);
 
 // Writes each of the four D_88234630 lists whose changed flag is set back to its
 // deck: func_8006218C opens deck type D_88233760[i] (lists 0 and 1 on port
@@ -441,9 +421,6 @@ void func_88200DCC(void) {
 
 /* mkdraft:func_88200EDC begin */
 extern s8 D_88006868;
-extern s32 D_88A01C30;
-extern s8 **D_88234670[];
-extern void func_80053584(s32 slot, void *text);
 extern s32 GbSave_WriteGen2BoxName(s32 port, s32 box, void *text);
 
 
@@ -451,7 +428,7 @@ extern s32 GbSave_WriteGen2BoxName(s32 port, s32 box, void *text);
 // Boy save. Pass 0, gated by bit 0x40 of D_882345E0, writes Gen 2 box names through
 // GbSave_WriteGen2BoxName on port D_88006868; pass 1, gated by bit 0x80, calls
 // func_80053584, which stores the 18-byte names of D_88234670[1]. Both passes read the
-// same list: the entry pointers sit at D_88A01C30 + i * 20 + 0x20 and the entry count
+// same list: the entry pointers sit at ((u8 *)D_88A01C30) + i * 20 + 0x20 and the entry count
 // in the byte at +0x25, for i = 0 and i = 1. An entry's unk_00[8] byte selects one of
 // the two D_88234670 tables (one-based) and its unk_04 byte selects the name in it.
 //@src/fragments/31/fragment31_1768F0.c
@@ -469,7 +446,7 @@ void func_88200EDC(void) {
     for (i = 0; i != 2; i++) {
         if (i == 0 && !(D_882345E0 & 0x40)) continue;
         if (i == 1 && !(D_882345E0 & 0x80)) continue;
-        list = (u8 *)(D_88A01C30 + i * 20);
+        list = (u8 *)((u8 *)D_88A01C30 + i * 20);
         count = list[0x25];
         entries = *(unk_D_88A01C30_20_entry ***)(list + 0x20);
         for (j = 0; j != count; j++) {
@@ -486,12 +463,9 @@ void func_88200EDC(void) {
 
 /* mkdraft:func_88201048 begin */
 extern s8 D_88006868;
-extern void func_88A0057C(void);
-extern void func_88A01990(void);
 extern s32 func_8005B120(s32);
 extern void GbTower_StartPortSession(s32);
 extern void GbSave_RequirePakPresent(s32);
-extern void func_80052ECC(s32);
 extern void func_80054E48(s32);
 
 // Runs one flush probe per 2-bit field of the state byte D_882345E0 (bits 0-1

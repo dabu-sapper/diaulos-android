@@ -27,20 +27,17 @@ s32 func_800195C0(void *bufPtr, s32 size) {
         bptr = (char *)bufPtr - 0x2000;
     }
 
-    if ((((u32)bufPtr + size) & 0x1FFF) == 0) {
+    if ((((uintptr_t)bufPtr + size) & 0x1FFF) == 0) {
         Audio_AiHdwrBugFlag = 1;
     } else {
         Audio_AiHdwrBugFlag = 0;
     }
 
-    status = IO_READ(AI_STATUS_REG);
-    if (status & AI_STATUS_FIFO_FULL) {
-        return -1;
-    }
-
-    IO_WRITE(AI_DRAM_ADDR_REG, OS_K0_TO_PHYSICAL(bptr));
-    IO_WRITE(AI_LEN_REG, size);
-    return 0;
+    // PORT: the AI is virtual (src/port/audio_out.cpp) and takes the buffer by its host address. The 0x2000 taken
+    // off bptr above makes up for a hardware bug the virtual AI does not have, so it gets bufPtr itself.
+    (void)bptr;
+    (void)status;
+    return port_osAiSetNextBuffer(bufPtr, size);
 }
 
 

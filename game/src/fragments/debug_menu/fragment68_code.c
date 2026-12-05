@@ -2,6 +2,28 @@
 #include "controller.h"
 #include "fragment68.h"
 #include "43700.h" // PORT: ModelPreviewState
+extern u8 D_1000000[], D_446E30[], D_447D00[]; // PORT: declaration kept from the port branch (merge)
+extern u8 D_1000000[], D_446E30[], D_447D00[]; // PORT: declaration kept from the port branch (merge)
+extern u8* Asset_LoadToSegment(s32, u8*, u8*, s32); // PORT: declaration kept from the port branch (merge)
+extern void Gfx_FreeDisplayListBuffers(void); // PORT: declaration kept from the port branch (merge)
+extern void Gfx_InitDisplayListBuffers(s32, s32); // PORT: declaration kept from the port branch (merge)
+extern void StageFade_StartFromTransparent(s32); // PORT: declaration kept from the port branch (merge)
+extern void func_80008574(void); // PORT: declaration kept from the port branch (merge)
+extern u8* func_80047588(s32, s32); // PORT: declaration kept from the port branch (merge)
+extern void BgStage_DrawFrame(); // PORT: declaration kept from the port branch (merge)
+extern void Font_DisableTwoCycleTexturing(void); // PORT: declaration kept from the port branch (merge)
+extern void Font_EnableTwoCycleTexturing(void); // PORT: declaration kept from the port branch (merge)
+extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: declaration kept from the port branch (merge)
+extern s32 StageContext_GetFadeMode(void); // PORT: declaration kept from the port branch (merge)
+extern void func_80008648(); // PORT: declaration kept from the port branch (merge)
+extern void func_800226C0(s32); // PORT: declaration kept from the port branch (merge)
+extern void func_80049064(s32 arg0, s32 arg1, s32 arg2, const char *arg3); // PORT: declaration kept from the port branch (merge)
+extern void func_800495F8(s32 arg0, s32 arg1, s32 arg2, const char *arg3, ...); // PORT: declaration kept from the port branch (merge)
+extern void func_800496A4(s32 arg0, s32 arg1); // PORT: declaration kept from the port branch (merge)
+extern void func_8004972C(s32 arg0, s32 arg1, s32 arg2, s32 arg3); // PORT: declaration kept from the port branch (merge)
+extern void func_800497E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3); // PORT: declaration kept from the port branch (merge)
+extern void func_800498C4(void); // PORT: declaration kept from the port branch (merge)
+extern void func_800499EC(void); // PORT: declaration kept from the port branch (merge)
 
 
 // PORT: PokeIcon_AllocLoadContext is declared in 229E0.h
@@ -27,15 +49,6 @@ void func_8F000020(s32 arg0) {
 }
 
 /* mkdraft:func_8F000098 begin */
-extern void Font_EnableTwoCycleTexturing(void);
-extern void Font_DisableTwoCycleTexturing(void);
-extern void func_80049064(s32 arg0, s32 arg1, s32 arg2, const char *arg3);
-extern void func_800495F8(s32 arg0, s32 arg1, s32 arg2, const char *arg3, ...);
-extern void func_800496A4(s32 arg0, s32 arg1);
-extern void func_8004972C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_800497E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
 // PORT: func_8004C874 is declared in port_types.h
 
 // Per-frame draw of the 16-entry selection list. D_8F0008F0 supplies the string archive 0x42
@@ -76,10 +89,6 @@ void func_8F000098(void) {
 }
 /* mkdraft:func_8F000098 end */
 
-extern Gfx* D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 
 /*
  * Draws the scrolling background: the 128x128 RGBA16 image at D_8F000928 (set each frame from
@@ -125,10 +134,6 @@ void func_8F000284(void) {
 }
 
 
-extern void func_80008648();
-extern void BgStage_DrawFrame();
-extern void func_8F000098();
-extern void func_8F000284();
 
 void func_8F0004EC(void) {
     BgStage_DrawFrame();
@@ -137,9 +142,6 @@ void func_8F0004EC(void) {
     func_80008648();
 }
 
-extern s32 StageContext_GetFadeMode(void);
-extern void StageFade_StartFromTransparent(s32);
-extern void func_800226C0(s32);
 
 s32 func_8F000524(s32 incoming) {
     s32 state = incoming;
@@ -230,19 +232,14 @@ s32 func_8F0007C8(void) {
     if (D_8F000920 >= 0) result = D_8F000920 + 1;
     return result;
 }
-
+// PORT: D_1000000 is declared in a header
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern void Gfx_FreeDisplayListBuffers(void);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_8004C09C is declared in port_types.h
 extern s32 func_8004C4B0(s32);
-extern u8* func_80047588(s32, s32);
-extern u8* Asset_LoadToSegment(s32, u8*, u8*, s32);
-extern u8 D_1000000[], D_446E30[], D_447D00[];
+// PORT: D_1000000 is declared in a header
 // PORT: func_80008514 is declared in port_types.h
-extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 

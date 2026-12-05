@@ -1,10 +1,28 @@
 #include "global.h"
+#include "geo.h" // PORT: the render globals
 #include "fragment67.h"
+#include "65820.h"
+#include "78D0.h"
+#include "7A50.h"
+#include "dp_intro.h"
+#include "39C70.h"
+#include "3A00.h"
+#include "3EA20.h"
+#include "3FBE0.h"
+#include "8470.h"
+#include "36300.h"
+#include "4CC20.h"
+#include "47580.h"
+#include "3280.h"
+#include "4C2E0.h"
+#include "4420.h"
+// PORT: D_446E30 is declared in a header
+extern u8 D_447D00[]; // PORT: declaration kept from the port branch (merge)
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
 void ModelRenderer_InitDisplayRoots(void);
-s32 WidgetTree_RunMessagePanelSilent(s32, s32);
+void *WidgetTree_RunMessagePanelSilent(void *, s32);
 s32 func_8290E438(s32, s32);
 // PORT: ModelAnim_SetAnimation is declared in 229E0.h
 
@@ -26,9 +44,7 @@ s32 func_8290E438(s32, s32);
 
 extern Fragment67Entry D_82916B80[];
 extern unk_D_8291A7C0 D_8291A7C0;
-extern void *D_80094908;
-// PORT: func_80037120 is declared in 229E0.h
-s32 func_82908270(s32 arg0, u8 *arg1) {
+s32 func_82908270(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad0;
     s16 pad1;
     s16 pad2;
@@ -37,17 +53,17 @@ s32 func_82908270(s32 arg0, u8 *arg1) {
     s16 sp2C;
 
     if (arg0 == 2) {
-        *(u8 *)(arg1 + 0x18) = D_82916B80[D_8291A7C0.unk_1068].unk0;
-        *(u8 *)(arg1 + 0x19) = D_82916B80[D_8291A7C0.unk_1068].unk1;
-        *(u8 *)(arg1 + 0x1A) = D_82916B80[D_8291A7C0.unk_1068].unk2;
-        func_80037120((u8 *)D_80094908 + 0xB4, (u8 *)D_80094908 + 0xA8, &sp30, &sp2E, &sp2C);
-        *(s16 *)(arg1 + 0x1C) = D_82916B80[D_8291A7C0.unk_1068].unkA + sp2E;
-        *(s16 *)(arg1 + 0x1E) = D_82916B80[D_8291A7C0.unk_1068].unkC + sp2C;
+        arg1->color.r = D_82916B80[D_8291A7C0.unk_1068].unk0;
+        arg1->color.g = D_82916B80[D_8291A7C0.unk_1068].unk1;
+        arg1->color.b = D_82916B80[D_8291A7C0.unk_1068].unk2;
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
+        arg1->pitch = D_82916B80[D_8291A7C0.unk_1068].unkA + sp2E;
+        arg1->yaw = D_82916B80[D_8291A7C0.unk_1068].unkC + sp2C;
     }
     return 0;
 }
 
-s32 func_82908370(s32 arg0, u8 *arg1) {
+s32 func_82908370(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad0;
     s16 pad1;
     s16 pad2;
@@ -56,12 +72,12 @@ s32 func_82908370(s32 arg0, u8 *arg1) {
     s16 sp2C;
 
     if (arg0 == 2) {
-        *(u8 *)(arg1 + 0x18) = D_82916B80[D_8291A7C0.unk_1068].unk3;
-        *(u8 *)(arg1 + 0x19) = D_82916B80[D_8291A7C0.unk_1068].unk4;
-        *(u8 *)(arg1 + 0x1A) = D_82916B80[D_8291A7C0.unk_1068].unk5;
-        func_80037120((u8 *)D_80094908 + 0xB4, (u8 *)D_80094908 + 0xA8, &sp30, &sp2E, &sp2C);
-        *(s16 *)(arg1 + 0x1C) = D_82916B80[D_8291A7C0.unk_1068].unkE + sp2E;
-        *(s16 *)(arg1 + 0x1E) = D_82916B80[D_8291A7C0.unk_1068].unk10 + sp2C;
+        arg1->color.r = D_82916B80[D_8291A7C0.unk_1068].unk3;
+        arg1->color.g = D_82916B80[D_8291A7C0.unk_1068].unk4;
+        arg1->color.b = D_82916B80[D_8291A7C0.unk_1068].unk5;
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
+        arg1->pitch = D_82916B80[D_8291A7C0.unk_1068].unkE + sp2E;
+        arg1->yaw = D_82916B80[D_8291A7C0.unk_1068].unk10 + sp2C;
     }
     return 0;
 }
@@ -101,7 +117,6 @@ extern void PokeIcon_InitResourceArchives(void);
 // PORT: PokeIcon_AllocLoadContext is declared in 229E0.h
 void func_82908594(void) { u8 *temp_s0; u8 *temp_s1; PokeIcon_InitResourceArchives(); temp_s0 = (u8 *)&D_8291A7C0.records[0].model; temp_s1 = (u8 *)&D_8291A7C0.records[10].model; do { func_8003F018((s32)temp_s0); temp_s0 += sizeof(unk_D_8291A7C0_000); } while (temp_s0 < temp_s1); temp_s0 = (u8 *)&D_8291A7C0.records[0]; temp_s1 = (u8 *)&D_8291A7C0.records[4]; do { ((unk_D_8291A7C0_000 *)temp_s0)->loadContext = PokeIcon_AllocLoadContext(5); temp_s0 += sizeof(unk_D_8291A7C0_000); } while (temp_s0 != temp_s1); }
 
-extern void func_82908520();
 
 void func_82908608(void) {
     func_82908520();
@@ -134,10 +149,6 @@ void func_829086F0(void) {
 
 // PORT: Vec3f_SetComponentsDuplicate is declared in 229E0.h
 // PORT: Camera_ComputeEyeFromAngles is declared in 229E0.h
-extern s32 D_8291A380;
-extern s16 D_8291B85C;
-extern s16 D_8291B85E;
-extern s16 D_8291B860;
 void func_829086F8(void) {
     s32 *slot;
 
@@ -160,11 +171,7 @@ void func_829087E0(void) {
     func_8290E014();
 }
 
-extern void GfxImage_FillCurrent(s32 *, s32);
-extern void func_80008648();
-extern void BgStage_DrawFrame();
 // PORT: Geo_RenderRootNode is declared in 229E0.h
-extern void GeoRender_AdvanceFrameCounter();
 // PORT: D_800D0510 is declared in 229E0.h
 void func_82908800(void) {
     BgStage_DrawFrame();
@@ -175,9 +182,7 @@ void func_82908800(void) {
     func_80008648();
 }
 
-extern void func_800086A4(s32);
 // PORT: Audio_RequestIfChanged is declared in 229E0.h
-extern void StageFade_StartFromOpaque(s32);
 void func_82908854(void) {
     func_800086A4(0x14);
     Audio_RequestIfChanged(0x51);
@@ -185,7 +190,6 @@ void func_82908854(void) {
     D_8291B864 = 1;
 }
 
-extern void func_80064D28();
 void func_8290888C(void) {
     if (D_8291B864 != 0) {
         do {
@@ -197,7 +201,6 @@ void func_8290888C(void) {
     }
 }
 
-extern s32 StageFade_StartFromTransparent(s32);
 extern void func_800225C4(s32);
 void func_829088EC(void) {
     s32 var_s0;
@@ -213,8 +216,6 @@ void func_829088EC(void) {
     } while (var_s0 != 0x10);
 }
 
-extern void func_829084E4(s32);
-extern void func_82908640(s32);
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: process_geo_layout is declared in 229E0.h
@@ -241,27 +242,21 @@ void func_8290894C(void) {
     func_82908640(((u16 (*)[17])D_82913210)[D_8291A7C0.unk_1068][16]);
 }
 
-extern void Gfx_InitDisplayListBuffers(s32, s32);
 // PORT: StageContext_Allocate is declared in port_types.h
 // PORT: func_80008514 is declared in port_types.h
-extern void func_80008574();
-extern void func_8004C8C0(s32);
-extern void func_8290894C();
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
-extern u8 D_446E30;
+// PORT: D_446E30 is declared in a header
 extern u8 *func_80047588(s32 flags, s32 side);// PORT: as defined in game/src/47580.c
 // PORT: func_8004C09C is declared in port_types.h
-void *func_8004DDF4(s32 arg0);
-u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);
-extern u8 D_1000000[];
-extern u8 D_447D00[];
+// PORT: func_8004DDF4 is declared in 4CC20.h
+// PORT: D_1000000 is declared in a header
+// PORT: D_447D00 is declared in a header
 void func_80047610(void);
 void Gfx_FreeDisplayListBuffers(void);
 void func_8004C398(void);
 // PORT: StageContext_Allocate is declared in port_types.h
-void *func_8004DDF4(s32 arg0);
-u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);
+// PORT: func_8004DDF4 is declared in 4CC20.h
 void func_80047610(void);
 void Gfx_FreeDisplayListBuffers(void);
 void func_8004C398(void);
@@ -303,7 +298,6 @@ void func_82908B60(void) {
     }
 }
 
-extern f32 Math_StepToF(f32, f32, f32, f32);
 void func_82908BD8(f32 *arg0, f32 *arg1, f32 *arg2, s16 arg3) {
     f32 stepX;
     f32 stepY;
@@ -320,7 +314,6 @@ void func_82908BD8(f32 *arg0, f32 *arg1, f32 *arg2, s16 arg3) {
     arg0[2] = Math_StepToF(arg0[2], arg1[2], stepZ, stepZ);
 }
 
-extern f32 Math_StepToF(f32, f32, f32, f32);
 void func_82908CF4(f32 *arg0, f32 *arg1, f32 *arg2, s16 arg3) {
     f32 stepX;
     f32 stepY;
@@ -350,7 +343,6 @@ void func_82908E6C(f32 *arg0, const f32 *arg1) {
     arg0[3] = arg1[3];
 }
 
-extern f32 Math_StepToF(f32, f32, f32, f32);
 void func_82908E90(s32 arg0, s32 arg1) {
     D_8291B880[arg1].unk_04 = Math_StepToF(D_8291B880[arg1].unk_04, 0.0f, 0.66f, 0.66f);
     switch (arg0) {
@@ -484,9 +476,6 @@ void func_82909170(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_829092AC begin */
-extern s32 func_80001FF0(void);
-extern void func_829090A0(s32, s32);
-extern void func_82908F60(s32, s32);
 
 void func_829092AC(void)
 {
@@ -569,12 +558,6 @@ void func_829092AC(void)
 }
 /* mkdraft:func_829092AC end */
 
-extern char *func_8004B7A4(s32);
-extern s32 func_80049148(s32, s32, char *);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_800495BC(s32, s32, const char *, ...);
-extern void func_800499EC(void);
 
 void func_8290954C(void) {
     s32 i;
@@ -619,7 +602,6 @@ void func_8290954C(void) {
 }
 
 
-extern void func_8004B7E0(s32, f32 *);
 void func_8290A0B0(s32 model_id, f32 *offset) {
     func_8004B7E0(model_id, offset);
 }
@@ -663,8 +645,6 @@ void func_8290A0D0(f32 *arg0, u16 *arg1) {
     arg0[15] = 1.0f;
 }
 
-extern void MtxF_SetTranslation(f32 *, f32 *);
-extern void MtxF_Multiply(MtxF *, MtxF *, MtxF *);
 void Scene67_UpdateRecordTransform(s32 index) {
     f32 offset[3];
     f32 position[3];
@@ -710,7 +690,6 @@ extern unk_D_829139C0 D_829139C0[];
 // PORT: func_8003F114 is declared in 229E0.h
 // PORT: ModelAnim_SetResourceAnimation is declared in 229E0.h
 // PORT: Vec3s_SetComponents is declared in 229E0.h
-extern f32 func_8004B888(s32);
 void func_8290A3C4(s32 arg0, s32 arg1) {
     f32 scale;
 
@@ -725,7 +704,6 @@ void func_8290A3C4(s32 arg0, s32 arg1) {
 }
 
 // PORT: func_800428F8 is declared in 229E0.h
-extern void Scene67_UpdateRecordTransform(s32);
 void func_8290A5B0(s32 arg0) {
     s32 i;
     unk_D_8291A7C0_000 *actor;
@@ -809,8 +787,6 @@ void func_8290A920(s32 arg0, s32 arg1) {
     D_8291A7C0.records[arg0].unk_198 = D_829139C0[D_8291A7C0.unk_1068].unk_0FC[arg1];
 }
 
-extern void func_8290A920(s32, s32);
-extern void Scene67_UpdateRecordTransform(s32);
 void func_8290AB10(s32 arg0) {
     s32 i;
 
@@ -831,7 +807,6 @@ void func_8290AB10(s32 arg0) {
     }
 }
 
-extern void Scene67_UpdateRecordTransform(s32);
 void func_8290ABB0(s32 arg0, s32 arg1) {
     D_8291A7C0.records[arg0].active = 1;
     func_8290A3C4(arg0, arg1);
@@ -840,7 +815,6 @@ void func_8290ABB0(s32 arg0, s32 arg1) {
     D_8291A7C0.unk_1071++;
 }
 
-extern void Scene67_UpdateRecordTransform(s32);
 void func_8290AC2C(s32 arg0, s32 arg1) {
     D_8291A7C0.records[arg0].active = 1;
     func_8290A6F4(arg0, arg1);
@@ -849,7 +823,6 @@ void func_8290AC2C(s32 arg0, s32 arg1) {
     D_8291A7C0.unk_1071++;
 }
 
-extern unk_D_8291A7C0_000_004 D_8291A388[3];
 
 void func_8290ACA8(void) {
     u8 *model;
@@ -875,9 +848,6 @@ void func_8290ACA8(void) {
     } while (origin != D_829139E4);
 }
 
-extern void StageFade_StartFromOpaque(s32);
-extern void func_8290E2A8(void);
-extern void func_8290A5B0(s32);
 // D_8291A960, D_8291AB04, D_8291ACA8 and D_8291AE4C are D_8291A7C0.records[0..3].unk_1A0. Naming
 // them separately gives each store its own lui; member access shares one base register.
 void func_8290ADD0(void) {
@@ -904,15 +874,12 @@ void func_8290AE3C(void) {
     *(s32 *)((u8 *)&D_8291B838 + (D_8291B858 * 4)) = D_82912F80;
 }
 
-extern void func_8290A5B0(s32);
 void func_8290AEA8(void) {
     StageFade_StartFromOpaque(8);
     func_8290A5B0(2);
     *(s32 *)((u8 *)&D_8291B838 + (D_8291B858 * 4)) = D_82912F80;
 }
 
-extern void StageFade_StartFromOpaque(s32);
-extern void func_8290A5B0(s32);
 // D_8291A7C0.records[0..3].model.materialAlpha, named separately for the same reason as in func_8290ADD0.
 void func_8290AEEC(void) {
     StageFade_StartFromOpaque(8);
@@ -967,10 +934,6 @@ void func_8290B004(void) {
     *(s32 *)(&D_8291B838 + D_8291B858 * 4) = D_82912F80;
 }
 
-extern void StageFade_StartFromOpaque(s32);
-extern void func_8290A5B0(s32);
-extern void ModelAnim_SetFrame(u8 *, s16);
-extern void func_8290AB10(s32);
 void func_8290B098(void) {
     s16 mode;
     u8 *config;
@@ -997,8 +960,6 @@ void func_8290B098(void) {
     *(s32 *)((u8 *)&D_8291B838 + D_8291B858 * 4) = D_82912F80;
 }
 
-extern void StageFade_StartFromOpaque(s32);
-extern void func_8290A5B0(s32);
 void func_8290B184(void) {
     StageFade_StartFromOpaque(8);
     func_8290A2FC();
@@ -1015,14 +976,12 @@ void func_8290B184(void) {
     *(s32 *)((u8 *)&D_8291B838 + (D_8291B858 * 4)) = D_82912F80;
 }
 
-extern void func_8290A81C(s32);
 void func_8290B220(void) {
     StageFade_StartFromOpaque(8);
     func_8290A81C(3);
     *(s32 *)((u8 *)&D_8291B838 + (D_8291B858 * 4)) = D_82912F80;
 }
 
-extern unk_D_8291A7C0_000_004 D_8291A388[3];
 void func_8290B264(void) {
     s32 frame;
     s32 i;
@@ -1074,8 +1033,6 @@ s32 func_8290B40C(void) {
     return 0;
 }
 
-extern s32 func_80001FF0(void);
-extern s32 Math_StepToS32(s32, s32, s32, s32);
 void func_8290B478(void) {
     s32 step;
     s32 threshold;
@@ -1105,8 +1062,6 @@ void func_8290B478(void) {
 }
 
 // PORT: func_800427B8 is declared in 229E0.h
-extern s32 func_80001FF0(void);
-extern void Scene67_UpdateRecordTransform(s32);
 void Scene67_UpdateSpinningMotionNegativeX(void) {
     s32 i;
     unk_D_8291A7C0_000 *record;
@@ -1135,8 +1090,6 @@ void Scene67_UpdateSpinningMotionNegativeX(void) {
 }
 
 // PORT: func_800427B8 is declared in 229E0.h
-extern s32 func_80001FF0(void);
-extern void Scene67_UpdateRecordTransform(s32);
 void Scene67_UpdateSpinningMotionPositiveX(void) {
     s32 i;
     unk_D_8291A7C0_000 *record;
@@ -1215,7 +1168,6 @@ void Scene67_UpdateModelMotionNegativeX(void) {
     func_8290B264();
 }
 
-extern void ModelAnim_SetFrame(u8 *, s16);
 void func_8290BC84(u8 *arg0, s32 arg1) {
     s32 temp_v0;
 
@@ -1304,8 +1256,6 @@ void Scene67_UpdateAlternatingAnimationMotion(void) {
     func_8290B264();
 }
 
-extern s32 func_80001FF0(void);
-extern void Scene67_UpdateRecordTransform(s32);
 void Scene67_UpdateSpinningMotionPositiveY(void) {
     s32 i;
     unk_D_8291A7C0_000 *record;
@@ -1332,8 +1282,6 @@ void Scene67_UpdateSpinningMotionPositiveY(void) {
     func_8290B264();
 }
 
-extern s32 func_80001FF0(void);
-extern void Scene67_UpdateRecordTransform(s32);
 void Scene67_UpdateSpinningMotionNegativeY(void) {
     s32 i;
     unk_D_8291A7C0_000 *record;
@@ -1522,7 +1470,6 @@ void Scene67_UpdateStaggeredAnimations(void) {
 
 // PORT: Vec3f_SetComponentsDuplicate is declared in 229E0.h
 // PORT: func_80037120 is declared in 229E0.h
-extern void Scene67_UpdateRecordTransform(s32);
 void func_8290CFD8(void) {
     f32 sp6C[3];
     s16 pad6A;
@@ -1655,10 +1602,6 @@ void func_8290D72C(void) {
     D_8291B864 = 0;
 }
 
-extern s32 D_8291A380;
-extern s16 D_8291B85C;
-extern s16 D_8291B85E;
-extern s16 D_8291B860;
 // PORT: Vec3f_SetComponentsDuplicate is declared in 229E0.h
 // PORT: Camera_ComputeEyeFromAngles is declared in 229E0.h
 void BattleAnim_Fragment67Dispatch_045(void) {
@@ -1764,10 +1707,6 @@ void BattleAnim_Fragment67Dispatch_041(void) { s16 mode; mode = D_8291A7C0.unk_1
 
 // PORT: Vec3f_SetComponentsDuplicate is declared in 229E0.h
 // PORT: Camera_ComputeEyeFromAngles is declared in 229E0.h
-extern s32 D_8291A380;
-extern s16 D_8291B85C;
-extern s16 D_8291B85E;
-extern s16 D_8291B860;
 void func_8290DED4(void) {
     Vec3f_SetComponentsDuplicate(D_8291A380 + 0xB4, 0.0f, 0.0f, 0.0f);
     D_8291B85C = 0;
@@ -1779,7 +1718,7 @@ void func_8290DED4_padding(void) {}
 
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
-extern u8 D_80094E38[];
+// PORT: D_80094E38 is declared in a header
 // PORT: D_800D0510 is declared in 229E0.h
 void func_8290DF6C(void) {
     do {

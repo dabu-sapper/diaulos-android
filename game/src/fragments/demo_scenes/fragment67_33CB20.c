@@ -1,5 +1,7 @@
 #include "global.h"
 #include "fragment67.h"
+#include "44E70.h"
+#include "4CC20.h"
 
 
 extern void func_82902808(s32 arg0, s32 arg1);
@@ -26,10 +28,9 @@ void func_82900020(s32 arg0, s32 arg1) {
     }
 }
 
-extern Gfx *D_800D0510;
-void func_829000A0(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (u32)D_82911B00; }
+void func_829000A0(void) { gSPDisplayList(D_800D0510++, D_82911B00); /* PORT: was a hand-built G_DL storing a (u32) host pointer */ }
 
-void func_829000CC(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (u32)D_82911B40; }
+void func_829000CC(void) { gSPDisplayList(D_800D0510++, D_82911B40); /* PORT: was a hand-built G_DL storing a (u32) host pointer */ }
 
 void func_829000F8(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
     gDPPipeSync(D_800D0510++);
@@ -48,9 +49,6 @@ void func_829001E4(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
 }
 
 /* mkdraft:func_82900254 begin */
-extern Gfx D_80094DE0[];
-extern Gfx *D_800D0510;
-
 // Paints the window (arg4, arg5, arg4+arg6, arg5+arg7) minus the box
 // (arg0, arg1, arg0+arg2, arg1+arg3) as eight clamped fill rectangles: the
 // corner and side strips around the box, split so each piece stays axis-aligned.
@@ -91,11 +89,9 @@ s32 func_8290074C(f32 arg0) {
 void func_82900798(void) {
 }
 
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 
 extern s32 func_800459AC(u8 *, s32, s32, u32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-extern void func_829007A0(s32, s16, u16, u16, u16, u16, u8 *, s32, s32, s32);
 
 void func_829007A0(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7, s32 arg8, s32 arg9) {
     s32 y;
@@ -163,9 +159,6 @@ void func_829007A0(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u
 /* mkdraft:func_82900AFC begin */
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
-extern u8 *func_8004CA60(u8 *);
-extern s32 func_8004CA38(u8 *);
-extern s32 func_8004CA4C(u8 *);
 void func_829007A0(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7, s32 arg8, s32 arg9);
 
 void func_82900AFC(s16 arg0, s16 arg1, u16 arg2, u16 arg3, u16 *arg4) {

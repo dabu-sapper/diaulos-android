@@ -1,5 +1,7 @@
 #include "global.h"
 #include "fragment64.h"
+#include "36300.h"
+#include "4CC20.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 func_80001FF0(void);
@@ -8,58 +10,57 @@ s32 func_80001FF0(void);
 
 
 
-extern void func_8004C8C0(s32);
+// PORT: the result-time record (D_87F15B98, 0x18 bytes on the N64) is C-owned: the lifter gave it 4 bytes, so the
+// clock's fields overran the next global and the time on the results screen drew garbled digits.
+static MinigameResultTime sResultTime;
+#define RESULT_TIME ((MinigameResultTime *)D_87F15B90)
+
 void func_87F0C980(void) {
-    D_87F15B90 = D_87F15B98;
-    *(s32 *)(D_87F15B90 + 0) = 0;
-    *(s32 *)(D_87F15B90 + 4) = 0;
-    *(s32 *)(D_87F15B90 + 0x10) = 0;
-    *(s32 *)(D_87F15B90 + 0x14) = 0;
+    D_87F15B90 = (u8 *)&sResultTime;
+    RESULT_TIME->ticks = 0;
+    RESULT_TIME->fraction = 0;
+    RESULT_TIME->running = 0;
+    RESULT_TIME->shown = 0;
     func_8004C8C0(0x1B9);
 }
 
-extern u32 func_8003570C(void);
 void func_87F0C9D0(s32 arg0) {
-    if (*(s32 *)(D_87F15B90 + 0x10) != 0 && arg0 == 0) {
-        (*(s32 *)(D_87F15B90 + 0))++;
-        *(s32 *)(D_87F15B90 + 4) = func_8003570C() % 100;
+    if (RESULT_TIME->running != 0 && arg0 == 0) {
+        (RESULT_TIME->ticks)++;
+        RESULT_TIME->fraction = func_8003570C() % 100;
     }
 }
 
 void func_87F0CA30(void) {
-    *(s32 *)(D_87F15B90 + 0) = 0;
-    *(s32 *)(D_87F15B90 + 4) = 0;
-    *(s32 *)(D_87F15B90 + 0x10) = 1;
+    RESULT_TIME->ticks = 0;
+    RESULT_TIME->fraction = 0;
+    RESULT_TIME->running = 1;
 }
 
 void func_87F0CA58(void) {
-    *(s32 *)(D_87F15B90 + 0x10) = 0;
+    RESULT_TIME->running = 0;
 }
 
-void func_87F0CA68(s32 arg0, void *arg1, u8 *arg2) {
+void func_87F0CA68(s32 arg0, s32 arg1, s32 arg2) { // PORT: x, y are numbers (were pointer types)
     if (arg0 >= 100) {
         arg0 %= 100;
     }
     func_8004D19C(arg1, arg2, func_8004C990(441, D_87F112B0[arg0 / 10]), 0, 0);
-    func_8004D19C((u8 *)arg1 + 10, arg2, func_8004C990(441, D_87F112B0[arg0 % 10]), 0, 0);
+    func_8004D19C(arg1 + 10, arg2, func_8004C990(441, D_87F112B0[arg0 % 10]), 0, 0);
 }
 
 void func_87F0CB24(void) {
-    *(s32 *)(D_87F15B90 + 0x14) = 1;
-    *(f32 *)(D_87F15B90 + 8) = 320.0f;
-    *(f32 *)(D_87F15B90 + 0xC) = 0.0f;
+    RESULT_TIME->shown = 1;
+    RESULT_TIME->x = 320.0f;
+    RESULT_TIME->y = 0.0f;
 }
 
 void func_87F0CB58(void) {
-    *(s32 *)(D_87F15B90 + 0x14) = 0;
+    RESULT_TIME->shown = 0;
 }
 
 
-extern Gfx D_80094E38[];
 
-extern Gfx D_80094F50[];
-
-extern Gfx *D_800D0510;
 
 void func_87F0CB68(void) {
     f64 time;
@@ -72,52 +73,52 @@ void func_87F0CB68(void) {
     s32 x;
     s32 y;
     s32 seconds;
-    if ((*( s32 *)(D_87F15B90 + 20))) {
+    if (RESULT_TIME->shown) {
         s32 rate=func_80001FF0();
         f64 maximum=D_87F11730;
-        time=((f64)(*( u32 *)(D_87F15B90 + 4)) + (f64)(*( u32 *)(D_87F15B90 + 0))*100.0)/(rate*0.5);
+        time=((f64)(u32)RESULT_TIME->fraction + (f64)(u32)RESULT_TIME->ticks*100.0)/(rate*0.5);
         if (time>maximum) time=maximum;
-        step=(0.0f-(*( f32 *)(D_87F15B90 + 8)))*0.25f;
+        step=(0.0f-RESULT_TIME->x)*0.25f;
         magnitude=step>0.0f ? step : -step;
         if(magnitude<0.5f) step=0.0f;
-        (*( f32 *)(D_87F15B90 + 8))+=step;
-        step=(0.0f-(*( f32 *)(D_87F15B90 + 12)))*0.25f;
+        RESULT_TIME->x+=step;
+        step=(0.0f-RESULT_TIME->y)*0.25f;
         magnitude=step>0.0f ? step : -step;
         if(magnitude<0.5f) step=0.0f;
-        (*( f32 *)(D_87F15B90 + 12))+=step;
+        RESULT_TIME->y+=step;
         gSPDisplayList(D_800D0510++,D_80094E38);
-        if ((*( f32 *)(D_87F15B90 + 8))>=0.0f) x=(s32)((*( f32 *)(D_87F15B90 + 8))+0.5f);
-        else x=(s32)((*( f32 *)(D_87F15B90 + 8))-0.5f);
-        if ((*( f32 *)(D_87F15B90 + 12))>=0.0f) y=(s32)((*( f32 *)(D_87F15B90 + 12))+0.5f);
-        else y=(s32)((*( f32 *)(D_87F15B90 + 12))-0.5f);
+        if (RESULT_TIME->x>=0.0f) x=(s32)(RESULT_TIME->x+0.5f);
+        else x=(s32)(RESULT_TIME->x-0.5f);
+        if (RESULT_TIME->y>=0.0f) y=(s32)(RESULT_TIME->y+0.5f);
+        else y=(s32)(RESULT_TIME->y-0.5f);
         seconds=time*D_87F11738;
-        func_87F0CA68(seconds/60,(void *)(x+121),(u8 *)(y+164));
-        if ((*( f32 *)(D_87F15B90 + 8))>=0.0f) x=(s32)((*( f32 *)(D_87F15B90 + 8))+0.5f);
-        else x=(s32)((*( f32 *)(D_87F15B90 + 8))-0.5f);
-        if ((*( f32 *)(D_87F15B90 + 12))>=0.0f) y=(s32)((*( f32 *)(D_87F15B90 + 12))+0.5f);
-        else y=(s32)((*( f32 *)(D_87F15B90 + 12))-0.5f);
-        func_87F0CA68(seconds%60,(void *)(x+149),(u8 *)(y+164));
+        func_87F0CA68(seconds/60,x+121,y+164);
+        if (RESULT_TIME->x>=0.0f) x=(s32)(RESULT_TIME->x+0.5f);
+        else x=(s32)(RESULT_TIME->x-0.5f);
+        if (RESULT_TIME->y>=0.0f) y=(s32)(RESULT_TIME->y+0.5f);
+        else y=(s32)(RESULT_TIME->y-0.5f);
+        func_87F0CA68(seconds%60,x+149,y+164);
         if (time>=0.0f) icon_x=(s32)(time+(f64)0.5f);
         else icon_x=(s32)(time-(f64)0.5f);
-        if ((*( f32 *)(D_87F15B90 + 8))>=0.0f) x=(s32)((*( f32 *)(D_87F15B90 + 8))+0.5f);
-        else x=(s32)((*( f32 *)(D_87F15B90 + 8))-0.5f);
-        if ((*( f32 *)(D_87F15B90 + 12))>=0.0f) y=(s32)((*( f32 *)(D_87F15B90 + 12))+0.5f);
-        else y=(s32)((*( f32 *)(D_87F15B90 + 12))-0.5f);
-        func_87F0CA68(icon_x%100,(void *)(x+178),(u8 *)(y+164));
-        if ((*( f32 *)(D_87F15B90 + 8))>=0.0f) icon_x=(s32)((*( f32 *)(D_87F15B90 + 8))+0.5f);
-        else icon_x=(s32)((*( f32 *)(D_87F15B90 + 8))-0.5f);
-        if ((*( f32 *)(D_87F15B90 + 12))>=0.0f) icon_y=(s32)((*( f32 *)(D_87F15B90 + 12))+0.5f);
-        else icon_y=(s32)((*( f32 *)(D_87F15B90 + 12))-0.5f);
+        if (RESULT_TIME->x>=0.0f) x=(s32)(RESULT_TIME->x+0.5f);
+        else x=(s32)(RESULT_TIME->x-0.5f);
+        if (RESULT_TIME->y>=0.0f) y=(s32)(RESULT_TIME->y+0.5f);
+        else y=(s32)(RESULT_TIME->y-0.5f);
+        func_87F0CA68(icon_x%100,x+178,y+164);
+        if (RESULT_TIME->x>=0.0f) icon_x=(s32)(RESULT_TIME->x+0.5f);
+        else icon_x=(s32)(RESULT_TIME->x-0.5f);
+        if (RESULT_TIME->y>=0.0f) icon_y=(s32)(RESULT_TIME->y+0.5f);
+        else icon_y=(s32)(RESULT_TIME->y-0.5f);
         func_8004D19C(icon_x+142,icon_y+164,func_8004C990(441,10),0,0);
-        if ((*( f32 *)(D_87F15B90 + 8))>=0.0f) icon_x=(s32)((*( f32 *)(D_87F15B90 + 8))+0.5f);
-        else icon_x=(s32)((*( f32 *)(D_87F15B90 + 8))-0.5f);
-        if ((*( f32 *)(D_87F15B90 + 12))>=0.0f) icon_y=(s32)((*( f32 *)(D_87F15B90 + 12))+0.5f);
-        else icon_y=(s32)((*( f32 *)(D_87F15B90 + 12))-0.5f);
+        if (RESULT_TIME->x>=0.0f) icon_x=(s32)(RESULT_TIME->x+0.5f);
+        else icon_x=(s32)(RESULT_TIME->x-0.5f);
+        if (RESULT_TIME->y>=0.0f) icon_y=(s32)(RESULT_TIME->y+0.5f);
+        else icon_y=(s32)(RESULT_TIME->y-0.5f);
         func_8004D19C(icon_x+171,icon_y+164,func_8004C990(441,11),0,0);
-        if ((*( f32 *)(D_87F15B90 + 8))>=0.0f) icon_x=(s32)((*( f32 *)(D_87F15B90 + 8))+0.5f);
-        else icon_x=(s32)((*( f32 *)(D_87F15B90 + 8))-0.5f);
-        if ((*( f32 *)(D_87F15B90 + 12))>=0.0f) icon_y=(s32)((*( f32 *)(D_87F15B90 + 12))+0.5f);
-        else icon_y=(s32)((*( f32 *)(D_87F15B90 + 12))-0.5f);
+        if (RESULT_TIME->x>=0.0f) icon_x=(s32)(RESULT_TIME->x+0.5f);
+        else icon_x=(s32)(RESULT_TIME->x-0.5f);
+        if (RESULT_TIME->y>=0.0f) icon_y=(s32)(RESULT_TIME->y+0.5f);
+        else icon_y=(s32)(RESULT_TIME->y-0.5f);
         func_8004D19C(icon_x+96,icon_y+147,func_8004C990(441,12),0,0);
         gSPDisplayList(D_800D0510++,D_80094F50);
     }

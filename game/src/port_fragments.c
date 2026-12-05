@@ -5,6 +5,7 @@
  * blobs are read from it, and code fragments keep the N64's block in the pool. */
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "global.h"
 #include "../../src/port/DiaulosPort.h"
 #include "../../src/port/data_lift.h"
@@ -126,7 +127,17 @@ void Port_FragmentLoaded(u32 slot, uintptr_t romStart) {
     }
     for (i = 0; i < gLiftImageCount; i++) {
         if (gLiftImages[i].rom == romStart && (e != NULL || Port_RomHasCode(romStart))) {
+            size_t len = strlen(gLiftImages[i].name);
+            u32 j;
+
             Lift_LoadImage((int)i);
+            // The fragment's extra data segments (fragment25_data2) load with it: the same ROM image, split in the
+            // decomp's yaml.
+            for (j = i + 1; j < gLiftImageCount && strncmp(gLiftImages[j].name, gLiftImages[i].name, len) == 0 &&
+                            strncmp(gLiftImages[j].name + len, "_data", 5) == 0;
+                 j++) {
+                Lift_LoadImage((int)j);
+            }
             break;
         }
     }

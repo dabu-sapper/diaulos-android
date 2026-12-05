@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "6E850.h"
 
 // Translation unit for the double-texture trails (Stadium 1 counterpart:
 // src/fragments/battle_engine/battle_engine_356730.c). Its .text starts at 0x84166F60 and its
@@ -10,7 +11,6 @@ typedef struct S1_DoubleTextureTrail S1_DoubleTextureTrail;
 typedef struct S1_unk_D_843C2C00_024 S1_unk_D_843C2C00_024;
 typedef struct S1_unk_D_84389CE0 S1_unk_D_84389CE0;
 typedef struct S1_unk_D_843C2C00_0B0 S1_unk_D_843C2C00_0B0;
-typedef Vec3f S1_Vec3f;
 struct S1_unk_D_843C2C00_064 {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 unk_02;
@@ -193,7 +193,6 @@ void DoubleTextureTrail_RotateVertexOffset(f32 arg0, f32 *arg1, f32 arg2) {
     guMtxXFMF(sp30, 0.0f, 0.0f, arg2, &arg1[0], &arg1[1], &arg1[2]);
 }
 
-extern void func_841098FC(Vec3f *);
 // Blend the ten samples between owner anchors, then shrink them in phase 2.
 //@src/fragments/79/fragment79_377F80.c
 void DoubleTextureTrail_Update(S1_DoubleTextureTrail *arg0) {
@@ -343,7 +342,6 @@ Gfx* DoubleTextureTrail_DrawStrips(Gfx* arg0, S1_DoubleTextureTrail* arg1, s16 a
     return arg0;
 }
 
-extern u8* D_8418CA20[256];
 Gfx* DoubleTextureTrail_LoadTextures(Gfx* arg0, S1_DoubleTextureTrail* arg1) {
     S1_unk_D_843C2C00_064* ptr;
 
@@ -360,10 +358,6 @@ Gfx* DoubleTextureTrail_LoadTextures(Gfx* arg0, S1_DoubleTextureTrail* arg1) {
     return arg0;
 }
 
-typedef struct {
-    u8 unk_00[168];
-    S1_Vec3f eye;
-} TrailCameraView;
 extern s32 func_800711B0(void);
 extern Gfx *func_84163380(Gfx *, S1_Vec3f *, S1_Vec3f *, S1_Vec3f *, f32, u8, u8, u8, u8);
 extern void Gfx_SetCombineMode(Gfx *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -379,13 +373,13 @@ Gfx* DoubleTextureTrail_DrawAll(Gfx* gfx) {
     S1_Vec3f first_position;
     S1_Vec3f last_position;
     S1_Vec3f camera_eye;
-    TrailCameraView* camera;
+    S1_unk_D_86002F34_00C *camera;
     s32 texture_v;
     Vtx* vertex;
     void *vertex_buffer_address; // PORT: a pointer (was 32-bit)
     f32 vertex_angle;
 
-    camera = (TrailCameraView *)func_841094A4();
+    camera = func_841094A4();
     trail = (S1_DoubleTextureTrail *)D_84187D40;
 
     for (i = 0; i < 4; i++, trail++) {
@@ -427,9 +421,9 @@ Gfx* DoubleTextureTrail_DrawAll(Gfx* gfx) {
             if ((trail->unk_086.r | trail->unk_086.g | trail->unk_086.b | trail->unk_086.a) != 0) {
                 last_position = trail->unk_0B0[9].unk_10;
                 first_position = trail->unk_0B0[0].unk_10;
-                camera_eye.x = camera->eye.x;
-                camera_eye.y = camera->eye.y;
-                camera_eye.z = camera->eye.z;
+                camera_eye.x = camera->unk_60.eye.x;
+                camera_eye.y = camera->unk_60.eye.y;
+                camera_eye.z = camera->unk_60.eye.z;
                 gfx = func_84163380(gfx, &first_position, &last_position, &camera_eye, 20.0f, trail->unk_086.r, trail->unk_086.g,
                                      trail->unk_086.b, trail->unk_086.a * trail->unk_08C);
             }

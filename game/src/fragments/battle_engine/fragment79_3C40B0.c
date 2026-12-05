@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment79.h"
+#include "638E0.h"
+#include "641E0.h"
+#include "63CF0.h"
 
 
 /* mkdraft:func_84154820 begin */
@@ -27,12 +30,11 @@ void func_84154820(u8 arg0, u8 arg1) {
     if (p[0] != arg1) {
         p[1] = arg1;
         func_84154FC4(p + 8, arg0, arg1);
-        ((struct unk_D_8419E780 *)((u32)D_8419E84C + (8 - arg0 * 0xCC)))->unk_15 &= ~0x80;
+        ((struct unk_D_8419E780 *)(D_8419E780 + (1 - arg0) * 0xCC + 8))->unk_15 &= ~0x80; // PORT: D_8419E84C is the N64 alias of record 1; no (u32) math
     }
 }
 /* mkdraft:func_84154820 end */
 
-extern u8 *D_841951F8[];
 void func_841548CC(u8 arg0) {
     D_8419E780[arg0 * 0xCC] = D_841951F8[arg0][8];
     D_8419E780[arg0 * 0xCC + 1] = D_841951F8[arg0][0xA];
@@ -43,18 +45,19 @@ void func_841548CC(u8 arg0) {
     D_8419E780[arg0 * 0xCC + 6] = D_841951F8[arg0][0xE];
 }
 
-extern void func_84154C10(u8 *, u8);
 extern void func_84156550(void);
 extern void func_8415541C(u8 *, u8, u8);
 extern void func_841554B4(u8 *, u8, u8);
 extern void func_841551D4(u8 *, u8, u8);
-extern u8 *D_841951F0;
 /* Side flags at 0x8419E918 (read back by the getters below as D_8419E918..B).
  * A function-scope static so as1 shares the `lui $at` for its stores; the TU's
  * .bss is pinned there by datamig_bss.ld. */
+// PORT: file scope so the getters below read the same storage; on the host D_8419E918..B are
+// separate lifted symbols, not this static.
+static F79Flags sFlags;
+
 void func_84154948(u8 arg0) {
     u32 self;
-    static F79Flags sFlags;
     u8 o;
     u8 j;
     u8 *b;
@@ -96,11 +99,11 @@ u8 *func_84154B0C(void) {
 }
 
 u8 func_84154B18(void) {
-    return D_8419E918;
+    return sFlags.a; // PORT: was D_8419E918
 }
 
 u8 func_84154B24(void) {
-    return D_8419E91A;
+    return sFlags.c; // PORT: was D_8419E91A
 }
 
 u8 *func_84154B30(u8 arg0) {
@@ -124,8 +127,6 @@ s32 func_84154B9C(u8 arg0, u16 arg1) {
 }
 
 
-extern u8 *D_84195208[];
-extern u8 *D_84195200[];
 void func_84154C10(u8 *arg0, u8 arg1) {
     u8 *value = D_84195208[arg1];
     u8 *aux = D_84195200[arg1];
@@ -188,8 +189,6 @@ void func_84154C10(u8 *arg0, u8 arg1) {
     *(u32 *)(arg0 + 0x48) = value[0x2A];
 }
 
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
 
 void func_84154DF8(u8 *arg0, u8 arg1, u8 arg2) {
     u8 *p;
@@ -252,7 +251,6 @@ void func_84154DF8(u8 *arg0, u8 arg1, u8 arg2) {
     *(s32 *)(arg0 + 0x48) = 0;
 }
 
-extern u8 *D_841951F8[];
 extern u8 func_8006397C(u8 arg0);
 extern u8 func_800639C0(u8 arg0);
 
@@ -443,13 +441,10 @@ s32 func_84155544(u8 *arg0, u8 arg1) {
     return result;
 }
 
-extern void func_80063454(u8, u8, u8, s32);
-void func_84155574(u8 *arg0, u8 arg1) {
-    func_80063454(arg1, arg0[2], arg0[3], (arg0[0x15] & 8) != 0);
+s32 func_84155574(u8 *arg0, u8 arg1) { // PORT: was void; callers read v0, the type matchup
+    return func_80063454(arg1, arg0[2], arg0[3], (arg0[0x15] & 8) != 0);
 }
 
-extern u8 func_80062D98(u8 move);
-extern u8 func_80062D5C(u8 move);
 s32 BattleRecord_HasPoweredMoveOfType(u8 *record, u8 type) {
     s32 i;
     const u8 *cursor;
@@ -482,7 +477,6 @@ s32 BattleRecord_HasMove(u8 *record, u8 move) {
     return 0;
 }
 
-extern u8 func_80062D20(u8);
 s32 func_841556C4(u8 *arg0, u8 arg1)
 {
     s32 var_s0;

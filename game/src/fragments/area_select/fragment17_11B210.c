@@ -1,5 +1,12 @@
 #include "global.h"
 #include "fragment17.h"
+#include "44E70.h"
+#include "6AA80.h"
+#include "audio_cue_dispatch.h"
+#include "4AC10.h"
+#include "4CC20.h"
+#include "controller.h"
+extern void _bzero(s32 *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 s32 func_8004C4B0(s32);
@@ -33,7 +40,6 @@ void func_8220B850(Fragment17Slot *slot) {
     }
 }
 
-extern void func_8004C8C0(s32);
 
 void func_8220B900(void) {
     func_8004C8C0(0x9F);
@@ -52,9 +58,6 @@ void func_8220B930(void) {
     } while (slot != &sSlotPool.slots[8]);
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 void func_8220B984(void) {
@@ -245,7 +248,6 @@ void func_8220BF68(void *arg0) { // PORT: a pointer (was s32)
 }
 /* mkdraft:func_8220BF68 end */
 
-extern void func_800226C0(s32);
 void func_8220C030(void *arg0) {
     s16 temp_v0;
     temp_v0 = *(s16 *)((u8 *)arg0 + 0x16);
@@ -262,7 +264,7 @@ void func_8220C030(void *arg0) {
 }
 
 
-extern void *D_80087200;
+
 
 void func_8220C08C(void *arg0) {
     Fragment17MenuPrefix *menu = (Fragment17MenuPrefix *)arg0;
@@ -403,7 +405,6 @@ void func_8220C42C(u8 *arg0, u8 *arg1, s16 *arg2) {
     arg1[2] = 0;
 }
 
-extern u8 D_80094E78[];
 
 // Same code as fragment20's func_8260899C; GS reads the size from pair_06 instead of
 // 0x24/0x26, always sets up the render mode and texture, and takes its colors from
@@ -450,7 +451,6 @@ void func_8220C470(Fragment17Panel *panel) {
         GfxRect_DrawTextured(x + 5, y + 5, panel->pair_06.x - 10, panel->pair_06.y - 10, 0, 0, (s32)(bias + step), 1024, 0);
     }
 }
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 
 // The panel parameter must be typed Fragment17Panel * (declared earlier in
 // fragment17_11B210.c): the struct-member forms panel->pair_06.x/.y and
@@ -569,15 +569,8 @@ void func_8220CE10(Fragment17Panel *panel) {
     }
 }
 
-extern void Gfx_FillRectRgb(s16, s16, s16, s16, u8, u8, u8);
-extern u8 D_80094D90[];
 // PORT: func_8004D19C is declared in port_types.h
-extern s32 func_8006CEE8(u16);
-extern s32 func_8006CF70(s16);
-extern void func_8006D068(s8 *, s32, u16, s32, s32, s32);
 extern s32 func_8004C594(s32, s32);
-extern void func_8004C8A0(s8 *, s32, s32, s32);
-extern void Ui_DrawAnimatedTextureMarker(s16, s16);
 extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);// PORT: as defined in game/src/47580.c
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
@@ -639,7 +632,6 @@ s32 func_8220CF9C(Fragment17Panel *panel, s32 arg1) {
 }
 
 /* mkdraft:func_8220D3C4 begin */
-extern void Ui_DrawAnimatedTextureMarker(s16, s16);
 extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);// PORT: as defined in game/src/47580.c
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
@@ -682,9 +674,6 @@ s32 func_8220D3C4(Fragment17Panel *panel, s32 arg1) {
 }
 /* mkdraft:func_8220D3C4 end */
 
-extern s32 func_8220C6C4();
-extern s32 func_8220CF9C();
-extern s32 func_8220D3C4();
 
 void func_8220D560(void) {
     s32 i;

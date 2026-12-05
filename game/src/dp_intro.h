@@ -4,7 +4,6 @@
 #include "global.h"
 
 
-typedef unsigned int S1_uintptr_t;
 
 typedef struct FramebufferInfo {
     u8 padding00[4];
@@ -48,6 +47,21 @@ typedef struct ProvisionalContext {
     s32 unkABC;
 } ProvisionalContext;
 
+typedef struct unk_func_80001FA8 {
+    u8 unk_00;
+    u8 unk_01;
+    u8 unk_02;
+    u8 unk_03;
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0C;
+} unk_func_80001FA8;
+
+typedef struct unk_D_800CD020 {
+    u8 pad_00[0xA38];
+    s16 unk_A38;
+} unk_D_800CD020;
+
 typedef struct FourWords {
     u32 word0;
     u32 word4;
@@ -79,5 +93,10 @@ s32 func_8000204C(void);
 void Display_EnableBlackout(void);
 void func_80002084(void);
 f32 func_80002090(void);
+
+
+void func_80001B20(UNUSED void *arg0);
+s32 func_80001CDC(s32 arg0);
+void func_80001FA8(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, void *arg5, s32 arg6, uintptr_t arg7); // PORT: host pointers
 
 #endif // _DP_INTRO_H_

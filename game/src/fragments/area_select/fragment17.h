@@ -11,7 +11,7 @@ typedef struct Fragment17AnimKeys {
 
 typedef struct Fragment17SlideState {
     /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s32 unk_04;
+    /* 0x04 */ u8 *unk_04; // PORT: a pointer, func_8004D690(6) (was s32: the main menu backdrop drew from a truncated address)
     /* 0x08 */ u8 *unk_08;
     /* 0x0C */ u8 *unk_0C;
     /* 0x10 */ u8 *unk_10;
@@ -138,8 +138,10 @@ typedef struct F17SceneHeader {
 
 typedef struct F17ScenePair {
     /* 0x00 */ s32 unk_00; // D_8220EB90, tested by func_822067C4
-    /* 0x04 */ s32 unk_04;
+    /* 0x04 */ u8 *unk_04; // PORT: a pointer, func_8004D690(6) (was s32: the main menu backdrop drew from a truncated address)
 } F17ScenePair; // size = 0x8
+
+extern unk_func_80050528 gFragment17ImageCursors[6]; // PORT: D_822105A0..D_822105DC (fragment17_port_globals.c)
 
 typedef struct F17FadeClipRectangle {
     s16 x;
@@ -154,7 +156,7 @@ typedef struct F17FadeClipBuffer {
 } F17FadeClipBuffer;
 
 typedef struct F17FadeRenderState {
-    s32 resource;
+    u8 *resource; // PORT: func_8004D690(7), the backdrop image the fade draws (was s32: truncated)
     s16 alpha;
     s16 timer;
     s16 countdown;

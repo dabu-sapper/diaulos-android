@@ -1,34 +1,35 @@
 #include "global.h"
 #include "fragment79.h"
+#include "638E0.h"
 
 
-extern void func_84149D54(void *, u8, u8);
-void func_8414CA00(s32 arg0, u8 arg1, u8 arg2) {
-    u8 rec[0x20];
+
+void func_8414CA00(u8 *arg0, u8 arg1, u8 arg2) {
+    Fragment79DamageContext rec; // PORT: typed (was u8[0x20])
     u8 pad[8];
 
-    func_84149D54(rec, arg1, arg2);
-    func_84149D0C(rec);
-    if (*(u16 *)(*(u8 **)(rec + 0x14) + 0x42) > 0) {
-        *(u16 *)((u8 *)(u32)arg0 + arg1 * 2 + 0x1A) = *(s32 *)(rec + 0xC);
+    func_84149D54(&rec, arg1, arg2);
+    func_84149D0C(&rec);
+    if (*(u16 *)(rec.defender + 0x42) > 0) {
+        *(u16 *)((u8 *)arg0 + arg1 * 2 + 0x1A) = rec.damage;
     } else {
-        *(u16 *)((u8 *)(u32)arg0 + arg1 * 2 + 0xE) = *(s32 *)(rec + 0xC);
+        *(u16 *)((u8 *)arg0 + arg1 * 2 + 0xE) = rec.damage;
     }
 }
 
 void BattleEffects_PlanCalculatedRecovery(void *state, u8 side, u8 move) {
     s32 half;
     s32 missing;
-    Fragment79DamageCalculation calculation;
+    Fragment79DamageContext calculation;
     u8 *selected;
 
     func_84149D54(&calculation, side, move);
     func_84149D0C(&calculation);
-    half = calculation.amount >> 1;
-    if (*(u16 *)(calculation.opponent + 0x42) == 0) {
-        missing = *(u16 *)(calculation.mon + 0x2A) - *(u16 *)(calculation.mon + 0x28);
-        selected = (u8 *)((u32)state + side * 2 + 4);
-        *(u16 *)(selected + 0xA) = calculation.amount;
+    half = calculation.damage >> 1;
+    if (*(u16 *)(calculation.defender + 0x42) == 0) {
+        missing = *(u16 *)(calculation.attacker + 0x2A) - *(u16 *)(calculation.attacker + 0x28);
+        selected = ((u8 *)state + side * 2 + 4);
+        *(u16 *)(selected + 0xA) = calculation.damage;
         if (half < missing) {
             *(u16 *)(selected + 0x12) = half;
         } else {
@@ -37,7 +38,6 @@ void BattleEffects_PlanCalculatedRecovery(void *state, u8 side, u8 move) {
     }
 }
 
-extern u8 *D_841951F8[];
 
 void func_8414CB10(void *arg0, u8 arg1, u8 arg2) {
     unk_func_8414CB10 info; //!bug: never filled in before info.mon is read
@@ -45,15 +45,15 @@ void func_8414CB10(void *arg0, u8 arg1, u8 arg2) {
     u8 *selected;
 
     if (D_841951F8[arg1][9] == 1) {
-        *(u16 *)((u8 *)(u32)arg0 + arg1 * 2 + 0xE) = 0;
+        *(u16 *)((u8 *)arg0 + arg1 * 2 + 0xE) = 0;
     }
     mon = info.mon;
-    selected = (u8 *)((u32)arg0 + arg1 * 2 + 4);
+    selected = ((u8 *)arg0 + arg1 * 2 + 4);
     *(u16 *)(selected + 0x1A) = *(u16 *)(mon + 0x28);
     *(u16 *)(selected + 0x1E) = *(u16 *)(mon + 0x28);
 }
 
-extern void func_84149D54(void *, u8, u8);
+
 
 
 void func_8414CB74(u8 *arg0, u8 arg1, u8 arg2) {
@@ -61,15 +61,15 @@ void func_8414CB74(u8 *arg0, u8 arg1, u8 arg2) {
     s32 step;
     s32 amount;
     s32 i;
-    Fragment79DamageCalculation calculation;
+    Fragment79DamageContext calculation;
     Fragment79EffectView *view;
 
     func_84149D54(&calculation, arg1, arg2);
     func_84149D0C(&calculation);
     if (*(u8 *)((u8 *)&calculation + 2) == 0xFF) {} // FAKE: empty compare; without it uopt copies the switch's selector load ($5 -> $2) and the function scores 20, with it 0
 
-    amount = calculation.amount;
-    hp = *(u16 *)(calculation.opponent + 0x42);
+    amount = calculation.damage;
+    hp = *(u16 *)(calculation.defender + 0x42);
     view = (Fragment79EffectView *)((u8 *)arg0 + 4);
     switch (*(u8 *)((u8 *)&calculation + 2)) {
     case 0x1D:
@@ -96,25 +96,23 @@ void func_8414CD18(void *state, u8 side, u8 move) {
     s32 amount;
     s32 i;
     s32 count;
-    Fragment79DamageCalculation calculation;
+    Fragment79DamageContext calculation;
 
     func_84149D54(&calculation, side, move);
     func_84149D0C(&calculation);
-    amount = calculation.amount;
-    hp = *(u16 *)(calculation.opponent + 0x42);
+    amount = calculation.damage;
+    hp = *(u16 *)(calculation.defender + 0x42);
     count = 2;
     for (i = 0; i < count; i++) {
         if (hp > 0) {
             hp -= amount * (i + 1);
-            *(u16 *)((u8 *)((u32)state + side * 2 + 4) + 0x16) += amount * (i + 1);
+            *(u16 *)(((u8 *)state + side * 2 + 4) + 0x16) += amount * (i + 1);
         } else {
-            *(u16 *)((u8 *)((u32)state + side * 2 + 4) + 0xA) += amount * (i + 1);
+            *(u16 *)(((u8 *)state + side * 2 + 4) + 0xA) += amount * (i + 1);
         }
     }
 }
 
-extern u8 *func_84154B64(u8);
-extern u16 func_84148560(u16, u16, u8);
 void func_8414CDB8(u8 *arg0, u8 arg1, u8 arg2) {
     u8 *value;
     value = func_84154B64(arg1);
@@ -122,7 +120,6 @@ void func_8414CDB8(u8 *arg0, u8 arg1, u8 arg2) {
         func_84148560(*(u16 *)(value + 0x28), *(u16 *)(value + 0x2A), arg2);
 }
 
-extern u8 * func_84154B64(u8);
 void BattleEffects_PlanSharedHP(void *state, u8 side) {
     s32 own_hp;
     s32 other_hp;
@@ -164,81 +161,80 @@ void BattleEffects_PlanSharedHP(void *state, u8 side) {
     }
 }
 
-void func_8414CEE0(s32 arg0, u8 arg1, u8 arg2) {
-    u8 rec[0x20];
+void func_8414CEE0(u8 *arg0, u8 arg1, u8 arg2) {
+    Fragment79DamageContext rec; // PORT: typed (was u8[0x20])
     u8 *value;
 
-    func_84149D54(rec, arg1, arg2);
-    func_84149D0C(rec);
-    value = (u8 *)(u32)arg0 + arg1 * 2 + 4;
-    if (*(u16 *)(*(u8 **)(rec + 0x14) + 0x42) > 0) {
-        *(u16 *)(value + 0x16) = *(s32 *)(rec + 0xC);
+    func_84149D54(&rec, arg1, arg2);
+    func_84149D0C(&rec);
+    value = (u8 *)arg0 + arg1 * 2 + 4;
+    if (*(u16 *)(rec.defender + 0x42) > 0) {
+        *(u16 *)(value + 0x16) = rec.damage;
     } else {
-        *(u16 *)(value + 0xA) = *(s32 *)(rec + 0xC);
+        *(u16 *)(value + 0xA) = rec.damage;
     }
-    *(u16 *)(value + 0x1E) = *(s32 *)(rec + 0xC) >> 3;
+    *(u16 *)(value + 0x1E) = rec.damage >> 3;
 }
 
-void func_8414CF74(s32 arg0, u8 arg1, u8 arg2) {
-    u8 rec[0x20];
+void func_8414CF74(u8 *arg0, u8 arg1, u8 arg2) {
+    Fragment79DamageContext rec; // PORT: typed (was u8[0x20])
     u8 *value;
 
-    func_84149D54(rec, arg1, arg2);
-    func_84149D0C(rec);
-    value = (u8 *)(u32)arg0 + arg1 * 2 + 4;
-    if (*(u16 *)(*(u8 **)(rec + 0x14) + 0x42) > 0) {
-        *(u16 *)(value + 0x16) = *(s32 *)(rec + 0xC);
+    func_84149D54(&rec, arg1, arg2);
+    func_84149D0C(&rec);
+    value = (u8 *)arg0 + arg1 * 2 + 4;
+    if (*(u16 *)(rec.defender + 0x42) > 0) {
+        *(u16 *)(value + 0x16) = rec.damage;
     } else {
-        *(u16 *)(value + 0xA) = *(s32 *)(rec + 0xC);
+        *(u16 *)(value + 0xA) = rec.damage;
     }
-    *(u16 *)(value + 0x1A) = *(s32 *)(rec + 0xC) >> 2;
+    *(u16 *)(value + 0x1A) = rec.damage >> 2;
 }
 
-extern void func_84149D54(void *, u8, u8);
+
 extern void func_84154FC4(void *, u8, u8);
-extern u8 *D_841951F8[];
 
 
 void func_8414D008(void *state, u8 side, u8 move) {
     s32 hp;
-    u8 calc[0x28]; // damage-calculation record filled by func_84149D54, finalized by func_84149D0C
+    struct { Fragment79DamageContext ctx; s32 unk_20; s32 hp; } calc; // PORT: typed; N64 used 0x24 of the 0x28-byte frame slot as hp
     s32 amount;
     u8 inner[0x48]; // mon record filled by func_84154FC4; calc+0x10 is pointed at it
     s32 i;
 
-    func_84149D54(calc, side, move);
-    if (*(u16 *)(*(u8 **)(calc + 0x10) + 0x26) == 0) {
-        func_84149D0C(calc);
-        hp = *(s32 *)(calc + 0x24);
-        amount = *(s32 *)(calc + 0xC);
+    calc.hp = 0; // PORT: retail reads this stack word before ever writing it
+    func_84149D54(&calc.ctx, side, move);
+    if (*(u16 *)(calc.ctx.attacker + 0x26) == 0) {
+        func_84149D0C(&calc.ctx);
+        hp = calc.hp;
+        amount = calc.ctx.damage;
         if (hp > 0) {
-            *(u16 *)((u8 *)((u32)state + side * 2 + 4) + 0x16) += hp;
+            *(u16 *)(((u8 *)state + side * 2 + 4) + 0x16) += hp;
             hp -= amount;
-            *(s32 *)(calc + 0x24) = hp;
+            calc.hp = hp;
         } else {
-            *(u16 *)((u8 *)((u32)state + side * 2 + 4) + 0xA) += amount;
+            *(u16 *)(((u8 *)state + side * 2 + 4) + 0xA) += amount;
         }
     }
-    hp = *(s32 *)(calc + 0x24);
-    for (i = (*(u8 **)(calc + 0x18))[0]; i >= 0; i--) {
-        if (i != (*(u8 **)(calc + 0x18))[1]
+    hp = calc.hp;
+    for (i = calc.ctx.unk_18[0]; i >= 0; i--) {
+        if (i != calc.ctx.unk_18[1]
             && *(u8 *)((u8 *)D_841951F8[side] + i * 0x58 + 0x3C) == 0) {
             func_84154FC4(inner, side, i);
-            *(u8 **)(calc + 0x10) = inner;
-            func_84149D0C(calc);
-            amount = *(s32 *)(calc + 0xC);
+            calc.ctx.attacker = inner;
+            func_84149D0C(&calc.ctx);
+            amount = calc.ctx.damage;
             if (hp > 0) {
-                *(u16 *)((u8 *)((u32)state + side * 2 + 4) + 0x16) += hp;
+                *(u16 *)(((u8 *)state + side * 2 + 4) + 0x16) += hp;
                 hp -= amount;
             } else {
-                *(u16 *)((u8 *)((u32)state + side * 2 + 4) + 0xA) += amount;
+                *(u16 *)(((u8 *)state + side * 2 + 4) + 0xA) += amount;
             }
         }
     }
 }
 
 /* mkdraft:func_8414D198 begin */
-extern u8 func_80062D20(u8 arg0);
 
 
 void func_8414D198(void *state, u8 side) {
@@ -305,23 +301,23 @@ void func_8414D198(void *state, u8 side) {
             case 151:
             case 152:
             case 155:
-                func_8414CA00((s32)state, side, move);
+                func_8414CA00((u8 *)state, side, move);
                 break;
             case 3:
             case 8:
                 BattleEffects_PlanCalculatedRecovery(state, side, move);
                 break;
             case 7:
-                func_8414CA00((s32)state, side, move);
+                func_8414CA00((u8 *)state, side, move);
                 func_8414CB10(state, side, move);
                 break;
             case 29:
             case 44:
             case 77:
-                func_8414CB74((s32)state, side, move);
+                func_8414CB74((u8 *)state, side, move);
                 break;
             case 104:
-                func_8414CD18((s32)state, side, move);
+                func_8414CD18((u8 *)state, side, move);
                 break;
             case 32:
                 if (move == 156) {
@@ -351,13 +347,13 @@ void func_8414D198(void *state, u8 side) {
                 BattleEffects_PlanSharedHP(state, side);
                 break;
             case 45:
-                func_8414CEE0((s32)state, side, move);
+                func_8414CEE0((u8 *)state, side, move);
                 break;
             case 48:
-                func_8414CF74((s32)state, side, move);
+                func_8414CF74((u8 *)state, side, move);
                 break;
             case 154:
-                func_8414D008((s32)state, side, move);
+                func_8414D008((u8 *)state, side, move);
                 break;
         }
     }
@@ -401,12 +397,12 @@ void BattleEffects_PlanResidualDamage(void *state, u8 side) {
 }
 
 extern u8 func_80062D20(u8 arg0);
-void func_8414D51C(s32 arg0, u8 arg1) {
+void func_8414D51C(u8 *arg0, u8 arg1) {
     u8 *value;
     u8 move;
 
     value = func_84154B64(arg1);
-    move = *((u8 *)(u32)arg0 + arg1 + 6);
+    move = *((u8 *)arg0 + arg1 + 6);
     switch (func_80062D20(move)) {
         case 0x27:
         case 0x4B:
@@ -435,12 +431,12 @@ void func_8414D51C(s32 arg0, u8 arg1) {
     }
 }
 
-void func_8414D610(s32 arg0, u8 arg1) {
+void func_8414D610(u8 *arg0, u8 arg1) {
     u8 *value;
     s32 diff;
 
     value = func_84154B64(arg1);
-    diff = *(u16 *)(value + 0x28) - *(u16 *)((u8 *)(u32)arg0 + arg1 * 2 + 0x26);
+    diff = *(u16 *)(value + 0x28) - *(u16 *)((u8 *)arg0 + arg1 * 2 + 0x26);
     if (diff < 0) {
         *(u16 *)(value + 0x28) = 0;
     } else if (diff > *(u16 *)(value + 0x2A)) {
@@ -460,7 +456,6 @@ u8 func_80062D20(u8 arg0);
 // indexed by side.
 
 
-extern u8 func_84154B24(void);
 s32 func_8414D680(u8 arg0, u8 arg1) {
     s32 sp1C;
     u8 temp_v0;
@@ -510,12 +505,10 @@ void func_8414D720(Frag79Entry *arg0, u8 arg1) {
         }
     }
 }
-extern u8 func_84154B24(void);
 extern void func_8414FC30(void *, u8);
 // PORT: BattlePlan_UpdateMoveAccuracy is declared in fragment79.h
 extern void func_8414D198(void *, u8);
 extern void func_84153E28(void *, u8);
-extern u8 func_80062D20(u8);
 void BattleEffects_CopyOpposingMove(void *state) {
     u8 side;
     u8 other;
@@ -581,7 +574,6 @@ void func_8414DA70(void *state) {
 }
 
 extern s32 func_800630C0(u8);
-extern s32 func_84155544(u8 *, u8);
 void BattleEffects_AddMoveTypeResponse(Fragment79EffectView *view, u8 side) {
     u8 other;
     const u8 *selected;
@@ -606,15 +598,11 @@ void BattleEffects_AddMoveTypeResponse(Fragment79EffectView *view, u8 side) {
     }
 }
 
-extern u8 *func_84154B64(u8);
-extern u8 func_84154B24(void);
-extern u8 func_80062D20(u8);
 
 
-extern void BattleEffects_AddMoveTypeResponse(Fragment79EffectView *, u8);
 
 
-void func_8414DC58(s32 arg0, u8 arg1) {
+void func_8414DC58(u8 *arg0, u8 arg1) {
     u8 other;
     u8 *mon;
     u8 *opponent;
@@ -623,9 +611,9 @@ void func_8414DC58(s32 arg0, u8 arg1) {
     other = (1 - arg1) & 0xFF;
     mon = func_84154B64(arg1);
     opponent = func_84154B64(other);
-    view = (Fragment79EffectView *) (((u8 *) ((u32) (arg0 & 0xFFFFFFFFu))) + 4);
+    view = (Fragment79EffectView *) (arg0 + 4);
 
-    if ((*((u16 *) (mon + 0x28))) >= (*((u16 *) ((((u8 *) ((u32) arg0)) + (other * 2)) + 0xE)))) {
+    if ((*((u16 *) (mon + 0x28))) >= (*((u16 *) ((arg0 + (other * 2)) + 0xE)))) {
         switch (func_80062D20(view->moves[other])) {
             case 0x27:
             case 0x4B:
@@ -650,9 +638,6 @@ void func_8414DC58(s32 arg0, u8 arg1) {
     }
 }
 
-extern u8 func_84154B24(void);
-extern u8 *func_84154B64(u8);
-extern u8 func_80062D20(u8);
 
 
 void func_8414DD94(void *state) {
@@ -744,8 +729,6 @@ void BattleEffects_SetOpposingAmountFromHP(void *state) {
     }
 }
 
-extern u8 *func_84154B64(u8);
-extern u8 *func_84154B30(u8);
 extern s32 func_84156618(u8, u8, u8);
 extern s32 func_800630C0(u8);
 
@@ -762,50 +745,50 @@ void func_8414E2A8(u8 *arg0, u8 arg1, s32 arg2) {
     opponent = func_84154B64(other_index);
     base = arg0 + 4;
     if ((u32)other_index == arg0[5]) {
-        // FAKE: this (u8 *)(u32) round trip puts the pointer in the first ADDU source
+        // FAKE: this (u8 *)round trip puts the pointer in the first ADDU source
         // slot; with plain arg0 + record_index * 2 the function scores 10.
-        if (*(u16 *)(opponent + 0x28) < *(u16 *)((u8 *)(u32)arg0 + record_index * 2 + 0xE)) {
+        if (*(u16 *)(opponent + 0x28) < *(u16 *)((u8 *)arg0 + record_index * 2 + 0xE)) {
             return;
         }
     }
     if (opponent[0x19] & 0x10) {
         return;
     }
-    // FAKE: the (u8 *)(u32) round trips on base below put the pointer in the first
+    // FAKE: the (u8 *)round trips on base below put the pointer in the first
     // ADDU source slot; as plain base[...] accesses the function scores 165.
-    if (func_800630C0(*(u8 *)((u8 *)(u32)base + record_index + 2))) {
+    if (func_800630C0(*(u8 *)((u8 *)base + record_index + 2))) {
         if (func_84149424() < 0x80 || arg2 != 0 || (arg0[1] & 2)) {
             if (func_84156618(other_index, func_84154B30(other_index)[1], 4)) {
-                if (*(u8 *)((u8 *)(u32)base + other_index + 6) *
-                        *(u16 *)((u8 *)(u32)base + other_index * 2 + 0xA) <
-                    *(u8 *)((u8 *)(u32)base + record_index + 6) *
-                        *(u16 *)((u8 *)(u32)base + record_index * 2 + 0xA)) {
+                if (*(u8 *)((u8 *)base + other_index + 6) *
+                        *(u16 *)((u8 *)base + other_index * 2 + 0xA) <
+                    *(u8 *)((u8 *)base + record_index + 6) *
+                        *(u16 *)((u8 *)base + record_index * 2 + 0xA)) {
                     base[1] = record_index;
-                    *(u8 *)((u8 *)(u32)base + other_index + 2) = 0x44;
-                    *(u8 *)((u8 *)(u32)base + other_index + 8) = 0;
+                    *(u8 *)((u8 *)base + other_index + 2) = 0x44;
+                    *(u8 *)((u8 *)base + other_index + 8) = 0;
                 }
             }
-        } else if (*(u8 *)((u8 *)(u32)base + other_index + 2) == 0x44) {
+        } else if (*(u8 *)((u8 *)base + other_index + 2) == 0x44) {
             base[1] = record_index;
-            *(u8 *)((u8 *)(u32)base + other_index + 2) = 0xF3;
-            *(u8 *)((u8 *)(u32)base + other_index + 8) = 0;
+            *(u8 *)((u8 *)base + other_index + 2) = 0xF3;
+            *(u8 *)((u8 *)base + other_index + 8) = 0;
         }
     } else {
         if (func_84149424() >= 0x80 || arg2 != 0 || (arg0[1] & 2)) {
             if (func_84156618(other_index, func_84154B30(other_index)[1], 8)) {
-                if (*(u8 *)((u8 *)(u32)base + other_index + 6) *
-                        *(u16 *)((u8 *)(u32)base + other_index * 2 + 0xA) <
-                    *(u8 *)((u8 *)(u32)base + record_index + 6) *
-                        *(u16 *)((u8 *)(u32)base + record_index * 2 + 0xA)) {
+                if (*(u8 *)((u8 *)base + other_index + 6) *
+                        *(u16 *)((u8 *)base + other_index * 2 + 0xA) <
+                    *(u8 *)((u8 *)base + record_index + 6) *
+                        *(u16 *)((u8 *)base + record_index * 2 + 0xA)) {
                     base[1] = record_index;
-                    *(u8 *)((u8 *)(u32)base + other_index + 2) = 0xF3;
-                    *(u8 *)((u8 *)(u32)base + other_index + 8) = 0;
+                    *(u8 *)((u8 *)base + other_index + 2) = 0xF3;
+                    *(u8 *)((u8 *)base + other_index + 8) = 0;
                 }
             }
-        } else if (*(u8 *)((u8 *)(u32)base + other_index + 2) == 0xF3) {
+        } else if (*(u8 *)((u8 *)base + other_index + 2) == 0xF3) {
             base[1] = record_index;
-            *(u8 *)((u8 *)(u32)base + other_index + 2) = 0x44;
-            *(u8 *)((u8 *)(u32)base + other_index + 8) = 0;
+            *(u8 *)((u8 *)base + other_index + 2) = 0x44;
+            *(u8 *)((u8 *)base + other_index + 8) = 0;
         }
     }
 }
@@ -851,7 +834,7 @@ void BattleEffects_DoubleConditionalScale(void *state) {
 
 extern u8 func_84154B24();
 extern s32 func_841556C4(u8 *, u8);
-void func_8414E658(s32 arg0)
+void func_8414E658(u8 *arg0)
 {
   struct LocalState
   {
@@ -867,8 +850,8 @@ void func_8414E658(s32 arg0)
   other = 1 - current;
   value = func_84154B64(current);
   opponent = func_84154B64(other);
-  state = (struct LocalState *) (((((((u32) arg0) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) + 4);
-  if (current == (*(((u8 *) ((u32) arg0)) + 5)))
+  state = (struct LocalState *) (arg0 + 4);
+  if (current == (*(arg0 + 5)))
   {
     if (state->amount[other] < (*((u16 *) (value + 0x28))))
     {
@@ -888,7 +871,7 @@ void func_8414E658(s32 arg0)
   }
 }
 
-void func_8414E760(s32 arg0) {
+void func_8414E760(u8 *arg0) {
     u8 side;
     u8 other;
     u8 pad[4];
@@ -898,7 +881,7 @@ void func_8414E760(s32 arg0) {
     func_84154B64(side);
     rec = func_84154B64(other);
     if (func_841556C4(rec, 0x6F) != 0 || func_841556C4(rec, 0x74) != 0)
-        *(u8 *)((u8 *)(u32)arg0 + side + 0xA) = 0;
+        *(u8 *)((u8 *)arg0 + side + 0xA) = 0;
 }
 
 void BattleEffects_DoubleScaleForIncomingAmount(void *state) {
@@ -923,10 +906,10 @@ void BattleEffects_DoubleScaleForIncomingAmount(void *state) {
 extern u8 func_84154B24(void);
 extern u8 *func_84154B64(u8);
 extern u8 func_80062D20(u8);
-extern void func_8414DC58(s32, u8);
+extern void func_8414DC58(u8 *arg0, u8 arg1);
 
 
-void func_8414E880(s32 arg0) {
+void func_8414E880(u8 *arg0) {
     u8 side;
     u8 other;
     s32 move;
@@ -935,7 +918,7 @@ void func_8414E880(s32 arg0) {
     other = 1 - side;
     func_84154B64(side);
     func_84154B64(other);
-    move = func_80062D20(*((u8 *)(u32)arg0 + side + 6));
+    move = func_80062D20(*((u8 *)arg0 + side + 6));
     switch (move) {
     case 0x9:
         BattleEffects_CopyOpposingMove((void *)arg0);
@@ -988,9 +971,6 @@ void func_8414E880(s32 arg0) {
 /* mkdraft:func_8414E880 end */
 
 /* mkdraft:func_8414EA4C begin */
-extern u8 func_84154B24(void);
-extern u8 *func_84154B64(u8);
-extern u8 func_80062D20(u8);
 
 // Clears amount_0A of the active side when the guard bit selected by its move is set in the
 // opposing side record, and clears amount_0A of the inactive side unless the guard bit is set.
@@ -1000,7 +980,7 @@ extern u8 func_80062D20(u8);
 // func_80062D20 runs the move and the guard bit 0x10 is tested against the other side.
 
 
-void func_8414EA4C(s32 arg0) {
+void func_8414EA4C(u8 *arg0) {
     u8 side;
     u8 other;
     u8 *entry;
@@ -1013,10 +993,10 @@ void func_8414EA4C(s32 arg0) {
     mon = func_84154B64(other);
     // FAKE: the mask is a no-op; without it IDO rematerialises view from the stack slot after
     // the branch instead of keeping arg0 in a3 (diff score 552).
-    view = (Fragment79EffectView *)(((u32)arg0 & 0xFFFFFFFF) + 4);
+    view = (Fragment79EffectView *)(arg0 + 4);
     entry = (u8 *)view + side;
 
-    if (side == *((u8 *)(u32)arg0 + 5)) {
+    if (side == *((u8 *)arg0 + 5)) {
         switch (entry[2]) {
         case 0x59:
         case 0x5A:
@@ -1048,7 +1028,7 @@ void func_8414EA4C(s32 arg0) {
 }
 /* mkdraft:func_8414EA4C end */
 
-void BattleEffects_ApplyOpposingByteWeight(s32 state) {
+void BattleEffects_ApplyOpposingByteWeight(u8 *state) { // PORT: a pointer (was s32)
     u8 side;
     u8 other;
     s32 divisor;
@@ -1056,15 +1036,15 @@ void BattleEffects_ApplyOpposingByteWeight(s32 state) {
     side = func_84154B24();
     other = 1 - side;
     divisor = 255;
-    *((u8 *)(u32)state + side + 0xA) =
-        *((u8 *)(u32)state + side + 0xA) *
-        (divisor - *((u8 *)(u32)state + other + 0xC)) / divisor;
+    *((u8 *)state + side + 0xA) =
+        *((u8 *)state + side + 0xA) *
+        (divisor - *((u8 *)state + other + 0xC)) / divisor;
 }
 
-extern void func_8414DC58(s32, u8);
-extern void func_8414EA4C(s32);
-extern void BattleEffects_ApplyOpposingByteWeight(s32);
-void func_8414EC18(s32 arg0) {
+extern void func_8414DC58(u8 *arg0, u8 arg1);
+extern void func_8414EA4C(u8 *arg0);
+extern void BattleEffects_ApplyOpposingByteWeight(u8 *state);
+void func_8414EC18(u8 *arg0) {
     u8 current;
     u8 other;
 
@@ -1072,7 +1052,7 @@ void func_8414EC18(s32 arg0) {
     other = 1 - current;
     func_84154B64(current);
     func_84154B64(other);
-    switch (func_80062D20(*((u8 *)(u32)arg0 + other + 6))) {
+    switch (func_80062D20(*((u8 *)arg0 + other + 6))) {
     case 0x6F:
         BattleEffects_ApplyOpposingByteWeight(arg0);
         break;
@@ -1081,7 +1061,7 @@ void func_8414EC18(s32 arg0) {
         func_8414DC58(arg0, other);
         break;
     case 0x30:
-        *(u16 *)((u8 *)(u32)arg0 + other * 2 + 0x1E) = 0;
+        *(u16 *)((u8 *)arg0 + other * 2 + 0x1E) = 0;
         break;
     case 0x9B:
         func_8414EA4C(arg0);
@@ -1107,10 +1087,10 @@ void BattleEffects_HalveAmountsForStatus(void *state) {
 }
 
 extern void func_8414D720(Frag79Entry *, u8);
-extern void func_8414E880(s32);
-extern void func_8414EC18(s32);
+extern void func_8414E880(u8 *arg0);
+extern void func_8414EC18(u8 *arg0);
 u8 func_84154B24();
-void func_8414ED5C(s32 arg0) {
+void func_8414ED5C(u8 *arg0) {
     u8 sp1F;
     u8 sp1E;
     u8 temp_v0;
@@ -1124,7 +1104,7 @@ void func_8414ED5C(s32 arg0) {
     func_8414D720(arg0, sp1E);
 }
 
-void func_8414EDB4(s32 arg0) {
+void func_8414EDB4(u8 *arg0) {
     u8 sp27;
     u8 sp26;
     u8 temp_v0;

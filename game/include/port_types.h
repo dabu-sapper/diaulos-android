@@ -37,7 +37,7 @@ s32 Storage_QueueRomWrite(void *dram, uintptr_t devAddr, s32 size, OSMesgQueue *
 s32 Storage_QueueSramTransfer(s32 write, void *dram, uintptr_t devAddr, s32 size, OSMesgQueue *reply, s32 jam);
 s32 Storage_QueueFlashTransfer(s32 write, void *dram, s16 page, OSMesgQueue *reply, s32 jam);
 void *Util_Malloc(s32 size);
-void Util_Free(void *addr);
+void Util_Free(void *arg0); // PORT: as defined in src/3E40.c
 
 /* game/src/8470.c and game/src/dp_intro.c */
 StageContextRecord *StageContext_Allocate(s8 resolution, s8 mode, s8 imageCount, s8 depthFlag, s8 type, s32 allocate);
@@ -50,6 +50,16 @@ void *func_800071A4(s32 fmt, s32 size, s32 width, s32 height, s32 side);
 /* src/port/stubs.c: whether the sound engine runs (PORT_AUDIO=1; off until it is ported) */
 int Port_AudioEnabled(void);
 void Port_SpinWait(void); // PORT: lets other threads run during a busy wait (src/port/os_devices.cpp)
+
+/* src/port/xcheck.c: battle cross-check hooks against ares (PORT_XCHECK_RNG, PORT_XCHECK_MOVES1/2, PORT_XCHECK_HIT,
+   PORT_SYNC events) */
+void Port_XcheckBattleStart(void);
+unsigned int Port_XcheckOsGetCount(int fn, const char *name, unsigned int count);
+void Port_XcheckFragmentMapped(unsigned int id);
+void Port_XcheckApplyMoves(u8 *const teams[2]);
+void Port_XcheckMoveStart(int side1);
+void Port_XcheckCommandStart(void);
+unsigned int Port_XcheckAccuracyRoll(unsigned int roll);
 
 
 /* game/src/4420.c: ROM archives (a 0x10-byte header and 0x10-byte file entries) and the loaders */
@@ -71,6 +81,9 @@ void *func_8004C3EC(void *archive, s32 file_number, s32 useCache);
 s32 func_8004C468(void *archive, s32 file_number);
 void *func_8004C4A4(void);
 s32 func_8004C54C(s32 index, const void *string);
+// The model asset's animation bank (src/3FBE0.c): the decomp called the asset's getter at N64 +0x2C
+void *Port_ModelAnimationBank(void *asset, s32 arg); // a SceneAnimationBank *
+void Model_SetAnimationBlob(void *node, void *blob); // PORT: stores a model blob in a type 0xE node (func_8004DF38)
 void *func_8004C874(s32 file, s32 entry);
 void *func_8004C990(s32 file, s32 entry);
 void *func_8004D690(s32 file);
@@ -99,11 +112,11 @@ extern SchedState gSched;
 
 
 /* game/src/78D0.c: the frame's display list buffers */
-Gfx *Gfx_AllocDisplayList(s32 size);
+Gfx *Gfx_AllocDisplayList(s32 arg0); // PORT: as defined in src/78D0.c
 void Gfx_GetDisplayListRange(void **start, s32 *size);
 
 s32 func_8004D150(s32 x, s32 y, void *texture, s32 align, s32 flags, s32 arg5);
-s32 func_8004D19C(s32 x, s32 y, void *texture, s32 align, s32 arg4);
+s32 func_8004D19C(s32 a0, s32 a1, void *a2, s32 a3, s32 a4); // PORT: as defined in src/4CC20.c
 void func_8004D1C4(s32 x, s32 y, s32 w, s32 h, void *texture, s32 align, s32 arg6);
 
 /* game/src/4420.c: EEPROM block transfers (arg0 is the buffer) */
@@ -113,6 +126,12 @@ s32 func_80003E84(u8 *buffer, s32 block, s32 count, s32 write);
  * The decomp passes both as s32 in most callers; the types are 229E0.h's S1_unk_D_86002F58_004_000 and
  * SceneLoadContext. */
 struct S1_unk_D_86002F58_004_000;
+/* PORT: the players' highlight of the mini-game shared library (MinigamePlayerGlow, fragment64_shared.h) */
+struct MinigamePlayerGlow;
+void func_87F0D48C(struct MinigamePlayerGlow *arg0, u8 *session, void *graph);
+void func_87F0D5B8(struct MinigamePlayerGlow *arg0);
+void func_87F0D600(struct MinigamePlayerGlow *arg0, s32 player, s32 x, s32 y, f32 scaleX, f32 scaleY);
+void func_87F0DB3C(struct MinigamePlayerGlow *arg0, s32 player, void *source);
 struct SceneLoadContext;
 void func_8003F018(struct S1_unk_D_86002F58_004_000 *arg0);
 void func_8003F03C(struct S1_unk_D_86002F58_004_000 *arg0, void *arg1);
@@ -125,15 +144,27 @@ s16 ModelAnim_BindEventTrack(struct S1_unk_D_86002F58_004_000 *arg0, s16 arg1, u
 void func_8006D430(void *arg0);
 void func_80041FA0(struct SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2);
 s32 func_80041FD0(struct SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3);
-s32 func_800421E0(struct SceneLoadContext *arg0, s32 arg1, void *arg2);
+s32 func_800421E0(struct SceneLoadContext *arg0, intptr_t arg1, void *arg2); // PORT: arg1 may be a pointer (was s32)
 s32 func_800422B4(struct SceneLoadContext *arg0, s32 arg1, u16 arg2, u16 arg3);
 s32 func_8004239C(struct SceneLoadContext *arg0, s32 arg1);
 s32 func_800427B8(struct SceneLoadContext *arg0);
 s32 func_80042808(struct SceneLoadContext *arg0);
+// PORT: the first geometry of a load context's model (the decomp's *(*(ctx + 0x38) + 8)), for callers that see
+// SceneLoadContext only as an incomplete type (fragment79's battle actors); game/src/41B60.c
+void *PokeIcon_GetLoadedGeometry(struct SceneLoadContext *context);
 s32 func_80042858(struct SceneLoadContext *arg0);
 s32 func_800428A8(struct SceneLoadContext *arg0);
 s32 func_800428F8(struct SceneLoadContext *arg0);
 void PokeIcon_WaitBackgroundLoad(struct SceneLoadContext *arg0);
+// A request to load a model's background resource list (fragment79's D_84193DD8). PORT: source (the s16 id list)
+// and background (the output table, later the loaded background) hold pointers (were s32 at N64 offsets 8 / 0xC).
+typedef struct SceneBackgroundRequest {
+    /* 0x00 */ u8 *context; // a SceneLoadContext
+    /* 0x04 */ u8 flags;
+    /* 0x05 */ u8 unknown05[3];
+    /* 0x08 */ intptr_t source;
+    /* 0x0C */ void *background;
+} SceneBackgroundRequest; // N64 size 0x10
 void func_80042968(struct SceneLoadContext *arg0);
 void func_800429A0(struct SceneLoadContext *arg0);
 s32 func_80042A64(struct SceneLoadContext *arg0);
@@ -144,5 +175,29 @@ void *Fragment_LoadResourceFromRomRange(void *pool, void *destination, u32 start
 void *func_800413E8(void *arg0, void *arg1, struct S1_BinArchive *arg2, struct S1_BinArchiveFile4420 *arg3, u8 *arg4, s32 arg5);
 void *func_80041430(void *arg0, void *arg1, void *arg2, s32 arg3, u8 *arg4, s32 arg5);
 s32 Port_FragmentSlotOf(void *image, s32 fallback);
+// Loads a fragment and calls its entry. arg3/arg4 are pointer-wide: entries receive pointers in them, and the decomp's
+// per-file declarations (u32/s32 arguments) truncated those.
+// The rules record of set arg0 (71E10.c); NULL outside 0..14.
+struct BattleRules *func_800718B8(s32 arg0);
+s32 Fragment_LoadAndCall(s32 slot, void *romStart, void *romEnd, uintptr_t arg3, uintptr_t arg4);
+
+// PORT: data the code reaches only through raw 32-bit words (the battle effect scripts point at their descriptor
+// trees), lifted as a C type: PORT_LIFT_TYPE(T) once in a header, then PORT_LIFT_AS(addr, T) gives the host copy of the
+// N64 data at addr converted as T, pointers inside followed as their pointee types (tools/lift/gen_lift.py emits
+// gLiftTypeOf_T for each probe; src/port/data_lift.c Lift_ResolveAs). NULL for address 0.
+void *Lift_ResolveAs(u32 addr, int type);
+#define PORT_LIFT_TYPE(T) extern T gLiftTypeProbe_##T; extern const s32 gLiftTypeOf_##T
+#define PORT_LIFT_AS(addr, T) ((T *)Lift_ResolveAs((u32)(addr), gLiftTypeOf_##T))
+
+// The minigame model slot pool (fragment64_324FB0.c; types in fragment64_shared.h), declared once with host types
+struct F2684State;
+struct MinigameModelSlot;
+void func_87F0252C(void *arg0, struct F2684State *arg1, struct MinigameModelSlot *arg2, s32 arg3);
+void func_87F024F4(struct F2684State *arg0, struct MinigameModelSlot *arg1, s32 arg2);
+struct MinigameModelSlot *func_87F025B8(struct F2684State *arg0, void (*arg1)(void));
+void func_87F02684(struct F2684State *arg0);
+void func_87F026E8(struct F2684State *state, struct MinigameModelSlot *item);
+void func_87F0277C(void *arg0);
+void func_87F023B0(void *arg0, struct F2684State *arg1);
 
 #endif // PORT_TYPES_H

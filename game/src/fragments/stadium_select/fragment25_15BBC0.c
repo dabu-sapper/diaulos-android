@@ -1,5 +1,7 @@
 #include "global.h"
 #include "fragment25.h"
+#include "3A00.h"
+#include "4CC20.h"
 
 
 /* C-owned .rodata slice [0x82104110, 0x82104130), the yaml subsegment
@@ -16,9 +18,9 @@
  * asm-owned, starting at D_82104130) begins at 0x82104130. */
 const u16 D_82104110[4] = {0, 1, 2, 0};
 
-u8 *func_82101B80(u8 *arg0)
-{
-  return (arg0 + ((*((u32 *) (arg0 + 0x24))) * 8)) + ((0, 4));
+// The newest trail point.
+Vec2f *func_82101B80(WhiteCitySparkle *arg0) { // PORT: typed (was arg0 + head * 8 + 4)
+    return &arg0->trail[arg0->head];
 }
 
 /* mkdraft:func_82101B94 begin */
@@ -26,23 +28,22 @@ u8 *func_82101B80(u8 *arg0)
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 
-f32 *func_82101B94(void *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7) {
-    f32 *var_s1;
-    f32 temp_fs0;
+WhiteCitySparkle *func_82101B94(void *arg0, WhiteCitySparkle *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7) {
     s32 var_s0;
+    f32 temp_fs0;
 
     if (arg0 != NULL) {
-        arg1 = MainPool_AllocAligned(arg0, 0x2C, 4);
+        arg1 = MainPool_AllocAligned(arg0, sizeof(WhiteCitySparkle), 4);
     }
-    *(f32 *)((u8 *)arg1 + 0) = arg3 + 1.570796371f;
-    func_82102D34(arg1);
-    *(f32 *)((u8 *)arg1 + 0x28) = arg2;
-    for (var_s0 = 0, var_s1 = arg1; var_s0 != 4; var_s0++, var_s1 += 2) {
+    arg1->angle = arg3 + 1.570796371f;
+    func_82102D34(&arg1->angle);
+    arg1->turnRate = arg2;
+    for (var_s0 = 0; var_s0 != 4; var_s0++) {
         temp_fs0 = arg3 - ((f32) (3 - var_s0) * arg4);
-        *(f32 *)((u8 *)var_s1 + 4) = (f32) ((__sinf(temp_fs0) * arg7) + arg5);
-        *(f32 *)((u8 *)var_s1 + 8) = (__cosf(temp_fs0) * arg7) + arg6;
+        arg1->trail[var_s0].x = (f32) ((__sinf(temp_fs0) * arg7) + arg5);
+        arg1->trail[var_s0].y = (__cosf(temp_fs0) * arg7) + arg6;
     }
-    *(u32 *)((u8 *)arg1 + 0x24) = 3;
+    arg1->head = 3;
     return arg1;
 }
 /* mkdraft:func_82101B94 end */
@@ -50,15 +51,14 @@ f32 *func_82101B94(void *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 
-void func_82101CB4(f32 *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
-    f32 *var_s1;
+void func_82101CB4(WhiteCitySparkle *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     f32 temp_fs0;
     s32 var_s0;
 
-    for (var_s0 = 0, var_s1 = arg0; var_s0 != 4; var_s0++, var_s1 += 2) {
+    for (var_s0 = 0; var_s0 != 4; var_s0++) {
         temp_fs0 = arg5 - ((f32) (3 - var_s0) * arg4);
-        *(f32 *)((u8 *)var_s1 + 4) = (f32) ((__sinf(temp_fs0) * arg3) + arg1);
-        *(f32 *)((u8 *)var_s1 + 8) = (__cosf(temp_fs0) * arg3) + arg2;
+        arg0->trail[var_s0].x = (f32) ((__sinf(temp_fs0) * arg3) + arg1);
+        arg0->trail[var_s0].y = (__cosf(temp_fs0) * arg3) + arg2;
     }
 }
 /* The anonymous 6.2831855f literal in the loop is load-bearing for .rodata:
@@ -67,100 +67,81 @@ void func_82101CB4(f32 *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) 
  * func_82101E70 in the file. func_82101E70's own inline 6.2831855f supplies
  * the following word, so the C in this file reproduces the whole
  * [0x82104110, 0x82104120) slice without asm-processor .late_rodata dummies. */
-extern void func_82101CB4(f32 *, f32, f32, f32, f32, f32);
 
 
-void func_82101D88(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    u8 *var_s1;
-    u8 *var_s2;
-    u8 *var_s3;
+// Places the sparkles around (arg1, arg2) at radius arg3, evenly spread.
+void func_82101D88(WhiteCitySparkles *arg0, f32 arg1, f32 arg2, f32 arg3) {
     s32 var_s0;
 
-    for (var_s0 = 0, var_s1 = arg0, var_s2 = arg0, var_s3 = arg0; var_s0 != 3;
-         var_s0++, var_s1 += 0x2C, var_s2 += 4, var_s3 += 0x2C) {
-        func_82101CB4((f32 *)var_s1, arg1, arg2, arg3,
-                      *(f32 *)((u8 *)arg0 + 0x94),
-                      ((f32)var_s0 * 6.2831855f) / 3);
-        *(u8 **)(var_s2 + 0x84) = var_s3;
+    for (var_s0 = 0; var_s0 != 3; var_s0++) {
+        func_82101CB4(&arg0->sparkles[var_s0], arg1, arg2, arg3, arg0->spacing, ((f32)var_s0 * 6.2831855f) / 3);
+        arg0->order[var_s0] = &arg0->sparkles[var_s0];
     }
 }
 
 /* mkdraft:func_82101E70 begin */
-f32 *func_82101E70(void *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4,
-                   f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9) {
-    f32 *var_s1;
-    f32 *var_s2;
-    f32 *var_s3;
+WhiteCitySparkles *func_82101E70(void *arg0, WhiteCitySparkles *arg1, f32 arg2, f32 arg3, f32 arg4,
+                                 f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9) {
     s32 var_s0;
 
     if (arg0 != NULL) {
-        arg1 = MainPool_AllocAligned(arg0, 0xA0, 4);
+        arg1 = MainPool_AllocAligned(arg0, sizeof(WhiteCitySparkles), 4);
     }
-    *(f32 *)((u8 *)arg1 + 0x90) = arg3;
-    *(f32 *)((u8 *)arg1 + 0x94) = arg2;
-    *(f32 *)((u8 *)arg1 + 0x98) = arg5;
-    *(f32 *)((u8 *)arg1 + 0x9C) = arg6;
-    for (var_s0 = 0, var_s1 = arg1, var_s2 = arg1, var_s3 = arg1; var_s0 != 3;
-         var_s0++, var_s1 += 11, var_s2 += 1, var_s3 += 11) {
-        func_82101B94(NULL, var_s1, arg4, ((f32) var_s0 * 6.2831855f) / 3, arg2,
+    arg1->unk_90 = arg3;
+    arg1->spacing = arg2;
+    arg1->unk_98 = arg5;
+    arg1->unk_9C = arg6;
+    for (var_s0 = 0; var_s0 != 3; var_s0++) {
+        func_82101B94(NULL, &arg1->sparkles[var_s0], arg4, ((f32) var_s0 * 6.2831855f) / 3, arg2,
                       arg7, arg8, arg9);
-        *(f32 **)((u8 *)var_s2 + 0x84) = var_s3;
+        arg1->order[var_s0] = &arg1->sparkles[var_s0];
     }
     return arg1;
 }
 /* mkdraft:func_82101E70 end */
 
 /* mkdraft:func_82101FB4 begin */
-extern void func_82102C54(f32 *, f32 *, u8 *);
-extern f32 func_82102C98(f32 *);
-// The definition in fragment25_15CBC0.c is void; the value this caller reads is
-// func_821028E0's f32 return value, which that body leaves in $fv0.
-//@src/fragments/25/fragment25_15CBC0.c
-extern f32 func_82102D10(f32 *);
-extern void func_82102B94(u8 *, f32, f32);
-
-
-void func_82101FB4(u8 *arg0, f32 *arg1, f32 arg2) {
+// PORT: func_82102D10 returns func_821028E0's f32 (the decomp's definition is void; the N64 caller read $fv0)
+void func_82101FB4(WhiteCitySparkle *arg0, f32 *arg1, f32 arg2) {
     f32 temp_ft5; // FAKE: unused stack slot at 0x3C; diff score 102 without it.
     f32 sp38;
     s32 sp34;
     f32 sp2C[2];
 
-    func_82102C54(sp2C, arg1, func_82101B80(arg0));
+    func_82102C54(sp2C, arg1, (f32 *)func_82101B80(arg0));
     if (func_82102C98(sp2C) > 0.0f) {
         // FAKE: the negation sits on the loaded value and the call result is added to it.
-        // Written naturally as func_82102D10(sp2C) - *(f32 *)(arg0 + 0) the same sub.s is
+        // Written naturally as func_82102D10(sp2C) - arg0->angle the same sub.s is
         // emitted, but the pointer spill lands at 0x20(sp) instead of 0x24(sp).
-        sp38 = -*(f32 *)(arg0 + 0) + func_82102D10(sp2C);
+        sp38 = -arg0->angle + func_82102D10(sp2C);
         func_82102D34(&sp38);
-        sp38 *= *(f32 *)(arg0 + 0x28);
-        *(f32 *)(arg0 + 0) += sp38;
-        func_82102D34((f32 *)arg0);
+        sp38 *= arg0->turnRate;
+        arg0->angle += sp38;
+        func_82102D34(&arg0->angle);
     }
-    if (*(s32 *)(arg0 + 0x24) + 1 == 4) {
+    if (arg0->head + 1 == 4) {
         sp34 = 0;
     } else {
-        sp34 = *(s32 *)(arg0 + 0x24) + 1;
+        sp34 = arg0->head + 1;
     }
-    func_82102B94((u8 *)((u32)arg0 + sp34 * 8 + 4), arg2, *(f32 *)(arg0 + 0));
-    func_82102BE8((u8 *)((u32)arg0 + sp34 * 8 + 4), func_82101B80(arg0));
-    *(s32 *)(arg0 + 0x24) = sp34;
+    // PORT: typed (the decomp formed the trail point's address as a u32 sum)
+    func_82102B94(&arg0->trail[sp34].x, arg2, arg0->angle);
+    func_82102BE8(&arg0->trail[sp34].x, (f32 *)func_82101B80(arg0));
+    arg0->head = sp34;
 }
 /* mkdraft:func_82101FB4 end */
 
-u8 *func_82101B80(u8 *arg0);
 extern f32 D_82103DB0;
 
-
-void func_821020B0(u8 **list, u8 *state) {
+// Sorts the sparkles by distance to the target, nearest first.
+void func_821020B0(WhiteCitySparkle **list, f32 *target) {
     s32 index;
     s32 other;
     f32 values[3];
     f32 limit;
-    u8 *ptr;
+    WhiteCitySparkle *ptr;
     for (index = 0; index != 3; index++) {
-        ptr = func_82101B80(list[index]);
-        values[index] = func_82102CE4(state, ptr);
+        values[index] = func_82102CE4(target, (f32 *)func_82101B80(list[index]));
     }
     limit = D_82103DB0;
     for (other = 0; other != 3; other++) {
@@ -178,13 +159,9 @@ void func_821020B0(u8 **list, u8 *state) {
 }
 
 extern f32 D_82103DB4;
-extern void func_82102B80(f32 *, f32, f32);
-extern f32 func_82102C78(f32 *);
-extern f32 func_82102D10(f32 *);
-extern void func_82101FB4(u8 *, f32 *, f32);
 
-
-s32 func_82102190(u8 *arg0, f32 arg1, f32 arg2, f32 arg3) {
+// Steers the sparkles towards (arg1, arg2) at radius arg3. Returns whether they have arrived.
+s32 func_82102190(WhiteCitySparkles *arg0, f32 arg1, f32 arg2, f32 arg3) {
     f32 junk1;
     f32 target[2];
     f32 position[2];
@@ -199,65 +176,54 @@ s32 func_82102190(u8 *arg0, f32 arg1, f32 arg2, f32 arg3) {
     f32 t;
     s32 done = 0;
     s32 i;
-    u8 *ptr;
-    u8 *object;
+    WhiteCitySparkle *object;
 
     func_82102B80(position, arg1, arg2);
-    func_82102C54(target, func_82101B80(*(u8 **)(arg0 + 0x84)), position);
+    func_82102C54(target, (f32 *)func_82101B80(arg0->order[0]), position);
     speed = func_82102D10(target);
-    remaining = *(f32 *)(*(u8 **)(arg0 + 0x84)) - speed;
+    remaining = arg0->order[0]->angle - speed;
     func_82102D34(&remaining);
-    speed += (remaining > 0) ? *(f32 *)(arg0 + 0x94) : -*(f32 *)(arg0 + 0x94);
-    i = 0;
-    ptr = arg0;
+    speed += (remaining > 0) ? arg0->spacing : -arg0->spacing;
     junk1 = 1.00999999f; // FAKE: dead store; keeps the load of this float literal
-    for (; i != 12; i += 4, ptr += 4) {
-        object = *(u8 **)(ptr + 0x84);
+    for (i = 0; i != 3; i++) { // PORT: indexes order[] (the decomp stepped a byte pointer by 4)
+        object = arg0->order[i];
         func_82102B94(anchor, arg3, speed);
         func_82102BE8(anchor, position);
-        func_82102C54(target2, func_82101B80(object), position);
+        func_82102C54(target2, (f32 *)func_82101B80(object), position);
         t = func_82102C78(target2) - arg3;
-        if (*(f32 *)(arg0 + 0x9C) < t) {
+        if (arg0->unk_9C < t) {
             done = 1;
         }
         t = (t > 0) ? t : -t;
-        scale = (*(f32 *)(arg0 + 0x98) < t) ? 1.f : t / *(f32 *)(arg0 + 0x98);
-        scaled_step = (arg3 * *(f32 *)(arg0 + 0x94)) *
-                   ((*(f32 *)(arg0 + 0x90) - 1.f) * scale + ((i == 0) ? 1.0f : junk1));
+        scale = (arg0->unk_98 < t) ? 1.f : t / arg0->unk_98;
+        scaled_step = (arg3 * arg0->spacing) *
+                   ((arg0->unk_90 - 1.f) * scale + ((i == 0) ? 1.0f : junk1));
         func_82101FB4(object, anchor, scaled_step);
         speed_step = &D_82103DB4;
         speed += (remaining <= 0) ? (*speed_step) : (-*speed_step);
     }
     if (done) {
-        func_821020B0(arg0 + 0x84, position);
+        func_821020B0(arg0->order, position);
     }
     return done == 0;
 }
 
-extern void func_82102444(s32, s32);
-void func_821023F4(s32 arg0) {
+void func_821023F4(WhiteCitySparkles *arg0) {
     s32 var_s0;
-    s32 var_s1;
 
-    var_s0 = 0;
-    var_s1 = arg0;
-    do {
-        func_82102444(var_s1, var_s0);
-        var_s0 += 1;
-        var_s1 += 0x2C;
-    } while (var_s0 != 3);
+    for (var_s0 = 0; var_s0 != 3; var_s0++) {
+        func_82102444(&arg0->sparkles[var_s0], var_s0);
+    }
 }
 
 f32 D_82103DB0 = 0.0f;
 f32 D_82103DB4 = 2.094395161f;
 
 extern u8 *D_82103DC8[3];
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
-void func_82102444(s32 arg0, s32 arg1) {
+// Draws a sparkle's trail, oldest point first, the newest one white.
+void func_82102444(WhiteCitySparkle *arg0, s32 arg1) {
     static s32 D_82103DB8 = 150;
     static s32 D_82103DBC = 250;
     static s32 D_82103DC0 = 100;
@@ -274,8 +240,8 @@ void func_82102444(s32 arg0, s32 arg1) {
         }
     }
     gSPDisplayList(D_800D0510++, D_80094E38);
-    j = *(s32 *)((u8 *)arg0 + 0x24);
-    p = (u8 *)arg0 + j * 8;
+    j = arg0->head;
+    p = (u8 *)arg0 + j * 8; // &trail[j] - 4: p + 4 is the trail point
     for (i = 3; i >= 0; i--) {
         j++;
         p += 8;
