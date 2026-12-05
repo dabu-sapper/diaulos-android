@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include "global.h"
 #include "geo.h" // PORT: the render globals
+#include "controller.h"
 #include "fragment56.h"
 
 // PORT: C-owned shared-library objects. On the N64 they sit back to back at their N64 sizes (0x28 apart, in the space
@@ -677,7 +678,6 @@ extern s32 ModelAnim_SetSpeed(u8 *, s32);
 struct Func3EC34;
 extern s32 ModelAnim_IsFinished(struct Func3EC34 *);
 
-extern u8 D_800CE060[];
 s32 func_86801E8C(s32 arg0, void *arg1) {
     s32 index = (s32)((S1_unk_D_86002F58_004_000 *)arg1)->unk_000.unk_14;
     s32 pad[2];
@@ -690,7 +690,7 @@ s32 func_86801E8C(s32 arg0, void *arg1) {
     if (arg0 != 0) {
     if (arg0 == 2) {
         if (D_8682F2A8 == 1 && *(s32 *)((u8 *)&D_8682F2A8 + 12) != 1) {
-            input = *(u16 *)(D_800CE060 + index * 40 + 6);
+            input = D_800CE060[index].buttonsHeld;
             buttons = 0;
             if (input & 0xF00) { state = (u8 *)&D_8682EE18[index]; }
             else if (input & 0xF) { state = (u8 *)&D_8682EE18[index]; }
@@ -2283,7 +2283,6 @@ void Fragment56_UpdateModelGridTransforms(void) {
     func_86800508();
 }
 
-extern void *D_80087200;
 extern void Fragment56_UpdateModelGridTransforms(void);
 
 
@@ -2295,7 +2294,7 @@ s32 arg0;
     s32 temp_t8;
     s32 temp_v0;
 
-    temp_v0 = *(u16 *)((u8 *)D_80087200 + 8);
+    temp_v0 = D_80087200->buttonsPressed;
     var_a1 = 0;
     if (temp_v0 & 0x400) {
         if (++*(s32 *)((u8 *)&D_8682F2A8 + 0x14) >= 0xE) {
@@ -2305,7 +2304,7 @@ s32 arg0;
         if (--*(s32 *)((u8 *)&D_8682F2A8 + 0x14) <= 0) {
             *(s32 *)((u8 *)&D_8682F2A8 + 0x14) = 1;
         }
-    } else if ((temp_v0 & 0x100) || (arg0 = *(u16 *)((u8 *)D_80087200 + 6), (arg0 & 1) != 0)) {
+    } else if ((temp_v0 & 0x100) || (arg0 = D_80087200->buttonsHeld, (arg0 & 1) != 0)) {
         var_a1 = 1;
         switch (*(s32 *)((u8 *)&D_8682F2A8 + 0x14)) {
         case 1:
