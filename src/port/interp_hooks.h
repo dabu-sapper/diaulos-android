@@ -10,6 +10,10 @@ extern "C" {
 void Port_InterpBeginFrame(const void* dlStart);
 // The graph node whose handler runs next, so its matrices can be matched across frames.
 void Port_InterpNode(const void* node);
+// The object the next matrices belong to, when one call site and node draw many objects from a pool (battle
+// particles): its slot, what it was spawned from and a number, so a slot reused by a new object starts afresh.
+// NULL clears it.
+void Port_InterpSubject(const void* object, const void* kind, unsigned int id);
 
 #ifdef __cplusplus
 }

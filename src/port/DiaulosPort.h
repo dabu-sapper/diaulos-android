@@ -108,6 +108,7 @@ void Port_GfxForgetRenderTargets(const void* start, size_t size);
 // Frame interpolation (src/port/interp.cpp): a new frame's display-list buffer, the scene-graph node being drawn.
 void Port_InterpBeginFrame(const void* dlStart);
 void Port_InterpNode(const void* node);
+void Port_InterpSubject(const void* object, const void* kind, unsigned int id);
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Widescreen (src/port/Engine.cpp, os_devices.cpp, libultraship fork interpreter.cpp)

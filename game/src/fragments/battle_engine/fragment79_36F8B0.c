@@ -1,4 +1,5 @@
 #include "global.h"
+#include "interp_hooks.h"
 #include "fragment79.h"
 s16 Port_ModelAnimFlags(const void *curve); // PORT: game/src/3EA20.c
 #include "229E0.h" // PORT: ModelFrame
@@ -1190,6 +1191,10 @@ extern void func_84104668(void *, S1_Vec3f, f32, s16);
 // handler for type, all defined in fragment79_372DE0.
 //@src/fragments/79/fragment79_372DE0.c
 void func_84102B3C(BattleParticle *record, void *matrix, s32 type) {
+    // PORT: Smooth motion: every particle's matrix comes from the same call site, so name the particle (its slot,
+    // what spawned it, the move) or the in-between pictures cannot pair a pool that grows or shrinks (the Poke Ball
+    // send-out sparkles turned whole frames into scene cuts)
+    Port_InterpSubject(record, record->descriptor, record->moveId);
     switch (type) {
         case 0:
             func_841043AC(record->position, record->rotation, record->scale);
@@ -1213,6 +1218,7 @@ void func_84102B3C(BattleParticle *record, void *matrix, s32 type) {
             func_841039F4(record->position.x, record->position.y, record->rotation.z, record->scale);
             break;
     }
+    Port_InterpSubject(NULL, NULL, 0);
 }
 
 extern ActivePokemon *func_8411E164(ActivePokemon *);
