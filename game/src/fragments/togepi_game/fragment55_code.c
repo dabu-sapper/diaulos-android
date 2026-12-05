@@ -9,6 +9,7 @@ extern void func_87F03700(F34F0Pool *, s32);
 #include "geo.h"
 extern S1_GraphNode D_87F15B70[1]; // PORT: a graph container node (fragment64_shared.h), host-sized
 #include "geo.h" // PORT: the render globals
+#include "controller.h"
 #include "fragment55.h"
 #include "3EA20.h"
 #include "3D630.h"
@@ -1182,7 +1183,6 @@ f32 D_8670C0E8[4] = { -400.0f, -120.0f, 120.0f, 400.0f };
 s32 D_8670C0F8 = 40;
 s16 D_8670C0FC[2] = { 0x0D6D, 0 };
 
-extern u8 D_800CE060[];
 void func_867035A8(void) {
     f32 scale;
     s32 i;
@@ -1191,7 +1191,7 @@ void func_867035A8(void) {
     D_8670C8A0 = D_8670B3C8 * 40.0f;
     D_8670C89C = D_86710C20[0].unk_024.z + 8.0f * D_8670B3C8;
     for (i = 0; i < 4; i++) {
-        *(f32 *)(D_800CE060 + i * 0x28 + 0x1C) = 0.0f;
+        D_800CE060[i].stickYNorm = 0.0f;
         PF(&D_86710C20[i], 0x38) = scale;
         PF(&D_86710C20[i], 0x34) = scale;
         PF(&D_86710C20[i], 0x30) = scale;
@@ -1616,19 +1616,19 @@ void func_867043AC(s32 arg0, S1_GraphNode *arg1) { // PORT: arg1 is the object n
     dd = 0;
     cc = 0;
     {
-        u8 *pad_ = (u8 *)D_800CE060 + idx * 0x28;
+        ControllerState *pad_ = &D_800CE060[idx];
         if (idx) { } // FAKE
-        if ((PUH(pad_, 6) & 0xF00) != 0) {
-            if (PUH(pad_, 6) & 0x100) {
+        if ((pad_->buttonsHeld & 0xF00) != 0) {
+            if (pad_->buttonsHeld & 0x100) {
                 dd = 60.0f;
             }
-            if (PUH(pad_, 6) & 0x200) {
+            if (pad_->buttonsHeld & 0x200) {
                 dd = -60.0f;
             }
-            if (PUH(pad_, 6) & 0x400) {
+            if (pad_->buttonsHeld & 0x400) {
                 cc = -60.0f;
             }
-            if (PUH(pad_, 6) & 0x800) {
+            if (pad_->buttonsHeld & 0x800) {
                 cc = 60.0f;
             }
             if (dd != 0.0f && cc != 0.0f) {
@@ -1636,8 +1636,8 @@ void func_867043AC(s32 arg0, S1_GraphNode *arg1) { // PORT: arg1 is the object n
                 cc = cc * 0.75;
             }
         } else {
-            dd = PF(pad_, 0x18);
-            cc = PF(pad_, 0x1C);
+            dd = pad_->stickXNorm;
+            cc = pad_->stickYNorm;
         }
     }
 
@@ -3156,21 +3156,20 @@ void func_86709128(void) {
 }
 
 /* mkdraft:func_86709130 begin */
-extern u8 *D_80087200;
 
 
 void func_86709130(void) {
-    if (*(u16 *)(D_80087200 + 8) & 0x400) {
+    if (D_80087200->buttonsPressed & 0x400) {
         *(s32 *)((u8 *)&D_8670BB48 + 4) = *(s32 *)((u8 *)&D_8670BB48 + 4) + 1;
         if (*(s32 *)((u8 *)&D_8670BB48 + 4) > 16) {
             *(s32 *)((u8 *)&D_8670BB48 + 4) = 16;
         }
-    } else if (*(u16 *)(D_80087200 + 8) & 0x800) {
+    } else if (D_80087200->buttonsPressed & 0x800) {
         *(s32 *)((u8 *)&D_8670BB48 + 4) = *(s32 *)((u8 *)&D_8670BB48 + 4) - 1;
         if (*(s32 *)((u8 *)&D_8670BB48 + 4) <= 0) {
             *(s32 *)((u8 *)&D_8670BB48 + 4) = 1;
         }
-    } else if ((*(u16 *)(D_80087200 + 8) & 0x100) || (*(u16 *)(D_80087200 + 6) & 1)) {
+    } else if ((D_80087200->buttonsPressed & 0x100) || (D_80087200->buttonsHeld & 1)) {
         switch (*(s32 *)((u8 *)&D_8670BB48 + 4)) {
         case 1:
             *(f32 *)((u8 *)&D_8670BB48 + 0x60) += 0.01;
@@ -3233,7 +3232,7 @@ void func_86709130(void) {
             }
             break;
         }
-    } else if ((*(u16 *)(D_80087200 + 8) & 0x200) || (*(u16 *)(D_80087200 + 6) & 2)) {
+    } else if ((D_80087200->buttonsPressed & 0x200) || (D_80087200->buttonsHeld & 2)) {
         switch (*(s32 *)((u8 *)&D_8670BB48 + 4)) {
         case 1:
             *(f32 *)((u8 *)&D_8670BB48 + 0x60) -= 0.01;
@@ -3308,19 +3307,19 @@ void func_86709130(void) {
         }
     }
     if (*(s32 *)((u8 *)&D_8670BB48 + 4) == 6) {
-        if ( *(u16 *)(D_80087200 + 6) & 8) {
+        if ( D_80087200->buttonsHeld & 8) {
             *(f32 *)((u8 *)&D_8670BB48 + 0x24) -= 20.0f;
-        } else if (*(u16 *)(D_80087200 + 6) & 4) {
+        } else if (D_80087200->buttonsHeld & 4) {
             *(f32 *)((u8 *)&D_8670BB48 + 0x24) += 20.0f;
-        } else if (*(u16 *)(D_80087200 + 6) & 1) {
+        } else if (D_80087200->buttonsHeld & 1) {
             *(f32 *)((u8 *)&D_8670BB48 + 0x20) += 10.0f;
-        } else if (*(u16 *)(D_80087200 + 6) & 2) {
+        } else if (D_80087200->buttonsHeld & 2) {
             *(f32 *)((u8 *)&D_8670BB48 + 0x20) -= 10.0f;
-        } else if (*(u16 *)(D_80087200 + 6) & 0x8000) {
+        } else if (D_80087200->buttonsHeld & 0x8000) {
             *(f32 *)((u8 *)&D_8670BB48 + 0x1C) -= 40.0f;
-        } else if (*(u16 *)(D_80087200 + 6) & 0x4000) {
+        } else if (D_80087200->buttonsHeld & 0x4000) {
             *(f32 *)((u8 *)&D_8670BB48 + 0x1C) += 40.0f;
-        } else if (*(u16 *)(D_80087200 + 6) & 0x2000) {
+        } else if (D_80087200->buttonsHeld & 0x2000) {
             osSyncPrintf("cameray =%f cameraz=%f objectx =%f objecty=%f \n",
                          *(f32 *)((u8 *)&D_8670BB48 + 0x18),
                          *(f32 *)((u8 *)&D_8670BB48 + 0x1C),
