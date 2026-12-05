@@ -739,10 +739,16 @@ void func_8220AA54(s32 arg0, s32 arg1) {
 
 /* mkdraft:func_8220AC38 begin */
 
+// Starts the cursor's drop from the top of the screen (state 1) once the menu has faded in, unless func_82208EB0 already
+// put the cursor on a painting (state 3: back from a mode, the cursor waits on that mode's painting).
 s32 func_8220AC38(void) {
     F17TransitionState *state = &sTransitionRecord.transition;
     s32 ret = 0;
-    if (*(s16 *)(D_82210698 + 0x1A) == 0) {
+    // PORT: was *(s16 *)(D_82210698 + 0x1A), i.e. 0x822106B2, the state at sTransitionRecord + 2. Since the record is
+    // C-owned that word in the lifted block stayed 0, so the drop restarted every time: back from a mode the cursor fell
+    // again from the top on the selected painting's column, and the frames of that fall that the menu's partial
+    // backdrop redraw (WP rectangles) never repaints stayed on screen as flickering cursor pieces (Event Battle).
+    if (state->state == 0) {
         state->state = 1;
         state->unk_02 = 0;
         ret = 1;
@@ -756,7 +762,7 @@ s32 func_8220AC64(void) {
     F17TransitionState *state = &sTransitionRecord.transition;
     s32 result = 0;
 
-    if (*(s16 *)(D_82210698 + 0x1A) == 3) {
+    if (state->state == 3) { // PORT: was *(s16 *)(D_82210698 + 0x1A), sTransitionRecord's state (see func_8220AC38)
         state->state = 5;
         state->unk_02 = 0;
         *(unk_func_8220AC64_pair *)&sTransitionRecord.unk_24 = *(unk_func_8220AC64_pair *)&sTransitionRecord.unk_1C;
