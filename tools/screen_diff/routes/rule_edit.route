@@ -1,0 +1,21 @@
+# Title -> main menu -> Options -> Rule Edit: open the menu, Make rules, walk the settings, back out. Blank save.
+2050
+50 START
+350
+50 A
+300
+LEFT 60 UP 60
+A 600 shot:options
+DOWN 60 DOWN 60 shot:cursor_rule_edit
+A 400 shot:rule_edit
+DOWN 40 shot:cursor_change
+UP 40
+A 300 shot:make_rules
+DOWN 40 shot:make_down1
+DOWN 40 shot:make_down2
+DOWN 40 shot:make_down3
+A 200 shot:make_a
+B 200 shot:make_b
+B 200 shot:make_b2
+B 200 shot:make_b3
+B 300 shot:back

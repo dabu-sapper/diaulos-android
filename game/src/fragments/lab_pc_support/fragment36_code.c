@@ -98,7 +98,7 @@ extern s32 func_8004C4B0(s32);
 extern void func_8000612C(void);
 extern u16 D_88701B00[], D_88701BD4[], D_88701CC4[];
 /* Allocate the name-entry state and select its keyboard, sounds and pulse. */
-void func_88700364(u32 mode, u8 *output, u32 callback) {
+void func_88700364(u32 mode, u8 *output, void (*callback)(void)) {
     s32 i;
     u16 *cell;
     s32 excluded_index;
@@ -111,7 +111,7 @@ void func_88700364(u32 mode, u8 *output, u32 callback) {
     func_8004C8C0(47);
     D_88701E00->mode = mode;
     D_88701E00->output = output;
-    D_88701E00->unk_08 = callback;
+    D_88701E00->callback = callback;
     D_88701E00->panel_x = func_887002F4();
     D_88701E00->panel_y = func_8870032C();
     D_88701E00->keyboard_row = 0;
@@ -291,7 +291,7 @@ void func_88700CE4(void) {
     s32 mode;
     s32 pressed;
     s32 repeat;
-    u32 callback;
+    void (*callback)(void);
 
     // D_80087200 points at a ControllerState record; its 0x08 field is buttonsPressed and its
     // 0x0C field is buttonsRepeat. Both are read raw because only those two words of the record
@@ -307,9 +307,9 @@ void func_88700CE4(void) {
                     func_800226C0(D_88701E00->confirm_sound);
                 }
                 func_88700C34();
-                callback = D_88701E00->unk_08;
+                callback = D_88701E00->callback;
                 if (callback != 0) {
-                    ((void (*)(void)) callback)();
+                    callback();
                 }
             } else {
                 func_88700B58();
@@ -332,9 +332,9 @@ void func_88700CE4(void) {
                 }
                 func_800226C0(D_88701E00->delete_sound);
                 func_88700C34();
-                callback = D_88701E00->unk_08;
+                callback = D_88701E00->callback;
                 if (callback != 0) {
-                    ((void (*)(void)) callback)();
+                    callback();
                 }
             } else {
                 func_88700B58();

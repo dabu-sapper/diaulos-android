@@ -12,7 +12,7 @@ typedef struct Fragment36Envelope {
 typedef struct Fragment36NameEntry {
     s32 mode;
     u8 *output;
-    u32 unk_08;
+    void (*callback)(void); // PORT: called when the name entry closes (was u32, which cut host function pointers)
     s16 panel_x, panel_y;
     s16 entry_x, entry_y;
     u8 capacity;
@@ -40,7 +40,7 @@ s16 func_88700080(Fragment36Envelope *envelope);
 void func_88700288(void *arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7);
 s32 func_887002F4(void);
 s32 func_8870032C(void);
-void func_88700364(u32 mode, u8 *output, u32 callback);
+void func_88700364(u32 mode, u8 *output, void (*callback)(void));
 void func_887009A0(void);
 void func_887009F0(void);
 void func_88700A10(u16 character);
