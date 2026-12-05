@@ -2798,7 +2798,7 @@ extern u8 D_8600E0E8[];
 extern u8 D_8600E0F0[];
 extern u8 D_8600E0F8[];
 extern u8 D_8600E108[];
-extern u8 D_8600E110[];
+extern u8 D_8600E110[0xAF60]; // PORT: sized: the Topsy-Turvy state blob (players 0x1998 apart, fields up to +0xAF5C), which runs past the fragment image on the N64; as an alias at D_8600DE30 + 0x2E0 its writes ran over the host storage that followed
 extern s32 D_8601569C;
 extern u8 D_86019060[];
 extern u8 D_86100000[];
