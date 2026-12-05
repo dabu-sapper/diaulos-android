@@ -417,10 +417,15 @@ bool inBattle(u32 link) { return link >= kLinkBase && link < kLinkBase + 0x10000
 bool inFragment(u32 link) { return link >= 0x81000000 && link < 0x90000000 && !inBattle(link); }
 u32 rtAny(u32 link);
 void setHooks();
+std::map<u32, u32> gFragmentMaps; // fragment id -> where Memmap_SetFragmentMap last mapped it
 u32 peekAddress(const Peek& pk) { return inBattle(pk.link) ? rt(pk.link) : inFragment(pk.link) ? pk.at : pk.link; }
 u32 peekWord(long long o, u32 sp) {
     if (o >= kPeekA0) return rd32((u32)Nintendo64::cpu.ipu.r[4].u64 + (s32)(o - kPeekA0));
-    if (o >= 0x80000000LL) return inFragment((u32)o) ? (rtAny((u32)o) ? rd32(rtAny((u32)o)) : 0) : rd32((u32)o);
+    if (o >= 0x80000000LL && inFragment((u32)o)) {
+        auto it = gFragmentMaps.find((((u32)o & 0x0FF00000) >> 20) - 0x10);
+        return it == gFragmentMaps.end() ? 0 : rd32(it->second + ((u32)o & 0xFFFFF));
+    }
+    if (o >= 0x80000000LL) return rd32((u32)o);
     return rd32(sp + (s32)o);
 }
 
@@ -447,6 +452,7 @@ bool hook(u32 address) {
     if (address == kSetFragmentMap) {
         u32 id = cpu.ipu.r[4].u32, vaddr = cpu.ipu.r[5].u32, size = cpu.ipu.r[6].u32;
         bool remap = false;
+        gFragmentMaps[id] = vaddr;
         for (auto& pk : gPeeks)
             if (inFragment(pk.link) && ((pk.link & 0x0FF00000) >> 20) - 0x10 == id) pk.at = vaddr + (pk.link & 0xFFFFF), remap = true;
         if (remap && id != kBattleId) setHooks();
