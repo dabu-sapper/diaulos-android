@@ -3,20 +3,22 @@
 #include "44E70.h"
 #include "4CC20.h"
 
-s32 func_82500020(s32 arg0, void *arg1) {
+s32 func_82500020(s32 arg0, UiNode *arg1) {
     if (arg0 != 0 && arg0 == 1) {
-        if (D_82508F6E != 0) {
-            *(u16 *)((u8 *)arg1 + 2) |= 2;
+        if (gCastle.unk_06 != 0) {
+            arg1->status |= 2;
         } else {
-            *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD;
+            arg1->status &= 0xFFFD;
         }
     }
     return 0;
 }
 
-s32 func_82500064(s32 arg0, s32 arg1) { switch (arg0) { case 0: D_82508F80 = arg1; break; case 1: break; default: break; } return 0; }
+// 'bg_c': the colour holder func_82502120 fades with the cursor.
+s32 func_82500064(s32 arg0, UiNode *arg1) { switch (arg0) { case 0: gCastle.bgColorNode = arg1; break; case 1: break; default: break; } return 0; }
 
-s32 func_8250008C(s32 arg0, u8 *arg1) {
+// 'yaji': pulses the image's prim and env alpha.
+s32 func_8250008C(s32 arg0, UiNode *arg1) {
     u16 *state;
     u16 value;
     unsigned int new_var2;
@@ -37,15 +39,16 @@ s32 func_8250008C(s32 arg0, u8 *arg1) {
         scaled = square * new_var;
         bias = (scaled > 0.0f) ? (0.5f) : (-0.5f);
         result = (s32) (bias + scaled);
-        arg1[0x33] = result;
-        arg1[0x2F] = result;
+        UI_IMAGE(arg1)->envColor[3] = result;
+        UI_IMAGE(arg1)->primColor[3] = result;
         new_var2 = value;
         *((0, state)) = new_var2 + 0x100;
     }
     return 0;
 }
 
-s32 func_82500120(s32 arg0, u8 *arg1) {
+// 'mdol': pulses the text's two alphas.
+s32 func_82500120(s32 arg0, UiNode *arg1) {
     u16 *state;
     u16 value;
     unsigned int next;
@@ -65,20 +68,20 @@ s32 func_82500120(s32 arg0, u8 *arg1) {
         scaled = square * scale;
         bias = (scaled > 0.0f) ? 0.5f : -0.5f;
         result = (s32)(bias + scaled);
-        arg1[0x2F] = result;
-        arg1[0x2B] = result;
+        UI_TEXT(arg1)->color2[3] = result;
+        UI_TEXT(arg1)->color[3] = result;
         next = value;
         *((0, state)) = next + 0x100;
     }
     return 0;
 }
 
-s32 func_825001B4(s32 arg0, void *arg1) {
+s32 func_825001B4(s32 arg0, UiNode *arg1) {
     if (arg0 != 0 && arg0 == 1) {
-        if (D_82508F6C != 0) {
-            *(u16 *)((u8 *)arg1 + 2) |= 2;
+        if (gCastle.unk_04 != 0) {
+            arg1->status |= 2;
         } else {
-            *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD;
+            arg1->status &= 0xFFFD;
         }
     }
     return 0;
@@ -97,65 +100,50 @@ s32 func_825001B4(s32 arg0, void *arg1) {
 // to the 0x20/0x28 pair of the table. func_8004C990 packs the pair, and func_8004D19C
 // receives the packed color with the halfwords at arg1 + 8/0xA and two zero arguments.
 
-s32 func_825001F8(s32 arg0, void *arg1)
+s32 func_825001F8(s32 arg0, UiNode *arg1)
 {
   s32 index;
-  s32 var_v0;
-  u8 *temp_v1;
+  CastleMenuEntry *entry;
   s32 var_s0;
   void *packed; // PORT: a pointer (was 32-bit)
-  s32 pad0; // FAKE: dummy local; without it prim/env move to sp+0x3C/sp+0x38 and the diff score is 64.
   s16 color[2];
-  s32 pad1; // FAKE: dummy local; without it prim/env move to sp+0x3C/sp+0x38 and the diff score is 84.
-  s32 pad2; // FAKE: dummy local; without it prim/env move to sp+0x3C/sp+0x38 and the diff score is 84.
   Color_RGBA8 prim;
   Color_RGBA8 env;
-  // FAKE: address of the global pointer, used only for the five reads after the
-  // D_82508D12 test. Reading D_82508F84 directly instead makes IDO keep one loaded
-  // pointer and the function shrinks from 121 to 114 instructions (diff score 2995).
-  u8 **new_var = &D_82508F84;
-  index = *((s32 *) (((u8 *) arg1) + 0x20));
+  CastleMenuConfig *config = gCastle.config;
+  index = (s32)(intptr_t)arg1->userData;
   if ((arg0 != 0) && (arg0 == 1))
   {
-    *((u16 *) (((u8 *) arg1) + 2)) &= 0xFFFD;
-    temp_v1 = (*((u8 **) (D_82508F84 + 0x1C))) + (index * 0x30);
-    if ((*((s16 *) (D_82508D12 + (index * 0x3C)))) == 0)
+    arg1->status &= 0xFFFD;
+    entry = &config->entries[index];
+    if (config->unk_12 != 0)
     {
-      var_v0 = 0;
-    }
-    else
-    {
-      var_v0 = 1;
-    }
-    if ((*((s16 *) ((*new_var) + 0x12))) != 0)
-    {
-      if (var_v0 != 0)
+      if (gCastleSlots[index].enabled != 0)
       {
-        color[1] = *((s16 *) ((*new_var) + 0x22));
-        var_s0 = *((s16 *) (temp_v1 + 0x2A));
+        color[1] = config->unk_22;
+        var_s0 = entry->unk_2A;
       }
       else
       {
-        color[1] = *((s16 *) ((*new_var) + 0x20));
-        var_s0 = *((s16 *) (temp_v1 + 0x28));
+        color[1] = config->unk_20;
+        var_s0 = entry->unk_28;
       }
       if (var_s0 < 0)
       {
-        color[1] = *((s16 *) ((*new_var) + 0x20));
-        var_s0 = *((s16 *) (temp_v1 + 0x28));
+        color[1] = config->unk_20;
+        var_s0 = entry->unk_28;
       }
     }
     else
     {
-      color[1] = *((u16 *) (((u8 *) arg1) + 0x24));
-      var_s0 = *((s16 *) (((u8 *) arg1) + 0x26));
+      color[1] = UI_IMAGE(arg1)->archive;
+      var_s0 = (s16)UI_IMAGE(arg1)->entry;
     }
-    func_82502120(&prim, &env, D_82508F6A, D_82508F74, *((s16 *) ((*new_var) + 0x1A)));
+    func_82502120((u8 *)&prim, (u8 *)&env, gCastle.cursor, gCastle.entryCount, config->unk_1A);
     packed = func_8004C990(color[1], var_s0);
     gSPDisplayList(D_800D0510++, D_82508760);
     gDPSetPrimColor(D_800D0510++, 0, 0xFF, prim.r, prim.g, prim.b, 0xFF);
     gDPSetEnvColor(D_800D0510++, env.r, env.g, env.b, 0xFF);
-    func_8004D19C(*((s16 *) (((u8 *) arg1) + 8)), *((s16 *) (((u8 *) arg1) + 0xA)), packed, 0, 0);
+    func_8004D19C(arg1->x, arg1->y, packed, 0, 0);
   }
   return 0;
 }

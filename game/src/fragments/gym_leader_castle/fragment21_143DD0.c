@@ -25,7 +25,6 @@ extern void func_8004C4B0();
 // PORT: main_pool_pop_state is declared in main_pool.h
 void func_82502854(s32 arg0);
 s16 func_825028E8(u8 *arg0);
-s32 func_82502E60(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4);
 void func_82502EBC(s32 arg0, s32 arg1);
 s32 func_82503DDC(void);
 
@@ -55,57 +54,46 @@ s32 func_82503EF8(void) {
     return result;
 }
 
-extern void func_82507B6C(s32, s16);
-extern s32 func_82507AF4(void);
 s32 func_82503F28(s32 arg0, s32 arg1) {
-    static struct {
-        s16 unk0;
-        s16 unk2;
-        s16 unk4;
-        s16 unk6;
-    } D_82508F78;
-    s32 padA[1];
+    // PORT: the N64's function static D_82508F78 is gCastle.unk_10..blinkCount (D_82508F78..D_82508F7E).
     s32 state = arg0;
-    s32 padB[3];
-    u8 *a2 = D_82508F84;
-    u8 *rec;
-    u8 *a1;
+    CastleMenuConfig *a2 = gCastle.config;
+    CastleMenuEntry *rec;
+    CastleSlot *a1;
 
     switch (arg0) {
         case 0:
             if (StageContext_GetFadeMode() == 0) {
-                if (func_82502E60(*(s16 *)D_82508F68, D_82508F6A, D_82508680->unk_02, D_82508D10,
-                                  *(u16 *)D_82508FD0) == 0) {
+                if (func_82502E60(gCastle.menuKind, gCastle.cursor, D_82508680->value4, gCastleSlots,
+                                  CASTLE_SAVE_MENU2_FLAGS(&gCastle)) == 0) {
                     state = 2;
                     func_82507AF4();
                     if (arg1 == 0) {
                         func_81700C0C(0);
                     }
-                    D_82508F7E = 1;
+                    gCastle.unk_16 = 1;
                 } else {
                     state = 1;
-                    D_82508F78.unk2 = 0;
-                    D_82508F78.unk4 = 0;
+                    gCastle.waitTimer = 0;
+                    gCastle.blinkCount = 0;
                 }
             }
             break;
 
         case 1:
-            D_82508F78.unk2++;
-            if (D_82508F78.unk2 >= func_80001FF0() / 2 + 10) {
-                D_82508F78.unk2 = 0;
-                D_82508F78.unk4 = 0;
+            gCastle.waitTimer++;
+            if (gCastle.waitTimer >= func_80001FF0() / 2 + 10) {
+                gCastle.waitTimer = 0;
+                gCastle.blinkCount = 0;
                 state = 2;
-                // D_82508F68 read through the same symbol as the stores above, so that
-                // the assembler keeps the load after them (separate symbols get reordered).
-                if (!(((s16 *)&D_82508F78)[-8] == 1 &&
-                      *(s16 *)(*(u8 **)(a2 + 0x1C) + D_82508F6A * 0x30 + 0x26) == 0xE)) {
+                // N64: menuKind read as ((s16 *)&D_82508F78)[-8].
+                if (!(gCastle.menuKind == 1 && a2->entries[gCastle.cursor].trainerId == 0xE)) {
                     func_82507AF4();
                     if (arg1 == 0) {
                         func_81700C0C(0);
                     }
                 }
-                D_82508F7E = 1;
+                gCastle.unk_16 = 1;
             }
             break;
 
@@ -115,28 +103,28 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
                 switch ((u32)arg1) {
                     case -1:
                         state = 8;
-                        D_82508D0E = -1;
+                        gCastleScreen.result_index = -1;
                         StageContext_SetClearColor(0xFFFF);
                         StageFade_StartFromTransparent(5);
                         func_80035424(0xF);
                         goto end;
                     case -2:
                         state = 3;
-                        D_82508D0E = -1;
-                        D_82508F70 = 1;
+                        gCastleScreen.result_index = -1;
+                        gCastle.paused = 1;
                         break;
                     case -3:
                         state = 4;
-                        D_82508D0E = -1;
+                        gCastleScreen.result_index = -1;
                         break;
                     case -4:
                         state = 6;
                         break;
                     default:
-                        rec = *(u8 **)(a2 + 0x1C) + arg1 * 0x30 - 0x30;
-                        D_82508D0E = *(s32 *)rec - 1;
-                        a1 = D_82508D10 + arg1 * 0x3C - 0x3C;
-                        if (*(s16 *)(a2 + 8) == 0 && **(u8 **)(D_82508D10 + arg1 * 0x3C - 0x30) == 1) {
+                        rec = &a2->entries[arg1 - 1];
+                        gCastleScreen.result_index = rec->id - 1;
+                        a1 = &gCastleSlots[arg1 - 1];
+                        if (a2->unk_08 == 0 && a1->trainerData[0] == 1) {
                             state = 7;
                             func_82507BFC();
                             func_800226C0(0x8D);
@@ -145,19 +133,34 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
                         }
                         state = 5;
                         func_825038A4(a1);
-                        if (*(s16 *)(rec + 0x24) != -1) {
-                            func_82507B6C(0x31, *(s16 *)(rec + 0x24));
+                        if (rec->unk_24 != -1) {
+                            func_82507B6C(0x31, rec->unk_24);
                         } else {
-                            func_82507B6C(0x29, func_825028E8(*(u8 **)(a1 + 0xC)));
+                            func_82507B6C(0x29, func_825028E8(a1->trainerData));
                         }
                         func_800226C0(0x8C);
-                        D_82508F6E = 0;
+                        gCastle.unk_06 = 0;
                         break;
                 }
             }
             break;
 
+        // PORT: the decomp's case labels 3 to 6 do not match the retail jump table (jtbl_82508CD0, kept in the
+        // fragment's data blob, so the decomp build still matches): states 3, 4, 5, 6 run the code it labelled
+        // 6, 5, 3, 4. Checked in ares: after A on a trainer (state 5) the game waits for A/B in func_82503DDC.
         case 3:
+            if (func_82503EF8() != 0) {
+                state = 9;
+            }
+            break;
+
+        case 4:
+            if (func_82503EC8() != 0) {
+                state = 9;
+            }
+            break;
+
+        case 5:
             arg1 = func_82503DDC();
             if (arg1 != 0) {
                 if (arg1 != -1) {
@@ -170,35 +173,23 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
                     }
                 } else {
                     state = 2;
-                    D_82508F6E = 1;
+                    gCastle.unk_06 = 1;
                 }
             }
             break;
 
-        case 4:
+        case 6:
             arg1 = func_82503E50();
             if (arg1 != 0) {
                 if (arg1 == 2) {
                     state = 8;
-                    D_82508D0E = -2;
+                    gCastleScreen.result_index = -2;
                     StageContext_SetClearColor(0xFFFF);
                     StageFade_StartFromTransparent(5);
                     func_80035424(5);
                     goto end;
                 }
                 state = 2;
-            }
-            break;
-
-        case 5:
-            if (func_82503EC8() != 0) {
-                state = 9;
-            }
-            break;
-
-        case 6:
-            if (func_82503EF8() != 0) {
-                state = 9;
             }
             break;
 
@@ -250,12 +241,12 @@ s32 func_825043AC(s32 arg0, s32 arg1) {
         state = func_82503F28(state, arg1);
     } while (state != 9);
     StageLoader_WaitForRetrace();
-    switch (D_82508F72) {
+    switch (gCastle.nextMenu) {
         case 1:
         case 2:
         case 3:
         case 4:
-            result = D_82508F72;
+            result = gCastle.nextMenu;
             break;
         default:
             result = 5;
@@ -273,32 +264,28 @@ extern u8 fragment83_ROM_START;
 extern u8 fragment84_ROM_START;
 
 void func_825044D0(void) {
-    Fragment_LoadAndCall(((u32) ((s32) &D_82C00000 & 0x0FF00000) >> 0x14) - 0x10, &fragment83_ROM_START, &fragment84_ROM_START, 0x300, func_800718B8(6));
+    Fragment_LoadAndCall(((u32) ((s32) &D_82C00000 & 0x0FF00000) >> 0x14) - 0x10, &fragment83_ROM_START, &fragment84_ROM_START, 0x300, (uintptr_t)func_800718B8(6));
 }
 
 void func_82504524(void) {
-    u8 *state;
-    u8 *node;
-    u8 *entry;
-    state = D_82508F68;
-    node = *(u8 **)(state + 0x1C);
-    entry = *(s16 *)(state + 2) * 0x30 + *(u8 **)(node + 0x1C);
-    D_82508680->unk_08 = *(s16 *)state;
-    switch (D_82508680->unk_08) {
+    CastleMenuEntry *entry;
+    entry = &gCastle.config->entries[gCastle.cursor];
+    D_82508680->value0 = gCastle.menuKind;
+    switch (D_82508680->value0) {
         case 1:
-            D_82508680->unk_0A = D_82508F6A;
-            if (*(s16 *)(entry + 0x20) != -1) {
-                D_82508680->unk_0A -= 1;
-                if (D_82508680->unk_0A < 0) {
-                    D_82508680->unk_0A = 0;
+            D_82508680->value1 = gCastle.cursor;
+            if (entry->nextMenu != -1) {
+                D_82508680->value1 -= 1;
+                if (D_82508680->value1 < 0) {
+                    D_82508680->value1 = 0;
                 }
             }
             break;
         case 3:
-            D_82508680->unk_0C = D_82508F6A;
+            D_82508680->value2 = gCastle.cursor;
             break;
         case 2:
-            D_82508680->unk_0E = D_82508F6A;
+            D_82508680->value3 = gCastle.cursor;
             break;
     }
 }
@@ -306,7 +293,7 @@ void func_82504524(void) {
 // Returns D_82508D0E + 1 when it is non-negative, 100 when it is -2 and 0 otherwise.
 s32 func_825045EC(void) {
     s32 result = 0;
-    s16 *value = &D_82508D0E; // FAKE: pointer alias that makes each test reload the global; diff score 460 without it.
+    s16 *value = &gCastleScreen.result_index;
 
     if (*value >= 0) {
         result = *value + 1;
@@ -329,13 +316,15 @@ extern void func_80047610(void);
 extern void Audio_RequestIfChanged(s32);
 extern void func_800355E4(s32);
 
-void func_82504628(s32 arg0, u8 *arg1) {
+// The fragment's entry (Fragment_LoadAndCall from 67F00.c): arg1 is func_8006CAE0's record. PORT: returns
+// func_825045EC's result, which the N64 left in v0 (the caller switches on it).
+s32 func_82504628(s32 arg0, InitCAE0 *arg1) {
     s32 state;
     s32 prev;
     void *config; // PORT: a pointer (was 32-bit)
     s32 back;
 
-    state = *(s16 *)(arg1 + 8);
+    state = arg1->value0;
     D_82508680 = arg1;
     prev = state;
     main_pool_push_state(0x47594D4C); // 'GYML'
@@ -349,7 +338,7 @@ void func_82504628(s32 arg0, u8 *arg1) {
     StageLoader_WaitForRetrace();
     if (func_8006D268(0x301) != 0) {
         func_80064D28();
-        if (*(u16 *)((u8 *)D_80087200 + 6) & 0x2000) {
+        if (D_80087200->buttonsHeld & 0x2000) {
             state = 0;
         }
     }
@@ -359,7 +348,7 @@ void func_82504628(s32 arg0, u8 *arg1) {
             case 0:
                 Audio_RequestIfChanged(62);
                 prev = state;
-                state = func_82504BA0(&D_82508D00, state);
+                state = func_82504BA0(&gCastleScreen, state);
                 break;
             case 4:
                 func_825044D0();
@@ -379,5 +368,5 @@ void func_82504628(s32 arg0, u8 *arg1) {
     func_80047610();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x47594D4C);
-    func_825045EC();
+    return func_825045EC();
 }

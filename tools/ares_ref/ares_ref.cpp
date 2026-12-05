@@ -250,6 +250,7 @@ namespace xcheck {
 constexpr u32 kFragmentTable = 0x800CC630;   // gFragments[240] {vaddr, size}
 constexpr u32 kBattleId = 0x31, kLinkBase = 0x84100000;
 constexpr u32 kGameConfirm = 0x87E07330;     // func_87E07330 (fragment63, the select screen)
+constexpr u32 kPartyRoll = 0x82600D38;       // RecordSelection_PrepareTwoParties (fragment20): Battle Now!'s random teams
 constexpr u32 kSetFragmentMap = 0x80002470;  // Memmap_SetFragmentMap(id, vaddr, size): main code
 constexpr u32 kOsGetCount = 0x800799C0;      // osGetCount: main code
 constexpr u32 kGuRandomSeed = 0x800A1430;    // guRandom's xseed (lui 0x800A / lw 0x1430 in guRandom)
@@ -411,7 +412,8 @@ void unplace();
 
 // ARES_REF_PEEK=<file> with ARES_REF_PEEK_AT="<link addr>[@<sp offset>...],...": each time the CPU reaches one of
 // those addresses (battle-engine link addresses are relocated), one line "K <frame> <addr> ra=<ra> sp=<sp> a0..a3
-// [<off>=<word at sp+off>...]" (when does a function run, what does it get). ARES_REF_PEEK_AT=@<file>: the list from a
+// [<off>=<word at sp+off>...]" (when does a function run, what does it get). Link addresses in other fragments
+// (0x81000000 and up, code and absolute data items) follow where their fragment is mapped. ARES_REF_PEEK_AT=@<file>: the list from a
 // file (one per line); with ARES_REF_PEEK_CHANGED=1 a line is written only when the words differ from the last line's.
 // ARES_REF_PEEK_FRAMES=<first>-<last> limits the lines to those route frames (for calls made many times a frame).
 // Besides sp offsets, an item can be an absolute address (0x8xxxxxxx) or "a<off>": the word at a0 + off.
@@ -421,6 +423,7 @@ FILE* gPeekLog = nullptr;
 struct Peek { u32 link; std::vector<long long> offs; u32 at = 0; }; // at: runtime address of a fragment link address
 const long long kPeekA0 = 1LL << 40;
 std::vector<Peek> gPeeks;
+bool gFragmentMapped = false;
 bool gPeekChanged = false;
 std::vector<u32> gPeekLast;
 u64 gPeekFirst = 0, gPeekLastFrame = ~0ull;
@@ -429,6 +432,11 @@ bool inFragment(u32 link) { return link >= 0x81000000 && link < 0x90000000 && !i
 u32 rtAny(u32 link);
 void setHooks();
 std::map<u32, u32> gFragmentMaps; // fragment id -> where Memmap_SetFragmentMap last mapped it
+// where a fragment link address (0x81000000..) runs now, 0 while its fragment is not mapped
+u32 fragmentAt(u32 link) {
+    auto it = gFragmentMaps.find(((link & 0x0FF00000) >> 20) - 0x10);
+    return it == gFragmentMaps.end() ? 0 : it->second + (link & 0xFFFFF);
+}
 u32 peekAddress(const Peek& pk) { return inBattle(pk.link) ? rt(pk.link) : inFragment(pk.link) ? pk.at : pk.link; }
 u32 peekWord(long long o, u32 sp) {
     if (o >= kPeekA0) return rd32((u32)Nintendo64::cpu.ipu.r[4].u64 + (s32)(o - kPeekA0));
@@ -438,6 +446,12 @@ u32 peekWord(long long o, u32 sp) {
     }
     if (o >= 0x80000000LL) return rd32((u32)o);
     return rd32(sp + (s32)o);
+}
+// a link address in another fragment -> where that fragment is mapped now (rtAny), else the link address itself
+u32 linkAddress(u32 link) {
+    if (inBattle(link)) return rt(link);
+    if (inFragment(link)) { u32 a = rtAny(link); return a ? a : link; }
+    return link;
 }
 
 // every Pokémon of both teams gets the moves of ARES_REF_MOVES1 / 2 (party row: moves at +2, PP at +24)
@@ -466,9 +480,11 @@ bool hook(u32 address) {
         gFragmentMaps[id] = vaddr;
         for (auto& pk : gPeeks)
             if (inFragment(pk.link) && ((pk.link & 0x0FF00000) >> 20) - 0x10 == id) pk.at = vaddr + (pk.link & 0xFFFFF), remap = true;
+        if (gForce && id == ((kGameConfirm & 0x0FF00000) >> 20) - 0x10) remap = true; // the select screen: hook it
         if (remap && id != kBattleId) setHooks();
         if (id == kBattleId) place(vaddr, size);
         else if (gBase && vaddr < gBase + gBaseSize && gBase < vaddr + size) unplace(); // other code over the old place
+        if ((gPeekLog || gForce) && id != kBattleId) { gFragmentMapped = true; } // (hooks re-armed after the map call returns)
         if (id >= 0x50 && id <= 0x5B) syncEvent("load"); // sync:load: a mini-game's fragment was mapped
         if (gRetraces && id >= 0x50 && id <= 0x5B) {
             fprintf(gRetraces, "\nG %u\n", id), fflush(gRetraces);
@@ -480,7 +496,12 @@ bool hook(u32 address) {
         }
         return false;
     }
-    if (address == kGameConfirm) { // the Mini-Game Park's select screen confirmed a game (func_87E07330)
+    if (gForce && address == linkAddress(kPartyRoll)) { // Battle Now!'s random teams are drawn (as Port_XcheckPartyRoll)
+        restartEffects();
+        if (gOut) fprintf(gOut, "P frame=%llu\n", (unsigned long long)gFrame), fflush(gOut);
+        return false;
+    }
+    if (address == fragmentAt(kGameConfirm)) { // the Mini-Game Park's select screen confirmed a game (func_87E07330)
         if (gForce) {
             restartEffects();
             if (gOut) fprintf(gOut, "C frame=%llu\n", (unsigned long long)gFrame), fflush(gOut);
@@ -589,7 +610,8 @@ void setHooks() {
         for (u32 a : { rt(kInitState), rt(kCopyActiveRow), rt(kSetCallbacks), rt(kChooseAction) }) cpu.hostHooks.addresses.push_back(a);
         if (gHit) cpu.hostHooks.addresses.push_back(rt(kAccuracyRolled));
     }
-    if (gForce) cpu.hostHooks.addresses.push_back(kGameConfirm);
+    if (gForce && fragmentAt(kGameConfirm)) cpu.hostHooks.addresses.push_back(fragmentAt(kGameConfirm));
+    if (gForce) cpu.hostHooks.addresses.push_back(linkAddress(kPartyRoll)); // (fragment20 wherever it is mapped)
     if (gRetraces) cpu.hostHooks.addresses.push_back(kRetraces);
     if (gForce) cpu.hostHooks.addresses.push_back(kOsGetCount); // main code: also the COM's pre-battle reseeds
     if (gForce) cpu.hostHooks.addresses.push_back(kLcgSeed);    // main code: the mini-games' osGetTime() seeds
@@ -763,6 +785,19 @@ static int realMain(int argc, char** argv) {
         cart->append("save.ram", bytes);
         fprintf(stderr, "[ref] sram <- %s\n", sr);
     }
+    // ARES_REF_FLASH=<file>: the cartridge's 128 KiB flash (Stadium 2's save, N64 byte order; tools/save_editor.py
+    // --order n64 writes one). Without it the cartridge has no flash chip, as before.
+    if (const char* fl = getenv("ARES_REF_FLASH")) {
+        std::ifstream fin(fl, std::ios::binary);
+        std::vector<uint8_t> bytes((std::istreambuf_iterator<char>(fin)), std::istreambuf_iterator<char>());
+        if (bytes.size() != 128 * 1024) {
+            fprintf(stderr, "[ref] flash image %s must be 131072 bytes (got %zu)\n", fl, bytes.size());
+            return 2;
+        }
+        cart->append("save.flash", bytes);
+        cart->setAttribute("flash/model", string{ "Unknown" }); // the database's entry for Stadium 2 (NP3)
+        fprintf(stderr, "[ref] flash <- %s\n", fl);
+    }
     gPlatform.cartridgePak = cart;
 
     Nintendo64::option("Enable GPU acceleration", "true");
@@ -839,6 +874,7 @@ static int realMain(int argc, char** argv) {
     uint64_t lastFrame = 0;
     for (uint64_t tick = 1;; tick++) {
         xcheck::gFrame = tick;
+        if (xcheck::gFragmentMapped) { xcheck::gFragmentMapped = false; xcheck::setHooks(); } // (peeks in fragments)
         // the script's frames are route frames: VI frames, except that they wait at each sync point for its event
         const uint64_t frame = xcheck::routeFrame(tick);
         if (endFrame && frame > endFrame) break;

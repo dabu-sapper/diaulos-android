@@ -272,4 +272,30 @@ void func_8160A994(PartyPanel *arg0); // PORT: the port's declaration (merge)
 s32 func_8160B828(PartyPanel *arg0); // PORT: the port's declaration (merge)
 f32 func_8160BCB0(f32 arg0, f32 arg1);
 
+
+/* Decomp additions (sync): types and declarations the port header did not have yet. */
+typedef struct unk_func_81600884_node {
+    /* 0x00 */ s16 rect[4];
+    /* 0x08 */ s32 id;
+    /* 0x0C */ u8 unk_0C[20];
+} unk_func_81600884_node; // size = 0x20
+typedef struct unk_func_81600A34_List {
+    u8 *head;
+    u8 *tail;
+} unk_func_81600A34_List;
+typedef struct unk_func_81600E28_List {
+    /* 0x00 */ u8 *head;
+    /* 0x04 */ u8 *tail;
+    /* 0x08 */ u8 *unk_08;
+} unk_func_81600E28_List; // size = 0xC
+typedef struct unk_func_81600E28 {
+    /* 0x00 */ s32 node_count;
+    /* 0x04 */ s32 list_index;
+    /* 0x08 */ u8 *nodes;
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ unk_func_81600E28_List lists[2];
+    /* 0x28 */ unk_func_81600E28_List *list;
+    /* 0x2C */ u8 unk_2C[4];
+} unk_func_81600E28; // size = 0x30
+
 #endif // _FRAGMENT11_H_

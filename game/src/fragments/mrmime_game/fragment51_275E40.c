@@ -68,8 +68,8 @@ void func_86300120(void) {
     i = 0;
     if (D_863072B4 > 0) {
         do {
-            p1 = D_863071F0 + entry->unk08 * 8;
-            p2 = D_863071F0 + entry->unk09 * 8;
+            p1 = (u8 *)D_863071F0[entry->unk08];
+            p2 = (u8 *)D_863071F0[entry->unk09];
             func_87D00648(entry, p1, p2);
             func_87D0059C(entry, (u8 *)entry + 4);
             i += 1;
@@ -145,8 +145,7 @@ void func_863003DC(MinigameModelSlot *arg0)
   entry_indices = arg0->data;
   for (i = 0; i < 3; i++)
   {
-    // D_863071F0 is declared u8[] by this file, so index its 8-byte entries through a cast.
-    dst = ((f32 (*)[2]) D_863071F0)[entry_indices[i]];
+    dst = D_863071F0[entry_indices[i]];
     src = D_86307190[entry_indices[i]];
     dst[0] = src[0] + offset_x;
     dst[1] = src[1] + offset_y;
@@ -193,7 +192,7 @@ s32 func_863005B8(void) {
     MinigameModelSlot *obj;
     f32 step;
     f32 angle;
-    step = 1.5707964f;
+    step = HALF_PI_F;
     angle = 0.1f;
     for (i = 0; i < 4; i++) {
         obj = func_87F025B8(&MM_HOST->pool1488, func_863004E8);

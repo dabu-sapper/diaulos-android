@@ -1,6 +1,7 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment21.h"
+#include <string.h>
 #include "44E70.h"
 #include "47580.h"
 #include "4F800.h"
@@ -24,22 +25,20 @@ void func_80064D28(void);
 
 
 
-// State halfwords and flags, with the separate saved argument pair.
-// The fragment loader clears both runtime records.
-//@src/2CA0.c
-static F21State8FF0 sState8FF0;
-static F21Pair9004 sPair9004 = { 0 };
-static s32 sWord9008 = 0; // D_82509008, the saved default word (Fragment21_SetRecordDefaults arg0)
+// PORT: the window records (D_82508FF0..D_8250967B), C-owned. The N64 code also kept the header's first halfwords,
+// the text pair at D_82509004 and the word at D_82509008 in file statics; they are the context's fields here.
+Fragment21Context D_82508FF0;
+Fragment21SelectionState *D_825087F0;
 
 // PORT: func_8004D690 is declared in port_types.h
 
 void func_82504810(void) {
-    *D_825087F0 = func_8004D690(0xD);
+    D_825087F0->image = func_8004D690(0xD);
 }
 
 // PORT: func_8004C874 is declared in port_types.h
 void func_8250483C(void) {
-    s32 *temp_s4;
+    Fragment21SelectionState *temp_s4;
     s32 var_s0;
 
     temp_s4 = D_825087F0;
@@ -48,7 +47,7 @@ void func_8250483C(void) {
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     var_s0 = 0;
     do {
-        if (var_s0 != *(s16 *)((u8 *)temp_s4 + 0xC)) {
+        if (var_s0 != temp_s4->cursor_index) {
             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
         } else {
             func_8004972C(0xFF, 0xFF, 0, 0xFF);
@@ -62,12 +61,12 @@ void func_8250483C(void) {
 extern void func_800468A0(u8 *);
 // PORT: func_800503A4 is declared in 4F800.h
 void func_8250498C(void) {
-    s32 *sp1C;
+    Fragment21SelectionState *sp1C;
 
     sp1C = D_825087F0;
     BgStage_DrawFrame();
-    func_800468A0((*(s32 *)((u8 *)(sp1C) + (0))));
-    func_800503A4((*(s32 *)((u8 *)(sp1C) + (4))));
+    func_800468A0(sp1C->image);
+    func_800503A4(sp1C->uiTree);
     func_8250483C();
     func_80008648();
 }
@@ -80,7 +79,7 @@ s32 Fragment21_UpdateSelectionInput(void) {
     u32 pressed;
     s32 finished = 0;
 
-    context = (Fragment21SelectionState *)D_825087F0;
+    context = D_825087F0;
     column = context->cursor_index / 11;
     row = context->cursor_index % 11;
 
@@ -151,7 +150,7 @@ s32 func_82504B04(s32 arg0) {
 }
 
 s32 func_82504B04(s32);
-s32 func_82504BA0(s32 *arg0, s32 arg1) {
+s32 func_82504BA0(Fragment21SelectionState *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_s1;
 
@@ -176,73 +175,76 @@ s32 func_82504BA0(s32 *arg0, s32 arg1) {
     return 5;
 }
 
-void func_82504C50(void *arg0, s32 arg1) {
-    if ((arg0 != NULL) && (*(s16 *)((u8 *)arg0 + 8) == 0)) {
-        *(s16 *)((u8 *)arg0 + 8) = 1;
-        *(s16 *)((u8 *)arg0 + 0xC) = 0;
+void func_82504C50(Fragment21PoolNode *arg0, s32 arg1) {
+    if ((arg0 != NULL) && (arg0->phase == 0)) {
+        arg0->phase = 1;
+        arg0->timer = 0;
         if (arg1 == 1) {
-            *(s16 *)((u8 *)arg0 + 0x10) = 0;
-            *(s16 *)((u8 *)arg0 + 0x12) = 0x1E0;
+            arg0->offset_x = 0;
+            arg0->offset_y = 0x1E0;
         } else {
-            if (D_82508FF6 & 2) {
-                *(s16 *)((u8 *)arg0 + 0x10) = -0x280;
+            if (D_82508FF0.header.flags & 2) {
+                arg0->offset_x = -0x280;
             } else {
-                *(s16 *)((u8 *)arg0 + 0x10) = 0x280;
+                arg0->offset_x = 0x280;
             }
-            *(s16 *)((u8 *)arg0 + 0x12) = 0;
+            arg0->offset_y = 0;
         }
-        *(struct Fragment21PackedWord *)((u8 *)arg0 + 0x14) = *(struct Fragment21PackedWord *)((u8 *)arg0 + 0x10);
+        arg0->transition_offset_x = arg0->offset_x;
+        arg0->transition_offset_y = arg0->offset_y;
     }
 }
 
-void func_82504CC8(void *arg0, s32 arg1) {
-    if ((arg0 != NULL) && (*(s16 *)((u8 *)arg0 + 8) == 2)) {
-        *(s16 *)((u8 *)arg0 + 8) = 3;
-        *(s16 *)((u8 *)arg0 + 0x4E) = arg1;
-        *(s16 *)((u8 *)arg0 + 0x4C) = *(s16 *)((u8 *)arg0 + 0x24);
-        *(s16 *)((u8 *)arg0 + 0xC) = 0;
-        if (*(s16 *)((u8 *)arg0 + 0x4C) < *(s16 *)((u8 *)arg0 + 0x4E)) {
+void func_82504CC8(Fragment21PoolNode *arg0, s32 arg1) {
+    if ((arg0 != NULL) && (arg0->phase == 2)) {
+        arg0->phase = 3;
+        arg0->target_width = arg1;
+        arg0->start_width = arg0->width;
+        arg0->timer = 0;
+        if (arg0->start_width < arg0->target_width) {
             func_800226C0(4);
             return;
         }
-        if (*(s16 *)((u8 *)arg0 + 0x4E) < *(s16 *)((u8 *)arg0 + 0x4C)) {
+        if (arg0->target_width < arg0->start_width) {
             func_800226C0(6);
         }
     }
 }
 
-void func_82504D40(void *arg0, void *arg1) {
-    if ((arg0 != NULL) && ((*(s16 *)((u8 *)arg0 + 8) == 0) || (*(s16 *)((u8 *)arg0 + 8) == 2))) {
-        *(s16 *)((u8 *)arg0 + 8) = 4;
-        *(s16 *)((u8 *)arg0 + 0xC) = 0;
-        *(struct Fragment21PackedWord *)((u8 *)arg0 + 0x1C) = *(struct Fragment21PackedWord *)((u8 *)arg0 + 0x18);
-        *(struct Fragment21PackedWord *)((u8 *)arg0 + 0x20) = *(struct Fragment21PackedWord *)arg1;
+void func_82504D40(Fragment21PoolNode *arg0, Vec2s *arg1) {
+    if ((arg0 != NULL) && ((arg0->phase == 0) || (arg0->phase == 2))) {
+        arg0->phase = 4;
+        arg0->timer = 0;
+        arg0->start_x = arg0->x;
+        arg0->start_y = arg0->y;
+        arg0->target_x = arg1->x;
+        arg0->target_y = arg1->y;
     }
 }
-void func_82504D94(void *arg0, s32 arg1) {
-    if ((arg0 != NULL) && ((*(s16 *)((u8 *)(arg0) + (8))) == 2)) {
-        (*(s16 *)((u8 *)(arg0) + (8))) = 5;
-        (*(s16 *)((u8 *)(arg0) + (0xC))) = 0;
+void func_82504D94(Fragment21PoolNode *arg0, s32 arg1) {
+    if ((arg0 != NULL) && (arg0->phase == 2)) {
+        arg0->phase = 5;
+        arg0->timer = 0;
         switch (arg1) {                             /* irregular */
         case 1:
-            (*(s16 *)((u8 *)(arg0) + (0x14))) = 0;
-            (*(s16 *)((u8 *)(arg0) + (0x16))) = 0x1E0;
+            arg0->transition_offset_x = 0;
+            arg0->transition_offset_y = 0x1E0;
             return;
         case 2:
-            if (D_82508FF6 & 2) {
-                (*(s16 *)((u8 *)(arg0) + (0x14))) = -0x280;
+            if (D_82508FF0.header.flags & 2) {
+                arg0->transition_offset_x = -0x280;
             } else {
-                (*(s16 *)((u8 *)(arg0) + (0x14))) = 0x280;
+                arg0->transition_offset_x = 0x280;
             }
-            (*(s16 *)((u8 *)(arg0) + (0x16))) = 0;
+            arg0->transition_offset_y = 0;
             return;
         default:
-            if (D_82508FF6 & 2) {
-                (*(s16 *)((u8 *)(arg0) + (0x14))) = 0x280;
+            if (D_82508FF0.header.flags & 2) {
+                arg0->transition_offset_x = 0x280;
             } else {
-                (*(s16 *)((u8 *)(arg0) + (0x14))) = -0x280;
+                arg0->transition_offset_x = -0x280;
             }
-            (*(s16 *)((u8 *)(arg0) + (0x16))) = 0;
+            arg0->transition_offset_y = 0;
             break;
         }
     }
@@ -251,172 +253,134 @@ void func_82504D94(void *arg0, s32 arg1) {
 extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
 
+#define F21_ROUND(v) ((v) + ((v) > 0.0f ? 0.5f : -0.5f))
 
-void func_82504E38(void *arg0, void *arg1) {
+// Slide in: offset goes from the start offset to 0.
+void func_82504E38(void *arg0, Fragment21PoolNode *arg1) {
     f32 ratio;
     s32 max = D_82508800;
     f32 cos_ratio;
 
-    *(s16 *)((u8 *)arg1 + 0xC) += 1;
-    if (1) { } if (1) { } // FAKE: two empty statements; they retime uopt's colour walk so max takes $v1 and the reloaded timer takes $v0. One or none leaves the two registers swapped (score 50)
-    if (*(s16 *)((u8 *)arg1 + 0xC) < max) {
-        ratio = (f32)*(s16 *)((u8 *)arg1 + 0xC) / (f32)max;
+    arg1->timer += 1;
+    if (arg1->timer < max) {
+        ratio = (f32)arg1->timer / (f32)max;
         cos_ratio = D_8160BD18(ratio);
-        *(s16 *)((u8 *)arg1 + 0x10) = (s16)(s32)(((f32)*(s16 *)((u8 *)arg1 + 0x14) - (f32)*(s16 *)((u8 *)arg1 + 0x14) * cos_ratio) + (D_8160BD18(ratio) * (f32)*(s16 *)((u8 *)arg1 + 0x14) < (f32)*(s16 *)((u8 *)arg1 + 0x14) ? 0.5f : -0.5f));
+        arg1->offset_x = (s16)(s32)(((f32)arg1->transition_offset_x - (f32)arg1->transition_offset_x * cos_ratio) + (D_8160BD18(ratio) * (f32)arg1->transition_offset_x < (f32)arg1->transition_offset_x ? 0.5f : -0.5f));
         cos_ratio = D_8160BD1C(ratio);
-        *(s16 *)((u8 *)arg1 + 0x12) = (s16)(s32)(((f32)*(s16 *)((u8 *)arg1 + 0x16) - (f32)*(s16 *)((u8 *)arg1 + 0x16) * cos_ratio) + (D_8160BD1C(ratio) * (f32)*(s16 *)((u8 *)arg1 + 0x16) < (f32)*(s16 *)((u8 *)arg1 + 0x16) ? 0.5f : -0.5f));
+        arg1->offset_y = (s16)(s32)(((f32)arg1->transition_offset_y - (f32)arg1->transition_offset_y * cos_ratio) + (D_8160BD1C(ratio) * (f32)arg1->transition_offset_y < (f32)arg1->transition_offset_y ? 0.5f : -0.5f));
         return;
     }
-    *(s16 *)((u8 *)arg1 + 8) = 2;
-    *(s16 *)((u8 *)arg1 + 0xC) = 0;
-    *(s16 *)((u8 *)arg1 + 0x10) = 0;
-    *(s16 *)((u8 *)arg1 + 0x12) = 0;
+    arg1->phase = 2;
+    arg1->timer = 0;
+    arg1->offset_x = 0;
+    arg1->offset_y = 0;
 }
 
-/* mkdraft:func_82504FB4 begin */
-extern f32 (*D_8160BD18)(f32);
-
-
-void func_82504FB4(void *arg0, void *arg1) {
+// Width change: start_width to target_width.
+void func_82504FB4(void *arg0, Fragment21PoolNode *arg1) {
     f32 ratio;
     s32 max = D_82508804;
-    f32 cos_ratio;
+    f32 v;
 
-    *(s16 *)((u8 *)arg1 + 0xC) += 1;
-    if (1) { } if (1) { } // karodo: two empty statements; they retime uopt's colour walk so max takes $v1 and the reloaded timer takes $v0. One or none leaves the two registers swapped (score 40)
-    if (*(s16 *)((u8 *)arg1 + 0xC) < max) {
-        ratio = (f32)*(s16 *)((u8 *)arg1 + 0xC) / (f32)max;
-        cos_ratio = D_8160BD18(ratio);
-        *(s16 *)((u8 *)arg1 + 0x24) = (s16)(s32)(((f32)*(s16 *)((u8 *)arg1 + 0x4C) + (f32)(*(s16 *)((u8 *)arg1 + 0x4E) - *(s16 *)((u8 *)arg1 + 0x4C)) * cos_ratio) + (0.0f < (f32)*(s16 *)((u8 *)arg1 + 0x4C) + (f32)(*(s16 *)((u8 *)arg1 + 0x4E) - *(s16 *)((u8 *)arg1 + 0x4C)) * D_8160BD18(ratio) ? 0.5f : -0.5f));
+    arg1->timer += 1;
+    if (arg1->timer < max) {
+        ratio = (f32)arg1->timer / (f32)max;
+        v = (f32)arg1->start_width + (f32)(arg1->target_width - arg1->start_width) * D_8160BD18(ratio);
+        arg1->width = (s16)(s32)F21_ROUND(v);
         return;
     }
-    *(s16 *)((u8 *)arg1 + 8) = 2;
-    *(s16 *)((u8 *)arg1 + 0xC) = 0;
-    *(s16 *)((u8 *)arg1 + 0x24) = *(s16 *)((u8 *)arg1 + 0x4E);
-    if (*(s16 *)((u8 *)arg1 + 0x4C) < *(s16 *)((u8 *)arg1 + 0x4E)) {
+    arg1->phase = 2;
+    arg1->timer = 0;
+    arg1->width = arg1->target_width;
+    if (arg1->start_width < arg1->target_width) {
         func_800226C0(0x110);
         return;
     }
-    if (*(s16 *)((u8 *)arg1 + 0x4E) < *(s16 *)((u8 *)arg1 + 0x4C)) {
+    if (arg1->target_width < arg1->start_width) {
         func_800226C0(0x113);
     }
 }
-/* mkdraft:func_82504FB4 end */
 
-extern f32 (*D_8160BD18)(f32);
-extern f32 (*D_8160BD1C)(f32);
-
-
-void func_825050EC(void *arg0, void *arg1) {
+// Move: start position to target position.
+void func_825050EC(void *arg0, Fragment21PoolNode *arg1) {
     f32 ratio;
     s32 max = D_82508808;
-    f32 cos_ratio;
+    f32 v;
 
-    *(s16 *)((u8 *)arg1 + 0xC) += 1;
-    if (1) { } if (1) { } // FAKE: two empty statements; they retime uopt's colour walk so max takes $v1 and the reloaded timer takes $v0. One or none leaves the two registers swapped (score 1040)
-    if (*(s16 *)((u8 *)arg1 + 0xC) < max) {
-        ratio = (f32)*(s16 *)((u8 *)arg1 + 0xC) / (f32)max;
-        cos_ratio = D_8160BD18(ratio);
-        *(s16 *)((u8 *)arg1 + 0x18) = (s16)(s32)(((f32)*(s16 *)((u8 *)arg1 + 0x1C) + (f32)(*(s16 *)((u8 *)arg1 + 0x20) - *(s16 *)((u8 *)arg1 + 0x1C)) * cos_ratio) + (0.0f < (f32)*(s16 *)((u8 *)arg1 + 0x1C) + (f32)(*(s16 *)((u8 *)arg1 + 0x20) - *(s16 *)((u8 *)arg1 + 0x1C)) * D_8160BD18(ratio) ? 0.5f : -0.5f));
-        cos_ratio = D_8160BD1C(ratio);
-        *(s16 *)((u8 *)arg1 + 0x1A) = (s16)(s32)(((f32)*(s16 *)((u8 *)arg1 + 0x1E) + (f32)(*(s16 *)((u8 *)arg1 + 0x22) - *(s16 *)((u8 *)arg1 + 0x1E)) * cos_ratio) + (0.0f < (f32)*(s16 *)((u8 *)arg1 + 0x1E) + (f32)(*(s16 *)((u8 *)arg1 + 0x22) - *(s16 *)((u8 *)arg1 + 0x1E)) * D_8160BD1C(ratio) ? 0.5f : -0.5f));
+    arg1->timer += 1;
+    if (arg1->timer < max) {
+        ratio = (f32)arg1->timer / (f32)max;
+        v = (f32)arg1->start_x + (f32)(arg1->target_x - arg1->start_x) * D_8160BD18(ratio);
+        arg1->x = (s16)(s32)F21_ROUND(v);
+        v = (f32)arg1->start_y + (f32)(arg1->target_y - arg1->start_y) * D_8160BD1C(ratio);
+        arg1->y = (s16)(s32)F21_ROUND(v);
         return;
     }
-    *(s16 *)((u8 *)arg1 + 8) = 2;
-    *(s16 *)((u8 *)arg1 + 0xC) = 0;
-    // pos = target; the copy must stay 4 bytes wide and unaligned (lwl/lwr/swl/swr, with the lwl in the beqzl delay slot). A *(u32 *) copy emits lw/sw and scores 805.
-    *(Vec2s *)((u8 *)arg1 + 0x18) = *(Vec2s *)((u8 *)arg1 + 0x20);
+    arg1->phase = 2;
+    arg1->timer = 0;
+    arg1->x = arg1->target_x;
+    arg1->y = arg1->target_y;
 }
 
-/* mkdraft:func_825052A0 begin */
-extern f32 (*D_8160BD18)(f32);
-extern f32 (*D_8160BD1C)(f32);
-
-
-void func_825052A0(void *arg0, void *arg1) {
+// Slide out: offset goes from 0 to the transition offset.
+void func_825052A0(void *arg0, Fragment21PoolNode *arg1) {
     f32 temp_fs0;
     s16 temp_v0;
-    f32 sp2C;
+    f32 v;
     s32 limit;
 
     limit = D_8250880C;
-    *(s16 *)((u8 *)arg1 + 0xC) = *(s16 *)((u8 *)arg1 + 0xC) + 1;
-    temp_v0 = *(s16 *)((u8 *)arg1 + 0xC);
+    arg1->timer = arg1->timer + 1;
+    temp_v0 = arg1->timer;
     if (temp_v0 < limit) {
         temp_fs0 = (f32)temp_v0 / (f32)limit;
-        sp2C = D_8160BD18(temp_fs0);
-        *(s16 *)((u8 *)arg1 + 0x10) = (s16)(s32)((f32)*(s16 *)((u8 *)arg1 + 0x14) * sp2C + (((f32)*(s16 *)((u8 *)arg1 + 0x14) * D_8160BD18(temp_fs0)) > 0.0f ? 0.5f : -0.5f));
-        sp2C = D_8160BD1C(temp_fs0);
-        *(s16 *)((u8 *)arg1 + 0x12) = (s16)(s32)((f32)*(s16 *)((u8 *)arg1 + 0x16) * sp2C + (((f32)*(s16 *)((u8 *)arg1 + 0x16) * D_8160BD1C(temp_fs0)) > 0.0f ? 0.5f : -0.5f));
+        v = (f32)arg1->transition_offset_x * D_8160BD18(temp_fs0);
+        arg1->offset_x = (s16)(s32)F21_ROUND(v);
+        v = (f32)arg1->transition_offset_y * D_8160BD1C(temp_fs0);
+        arg1->offset_y = (s16)(s32)F21_ROUND(v);
     } else {
-        *(s16 *)((u8 *)arg1 + 8) = 0;
-        // temp_v0 * 0 folds to $zero, so this stores zero as retail does. The extra use of
-        // temp_v0 also keeps the counter in $v0 and the limit in $v1; plain 0 swaps them.
-        *(s16 *)((u8 *)arg1 + 0xC) = temp_v0 * 0;
-        *(Fragment21UnalignedWord *)((u8 *)arg1 + 0x10) = *(Fragment21UnalignedWord *)((u8 *)arg1 + 0x14);
+        arg1->phase = 0;
+        arg1->timer = 0;
+        arg1->offset_x = arg1->transition_offset_x;
+        arg1->offset_y = arg1->transition_offset_y;
     }
 }
-/* mkdraft:func_825052A0 end */
 
-/* mkdraft:func_82505420 begin */
-extern f32 (*D_8160BD18)(f32);
-extern f32 (*D_8160BD1C)(f32);
-
-
-void func_82505420(void *arg0)
+// Colour, text and image change: color goes from start_color to target_color, then the pending values apply.
+void func_82505420(Fragment21PoolNode *node)
 {
-  u8 *node = (u8 *) arg0;
   f32 ratio;
-  f32 first;
-  f32 second;
-  f32 deltaf;
-  int new_var2;
-  u8 base;
-  float new_var;
+  f32 v;
   s32 limit;
-  s16 frame;
-  frame = *((s16 *) (node + 0xE));
+  s32 c;
   limit = D_82508810;
-  (*((s16 *) (node + 0xE)))++;
-  if ((*((s16 *) (node + 0xE))) < limit)
+  node->frame++;
+  if (node->frame < limit)
   {
-    ratio = (*((s16 *) (node + 0xE))) / ((f32) limit);
-    if ((*((u32 *) (node + 0x54))) != (*((u32 *) (node + 0x48))))
+    ratio = node->frame / ((f32) limit);
+    if (memcmp(node->target_color, node->color, 4) != 0)
     {
-      first = D_8160BD18(ratio);
-      second = D_8160BD18(ratio);
-      base = *((u8 *) (node + 0x50));
-      deltaf = (f32) (((s32) (*((u8 *) (node + 0x54)))) - base);
-      *((u8 *) (node + 0x48)) = (s32) ((((f32) base) + (deltaf * first)) + ((((second * deltaf) + ((f32) base)) > 0.0f) ? (0.5f) : (-0.5f)));
-      first = D_8160BD18(ratio);
-      second = D_8160BD18(ratio);
-      base = *((u8 *) (node + 0x51));
-      deltaf = (f32) (((s32) (*((u8 *) (node + 0x55)))) - base);
-      new_var = (((f32) base) + (deltaf * first)) + ((((second * deltaf) + ((f32) base)) > 0.0f) ? (0.5f) : (-0.5f));
-      *((u8 *) (node + 0x49)) = (s32) new_var;
-      first = D_8160BD18(ratio);
-      second = D_8160BD18(ratio);
-      base = (new_var2 = *((u8 *) (node + 0x52)));
-      deltaf = (f32) (((s32) (*((u8 *) (node + 0x56)))) - base);
-      *((u8 *) (node + 0x4A)) = (s32) ((((f32) base) + (deltaf * first)) + ((((second * deltaf) + ((f32) base)) > 0.0f) ? (0.5f) : (-0.5f)));
-      *((u8 *) (node + 0x4B)) = 0xFF;
+      for (c = 0; c < 3; c++)
+      {
+        v = (f32) node->start_color[c] + (f32) (node->target_color[c] - node->start_color[c]) * D_8160BD18(ratio);
+        node->color[c] = (s32) F21_ROUND(v);
+      }
+      node->color[3] = 0xFF;
     }
-    first = D_8160BD1C(ratio);
-    second = D_8160BD1C(ratio);
-    *((s16 *) (node + 0x28)) = (s16) ((s32) ((((second * 255.0f) < 255.0f) ? (0.5f) : (-0.5f)) + (255.0f - (255.0f * first))));
+    v = 255.0f - 255.0f * D_8160BD1C(ratio);
+    node->opacity = (s16) ((s32) F21_ROUND(v));
   }
   else
   {
-    *(Fragment21Rgba *) (node + 0x48) = *(Fragment21Rgba *) (node + 0x54);
-    *((s16 *) (node + 0x2A)) = *((s16 *) (node + 0x58));
-    *((s16 *) (node + 0x2C)) = *((s16 *) (node + 0x5A));
-    *((s16 *) (node + 0x2E)) = *((s16 *) (node + 0x5C));
-    *((s32 *) (node + 0x34)) = *((s32 *) (node + 0x60));
-    *((s16 *) (node + 0x28)) = 0xFF;
-    *((s16 *) (node + 0xE)) = -1;
+    memcpy(node->color, node->target_color, 4);
+    node->unk_2A = node->unk_58;
+    node->unk_2C = node->unk_5A;
+    node->unk_2E = node->unk_5C;
+    node->image = node->next_image;
+    node->opacity = 0xFF;
+    node->frame = -1;
   }
 }
-/* mkdraft:func_82505420 end */
 
 // Texture-header prefix; func_8004D1FC consumes the following format metadata.
 //@src/4CC20.c
@@ -449,62 +413,34 @@ void Fragment21_DrawTexturedBorder(s32 x, s32 y, s32 width, s32 height) {
 #endif
 
 
-void func_82505A64(void *arg0, s32 arg1, s32 arg2)
+void func_82505A64(Fragment21PoolNode *arg0, s32 arg1, s32 arg2)
 {
   s16 y;
   s16 x;
-  s32 pad[3];
   f32 scale_x;
   f32 scale_y;
   Fragment21TextureHeader *texture;
   texture = (Fragment21TextureHeader *) func_8004C990(0x85, 0);
   scale_x = ((f32) arg1) / ((f32) ((u32) texture->width));
-  if (arg2) // FAKE: empty branch; without it the score is 2312
-  {
-  }
   scale_y = ((f32) arg2) / ((f32) ((u32) texture->height));
-  x = (*((s16 *) (((u8 *) arg0) + 0x18))) + (*((s16 *) (((u8 *) arg0) + 0x10)));
-  y = (*((s16 *) (((u8 *) arg0) + 0x1A))) + (*((s16 *) (((u8 *) arg0) + 0x12)));
-  if (scale_y) // FAKE: empty branch; without it the score is 300
-  {
-  }
+  x = arg0->x + arg0->offset_x;
+  y = arg0->y + arg0->offset_y;
   if ((scale_x > 0.0f) && (scale_y > 0.0f))
   {
     s32 xs = x + 8;
     s32 ys = y + 8;
     gSPDisplayList(D_800D0510++, D_80094E38);
-    if (arg1) // FAKE: empty branch; without it the score is 870
-    {
-    }
     gDPSetRenderMode(D_800D0510++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
-    ;
-    // env colour straight from arg0 bytes 0x48..0x4B. Not written as
-    // gDPSetEnvColor(pkt, r, g, b, a): the retail code evaluates the
-    // OR chain in g,b,a,r order, so the macro spelling stops matching.
-    {
-      Gfx *_g = (Gfx *) (D_800D0510++);
-      _g->words.w0 = (unsigned int) ((((unsigned int) 0xfb) & ((0x01 << 8) - 1)) << 24);
-      _g->words.w1 = (unsigned int) (((unsigned int) (((((unsigned int) (((((unsigned int) ((u8 *) arg0)[0x49])) & ((0x01 << 8) - 1))))) << 16))) | ((unsigned int) (((((unsigned int) (((((unsigned int) ((u8 *) arg0)[0x4A])) & ((0x01 << 8) - 1))))) << 8))) | ((unsigned int) (((((unsigned int) (((((unsigned int) ((u8 *) arg0)[0x4B])) & ((0x01 << 8) - 1))))) << 0))) | ((unsigned int) (((((unsigned int) (((((unsigned int) ((u8 *) arg0)[0x48])) & ((0x01 << 8) - 1))))) << 24))));
-    }
-    ;
+    gDPSetEnvColor(D_800D0510++, arg0->color[0], arg0->color[1], arg0->color[2], arg0->color[3]);
     func_8004D1FC((u8 *) texture);
     gSPScisTextureRectangle(D_800D0510++, xs << 2, ys << 2, (xs + arg1 - 1) << 2, (ys + arg2 - 1) << 2, 0, 0, 0, (s32) ROUND_MAX(1024.0f / scale_x), (s32) ROUND_MAX(1024.0f / scale_y));
-    ;
     gDPPipeSync(D_800D0510++);
-    {
-      gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, 0xFF);
-    }
-    ;
-    Fragment21_DrawTexturedBorder(x, y, *((s16 *) (((u8 *) arg0) + 0x24)), *((s16 *) (((u8 *) arg0) + (0x26))));
+    gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, 0xFF);
+    Fragment21_DrawTexturedBorder(x, y, arg0->width, arg0->height);
   }
 }
 /* mkdraft:func_82505A64 end */
 
-extern Fragment21Context D_82508FF0;
-
-// The two text offsets (x, y) that Fragment21_SetRecordDefaults stores at
-// D_8250900C/D_82509010; D_82509014's x/y pair follows.
-extern F21TextOffsets D_8250900C;
 
 // PORT: func_8004D19C is declared in port_types.h
 // PORT: func_8004C54C is declared in port_types.h
@@ -521,7 +457,7 @@ void func_8250610C(Fragment21PoolNode *arg0) {
     s32 rem;
     u8 buf[0x80];
 
-    p = &D_8250900C;
+    p = &D_82508FF0.textOffsets;
     x = arg0->offset_x + arg0->x;
     y = arg0->offset_y + arg0->y;
     alpha = arg0->opacity;
@@ -533,13 +469,13 @@ void func_8250610C(Fragment21PoolNode *arg0) {
         gDPSetRenderMode(D_800D0510++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
     }
     gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, alpha);
-    func_8004D19C(x + D_82509014, y + D_82509016, arg0->image, 0, 0);
+    func_8004D19C(x + D_82508FF0.imageOffset.x, y + D_82508FF0.imageOffset.y, arg0->image, 0, 0);
     rem = 0xFF - alpha;
     if (rem > 0) {
         gDPPipeSync(D_800D0510++);
         gDPSetRenderMode(D_800D0510++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
         gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, rem);
-        func_8004D19C(x + D_82509014, y + D_82509016, arg0->next_image, 0, 0);
+        func_8004D19C(x + D_82508FF0.imageOffset.x, y + D_82508FF0.imageOffset.y, arg0->next_image, 0, 0);
     }
     if (arg0->unk_30 != -1) {
         func_8004C54C(0x23, func_8004C874(0x31, arg0->unk_30));
@@ -584,7 +520,7 @@ void func_825064A4(Fragment21PoolNode *arg0) {
     u8 buf[0x80];
     s32 pad2[1]; // FAKE
 
-    p = &D_8250900C;
+    p = &D_82508FF0.textOffsets;
     x = arg0->offset_x + arg0->x;
     y = arg0->offset_y + arg0->y;
     alpha = arg0->opacity;
@@ -604,7 +540,7 @@ void func_825064A4(Fragment21PoolNode *arg0) {
         gDPPipeSync(D_800D0510++);
         gDPSetRenderMode(D_800D0510++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
         gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, rem);
-        func_8004D19C(x + D_82509014, y + D_82509016, arg0->next_image, 0, 0);
+        func_8004D19C(x + D_82508FF0.imageOffset.x, y + D_82508FF0.imageOffset.y, arg0->next_image, 0, 0);
     }
     if (arg0->unk_30 != -1) {
         func_8004C54C(0x23, func_8004C874(0x31, arg0->unk_30));
@@ -617,7 +553,7 @@ void func_825064A4(Fragment21PoolNode *arg0) {
     }
     func_8004972C(0xFF, 0xFF, 0xFF, alpha);
     tx = x + arg0->width / 2;
-    func_800495F8(tx, y + D_8250902A, 1, func_8004C8A0(buf, 0x80, arg0->unk_2A, arg0->unk_2C));
+    func_800495F8(tx, y + D_82508FF0.textPos.y, 1, func_8004C8A0(buf, 0x80, arg0->unk_2A, arg0->unk_2C));
     rem = 0xFF - alpha;
     if (rem > 0) {
         func_8004972C(0xFF, 0xFF, 0xFF, rem);
@@ -641,11 +577,11 @@ void func_825064A4(Fragment21PoolNode *arg0) {
 void func_8250684C(void) {
     func_8004C8C0(0x4B);
     func_8004C8C0(0x85);
-    _bzero((s16 *)&D_82508FF0, 0x68C);
+    memset(&D_82508FF0, 0, sizeof(D_82508FF0));
     D_82508FF0.header.state = 0;
 }
 
-void *Fragment21_FindFreeRecord(void) {
+Fragment21PoolNode *Fragment21_FindFreeRecord(void) {
     Fragment21Context *pool;
     Fragment21PoolNode *node;
     Fragment21PoolNode *found = NULL;
@@ -662,7 +598,7 @@ void *Fragment21_FindFreeRecord(void) {
     return found;
 }
 
-void *Fragment21_FindRecord(s32 kind, s32 id) {
+Fragment21PoolNode *Fragment21_FindRecord(s32 kind, s32 id) {
     Fragment21Context *pool;
     Fragment21PoolNode *node;
     Fragment21PoolNode *found = NULL;
@@ -679,22 +615,24 @@ void *Fragment21_FindRecord(s32 kind, s32 id) {
     return found;
 }
 
-void Fragment21_SetRecordDefaults(void *arg0, s32 arg1, s32 arg2, s32 arg3,
-                    void *arg4, void *arg5, void *arg6, s32 arg7, s32 arg8) {
-    Fragment21Header *header;
+void Fragment21_SetRecordDefaults(Vec2s *arg0, s32 arg1, s32 arg2, s32 arg3,
+                    Vec2s *arg4, Vec2s *arg5, Vec2s *arg6, s32 arg7, s32 arg8) {
+    Fragment21Context *ctx = &D_82508FF0;
+    Fragment21Header *header = &ctx->header;
 
-    *(struct Fragment21PackedWord *)&sWord9008 = *(struct Fragment21PackedWord *)arg0;
-    header = (Fragment21Header *)&D_82508FF0;
+    ctx->recordPos = *arg0;
     header->unk_0E = arg1;
     header->unk_10 = arg2;
     header->unk_12 = arg3;
-    *(struct Fragment21PackedWord *)&D_8250900C.x0 = *(struct Fragment21PackedWord *)arg4;
-    *(struct Fragment21PackedWord *)&D_8250900C.x1 = *(struct Fragment21PackedWord *)arg5;
-    *(struct Fragment21PackedWord *)&D_82509014 = *(struct Fragment21PackedWord *)arg6;
+    ctx->textOffsets.x0 = arg4->x;
+    ctx->textOffsets.y0 = arg4->y;
+    ctx->textOffsets.x1 = arg5->x;
+    ctx->textOffsets.y1 = arg5->y;
+    ctx->imageOffset = *arg6;
     if (arg7) {
-        header->flags = D_82508FF6 | 1;
+        header->flags = header->flags | 1;
     } else {
-        header->flags = D_82508FF6 & 0xFFFE;
+        header->flags = header->flags & 0xFFFE;
     }
     if (arg8) {
         header->flags = header->flags | 2;
@@ -703,202 +641,171 @@ void Fragment21_SetRecordDefaults(void *arg0, s32 arg1, s32 arg2, s32 arg3,
     }
 }
 
-void func_825069F0(void *arg0, s32 arg1, s32 arg2, void *arg3, void *arg4, void *arg5, void *arg6, void *arg7) {
-    *(struct Fragment21PackedWord *)&D_82509024 = *(struct Fragment21PackedWord *)arg0;
-    *(s16 *)((u8 *)&D_82508FF0 + 0x30) = arg1;
-    *(s16 *)((u8 *)&D_82508FF0 + 0x32) = arg2;
-    *(struct Fragment21PackedWord *)&D_82509028 = *(struct Fragment21PackedWord *)arg3;
-    *(struct Fragment21PackedWord *)&D_8250902C = *(struct Fragment21PackedWord *)arg4;
-    *(struct Fragment21PackedWord *)&D_82509030 = *(struct Fragment21PackedWord *)arg5;
-    *(struct Fragment21PackedWord *)&D_82509034 = *(struct Fragment21PackedWord *)arg6;
-    *(struct Fragment21PackedWord *)&D_82509038 = *(struct Fragment21PackedWord *)arg7;
-}
+void func_825069F0(Vec2s *arg0, s32 arg1, s32 arg2, Vec2s *arg3, Vec2s *arg4, Vec2s *arg5, Vec2s *arg6, Vec2s *arg7) {
+    Fragment21Context *ctx = &D_82508FF0;
+    s32 i;
+    Vec2s *corners[4];
 
-void func_82506AA4(s16 *arg0, s32 arg1, s32 arg2) {
-    *(s16 *)((u8 *)&D_82508FF0 + 0x28) = arg0[0];
-    *(s16 *)((u8 *)&D_82508FF0 + 0x2A) = arg0[1];
-    *(s16 *)((u8 *)&D_82508FF0 + 0x2C) = arg1;
-    *(s16 *)((u8 *)&D_82508FF0 + 0x2E) = arg2;
-    *(u16 *)((u8 *)&D_82508FF0 + 6) |= 4;
-}
-
-// func_82505A64 packs these bytes into the RDP environment color.
-// func_82505420 interpolates the current color from a saved start and target.
-void Fragment21_CreateType1Record(s32 arg0, Fragment21Rgba *arg1, s16 arg2, s16 arg3, s32 arg4) {
-    Fragment21Rgba *value;
-    u8 *node;
-
-    node = Fragment21_FindFreeRecord();
-    if (node != NULL) {
-        _bzero((s16 *)node, 100);
-
-        *(s16 *)(node + 0) = 1;
-        *(s16 *)(node + 2) = arg0;
-        *(s16 *)(node + 4) = 0;
-        *(s16 *)(node + 8) = 0;
-        *(s16 *)(node + 10) = *(s16 *)(node + 2) * 10 + 50;
-        *(s16 *)(node + 14) = -1;
-        *(struct Fragment21PackedWord *)(node + 24) = *(struct Fragment21PackedWord *)&sWord9008;
-        *(s16 *)(node + 36) = D_82508FFE;
-        *(s16 *)(node + 38) = D_82509000;
-        *(s16 *)(node + 40) = 255;
-        *(s16 *)(node + 42) = 49;
-        *(s16 *)(node + 44) = arg2;
-        *(s16 *)(node + 46) = arg3;
-        *(s16 *)(node + 48) = arg2;
-        value = (Fragment21Rgba *)(node + 72);
-        *(s32 *)(node + 52) = arg4;
-        *(s32 *)(node + 68) = 0;
-        *(s32 *)(node + 64) = 0;
-        *(s32 *)(node + 60) = 0;
-        *(s32 *)(node + 56) = 0;
-        *value = *arg1;
-        *(Fragment21Rgba *)(node + 80) = *value;
-        *(Fragment21Rgba *)(node + 84) = *value;
-        D_82508FFA = ((Fragment21Header *)&D_82508FF0)->primary_record_count + 1;
+    corners[0] = arg4;
+    corners[1] = arg5;
+    corners[2] = arg6;
+    corners[3] = arg7;
+    ctx->pos34 = *arg0;
+    ctx->unk_30 = arg1;
+    ctx->unk_32 = arg2;
+    ctx->textPos = *arg3;
+    for (i = 0; i < 4; i++) {
+        ctx->image_positions[i][0] = corners[i]->x;
+        ctx->image_positions[i][1] = corners[i]->y;
     }
 }
 
-/* mkdraft:func_82506BEC begin */
+void func_82506AA4(s16 *arg0, s32 arg1, s32 arg2) {
+    D_82508FF0.scissor[0] = arg0[0];
+    D_82508FF0.scissor[1] = arg0[1];
+    D_82508FF0.scissor[2] = arg1;
+    D_82508FF0.scissor[3] = arg2;
+    D_82508FF0.header.flags |= 4;
+}
 
+// func_82505A64 draws the window in color; func_82505420 interpolates it from start_color to target_color.
+void Fragment21_CreateType1Record(s32 arg0, u8 *arg1, s16 arg2, s16 arg3, void *arg4) {
+    Fragment21PoolNode *node;
 
-void func_82506BEC(s32 arg0, s32 arg1, s16 arg2, s16 arg3, s32 arg4) {
-    // FAKE: unused word. It moves the two record pointers from 0x20/0x1C to
-    // 0x1C/0x18, the spill slots the retail prologue uses.
-    u32 d0;
-    // FAKE: 16-bit step for the D_82508FFC update. A 32-bit local makes the
-    // compiler materialise the counter's address (lui/addiu/lh/addiu/sh)
-    // instead of the lui/lh/addiu/sh sequence retail emits.
-    u16 step = 1;
-    u8 *node;
-    u8 *source;
-    Fragment21Rgba *value;
+    node = Fragment21_FindFreeRecord();
+    if (node != NULL) {
+        memset(node, 0, sizeof(*node));
+
+        node->kind = 1;
+        node->id = arg0;
+        node->variant = 0;
+        node->phase = 0;
+        node->unk_0A = node->id * 10 + 50;
+        node->frame = -1;
+        node->x = D_82508FF0.recordPos.x;
+        node->y = D_82508FF0.recordPos.y;
+        node->width = D_82508FF0.header.unk_0E;
+        node->height = D_82508FF0.header.unk_10;
+        node->opacity = 255;
+        node->unk_2A = 49;
+        node->unk_2C = arg2;
+        node->unk_2E = arg3;
+        node->unk_30 = arg2;
+        node->image = arg4;
+        node->images[3] = NULL;
+        node->images[2] = NULL;
+        node->images[1] = NULL;
+        node->images[0] = NULL;
+        memcpy(node->color, arg1, 4);
+        memcpy(node->start_color, node->color, 4);
+        memcpy(node->target_color, node->color, 4);
+        D_82508FF0.header.primary_record_count = D_82508FF0.header.primary_record_count + 1;
+    }
+}
+
+// One record per trainerData entry, its colour stepped from the primary record's.
+void func_82506BEC(s32 arg0, s32 arg1, s16 arg2, s16 arg3, void *arg4) {
+    Fragment21PoolNode *node;
+    Fragment21PoolNode *source;
     f32 delta;
     f32 scaled;
-    f32 bias;
-    s32 result;
+    s32 c;
     f32 diff;
 
     node = Fragment21_FindFreeRecord();
     source = Fragment21_FindRecord(1, 0);
-    if (node != 0) {
-        _bzero((s16 *)node, 100);
+    if (node != NULL) {
+        memset(node, 0, sizeof(*node));
 
-        *(s16 *)(node + 2) = arg0;
-        *(s16 *)(node + 0) = 2;
-        *(s16 *)(node + 4) = 0;
-        *(s16 *)(node + 8) = 0;
-        *(s16 *)(node + 10) = *(s16 *)(node + 2) + 1;
-        *(s16 *)(node + 14) = -1;
-        *(struct Fragment21PackedWord *)(node + 24) = *(struct Fragment21PackedWord *)&sWord9008;
-        *(s16 *)(node + 36) = D_82509002;
-        *(s16 *)(node + 38) = D_82509000;
-        *(s16 *)(node + 40) = 0xFF;
-        *(s16 *)(node + 42) = 41;
-        *(s16 *)(node + 44) = arg2;
-        *(s16 *)(node + 46) = arg3;
-        *(s16 *)(node + 48) = arg2;
-        value = (Fragment21Rgba *)(node + 72);
-        *(s32 *)(node + 52) = arg4;
-        *(s32 *)(node + 68) = 0;
-        *(s32 *)(node + 64) = 0;
-        *(s32 *)(node + 60) = 0;
-        *(s32 *)(node + 56) = 0;
-        *value = *(Fragment21Rgba *)(source + 72);
+        node->id = arg0;
+        node->kind = 2;
+        node->variant = 0;
+        node->phase = 0;
+        node->unk_0A = node->id + 1;
+        node->frame = -1;
+        node->x = D_82508FF0.recordPos.x;
+        node->y = D_82508FF0.recordPos.y;
+        node->width = D_82508FF0.header.unk_12;
+        node->height = D_82508FF0.header.unk_10;
+        node->opacity = 0xFF;
+        node->unk_2A = 41;
+        node->unk_2C = arg2;
+        node->unk_2E = arg3;
+        node->unk_30 = arg2;
+        node->image = arg4;
+        node->images[3] = NULL;
+        node->images[2] = NULL;
+        node->images[1] = NULL;
+        node->images[0] = NULL;
+        memcpy(node->color, source->color, 4);
 
         diff = (f32)(arg1 - arg0);
         delta = 25.0f * diff;
 
-        scaled = (f32)node[72] + delta;
-        if (scaled > 255.0f) {
-            scaled = 255.0f;
+        for (c = 0; c < 3; c++) {
+            scaled = (f32)node->color[c] + delta;
+            if (scaled > 255.0f) {
+                scaled = 255.0f;
+            }
+            node->color[c] = (s32)F21_ROUND(scaled);
         }
-        bias = (scaled > 0.0f) ? 0.5f : -0.5f;
-        result = (s32)(bias + scaled);
-        node[72] = result;
 
-        scaled = (f32)node[73] + delta;
-        if (scaled > 255.0f) {
-            scaled = 255.0f;
-        }
-        bias = (scaled > 0.0f) ? 0.5f : -0.5f;
-        result = (s32)(bias + scaled);
-        node[73] = result;
-
-        scaled = (f32)node[74] + delta;
-        if (scaled > 255.0f) {
-            scaled = 255.0f;
-        }
-        bias = (scaled > 0.0f) ? 0.5f : -0.5f;
-        result = (s32)(bias + scaled);
-        node[74] = result;
-
-        *(Fragment21Rgba *)(node + 80) = *value;
-        *(Fragment21Rgba *)(node + 84) = *value;
-        D_82508FFC += step;
+        memcpy(node->start_color, node->color, 4);
+        memcpy(node->target_color, node->color, 4);
+        D_82508FF0.header.secondary_record_count += 1;
     }
 }
-/* mkdraft:func_82506BEC end */
 
-void Fragment21_CreateType1RecordWithValues(s32 arg0, Fragment21Rgba *arg1, s16 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    Fragment21Rgba *value;
-    u8 *node;
-    s32 record_value;
+void Fragment21_CreateType1RecordWithValues(s32 arg0, u8 *arg1, s16 arg2, void *arg3, void *arg4, void *arg5, void *arg6) {
+    Fragment21PoolNode *node;
 
     node = Fragment21_FindFreeRecord();
     if (node != NULL) {
-        _bzero((s16 *)node, 100);
+        memset(node, 0, sizeof(*node));
 
-        *(s16 *)(node + 0) = 1;
-        *(s16 *)(node + 2) = arg0;
-        *(s16 *)(node + 4) = 1;
-        *(s16 *)(node + 8) = 0;
-        *(s16 *)(node + 10) = *(s16 *)(node + 2) * 10 + 50;
-        *(s16 *)(node + 14) = -1;
-        *(struct Fragment21PackedWord *)(node + 24) = *(struct Fragment21PackedWord *)&D_82509024;
-        *(s16 *)(node + 36) = D_82509020;
-        *(s16 *)(node + 38) = D_82509022;
-        *(s16 *)(node + 40) = 255;
-        *(s16 *)(node + 42) = 49;
-        *(s16 *)(node + 44) = arg2;
-        *(s16 *)(node + 46) = -1;
-        *(s16 *)(node + 48) = arg2;
-        value = (Fragment21Rgba *)(node + 72);
-        record_value = arg6;
-        *(s32 *)(node + 52) = record_value;
-        *(s32 *)(node + 56) = arg3;
-        *(s32 *)(node + 60) = arg4;
-        *(s32 *)(node + 64) = arg5;
-        *(s32 *)(node + 68) = record_value;
-        *value = *arg1;
-        *(Fragment21Rgba *)(node + 80) = *value;
-        *(Fragment21Rgba *)(node + 84) = *value;
-        D_82508FFA = ((Fragment21Header *)&D_82508FF0)->primary_record_count + 1;
+        node->kind = 1;
+        node->id = arg0;
+        node->variant = 1;
+        node->phase = 0;
+        node->unk_0A = node->id * 10 + 50;
+        node->frame = -1;
+        node->x = D_82508FF0.pos34.x;
+        node->y = D_82508FF0.pos34.y;
+        node->width = D_82508FF0.unk_30;
+        node->height = D_82508FF0.unk_32;
+        node->opacity = 255;
+        node->unk_2A = 49;
+        node->unk_2C = arg2;
+        node->unk_2E = -1;
+        node->unk_30 = arg2;
+        node->image = arg6;
+        node->images[0] = arg3;
+        node->images[1] = arg4;
+        node->images[2] = arg5;
+        node->images[3] = arg6;
+        memcpy(node->color, arg1, 4);
+        memcpy(node->start_color, node->color, 4);
+        memcpy(node->target_color, node->color, 4);
+        D_82508FF0.header.primary_record_count = D_82508FF0.header.primary_record_count + 1;
     }
 }
 
 void func_82506FB8(s32 arg0)
 {
-  void *temp_v0;
-  unsigned short new_var;
+  Fragment21PoolNode *temp_v0;
   temp_v0 = Fragment21_FindRecord(2, arg0);
-  if (temp_v0 != 0)
+  if (temp_v0 != NULL)
   {
-    new_var = 1;
-    _bzero(temp_v0, 0x64);
-    D_82508FFC -= new_var;
+    memset(temp_v0, 0, sizeof(*temp_v0));
+    D_82508FF0.header.secondary_record_count -= 1;
   }
 }
 
-void *Fragment21_FindRecord(s32, s32);
-
 void func_82507000(s16 *arg0) {
-    s16 temp_v1;
-    void *temp_v0;
+    Fragment21PoolNode *temp_v0;
 
     temp_v0 = Fragment21_FindRecord(1, 0);
-    temp_v1 = (*(s16 *)((u8 *)(temp_v0) + (8)));
-    switch (temp_v1) {                              /* irregular */
+    switch (temp_v0->phase) {                       /* irregular */
     case 0:
         func_82504C50(temp_v0, 0);
         func_82504C50(Fragment21_FindRecord(1, 1), 0);
@@ -909,59 +816,59 @@ void func_82507000(s16 *arg0) {
     }
 }
 
-void Fragment21_UpdateLayoutTransition(void *context) {
+// State 3 (func_82507B6C): resize the primary window, then move the records to their rows.
+void Fragment21_UpdateLayoutTransition(Fragment21Context *context) {
     s16 target_value;
     s16 step;
     s32 row_index;
-    void *row_record;
-    void *primary;
-    s16 position[2];
-    void *found_primary;
+    Fragment21PoolNode *row_record;
+    Fragment21PoolNode *primary;
+    Vec2s position;
+    Fragment21Header *h = &context->header;
 
-    found_primary = Fragment21_FindRecord(1, 0);
-    step = (*(s16 *)((u8 *)context + 2));
-    primary = found_primary;
-    target_value = (*(s16 *)((u8 *)context + 18));
+    primary = Fragment21_FindRecord(1, 0);
+    step = h->unk_02;
+    target_value = h->unk_12;
     switch (step) {
     case 0:
         func_82504CC8(primary, target_value);
         Fragment21_RequestClose();
-        (*(s16 *)((u8 *)context + 2)) = 1;
+        h->unk_02 = 1;
         return;
     case 1:
-        if (target_value == (*(s16 *)((u8 *)found_primary + 36))) {
-            Fragment21_SetRecordColorTransition(0, (u8 *)primary + 72, (*(s16 *)((u8 *)primary + 48)), (*(s16 *)((u8 *)context + 20)), (s32) (*(s16 *)((u8 *)context + 22)), (s32) (*(s16 *)((u8 *)primary + 46)), (*(s32 *)((u8 *)primary + 52)));
-            position[0] = (*(s16 *)((u8 *)context + 24));
-            if ((*(u16 *)((u8 *)context + 6)) & 1) {
-                position[1] = ((*(s16 *)((u8 *)context + 16)) * (*(s16 *)((u8 *)context + 12))) + (*(s16 *)((u8 *)context + 26));
+        if (target_value == primary->width) {
+            Fragment21_SetRecordColorTransition(0, primary->color, primary->unk_30, context->textArchive, context->textEntry, primary->unk_2E, primary->image);
+            position.x = context->recordPos.x;
+            if (h->flags & 1) {
+                position.y = (h->unk_10 * h->secondary_record_count) + context->recordPos.y;
             } else {
-                position[1] = (*(s16 *)((u8 *)context + 26));
+                position.y = context->recordPos.y;
             }
-            func_82504D40(primary, position);
+            func_82504D40(primary, &position);
             row_index = 0;
-            if ((*(s16 *)((u8 *)context + 12)) > 0) {
+            if (h->secondary_record_count > 0) {
                 do {
                     row_record = Fragment21_FindRecord(2, row_index);
-                    position[0] = (*(s16 *)((u8 *)context + 24));
-                    if ((*(u16 *)((u8 *)context + 6)) & 1) {
-                        position[1] = ((*(s16 *)((u8 *)context + 16)) * row_index) + (*(s16 *)((u8 *)context + 26));
+                    position.x = context->recordPos.x;
+                    if (h->flags & 1) {
+                        position.y = (h->unk_10 * row_index) + context->recordPos.y;
                     } else {
-                        position[1] = (*(s16 *)((u8 *)context + 26)) - (((*(s16 *)((u8 *)context + 12)) - row_index) * (*(s16 *)((u8 *)context + 16)));
+                        position.y = context->recordPos.y - ((h->secondary_record_count - row_index) * h->unk_10);
                     }
-                    func_82504D40(row_record, position);
+                    func_82504D40(row_record, &position);
                     row_index += 1;
-                } while (row_index < (*(s16 *)((u8 *)context + 12)));
+                } while (row_index < h->secondary_record_count);
             }
-            (*(s16 *)((u8 *)context + 2)) = 2;
+            h->unk_02 = 2;
             return;
         }
         return;
     case 2:
-        if ((*(s16 *)((u8 *)found_primary + 8)) == 2) {
-            (*(s16 *)((u8 *)context + 0)) = 4;
-            (*(s16 *)((u8 *)context + 4)) = 0;
-            (*(u16 *)((u8 *)context + 6)) = (u16) ((*(u16 *)((u8 *)context + 6)) & 0xFFF7);
-            if ((*(s16 *)((u8 *)context + 12)) > 0) {
+        if (primary->phase == 2) {
+            h->state = 4;
+            h->unk_04 = 0;
+            h->flags = (u16)(h->flags & 0xFFF7);
+            if (h->secondary_record_count > 0) {
                 func_800226C0(273);
             }
         }
@@ -969,77 +876,67 @@ void Fragment21_UpdateLayoutTransition(void *context) {
     }
 }
 
-void func_82507250(void *arg0) {
+// State 5 (func_82507BD0): collapse the rows back into the primary window.
+void func_82507250(Fragment21Context *arg0) {
     s16 temp_a2;
     s32 temp_a1;
     s32 temp_s1;
-    s16 temp_v1;
     s32 var_s0;
-    s32 var_s0_2;
-    void *temp_s0;
-    void *temp_s2;
+    Fragment21PoolNode *temp_s0;
+    Fragment21Header *h = &arg0->header;
 
     temp_s0 = Fragment21_FindRecord(1, 0);
-    temp_v1 = *(s16 *)((u8 *)arg0 + 2);
-    temp_a1 = *(s16 *)((u8 *)arg0 + 0xE);
-    temp_s1 = *(s16 *)((u8 *)arg0 + 0xC);
-    switch (temp_v1) {
+    temp_a1 = h->unk_0E;
+    temp_s1 = h->secondary_record_count;
+    switch (h->unk_02) {
     case 0:
-        temp_a2 = *(s16 *)((u8 *)temp_s0 + 0x30);
-        Fragment21_SetRecordColorTransition(0, (u8 *)temp_s0 + 0x48, temp_a2, 0x31, temp_a2,
-                     *(s16 *)((u8 *)temp_s0 + 0x2E), *(s32 *)((u8 *)temp_s0 + 0x34));
-        temp_s2 = (u8 *)arg0 + 0x18;
-        func_82504D40(temp_s0, temp_s2);
+        temp_a2 = temp_s0->unk_30;
+        Fragment21_SetRecordColorTransition(0, temp_s0->color, temp_a2, 0x31, temp_a2, temp_s0->unk_2E, temp_s0->image);
+        func_82504D40(temp_s0, &arg0->recordPos);
         func_82507B18();
-        var_s0 = 0;
-        if (temp_s1 > 0) {
-            do {
-                func_82504D40(Fragment21_FindRecord(2, var_s0), temp_s2);
-                var_s0++;
-            } while (var_s0 != temp_s1);
+        for (var_s0 = 0; var_s0 < temp_s1; var_s0++) {
+            func_82504D40(Fragment21_FindRecord(2, var_s0), &arg0->recordPos);
         }
-        *(s16 *)((u8 *)arg0 + 2) = 1;
+        h->unk_02 = 1;
         break;
     case 1:
-        if (*(s16 *)((u8 *)temp_s0 + 8) == 2) {
+        if (temp_s0->phase == 2) {
             func_82504CC8(temp_s0, temp_a1);
-            var_s0_2 = 0;
-            if (temp_s1 > 0) {
-                do {
-                    func_82506FB8(var_s0_2);
-                    var_s0_2++;
-                } while (var_s0_2 != temp_s1);
+            for (var_s0 = 0; var_s0 < temp_s1; var_s0++) {
+                func_82506FB8(var_s0);
             }
-            *(s16 *)((u8 *)arg0 + 2) = 2;
-            if (*(s16 *)((u8 *)arg0 + 0xC) > 0) {
+            h->unk_02 = 2;
+            if (h->secondary_record_count > 0) {
                 func_800226C0(0x112);
             }
         }
         break;
     case 2:
-        if (*(s16 *)((u8 *)temp_s0 + 8) == 2) {
-            *(s16 *)((u8 *)arg0 + 0) = 2;
-            *(s16 *)((u8 *)arg0 + 4) = 0;
-            *(u16 *)((u8 *)arg0 + 6) &= 0xFFF7;
+        if (temp_s0->phase == 2) {
+            h->state = 2;
+            h->unk_04 = 0;
+            h->flags &= 0xFFF7;
         }
         break;
     }
 }
 
-void Fragment21_UpdateCloseTransition(void *context) {
+// State 6: slide every record out, the rows first.
+void Fragment21_UpdateCloseTransition(Fragment21Context *context) {
     s16 primary_count;
     s16 secondary_count;
     s32 last_started_index;
     s32 record_count;
     s32 record_index;
     s32 primary_id;
-    void *records[16];
-    void *primary;
+    Fragment21PoolNode *records[16];
+    Fragment21PoolNode *primary;
     s32 complete;
     s32 exit_mode;
+    Fragment21Header *h = &context->header;
 
-    primary_count = (*(s16 *)((u8 *)context + 10));
-    secondary_count = (*(s16 *)((u8 *)context + 12));
+    primary_count = h->primary_record_count;
+    secondary_count = h->secondary_record_count;
     record_count = 0;
     primary = Fragment21_FindRecord(1, 0);
     complete = 1;
@@ -1049,15 +946,15 @@ void Fragment21_UpdateCloseTransition(void *context) {
     for (record_index = 0; record_index < 1; record_index++) {
         records[record_count++] = primary;
     }
-    last_started_index = (*(s16 *)((u8 *)context + 4)) / D_82508814;
-    (*(s16 *)((u8 *)context + 4))++;
+    last_started_index = h->unk_04 / D_82508814;
+    h->unk_04++;
     if (record_count - 1 < last_started_index) {
         last_started_index = record_count - 1;
     }
     for (record_index = 0; record_index < record_count; record_index++) {
         exit_mode = 0;
         if (record_index <= last_started_index) {
-            if ((*(s16 *)((u8 *)context + 8)) == 1) {
+            if (h->unk_08 == 1) {
                 exit_mode = 2;
             }
             if (records[record_index] != primary) {
@@ -1071,13 +968,13 @@ void Fragment21_UpdateCloseTransition(void *context) {
         }
     }
     for (record_index = 0; record_index < record_count; record_index++) {
-        if ((*(s16 *)((u8 *)records[record_index] + 8)) != 0) {
+        if (records[record_index]->phase != 0) {
             complete = 0;
             break;
         }
     }
     if (complete) {
-        (*(s16 *)((u8 *)context + 0)) = 0;
+        h->state = 0;
     }
 }
 
@@ -1095,13 +992,13 @@ void Fragment21_UpdateContextAndRecords(void) {
         func_82507000(state);
         break;
     case 3:
-        Fragment21_UpdateLayoutTransition(state);
+        Fragment21_UpdateLayoutTransition(&D_82508FF0);
         break;
     case 5:
-        func_82507250(state);
+        func_82507250(&D_82508FF0);
         break;
     case 6:
-        Fragment21_UpdateCloseTransition(state);
+        Fragment21_UpdateCloseTransition(&D_82508FF0);
         break;
     }
     context = &D_82508FF0;
@@ -1138,7 +1035,7 @@ void func_8250771C(void)
   s32 min;
   s32 temp;
   u16 *flagp;
-  flagp = &D_82508FF6;
+  flagp = &D_82508FF0.header.flags;
 
   pool = &D_82508FF0;
   count = 0;
@@ -1180,7 +1077,7 @@ void func_8250771C(void)
         if (node->id == 1)
         {
           draw = 1;
-          Gfx_SetScissorRect(&D_800D0510, D_82509018, D_8250901A, D_8250901C, D_8250901E);
+          Gfx_SetScissorRect(&D_800D0510, D_82508FF0.scissor[0], D_82508FF0.scissor[1], D_82508FF0.scissor[2], D_82508FF0.scissor[3]);
         }
       }
       if (node->variant == 1)
@@ -1214,9 +1111,9 @@ void func_82507AF4(void)
 
 void func_82507B18(void) {
     u16 *flag;
-    void *temp_v0;
+    Fragment21PoolNode *temp_v0;
 
-    flag = &D_82508FF6;
+    flag = &D_82508FF0.header.flags;
     temp_v0 = Fragment21_FindRecord(1, 1);
     func_82504C50(temp_v0, 1);
     *flag = *flag | 8;
@@ -1231,14 +1128,13 @@ s32 func_82507B58(void) {
 
 
 void func_82507B6C(s16 arg0, s16 arg1) {
-    F21State8FF0 *fields = &sState8FF0;
-    F21Pair9004 *pair = &sPair9004;
+    Fragment21Header *fields = &D_82508FF0.header;
     if (D_82508FF0.header.state == 2) {
         fields->state = 3;
         fields->unk_02 = 0;
         fields->unk_04 = 0;
-        pair->unk_00 = arg0;
-        pair->unk_02 = arg1;
+        D_82508FF0.textArchive = arg0;
+        D_82508FF0.textEntry = arg1;
     }
 }
 /* mkdraft:func_82507B6C end */
@@ -1251,7 +1147,7 @@ s32 func_82507BBC(void) {
 
 /* mkdraft:func_82507BD0 begin */
 void func_82507BD0(void) {
-    F21State8FF0 *fields = &sState8FF0;
+    Fragment21Header *fields = &D_82508FF0.header;
     s16 *state = &D_82508FF0.header.state;
     if (*state != 4) {
         return;
@@ -1266,14 +1162,14 @@ void func_82507BD0(void) {
 
 
 void func_82507BFC(void) {
-    F21State8FF0 *fields = &sState8FF0;
+    Fragment21Header *fields = &D_82508FF0.header;
     s32 new_state = 6;
     u16 mask = 0xFFF7;
     if (D_82508FF0.header.state == 2 || D_82508FF0.header.state == 4) {
         fields->state = new_state;
         fields->unk_04 = 0;
         fields->unk_08 = 0;
-        D_82508FF6 = fields->flags & mask;
+        fields->flags = fields->flags & mask;
     }
 }
 /* mkdraft:func_82507BFC end */
@@ -1282,14 +1178,14 @@ void func_82507BFC(void) {
 
 
 void func_82507C48(void) {
-    F21State8FF0 *fields = &sState8FF0;
+    Fragment21Header *fields = &D_82508FF0.header;
     s32 new_state = 6;
     u16 mask = 0xFFF7;
     if (D_82508FF0.header.state == 2 || D_82508FF0.header.state == 4) {
         fields->state = new_state;
         fields->unk_04 = 0;
         fields->unk_08 = 1;
-        D_82508FF6 = fields->flags & mask;
+        fields->flags = fields->flags & mask;
     }
 }
 /* mkdraft:func_82507C48 end */
@@ -1308,20 +1204,20 @@ s32 func_82507CF4(void) {
     return D_82508FF0.header.state == 0;
 }
 
-s32 Fragment21_SetRecordColorTransition(s32 record_id, void *target_color, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s32 arg6) {
+s32 Fragment21_SetRecordColorTransition(s32 record_id, u8 *target_color, s16 arg2, s16 arg3, s16 arg4, s16 arg5, void *arg6) {
     s32 updated = 0;
-    u8 *record;
+    Fragment21PoolNode *record;
 
     record = Fragment21_FindRecord(1, record_id);
     if (record != NULL) {
-        *(Fragment21Rgba *)(record + 0x50) = *(Fragment21Rgba *)(record + 0x48);
-        *(Fragment21Rgba *)(record + 0x54) = *(Fragment21Rgba *)target_color;
-        *(s16 *)(record + 0x30) = arg2;
-        *(s16 *)(record + 0x58) = arg3;
-        *(s16 *)(record + 0x5A) = arg4;
-        *(s16 *)(record + 0x5C) = arg5;
-        *(s32 *)(record + 0x60) = arg6;
-        *(s16 *)(record + 0xE) = 0;
+        memcpy(record->start_color, record->color, 4);
+        memcpy(record->target_color, target_color, 4);
+        record->unk_30 = arg2;
+        record->unk_58 = arg3;
+        record->unk_5A = arg4;
+        record->unk_5C = arg5;
+        record->next_image = arg6;
+        record->frame = 0;
         updated = 1;
     }
     return updated;

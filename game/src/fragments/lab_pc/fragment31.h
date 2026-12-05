@@ -1558,4 +1558,172 @@ typedef struct unk_D_88234850 {
 } unk_D_88234850;
 extern u8 *D_88234850; // PORT: untyped (was unk_D_88234850 *): the block is allocated and read at N64 offsets
 
+
+/* Decomp additions (sync): types and declarations the port header did not have yet. */
+typedef struct unk_D_88234634 {
+    u8 *entries;
+    u8 unk_04[8];
+} unk_D_88234634;
+typedef struct {
+    u8 pad[0xC];
+    void **entries;
+    u32 unused;
+} EntryRow_88201ED0;
+typedef struct { u8 *entries; u32 unk_04; u32 unk_08; } StorageListEntryPointerRecord;
+typedef struct unk_D_8823463C {
+    u8 unk_00;
+    u8 unk_01[11];
+} unk_D_8823463C;
+typedef struct {
+    u8 unk_00[0x10];
+    s16 unk_10;
+    s16 unk_12;
+    u8 unk_14[0x18];
+    s32 unk_2C;
+    s32 unk_30;
+    s32 unk_34;
+} LabPCStateChild;
+typedef struct {
+    LabPCStateChild *unk_00;
+    u8 unk_04[0xC];
+} LabPCStateRecord;
+typedef struct {
+    /* 0x00 */ s16 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ u16 unk_0C;
+    /* 0x0E */ u8 unk_0E;
+    /* 0x10 */ s16 unk_10;
+    /* 0x12 */ u8 unk_12[0x10];
+    /* 0x22 */ s16 unk_22;
+} LabPCStateSelection;
+typedef struct {
+    /* 0x00 */ void **unk_00;
+    /* 0x04 */ s16 unk_04;
+} LabPCStateList;
+/* Lab PC screen state, pointed to by D_882347F0. */
+typedef struct {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ LabPCStateChild *unk_08;
+    /* 0x0C */ LabPCStateList *unk_0C;
+    /* 0x10 */ LabPCStateSelection *unk_10;
+    /* 0x14 */ void *unk_14;
+    /* 0x18 */ u8 unk_18[0x3C];
+    /* 0x54 */ s32 unk_54;
+    /* 0x58 */ LabPCStateRecord unk_58;
+    /* 0x68 */ s32 unk_68;
+    /* 0x6C */ s16 x, y, left, top, width, row_height;
+    /* 0x78 */ u32 color1;
+    /* 0x7C */ s16 x2, unk_7E, width2, unk_82;
+    /* 0x84 */ u32 color2;
+    /* 0x88 */ s16 x3, unk_8A, width3, unk_8E;
+    /* 0x90 */ u32 color3;
+    /* 0x94 */ s16 text_x, text_y, text_x2, text_x3;
+    /* 0x9C */ u8 states[0x400];
+    /* 0x49C */ s32 unk_49C;
+    /* 0x4A0 */ u8 delay;
+    /* 0x4A4 */ u8 (*unk_4A4)(u8);
+} LabPCState;
+typedef struct {
+    u8 unused[0x1AC];
+    u8 selected;
+    u8 padding[7];
+    void (*callback)(void);
+} Cleanup_88229138;
+typedef struct GridData {
+    /* 0x00 */ u8 unk00[0x10];
+    /* 0x10 */ s32 *unk10;
+    /* 0x14 */ u8 unk14;
+    /* 0x15 */ u8 unk15;
+} GridData;
+/* Accessed through D_88234830 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
+typedef struct unk_D_88234830 {
+    /* 0x00 */ char unk_00[0x10];
+    /* 0x10 */ u16 unk_10;
+    /* 0x12 */ char unk_12[0x1A];
+    /* 0x2C */ s16 unk_2C;
+    /* 0x2E */ char unk_2E[0xFE];
+    /* 0x12C */ s8 unk_12C;
+    /* 0x12D */ s8 unk_12D;
+    /* 0x12E */ char unk_12E[0x2];
+    /* 0x130 */ s32 unk_130;
+} unk_D_88234830;
+/* Accessed through D_88234740 in fragment lab_pc; fields are the offsets those accesses use. */
+typedef struct unk_D_88234740 {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s8 unk_04;
+    /* 0x05 */ s8 unk_05;
+    /* 0x06 */ s8 unk_06;
+    /* 0x07 */ s8 unk_07;
+    /* 0x08 */ s8 unk_08;
+    /* 0x09 */ s8 unk_09;
+    /* 0x0A */ char unk_0A[0x2];
+    /* 0x0C */ s8 unk_0C;
+    /* 0x0D */ s8 unk_0D;
+    /* 0x0E */ s8 unk_0E;
+    /* 0x0F */ s8 unk_0F;
+    /* 0x10 */ s8 unk_10;
+    /* 0x11 */ s8 unk_11;
+    /* 0x12 */ s8 unk_12;
+    /* 0x13 */ s8 unk_13;
+    /* 0x14 */ s8 unk_14;
+    /* 0x15 */ s8 unk_15;
+    /* 0x16 */ s8 unk_16;
+    /* 0x17 */ char unk_17[0x3];
+    /* 0x1A */ s8 unk_1A;
+    /* 0x1B */ s8 unk_1B;
+    /* 0x1C */ s8 unk_1C;
+    /* 0x1D */ s8 unk_1D;
+    /* 0x1E */ s8 unk_1E;
+    /* 0x1F */ char unk_1F[0x5];
+    /* 0x24 */ s32 unk_24;
+    /* 0x28 */ s32 unk_28;
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ s32 unk_30;
+    /* 0x34 */ s32 unk_34;
+    /* 0x38 */ char unk_38[0x8];
+    /* 0x40 */ s32 unk_40;
+    /* 0x44 */ s32 unk_44;
+    /* 0x48 */ s32 unk_48;
+    /* 0x4C */ s32 unk_4C;
+    /* 0x50 */ s32 unk_50;
+    /* 0x54 */ s32 unk_54;
+    /* 0x58 */ s32 unk_58;
+    /* 0x5C */ char unk_5C[0x1C];
+    /* 0x78 */ s32 unk_78;
+    /* 0x7C */ s32 unk_7C;
+    /* 0x80 */ s32 unk_80;
+    /* 0x84 */ s32 unk_84;
+    /* 0x88 */ s32 unk_88;
+    /* 0x8C */ char unk_8C[0x8];
+    /* 0x94 */ s8 unk_94;
+    /* 0x95 */ s8 unk_95;
+    /* 0x96 */ s8 unk_96;
+    /* 0x97 */ char unk_97[0x1];
+    /* 0x98 */ s16 unk_98;
+    /* 0x9A */ char unk_9A[0x2];
+    /* 0x9C */ s32 unk_9C;
+    /* 0xA0 */ s32 unk_A0;
+    /* 0xA4 */ s32 unk_A4;
+    /* 0xA8 */ s32 unk_A8;
+    /* 0xAC */ char unk_AC[0x80];
+    /* 0x12C */ u8 unk_12C;
+} unk_D_88234740;
+/* Accessed through D_882348C0 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
+typedef struct unk_D_882348C0 {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s16 unk_14;
+    /* 0x16 */ s16 unk_16;
+    /* 0x18 */ char unk_18[0x4C];
+    /* 0x64 */ u8 unk_64;
+    /* 0x65 */ u8 unk_65;
+    /* 0x66 */ u8 unk_66;
+    /* 0x67 */ u8 unk_67;
+} unk_D_882348C0;
+
 #endif // _FRAGMENT31_H_

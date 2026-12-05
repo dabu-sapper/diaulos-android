@@ -68,4 +68,5 @@ s32 func_8002806C(void);
 void func_8002809C(void);
 void func_800280C0(void);
 
+
 #endif // _27590_H_

@@ -209,7 +209,7 @@ void BattleAnim_SixSlotTrail_ComputeRotatedOffset(f32 arg0, f32* arg1, f32* arg2
     Mtx sp30;
     f32 angle;
 
-    angle = (360.0f * arg0) / 6.2831855f;
+    angle = (360.0f * arg0) / TWO_PI_F;
     guRotateF(&sp30, angle, 1.0f, 0.0f, 0.0f);
     guMtxXFMF(&sp30, 0.0f, 0.0f, arg3, &arg2[0], &arg2[1], &arg2[2]);
 }

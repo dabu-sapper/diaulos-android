@@ -23,60 +23,44 @@ void func_82305A0C(void);
 
 
 
-// Wipe setup words at 0x82305E68, written by func_82302320. It is the first object of this
-// file's .bss (pinned in datamig_bss.ld) so the transition header lands at 0x82305EB0. The
-// function reaches it through a pointer local: as1 then shares the `lui $at` of the
-// unk_04/unk_06 stores and IDO reloads unk_38 for every call, as retail does. The other
-// functions still use the D_82305E6A/D_82305E6E/D_82305E9C symbols for the same words.
-static F19WipeSetup sWipeSetup;
-// The fallback color word precedes the transition state and its next halfword.
-// func_823016B4 and func_82301814 copy this color into their node channels.
-static F19TransitionHeader sTransitionHeader;
-static F19TransitionRows sTransitionRows;
-// Loader-cleared halfwords and float between the transition rows and sState5EE4.
-// They are defined here only so that IDO lays this object's .bss out in address order
-// (see datamig_bss.ld). Other code still names them D_82305EDC and D_82305EE0.
-static s16 sTransitionTail_5EDA;
-static s16 sTransitionTail_5EDC;
-static s16 sTransitionTail_5EDE;
-static f32 sTransitionTail_5EE0;
+// PORT: one C-owned host struct for this file's N64 .bss (0x82305E68..0x82306844); the decomp's statics and the
+// D_82305E6A..D_82305EE8 names inside it are its fields (see CupSelectState in fragment19.h).
+CupSelectState gCupSelect;
 
-// The fragment loader clears these adjacent-halfword state records.
-//@src/2CA0.c
+// Cleared-class badges of the cup rows, nodes 'b_cp' (row 0), 'ni_0'..'ni_3' (row 1), 'u_cp' (row 2) and 'ch_0'..'ch_3'
+// (row 3); N64 D_82306850, D_82306860[4], D_823068A0, D_823068B0[4]. PORT: C-owned, they hold pointers.
+static unk_func_82301B2C sBadgeLittle;
+static unk_func_82301B2C sBadgePoke[4];
+static unk_func_82301B2C sBadgePrime;
+static unk_func_82301B2C sBadgeChallenge[4];
 
-static F19State5EE4 sState5EE4;
-
-
-extern s16 D_82305E68[];
+// Starts the background wipe; arg0 != 0 runs it in reverse (cells fade out).
 void func_82300020(s32 arg0) {
-    s16 *base;
+    Wipe_8230010C *wipe = &gCupSelect.wipe;
     f32 value;
     s32 i;
-    unk_D_82305E68_entry *entries;
 
-    base = D_82305E68;
-    base[0x80 / 2] = arg0;
-    base[0x7C / 2] = 1;
-    base[0x7E / 2] = -1;
-    if (base[0x80 / 2] == 0) {
+    wipe->reverse = arg0;
+    wipe->state = 1;
+    wipe->counter = -1;
+    if (wipe->reverse == 0) {
         value = 0.0f;
     } else {
         value = 1.0f;
     }
-    entries = (unk_D_82305E68_entry *)(base + 0x7C / 2);
     for (i = 0; i < 300; i++) {
-        entries[i + 1].unk_00 = -1;
-        entries[i + 1].unk_04 = value;
+        wipe->cells[i].timer = -1;
+        wipe->cells[i].alpha = value;
     }
 }
 
 extern void func_82300020(s32);
 void func_8230009C(void) {
-    F19State5EE4 *state = &sState5EE4;
+    Wipe_8230010C *state = &gCupSelect.wipe;
     if (D_82305A70[2] == 0) {
         state->state = 0;
-        state->unk_02 = 0;
-        D_82305EE8 = 0;
+        state->counter = 0;
+        state->reverse = 0;
     } else {
         func_82300020(1);
     }
@@ -84,11 +68,11 @@ void func_8230009C(void) {
 
 
 s32 func_823000E8(void) {
-    return D_82305EE4 == 0;
+    return gCupSelect.wipe.state == 0;
 }
 
 s32 func_823000F8(void) {
-    return D_82305EE4 == 2;
+    return gCupSelect.wipe.state == 2;
 }
 
 // One cell of the 15x20 screen-wipe grid at D_82305EE4 (rows of 20, stored flat).
@@ -170,7 +154,7 @@ void func_8230010C(Wipe_8230010C *w) {
 void func_82300368(void) {
     s16 *state; // FAKE: switching on D_82305EE4 directly does not match; diff score 275 without it.
 
-    state = &D_82305EE4;
+    state = &gCupSelect.wipe.state;
     // karodo; diff score 275 without it.
     if (1) {}
     switch (*state) {
@@ -178,7 +162,7 @@ void func_82300368(void) {
             break;
 
         case 1:
-            func_8230010C((Wipe_8230010C *)&D_82305EE4);
+            func_8230010C(&gCupSelect.wipe);
             break;
 
         case 2:
@@ -192,7 +176,7 @@ void func_82300368(void) {
 extern Gfx *D_800D0510;
 
 
-void func_823003B4(s16 *arg0) {
+void func_823003B4(Wipe_8230010C *arg0) {
     s32 pad[1]; // FAKE: reserves original stack slots.
     s32 x;
     s32 y;
@@ -200,23 +184,23 @@ void func_823003B4(s16 *arg0) {
     s32 height;
     s32 index;
     s32 step;
-    s32 *texture_base = &D_82305E98;
+    u8 **texture_base = &gCupSelect.cupImage;
     u8 alpha;
     f32 alpha_value;
-    unk_D_82305E68_entry *entry;
+    WipeCell_8230010C *entry;
     func_8004657C();
     width = 640;
     height = 480;
     step = 32;
     for (y = 0; y < height; y += step) {
         for (x = 0; x < width; x += step) {
-            s32 texture;
-            texture = 0;
+            u8 *texture;
+            texture = NULL;
             index = (y / step) * 20 + (x / step);
-            if (((unk_D_82305E68_entry *)arg0)[index + 1].unk_04 == 1.0f) {
+            if (arg0->cells[index].alpha == 1.0f) {
                 texture = *texture_base + index * 512;
             }
-            if (texture != 0) {
+            if (texture != NULL) {
                 gDPLoadTextureBlock(D_800D0510++, (u8 *)texture, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0,
                     G_TX_CLAMP,G_TX_CLAMP,G_TX_NOMASK,G_TX_NOMASK,G_TX_NOLOD,G_TX_NOLOD);
                 gSPTextureRectangle(D_800D0510++, x<<2,y<<2,(x+step)<<2,(y+step)<<2,G_TX_RENDERTILE,0,0,512,512);
@@ -226,13 +210,13 @@ void func_823003B4(s16 *arg0) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     for (y = 0; y < height; y += step) {
         for (x = 0; x < width; x += step) {
-            s32 texture;
+            u8 *texture;
             index = (y / step) * 20 + (x / step);
-            entry = &((unk_D_82305E68_entry *)arg0)[index + 1];
-            if (entry->unk_04 > 0.0f && entry->unk_04 < 1.0f) {
+            entry = &arg0->cells[index];
+            if (entry->alpha > 0.0f && entry->alpha < 1.0f) {
                 texture = *texture_base + index * 512;
                 gDPPipeSync(D_800D0510++);
-                gDPSetEnvColor(D_800D0510++,255,255,255,(s32)((entry->unk_04 * 255.0f) + ((entry->unk_04 * 255.0f) > 0.0f ? 0.5f : -0.5f)));
+                gDPSetEnvColor(D_800D0510++,255,255,255,(s32)((entry->alpha * 255.0f) + ((entry->alpha * 255.0f) > 0.0f ? 0.5f : -0.5f)));
                 gDPLoadTextureBlock(D_800D0510++, (u8 *)texture, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16,16,0,
                     G_TX_CLAMP,G_TX_CLAMP,G_TX_NOMASK,G_TX_NOMASK,G_TX_NOLOD,G_TX_NOLOD);
                 gSPTextureRectangle(D_800D0510++,x<<2,y<<2,(x+step)<<2,(y+step)<<2,G_TX_RENDERTILE,0,0,512,512);
@@ -241,36 +225,33 @@ void func_823003B4(s16 *arg0) {
     }
 }
 extern void func_800468A0(u8 *);
-extern s16 D_82305E68[];
 s32 func_823008CC(s32 arg0) {
     s32 pad0; // FAKE
     s32 pad1; // FAKE
     s32 result;
 
     result = 0;
-    // FAKE: D_82305EE4 and D_82305EE8 read through D_82305E68 so IDO does not share their
-    // addresses with the &D_82305EE4 argument below or hoist the second D_82305EE8 read.
-    switch (D_82305E68[0x7C / 2]) {
+    switch (gCupSelect.wipe.state) {
         case 0:
             if (arg0 == 0) {
-                func_800468A0(D_82305E94);
+                func_800468A0(gCupSelect.wipeImage);
             }
             break;
         case 1:
             if (arg0 == 0) {
-                if (D_82305EE8 != 0) {
-                    func_800468A0(D_82305E94);
+                if (gCupSelect.wipe.reverse != 0) {
+                    func_800468A0(gCupSelect.wipeImage);
                 }
             } else {
-                func_823003B4(&D_82305EE4);
+                func_823003B4(&gCupSelect.wipe);
             }
-            if (D_82305E68[0x80 / 2] == 0) {
+            if (gCupSelect.wipe.reverse == 0) {
                 result = 1;
             }
             break;
         case 2:
             if (arg0 != 0) {
-                func_800468A0(D_82305E98);
+                func_800468A0(gCupSelect.cupImage);
             }
             result = 1;
             break;
@@ -283,39 +264,39 @@ s32 func_823008CC(s32 arg0) {
 void func_8230099C(void) {
     s32 i;
     const s32 enabled = 1;
-    if (sTransitionHeader.state != 0) return;
-    sTransitionHeader.state = enabled;
-    sTransitionHeader.unk_06 = -enabled;
-    sTransitionRows.unk_00 = 0;
+    if (gCupSelect.transition.state != 0) return;
+    gCupSelect.transition.state = enabled;
+    gCupSelect.transition.rowsStarted = -enabled;
+    gCupSelect.rows.frame = 0;
     for (i = 0; i < 4; i++) {
-        sTransitionRows.x_offsets[i] = ((unk_D_82305A74 *)D_82305A74)[i].unk_0E;
-        sTransitionRows.unk_0A[i] = -1;
-        sTransitionRows.unk_12[i] = 0;
-        sTransitionRows.unk_1A[i] = 0;
+        gCupSelect.rows.slideX[i] = D_82305A74[i].unk_0E;
+        gCupSelect.rows.slideTimer[i] = -1;
+        gCupSelect.rows.alpha[i] = 0;
+        gCupSelect.rows.fadeTimer[i] = 0;
     }
 }
 /* mkdraft:func_8230099C end */
 
 void func_82300A78(void) {
-    s16 *state = &D_82305EB4;
-    s16 *fields = sTransitionRows.unk_0A;
+    s16 *state = &gCupSelect.transition.state;
+    s16 *fields = gCupSelect.rows.slideTimer;
     if (*state != 2) return;
     *state = 3;
     fields[1] = 0;
     fields[2] = 0;
     fields[0] = 0;
-    D_82305EC8 = 0;
+    fields[3] = 0;
 }
 
 s32 func_82300AB4(void) {
     s32 result = 0;
-    if (D_82305EB4 == 0) result = 1;
+    if (gCupSelect.transition.state == 0) result = 1;
     return result;
 }
 
 s32 func_82300AD4(void) {
     s32 result = 0;
-    if (D_82305EB4 == 2) result = 1;
+    if (gCupSelect.transition.state == 2) result = 1;
     return result;
 }
 
@@ -336,103 +317,102 @@ void func_82300AF8(void) {
     unk_D_82305A74 *ent2;
     // Writing the counter through a pointer stops uopt from keeping unk_06 in a register
     // across the store, so the second unk_06 read stays in the same temp, as in retail.
-    s16 *p = &D_82305EB8;
+    s16 *p = &gCupSelect.rows.frame;
 
-    switch (sTransitionHeader.state) {
+    switch (gCupSelect.transition.state) {
         case 0:
         case 2:
             break;
         case 1:
-            if (sTransitionHeader.unk_06 < 4) {
+            if (gCupSelect.transition.rowsStarted < 4) {
                 v = *p + 1;
                 *p = v;
                 if (v % 3 == 0) {
-                    sTransitionHeader.unk_06 = sTransitionHeader.unk_06 + 1;
+                    gCupSelect.transition.rowsStarted = gCupSelect.transition.rowsStarted + 1;
                 }
             }
-            for (i = 0, ent = (unk_D_82305A74 *)D_82305A74; i < 4; i++, ent++) {
-                if (*(s16 *)&ent->unk_00[0xC] < D_82305EB6) {
-                    if (D_82305E68[0x5A / 2 + i] < sSlideInFrames) {
-                        D_82305E68[0x5A / 2 + i]++;
+            for (i = 0, ent = D_82305A74; i < 4; i++, ent++) {
+                if (ent->slideStart < gCupSelect.transition.rowsStarted) {
+                    if (gCupSelect.rows.slideTimer[i] < sSlideInFrames) {
+                        gCupSelect.rows.slideTimer[i]++;
                     }
-                    if (D_82305E68[0x5A / 2 + i] == 0) {
-                        if ((&D_82305EBA)[i] < 0) {
+                    if (gCupSelect.rows.slideTimer[i] == 0) {
+                        if (gCupSelect.rows.slideX[i] < 0) {
                             func_800226C0(0xA5);
                         } else {
                             func_800226C0(0xA6);
                         }
                     }
-                    if (D_82305E68[0x5A / 2 + i] < sSlideInFrames) {
-                        D_82305E68[0x52 / 2 + i] = ent->unk_0E - D_82305E68[0x5A / 2 + i] * ent->unk_0E / sSlideInFrames;
+                    if (gCupSelect.rows.slideTimer[i] < sSlideInFrames) {
+                        gCupSelect.rows.slideX[i] = ent->unk_0E - gCupSelect.rows.slideTimer[i] * ent->unk_0E / sSlideInFrames;
                     } else {
-                        D_82305E68[0x52 / 2 + i] = 0;
-                        if (D_82305E68[0x6A / 2 + i] < sFadeFrames) {
-                            D_82305E68[0x6A / 2 + i]++;
+                        gCupSelect.rows.slideX[i] = 0;
+                        if (gCupSelect.rows.fadeTimer[i] < sFadeFrames) {
+                            gCupSelect.rows.fadeTimer[i]++;
                         }
-                        if (D_82305E68[0x6A / 2 + i] < sFadeFrames) {
-                            D_82305E68[0x62 / 2 + i] = D_82305E68[0x6A / 2 + i] * 255 / sFadeFrames;
+                        if (gCupSelect.rows.fadeTimer[i] < sFadeFrames) {
+                            gCupSelect.rows.alpha[i] = gCupSelect.rows.fadeTimer[i] * 255 / sFadeFrames;
                         } else {
-                            D_82305E68[0x62 / 2 + i] = 255;
+                            gCupSelect.rows.alpha[i] = 255;
                         }
                     }
                 }
             }
             done = 1;
             for (i = 0; i < 4; i++) {
-                if (D_82305E68[0x62 / 2 + i] < 255) {
+                if (gCupSelect.rows.alpha[i] < 255) {
                     done = 0;
                 }
             }
             if (done) {
-                sTransitionHeader.state = 2;
+                gCupSelect.transition.state = 2;
             }
             break;
         case 3:
             done = 1;
-            for (i = 0, ent = (unk_D_82305A74 *)D_82305A74, ent2 = (unk_D_82305A74 *)D_82305A98; i < 4; i += 2, ent += 2, ent2 += 2) {
-                if (D_82305E68[0x5A / 2 + i] < sSlideOutFrames) {
-                    D_82305E68[0x5A / 2 + i]++;
+            for (i = 0, ent = (unk_D_82305A74 *)D_82305A74, ent2 = &D_82305A74[1]; i < 4; i += 2, ent += 2, ent2 += 2) {
+                if (gCupSelect.rows.slideTimer[i] < sSlideOutFrames) {
+                    gCupSelect.rows.slideTimer[i]++;
                 }
-                if (D_82305E68[0x5A / 2 + i] < sSlideOutFrames) {
+                if (gCupSelect.rows.slideTimer[i] < sSlideOutFrames) {
                     done = 0;
-                    D_82305E68[0x52 / 2 + i] = D_82305E68[0x5A / 2 + i] * ent->unk_0E / sSlideOutFrames;
+                    gCupSelect.rows.slideX[i] = gCupSelect.rows.slideTimer[i] * ent->unk_0E / sSlideOutFrames;
                 } else {
-                    D_82305E68[0x52 / 2 + i] = ent->unk_0E;
+                    gCupSelect.rows.slideX[i] = ent->unk_0E;
                 }
-                if (D_82305E68[0x5A / 2 + i + 1] < sSlideOutFrames) {
-                    D_82305E68[0x5A / 2 + i + 1]++;
+                if (gCupSelect.rows.slideTimer[i + 1] < sSlideOutFrames) {
+                    gCupSelect.rows.slideTimer[i + 1]++;
                 }
-                if (D_82305E68[0x5A / 2 + i + 1] < sSlideOutFrames) {
+                if (gCupSelect.rows.slideTimer[i + 1] < sSlideOutFrames) {
                     done = 0;
-                    D_82305E68[0x52 / 2 + i + 1] = D_82305E68[0x5A / 2 + i + 1] * ent2->unk_0E / sSlideOutFrames;
+                    gCupSelect.rows.slideX[i + 1] = gCupSelect.rows.slideTimer[i + 1] * ent2->unk_0E / sSlideOutFrames;
                 } else {
-                    D_82305E68[0x52 / 2 + i + 1] = ent2->unk_0E;
+                    gCupSelect.rows.slideX[i + 1] = ent2->unk_0E;
                 }
             }
             if (done) {
-                sTransitionHeader.state = 0;
+                gCupSelect.transition.state = 0;
             }
             break;
     }
 }
 
 
-extern s16 D_82305E68[];
-void func_82300F00(void) { D_82305E68[0x74 / 2] = 0; D_82305E68[0x76 / 2] = 0; (*(f32 *)((u8 *)D_82305E68 + 0x78)) = 0.0f; }
+void func_82300F00(void) { gCupSelect.windowState = 0; gCupSelect.windowCounter = 0; gCupSelect.windowOpen = 0.0f; }
 
 void func_82300F1C(void) {
-    D_82305E68[0x74 / 2] = 1;
-    D_82305E68[0x76 / 2] = 0;
+    gCupSelect.windowState = 1;
+    gCupSelect.windowCounter = 0;
 }
 
 void func_82300F34(void) {
-    D_82305E68[0x74 / 2] = 3;
-    D_82305E68[0x76 / 2] = 0;
+    gCupSelect.windowState = 3;
+    gCupSelect.windowCounter = 0;
 }
 
 s32 func_82300F4C(void) {
     s32 result = 0;
-    if (D_82305EDC == 0) result = 1;
+    if (gCupSelect.windowState == 0) result = 1;
     return result;
 }
 
@@ -444,9 +424,9 @@ void func_82300F6C(void) {
     f32 *progress;
     s32 limit;
 
-    state = &D_82305EDC;
-    counter = &D_82305EDE;
-    progress = &D_82305EE0;
+    state = &gCupSelect.windowState;
+    counter = &gCupSelect.windowCounter;
+    progress = &gCupSelect.windowOpen;
     switch (*state) {
     case 1:
         limit = D_82305B94;
@@ -539,7 +519,6 @@ void func_82301140(s32 arg0, s32 arg1, s16 arg2) {
 }
 /* mkdraft:func_82301140 end */
 
-extern s16 D_82305E68[];
 extern Gfx *D_800D0510;
 // PORT: D_80094E78 is declared in a header
 extern f32 D_80088E50[];
@@ -548,7 +527,7 @@ extern s32 func_8004D1FC(u8 *);
 extern s32 MathUtil_Random16(void);
 
 
-// Walks the 16 entries of 0x0E bytes that span &D_82305D88 up to &D_82305E68.
+// Walks the 16 twinkle entries of 0x0E bytes at D_82305D88 (texture file 147 entry 0, the six-pointed star glint).
 // The termination test stays at the bottom in `if (++entry == ...) break;` form
 // instead of a do-while condition: written as the for-init, the entry address joins
 // uopt's loop-invariant hoist group, so the preheader at 0x823012E8 emits `lui %hi`
@@ -566,9 +545,9 @@ void func_8230125C(void) {
     func_8004D1FC((u8 *)func_8004C990(147, 0));
     // Address of the per-frame "disable" flag word. Reached through this pointer so
     // uopt rematerializes it as `lui %hi` plus a folded `lhu %lo` at each of the three
-    // reads; reading D_82305E72 directly hoists the address into a ninth saved
+    // reads; reading gCupSelect.flags directly hoists the address into a ninth saved
     // register and the frame grows from 0x40 to 0x48.
-    fl = &D_82305E72;
+    fl = &gCupSelect.flags;
     for (entry = (unk_D_82305D88_entry *)&D_82305D88;;) {
         if (entry->unk_00 != 0) {
             switch (entry->state) {
@@ -594,26 +573,28 @@ void func_8230125C(void) {
                     break;
             }
         }
-        if (++entry == (unk_D_82305D88_entry *)D_82305E68) {
+        // PORT: the 16 entries end at the next .bss object (D_82305E68 on the N64), now C-owned elsewhere
+        if (++entry == (unk_D_82305D88_entry *)&D_82305D88 + 16) {
             break;
         }
     }
 }
 
 s32 func_82301428(void) {
-    return D_82305E6E;
+    return gCupSelect.cursorLevel;
 }
 
-s32 func_82301434(s32 arg0, u8 *arg1) {
+// Cup logo images ('BABY', 'NINT', 'CHLG'): shown while gCupSelect.flags bit 1 is set.
+s32 func_82301434(s32 arg0, UiNode *arg1) {
     switch (arg0) {
     case 0:
-        arg1[0x28] = 0x11;
+        UI_IMAGE(arg1)->renderMode = 0x11;
         break;
     case 1:
-        if (D_82305E72 & 2) {
-            *(u16 *)(arg1 + 2) |= 2;
+        if (gCupSelect.flags & 2) {
+            arg1->status |= 2;
         } else {
-            *(u16 *)(arg1 + 2) &= 0xFFFD;
+            arg1->status &= 0xFFFD;
         }
         break;
     default:
@@ -657,35 +638,36 @@ s32 func_82301494(s32 value) {
 
 extern Gfx *D_800D0510;
 // PORT: D_80094E38 is declared in a header
-s32 func_823014EC(s32 arg0, u8 *arg1) {
+s32 func_823014EC(s32 arg0, UiNode *arg1) {
     s32 slot;
     s32 index;
-    u8 *entry;
+    F19RowBar *entry;
 
-    index = *(s32 *)(arg1 + 0x20);
-    entry = D_82305B04 + index * 6;
+    index = (s32)(intptr_t)arg1->userData;
+    entry = &D_82305B04[index];
     slot = func_82301494(index);
     if ((arg0 != 0) && (arg0 == 1)) {
         gSPDisplayList(D_800D0510++, D_80094E38);
-        func_82302B8C(*(s16 *)(arg1 + 8) + *(s16 *)((u8 *)&D_82305E68[slot] + 0x52), *(s16 *)(arg1 + 0xA),
-                      *(s16 *)(arg1 + 0xC), *(s16 *)(arg1 + 0xE), (Color_RGB8 *)(entry + 2), *(s16 *)entry);
+        func_82302B8C(arg1->x + gCupSelect.rows.slideX[slot], arg1->y, arg1->width, arg1->height, &entry->color,
+                      entry->flip);
     }
     return 0;
 }
 
-s32 func_823015B0(s32 arg0, u8 *arg1) {
+// Rules buttons ('RTRG', 'RULE'): shown once the window is open and gCupSelect.flags bit 0 is set.
+s32 func_823015B0(s32 arg0, UiNode *arg1) {
     switch (arg0) {
     case 0:
         break;
     case 1:
-        if (D_82305EE0 < 1.0f) {
-            *(u16 *)(arg1 + 2) &= 0xFFFD;
+        if (gCupSelect.windowOpen < 1.0f) {
+            arg1->status &= 0xFFFD;
         } else {
-            *(u16 *)(arg1 + 2) |= 2;
-            if (D_82305E72 & 1) {
-                *(u16 *)(arg1 + 2) |= 2;
+            arg1->status |= 2;
+            if (gCupSelect.flags & 1) {
+                arg1->status |= 2;
             } else {
-                *(u16 *)(arg1 + 2) &= 0xFFFD;
+                arg1->status &= 0xFFFD;
             }
         }
         break;
@@ -695,67 +677,59 @@ s32 func_823015B0(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-s32 func_82301638(s32 arg0, u8 *arg1)
-{
-  s16 index;
-  index = D_82305E6A;
-  switch (arg0)
-  {
+// The highlighted cup's description text ('slif'): text 0x2E entry D_82305A74[cursorCup].descEntry.
+s32 func_82301638(s32 arg0, UiNode *arg1) {
+    s16 index;
+    index = gCupSelect.cursorCup;
+    switch (arg0) {
     case 0:
-      break;
-
+        break;
     case 1:
-      if (D_82305EE0 < 1.0f)
-    {
-      *((u16 *) (arg1 + 2)) &= (((0xFFFD ^ 0) & 0xFFFF) & 0xFFFF) & 0xFFFF;
-      break;
-    }
-      *((u16 *) (arg1 + 2)) |= 2;
-      *((u16 *) (arg1 + 0x30)) = 0x2E;
-      *((s16 *) (arg1 + 0x32)) = *((s16 *) (D_82305A78 + (index * 36)));
-      break;
-
+        if (gCupSelect.windowOpen < 1.0f) {
+            arg1->status &= 0xFFFD;
+            break;
+        }
+        arg1->status |= 2;
+        UI_TEXT(arg1)->archive = 0x2E;
+        UI_TEXT(arg1)->entry = D_82305A74[index].descEntry;
+        break;
     default:
-      break;
-
-  }
-
-  return 0;
+        break;
+    }
+    return 0;
 }
 
-extern s16 D_82305E68[];
 extern unk_D_82305EB0 D_823068F0[];
 extern unk_D_82305EB0 D_82306900[];
-s32 func_823016B4(s32 arg0, u8 *arg1) {
+// A cup's name text ('nam0'..'nam3'): slides with its row; the highlighted row takes gCupSelect.transition.color.
+s32 func_823016B4(s32 arg0, UiNode *arg1) {
     s32 slot;
-    u8 *rec;
     s32 index;
-    s32 pad; // FAKE
+    UiTextNode *text = UI_TEXT(arg1);
 
-    index = *(s32 *)(arg1 + 0x20);
+    index = (s32)(intptr_t)arg1->userData;
     slot = func_82301494(index);
     switch (arg0) {
         case 0:
-            rec = (u8 *)&D_82305E68[slot];
-            D_82306910[index][0] = *(s16 *)(arg1 + 8);
-            D_82306910[index][1] = *(s16 *)(arg1 + 0xA);
-            *(u16 *)(rec + 0xC) = *(u16 *)(arg1 + 0x30);
-            *(u16 *)(rec + 0x14) = *(u16 *)(arg1 + 0x32);
-            D_823068F0[slot] = *(unk_D_82305EB0 *)(arg1 + 0x28);
-            D_82306900[slot] = *(unk_D_82305EB0 *)(arg1 + 0x2C);
-            arg1[0x2B] = arg1[0x2F] = rec[0x63];
-            if (0) {} // FAKE
+            D_82306910[index][0] = arg1->x;
+            D_82306910[index][1] = arg1->y;
+            gCupSelect.nameArchive[slot] = text->archive;
+            gCupSelect.nameEntry[slot] = text->entry;
+            memcpy(&D_823068F0[slot], text->color, 4);
+            memcpy(&D_82306900[slot], text->color2, 4);
+            // PORT: the N64 read the alpha's low byte (offset 0x63 of the big-endian halfword)
+            text->color[3] = text->color2[3] = (u8)gCupSelect.rows.alpha[slot];
             break;
         case 1:
-            rec = (u8 *)&D_82305E68[slot];
-            *(s16 *)(arg1 + 8) = D_82306910[index][0] + *(s16 *)(rec + 0x52);
-            if (slot != D_82305E6A) {
-                *(unk_D_82305EB0 *)(arg1 + 0x28) = D_823068F0[slot];
-                *(unk_D_82305EB0 *)(arg1 + 0x2C) = D_82306900[slot];
+            arg1->x = D_82306910[index][0] + gCupSelect.rows.slideX[slot];
+            if (slot != gCupSelect.cursorCup) {
+                memcpy(text->color, &D_823068F0[slot], 4);
+                memcpy(text->color2, &D_82306900[slot], 4);
             } else {
-                *(unk_D_82305EB0 *)(arg1 + 0x28) = *(unk_D_82305EB0 *)(arg1 + 0x2C) = sTransitionHeader.color;
+                memcpy(text->color, &gCupSelect.transition.color, 4);
+                memcpy(text->color2, &gCupSelect.transition.color, 4);
             }
-            arg1[0x2B] = arg1[0x2F] = rec[0x63];
+            text->color[3] = text->color2[3] = (u8)gCupSelect.rows.alpha[slot];
             break;
         default:
             break;
@@ -763,35 +737,34 @@ s32 func_823016B4(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern s16 D_82305E68[];
 extern unk_D_82305EB0 D_82306930[];
 extern unk_D_82305EB0 D_82306940[];
-s32 func_82301814(s32 arg0, u8 *arg1) {
+// A cup's level range text ('lv_0'..'lv_2'), like func_823016B4.
+s32 func_82301814(s32 arg0, UiNode *arg1) {
     s32 slot;
-    u8 *rec;
     s32 index;
-    s32 pad; // FAKE
+    UiTextNode *text = UI_TEXT(arg1);
 
-    index = *(s32 *)(arg1 + 0x20);
+    index = (s32)(intptr_t)arg1->userData;
     slot = func_82301494(index);
     switch (arg0) {
         case 0:
-            D_82306950[index][0] = *(s16 *)(arg1 + 8);
-            D_82306950[index][1] = *(s16 *)(arg1 + 0xA);
-            D_82306930[slot] = *(unk_D_82305EB0 *)(arg1 + 0x28);
-            D_82306940[slot] = *(unk_D_82305EB0 *)(arg1 + 0x2C);
-            arg1[0x2B] = arg1[0x2F] = ((u8 *)D_82305E68)[slot * 2 + 0x63];
+            D_82306950[index][0] = arg1->x;
+            D_82306950[index][1] = arg1->y;
+            memcpy(&D_82306930[slot], text->color, 4);
+            memcpy(&D_82306940[slot], text->color2, 4);
+            text->color[3] = text->color2[3] = (u8)gCupSelect.rows.alpha[slot];
             break;
         case 1:
-            rec = (u8 *)&D_82305E68[slot];
-            *(s16 *)(arg1 + 8) = D_82306950[index][0] + *(s16 *)(rec + 0x52);
-            if (slot != D_82305E6A) {
-                *(unk_D_82305EB0 *)(arg1 + 0x28) = D_82306930[slot];
-                *(unk_D_82305EB0 *)(arg1 + 0x2C) = D_82306940[slot];
+            arg1->x = D_82306950[index][0] + gCupSelect.rows.slideX[slot];
+            if (slot != gCupSelect.cursorCup) {
+                memcpy(text->color, &D_82306930[slot], 4);
+                memcpy(text->color2, &D_82306940[slot], 4);
             } else {
-                *(unk_D_82305EB0 *)(arg1 + 0x28) = *(unk_D_82305EB0 *)(arg1 + 0x2C) = sTransitionHeader.color;
+                memcpy(text->color, &gCupSelect.transition.color, 4);
+                memcpy(text->color2, &gCupSelect.transition.color, 4);
             }
-            arg1[0x2B] = arg1[0x2F] = rec[0x63];
+            text->color[3] = text->color2[3] = (u8)gCupSelect.rows.alpha[slot];
             break;
         default:
             break;
@@ -799,20 +772,21 @@ s32 func_82301814(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-s32 func_82301964(s32 arg0, u8 *arg1) {
+// The highlighted cup's picture ('imge'): entry D_82305A74[cursorCup].imageEntry of its archive.
+s32 func_82301964(s32 arg0, UiNode *arg1) {
     s16 index;
-    index = D_82305E6A;
+    index = gCupSelect.cursorCup;
     switch (arg0) {
     case 0:
-        arg1[0x28] = 0x11;
+        UI_IMAGE(arg1)->renderMode = 0x11;
         break;
     case 1:
-        if (D_82305EE0 < 1.0f) {
-            *(u16 *)(arg1 + 2) &= 0xFFFD;
+        if (gCupSelect.windowOpen < 1.0f) {
+            arg1->status &= 0xFFFD;
             break;
         }
-        *(u16 *)(arg1 + 2) |= 2;
-        *(s16 *)(arg1 + 0x26) = *(s16 *)(D_82305A7A + index * 36);
+        arg1->status |= 2;
+        UI_IMAGE(arg1)->entry = D_82305A74[index].imageEntry;
         break;
     default:
         break;
@@ -820,45 +794,41 @@ s32 func_82301964(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-s32 func_823019F4(s32 arg0, u8 *arg1) {
+// The cursor hand ('te_0'..'te_3'): drawn at the highlighted row, bobbing over a 12-frame cycle.
+s32 func_823019F4(s32 arg0, UiNode *arg1) {
     s16 *pos;
     s32 offset;
-    s16 *src;
     s32 index;
 
-    index = *(s32 *)(arg1 + 0x20);
+    index = (s32)(intptr_t)arg1->userData;
     switch (arg0) {
         case 0:
-            arg1[0x28] = 0x21;
+            UI_IMAGE(arg1)->renderMode = 0x21;
             pos = D_82306970[index];
-            src = (s16 *)(arg1 + 8);
-            pos[0] = src[0];
-            pos[1] = src[1];
+            pos[0] = arg1->x;
+            pos[1] = arg1->y;
             break;
         case 1:
-            *(u16 *)(arg1 + 2) &= 0xFFFD;
+            arg1->status &= 0xFFFD;
             if (func_82300AD4() == 0) {
                 break;
             }
-            if (index == D_82305E6A) {
+            if (index == gCupSelect.cursorCup) {
                 arg0 = D_82305B9C;
-                *(u16 *)(arg1 + 2) |= 2;
+                arg1->status |= 2;
                 if (arg0 < 6) {
                     offset = arg0;
                 } else {
                     offset = 12 - arg0;
                 }
-                if (arg1[1] & 1) {
+                if (arg1->flags & 1) {
                     offset = -offset;
                 }
                 pos = D_82306970[index];
-                *(s16 *)(arg1 + 8) = pos[0] + offset;
-                *(s16 *)(arg1 + 0xA) = pos[1];
+                arg1->x = pos[0] + offset;
+                arg1->y = pos[1];
             }
-            // FAKE: D_82305B9C re-read through its record table, so IDO does not reuse the
-            // address it already formed for the read above.
-            arg0 = *(s16 *)(D_82305A78 + 0x124);
-            if (!(D_82305E72 & 4) && index == 0) {
+            if (!(gCupSelect.flags & 4) && index == 0) {
                 arg0 = (s16)((arg0 + 1) % 12);
                 D_82305B9C = arg0;
             }
@@ -870,45 +840,48 @@ s32 func_823019F4(s32 arg0, u8 *arg1) {
 }
 
 
-s32 func_82301B2C(s32 arg0, u8 *arg1) {
+// A cleared-level badge (see unk_func_82301B2C): shown when its bit is set, fading in with its cup's row; its
+// twinkle runs once the row has stopped.
+s32 func_82301B2C(s32 arg0, UiNode *arg1) {
     s32 one;
     unk_func_82301B2C *sub;
     s16 index;
     s16 bit;
     u16 *flags;
     unk_D_82305A74 *entry;
-    s16 *slot;
+    UiImageNode *image = UI_IMAGE(arg1);
 
-    sub = *(unk_func_82301B2C **)(arg1 + 0x20);
+    sub = (unk_func_82301B2C *)arg1->userData;
     one = 1;
-    index = sub->unk_00;
-    bit = sub->unk_02;
-    flags = sub->unk_04;
+    index = sub->cup;
+    bit = sub->bit;
+    flags = sub->cleared;
     switch (arg0) {
         case 0:
-            arg1[0x28] = 0x21;
-            sub->unk_08 = *(s16 *)(arg1 + 8);
-            sub->unk_0A = *(s16 *)(arg1 + 0xA);
+            image->renderMode = 0x21;
+            sub->x = arg1->x;
+            sub->y = arg1->y;
             if (*flags & (1 << bit)) {
-                entry = (unk_D_82305A74 *)(D_82305A74 + index * 36);
-                sub->unk_0C = func_823010EC(sub->unk_08 + entry->unk_18, sub->unk_0A + entry->unk_1A, entry->unk_1C[bit]);
+                entry = &D_82305A74[index];
+                sub->twinkle = func_823010EC(sub->x + entry->unk_18, sub->y + entry->unk_1A, entry->unk_1C[bit]);
             } else {
-                sub->unk_0C = NULL;
+                sub->twinkle = NULL;
             }
             break;
         case 1:
             if (*flags & (1 << bit)) {
-                *(u16 *)(arg1 + 2) |= 2;
-                slot = &D_82305EB4 + index;
-                arg1[0x2F] = arg1[0x33] = slot[11];
-                *(s16 *)(arg1 + 8) = slot[3] + sub->unk_08;
-                if (slot[11] == 0xFF && slot[3] == 0) {
-                    *sub->unk_0C = one;
-                } else {
-                    *sub->unk_0C = 0;
+                arg1->status |= 2;
+                image->primColor[3] = image->envColor[3] = (u8)gCupSelect.rows.alpha[index];
+                arg1->x = gCupSelect.rows.slideX[index] + sub->x;
+                if (sub->twinkle != NULL) { // PORT: NULL when the bit was clear at attach time
+                    if (gCupSelect.rows.alpha[index] == 0xFF && gCupSelect.rows.slideX[index] == 0) {
+                        *sub->twinkle = one;
+                    } else {
+                        *sub->twinkle = 0;
+                    }
                 }
             } else {
-                *(u16 *)(arg1 + 2) &= 0xFFFD;
+                arg1->status &= 0xFFFD;
             }
             break;
         default:
@@ -921,31 +894,27 @@ s32 func_82301B2C(s32 arg0, u8 *arg1) {
 extern Gfx *D_800D0510;
 // PORT: D_80094E38 is declared in a header
 
-s32 func_82301C80(s32 arg0, u8 *arg1) {
+// The description window's frame ('i_wi'), its height scaled by gCupSelect.windowOpen.
+s32 func_82301C80(s32 arg0, UiNode *arg1) {
     s32 height;
     s32 trim;
     float scaled;
     if ((arg0 != 0) && (arg0 == 1)) {
-        // FAKE: re-evaluates the product the sum below uses. The duplicate expression makes
-        // the comparison read $f0 and the sum read $f2; one product shared by both scores 35.
-        scaled = (f32) *((s16 *) (arg1 + 0xE)) * D_82305EE0;
-        height = (s32)(((f32) *((s16 *) (arg1 + 0xE)) * D_82305EE0) + ((scaled > 0.0f) ? 0.5f : -0.5f));
-        // Assigned before the display-list writes so IDO gives the quotient $t2 and puts
-        // `addu at,t2,zero` in the bgez delay slot; the division written inside the call
-        // scores 2227.
-        trim = (*((s16 *) (arg1 + 0xE)) - height) / 2;
+        scaled = (f32)arg1->height * gCupSelect.windowOpen;
+        height = (s32)(((f32)arg1->height * gCupSelect.windowOpen) + ((scaled > 0.0f) ? 0.5f : -0.5f));
+        trim = (arg1->height - height) / 2;
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
-        func_82302D2C(*((s16 *) (arg1 + 8)), *((s16 *) (arg1 + 0xA)) + trim, *((s16 *) (arg1 + 0xC)), height);
+        func_82302D2C(arg1->x, arg1->y + trim, arg1->width, height);
     }
     return 0;
 }
 /* mkdraft:func_82301C80 end */
 
-s32 func_82301D78(s32 arg0, s32 arg1) {
+s32 func_82301D78(s32 arg0, UiNode *arg1) {
     switch (arg0) {
         case 0:
-            D_82305EA4 = arg1;
+            gCupSelect.windowColor = arg1;
             break;
         case 1:
             break;
@@ -988,38 +957,35 @@ extern Gfx *D_800D0510;
 // PORT: D_80094E78 is declared in a header
 
 
-s32 func_82301EF0(s32 arg0, s16 *arg1) {
-    s32 pad0; // FAKE: with pad1, enlarges the stack frame to 0x30; score 10 without them.
-    s32 pad1;
+// The description window's fill ('s_wi'), tinted with the colors of node 'wi_c'.
+s32 func_82301EF0(s32 arg0, UiNode *arg1) {
     s32 height;
     s32 trim;
-    Node19 *color;
+    UiTextNode *color;
     float scaled;
-    s32 *state;
 
     if ((arg0 != 0) && (arg0 == 1)) {
-        // FAKE: separate product for the rounding test; without it IDO swaps $f0/$f2 (score 35).
-        scaled = (f32)arg1[7] * D_82305EE0;
-        height = (s32)(((f32)arg1[7] * D_82305EE0) + ((scaled > 0.0f) ? 0.5f : -0.5f));
-        trim = (arg1[7] - height) / 2;
+        scaled = (f32)arg1->height * gCupSelect.windowOpen;
+        height = (s32)(((f32)arg1->height * gCupSelect.windowOpen) + ((scaled > 0.0f) ? 0.5f : -0.5f));
+        trim = (arg1->height - height) / 2;
         gSPDisplayList(D_800D0510++, D_80094E78);
         gDPSetCombine(D_800D0510++, 0xFC50FEA1, 0x33FDFAFD);
-        state = &D_82305EA4;
-        if (*state != 0) {
-            color = (Node19 *)*state;
-            gDPSetEnvColor(D_800D0510++, color->env.r, color->env.g, color->env.b, color->env.a);
-            gDPSetPrimColor(D_800D0510++, 0, 0, color->prim.r, color->prim.g, color->prim.b, 0xFF);
+        if (gCupSelect.windowColor != NULL) {
+            // the N64 read the node's words at 0x28 (environment) and 0x2C (primitive)
+            color = UI_TEXT(gCupSelect.windowColor);
+            gDPSetEnvColor(D_800D0510++, color->color[0], color->color[1], color->color[2], color->color[3]);
+            gDPSetPrimColor(D_800D0510++, 0, 0, color->color2[0], color->color2[1], color->color2[2], 0xFF);
         }
-        func_82301DA0(arg1[4], arg1[5] + trim, arg1[6], height);
+        func_82301DA0(arg1->x, arg1->y + trim, arg1->width, height);
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
-        func_82302D2C(arg1[4], arg1[5] + trim, arg1[6], height);
+        func_82302D2C(arg1->x, arg1->y + trim, arg1->width, height);
     }
     return 0;
 }
 /* mkdraft:func_82301EF0 end */
 
-void func_823020EC(u8 *arg0) {
+void func_823020EC(CupSelectState *arg0) {
     s32 i;
     s32 j;
     u8 flags;
@@ -1028,31 +994,31 @@ void func_823020EC(u8 *arg0) {
         flags = 0;
         switch (i) {
             case 0:
-                flags = D_82305D70[6];
+                flags = D_82305D70.unk_06;
                 break;
             case 1:
-                flags = D_82305D70[7];
+                flags = D_82305D70.unk_07;
                 break;
             case 2:
-                flags = D_82305D70[9];
+                flags = D_82305D70.unk_09;
                 break;
             case 3:
-                flags = D_82305D70[8];
+                flags = D_82305D70.unk_08;
                 break;
         }
-        ((u16 *)(arg0 + 0x1C))[i] = 1;
+        arg0->levelCount[i] = 1;
         for (j = 0; j < 4; j++) {
             if (flags & (1 << j)) {
-                ((u16 *)(arg0 + 0x1C))[i] = j + 2;
-                if (*(s16 *)&((unk_D_82305A74 *)D_82305A74)[i].unk_00[2] < ((u16 *)(arg0 + 0x1C))[i]) {
-                    ((u16 *)(arg0 + 0x1C))[i] = *(s16 *)&((unk_D_82305A74 *)D_82305A74)[i].unk_00[2];
+                arg0->levelCount[i] = j + 2;
+                if (D_82305A74[i].levelMax < arg0->levelCount[i]) {
+                    arg0->levelCount[i] = D_82305A74[i].levelMax;
                 }
             }
         }
     }
 }
 
-void func_82302258(u8 *arg0) {
+void func_82302258(CupSelectState *arg0) {
     s32 i;
     u8 value;
 
@@ -1060,28 +1026,25 @@ void func_82302258(u8 *arg0) {
         value = 0;
         switch (i) {
             case 0:
-                value = D_82305D70[6];
+                value = D_82305D70.unk_06;
                 break;
             case 1:
-                value = D_82305D70[7];
+                value = D_82305D70.unk_07;
                 break;
             case 2:
-                value = D_82305D70[9];
+                value = D_82305D70.unk_09;
                 break;
             case 3:
-                value = D_82305D70[8];
+                value = D_82305D70.unk_08;
                 break;
         }
-        ((u16 *)(arg0 + 0x24))[i] = value;
+        arg0->clearedLevels[i] = value;
     }
 }
 
-extern s16 D_82305E68[];
 extern s32 func_8004C8C0(u16);
 extern void *func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
-extern void func_8004E308(void *, void *, void *);
-extern void *func_8004EB58(void *pool, void *script); // PORT: as defined in game/src/4EE50.c (returns a UiNode *)
 extern void *func_8005049C(void *, s32);
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
@@ -1093,85 +1056,69 @@ extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_817000A4(void);
 extern s32 func_81700974(s32, s32, s32, s32, const char *, u8 *, u8 *, s32); // PORT: as defined in fragment18 (arg4 is the text)
 extern void func_81700C70(s32);
-extern s32 func_82301B2C(s32, u8 *);
-extern s32 func_823019F4(s32, u8 *);
-extern s32 func_82301434(s32, u8 *);
-extern s32 func_823015B0(s32, u8 *);
-extern s32 func_823014EC(s32, u8 *);
-extern s32 func_82301964(s32, u8 *);
-extern s32 func_82301C80(s32, u8 *);
-extern s32 func_82301EF0(s32, s16 *);
-extern s32 func_82301638(s32, u8 *);
-extern s32 func_823016B4(s32, u8 *);
-extern s32 func_82301814(s32, u8 *);
-// PORT: D_82305EA8 is declared in a header
-extern s32 D_82305EAC;
+
 extern Color_RGB8 D_82305BA0;
 extern Color_RGB8 D_82305BA4;
-extern F19Node D_82306860[];
-extern F19Node D_823068A0;
-extern F19Node D_823068B0[];
 
 void func_82302320(s32 arg0, s32 arg1) {
-    F19WipeSetup *setup = &sWipeSetup;
+    CupSelectState *setup = &gCupSelect;
     s32 i;
     void *node;
     s32 fl;
     Color_RGB8 px = D_82305BA0;
     Color_RGB8 py = D_82305BA4;
     s32 one;
-    F19TransitionHeader *hdr = &sTransitionHeader;
-    F19TransitionRows *rows = &sTransitionRows;
+    F19TransitionHeader *hdr = &gCupSelect.transition;
+    F19TransitionRows *rows = &gCupSelect.rows;
 
     // Constants written through `one` so uopt does not colour 1/-1 across the stores.
     one = 1;
     switch (arg0) {
         default:
-            setup->unk_02 = one;
+            setup->cursorCup = one;
             break;
         case 1:
-            setup->unk_02 = 0;
+            setup->cursorCup = 0;
             break;
         case 2:
-            setup->unk_02 = one;
+            setup->cursorCup = one;
             break;
         case 3:
-            setup->unk_02 = 2;
+            setup->cursorCup = 2;
             break;
         case 4:
-            setup->unk_02 = 3;
+            setup->cursorCup = 3;
             break;
     }
-    setup->unk_04 = -one;
-    setup->unk_06 = 0;
-    D_82305E70 = -one;
-    D_82305EA8 = NULL;
-    hdr->color.unk_00 = 0xFFFF00FF;
-    D_82305E98 = 0;
+    setup->chosenCup = -one;
+    setup->cursorLevel = 0;
+    gCupSelect.chosenLevel = -one;
+    setup->rules = NULL;
+    UiColor_Set(hdr->color.rgba, 0xFFFF00FF);
+    setup->cupImage = NULL;
     hdr->state = 0;
-    hdr->unk_06 = -one;
+    hdr->rowsStarted = -one;
     // FAKE: the never-taken loop below is fully unrolled, and uopt does not refold its leftover
     // `fl | 0`, so `fl |= 3` stays retail's `or a0,zero,zero; ori a0,a0,3` instead of `li 3`.
     fl = 0;
-    rows->unk_00 = 0;
+    rows->frame = 0;
     for (arg0 = 0; arg0 < 4; arg0++) {
         if (arg0 == 4) {
             fl = fl | arg0 * 0;
         }
     }
     fl |= 3;
-    D_82305E72 = fl;
+    gCupSelect.flags = fl;
     for (i = 0; i < 4; i++) {
-        if (((unk_D_82305A74 *)D_82305A74)[i].unk_18) {} // FAKE
-        (&D_82305EB4)[i + 3] = ((unk_D_82305A74 *)D_82305A74)[i].unk_0E;
-        (&D_82305EB4)[i + 7] = -one;
-        (&D_82305EB4)[i + 11] = 0;
-        (&D_82305EB4)[i + 15] = 0;
+        rows->slideX[i] = D_82305A74[i].unk_0E;
+        rows->slideTimer[i] = -one;
+        rows->alpha[i] = 0;
+        rows->fadeTimer[i] = 0;
     }
     func_82301088();
-    setup->unk_34 = func_8004DC6C(0x72);
-    if (setup->unk_34 != 0) {
-        func_8004DCFC((u8 *)setup->unk_34, 0);
+    setup->uiScript = func_8004DC6C(0x72);
+    if (setup->uiScript != NULL) {
+        func_8004DCFC((u8 *)setup->uiScript, 0);
     }
     func_8004C8C0(0x49);
     func_8004C8C0(0x4D);
@@ -1179,67 +1126,67 @@ void func_82302320(s32 arg0, s32 arg1) {
     func_8004C8C0(0x2C);
     func_8004C8C0(0x93);
     func_8004C4B0(0x2E);
-    node = MainPool_AllocState((s32)main_pool_get_available(), 0);
-    setup->unk_38 = func_8004EB58((s32)node, setup->unk_34);
-    D_82305EAC = (s32)process_geo_layout(node, D_82305B34);
+    node = MainPool_AllocState(main_pool_get_available(), 0);
+    setup->uiTree = func_8004EB58(node, setup->uiScript);
+    setup->geoRoot = process_geo_layout(node, D_82305B34);
     MainPool_FinalizeAllocation(node);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x42414259), func_82301434, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x4E494E54), func_82301434, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x43484C47), func_82301434, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x52545247), func_823015B0, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x52554C45), func_823015B0, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x625F7031), func_823014EC, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x625F7032), func_823014EC, (void *)1);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E5F7031), func_823014EC, (void *)2);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E5F7032), func_823014EC, (void *)3);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x755F7031), func_823014EC, (void *)4);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x755F7032), func_823014EC, (void *)5);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x635F7031), func_823014EC, (void *)6);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x696D6765), func_82301964, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x695F7769), func_82301C80, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x77695F63), func_82301D78, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x735F7769), func_82301EF0, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x736C6966), func_82301638, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E616D30), func_823016B4, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6C765F30), func_82301814, (void *)1);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E616D31), func_823016B4, (void *)2);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6C765F31), func_82301814, (void *)3);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E616D32), func_823016B4, (void *)4);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6C765F32), func_82301814, (void *)5);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E616D33), func_823016B4, (void *)6);
+    func_8004E308(func_8005049C(setup->uiTree, 0x42414259), func_82301434, 0);
+    func_8004E308(func_8005049C(setup->uiTree, 0x4E494E54), func_82301434, 0);
+    func_8004E308(func_8005049C(setup->uiTree, 0x43484C47), func_82301434, 0);
+    func_8004E308(func_8005049C(setup->uiTree, 0x52545247), func_823015B0, 0);
+    func_8004E308(func_8005049C(setup->uiTree, 0x52554C45), func_823015B0, 0);
+    func_8004E308(func_8005049C(setup->uiTree, 0x625F7031), func_823014EC, 0);
+    func_8004E308(func_8005049C(setup->uiTree, 0x625F7032), func_823014EC, (void *)1);
+    func_8004E308(func_8005049C(setup->uiTree, 0x6E5F7031), func_823014EC, (void *)2);
+    func_8004E308(func_8005049C(setup->uiTree, 0x6E5F7032), func_823014EC, (void *)3);
+    func_8004E308(func_8005049C(setup->uiTree, 0x755F7031), func_823014EC, (void *)4);
+    func_8004E308(func_8005049C(setup->uiTree, 0x755F7032), func_823014EC, (void *)5);
+    func_8004E308(func_8005049C(setup->uiTree, 0x635F7031), func_823014EC, (void *)6);
+    func_8004E308(func_8005049C(setup->uiTree, 0x696D6765), func_82301964, 0);
+    func_8004E308(func_8005049C(setup->uiTree, 0x695F7769), func_82301C80, 0);
+    func_8004E308(func_8005049C(setup->uiTree, 0x77695F63), func_82301D78, 0);
+    func_8004E308(func_8005049C(setup->uiTree, 0x735F7769), func_82301EF0, 0);
+    func_8004E308(func_8005049C(setup->uiTree, 0x736C6966), func_82301638, 0);
+    func_8004E308(func_8005049C(setup->uiTree, 0x6E616D30), func_823016B4, 0);
+    func_8004E308(func_8005049C(setup->uiTree, 0x6C765F30), func_82301814, (void *)1);
+    func_8004E308(func_8005049C(setup->uiTree, 0x6E616D31), func_823016B4, (void *)2);
+    func_8004E308(func_8005049C(setup->uiTree, 0x6C765F31), func_82301814, (void *)3);
+    func_8004E308(func_8005049C(setup->uiTree, 0x6E616D32), func_823016B4, (void *)4);
+    func_8004E308(func_8005049C(setup->uiTree, 0x6C765F32), func_82301814, (void *)5);
+    func_8004E308(func_8005049C(setup->uiTree, 0x6E616D33), func_823016B4, (void *)6);
     for (i = 0; i < 4; i++) {
-        func_8004E308(func_8005049C((void *)setup->unk_38, 0x74655F30 + i), func_823019F4, (void *)i);
+        func_8004E308(func_8005049C(setup->uiTree, 0x74655F30 + i), func_823019F4, (void *)(intptr_t)i);
     }
-    func_823020EC(D_82305E68);
-    func_82302258(D_82305E68);
-    D_82306850[0] = 0;
-    D_82306850[1] = 0;
-    D_82306854 = D_82305E8C;
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x625F6370), func_82301B2C, D_82306850);
+    func_823020EC(setup);
+    func_82302258(setup);
+    sBadgeLittle.cup = 0;
+    sBadgeLittle.bit = 0;
+    sBadgeLittle.cleared = &setup->clearedLevels[0];
+    func_8004E308(func_8005049C(setup->uiTree, 0x625F6370), func_82301B2C, &sBadgeLittle);
     for (i = 0; i < 4; i++) {
-        D_82306860[i].kind = 1;
-        D_82306860[i].index = i;
-        D_82306860[i].data = D_82305E8C + 2;
-        func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E695F30 + i), func_82301B2C, &D_82306860[i]);
+        sBadgePoke[i].cup = 1;
+        sBadgePoke[i].bit = i;
+        sBadgePoke[i].cleared = &setup->clearedLevels[1];
+        func_8004E308(func_8005049C(setup->uiTree, 0x6E695F30 + i), func_82301B2C, &sBadgePoke[i]);
     }
-    D_823068A0.kind = 2;
-    D_823068A0.index = 0;
-    D_823068A4 = D_82305E90;
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x755F6370), func_82301B2C, &D_823068A0);
+    sBadgePrime.cup = 2;
+    sBadgePrime.bit = 0;
+    sBadgePrime.cleared = &setup->clearedLevels[2];
+    func_8004E308(func_8005049C(setup->uiTree, 0x755F6370), func_82301B2C, &sBadgePrime);
     for (i = 0; i != 4; i++) {
-        D_823068B0[i].kind = 3;
-        D_823068B0[i].index = i;
-        D_823068B0[i].data = D_82305E90 + 2;
-        func_8004E308(func_8005049C((void *)setup->unk_38, 0x63685F30 + i), func_82301B2C, &D_823068B0[i]);
+        sBadgeChallenge[i].cup = 3;
+        sBadgeChallenge[i].bit = i;
+        sBadgeChallenge[i].cleared = &setup->clearedLevels[3];
+        func_8004E308(func_8005049C(setup->uiTree, 0x63685F30 + i), func_82301B2C, &sBadgeChallenge[i]);
     }
     ModelRenderer_InitDisplayRoots();
     func_823053A8();
     func_8230009C();
     func_817000A4();
-    node = func_8005049C((void *)setup->unk_38, 0x62617230);
-    func_81700974(0, 0, ((s16 *)node)[5], 0x10, func_8004C874(0x2E, 0xD), &px, &py, *(s16 *)D_82305A70);
-    node = func_8005049C((void *)setup->unk_38, 0x62617231);
-    func_81700974(2, 0, ((s16 *)node)[5], 8, 0, &px, &py, 0);
+    node = func_8005049C(setup->uiTree, 0x62617230);
+    func_81700974(0, 0, ((UiNode *)node)->y, 0x10, func_8004C874(0x2E, 0xD), &px, &py, *(s16 *)D_82305A70);
+    node = func_8005049C(setup->uiTree, 0x62617231);
+    func_81700974(2, 0, ((UiNode *)node)->y, 8, 0, &px, &py, 0);
     if (arg1 == 0) {
         func_81700C70(0);
     }
@@ -1329,16 +1276,15 @@ extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 extern void func_81700908();
 s32 func_823008CC(s32);
 extern void func_8230125C();
-extern s32 D_82305EAC;
 
 void func_82303038(void) {
     BgStage_DrawFrame();
     if (func_823008CC(0) == 0) {
-        func_800503A4(D_82305EA0);
+        func_800503A4((u8 *)gCupSelect.uiTree);
         func_81700908();
         func_82302B44();
         func_8230125C();
-        Geo_RenderRootNode(D_82305EAC);
+        Geo_RenderRootNode(gCupSelect.geoRoot);
     }
     func_823008CC(1);
     func_80008648();
@@ -1352,7 +1298,6 @@ extern void func_800226C0(s32 arg0);
 extern s32 func_8006A600(s32 arg0, s32 arg1, s32 arg2);
 /* PORT: func_800718B8 is declared in port_types.h */ // PORT: returns the rules record
 extern void *D_80087200;
-// PORT: D_82305EA8 is declared in a header
 
 // Movement-table walk for one entry of D_82305A74 (0x24 bytes per entry). The four
 // direction bits of the button word at D_80087200+8 select one neighbour index each
@@ -1364,7 +1309,7 @@ extern void *D_80087200;
 
 s32 func_823030C4(void) {
     s32 result;
-    s16 *index_ptr = &D_82305E6A;
+    s16 *index_ptr = &gCupSelect.cursorCup;
     void **pool_ptr = &D_80087200;
     s32 start_index;
     s16 next_a;
@@ -1374,7 +1319,7 @@ s32 func_823030C4(void) {
     s32 call_result;
     u32 buttons;
     u32 buttons_final;
-    u8 *entry;
+    unk_D_82305A74 *entry;
 
     result = 0;
     start_index = *index_ptr;
@@ -1386,32 +1331,32 @@ s32 func_823030C4(void) {
     }
     buttons = *(u16 *)((u8 *)(*pool_ptr) + 8);
     if (buttons & 0x800) {
-        entry = &D_82305A74[(*index_ptr) * 36];
-        next_a = *(s16 *)(entry + 0x10);
+        entry = &D_82305A74[*index_ptr];
+        next_a = entry->next[0];
         if (next_a >= 0) {
             (*index_ptr) = next_a;
             buttons = *(u16 *)((u8 *)(*pool_ptr) + 8);
         }
     }
     if (buttons & 0x400) {
-        entry = &D_82305A74[(*index_ptr) * 36];
-        next_b = *(s16 *)(entry + 0x12);
+        entry = &D_82305A74[*index_ptr];
+        next_b = entry->next[1];
         if (next_b >= 0) {
             (*index_ptr) = next_b;
             buttons = *(u16 *)((u8 *)(*pool_ptr) + 8);
         }
     }
     if (buttons & 0x200) {
-        entry = &D_82305A74[(*index_ptr) * 36];
-        next_c = *(s16 *)(entry + 0x14);
+        entry = &D_82305A74[*index_ptr];
+        next_c = entry->next[2];
         if (next_c >= 0) {
             (*index_ptr) = next_c;
             buttons = *(u16 *)((u8 *)(*pool_ptr) + 8);
         }
     }
     if (buttons & 0x100) {
-        entry = &D_82305A74[(*index_ptr) * 36];
-        next_d = *(s16 *)(entry + 0x16);
+        entry = &D_82305A74[*index_ptr];
+        next_d = entry->next[3];
         if (next_d >= 0) {
             (*index_ptr) = next_d;
         }
@@ -1420,21 +1365,21 @@ s32 func_823030C4(void) {
         func_800226C0(1);
     }
     {
-        entry = &D_82305A74[(*index_ptr) * 36];
+        entry = &D_82305A74[*index_ptr];
         buttons_final = *(u16 *)((u8 *)(*pool_ptr) + 8);
         if (buttons_final & 0x8000) {
             result = 1;
-            D_82305E6C = (*index_ptr);
+            gCupSelect.chosenCup = (*index_ptr);
             func_800226C0(0x8C);
         } else if (buttons_final & 0x4000) {
             result = 1;
-            D_82305E6C = -1;
+            gCupSelect.chosenCup = -1;
             func_800226C0(3);
         } else if (buttons_final & 0x10) {
-            call_result = func_8006A600(*(u16 *)entry, 1, (s32) * (s16 *)D_82305A70);
+            call_result = func_8006A600(entry->cupId, 1, (s32) * (s16 *)D_82305A70);
             result = 1;
-            D_82305E6C = -2;
-            D_82305EA8 = func_800718B8(call_result);
+            gCupSelect.chosenCup = -2;
+            gCupSelect.rules = func_800718B8(call_result);
             func_800226C0(0xD2);
         }
     }
@@ -1442,16 +1387,13 @@ s32 func_823030C4(void) {
 }
 
 /* mkdraft:func_82303308 begin */
-extern s16 D_82305E68[];
 extern void *D_80087200;
 s32 func_82305A28();
 extern void func_800226C0(s32 arg0);
 
-// Controller-driven counter: D_82305E6E is stepped down/up by the 0x200/0x100
-// flags at D_80087200+0x8 and clamped to [0, ceiling]. The ceiling is the u16
-// at +0x1C of the record D_82305E68[D_82305E68[2]] (s16 index at D_82305E68+4,
-// scaled by two). When the counter differs from the value saved at entry,
-// func_800226C0(1) is called. The 0x8000/0x4000 flags latch D_82305E70 from the
+// Controller-driven counter: gCupSelect.cursorLevel is stepped down/up by the 0x200/0x100
+// flags at D_80087200+0x8 and clamped to [0, ceiling], ceiling = levelCount[chosenCup]. When the counter differs from the value saved at entry,
+// func_800226C0(1) is called. The 0x8000/0x4000 flags latch gCupSelect.chosenLevel from the
 // counter (or -1) and return 1; otherwise the function returns 0.
 
 s32 func_82303308(void)
@@ -1465,13 +1407,13 @@ s32 func_82303308(void)
     s16 counterUp;
     s32 current;
     s32 buttons;
-    // Pointer form: each access reloads D_82305E6E through %hi/%lo, matching
+    // Pointer form: each access reloads gCupSelect.cursorLevel through %hi/%lo, matching
     // the two lui/addiu pairs in the target.
-    s16 *counterPtr = &D_82305E6E;
+    s16 *counterPtr = &gCupSelect.cursorLevel;
 
     result = 0;
-    ceiling = (s32) (*((u16 *) (((u8 *) (&D_82305E68[*((s16 *) (((u8 *) D_82305E68) + 4))])) + 0x1C)));
-    previous = (s32) (*((s16 *) (((u8 *) D_82305E68) + 6)));
+    ceiling = gCupSelect.levelCount[gCupSelect.chosenCup];
+    previous = gCupSelect.cursorLevel;
     if (func_82300F4C() == 0)
     {
         return 0;
@@ -1496,10 +1438,6 @@ s32 func_82303308(void)
         if (counterUp >= ceiling)
         {
             counterUp = ceiling - 1;
-            // FAKE: dead re-read of the ceiling; diff score 285 without it. The
-            // extra load extends the ceiling web so the counter reload colors a0
-            // and the clamp keeps its sll/sra truncation.
-            ceiling = (*((u16 *) (((u8 *) (&D_82305E68[*((s16 *) (((u8 *) D_82305E68) + 4))])) + 0x1C)));
             *counterPtr = counterUp;
         }
     }
@@ -1513,21 +1451,20 @@ s32 func_82303308(void)
     {
         result = 1;
         selected = *counterPtr;
-        D_82305E70 = selected;
+        gCupSelect.chosenLevel = selected;
         func_800226C0(0x8D);
     }
     else if (buttons & 0x4000)
     {
         result = 1;
-        D_82305E70 = -1;
+        gCupSelect.chosenLevel = -1;
         func_800226C0(3);
     }
     return result;
 }
 /* mkdraft:func_82303308 end */
 
-extern s16 D_82305E68[];
-s32 func_82303488(void) { s32 result = 0; s16 *counter = D_82305E68; if (func_82300AB4()) result = 1; if (func_82300F4C()) result |= 2; if (result == 3) { if (++counter[0] < 2) result = 0; } else result = 0; return result; }
+s32 func_82303488(void) { s32 result = 0; s16 *counter = &gCupSelect.frameCount; if (func_82300AB4()) result = 1; if (func_82300F4C()) result |= 2; if (result == 3) { if (++counter[0] < 2) result = 0; } else result = 0; return result; }
 
 extern void StageLoader_WaitForRetrace(void);
 // PORT: main_pool_pop_state is declared in main_pool.h
@@ -1541,21 +1478,21 @@ extern void func_800225C4(s32);
 s32 func_82303508(void) {
     s32 result;
     s32 ready;
-    u8 *entry;
+    unk_D_82305A74 *entry;
     s16 *counter;
 
     result = 0;
-    entry = &D_82305A74[D_82305E6C * 36];
-    counter = D_82305E68;
+    entry = &D_82305A74[gCupSelect.chosenCup];
+    counter = &gCupSelect.frameCount;
     ready = func_82305A4C();
     if (ready == 0) {
         return 0;
     }
-    if (D_82305E98 == 0) {
+    if (gCupSelect.cupImage == NULL) {
         if (++counter[0] >= 2) {
             StageLoader_WaitForRetrace();
             main_pool_pop_state(0x63776C70);
-            D_82305E98 = func_8004D690(*(s16 *)(entry + 8));
+            gCupSelect.cupImage = func_8004D690(entry->background);
             main_pool_push_state(0x63776C70);
             func_80008624();
             func_82300020(0);
@@ -1572,9 +1509,8 @@ s32 func_82303508(void) {
 
 s32 func_8230362C(s32 arg0, s32 arg1) {
     s32 result;
-    s32 *reset = &D_82305E98;
+    CupSelectState *timer = &gCupSelect;
     unk_D_82305A74 *entry;
-    s16 *timer = D_82305E68;
     result = arg0;
     switch (arg0) {
     case 0:
@@ -1600,33 +1536,33 @@ s32 func_8230362C(s32 arg0, s32 arg1) {
         break;
     case 2:
         if (func_823030C4() != 0) {
-            timer[3] = 0;
-            timer[4] = -1;
-            if ((timer[2]) >= 0) {
-                entry = &((unk_D_82305A74 *)D_82305A74)[(timer[2])];
-                if (*(s16 *)&entry->unk_00[2] >= 2) {
-                    timer[3] = (u16)D_82305E68[(timer[2]) + 14] - 1;
-                    func_81700B8C(2, (const char *)func_8004C874((u16)D_82305E68[(timer[2]) + 6], (u16)D_82305E68[(timer[2]) + 10]));
+            timer->cursorLevel = 0;
+            timer->chosenLevel = -1;
+            if (timer->chosenCup >= 0) {
+                entry = &D_82305A74[timer->chosenCup];
+                if (entry->levelMax >= 2) {
+                    timer->cursorLevel = timer->levelCount[timer->chosenCup] - 1;
+                    func_81700B8C(2, (const char *)func_8004C874(timer->nameArchive[timer->chosenCup], timer->nameEntry[timer->chosenCup]));
                     func_81700C0C(2);
                     result = 3;
-                    func_82305988(*(u16 *)entry->unk_00, D_82305E84[timer[2]]);
+                    func_82305988(entry->cupId, timer->levelCount[timer->chosenCup]);
                     func_823059D4();
                     func_82300A78();
-                    *(u16 *)((u8 *)reset - 38) &= 0xFFFE;
+                    timer->flags &= 0xFFFE;
                     func_82300F34();
-                } else if (*(s16 *)&entry->unk_00[10] == 0) {
+                } else if (entry->needsEntry == 0) {
                     result = 5;
-                    *reset = 0;
-                    *(u16 *)((u8 *)reset - 38) |= 4;
-                    *timer = 0;
+                    timer->cupImage = NULL;
+                    timer->flags |= 4;
+                    timer->frameCount = 0;
                 } else {
                     result = 6;
-                    *timer = 0;
+                    timer->frameCount = 0;
                     func_80035424(15);
                 }
-            } else if ((timer[2]) == -2) {
+            } else if (timer->chosenCup == -2) {
                 result = 4;
-                *timer = 0;
+                timer->frameCount = 0;
                 func_82300A78();
                 func_82300F34();
             } else {
@@ -1644,17 +1580,17 @@ s32 func_8230362C(s32 arg0, s32 arg1) {
         break;
     case 3:
         if (func_82303308() != 0) {
-            if (timer[4] >= 0) {
+            if (timer->chosenLevel >= 0) {
                 unk_D_82305A74 *entry;
-                entry = &((unk_D_82305A74 *)D_82305A74)[timer[2]];
-                if (*(s16 *)&entry->unk_00[10] == 0) {
+                entry = &D_82305A74[timer->chosenCup];
+                if (entry->needsEntry == 0) {
                     result = 5;
-                    *reset = 0;
-                    *(u16 *)((u8 *)reset - 38) |= 4;
-                    *timer = 0;
+                    timer->cupImage = NULL;
+                    timer->flags |= 4;
+                    timer->frameCount = 0;
                 } else {
                     result = 6;
-                    *timer = 0;
+                    timer->frameCount = 0;
                     func_80035424(15);
                 }
                 func_82305A0C();
@@ -1663,7 +1599,7 @@ s32 func_8230362C(s32 arg0, s32 arg1) {
                 func_81700D44(2);
                 func_823059F0();
                 func_8230099C();
-                *(u16 *)((u8 *)reset - 38) |= 1;
+                timer->flags |= 1;
                 func_82300F1C();
             }
         }
@@ -1674,7 +1610,7 @@ s32 func_8230362C(s32 arg0, s32 arg1) {
         }
         break;
     case 6:
-        if (++*timer >= 20) {
+        if (++timer->frameCount >= 20) {
             result = 7;
             StageContext_SetClearColor(1);
             StageFade_StartFromTransparent(5);
@@ -1691,7 +1627,7 @@ s32 func_8230362C(s32 arg0, s32 arg1) {
 s32 func_82303A04(s32 arg0, s32 arg1) {
     s32 result;
     s32 state;
-    u8 *entry;
+    unk_D_82305A74 *entry;
 
     result = 0;
     state = 0;
@@ -1699,11 +1635,11 @@ s32 func_82303A04(s32 arg0, s32 arg1) {
         state = 1;
     }
     func_8004C09C(263);
-    D_82305E94 = func_8004D690(12);
+    gCupSelect.wipeImage = func_8004D690(12);
     func_82302320(arg0, arg1);
     main_pool_push_state(0x63776C70);
-    entry = &D_82305A74[D_82305E6A * 36];
-    D_82305E98 = func_8004D690(*(s16 *)(entry + 8));
+    entry = &D_82305A74[gCupSelect.cursorCup];
+    gCupSelect.cupImage = func_8004D690(entry->background);
     func_80008624();
     if (StageContext_GetFadeMode() != 0) {
         func_800086A4(2);
@@ -1719,7 +1655,7 @@ s32 func_82303A04(s32 arg0, s32 arg1) {
         func_82303038();
         state = func_8230362C(state, arg1);
     } while (state != 8);
-    if (D_82305E6C == -2) {
+    if (gCupSelect.chosenCup == -2) {
         result = 2;
     }
     StageLoader_WaitForRetrace();
@@ -1728,11 +1664,11 @@ s32 func_82303A04(s32 arg0, s32 arg1) {
 }
 
 s32 func_82303B5C(void) {
-    s16 *p = &D_82305E6C;
+    s16 *p = &gCupSelect.chosenCup;
     s32 var_v1 = 0;
     s32 var_a0 = 0;
     if (*p >= 0) var_v1 = *p + 1;
-    if (D_82305E70 >= 0) var_a0 = D_82305E70 + 1;
+    if (gCupSelect.chosenLevel >= 0) var_a0 = gCupSelect.chosenLevel + 1;
     return (var_a0 << 16) | var_v1;
 }
 
@@ -1743,13 +1679,11 @@ extern u8 *func_80047588(s32 flags, s32 side);// PORT: as defined in game/src/47
 extern void func_80047610(void);
 extern void func_8004C398(void);
 extern void func_80055948(s32);
-extern void func_80055EF0(u8 *, s32);
 extern void func_80008624(void);
 extern void StageLoader_WaitForRetrace(void);
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern s32 func_82303A04(s32, s32);
-// PORT: D_82305EA8 is declared in a header
 extern u8 D_1000000;
 extern u8 D_446E30;
 extern u8 D_447D00;
@@ -1757,9 +1691,10 @@ extern u8 D_447D00;
 extern u8 fragment83_ROM_START;
 extern u8 fragment84_ROM_START;
 
-void func_82303B94(s32 arg0, s8 *arg1) {
-    // FAKE: alias so uopt loads D_82305EA8 as lui/lw (direct global read hoists its address into an s-register); 1085 without
-    void **D_82305EA8_ptr = &D_82305EA8; // PORT: pointer-wide
+// Fragment entry. Returns func_82303B5C's (chosenLevel + 1) << 16 | (chosenCup + 1), 0 after B. PORT: retail is void
+// and returns func_82303B5C's result left in v0; func_800669C4 uses it.
+s32 func_82303B94(s32 arg0, s8 *arg1) {
+    struct BattleRules **D_82305EA8_ptr = &gCupSelect.rules;
     s32 var_a1;
     u32 var_s0;
     s32 var_s2;
@@ -1780,7 +1715,7 @@ void func_82303B94(s32 arg0, s8 *arg1) {
     } else {
         var_a1 = 0;
     }
-    func_80055EF0(D_82305D70, var_a1);
+    func_80055EF0(&D_82305D70, var_a1);
     func_80008624();
     do {
         main_pool_push_state(0x6C6F6F70);
@@ -1794,9 +1729,9 @@ void func_82303B94(s32 arg0, s8 *arg1) {
             case 2:
                 var_s0 = 1;
                 if ((*D_82305EA8_ptr) != NULL) {
-                    Fragment_LoadAndCall(((u32) ((s32) &D_82C00000 & 0x0FF00000) >> 0x14) - 0x10, &fragment83_ROM_START, &fragment84_ROM_START, 0, *D_82305EA8_ptr);
+                    Fragment_LoadAndCall(((u32) ((s32) &D_82C00000 & 0x0FF00000) >> 0x14) - 0x10, &fragment83_ROM_START, &fragment84_ROM_START, 0, (uintptr_t)*D_82305EA8_ptr);
                 }
-                var_s2 = (D_82305E6A + 1) & 0xFFFF;
+                var_s2 = (gCupSelect.cursorCup + 1) & 0xFFFF;
                 break;
         }
         main_pool_pop_state(0x6C6F6F70);
@@ -1804,6 +1739,6 @@ void func_82303B94(s32 arg0, s8 *arg1) {
     StageLoader_WaitForRetrace();
     func_80047610();
     main_pool_pop_state(0x4350534C);
-    func_82303B5C();
+    return func_82303B5C();
 }
 /* mkdraft:func_82303B94 end */

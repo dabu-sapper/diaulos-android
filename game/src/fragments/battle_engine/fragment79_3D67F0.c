@@ -189,7 +189,7 @@ void DoubleTextureTrail_RotateVertexOffset(f32 arg0, f32 *arg1, f32 arg2) {
     UNUSED f32 pad[16]; // FAKE: inherited unused matrix-sized storage.
     f32 sp30[4][4];
     f32 degrees = 360.0f;
-    f32 two_pi = 6.2831855f;
+    f32 two_pi = TWO_PI_F;
     guRotateF(sp30, (degrees * arg0) / two_pi, 1.0f, 0.0f, 0.0f);
     guMtxXFMF(sp30, 0.0f, 0.0f, arg2, &arg1[0], &arg1[1], &arg1[2]);
 }

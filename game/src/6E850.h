@@ -200,4 +200,21 @@ void func_800711A8(void);
 s32 func_800711B0(void);
 void func_800711EC(s32 arg0);
 
+
+/* Decomp additions (sync): types and declarations the port header did not have yet. */
+typedef struct unk_func_8007074C_arg0 {
+    /* 0x00 */ u8 pad_00[0x1A];
+    /* 0x1A */ s16 unk_1A;
+    /* 0x1C */ u8 pad_1C;
+    /* 0x1D */ u8 unk_1D;
+} unk_func_8007074C_arg0;
+typedef struct unk_func_8007074C_state {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ u8 pad_08[4];
+    /* 0x0C */ Model_8006FF80 *unk_0C[3];
+} unk_func_8007074C_state;
+
 #endif // _6E850_H_

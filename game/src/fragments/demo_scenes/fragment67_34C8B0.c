@@ -24,7 +24,8 @@ extern void func_800476A0(void *groups, s32 count); // PORT: groups is a struct 
 
 extern F67Flow D_8291BE78;
 
-extern F67UiRow D_829172D8[];
+// PORT: three rows (0x44 bytes each on the N64): unsized, the lifter took only the first
+extern F67UiRow D_829172D8[3];
 
 
 extern s32 func_80055948(s32 arg0);
@@ -77,18 +78,19 @@ void func_8290FE04(s16 arg0) {
     func_8290FDB0(arg0);
 }
 
-extern F67ColorRow D_82917318[], D_82917314[];
+// PORT: the decomp read the rows' colour pointers through D_82917318 / D_82917314 (row + 0x40 / + 0x3C on the N64,
+// stride 0x44); on the host they are the rows' background / foreground fields
 extern u8 D_829172D0[3], D_829172D4[3];
 
 void func_8290FF14(F67DisplayRecord* state) {
     switch (state->flags) {
         case 1:
-            state->background[0] = Math_StepToS32(state->background[0], D_82917318[D_8291BE8C].color[0], 50, 50);
-            state->background[1] = Math_StepToS32(state->background[1], D_82917318[D_8291BE8C].color[1], 50, 50);
-            state->background[2] = Math_StepToS32(state->background[2], D_82917318[D_8291BE8C].color[2], 50, 50);
-            state->foreground[0] = Math_StepToS32(state->foreground[0], D_82917314[D_8291BE8C].color[0], 50, 50);
-            state->foreground[1] = Math_StepToS32(state->foreground[1], D_82917314[D_8291BE8C].color[1], 50, 50);
-            state->foreground[2] = Math_StepToS32(state->foreground[2], D_82917314[D_8291BE8C].color[2], 50, 50);
+            state->background[0] = Math_StepToS32(state->background[0], D_829172D8[D_8291BE8C].background[0], 50, 50);
+            state->background[1] = Math_StepToS32(state->background[1], D_829172D8[D_8291BE8C].background[1], 50, 50);
+            state->background[2] = Math_StepToS32(state->background[2], D_829172D8[D_8291BE8C].background[2], 50, 50);
+            state->foreground[0] = Math_StepToS32(state->foreground[0], D_829172D8[D_8291BE8C].foreground[0], 50, 50);
+            state->foreground[1] = Math_StepToS32(state->foreground[1], D_829172D8[D_8291BE8C].foreground[1], 50, 50);
+            state->foreground[2] = Math_StepToS32(state->foreground[2], D_829172D8[D_8291BE8C].foreground[2], 50, 50);
             if (state->background[0] == D_829172D8[D_8291BE8C].background[0] &&
                 state->background[1] == D_829172D8[D_8291BE8C].background[1] &&
                 state->background[2] == D_829172D8[D_8291BE8C].background[2] &&
@@ -195,7 +197,7 @@ void func_82910510(F67DisplayRecord* state, s16 x, s16 y, s32 width, s32 height)
         s32 drawX;
         s32 drawY;
     } work;
-    work.texture = (u16*)(u32)func_8004C990(0x52, 1);
+    work.texture = (u16*)func_8004C990(0x52, 1);
     if (work.texture != NULL) {
         work.interiorWidth = width - 10;
         work.heightWork = height - 10;
@@ -226,7 +228,7 @@ void func_82910740(F67DisplayRecord* state, s32 x, s32 y, s32 width, s32 height)
     s32 stripWidth;
     s32 textureHeight;
     u16* texture;
-    texture = (u16*)(u32)func_8004C990(0x51, 1);
+    texture = (u16*)func_8004C990(0x51, 1);
     stripWidth = (s32)texture[0] / 4;
     textureHeight = texture[1];
     if (texture != NULL) {
@@ -255,7 +257,7 @@ void func_82910B30(void) {
     s32 stripWidth, textureHeight;
     u16* texture;
     s32 width, height;
-    texture = (u16*)(u32)func_8004C990(0x51, 0);
+    texture = (u16*)func_8004C990(0x51, 0);
     stripWidth = (s32)texture[0] / 4;
     textureHeight = texture[1];
     originX = D_829172D8[D_8291BE80.selection].offsetX + D_8291BE80.x;
@@ -289,7 +291,7 @@ void func_82910FC8(void) {
     s32 stripWidth, textureHeight;
     u16* texture;
     s32 width, height;
-    texture = (u16*)(u32)func_8004C990(0x51, 0);
+    texture = (u16*)func_8004C990(0x51, 0);
     stripWidth = (s32)texture[0] / 4;
     textureHeight = texture[1];
     originX = D_829172D8[D_8291BE80.selection].secondOffsetX + D_8291BE80.x;
@@ -315,7 +317,8 @@ void func_82910FC8(void) {
     }
 }
 
-extern F67TextRow D_829172F8[], D_829172FC[], D_82917300[];
+// PORT: the text ids were read through D_829172F8 / D_829172FC / D_82917300 (row + 0x20 / 0x24 / 0x28, N64 stride
+// 0x44); on the host they are the rows' textIds
 const char D_829177C0[] = "%s";
 const char D_829177C4[] = "%s";
 const char D_829177C8[] = "%s";
@@ -335,9 +338,9 @@ void func_82911418(void) {
     func_800498C4();
     func_800496A4(8, 0);
     func_8004972C(255, 255, 255, 255);
-    func_800495F8(D_8291BE98.x + 0xCE, D_8291BE98.y + 0xC, 1, D_829177C0, func_8004C874(0x1C, D_829172F8[D_8291BE80.selection].id));
-    func_800495F8(D_8291BE80.x + 0x116, D_8291BE80.y + 0x26, 1, D_829177C4, func_8004C874(0x1C, D_829172FC[D_8291BE80.selection].id));
-    func_800495F8(D_8291BE80.x + 0x114, D_8291BE80.y + 0x4E, 1, D_829177C8, func_8004C874(0x1C, D_82917300[D_8291BE80.selection].id));
+    func_800495F8(D_8291BE98.x + 0xCE, D_8291BE98.y + 0xC, 1, D_829177C0, func_8004C874(0x1C, D_829172D8[D_8291BE80.selection].textIds[0]));
+    func_800495F8(D_8291BE80.x + 0x116, D_8291BE80.y + 0x26, 1, D_829177C4, func_8004C874(0x1C, D_829172D8[D_8291BE80.selection].textIds[1]));
+    func_800495F8(D_8291BE80.x + 0x114, D_8291BE80.y + 0x4E, 1, D_829177C8, func_8004C874(0x1C, D_829172D8[D_8291BE80.selection].textIds[2]));
     func_800499EC();
 }
 

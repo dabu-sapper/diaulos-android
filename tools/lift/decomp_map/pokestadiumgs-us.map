@@ -47,7 +47,7 @@ build/lib/libultra.a(string.o)
 build/lib/libultra.a(xprintf.o)
                               build/src/95C0.o (_Printf)
 build/lib/libultra.a(sprintf.o)
-                              build/src/fragments/earls_pokemon_academy/fragment44_204950.o (sprintf)
+                              build/src/fragments/earls_pokemon_academy/fragment44_1EE290.o (sprintf)
 build/lib/libultra.a(syncprintf.o)
                               build/src/27590.o (osSyncPrintf)
 build/lib/libultra.a(createmesgqueue.o)
@@ -357,21 +357,17 @@ Discarded input sections
  .options       0x00000000       0x40 build/src/27590.o
  .reginfo       0x00000000       0x18 build/src/27590.o
  .gptab.data    0x00000000       0x20 build/src/27590.o
- .mdebug        0x00000000     0x1f74 build/src/27590.o
+ .mdebug        0x00000000     0x2030 build/src/27590.o
  .options       0x00000000       0x40 build/src/fragments/gym_leader_castle_clear/fragment1_code.o
  .reginfo       0x00000000       0x18 build/src/fragments/gym_leader_castle_clear/fragment1_code.o
- .gptab.data    0x00000000       0x28 build/src/fragments/gym_leader_castle_clear/fragment1_code.o
+ .gptab.data    0x00000000       0x58 build/src/fragments/gym_leader_castle_clear/fragment1_code.o
  .gptab.bss     0x00000000       0x18 build/src/fragments/gym_leader_castle_clear/fragment1_code.o
- .mdebug        0x00000000     0x2c50 build/src/fragments/gym_leader_castle_clear/fragment1_code.o
+ .mdebug        0x00000000     0x2ea0 build/src/fragments/gym_leader_castle_clear/fragment1_code.o
  .options       0x00000000       0x40 build/src/fragments/debug_model_viewer/fragment69_code.o
  .reginfo       0x00000000       0x18 build/src/fragments/debug_model_viewer/fragment69_code.o
  .gptab.data    0x00000000       0x78 build/src/fragments/debug_model_viewer/fragment69_code.o
  .gptab.bss     0x00000000       0x18 build/src/fragments/debug_model_viewer/fragment69_code.o
  .mdebug        0x00000000     0x500c build/src/fragments/debug_model_viewer/fragment69_code.o
- .options       0x00000000       0x40 build/src/fragments/mobile_stadium/fragment7_BA250.o
- .reginfo       0x00000000       0x18 build/src/fragments/mobile_stadium/fragment7_BA250.o
- .gptab.bss     0x00000000       0x18 build/src/fragments/mobile_stadium/fragment7_BA250.o
- .mdebug        0x00000000     0x8250 build/src/fragments/mobile_stadium/fragment7_BA250.o
  .options       0x00000000       0x40 build/src/fragments/options/fragment22_14A2E0.o
  .reginfo       0x00000000       0x18 build/src/fragments/options/fragment22_14A2E0.o
  .gptab.bss     0x00000000       0x18 build/src/fragments/options/fragment22_14A2E0.o
@@ -396,18 +392,14 @@ Discarded input sections
  .mdebug        0x00000000     0x2e6c build/src/fragments/custom_rules_editor/fragment82_420EA0.o
  .options       0x00000000       0x40 build/src/fragments/battle_prep/fragment20_12C460.o
  .reginfo       0x00000000       0x18 build/src/fragments/battle_prep/fragment20_12C460.o
- .gptab.data    0x00000000       0x28 build/src/fragments/battle_prep/fragment20_12C460.o
+ .gptab.data    0x00000000       0x70 build/src/fragments/battle_prep/fragment20_12C460.o
  .gptab.bss     0x00000000       0x18 build/src/fragments/battle_prep/fragment20_12C460.o
- .mdebug        0x00000000     0x9338 build/src/fragments/battle_prep/fragment20_12C460.o
+ .mdebug        0x00000000     0x9008 build/src/fragments/battle_prep/fragment20_12C460.o
  .options       0x00000000       0x40 build/src/fragments/transfer_pak_select/fragment10_D5250.o
  .reginfo       0x00000000       0x18 build/src/fragments/transfer_pak_select/fragment10_D5250.o
- .gptab.data    0x00000000       0x18 build/src/fragments/transfer_pak_select/fragment10_D5250.o
+ .gptab.data    0x00000000       0x48 build/src/fragments/transfer_pak_select/fragment10_D5250.o
  .gptab.bss     0x00000000       0x18 build/src/fragments/transfer_pak_select/fragment10_D5250.o
- .mdebug        0x00000000     0x2508 build/src/fragments/transfer_pak_select/fragment10_D5250.o
- .options       0x00000000       0x40 build/src/fragments/earls_pokemon_academy/fragment44_204950.o
- .reginfo       0x00000000       0x18 build/src/fragments/earls_pokemon_academy/fragment44_204950.o
- .gptab.bss     0x00000000       0x18 build/src/fragments/earls_pokemon_academy/fragment44_204950.o
- .mdebug        0x00000000     0x1c74 build/src/fragments/earls_pokemon_academy/fragment44_204950.o
+ .mdebug        0x00000000     0x2570 build/src/fragments/transfer_pak_select/fragment10_D5250.o
  .options       0x00000000       0x40 build/src/fragments/eevee_game/fragment61_code.o
  .reginfo       0x00000000       0x18 build/src/fragments/eevee_game/fragment61_code.o
  .gptab.bss     0x00000000       0x18 build/src/fragments/eevee_game/fragment61_code.o
@@ -421,10 +413,6 @@ Discarded input sections
  .reginfo       0x00000000       0x18 build/src/fragments/battle_engine/fragment79_393CA0.o
  .gptab.bss     0x00000000       0x18 build/src/fragments/battle_engine/fragment79_393CA0.o
  .mdebug        0x00000000     0xf900 build/src/fragments/battle_engine/fragment79_393CA0.o
- .options       0x00000000       0x40 build/src/fragments/menu_ui_support/fragment4_AE600.o
- .reginfo       0x00000000       0x18 build/src/fragments/menu_ui_support/fragment4_AE600.o
- .gptab.data    0x00000000       0x18 build/src/fragments/menu_ui_support/fragment4_AE600.o
- .mdebug        0x00000000     0x14e8 build/src/fragments/menu_ui_support/fragment4_AE600.o
  .options       0x00000000       0x40 build/src/fragments/pokemon_quiz/fragment45_22AB80.o
  .reginfo       0x00000000       0x18 build/src/fragments/pokemon_quiz/fragment45_22AB80.o
  .gptab.bss     0x00000000       0x20 build/src/fragments/pokemon_quiz/fragment45_22AB80.o
@@ -449,19 +437,10 @@ Discarded input sections
  .reginfo       0x00000000       0x18 build/src/fragments/earls_pokemon_academy/fragment44_212740.o
  .gptab.bss     0x00000000       0x20 build/src/fragments/earls_pokemon_academy/fragment44_212740.o
  .mdebug        0x00000000     0x2568 build/src/fragments/earls_pokemon_academy/fragment44_212740.o
- .options       0x00000000       0x40 build/src/fragments/menu_widget_library/fragment11_D9DE0.o
- .reginfo       0x00000000       0x18 build/src/fragments/menu_widget_library/fragment11_D9DE0.o
- .gptab.bss     0x00000000       0x18 build/src/fragments/menu_widget_library/fragment11_D9DE0.o
- .mdebug        0x00000000     0x58c4 build/src/fragments/menu_widget_library/fragment11_D9DE0.o
  .options       0x00000000       0x40 build/src/fragments/debug_pokemon_editor/fragment77_code.o
  .reginfo       0x00000000       0x18 build/src/fragments/debug_pokemon_editor/fragment77_code.o
  .gptab.bss     0x00000000       0x28 build/src/fragments/debug_pokemon_editor/fragment77_code.o
  .mdebug        0x00000000     0x3c50 build/src/fragments/debug_pokemon_editor/fragment77_code.o
- .options       0x00000000       0x40 build/src/fragments/chansey_game/fragment56_code.o
- .reginfo       0x00000000       0x18 build/src/fragments/chansey_game/fragment56_code.o
- .gptab.data    0x00000000       0x18 build/src/fragments/chansey_game/fragment56_code.o
- .gptab.bss     0x00000000       0x18 build/src/fragments/chansey_game/fragment56_code.o
- .mdebug        0x00000000     0x6228 build/src/fragments/chansey_game/fragment56_code.o
  .options       0x00000000       0x40 build/src/fragments/demo_scenes/fragment67_34AB40.o
  .reginfo       0x00000000       0x18 build/src/fragments/demo_scenes/fragment67_34AB40.o
  .gptab.bss     0x00000000       0x18 build/src/fragments/demo_scenes/fragment67_34AB40.o
@@ -504,7 +483,7 @@ Discarded input sections
  .reginfo       0x00000000       0x18 build/src/fragments/area_select/fragment17_1154C0.o
  .gptab.data    0x00000000       0x28 build/src/fragments/area_select/fragment17_1154C0.o
  .gptab.bss     0x00000000       0x20 build/src/fragments/area_select/fragment17_1154C0.o
- .mdebug        0x00000000     0x14f0 build/src/fragments/area_select/fragment17_1154C0.o
+ .mdebug        0x00000000     0x14f8 build/src/fragments/area_select/fragment17_1154C0.o
  .options       0x00000000       0x40 build/src/fragments/area_select/fragment17_11A7F0.o
  .reginfo       0x00000000       0x18 build/src/fragments/area_select/fragment17_11A7F0.o
  .gptab.data    0x00000000       0x18 build/src/fragments/area_select/fragment17_11A7F0.o
@@ -515,18 +494,14 @@ Discarded input sections
  .mdebug        0x00000000     0x1538 build/src/fragments/area_select/fragment17_113A60.o
  .options       0x00000000       0x40 build/src/fragments/cup_select/fragment19_121100.o
  .reginfo       0x00000000       0x18 build/src/fragments/cup_select/fragment19_121100.o
- .gptab.data    0x00000000       0x18 build/src/fragments/cup_select/fragment19_121100.o
+ .gptab.data    0x00000000       0x40 build/src/fragments/cup_select/fragment19_121100.o
  .gptab.bss     0x00000000       0x38 build/src/fragments/cup_select/fragment19_121100.o
- .mdebug        0x00000000     0x4a78 build/src/fragments/cup_select/fragment19_121100.o
+ .mdebug        0x00000000     0x4a30 build/src/fragments/cup_select/fragment19_121100.o
  .options       0x00000000       0x40 build/src/fragments/pokemon_quiz/fragment45_2251A0.o
  .reginfo       0x00000000       0x18 build/src/fragments/pokemon_quiz/fragment45_2251A0.o
  .gptab.data    0x00000000       0x28 build/src/fragments/pokemon_quiz/fragment45_2251A0.o
  .gptab.bss     0x00000000       0x18 build/src/fragments/pokemon_quiz/fragment45_2251A0.o
  .mdebug        0x00000000     0x6be8 build/src/fragments/pokemon_quiz/fragment45_2251A0.o
- .options       0x00000000       0x40 build/src/fragments/earls_pokemon_academy/fragment44_1F5F20.o
- .reginfo       0x00000000       0x18 build/src/fragments/earls_pokemon_academy/fragment44_1F5F20.o
- .gptab.data    0x00000000       0x20 build/src/fragments/earls_pokemon_academy/fragment44_1F5F20.o
- .mdebug        0x00000000     0x1404 build/src/fragments/earls_pokemon_academy/fragment44_1F5F20.o
  .options       0x00000000       0x40 build/src/fragments/battle_engine/fragment79_3C40B0.o
  .reginfo       0x00000000       0x18 build/src/fragments/battle_engine/fragment79_3C40B0.o
  .gptab.bss     0x00000000       0x18 build/src/fragments/battle_engine/fragment79_3C40B0.o
@@ -543,12 +518,12 @@ Discarded input sections
  .reginfo       0x00000000       0x18 build/src/fragments/event_battle/fragment24_150C10.o
  .gptab.data    0x00000000       0x28 build/src/fragments/event_battle/fragment24_150C10.o
  .gptab.bss     0x00000000       0x20 build/src/fragments/event_battle/fragment24_150C10.o
- .mdebug        0x00000000     0x5d64 build/src/fragments/event_battle/fragment24_150C10.o
+ .mdebug        0x00000000     0x5d68 build/src/fragments/event_battle/fragment24_150C10.o
  .options       0x00000000       0x40 build/src/fragments/title_screen/fragment16_code.o
  .reginfo       0x00000000       0x18 build/src/fragments/title_screen/fragment16_code.o
- .gptab.data    0x00000000       0x18 build/src/fragments/title_screen/fragment16_code.o
+ .gptab.data    0x00000000       0x30 build/src/fragments/title_screen/fragment16_code.o
  .gptab.bss     0x00000000       0x20 build/src/fragments/title_screen/fragment16_code.o
- .mdebug        0x00000000     0x1554 build/src/fragments/title_screen/fragment16_code.o
+ .mdebug        0x00000000     0x166c build/src/fragments/title_screen/fragment16_code.o
  .options       0x00000000       0x40 build/src/fragments/area_select/fragment17_11B210.o
  .reginfo       0x00000000       0x18 build/src/fragments/area_select/fragment17_11B210.o
  .gptab.bss     0x00000000       0x18 build/src/fragments/area_select/fragment17_11B210.o
@@ -562,7 +537,7 @@ Discarded input sections
  .reginfo       0x00000000       0x18 build/src/fragments/scyther_game/fragment53_code.o
  .gptab.data    0x00000000       0x20 build/src/fragments/scyther_game/fragment53_code.o
  .gptab.bss     0x00000000       0x18 build/src/fragments/scyther_game/fragment53_code.o
- .mdebug        0x00000000     0x340c build/src/fragments/scyther_game/fragment53_code.o
+ .mdebug        0x00000000     0x3408 build/src/fragments/scyther_game/fragment53_code.o
  .options       0x00000000       0x40 build/src/fragments/scyther_game/fragment53_28E360.o
  .reginfo       0x00000000       0x18 build/src/fragments/scyther_game/fragment53_28E360.o
  .gptab.data    0x00000000       0x48 build/src/fragments/scyther_game/fragment53_28E360.o
@@ -575,9 +550,9 @@ Discarded input sections
  .mdebug        0x00000000     0x3378 build/src/fragments/gym_leader_castle/fragment21_144790.o
  .options       0x00000000       0x40 build/src/fragments/gym_leader_castle/fragment21_140B40.o
  .reginfo       0x00000000       0x18 build/src/fragments/gym_leader_castle/fragment21_140B40.o
- .gptab.data    0x00000000       0x28 build/src/fragments/gym_leader_castle/fragment21_140B40.o
- .gptab.bss     0x00000000       0x18 build/src/fragments/gym_leader_castle/fragment21_140B40.o
- .mdebug        0x00000000     0x3ae4 build/src/fragments/gym_leader_castle/fragment21_140B40.o
+ .gptab.data    0x00000000       0x18 build/src/fragments/gym_leader_castle/fragment21_140B40.o
+ .gptab.bss     0x00000000       0x20 build/src/fragments/gym_leader_castle/fragment21_140B40.o
+ .mdebug        0x00000000     0x3ae8 build/src/fragments/gym_leader_castle/fragment21_140B40.o
  .options       0x00000000       0x40 build/src/fragments/gym_leader_castle/fragment21_140700.o
  .reginfo       0x00000000       0x18 build/src/fragments/gym_leader_castle/fragment21_140700.o
  .gptab.bss     0x00000000       0x18 build/src/fragments/gym_leader_castle/fragment21_140700.o
@@ -594,7 +569,7 @@ Discarded input sections
  .reginfo       0x00000000       0x18 build/src/fragments/transfer_pak_error/fragment23_code.o
  .gptab.data    0x00000000       0x18 build/src/fragments/transfer_pak_error/fragment23_code.o
  .gptab.bss     0x00000000       0x18 build/src/fragments/transfer_pak_error/fragment23_code.o
- .mdebug        0x00000000     0x23dc build/src/fragments/transfer_pak_error/fragment23_code.o
+ .mdebug        0x00000000     0x23e0 build/src/fragments/transfer_pak_error/fragment23_code.o
  .options       0x00000000       0x40 build/src/fragments/debug_trainer_viewer/fragment74_code.o
  .reginfo       0x00000000       0x18 build/src/fragments/debug_trainer_viewer/fragment74_code.o
  .gptab.bss     0x00000000       0x18 build/src/fragments/debug_trainer_viewer/fragment74_code.o
@@ -622,14 +597,13 @@ Discarded input sections
  .mdebug        0x00000000     0x5004 build/src/fragments/move_relearner_scene/fragment57_code.o
  .options       0x00000000       0x40 build/src/fragments/credits/fragment66_code.o
  .reginfo       0x00000000       0x18 build/src/fragments/credits/fragment66_code.o
- .gptab.data    0x00000000       0x18 build/src/fragments/credits/fragment66_code.o
+ .gptab.data    0x00000000       0x48 build/src/fragments/credits/fragment66_code.o
  .gptab.bss     0x00000000       0x38 build/src/fragments/credits/fragment66_code.o
- .mdebug        0x00000000     0x40fc build/src/fragments/credits/fragment66_code.o
+ .mdebug        0x00000000     0x4114 build/src/fragments/credits/fragment66_code.o
  .options       0x00000000       0x40 build/src/290C0.o
  .reginfo       0x00000000       0x18 build/src/290C0.o
- .gptab.data    0x00000000       0x18 build/src/290C0.o
- .gptab.bss     0x00000000       0x50 build/src/290C0.o
- .mdebug        0x00000000     0x5c98 build/src/290C0.o
+ .gptab.bss     0x00000000       0x58 build/src/290C0.o
+ .mdebug        0x00000000     0x5c90 build/src/290C0.o
  .options       0x00000000       0x40 build/src/fragments/togepi_game/fragment55_code.o
  .reginfo       0x00000000       0x18 build/src/fragments/togepi_game/fragment55_code.o
  .gptab.data    0x00000000       0x58 build/src/fragments/togepi_game/fragment55_code.o
@@ -671,11 +645,12 @@ Discarded input sections
                 0x00000000       0x10 build/asm/us/pre_main.o
  .options       0x00000000       0x40 build/src/main.o
  .reginfo       0x00000000       0x18 build/src/main.o
- .gptab.bss     0x00000000       0x30 build/src/main.o
- .mdebug        0x00000000      0x9e0 build/src/main.o
+ .gptab.bss     0x00000000       0x28 build/src/main.o
+ .mdebug        0x00000000      0x9bc build/src/main.o
  .options       0x00000000       0x40 build/src/dp_intro.o
  .reginfo       0x00000000       0x18 build/src/dp_intro.o
- .mdebug        0x00000000     0x2350 build/src/dp_intro.o
+ .gptab.bss     0x00000000       0x18 build/src/dp_intro.o
+ .mdebug        0x00000000     0x227c build/src/dp_intro.o
  .options       0x00000000       0x40 build/src/2CA0.o
  .reginfo       0x00000000       0x18 build/src/2CA0.o
  .mdebug        0x00000000      0xe24 build/src/2CA0.o
@@ -696,11 +671,11 @@ Discarded input sections
  .mdebug        0x00000000     0x1e5c build/src/57C0.o
  .options       0x00000000       0x40 build/src/62E0.o
  .reginfo       0x00000000       0x18 build/src/62E0.o
- .mdebug        0x00000000      0xc2c build/src/62E0.o
+ .mdebug        0x00000000      0xcfc build/src/62E0.o
  .options       0x00000000       0x40 build/src/6670.o
  .reginfo       0x00000000       0x18 build/src/6670.o
  .gptab.bss     0x00000000       0x18 build/src/6670.o
- .mdebug        0x00000000     0x179c build/src/6670.o
+ .mdebug        0x00000000     0x1794 build/src/6670.o
  .options       0x00000000       0x40 build/src/7140.o
  .reginfo       0x00000000       0x18 build/src/7140.o
  .gptab.bss     0x00000000       0x18 build/src/7140.o
@@ -719,7 +694,8 @@ Discarded input sections
  .mdebug        0x00000000      0xbd8 build/src/95C0.o
  .options       0x00000000       0x40 build/src/9E00.o
  .reginfo       0x00000000       0x18 build/src/9E00.o
- .mdebug        0x00000000     0x19a0 build/src/9E00.o
+ .gptab.bss     0x00000000       0x18 build/src/9E00.o
+ .mdebug        0x00000000     0x1a08 build/src/9E00.o
  .options       0x00000000       0x40 build/src/AC80.o
  .reginfo       0x00000000       0x18 build/src/AC80.o
  .gptab.data    0x00000000       0x20 build/src/AC80.o
@@ -750,30 +726,30 @@ Discarded input sections
  .mdebug        0x00000000      0x760 build/src/C890.o
  .options       0x00000000       0x40 build/src/CE80.o
  .reginfo       0x00000000       0x18 build/src/CE80.o
- .mdebug        0x00000000     0x3980 build/src/CE80.o
+ .mdebug        0x00000000     0x3a3c build/src/CE80.o
  .options       0x00000000       0x40 build/src/10BB0.o
  .reginfo       0x00000000       0x18 build/src/10BB0.o
- .mdebug        0x00000000     0x34a0 build/src/10BB0.o
+ .mdebug        0x00000000     0x355c build/src/10BB0.o
  .options       0x00000000       0x40 build/src/14640.o
  .reginfo       0x00000000       0x18 build/src/14640.o
  .gptab.data    0x00000000       0x18 build/src/14640.o
- .mdebug        0x00000000     0x47c0 build/src/14640.o
+ .mdebug        0x00000000     0x4854 build/src/14640.o
  .options       0x00000000       0x40 build/src/186C0.o
  .reginfo       0x00000000       0x18 build/src/186C0.o
  .gptab.data    0x00000000       0x20 build/src/186C0.o
- .mdebug        0x00000000     0x2a90 build/src/186C0.o
+ .mdebug        0x00000000     0x2b28 build/src/186C0.o
  .options       0x00000000       0x40 build/src/1A140.o
  .reginfo       0x00000000       0x18 build/src/1A140.o
  .mdebug        0x00000000      0x8a4 build/src/1A140.o
  .options       0x00000000       0x40 build/src/1A360.o
  .reginfo       0x00000000       0x18 build/src/1A360.o
- .mdebug        0x00000000     0x1cd8 build/src/1A360.o
+ .mdebug        0x00000000     0x1d90 build/src/1A360.o
  .options       0x00000000       0x40 build/src/1C2D0.o
  .reginfo       0x00000000       0x18 build/src/1C2D0.o
  .mdebug        0x00000000      0x9c8 build/src/1C2D0.o
  .options       0x00000000       0x40 build/src/1CDC0.o
  .reginfo       0x00000000       0x18 build/src/1CDC0.o
- .mdebug        0x00000000     0x2b60 build/src/1CDC0.o
+ .mdebug        0x00000000     0x2c20 build/src/1CDC0.o
  .options       0x00000000       0x40 build/src/20860.o
  .reginfo       0x00000000       0x18 build/src/20860.o
  .mdebug        0x00000000      0x2b0 build/src/20860.o
@@ -794,7 +770,7 @@ Discarded input sections
  .mdebug        0x00000000      0xe30 build/src/226C0.o
  .options       0x00000000       0x40 build/src/229E0.o
  .reginfo       0x00000000       0x18 build/src/229E0.o
- .mdebug        0x00000000      0xb8c build/src/229E0.o
+ .mdebug        0x00000000      0xb88 build/src/229E0.o
  .options       0x00000000       0x40 build/src/audio_cue_dispatch.o
  .reginfo       0x00000000       0x18 build/src/audio_cue_dispatch.o
  .mdebug        0x00000000      0x7f8 build/src/audio_cue_dispatch.o
@@ -812,7 +788,7 @@ Discarded input sections
  .mdebug        0x00000000      0x57c build/src/25080.o
  .options       0x00000000       0x40 build/src/254A0.o
  .reginfo       0x00000000       0x18 build/src/254A0.o
- .mdebug        0x00000000      0xb68 build/src/254A0.o
+ .mdebug        0x00000000      0xa88 build/src/254A0.o
  .options       0x00000000       0x40 build/src/25B20.o
  .reginfo       0x00000000       0x18 build/src/25B20.o
  .mdebug        0x00000000      0xc18 build/src/25B20.o
@@ -845,7 +821,7 @@ Discarded input sections
  .mdebug        0x00000000      0x328 build/src/35D40.o
  .options       0x00000000       0x40 build/src/35D60.o
  .reginfo       0x00000000       0x18 build/src/35D60.o
- .mdebug        0x00000000     0x122c build/src/35D60.o
+ .mdebug        0x00000000     0x12fc build/src/35D60.o
  .options       0x00000000       0x40 build/src/36220.o
  .reginfo       0x00000000       0x18 build/src/36220.o
  .gptab.bss     0x00000000       0x18 build/src/36220.o
@@ -903,7 +879,7 @@ Discarded input sections
  .mdebug        0x00000000     0x11dc build/src/4EE50.o
  .options       0x00000000       0x40 build/src/4F800.o
  .reginfo       0x00000000       0x18 build/src/4F800.o
- .mdebug        0x00000000     0x2f7c build/src/4F800.o
+ .mdebug        0x00000000     0x304c build/src/4F800.o
  .options       0x00000000       0x40 build/src/517E0.o
  .reginfo       0x00000000       0x18 build/src/517E0.o
  .mdebug        0x00000000     0x5650 build/src/517E0.o
@@ -913,7 +889,7 @@ Discarded input sections
  .mdebug        0x00000000     0x21b4 build/src/56F90.o
  .options       0x00000000       0x40 build/src/585D0.o
  .reginfo       0x00000000       0x18 build/src/585D0.o
- .mdebug        0x00000000     0xaee8 build/src/585D0.o
+ .mdebug        0x00000000     0xaef0 build/src/585D0.o
  .options       0x00000000       0x40 build/src/615D0.o
  .reginfo       0x00000000       0x18 build/src/615D0.o
  .mdebug        0x00000000     0x3a20 build/src/615D0.o
@@ -931,7 +907,7 @@ Discarded input sections
  .mdebug        0x00000000      0x844 build/src/654A0.o
  .options       0x00000000       0x40 build/src/65820.o
  .reginfo       0x00000000       0x18 build/src/65820.o
- .mdebug        0x00000000     0x2ac4 build/src/65820.o
+ .mdebug        0x00000000     0x2b94 build/src/65820.o
  .options       0x00000000       0x40 build/src/65E20.o
  .reginfo       0x00000000       0x18 build/src/65E20.o
  .mdebug        0x00000000     0x1438 build/src/65E20.o
@@ -1003,7 +979,7 @@ Discarded input sections
  .mdebug        0x00000000      0x5b4 build/src/73C80.o
  .options       0x00000000       0x40 build/src/74020.o
  .reginfo       0x00000000       0x18 build/src/74020.o
- .mdebug        0x00000000      0xccc build/src/74020.o
+ .mdebug        0x00000000      0xcc0 build/src/74020.o
  .text          0x00000000        0x0 build/asm/us/data/85DA0.data.o
  .bss           0x00000000        0x0 build/asm/us/data/85DA0.data.o
  .reginfo       0x00000000       0x18 build/asm/us/data/85DA0.data.o
@@ -1126,14 +1102,6 @@ Discarded input sections
  .pdr           0x00000000        0x0 build/asm/us/data/A8600.rodata.o
  .gnu.attributes
                 0x00000000       0x10 build/asm/us/data/A8600.rodata.o
- .text          0x00000000        0x0 build/asm/us/data/unk_bss.bss.o
- .data          0x00000000        0x0 build/asm/us/data/unk_bss.bss.o
- .reginfo       0x00000000       0x18 build/asm/us/data/unk_bss.bss.o
- .MIPS.abiflags
-                0x00000000       0x18 build/asm/us/data/unk_bss.bss.o
- .pdr           0x00000000        0x0 build/asm/us/data/unk_bss.bss.o
- .gnu.attributes
-                0x00000000       0x10 build/asm/us/data/unk_bss.bss.o
  .text          0x00000000        0x0 build/asm/us/data/unk_bss2.bss.o
  .data          0x00000000        0x0 build/asm/us/data/unk_bss2.bss.o
  .reginfo       0x00000000       0x18 build/asm/us/data/unk_bss2.bss.o
@@ -1158,6 +1126,14 @@ Discarded input sections
  .pdr           0x00000000        0x0 build/asm/us/data/unk_bss3.bss.o
  .gnu.attributes
                 0x00000000       0x10 build/asm/us/data/unk_bss3.bss.o
+ .text          0x00000000        0x0 build/asm/us/data/unk_bss3b.bss.o
+ .data          0x00000000        0x0 build/asm/us/data/unk_bss3b.bss.o
+ .reginfo       0x00000000       0x18 build/asm/us/data/unk_bss3b.bss.o
+ .MIPS.abiflags
+                0x00000000       0x18 build/asm/us/data/unk_bss3b.bss.o
+ .pdr           0x00000000        0x0 build/asm/us/data/unk_bss3b.bss.o
+ .gnu.attributes
+                0x00000000       0x10 build/asm/us/data/unk_bss3b.bss.o
  .text          0x00000000        0x0 build/asm/us/data/unk_bss4.bss.o
  .data          0x00000000        0x0 build/asm/us/data/unk_bss4.bss.o
  .reginfo       0x00000000       0x18 build/asm/us/data/unk_bss4.bss.o
@@ -1182,15 +1158,7 @@ Discarded input sections
                 0x00000000       0x10 build/asm/us/data/fragments/gym_leader_castle_clear/fragment1_header.o
  .options       0x00000000       0x40 build/src/fragments/gym_leader_castle_clear/fragment1_tail.o
  .reginfo       0x00000000       0x18 build/src/fragments/gym_leader_castle_clear/fragment1_tail.o
- .mdebug        0x00000000     0x13b8 build/src/fragments/gym_leader_castle_clear/fragment1_tail.o
- .text          0x00000000        0x0 build/asm/us/data/fragments/gym_leader_castle_clear/fragment1_data.data.o
- .bss           0x00000000        0x0 build/asm/us/data/fragments/gym_leader_castle_clear/fragment1_data.data.o
- .reginfo       0x00000000       0x18 build/asm/us/data/fragments/gym_leader_castle_clear/fragment1_data.data.o
- .MIPS.abiflags
-                0x00000000       0x18 build/asm/us/data/fragments/gym_leader_castle_clear/fragment1_data.data.o
- .pdr           0x00000000        0x0 build/asm/us/data/fragments/gym_leader_castle_clear/fragment1_data.data.o
- .gnu.attributes
-                0x00000000       0x10 build/asm/us/data/fragments/gym_leader_castle_clear/fragment1_data.data.o
+ .mdebug        0x00000000     0x1504 build/src/fragments/gym_leader_castle_clear/fragment1_tail.o
  .text          0x00000000        0x0 build/asm/us/data/AC8C0.rodata.o
  .data          0x00000000        0x0 build/asm/us/data/AC8C0.rodata.o
  .bss           0x00000000        0x0 build/asm/us/data/AC8C0.rodata.o
@@ -1200,15 +1168,15 @@ Discarded input sections
  .pdr           0x00000000        0x0 build/asm/us/data/AC8C0.rodata.o
  .gnu.attributes
                 0x00000000       0x10 build/asm/us/data/AC8C0.rodata.o
- .text          0x00000000        0x0 build/asm/us/data/AC8F0.rodata.o
- .data          0x00000000        0x0 build/asm/us/data/AC8F0.rodata.o
- .bss           0x00000000        0x0 build/asm/us/data/AC8F0.rodata.o
- .reginfo       0x00000000       0x18 build/asm/us/data/AC8F0.rodata.o
+ .text          0x00000000        0x0 build/asm/us/data/AC900.rodata.o
+ .data          0x00000000        0x0 build/asm/us/data/AC900.rodata.o
+ .bss           0x00000000        0x0 build/asm/us/data/AC900.rodata.o
+ .reginfo       0x00000000       0x18 build/asm/us/data/AC900.rodata.o
  .MIPS.abiflags
-                0x00000000       0x18 build/asm/us/data/AC8F0.rodata.o
- .pdr           0x00000000        0x0 build/asm/us/data/AC8F0.rodata.o
+                0x00000000       0x18 build/asm/us/data/AC900.rodata.o
+ .pdr           0x00000000        0x0 build/asm/us/data/AC900.rodata.o
  .gnu.attributes
-                0x00000000       0x10 build/asm/us/data/AC8F0.rodata.o
+                0x00000000       0x10 build/asm/us/data/AC900.rodata.o
  .reginfo       0x00000000       0x18 build/asm/us/data/fragments/minigame_shared_graphics/fragment2_header.o
  .MIPS.abiflags
                 0x00000000       0x18 build/asm/us/data/fragments/minigame_shared_graphics/fragment2_header.o
@@ -1246,6 +1214,10 @@ Discarded input sections
  .pdr           0x00000000        0x0 build/asm/us/data/fragments/menu_ui_support/fragment4_header.o
  .gnu.attributes
                 0x00000000       0x10 build/asm/us/data/fragments/menu_ui_support/fragment4_header.o
+ .options       0x00000000       0x40 build/src/fragments/menu_ui_support/fragment4_AE600.o
+ .reginfo       0x00000000       0x18 build/src/fragments/menu_ui_support/fragment4_AE600.o
+ .gptab.data    0x00000000       0x18 build/src/fragments/menu_ui_support/fragment4_AE600.o
+ .mdebug        0x00000000     0x1498 build/src/fragments/menu_ui_support/fragment4_AE600.o
  .options       0x00000000       0x40 build/src/fragments/menu_ui_support/fragment4_AFAA0.o
  .reginfo       0x00000000       0x18 build/src/fragments/menu_ui_support/fragment4_AFAA0.o
  .mdebug        0x00000000     0x3f70 build/src/fragments/menu_ui_support/fragment4_AFAA0.o
@@ -1260,6 +1232,14 @@ Discarded input sections
  .pdr           0x00000000        0x0 build/asm/us/data/fragments/menu_ui_support/fragment4_data.data.o
  .gnu.attributes
                 0x00000000       0x10 build/asm/us/data/fragments/menu_ui_support/fragment4_data.data.o
+ .text          0x00000000        0x0 build/asm/us/data/fragments/menu_ui_support/fragment4_data_B42C0.data.o
+ .bss           0x00000000        0x0 build/asm/us/data/fragments/menu_ui_support/fragment4_data_B42C0.data.o
+ .reginfo       0x00000000       0x18 build/asm/us/data/fragments/menu_ui_support/fragment4_data_B42C0.data.o
+ .MIPS.abiflags
+                0x00000000       0x18 build/asm/us/data/fragments/menu_ui_support/fragment4_data_B42C0.data.o
+ .pdr           0x00000000        0x0 build/asm/us/data/fragments/menu_ui_support/fragment4_data_B42C0.data.o
+ .gnu.attributes
+                0x00000000       0x10 build/asm/us/data/fragments/menu_ui_support/fragment4_data_B42C0.data.o
  .text          0x00000000        0x0 build/asm/us/data/fragments/menu_ui_support/fragment4_rodata_tail.rodata.o
  .data          0x00000000        0x0 build/asm/us/data/fragments/menu_ui_support/fragment4_rodata_tail.rodata.o
  .bss           0x00000000        0x0 build/asm/us/data/fragments/menu_ui_support/fragment4_rodata_tail.rodata.o
@@ -1294,7 +1274,7 @@ Discarded input sections
                 0x00000000       0x10 build/asm/us/data/fragments/free_battle_rules/fragment6_header.o
  .options       0x00000000       0x40 build/src/fragments/free_battle_rules/fragment6_code.o
  .reginfo       0x00000000       0x18 build/src/fragments/free_battle_rules/fragment6_code.o
- .mdebug        0x00000000     0x3924 build/src/fragments/free_battle_rules/fragment6_code.o
+ .mdebug        0x00000000     0x391c build/src/fragments/free_battle_rules/fragment6_code.o
  .text          0x00000000        0x0 build/asm/us/data/fragments/free_battle_rules/fragment6_data.data.o
  .bss           0x00000000        0x0 build/asm/us/data/fragments/free_battle_rules/fragment6_data.data.o
  .reginfo       0x00000000       0x18 build/asm/us/data/fragments/free_battle_rules/fragment6_data.data.o
@@ -1318,6 +1298,10 @@ Discarded input sections
  .pdr           0x00000000        0x0 build/asm/us/data/fragments/mobile_stadium/fragment7_header.o
  .gnu.attributes
                 0x00000000       0x10 build/asm/us/data/fragments/mobile_stadium/fragment7_header.o
+ .options       0x00000000       0x40 build/src/fragments/mobile_stadium/fragment7_BA250.o
+ .reginfo       0x00000000       0x18 build/src/fragments/mobile_stadium/fragment7_BA250.o
+ .gptab.data    0x00000000       0x28 build/src/fragments/mobile_stadium/fragment7_BA250.o
+ .mdebug        0x00000000     0x8250 build/src/fragments/mobile_stadium/fragment7_BA250.o
  .options       0x00000000       0x40 build/src/fragments/mobile_stadium/fragment7_C4C10.o
  .reginfo       0x00000000       0x18 build/src/fragments/mobile_stadium/fragment7_C4C10.o
  .mdebug        0x00000000     0x15b4 build/src/fragments/mobile_stadium/fragment7_C4C10.o
@@ -1399,14 +1383,6 @@ Discarded input sections
  .options       0x00000000       0x40 build/src/fragments/transfer_pak_select/fragment10_D4C50.o
  .reginfo       0x00000000       0x18 build/src/fragments/transfer_pak_select/fragment10_D4C50.o
  .mdebug        0x00000000     0x14d0 build/src/fragments/transfer_pak_select/fragment10_D4C50.o
- .text          0x00000000        0x0 build/asm/us/data/fragments/transfer_pak_select/fragment10_data.data.o
- .bss           0x00000000        0x0 build/asm/us/data/fragments/transfer_pak_select/fragment10_data.data.o
- .reginfo       0x00000000       0x18 build/asm/us/data/fragments/transfer_pak_select/fragment10_data.data.o
- .MIPS.abiflags
-                0x00000000       0x18 build/asm/us/data/fragments/transfer_pak_select/fragment10_data.data.o
- .pdr           0x00000000        0x0 build/asm/us/data/fragments/transfer_pak_select/fragment10_data.data.o
- .gnu.attributes
-                0x00000000       0x10 build/asm/us/data/fragments/transfer_pak_select/fragment10_data.data.o
  .text          0x00000000        0x0 build/asm/us/data/D75D0.rodata.o
  .data          0x00000000        0x0 build/asm/us/data/D75D0.rodata.o
  .bss           0x00000000        0x0 build/asm/us/data/D75D0.rodata.o
@@ -1428,6 +1404,10 @@ Discarded input sections
  .options       0x00000000       0x40 build/src/fragments/menu_widget_library/fragment11_D9520.o
  .reginfo       0x00000000       0x18 build/src/fragments/menu_widget_library/fragment11_D9520.o
  .mdebug        0x00000000      0xe20 build/src/fragments/menu_widget_library/fragment11_D9520.o
+ .options       0x00000000       0x40 build/src/fragments/menu_widget_library/fragment11_D9DE0.o
+ .reginfo       0x00000000       0x18 build/src/fragments/menu_widget_library/fragment11_D9DE0.o
+ .gptab.data    0x00000000       0x20 build/src/fragments/menu_widget_library/fragment11_D9DE0.o
+ .mdebug        0x00000000     0x5914 build/src/fragments/menu_widget_library/fragment11_D9DE0.o
  .options       0x00000000       0x40 build/src/fragments/menu_widget_library/fragment11_E1E10.o
  .reginfo       0x00000000       0x18 build/src/fragments/menu_widget_library/fragment11_E1E10.o
  .mdebug        0x00000000     0x209c build/src/fragments/menu_widget_library/fragment11_E1E10.o
@@ -1445,6 +1425,14 @@ Discarded input sections
  .pdr           0x00000000        0x0 build/asm/us/data/fragments/menu_widget_library/fragment11_data.data.o
  .gnu.attributes
                 0x00000000       0x10 build/asm/us/data/fragments/menu_widget_library/fragment11_data.data.o
+ .text          0x00000000        0x0 build/asm/us/data/fragments/menu_widget_library/fragment11_data_E3A00.data.o
+ .bss           0x00000000        0x0 build/asm/us/data/fragments/menu_widget_library/fragment11_data_E3A00.data.o
+ .reginfo       0x00000000       0x18 build/asm/us/data/fragments/menu_widget_library/fragment11_data_E3A00.data.o
+ .MIPS.abiflags
+                0x00000000       0x18 build/asm/us/data/fragments/menu_widget_library/fragment11_data_E3A00.data.o
+ .pdr           0x00000000        0x0 build/asm/us/data/fragments/menu_widget_library/fragment11_data_E3A00.data.o
+ .gnu.attributes
+                0x00000000       0x10 build/asm/us/data/fragments/menu_widget_library/fragment11_data_E3A00.data.o
  .text          0x00000000        0x0 build/asm/us/data/E3E80.rodata.o
  .data          0x00000000        0x0 build/asm/us/data/E3E80.rodata.o
  .bss           0x00000000        0x0 build/asm/us/data/E3E80.rodata.o
@@ -1545,14 +1533,14 @@ Discarded input sections
  .mdebug        0x00000000     0x1534 build/src/fragments/team_entry/fragment14_FCD40.o
  .options       0x00000000       0x40 build/src/fragments/team_entry/fragment14_FD770.o
  .reginfo       0x00000000       0x18 build/src/fragments/team_entry/fragment14_FD770.o
- .mdebug        0x00000000     0x20f4 build/src/fragments/team_entry/fragment14_FD770.o
+ .mdebug        0x00000000     0x2100 build/src/fragments/team_entry/fragment14_FD770.o
  .options       0x00000000       0x40 build/src/fragments/team_entry/fragment14_FF070.o
  .reginfo       0x00000000       0x18 build/src/fragments/team_entry/fragment14_FF070.o
  .gptab.data    0x00000000       0x20 build/src/fragments/team_entry/fragment14_FF070.o
- .mdebug        0x00000000     0x3278 build/src/fragments/team_entry/fragment14_FF070.o
+ .mdebug        0x00000000     0x3284 build/src/fragments/team_entry/fragment14_FF070.o
  .options       0x00000000       0x40 build/src/fragments/team_entry/fragment14_1025F0.o
  .reginfo       0x00000000       0x18 build/src/fragments/team_entry/fragment14_1025F0.o
- .mdebug        0x00000000     0x33c4 build/src/fragments/team_entry/fragment14_1025F0.o
+ .mdebug        0x00000000     0x33dc build/src/fragments/team_entry/fragment14_1025F0.o
  .options       0x00000000       0x40 build/src/fragments/team_entry/fragment14_104FC0.o
  .reginfo       0x00000000       0x18 build/src/fragments/team_entry/fragment14_104FC0.o
  .gptab.data    0x00000000       0x20 build/src/fragments/team_entry/fragment14_104FC0.o
@@ -1625,14 +1613,6 @@ Discarded input sections
  .reginfo       0x00000000       0x18 build/src/fragments/title_screen/fragment16_10E250.o
  .gptab.data    0x00000000       0x18 build/src/fragments/title_screen/fragment16_10E250.o
  .mdebug        0x00000000     0x298c build/src/fragments/title_screen/fragment16_10E250.o
- .text          0x00000000        0x0 build/asm/us/data/fragments/title_screen/fragment16_data.data.o
- .bss           0x00000000        0x0 build/asm/us/data/fragments/title_screen/fragment16_data.data.o
- .reginfo       0x00000000       0x18 build/asm/us/data/fragments/title_screen/fragment16_data.data.o
- .MIPS.abiflags
-                0x00000000       0x18 build/asm/us/data/fragments/title_screen/fragment16_data.data.o
- .pdr           0x00000000        0x0 build/asm/us/data/fragments/title_screen/fragment16_data.data.o
- .gnu.attributes
-                0x00000000       0x10 build/asm/us/data/fragments/title_screen/fragment16_data.data.o
  .text          0x00000000        0x0 build/asm/us/data/fragments/title_screen/fragment16_10F180.data.o
  .bss           0x00000000        0x0 build/asm/us/data/fragments/title_screen/fragment16_10F180.data.o
  .reginfo       0x00000000       0x18 build/asm/us/data/fragments/title_screen/fragment16_10F180.data.o
@@ -1670,7 +1650,7 @@ Discarded input sections
  .mdebug        0x00000000     0x14e0 build/src/fragments/area_select/fragment17_10F9E0.o
  .options       0x00000000       0x40 build/src/fragments/area_select/fragment17_10FFC0.o
  .reginfo       0x00000000       0x18 build/src/fragments/area_select/fragment17_10FFC0.o
- .mdebug        0x00000000     0x450c build/src/fragments/area_select/fragment17_10FFC0.o
+ .mdebug        0x00000000     0x44f0 build/src/fragments/area_select/fragment17_10FFC0.o
  .text          0x00000000        0x0 build/asm/us/data/fragments/area_select/fragment17_data.data.o
  .bss           0x00000000        0x0 build/asm/us/data/fragments/area_select/fragment17_data.data.o
  .reginfo       0x00000000       0x18 build/asm/us/data/fragments/area_select/fragment17_data.data.o
@@ -1798,6 +1778,22 @@ Discarded input sections
  .pdr           0x00000000        0x0 build/asm/us/data/fragments/gym_leader_castle/fragment21_data.data.o
  .gnu.attributes
                 0x00000000       0x10 build/asm/us/data/fragments/gym_leader_castle/fragment21_data.data.o
+ .text          0x00000000        0x0 build/asm/us/data/fragments/gym_leader_castle/fragment21_data_148760.data.o
+ .bss           0x00000000        0x0 build/asm/us/data/fragments/gym_leader_castle/fragment21_data_148760.data.o
+ .reginfo       0x00000000       0x18 build/asm/us/data/fragments/gym_leader_castle/fragment21_data_148760.data.o
+ .MIPS.abiflags
+                0x00000000       0x18 build/asm/us/data/fragments/gym_leader_castle/fragment21_data_148760.data.o
+ .pdr           0x00000000        0x0 build/asm/us/data/fragments/gym_leader_castle/fragment21_data_148760.data.o
+ .gnu.attributes
+                0x00000000       0x10 build/asm/us/data/fragments/gym_leader_castle/fragment21_data_148760.data.o
+ .text          0x00000000        0x0 build/asm/us/data/fragments/gym_leader_castle/fragment21_data_148C80.data.o
+ .bss           0x00000000        0x0 build/asm/us/data/fragments/gym_leader_castle/fragment21_data_148C80.data.o
+ .reginfo       0x00000000       0x18 build/asm/us/data/fragments/gym_leader_castle/fragment21_data_148C80.data.o
+ .MIPS.abiflags
+                0x00000000       0x18 build/asm/us/data/fragments/gym_leader_castle/fragment21_data_148C80.data.o
+ .pdr           0x00000000        0x0 build/asm/us/data/fragments/gym_leader_castle/fragment21_data_148C80.data.o
+ .gnu.attributes
+                0x00000000       0x10 build/asm/us/data/fragments/gym_leader_castle/fragment21_data_148C80.data.o
  .reginfo       0x00000000       0x18 build/asm/us/data/fragments/options/fragment22_header.o
  .MIPS.abiflags
                 0x00000000       0x18 build/asm/us/data/fragments/options/fragment22_header.o
@@ -2098,7 +2094,7 @@ Discarded input sections
  .mdebug        0x00000000     0x1360 build/src/fragments/lab_pc/fragment31_174460.o
  .options       0x00000000       0x40 build/src/fragments/lab_pc/fragment31_175260.o
  .reginfo       0x00000000       0x18 build/src/fragments/lab_pc/fragment31_175260.o
- .mdebug        0x00000000     0x18a8 build/src/fragments/lab_pc/fragment31_175260.o
+ .mdebug        0x00000000     0x1958 build/src/fragments/lab_pc/fragment31_175260.o
  .options       0x00000000       0x40 build/src/fragments/lab_pc/fragment31_1768F0.o
  .reginfo       0x00000000       0x18 build/src/fragments/lab_pc/fragment31_1768F0.o
  .mdebug        0x00000000     0x1070 build/src/fragments/lab_pc/fragment31_1768F0.o
@@ -2119,7 +2115,7 @@ Discarded input sections
  .mdebug        0x00000000     0x2b98 build/src/fragments/lab_pc/fragment31_186690.o
  .options       0x00000000       0x40 build/src/fragments/lab_pc/fragment31_189760.o
  .reginfo       0x00000000       0x18 build/src/fragments/lab_pc/fragment31_189760.o
- .mdebug        0x00000000     0x313c build/src/fragments/lab_pc/fragment31_189760.o
+ .mdebug        0x00000000     0x3134 build/src/fragments/lab_pc/fragment31_189760.o
  .options       0x00000000       0x40 build/src/fragments/lab_pc/fragment31_18F6D0.o
  .reginfo       0x00000000       0x18 build/src/fragments/lab_pc/fragment31_18F6D0.o
  .mdebug        0x00000000     0x112c build/src/fragments/lab_pc/fragment31_18F6D0.o
@@ -2128,13 +2124,13 @@ Discarded input sections
  .mdebug        0x00000000     0x1c88 build/src/fragments/lab_pc/fragment31_1900C0.o
  .options       0x00000000       0x40 build/src/fragments/lab_pc/fragment31_190BB0.o
  .reginfo       0x00000000       0x18 build/src/fragments/lab_pc/fragment31_190BB0.o
- .mdebug        0x00000000     0x332c build/src/fragments/lab_pc/fragment31_190BB0.o
+ .mdebug        0x00000000     0x3320 build/src/fragments/lab_pc/fragment31_190BB0.o
  .options       0x00000000       0x40 build/src/fragments/lab_pc/fragment31_193D50.o
  .reginfo       0x00000000       0x18 build/src/fragments/lab_pc/fragment31_193D50.o
  .mdebug        0x00000000     0x1710 build/src/fragments/lab_pc/fragment31_193D50.o
  .options       0x00000000       0x40 build/src/fragments/lab_pc/fragment31_194450.o
  .reginfo       0x00000000       0x18 build/src/fragments/lab_pc/fragment31_194450.o
- .mdebug        0x00000000     0x1124 build/src/fragments/lab_pc/fragment31_194450.o
+ .mdebug        0x00000000     0x1120 build/src/fragments/lab_pc/fragment31_194450.o
  .options       0x00000000       0x40 build/src/fragments/lab_pc/fragment31_194C30.o
  .reginfo       0x00000000       0x18 build/src/fragments/lab_pc/fragment31_194C30.o
  .mdebug        0x00000000     0x1304 build/src/fragments/lab_pc/fragment31_194C30.o
@@ -2167,7 +2163,7 @@ Discarded input sections
  .mdebug        0x00000000      0xe18 build/src/fragments/lab_pc/fragment31_19DCA0.o
  .options       0x00000000       0x40 build/src/fragments/lab_pc/fragment31_19DFC0.o
  .reginfo       0x00000000       0x18 build/src/fragments/lab_pc/fragment31_19DFC0.o
- .mdebug        0x00000000     0x1658 build/src/fragments/lab_pc/fragment31_19DFC0.o
+ .mdebug        0x00000000     0x1708 build/src/fragments/lab_pc/fragment31_19DFC0.o
  .options       0x00000000       0x40 build/src/fragments/lab_pc/fragment31_19E800.o
  .reginfo       0x00000000       0x18 build/src/fragments/lab_pc/fragment31_19E800.o
  .mdebug        0x00000000     0x1430 build/src/fragments/lab_pc/fragment31_19E800.o
@@ -2446,7 +2442,7 @@ Discarded input sections
                 0x00000000       0x10 build/asm/us/data/fragments/lab_ui_support/fragment37_header.o
  .options       0x00000000       0x40 build/src/fragments/lab_ui_support/fragment37_code.o
  .reginfo       0x00000000       0x18 build/src/fragments/lab_ui_support/fragment37_code.o
- .mdebug        0x00000000     0x2c14 build/src/fragments/lab_ui_support/fragment37_code.o
+ .mdebug        0x00000000     0x2c10 build/src/fragments/lab_ui_support/fragment37_code.o
  .text          0x00000000        0x0 build/asm/us/data/fragments/lab_ui_support/fragment37_data.data.o
  .bss           0x00000000        0x0 build/asm/us/data/fragments/lab_ui_support/fragment37_data.data.o
  .reginfo       0x00000000       0x18 build/asm/us/data/fragments/lab_ui_support/fragment37_data.data.o
@@ -2622,6 +2618,10 @@ Discarded input sections
  .options       0x00000000       0x40 build/src/fragments/earls_pokemon_academy/fragment44_1F5BD0.o
  .reginfo       0x00000000       0x18 build/src/fragments/earls_pokemon_academy/fragment44_1F5BD0.o
  .mdebug        0x00000000      0xb24 build/src/fragments/earls_pokemon_academy/fragment44_1F5BD0.o
+ .options       0x00000000       0x40 build/src/fragments/earls_pokemon_academy/fragment44_1F5F20.o
+ .reginfo       0x00000000       0x18 build/src/fragments/earls_pokemon_academy/fragment44_1F5F20.o
+ .gptab.data    0x00000000       0x20 build/src/fragments/earls_pokemon_academy/fragment44_1F5F20.o
+ .mdebug        0x00000000     0x1404 build/src/fragments/earls_pokemon_academy/fragment44_1F5F20.o
  .options       0x00000000       0x40 build/src/fragments/earls_pokemon_academy/fragment44_1F6BF0.o
  .reginfo       0x00000000       0x18 build/src/fragments/earls_pokemon_academy/fragment44_1F6BF0.o
  .mdebug        0x00000000     0x152c build/src/fragments/earls_pokemon_academy/fragment44_1F6BF0.o
@@ -2643,6 +2643,10 @@ Discarded input sections
  .options       0x00000000       0x40 build/src/fragments/earls_pokemon_academy/fragment44_2030B0.o
  .reginfo       0x00000000       0x18 build/src/fragments/earls_pokemon_academy/fragment44_2030B0.o
  .mdebug        0x00000000     0x1840 build/src/fragments/earls_pokemon_academy/fragment44_2030B0.o
+ .options       0x00000000       0x40 build/src/fragments/earls_pokemon_academy/fragment44_204950.o
+ .reginfo       0x00000000       0x18 build/src/fragments/earls_pokemon_academy/fragment44_204950.o
+ .gptab.data    0x00000000       0x28 build/src/fragments/earls_pokemon_academy/fragment44_204950.o
+ .mdebug        0x00000000     0x1cbc build/src/fragments/earls_pokemon_academy/fragment44_204950.o
  .options       0x00000000       0x40 build/src/fragments/earls_pokemon_academy/fragment44_205C30.o
  .reginfo       0x00000000       0x18 build/src/fragments/earls_pokemon_academy/fragment44_205C30.o
  .mdebug        0x00000000     0x1e90 build/src/fragments/earls_pokemon_academy/fragment44_205C30.o
@@ -2675,6 +2679,22 @@ Discarded input sections
  .pdr           0x00000000        0x0 build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data.data.o
  .gnu.attributes
                 0x00000000       0x10 build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data.data.o
+ .text          0x00000000        0x0 build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data_214810.data.o
+ .bss           0x00000000        0x0 build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data_214810.data.o
+ .reginfo       0x00000000       0x18 build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data_214810.data.o
+ .MIPS.abiflags
+                0x00000000       0x18 build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data_214810.data.o
+ .pdr           0x00000000        0x0 build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data_214810.data.o
+ .gnu.attributes
+                0x00000000       0x10 build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data_214810.data.o
+ .text          0x00000000        0x0 build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data_2153E0.data.o
+ .bss           0x00000000        0x0 build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data_2153E0.data.o
+ .reginfo       0x00000000       0x18 build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data_2153E0.data.o
+ .MIPS.abiflags
+                0x00000000       0x18 build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data_2153E0.data.o
+ .pdr           0x00000000        0x0 build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data_2153E0.data.o
+ .gnu.attributes
+                0x00000000       0x10 build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data_2153E0.data.o
  .text          0x00000000        0x0 build/asm/us/data/216BB0.rodata.o
  .data          0x00000000        0x0 build/asm/us/data/216BB0.rodata.o
  .bss           0x00000000        0x0 build/asm/us/data/216BB0.rodata.o
@@ -2934,7 +2954,7 @@ Discarded input sections
                 0x00000000       0x10 build/asm/us/data/fragments/golbat_game/fragment49_header.o
  .options       0x00000000       0x40 build/src/fragments/golbat_game/fragment49_code.o
  .reginfo       0x00000000       0x18 build/src/fragments/golbat_game/fragment49_code.o
- .mdebug        0x00000000     0x8930 build/src/fragments/golbat_game/fragment49_code.o
+ .mdebug        0x00000000     0x8754 build/src/fragments/golbat_game/fragment49_code.o
  .text          0x00000000        0x0 build/asm/us/data/fragments/golbat_game/fragment49_data.data.o
  .bss           0x00000000        0x0 build/asm/us/data/fragments/golbat_game/fragment49_data.data.o
  .reginfo       0x00000000       0x18 build/asm/us/data/fragments/golbat_game/fragment49_data.data.o
@@ -3191,14 +3211,10 @@ Discarded input sections
  .pdr           0x00000000        0x0 build/asm/us/data/fragments/chansey_game/fragment56_header.o
  .gnu.attributes
                 0x00000000       0x10 build/asm/us/data/fragments/chansey_game/fragment56_header.o
- .text          0x00000000        0x0 build/asm/us/data/fragments/chansey_game/fragment56_data.data.o
- .bss           0x00000000        0x0 build/asm/us/data/fragments/chansey_game/fragment56_data.data.o
- .reginfo       0x00000000       0x18 build/asm/us/data/fragments/chansey_game/fragment56_data.data.o
- .MIPS.abiflags
-                0x00000000       0x18 build/asm/us/data/fragments/chansey_game/fragment56_data.data.o
- .pdr           0x00000000        0x0 build/asm/us/data/fragments/chansey_game/fragment56_data.data.o
- .gnu.attributes
-                0x00000000       0x10 build/asm/us/data/fragments/chansey_game/fragment56_data.data.o
+ .options       0x00000000       0x40 build/src/fragments/chansey_game/fragment56_code.o
+ .reginfo       0x00000000       0x18 build/src/fragments/chansey_game/fragment56_code.o
+ .gptab.data    0x00000000       0xe8 build/src/fragments/chansey_game/fragment56_code.o
+ .mdebug        0x00000000     0x6c88 build/src/fragments/chansey_game/fragment56_code.o
  .text          0x00000000        0x0 build/asm/us/data/fragments/chansey_game/fragment56_tail.rodata.o
  .data          0x00000000        0x0 build/asm/us/data/fragments/chansey_game/fragment56_tail.rodata.o
  .bss           0x00000000        0x0 build/asm/us/data/fragments/chansey_game/fragment56_tail.rodata.o
@@ -3449,7 +3465,7 @@ Discarded input sections
  .mdebug        0x00000000     0x142c build/src/fragments/minigame_shared_library/fragment64_324FB0.o
  .options       0x00000000       0x40 build/src/fragments/minigame_shared_library/fragment64_325920.o
  .reginfo       0x00000000       0x18 build/src/fragments/minigame_shared_library/fragment64_325920.o
- .mdebug        0x00000000      0xec0 build/src/fragments/minigame_shared_library/fragment64_325920.o
+ .mdebug        0x00000000      0xeb8 build/src/fragments/minigame_shared_library/fragment64_325920.o
  .options       0x00000000       0x40 build/src/fragments/minigame_shared_library/fragment64_326160.o
  .reginfo       0x00000000       0x18 build/src/fragments/minigame_shared_library/fragment64_326160.o
  .mdebug        0x00000000      0xd3c build/src/fragments/minigame_shared_library/fragment64_326160.o
@@ -3576,14 +3592,6 @@ Discarded input sections
  .pdr           0x00000000        0x0 build/asm/us/data/fragments/credits/fragment66_header.o
  .gnu.attributes
                 0x00000000       0x10 build/asm/us/data/fragments/credits/fragment66_header.o
- .text          0x00000000        0x0 build/asm/us/data/fragments/credits/fragment66_data.data.o
- .bss           0x00000000        0x0 build/asm/us/data/fragments/credits/fragment66_data.data.o
- .reginfo       0x00000000       0x18 build/asm/us/data/fragments/credits/fragment66_data.data.o
- .MIPS.abiflags
-                0x00000000       0x18 build/asm/us/data/fragments/credits/fragment66_data.data.o
- .pdr           0x00000000        0x0 build/asm/us/data/fragments/credits/fragment66_data.data.o
- .gnu.attributes
-                0x00000000       0x10 build/asm/us/data/fragments/credits/fragment66_data.data.o
  .text          0x00000000        0x0 build/asm/us/data/fragments/credits/fragment66_tail.rodata.o
  .data          0x00000000        0x0 build/asm/us/data/fragments/credits/fragment66_tail.rodata.o
  .bss           0x00000000        0x0 build/asm/us/data/fragments/credits/fragment66_tail.rodata.o
@@ -3919,7 +3927,7 @@ Discarded input sections
  .mdebug        0x00000000      0x5b8 build/src/fragments/battle_engine/fragment79_374840.o
  .options       0x00000000       0x40 build/src/fragments/battle_engine/fragment79_3749B0.o
  .reginfo       0x00000000       0x18 build/src/fragments/battle_engine/fragment79_3749B0.o
- .mdebug        0x00000000     0x1028 build/src/fragments/battle_engine/fragment79_3749B0.o
+ .mdebug        0x00000000      0xfe0 build/src/fragments/battle_engine/fragment79_3749B0.o
  .options       0x00000000       0x40 build/src/fragments/battle_engine/fragment79_375110.o
  .reginfo       0x00000000       0x18 build/src/fragments/battle_engine/fragment79_375110.o
  .mdebug        0x00000000      0xce8 build/src/fragments/battle_engine/fragment79_375110.o
@@ -4879,12 +4887,6 @@ Linker script and memory map
                 0x00000001                        ASSERT ((SIZEOF (.audio_request_state_data) == 0x10), audio request storage extent changed)
                 0x00000001                        ASSERT ((ADDR (.audio_request_state_data) == D_800918EC), audio request tick address changed)
 
-.fragment1_statics_data
-                0x83503cdc       0x60
- build/src/fragments/gym_leader_castle_clear/fragment1_code.o(.data)
- .data          0x83503cdc       0x60 build/src/fragments/gym_leader_castle_clear/fragment1_code.o
-                0x00000001                        ASSERT ((SIZEOF (.fragment1_statics_data) == 0x60), fragment1 statics extent changed)
-
 .fragment1_timer_bss
                 0x835040e4       0x10
  build/src/fragments/gym_leader_castle_clear/fragment1_code.o(.bss)
@@ -4896,19 +4898,6 @@ Linker script and memory map
  build/src/fragments/debug_model_viewer/fragment69_code.o(.bss)
  .bss           0x8f1dee68      0x410 build/src/fragments/debug_model_viewer/fragment69_code.o
                 0x00000001                        ASSERT ((SIZEOF (.fragment69_table_bss) == 0x410), fragment69 table extent changed)
-
-.fragment7_text_state_bss
-                0x8300f8d8       0x40
- build/src/fragments/mobile_stadium/fragment7_BA250.o(.bss)
- .bss           0x8300f8d8       0x40 build/src/fragments/mobile_stadium/fragment7_BA250.o
-                0x8300f8d8                build/src/fragments/mobile_stadium/fragment7_BA250.o:D_8300F8D8:1
-                0x8300f8e0                build/src/fragments/mobile_stadium/fragment7_BA250.o:D_8300F8E0:1
-                0x8300f8e8                build/src/fragments/mobile_stadium/fragment7_BA250.o:D_8300F8E8:1
-                0x8300f8f0                build/src/fragments/mobile_stadium/fragment7_BA250.o:D_8300F8F0:1
-                0x8300f8f8                build/src/fragments/mobile_stadium/fragment7_BA250.o:D_8300F8F8:1
-                0x8300f900                build/src/fragments/mobile_stadium/fragment7_BA250.o:D_8300F900:1
-                0x8300f908                build/src/fragments/mobile_stadium/fragment7_BA250.o:D_8300F908:1
-                0x8300f910                build/src/fragments/mobile_stadium/fragment7_BA250.o:D_8300F910:1
 
 .fragment22_preview_state
                 0x827034c8       0x20
@@ -4937,30 +4926,15 @@ Linker script and memory map
  build/src/fragments/custom_rules_editor/fragment82_420EA0.o(.data)
  .data          0x82d07428      0x110 build/src/fragments/custom_rules_editor/fragment82_420EA0.o
 
-.fragment20_slot_fade_data
-                0x826155b0      0x1f0
- build/src/fragments/battle_prep/fragment20_12C460.o(.data)
- .data          0x826155b0      0x1f0 build/src/fragments/battle_prep/fragment20_12C460.o
-
 .fragment20_state_bss
                 0x8261a490     0x35e0
  build/src/fragments/battle_prep/fragment20_12C460.o(.bss)
  .bss           0x8261a490     0x35e0 build/src/fragments/battle_prep/fragment20_12C460.o
 
-.fragment10_pulse_data
-                0x8280283c       0x10
- build/src/fragments/transfer_pak_select/fragment10_D5250.o(.data)
- .data          0x8280283c       0x10 build/src/fragments/transfer_pak_select/fragment10_D5250.o
-
 .fragment10_panel_color_bss
                 0x82802a60       0x10
  build/src/fragments/transfer_pak_select/fragment10_D5250.o(.bss)
  .bss           0x82802a60       0x10 build/src/fragments/transfer_pak_select/fragment10_D5250.o
-
-.fragment44_redraw_count_bss
-                0x8af27160       0x10
- build/src/fragments/earls_pokemon_academy/fragment44_204950.o(.bss)
- .bss           0x8af27160       0x10 build/src/fragments/earls_pokemon_academy/fragment44_204950.o
 
 .fragment61_state_bss
                 0x86b17a78      0x4c0
@@ -4979,11 +4953,6 @@ Linker script and memory map
                 0x84195188       0x10
  build/src/fragments/battle_engine/fragment79_393CA0.o(.bss)
  .bss           0x84195188       0x10 build/src/fragments/battle_engine/fragment79_393CA0.o
-
-.fragment4_archive_dispatch_table
-                0x81805c64       0x70
- build/src/fragments/menu_ui_support/fragment4_AE600.o(.rodata)
- .rodata        0x81805c64       0x70 build/src/fragments/menu_ui_support/fragment4_AE600.o
 
 .fragment45_message_timers_bss
                 0x8ab169a6       0xa0
@@ -5016,25 +4985,10 @@ Linker script and memory map
  build/src/fragments/earls_pokemon_academy/fragment44_212740.o(.bss)
  .bss           0x8af3a6f8       0x10 build/src/fragments/earls_pokemon_academy/fragment44_212740.o
 
-.fragment11_panel_color_cache_bss
-                0x8160be5c       0x10
- build/src/fragments/menu_widget_library/fragment11_D9DE0.o(.bss)
- .bss           0x8160be5c       0x10 build/src/fragments/menu_widget_library/fragment11_D9DE0.o
-
 .fragment77_list_cursor_bss
                 0x8f809fa4       0x30
  build/src/fragments/debug_pokemon_editor/fragment77_code.o(.bss)
  .bss           0x8f809fa4       0x30 build/src/fragments/debug_pokemon_editor/fragment77_code.o
-
-.fragment56_drain_counter_data
-                0x86808048       0x10
- build/src/fragments/chansey_game/fragment56_code.o(.data)
- .data          0x86808048       0x10 build/src/fragments/chansey_game/fragment56_code.o
-
-.fragment56_texture_counter_bss
-                0x86807cfc       0x10
- build/src/fragments/chansey_game/fragment56_code.o(.bss)
- .bss           0x86807cfc       0x10 build/src/fragments/chansey_game/fragment56_code.o
 
 .fragment67_34AB40_bss
                 0x8291bc14       0x30
@@ -5107,11 +5061,6 @@ Linker script and memory map
  build/src/fragments/area_select/fragment17_1154C0.o(.bss)
  .bss           0x82210640       0x10 build/src/fragments/area_select/fragment17_1154C0.o
 
-.fragment19_wipe_duration_5B84_data
-                0x82305b84       0x10
- build/src/fragments/cup_select/fragment19_121100.o(.data)
- .data          0x82305b84       0x10 build/src/fragments/cup_select/fragment19_121100.o
-
 .fragment19_transition_5E68_bss
                 0x82305e68       0x80
  build/src/fragments/cup_select/fragment19_121100.o(.bss)
@@ -5126,11 +5075,6 @@ Linker script and memory map
                 0x8ab12cb0     0x19d0
  build/src/fragments/pokemon_quiz/fragment45_2251A0.o(.data)
  .data          0x8ab12cb0     0x19d0 build/src/fragments/pokemon_quiz/fragment45_2251A0.o
-
-.fragment44_select_pulse_data
-                0x8af26580       0x20
- build/src/fragments/earls_pokemon_academy/fragment44_1F5F20.o(.data)
- .data          0x8af26580       0x20 build/src/fragments/earls_pokemon_academy/fragment44_1F5F20.o
 
 .fragment79_side_flags_bss
                 0x8419e918       0x10
@@ -5157,11 +5101,6 @@ Linker script and memory map
  build/src/fragments/title_screen/fragment16_code.o(.bss)
  .bss           0x82001d58      0x160 build/src/fragments/title_screen/fragment16_code.o
 
-.fragment16_fade_lengths_data
-                0x82001cd8       0x20
- build/src/fragments/title_screen/fragment16_code.o(.data)
- .data          0x82001cd8       0x20 build/src/fragments/title_screen/fragment16_code.o
-
 .fragment17_state_10C32_bss
                 0x82210c32       0x10
  build/src/fragments/area_select/fragment17_11B210.o(.bss)
@@ -5187,15 +5126,10 @@ Linker script and memory map
  build/src/fragments/gym_leader_castle/fragment21_144790.o(.data)
  .data          0x82509004       0x10 build/src/fragments/gym_leader_castle/fragment21_144790.o
 
-.fragment21_archive_8D08_data
-                0x825087c0      0x550
- build/src/fragments/gym_leader_castle/fragment21_140B40.o(.data)
- .data          0x825087c0      0x550 build/src/fragments/gym_leader_castle/fragment21_140B40.o
-
-.fragment21_state_8F70_bss
-                0x82508f70       0x10
+.fragment21_state_8D08_bss
+                0x82508d08      0x270
  build/src/fragments/gym_leader_castle/fragment21_140B40.o(.bss)
- .bss           0x82508f70       0x10 build/src/fragments/gym_leader_castle/fragment21_140B40.o
+ .bss           0x82508d08      0x270 build/src/fragments/gym_leader_castle/fragment21_140B40.o
 
 .fragment21_counter_8F7C_bss
                 0x82508f7c       0x10
@@ -5206,11 +5140,6 @@ Linker script and memory map
                 0x82508f78       0x10
  build/src/fragments/gym_leader_castle/fragment21_143DD0.o(.bss)
  .bss           0x82508f78       0x10 build/src/fragments/gym_leader_castle/fragment21_143DD0.o
-
-.fragment21_state_dispatch_table
-                0x82508cd0       0x30
- build/src/fragments/gym_leader_castle/fragment21_143DD0.o(.rodata)
- .rodata        0x82508cd0       0x30 build/src/fragments/gym_leader_castle/fragment21_143DD0.o
 
 .fragment21_state_8FF0_bss
                 0x82508ff0       0x10
@@ -5267,21 +5196,11 @@ Linker script and memory map
  build/src/fragments/credits/fragment66_code.o(.bss)
  .bss           0x82e05938     0x3150 build/src/fragments/credits/fragment66_code.o
 
-.fragment66_intro_state_data
-                0x82e05444       0x10
- build/src/fragments/credits/fragment66_code.o(.data)
- .data          0x82e05444       0x10 build/src/fragments/credits/fragment66_code.o
-
-.audio_queue_prefix_bss
-                0x800d1a90       0x30
- build/src/290C0.o(.data)
- .data          0x800d1a90       0x30 build/src/290C0.o
-                0x800d1a90                gAudioCommandQueue
-
 .audio_remaining_bss
-                0x800d1ab8      0xb80
+                0x800d1a90      0xba0
  build/src/290C0.o(.bss)
- .bss           0x800d1ab8      0xb80 build/src/290C0.o
+ .bss           0x800d1a90      0xba0 build/src/290C0.o
+                0x800d1a90                gAudioCommandQueue
                 0x800d1ab8                gAudioQueuedState
                 0x800d1ad8                gAudioRecentSoundHistory
                 0x800d1b38                gAudioHistorySelection
@@ -5309,7 +5228,6 @@ Linker script and memory map
  build/src/fragments/debug_making_vs/fragment84_code.o(.bss)
  .bss           0x8fc0c768       0x30 build/src/fragments/debug_making_vs/fragment84_code.o
                 0x00000001                        ASSERT ((SIZEOF (.fragment84_text_entry_bss) == 0x30), fragment84 text entry buffer extent changed)
-                0x00000001                        ASSERT ((SIZEOF (.fragment21_archive_8D08_data) == 0x550), fragment21 archive record must retain its compiler section footprint)
                 0x00000001                        ASSERT ((SIZEOF (.fragment73_preview_9A0_bss) == 0x20), fragment73 preview state must keep its 0x20-byte footprint)
                 0x00000001                        ASSERT ((SIZEOF (.fragment53_models_10010_bss) == 0x5a0), fragment53 models must keep four 0x168-byte records)
                 0x00000001                        ASSERT ((SIZEOF (.fragment53_index_D9D0_bss) == 0x10), fragment53 table index must keep its 16-byte compiler footprint)
@@ -5328,26 +5246,18 @@ Linker script and memory map
                 0x00000001                        ASSERT ((SIZEOF (.fragment54_code_bss) == 0x3740), fragment54_code's .bss must end at 0x8660AB50)
                 0x00000001                        ASSERT ((SIZEOF (.fragment57_dialog_context_bss) == 0x100), fragment57 runtime bss must end after func_83300CB0's statics)
                 0x00000001                        ASSERT ((SIZEOF (.fragment66_output_bounds_bss) == 0x3150), fragment66 runtime bss must end after func_82E01CE8's counters)
-                0x00000001                        ASSERT ((SIZEOF (.fragment66_intro_state_data) == 0x10), fragment66 intro state must retain its 16-byte aligned footprint)
-                0x00000001                        ASSERT ((SIZEOF (.fragment19_wipe_duration_5B84_data) == 0x10), fragment19 wipe duration must retain its native aligned input footprint)
                 0x00000001                        ASSERT ((SIZEOF (.fragment19_transition_5E68_bss) == 0x80), fragment19 transition records must retain their native aligned input footprint)
-                0x00000001                        ASSERT ((SIZEOF (.fragment11_panel_color_cache_bss) == 0x10), fragment11 panel color cache must retain its native aligned input footprint)
                 0x00000001                        ASSERT ((SIZEOF (.fragment44_load_state_bss) == 0x10), fragment44 loader state must retain its native aligned input footprint)
                 0x00000001                        ASSERT ((SIZEOF (.fragment44_row_job_bss) == 0x10), fragment44 row-job state must stay below D_8AF2BF40)
                 0x00000001                        ASSERT (((audio_storage_RAM_START == 0x800d1a90) && (audio_storage_RAM_END == 0x800d2630)), audio RAM reservation endpoints moved)
-                0x00000001                        ASSERT ((SIZEOF (.audio_queue_prefix_bss) == 0x30), audio command queue must retain its native aligned input footprint)
-                0x00000001                        ASSERT ((SIZEOF (.audio_remaining_bss) == 0xb80), audio input BSS footprint changed)
+                0x00000001                        ASSERT ((SIZEOF (.audio_remaining_bss) == 0xba0), audio input BSS footprint changed)
                 0x00000001                        ASSERT (((gAudioCommandQueue == 0x800d1a90) && (gAudioQueuedState == 0x800d1ab8)), audio queue prefix moved)
                 0x00000001                        ASSERT (((gAudioRecentSoundHistory == 0x800d1ad8) && (gAudioHistorySelection == 0x800d1b38)), audio history or selection moved)
                 0x00000001                        ASSERT (((D_800D1B40 == 0x800d1b40) && ((D_800D262E + 0x2) == 0x800d2630)), remaining audio object endpoints moved)
                 0x00000001                        ASSERT (((ADDR (.fragment16_state_1D58_bss) == 0x82001d58) && (SIZEOF (.fragment16_state_1D58_bss) == 0x160)), fragment 16 grid state input footprint changed)
-                0x00000001                        ASSERT ((SIZEOF (.fragment4_archive_dispatch_table) == 0x70), fragment 4 archive dispatch table footprint changed)
-                0x00000001                        ASSERT ((SIZEOF (.fragment21_state_dispatch_table) == 0x30), fragment21 state dispatch table must keep nine cases plus IDO alignment)
                 0x00000001                        ASSERT ((SIZEOF (.fragment21_timer_8F78_bss) == 0x10), fragment21 timer halfwords must keep their 16-byte compiler footprint)
                 0x81307278                        .L81307278 = (func_81307228 + 0x50)
                 0x81307280                        .L81307280 = (func_81307228 + 0x58)
-                0x00000001                        ASSERT ((SIZEOF (.fragment20_slot_fade_data) == 0x1f0), fragment 20 slot fade limits footprint changed)
-                0x00000001                        ASSERT ((SIZEOF (.fragment16_fade_lengths_data) == 0x20), fragment 16 fade lengths footprint changed)
                 0x00000001                        ASSERT ((SIZEOF (.fragment10_panel_color_bss) == 0x10), fragment 10 panel color footprint changed)
                 0x00000001                        ASSERT ((SIZEOF (.fragment22_preview_state) == 0x20), fragment 22 preview state footprint changed)
                 0x00000001                        ASSERT ((SIZEOF (.fragment79_random_bytes) == 0x10), fragment 79 random buffer footprint changed)
@@ -5360,7 +5270,6 @@ Linker script and memory map
                 0x8002b3f0                        .L8002B3F0 = (func_8002B2FC + 0xf4)
                 0x8002b400                        .L8002B400 = (func_8002B2FC + 0x104)
                 0x8002b424                        .L8002B424 = (func_8002B2FC + 0x128)
-                0x00000001                        ASSERT ((SIZEOF (.fragment10_pulse_data) == 0x10), fragment 10 pulse statics footprint changed)
                 0x8ab06518                        .L8AB06518 = (func_8AB064C4 + 0x54)
                 0x8ab06528                        .L8AB06528 = (func_8AB064C4 + 0x64)
                 0x8ab06538                        .L8AB06538 = (func_8AB064C4 + 0x74)
@@ -10499,14 +10408,15 @@ Linker script and memory map
  build/asm/us/pre_main.o(.bss)
  .bss           0x800a7e80        0x0 build/asm/us/pre_main.o
  build/src/main.o(.bss)
- .bss           0x800a7e80     0x2b80 build/src/main.o
+ .bss           0x800a7e80     0x2b60 build/src/main.o
                 0x800a7e80                entry_bss
                 0x800a8280                gIdleThread
                 0x800a8430                main_unk_bss1
                 0x800a8830                pThreads
                 0x800a89e0                main_unk_bss2
-                0x800aa9e0                leoDiskID
  build/src/dp_intro.o(.bss)
+ .bss           0x800aa9e0      0xac0 build/src/dp_intro.o
+                0x800aa9e0                D_800AA9E0
  build/src/2CA0.o(.bss)
  build/src/3280.o(.bss)
  build/src/3A00.o(.bss)
@@ -10514,23 +10424,8 @@ Linker script and memory map
  build/src/4420.o(.bss)
  build/src/57C0.o(.bss)
  build/src/62E0.o(.bss)
- build/asm/us/data/unk_bss.bss.o(.bss)
- .bss           0x800aaa00      0x9c0 build/asm/us/data/unk_bss.bss.o
-                0x800aaa00                D_800AAA00
  build/asm/us/data/unk_bss2.bss.o(.bss)
- .bss           0x800ab3c0    0x22ca0 build/asm/us/data/unk_bss2.bss.o
-                0x800ab3c0                D_800AB3C0
-                0x800ab3c4                D_800AB3C4
-                0x800ab3c8                D_800AB3C8
-                0x800ab3cc                D_800AB3CC
-                0x800ab3e4                D_800AB3E4
-                0x800ab400                D_800AB400
-                0x800ab46b                D_800AB46B
-                0x800ab46c                D_800AB46C
-                0x800ab470                D_800AB470
-                0x800ab480                D_800AB480
-                0x800ab490                D_800AB490
-                0x800ab49c                D_800AB49C
+ .bss           0x800ab4a0    0x22bc0 build/asm/us/data/unk_bss2.bss.o
                 0x800ab4a0                D_800AB4A0
                 0x800ab5a0                D_800AB5A0
                 0x800ab9a8                D_800AB9A8
@@ -10592,7 +10487,6 @@ Linker script and memory map
  build/src/7A50.o(.bss)
  build/src/8470.o(.bss)
  build/src/95C0.o(.bss)
- build/src/9E00.o(.bss)
  build/src/AC80.o(.bss)
  build/src/BF50.o(.bss)
  build/src/C180.o(.bss)
@@ -10631,7 +10525,7 @@ Linker script and memory map
  build/src/28D40.o(.bss)
  build/src/290C0.o(.bss)
  build/asm/us/data/unk_bss3.bss.o(.bss)
- .bss           0x800d0510     0x1580 build/asm/us/data/unk_bss3.bss.o
+ .bss           0x800d0510       0xa0 build/asm/us/data/unk_bss3.bss.o
                 0x800d0510                D_800D0510
                 0x800d0518                D_800D0518
                 0x800d051c                D_800D051C
@@ -10643,11 +10537,11 @@ Linker script and memory map
                 0x800d0554                D_800D0554
                 0x800d0558                D_800D0558
                 0x800d05a0                D_800D05A0
+ build/src/9E00.o(.bss)
+ .bss           0x800d05b0      0x9e0 build/src/9E00.o
                 0x800d05b0                D_800D05B0
-                0x800d0f60                D_800D0F60
-                0x800d0f78                D_800D0F78
-                0x800d0f7c                D_800D0F7C
-                0x800d0f80                D_800D0F80
+ build/asm/us/data/unk_bss3b.bss.o(.bss)
+ .bss           0x800d0f90      0xb00 build/asm/us/data/unk_bss3b.bss.o
                 0x800d0f90                D_800D0F90
                 0x800d1210                D_800D1210
                 0x800d1214                D_800D1214
@@ -11291,55 +11185,44 @@ Linker script and memory map
  .data          0x83503ac0        0x0 build/asm/us/data/fragments/gym_leader_castle_clear/fragment1_header.o
                 0x83503ac0                        fragments_1_fragment1_code = .
  build/src/fragments/gym_leader_castle_clear/fragment1_code.o(.data)
-                0x83503ac0                        fragments_1_fragment1_tail = .
- build/src/fragments/gym_leader_castle_clear/fragment1_tail.o(.data)
-                0x83503ac0                        fragments_1_fragment1_data_data = .
- build/asm/us/data/fragments/gym_leader_castle_clear/fragment1_data.data.o(.data)
- .data          0x83503ac0      0x2f0 build/asm/us/data/fragments/gym_leader_castle_clear/fragment1_data.data.o
+ .data          0x83503ac0      0x2f0 build/src/fragments/gym_leader_castle_clear/fragment1_code.o
                 0x83503ac0                D_83503AC0
-                0x83503ac4                D_83503AC4
-                0x83503ac8                D_83503AC8
                 0x83503ad4                D_83503AD4
+                0x83503ad8                D_83503AD8
                 0x83503ae0                D_83503AE0
+                0x83503ae4                D_83503AE4
                 0x83503ae8                D_83503AE8
                 0x83503aec                D_83503AEC
                 0x83503af0                D_83503AF0
                 0x83503af4                D_83503AF4
+                0x83503af8                D_83503AF8
                 0x83503b00                D_83503B00
                 0x83503ba8                D_83503BA8
+                0x83503bac                D_83503BAC
                 0x83503bb0                D_83503BB0
                 0x83503bb4                D_83503BB4
+                0x83503bb8                D_83503BB8
                 0x83503bbc                D_83503BBC
+                0x83503bc0                D_83503BC0
                 0x83503bc4                D_83503BC4
+                0x83503bc8                D_83503BC8
                 0x83503bcc                D_83503BCC
+                0x83503bd0                D_83503BD0
                 0x83503be0                D_83503BE0
                 0x83503be4                D_83503BE4
                 0x83503be8                D_83503BE8
                 0x83503bec                D_83503BEC
                 0x83503c20                D_83503C20
                 0x83503c24                D_83503C24
-                0x83503cdc                D_83503CDC
-                0x83503ce0                D_83503CE0
-                0x83503ce4                D_83503CE4
-                0x83503ce8                D_83503CE8
-                0x83503cec                D_83503CEC
-                0x83503cf0                D_83503CF0
-                0x83503cf4                D_83503CF4
-                0x83503cfc                D_83503CFC
-                0x83503d00                D_83503D00
-                0x83503d10                D_83503D10
-                0x83503d1c                D_83503D1C
-                0x83503d28                D_83503D28
-                0x83503d2c                D_83503D2C
-                0x83503d30                D_83503D30
                 0x83503d34                D_83503D34
                 0x83503d44                D_83503D44
                 0x83503d48                D_83503D48
                 0x83503d4c                D_83503D4C
-                0x83503da0                D_83503DA0
-                0x83503da4                D_83503DA4
+                0x83503d50                D_83503D50
                 0x83503da8                D_83503DA8
                 0x83503dac                D_83503DAC
+                0x83503db0                        fragments_1_fragment1_tail = .
+ build/src/fragments/gym_leader_castle_clear/fragment1_tail.o(.data)
                 0x83503db0                        fragment1_DATA_END = .
                 0x000002f0                        fragment1_DATA_SIZE = ABSOLUTE ((fragment1_DATA_END - fragment1_DATA_START))
                 0x83503db0                        fragment1_RODATA_START = .
@@ -11353,11 +11236,9 @@ Linker script and memory map
                 0x83503e48                D_83503E48
  build/src/fragments/gym_leader_castle_clear/fragment1_code.o(.rodata)
  build/src/fragments/gym_leader_castle_clear/fragment1_tail.o(.rodata)
- .rodata        0x83503e50       0x20 build/src/fragments/gym_leader_castle_clear/fragment1_tail.o
-                0x83503e64                jtbl_83503E64
- build/asm/us/data/AC8F0.rodata.o(.rodata)
- .rodata        0x83503e70      0x970 build/asm/us/data/AC8F0.rodata.o
-                0x83503e70                D_83503E70
+ .rodata        0x83503e50       0x30 build/src/fragments/gym_leader_castle_clear/fragment1_tail.o
+ build/asm/us/data/AC900.rodata.o(.rodata)
+ .rodata        0x83503e80      0x960 build/asm/us/data/AC900.rodata.o
                 0x83503e80                D_83503E80
                 0x83503e84                D_83503E84
                 0x83503e88                D_83503E88
@@ -11647,15 +11528,16 @@ Linker script and memory map
  build/src/fragments/menu_ui_support/fragment4_B2D00.o(.data)
                 0x81805930                        fragments_menu_ui_support_fragment4_data_data = .
  build/asm/us/data/fragments/menu_ui_support/fragment4_data.data.o(.data)
- .data          0x81805930      0x670 build/asm/us/data/fragments/menu_ui_support/fragment4_data.data.o
+ .data          0x81805930      0x330 build/asm/us/data/fragments/menu_ui_support/fragment4_data.data.o
                 0x81805930                D_81805930
                 0x81805940                D_81805940
                 0x81805960                D_81805960
                 0x81805c50                D_81805C50
-                0x81805c60                D_81805C60
-                0x81805c64                jtbl_81805C64
-                0x81805cd4                D_81805CD4
-                0x81805cd8                D_81805CD8
+ build/src/fragments/menu_ui_support/fragment4_AE600.o(.rodata)
+ .rodata        0x81805c60       0x80 build/src/fragments/menu_ui_support/fragment4_AE600.o
+                0x81805ce0                        fragments_menu_ui_support_fragment4_data_B42C0_data = .
+ build/asm/us/data/fragments/menu_ui_support/fragment4_data_B42C0.data.o(.data)
+ .data          0x81805ce0      0x2c0 build/asm/us/data/fragments/menu_ui_support/fragment4_data_B42C0.data.o
                 0x81805ce0                D_81805CE0
                 0x81805ce8                D_81805CE8
                 0x81805d08                D_81805D08
@@ -11690,7 +11572,6 @@ Linker script and memory map
                 0x00000680                        fragment4_DATA_SIZE = ABSOLUTE ((fragment4_DATA_END - fragment4_DATA_START))
                 0x81805fa0                        fragment4_RODATA_START = .
  build/asm/us/data/fragments/menu_ui_support/fragment4_header.o(.rodata)
- build/src/fragments/menu_ui_support/fragment4_AE600.o(.rodata)
  build/src/fragments/menu_ui_support/fragment4_AFAA0.o(.rodata)
  build/src/fragments/menu_ui_support/fragment4_B2D00.o(.rodata)
  .rodata        0x81805fa0       0x30 build/src/fragments/menu_ui_support/fragment4_B2D00.o
@@ -12111,12 +11992,11 @@ Linker script and memory map
  build/asm/us/data/fragments/mobile_stadium/fragment7_header.o(.data)
  .data          0x8300b9a0        0x0 build/asm/us/data/fragments/mobile_stadium/fragment7_header.o
                 0x8300b9a0                        fragments_7_fragment7_BA250 = .
- build/src/fragments/mobile_stadium/fragment7_BA250.o(.data)
                 0x8300b9a0                        fragments_7_fragment7_C4C10 = .
  build/src/fragments/mobile_stadium/fragment7_C4C10.o(.data)
                 0x8300b9a0                        fragments_7_fragment7_data_data = .
  build/asm/us/data/fragments/mobile_stadium/fragment7_data.data.o(.data)
- .data          0x8300b9a0     0x3fb0 build/asm/us/data/fragments/mobile_stadium/fragment7_data.data.o
+ .data          0x8300b9a0     0x3f30 build/asm/us/data/fragments/mobile_stadium/fragment7_data.data.o
                 0x8300b9a0                D_8300B9A0
                 0x8300b9f0                D_8300B9F0
                 0x8300ba40                D_8300BA40
@@ -12423,15 +12303,17 @@ Linker script and memory map
                 0x8300f8b0                D_8300F8B0
                 0x8300f8c0                D_8300F8C0
                 0x8300f8c8                D_8300F8C8
+ build/src/fragments/mobile_stadium/fragment7_BA250.o(.data)
+ .data          0x8300f8d0       0x80 build/src/fragments/mobile_stadium/fragment7_BA250.o
                 0x8300f8d0                D_8300F8D0
-                0x8300f8d8                D_8300F8D8
-                0x8300f8e0                D_8300F8E0
-                0x8300f8e8                D_8300F8E8
-                0x8300f8f0                D_8300F8F0
-                0x8300f8f8                D_8300F8F8
-                0x8300f900                D_8300F900
-                0x8300f908                D_8300F908
-                0x8300f910                D_8300F910
+                0x8300f8d8                build/src/fragments/mobile_stadium/fragment7_BA250.o:D_8300F8D8:1
+                0x8300f8e0                build/src/fragments/mobile_stadium/fragment7_BA250.o:D_8300F8E0:1
+                0x8300f8e8                build/src/fragments/mobile_stadium/fragment7_BA250.o:D_8300F8E8:1
+                0x8300f8f0                build/src/fragments/mobile_stadium/fragment7_BA250.o:D_8300F8F0:1
+                0x8300f8f8                build/src/fragments/mobile_stadium/fragment7_BA250.o:D_8300F8F8:1
+                0x8300f900                build/src/fragments/mobile_stadium/fragment7_BA250.o:D_8300F900:1
+                0x8300f908                build/src/fragments/mobile_stadium/fragment7_BA250.o:D_8300F908:1
+                0x8300f910                build/src/fragments/mobile_stadium/fragment7_BA250.o:D_8300F910:1
                 0x8300f918                D_8300F918
                 0x8300f920                D_8300F920
                 0x8300f924                D_8300F924
@@ -12825,14 +12707,10 @@ Linker script and memory map
  build/src/fragments/transfer_pak_select/fragment10_D4C50.o(.data)
                 0x82802830                        fragments_transfer_pak_select_fragment10_D5250 = .
  build/src/fragments/transfer_pak_select/fragment10_D5250.o(.data)
-                0x82802830                        fragments_transfer_pak_select_fragment10_data_data = .
- build/asm/us/data/fragments/transfer_pak_select/fragment10_data.data.o(.data)
- .data          0x82802830       0xf0 build/asm/us/data/fragments/transfer_pak_select/fragment10_data.data.o
+ .data          0x82802830       0xf0 build/src/fragments/transfer_pak_select/fragment10_D5250.o
                 0x82802830                D_82802830
                 0x82802834                D_82802834
                 0x82802838                D_82802838
-                0x8280283c                D_8280283C
-                0x82802840                D_82802840
                 0x82802844                D_82802844
                 0x8280284c                D_8280284C
                 0x82802854                D_82802854
@@ -12841,6 +12719,7 @@ Linker script and memory map
                 0x82802860                D_82802860
                 0x82802870                D_82802870
                 0x82802874                D_82802874
+                0x82802878                D_82802878
                 0x82802890                D_82802890
                 0x828028b0                D_828028B0
                 0x828028c0                D_828028C0
@@ -12968,13 +12847,13 @@ Linker script and memory map
                 0x816039b0                Fragment11_DrawThickPanelFrame
                 0x81603c84                func_81603C84
                 0x81603cd0                Fragment11_DrawTexturedPanelBorder
-                0x81604024                func_81604024
+                0x81604024                Fragment11_DrawGradientFill
                 0x816044ac                Fragment11_DrawBorderedPanelFill
                 0x816048e0                func_816048E0
                 0x81604944                func_81604944
                 0x816049bc                func_816049BC
                 0x81604a44                func_81604A44
-                0x816054d8                func_816054D8
+                0x816054d8                Fragment11_DrawScrollBarTrack
                 0x816054fc                func_816054FC
                 0x8160551c                func_8160551C
                 0x81605598                func_81605598
@@ -13002,7 +12881,7 @@ Linker script and memory map
                 0x81607360                func_81607360
                 0x816073a0                func_816073A0
                 0x81607408                func_81607408
-                0x81607440                func_81607440
+                0x81607440                Fragment11_DrawScrollBar
                 0x8160762c                func_8160762C
                 0x81607680                func_81607680
                 0x8160771c                func_8160771C
@@ -13092,7 +12971,6 @@ Linker script and memory map
                 0x8160bd00                        fragments_menu_widget_library_fragment11_D9520 = .
  build/src/fragments/menu_widget_library/fragment11_D9520.o(.data)
                 0x8160bd00                        fragments_menu_widget_library_fragment11_D9DE0 = .
- build/src/fragments/menu_widget_library/fragment11_D9DE0.o(.data)
                 0x8160bd00                        fragments_menu_widget_library_fragment11_E1E10 = .
  build/src/fragments/menu_widget_library/fragment11_E1E10.o(.data)
                 0x8160bd00                        fragments_menu_widget_library_fragment11_E35C0 = .
@@ -13101,7 +12979,7 @@ Linker script and memory map
  build/src/fragments/menu_widget_library/fragment11_E3850.o(.data)
                 0x8160bd00                        fragments_menu_widget_library_fragment11_data_data = .
  build/asm/us/data/fragments/menu_widget_library/fragment11_data.data.o(.data)
- .data          0x8160bd00      0x310 build/asm/us/data/fragments/menu_widget_library/fragment11_data.data.o
+ .data          0x8160bd00      0x150 build/asm/us/data/fragments/menu_widget_library/fragment11_data.data.o
                 0x8160bd00                D_8160BD00
                 0x8160bd08                D_8160BD08
                 0x8160bd30                D_8160BD30
@@ -13166,8 +13044,12 @@ Linker script and memory map
                 0x8160be3c                D_8160BE3C
                 0x8160be40                D_8160BE40
                 0x8160be4c                D_8160BE4C
+ build/src/fragments/menu_widget_library/fragment11_D9DE0.o(.data)
+ .data          0x8160be50       0x10 build/src/fragments/menu_widget_library/fragment11_D9DE0.o
                 0x8160be50                D_8160BE50
-                0x8160be5c                D_8160BE5C
+                0x8160be60                        fragments_menu_widget_library_fragment11_data_E3A00_data = .
+ build/asm/us/data/fragments/menu_widget_library/fragment11_data_E3A00.data.o(.data)
+ .data          0x8160be60      0x1b0 build/asm/us/data/fragments/menu_widget_library/fragment11_data_E3A00.data.o
                 0x8160be60                D_8160BE60
                 0x8160be64                D_8160BE64
                 0x8160be68                D_8160BE68
@@ -14371,19 +14253,13 @@ Linker script and memory map
                 0x82001c10                        fragments_title_screen_fragment16_header = .
  build/asm/us/data/fragments/title_screen/fragment16_header.o(.data)
  .data          0x82001c10        0x0 build/asm/us/data/fragments/title_screen/fragment16_header.o
-                0x82001c10                        fragments_title_screen_fragment16_data_data = .
- build/asm/us/data/fragments/title_screen/fragment16_data.data.o(.data)
- .data          0x82001c10       0xf0 build/asm/us/data/fragments/title_screen/fragment16_data.data.o
+                0x82001c10                        fragments_title_screen_fragment16_code_data = .
+ build/src/fragments/title_screen/fragment16_code.o(.data)
+ .data          0x82001c10       0xf0 build/src/fragments/title_screen/fragment16_code.o
                 0x82001c10                D_82001C10
                 0x82001c38                D_82001C38
                 0x82001cd0                D_82001CD0
                 0x82001cd4                D_82001CD4
-                0x82001cd8                D_82001CD8
-                0x82001cdc                D_82001CDC
-                0x82001ce0                D_82001CE0
-                0x82001ce4                D_82001CE4
-                0x82001ce8                D_82001CE8
-                0x82001cec                D_82001CEC
                 0x82001cf0                D_82001CF0
                 0x82001cf4                D_82001CF4
                 0x82001cf8                D_82001CF8
@@ -14415,7 +14291,6 @@ Linker script and memory map
                 0x82001e70                D_82001E70
  build/asm/us/data/fragments/title_screen/fragment16_header.o(.rodata)
                 0x82001ea0                        fragments_title_screen_fragment16_code = .
- build/src/fragments/title_screen/fragment16_code.o(.data)
                 0x82001ea0                        fragments_title_screen_fragment16_tail_data = .
  build/asm/us/data/fragments/title_screen/fragment16_tail.data.o(.data)
  .data          0x82001ea0      0x6b0 build/asm/us/data/fragments/title_screen/fragment16_tail.data.o
@@ -15147,26 +15022,21 @@ Linker script and memory map
  .data          0x82305a70        0x0 build/asm/us/data/fragments/cup_select/fragment19_header.o
                 0x82305a70                        fragments_cup_select_fragment19_121100 = .
  build/src/fragments/cup_select/fragment19_121100.o(.data)
-                0x82305a70                        fragments_cup_select_fragment19_124E40 = .
- build/src/fragments/cup_select/fragment19_124E40.o(.data)
-                0x82305a70                        fragments_cup_select_fragment19_data_data = .
- build/asm/us/data/fragments/cup_select/fragment19_data.data.o(.data)
- .data          0x82305a70      0x2a0 build/asm/us/data/fragments/cup_select/fragment19_data.data.o
+ .data          0x82305a70      0x140 build/src/fragments/cup_select/fragment19_121100.o
                 0x82305a70                D_82305A70
                 0x82305a74                D_82305A74
-                0x82305a78                D_82305A78
-                0x82305a98                D_82305A98
                 0x82305b04                D_82305B04
                 0x82305b34                D_82305B34
-                0x82305b84                D_82305B84
-                0x82305b88                D_82305B88
-                0x82305b8c                D_82305B8C
-                0x82305b90                D_82305B90
                 0x82305b94                D_82305B94
                 0x82305b98                D_82305B98
                 0x82305b9c                D_82305B9C
                 0x82305ba0                D_82305BA0
                 0x82305ba4                D_82305BA4
+                0x82305bb0                        fragments_cup_select_fragment19_124E40 = .
+ build/src/fragments/cup_select/fragment19_124E40.o(.data)
+                0x82305bb0                        fragments_cup_select_fragment19_data_data = .
+ build/asm/us/data/fragments/cup_select/fragment19_data.data.o(.data)
+ .data          0x82305bb0      0x160 build/asm/us/data/fragments/cup_select/fragment19_data.data.o
                 0x82305bb0                D_82305BB0
                 0x82305bc0                D_82305BC0
                 0x82305bcc                D_82305BCC
@@ -15506,11 +15376,9 @@ Linker script and memory map
  build/src/fragments/battle_prep/fragment20_128B10.o(.data)
                 0x82615340                        fragments_battle_prep_fragment20_12BB60 = .
  build/src/fragments/battle_prep/fragment20_12BB60.o(.data)
-                0x82615340                        fragments_battle_prep_fragment20_12C460 = .
- build/src/fragments/battle_prep/fragment20_12C460.o(.data)
                 0x82615340                        fragments_battle_prep_fragment20_data_13D410_data = .
  build/asm/us/data/fragments/battle_prep/fragment20_data_13D410.data.o(.data)
- .data          0x82615340      0x4a0 build/asm/us/data/fragments/battle_prep/fragment20_data_13D410.data.o
+ .data          0x82615340       0x80 build/asm/us/data/fragments/battle_prep/fragment20_data_13D410.data.o
                 0x82615340                D_82615340
                 0x82615344                D_82615344
                 0x82615348                D_82615348
@@ -15522,6 +15390,9 @@ Linker script and memory map
                 0x826153a0                D_826153A0
                 0x826153b0                D_826153B0
                 0x826153b8                D_826153B8
+                0x826153c0                        fragments_battle_prep_fragment20_12C460 = .
+ build/src/fragments/battle_prep/fragment20_12C460.o(.data)
+ .data          0x826153c0      0x420 build/src/fragments/battle_prep/fragment20_12C460.o
                 0x826153c0                D_826153C0
                 0x826153c4                D_826153C4
                 0x826153c8                D_826153C8
@@ -15550,104 +15421,10 @@ Linker script and memory map
                 0x82615580                D_82615580
                 0x82615598                D_82615598
                 0x826155a4                D_826155A4
-                0x826155b0                D_826155B0
-                0x826155b4                D_826155B4
-                0x826155b8                D_826155B8
-                0x826155bc                D_826155BC
-                0x826155c0                D_826155C0
-                0x826155c4                D_826155C4
-                0x826155c8                D_826155C8
-                0x826155cc                D_826155CC
-                0x826155d0                D_826155D0
-                0x826155d4                D_826155D4
-                0x826155d8                D_826155D8
-                0x826155dc                D_826155DC
-                0x826155e0                D_826155E0
-                0x826155e4                D_826155E4
-                0x826155e8                D_826155E8
-                0x826155ec                D_826155EC
-                0x826155f0                D_826155F0
-                0x826155f4                D_826155F4
-                0x826155f8                D_826155F8
-                0x826155fc                D_826155FC
-                0x82615600                D_82615600
-                0x82615604                D_82615604
-                0x82615608                D_82615608
-                0x8261560c                D_8261560C
-                0x82615610                D_82615610
-                0x82615614                D_82615614
-                0x82615618                D_82615618
-                0x8261561c                D_8261561C
-                0x82615620                D_82615620
-                0x82615624                D_82615624
-                0x82615628                D_82615628
-                0x8261562c                D_8261562C
-                0x82615630                D_82615630
-                0x82615634                D_82615634
-                0x82615638                D_82615638
-                0x8261563c                D_8261563C
-                0x82615640                D_82615640
-                0x82615644                D_82615644
-                0x8261565c                D_8261565C
-                0x82615660                D_82615660
-                0x826156a8                D_826156A8
-                0x826156b8                D_826156B8
-                0x826156bc                D_826156BC
-                0x826156c0                D_826156C0
-                0x826156c4                D_826156C4
-                0x826156c8                D_826156C8
-                0x826156cc                D_826156CC
-                0x826156d0                D_826156D0
-                0x826156d4                D_826156D4
-                0x826156d8                D_826156D8
-                0x826156dc                D_826156DC
-                0x826156e0                D_826156E0
-                0x826156e4                D_826156E4
-                0x826156e8                D_826156E8
-                0x826156ec                D_826156EC
-                0x826156f0                D_826156F0
-                0x826156f4                D_826156F4
-                0x826156f8                D_826156F8
-                0x826156fc                D_826156FC
-                0x82615700                D_82615700
-                0x82615704                D_82615704
-                0x82615708                D_82615708
-                0x8261570c                D_8261570C
-                0x82615710                D_82615710
-                0x82615714                D_82615714
-                0x82615718                D_82615718
-                0x8261571c                D_8261571C
-                0x82615720                D_82615720
-                0x82615724                D_82615724
-                0x82615728                D_82615728
-                0x8261572c                D_8261572C
-                0x82615730                D_82615730
-                0x82615734                D_82615734
-                0x82615738                D_82615738
-                0x8261573c                D_8261573C
-                0x82615740                D_82615740
-                0x82615744                D_82615744
-                0x8261575c                D_8261575C
-                0x82615760                D_82615760
-                0x82615764                D_82615764
-                0x82615768                D_82615768
                 0x8261576c                D_8261576C
                 0x82615770                D_82615770
                 0x82615774                D_82615774
                 0x82615778                D_82615778
-                0x8261577c                D_8261577C
-                0x82615780                D_82615780
-                0x82615784                D_82615784
-                0x82615788                D_82615788
-                0x8261578c                D_8261578C
-                0x82615790                D_82615790
-                0x82615794                D_82615794
-                0x82615798                D_82615798
-                0x8261579c                D_8261579C
-                0x826157a8                D_826157A8
-                0x826157ac                D_826157AC
-                0x826157b0                D_826157B0
-                0x826157b8                D_826157B8
                 0x826157d0                D_826157D0
                 0x826157d8                D_826157D8
                 0x826157e0                        fragment20_DATA_END = .
@@ -15834,7 +15611,6 @@ Linker script and memory map
                 0x82508680                        fragments_gym_leader_castle_fragment21_140700 = .
  build/src/fragments/gym_leader_castle/fragment21_140700.o(.data)
                 0x82508680                        fragments_gym_leader_castle_fragment21_140B40 = .
- build/src/fragments/gym_leader_castle/fragment21_140B40.o(.data)
                 0x82508680                        fragments_gym_leader_castle_fragment21_143DD0 = .
  build/src/fragments/gym_leader_castle/fragment21_143DD0.o(.data)
                 0x82508680                        fragments_gym_leader_castle_fragment21_144790 = .
@@ -15843,7 +15619,7 @@ Linker script and memory map
  build/src/fragments/gym_leader_castle/fragment21_147D10.o(.data)
                 0x82508680                        fragments_gym_leader_castle_fragment21_data_data = .
  build/asm/us/data/fragments/gym_leader_castle/fragment21_data.data.o(.data)
- .data          0x82508680     0x1cc0 build/asm/us/data/fragments/gym_leader_castle/fragment21_data.data.o
+ .data          0x82508680      0x140 build/asm/us/data/fragments/gym_leader_castle/fragment21_data.data.o
                 0x82508680                D_82508680
                 0x82508684                D_82508684
                 0x82508688                D_82508688
@@ -15862,14 +15638,11 @@ Linker script and memory map
                 0x825087b4                D_825087B4
                 0x825087b8                D_825087B8
                 0x825087bc                D_825087BC
-                0x825087c0                D_825087C0
-                0x825087c4                D_825087C4
-                0x825087c8                D_825087C8
-                0x825087cc                D_825087CC
-                0x825087d0                D_825087D0
-                0x825087d4                D_825087D4
-                0x825087d8                D_825087D8
-                0x825087dc                D_825087DC
+ build/src/fragments/gym_leader_castle/fragment21_140B40.o(.data)
+ .data          0x825087c0       0x20 build/src/fragments/gym_leader_castle/fragment21_140B40.o
+                0x825087e0                        fragments_gym_leader_castle_fragment21_data_148760_data = .
+ build/asm/us/data/fragments/gym_leader_castle/fragment21_data_148760.data.o(.data)
+ .data          0x825087e0      0x4f0 build/asm/us/data/fragments/gym_leader_castle/fragment21_data_148760.data.o
                 0x825087e0                D_825087E0
                 0x825087e4                D_825087E4
                 0x825087f0                D_825087F0
@@ -15883,8 +15656,11 @@ Linker script and memory map
                 0x82508850                D_82508850
                 0x82508a30                D_82508A30
                 0x82508b20                D_82508B20
-                0x82508cd0                jtbl_82508CD0
-                0x82508ce0                D_82508CE0
+ build/src/fragments/gym_leader_castle/fragment21_143DD0.o(.rodata)
+ .rodata        0x82508cd0       0x30 build/src/fragments/gym_leader_castle/fragment21_143DD0.o
+                0x82508d00                        fragments_gym_leader_castle_fragment21_data_148C80_data = .
+ build/asm/us/data/fragments/gym_leader_castle/fragment21_data_148C80.data.o(.data)
+ .data          0x82508d00     0x1640 build/asm/us/data/fragments/gym_leader_castle/fragment21_data_148C80.data.o
                 0x82508d00                D_82508D00
                 0x82508d04                D_82508D04
                 0x82508d08                D_82508D08
@@ -15939,7 +15715,6 @@ Linker script and memory map
  build/src/fragments/gym_leader_castle/fragment21_13FFA0.o(.rodata)
  build/src/fragments/gym_leader_castle/fragment21_140700.o(.rodata)
  build/src/fragments/gym_leader_castle/fragment21_140B40.o(.rodata)
- build/src/fragments/gym_leader_castle/fragment21_143DD0.o(.rodata)
  build/src/fragments/gym_leader_castle/fragment21_144790.o(.rodata)
  build/src/fragments/gym_leader_castle/fragment21_147D10.o(.rodata)
                 0x8250a340                        fragment21_RODATA_END = .
@@ -20188,7 +19963,6 @@ Linker script and memory map
                 0x8af263c0                        fragments_earls_pokemon_academy_fragment44_1F5BD0 = .
  build/src/fragments/earls_pokemon_academy/fragment44_1F5BD0.o(.data)
                 0x8af263c0                        fragments_earls_pokemon_academy_fragment44_1F5F20 = .
- build/src/fragments/earls_pokemon_academy/fragment44_1F5F20.o(.data)
                 0x8af263c0                        fragments_earls_pokemon_academy_fragment44_1F6BF0 = .
  build/src/fragments/earls_pokemon_academy/fragment44_1F6BF0.o(.data)
                 0x8af263c0                        fragments_earls_pokemon_academy_fragment44_1F7DD0 = .
@@ -20204,7 +19978,6 @@ Linker script and memory map
                 0x8af263c0                        fragments_earls_pokemon_academy_fragment44_2030B0 = .
  build/src/fragments/earls_pokemon_academy/fragment44_2030B0.o(.data)
                 0x8af263c0                        fragments_earls_pokemon_academy_fragment44_204950 = .
- build/src/fragments/earls_pokemon_academy/fragment44_204950.o(.data)
                 0x8af263c0                        fragments_earls_pokemon_academy_fragment44_205C30 = .
  build/src/fragments/earls_pokemon_academy/fragment44_205C30.o(.data)
                 0x8af263c0                        fragments_earls_pokemon_academy_fragment44_207AF0 = .
@@ -20229,7 +20002,7 @@ Linker script and memory map
  build/src/fragments/earls_pokemon_academy/fragment44_212740.o(.data)
                 0x8af263c0                        fragments_earls_pokemon_academy_fragment44_data_data = .
  build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data.data.o(.data)
- .data          0x8af263c0     0x23a0 build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data.data.o
+ .data          0x8af263c0      0x1c0 build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data.data.o
                 0x8af263c0                D_8AF263C0
                 0x8af263c4                D_8AF263C4
                 0x8af263ec                D_8AF263EC
@@ -20258,8 +20031,11 @@ Linker script and memory map
                 0x8af26568                D_8AF26568
                 0x8af2656c                D_8AF2656C
                 0x8af26570                D_8AF26570
-                0x8af26580                D_8AF26580
-                0x8af2659c                D_8AF2659C
+ build/src/fragments/earls_pokemon_academy/fragment44_1F5F20.o(.data)
+ .data          0x8af26580       0x20 build/src/fragments/earls_pokemon_academy/fragment44_1F5F20.o
+                0x8af265a0                        fragments_earls_pokemon_academy_fragment44_data_214810_data = .
+ build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data_214810.data.o(.data)
+ .data          0x8af265a0      0xbb0 build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data_214810.data.o
                 0x8af265a0                D_8AF265A0
                 0x8af265a4                D_8AF265A4
                 0x8af265a8                D_8AF265A8
@@ -20294,8 +20070,13 @@ Linker script and memory map
                 0x8af26f4c                D_8AF26F4C
                 0x8af27130                D_8AF27130
                 0x8af27140                D_8AF27140
+ build/src/fragments/earls_pokemon_academy/fragment44_204950.o(.data)
+ .data          0x8af27150       0x20 build/src/fragments/earls_pokemon_academy/fragment44_204950.o
                 0x8af27150                D_8AF27150
-                0x8af27160                D_8AF27160
+                0x8af27154                D_8AF27154
+                0x8af27170                        fragments_earls_pokemon_academy_fragment44_data_2153E0_data = .
+ build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data_2153E0.data.o(.data)
+ .data          0x8af27170     0x15f0 build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data_2153E0.data.o
                 0x8af27170                D_8AF27170
                 0x8af272b0                D_8AF272B0
                 0x8af27390                D_8AF27390
@@ -22966,9 +22747,6 @@ Linker script and memory map
  build/asm/us/data/fragments/golbat_game/fragment49_header.o(.rodata)
  build/src/fragments/golbat_game/fragment49_code.o(.rodata)
  .rodata        0x8610aa10      0x2e0 build/src/fragments/golbat_game/fragment49_code.o
-                0x8610ac74                D_8610AC74
-                0x8610ac78                D_8610AC78
-                0x8610ac7c                D_8610AC7C
  build/asm/us/data/265360.rodata.o(.rodata)
  .rodata        0x8610acf0     0x16e0 build/asm/us/data/265360.rodata.o
                 0x8610acf0                D_8610ACF0
@@ -24732,11 +24510,8 @@ Linker script and memory map
  .data          0x868074c0        0x0 build/asm/us/data/fragments/chansey_game/fragment56_header.o
                 0x868074c0                        fragments_chansey_game_fragment56_code = .
  build/src/fragments/chansey_game/fragment56_code.o(.data)
-                0x868074c0                        fragments_chansey_game_fragment56_data_data = .
- build/asm/us/data/fragments/chansey_game/fragment56_data.data.o(.data)
- .data          0x868074c0      0xbc0 build/asm/us/data/fragments/chansey_game/fragment56_data.data.o
+ .data          0x868074c0      0xbc0 build/src/fragments/chansey_game/fragment56_code.o
                 0x868074c0                D_868074C0
-                0x868074c4                D_868074C4
                 0x868074f0                D_868074F0
                 0x86807518                D_86807518
                 0x86807520                D_86807520
@@ -24802,7 +24577,8 @@ Linker script and memory map
                 0x86807a74                D_86807A74
                 0x86807b70                D_86807B70
                 0x86807ba4                D_86807BA4
-                0x86807bc4                D_86807BC4
+                0x86807bd8                D_86807BD8
+                0x86807bdc                D_86807BDC
                 0x86807c3c                D_86807C3C
                 0x86807c40                D_86807C40
                 0x86807c44                D_86807C44
@@ -24810,10 +24586,14 @@ Linker script and memory map
                 0x86807c4c                D_86807C4C
                 0x86807c50                D_86807C50
                 0x86807c54                D_86807C54
+                0x86807c58                D_86807C58
                 0x86807c5c                D_86807C5C
                 0x86807c60                D_86807C60
+                0x86807c64                D_86807C64
+                0x86807c68                D_86807C68
                 0x86807c6c                D_86807C6C
                 0x86807c70                D_86807C70
+                0x86807c74                D_86807C74
                 0x86807c78                D_86807C78
                 0x86807c7c                D_86807C7C
                 0x86807c80                D_86807C80
@@ -24836,35 +24616,39 @@ Linker script and memory map
                 0x86807cc4                D_86807CC4
                 0x86807cc8                D_86807CC8
                 0x86807ccc                D_86807CCC
-                0x86807cfc                D_86807CFC
+                0x86807d00                D_86807D00
+                0x86807d04                D_86807D04
                 0x86807d08                D_86807D08
                 0x86807df0                D_86807DF0
                 0x86807df4                D_86807DF4
                 0x86807df8                D_86807DF8
                 0x86807dfc                D_86807DFC
+                0x86807e00                D_86807E00
                 0x86807e18                D_86807E18
                 0x86807e28                D_86807E28
-                0x86807e3c                D_86807E3C
                 0x86807e40                D_86807E40
                 0x86807eb0                D_86807EB0
                 0x86807ec0                D_86807EC0
                 0x86807ee4                D_86807EE4
                 0x86807ee8                D_86807EE8
                 0x86807eec                D_86807EEC
+                0x86807ef0                D_86807EF0
                 0x86807ef4                D_86807EF4
                 0x86807ef8                D_86807EF8
+                0x86807efc                D_86807EFC
+                0x86807f00                D_86807F00
                 0x86807f04                D_86807F04
                 0x86807f08                D_86807F08
+                0x86807f0c                D_86807F0C
                 0x86807f10                D_86807F10
                 0x86807f88                D_86807F88
                 0x86807fd0                D_86807FD0
-                0x86808048                D_86808048
                 0x8680804c                D_8680804C
                 0x86808050                D_86808050
                 0x86808060                D_86808060
                 0x86808064                D_86808064
+                0x86808068                D_86808068
                 0x8680806c                D_8680806C
-                0x86808070                D_86808070
                 0x86808080                        fragment56_DATA_END = .
                 0x00000bc0                        fragment56_DATA_SIZE = ABSOLUTE ((fragment56_DATA_END - fragment56_DATA_START))
                 0x86808080                        fragment56_RODATA_START = .
@@ -27364,18 +27148,13 @@ Linker script and memory map
  .data          0x82e04eb0        0x0 build/asm/us/data/fragments/credits/fragment66_header.o
                 0x82e04eb0                        fragments_66_fragment66_code = .
  build/src/fragments/credits/fragment66_code.o(.data)
-                0x82e04eb0                        fragments_66_fragment66_data_data = .
- build/asm/us/data/fragments/credits/fragment66_data.data.o(.data)
- .data          0x82e04eb0      0x6f0 build/asm/us/data/fragments/credits/fragment66_data.data.o
+ .data          0x82e04eb0      0x6f0 build/src/fragments/credits/fragment66_code.o
                 0x82e04eb0                D_82E04EB0
                 0x82e04f1c                D_82E04F1C
                 0x82e04f50                D_82E04F50
                 0x82e04f84                D_82E04F84
                 0x82e0543c                D_82E0543C
                 0x82e05440                D_82E05440
-                0x82e05444                D_82E05444
-                0x82e05448                D_82E05448
-                0x82e0544c                D_82E0544C
                 0x82e05450                D_82E05450
                 0x82e05500                D_82E05500
                 0x82e05550                D_82E05550
@@ -37920,6 +37699,8 @@ Linker script and memory map
                 0x84182a00                D_84182A00
                 0x84182a08                D_84182A08
                 0x84182a10                D_84182A10
+                0x84182a18                D_84182A18
+                0x84182a30                D_84182A30
                 0x84182a5c                D_84182A5C
                 0x84182a60                D_84182A60
                 0x841833e0                D_841833E0
@@ -44732,7 +44513,6 @@ LOAD build/lib/libultra.a
 LOAD build/src/27590.o
 LOAD build/src/fragments/gym_leader_castle_clear/fragment1_code.o
 LOAD build/src/fragments/debug_model_viewer/fragment69_code.o
-LOAD build/src/fragments/mobile_stadium/fragment7_BA250.o
 LOAD build/src/fragments/options/fragment22_14A2E0.o
 LOAD build/src/fragments/prize_pokemon_award/fragment58_code.o
 LOAD build/src/fragments/delibird_game/fragment60_code.o
@@ -44740,20 +44520,16 @@ LOAD build/src/fragments/options/fragment22_14B090.o
 LOAD build/src/fragments/custom_rules_editor/fragment82_420EA0.o
 LOAD build/src/fragments/battle_prep/fragment20_12C460.o
 LOAD build/src/fragments/transfer_pak_select/fragment10_D5250.o
-LOAD build/src/fragments/earls_pokemon_academy/fragment44_204950.o
 LOAD build/src/fragments/eevee_game/fragment61_code.o
 LOAD build/src/fragments/cleffa_game/fragment59_code.o
 LOAD build/src/fragments/battle_engine/fragment79_393CA0.o
-LOAD build/src/fragments/menu_ui_support/fragment4_AE600.o
 LOAD build/src/fragments/pokemon_quiz/fragment45_22AB80.o
 LOAD build/src/fragments/earls_pokemon_academy/fragment44_1EE290.o
 LOAD build/src/fragments/earls_pokemon_academy/fragment44_1F0680.o
 LOAD build/src/fragments/earls_pokemon_academy/fragment44_207AF0.o
 LOAD build/src/fragments/earls_pokemon_academy/fragment44_20D3A0.o
 LOAD build/src/fragments/earls_pokemon_academy/fragment44_212740.o
-LOAD build/src/fragments/menu_widget_library/fragment11_D9DE0.o
 LOAD build/src/fragments/debug_pokemon_editor/fragment77_code.o
-LOAD build/src/fragments/chansey_game/fragment56_code.o
 LOAD build/src/fragments/demo_scenes/fragment67_34AB40.o
 LOAD build/src/fragments/demo_scenes/fragment67_344D70.o
 LOAD build/src/fragments/pichu_game/fragment54_code.o
@@ -44768,7 +44544,6 @@ LOAD build/src/fragments/area_select/fragment17_11A7F0.o
 LOAD build/src/fragments/area_select/fragment17_113A60.o
 LOAD build/src/fragments/cup_select/fragment19_121100.o
 LOAD build/src/fragments/pokemon_quiz/fragment45_2251A0.o
-LOAD build/src/fragments/earls_pokemon_academy/fragment44_1F5F20.o
 LOAD build/src/fragments/battle_engine/fragment79_3C40B0.o
 LOAD build/src/fragments/minigame_shared_graphics/fragment2_code.o
 LOAD build/src/fragments/cup_select/fragment19_124E40.o
@@ -44921,26 +44696,27 @@ LOAD build/asm/us/data/A5C80.rodata.o
 LOAD build/asm/us/data/A6600.rodata.o
 LOAD build/asm/us/data/A6FD0.rodata.o
 LOAD build/asm/us/data/A8600.rodata.o
-LOAD build/asm/us/data/unk_bss.bss.o
 LOAD build/asm/us/data/unk_bss2.bss.o
 LOAD build/asm/us/data/unk_bss2b.bss.o
 LOAD build/asm/us/data/unk_bss3.bss.o
+LOAD build/asm/us/data/unk_bss3b.bss.o
 LOAD build/asm/us/data/unk_bss4.bss.o
 LOAD build/asm/us/data/unk_bss5.bss.o
 LOAD build/asm/us/data/fragments/gym_leader_castle_clear/fragment1_header.o
 LOAD build/src/fragments/gym_leader_castle_clear/fragment1_tail.o
-LOAD build/asm/us/data/fragments/gym_leader_castle_clear/fragment1_data.data.o
 LOAD build/asm/us/data/AC8C0.rodata.o
-LOAD build/asm/us/data/AC8F0.rodata.o
+LOAD build/asm/us/data/AC900.rodata.o
 LOAD build/asm/us/data/fragments/minigame_shared_graphics/fragment2_header.o
 LOAD build/asm/us/data/fragments/minigame_shared_graphics/fragment2_data.data.o
 LOAD build/asm/us/data/fragments/minigame_shared_math/fragment3_header.o
 LOAD build/src/fragments/minigame_shared_math/fragment3_code.o
 LOAD build/asm/us/data/fragments/minigame_shared_math/fragment3_data.data.o
 LOAD build/asm/us/data/fragments/menu_ui_support/fragment4_header.o
+LOAD build/src/fragments/menu_ui_support/fragment4_AE600.o
 LOAD build/src/fragments/menu_ui_support/fragment4_AFAA0.o
 LOAD build/src/fragments/menu_ui_support/fragment4_B2D00.o
 LOAD build/asm/us/data/fragments/menu_ui_support/fragment4_data.data.o
+LOAD build/asm/us/data/fragments/menu_ui_support/fragment4_data_B42C0.data.o
 LOAD build/asm/us/data/fragments/menu_ui_support/fragment4_rodata_tail.rodata.o
 LOAD build/asm/us/data/fragments/analog_clock/fragment5_header.o
 LOAD build/src/fragments/analog_clock/fragment5_code.o
@@ -44950,6 +44726,7 @@ LOAD build/src/fragments/free_battle_rules/fragment6_code.o
 LOAD build/asm/us/data/fragments/free_battle_rules/fragment6_data.data.o
 LOAD build/asm/us/data/B9750.rodata.o
 LOAD build/asm/us/data/fragments/mobile_stadium/fragment7_header.o
+LOAD build/src/fragments/mobile_stadium/fragment7_BA250.o
 LOAD build/src/fragments/mobile_stadium/fragment7_C4C10.o
 LOAD build/asm/us/data/fragments/mobile_stadium/fragment7_data.data.o
 LOAD build/asm/us/data/C9EF0.rodata.o
@@ -44963,15 +44740,16 @@ LOAD build/asm/us/data/fragments/debug_registered_pokemon_editor/fragment9_data.
 LOAD build/asm/us/data/D4260.rodata.o
 LOAD build/asm/us/data/fragments/transfer_pak_select/fragment10_header.o
 LOAD build/src/fragments/transfer_pak_select/fragment10_D4C50.o
-LOAD build/asm/us/data/fragments/transfer_pak_select/fragment10_data.data.o
 LOAD build/asm/us/data/D75D0.rodata.o
 LOAD build/asm/us/data/fragments/menu_widget_library/fragment11_header.o
 LOAD build/src/fragments/menu_widget_library/fragment11_D7BC0.o
 LOAD build/src/fragments/menu_widget_library/fragment11_D9520.o
+LOAD build/src/fragments/menu_widget_library/fragment11_D9DE0.o
 LOAD build/src/fragments/menu_widget_library/fragment11_E1E10.o
 LOAD build/src/fragments/menu_widget_library/fragment11_E35C0.o
 LOAD build/src/fragments/menu_widget_library/fragment11_E3850.o
 LOAD build/asm/us/data/fragments/menu_widget_library/fragment11_data.data.o
+LOAD build/asm/us/data/fragments/menu_widget_library/fragment11_data_E3A00.data.o
 LOAD build/asm/us/data/E3E80.rodata.o
 LOAD build/asm/us/data/fragments/battle_order_select/fragment12_header.o
 LOAD build/src/fragments/battle_order_select/fragment12_E5330.o
@@ -45006,7 +44784,6 @@ LOAD build/asm/us/data/fragments/n64_logo/fragment15_data.data.o
 LOAD build/assets/us/fragment15_relocations.o
 LOAD build/asm/us/data/fragments/title_screen/fragment16_header.o
 LOAD build/src/fragments/title_screen/fragment16_10E250.o
-LOAD build/asm/us/data/fragments/title_screen/fragment16_data.data.o
 LOAD build/asm/us/data/fragments/title_screen/fragment16_10F180.data.o
 LOAD build/asm/us/data/10F1C0.rodata.o
 LOAD build/asm/us/data/fragments/title_screen/fragment16_tail.data.o
@@ -45033,6 +44810,8 @@ LOAD build/asm/us/data/13DB50.rodata.o
 LOAD build/asm/us/data/fragments/gym_leader_castle/fragment21_header.o
 LOAD build/src/fragments/gym_leader_castle/fragment21_13FFA0.o
 LOAD build/asm/us/data/fragments/gym_leader_castle/fragment21_data.data.o
+LOAD build/asm/us/data/fragments/gym_leader_castle/fragment21_data_148760.data.o
+LOAD build/asm/us/data/fragments/gym_leader_castle/fragment21_data_148C80.data.o
 LOAD build/asm/us/data/fragments/options/fragment22_header.o
 LOAD build/asm/us/data/fragments/options/fragment22_data.data.o
 LOAD build/asm/us/data/fragments/options/fragment22_data_tail.data.o
@@ -45204,6 +44983,7 @@ LOAD build/src/fragments/earls_pokemon_academy/fragment44_1F1850.o
 LOAD build/src/fragments/earls_pokemon_academy/fragment44_1F53D0.o
 LOAD build/src/fragments/earls_pokemon_academy/fragment44_1F5480.o
 LOAD build/src/fragments/earls_pokemon_academy/fragment44_1F5BD0.o
+LOAD build/src/fragments/earls_pokemon_academy/fragment44_1F5F20.o
 LOAD build/src/fragments/earls_pokemon_academy/fragment44_1F6BF0.o
 LOAD build/src/fragments/earls_pokemon_academy/fragment44_1F7DD0.o
 LOAD build/src/fragments/earls_pokemon_academy/fragment44_1F85B0.o
@@ -45211,6 +44991,7 @@ LOAD build/src/fragments/earls_pokemon_academy/fragment44_1F9DB0.o
 LOAD build/src/fragments/earls_pokemon_academy/fragment44_1FD260.o
 LOAD build/src/fragments/earls_pokemon_academy/fragment44_201DA0.o
 LOAD build/src/fragments/earls_pokemon_academy/fragment44_2030B0.o
+LOAD build/src/fragments/earls_pokemon_academy/fragment44_204950.o
 LOAD build/src/fragments/earls_pokemon_academy/fragment44_205C30.o
 LOAD build/src/fragments/earls_pokemon_academy/fragment44_209BD0.o
 LOAD build/src/fragments/earls_pokemon_academy/fragment44_20A610.o
@@ -45220,6 +45001,8 @@ LOAD build/src/fragments/earls_pokemon_academy/fragment44_20CBF0.o
 LOAD build/src/fragments/earls_pokemon_academy/fragment44_20EBC0.o
 LOAD build/src/fragments/earls_pokemon_academy/fragment44_20F140.o
 LOAD build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data.data.o
+LOAD build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data_214810.data.o
+LOAD build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data_2153E0.data.o
 LOAD build/asm/us/data/216BB0.rodata.o
 LOAD build/asm/us/data/217140.rodata.o
 LOAD build/asm/us/data/2174A0.rodata.o
@@ -45308,7 +45091,7 @@ LOAD build/asm/us/data/fragments/togepi_game/fragment55_header.o
 LOAD build/asm/us/data/fragments/togepi_game/fragment55_data.data.o
 LOAD build/asm/us/data/fragments/togepi_game/fragment55_tail.rodata.o
 LOAD build/asm/us/data/fragments/chansey_game/fragment56_header.o
-LOAD build/asm/us/data/fragments/chansey_game/fragment56_data.data.o
+LOAD build/src/fragments/chansey_game/fragment56_code.o
 LOAD build/asm/us/data/fragments/chansey_game/fragment56_tail.rodata.o
 LOAD build/asm/us/data/fragments/move_relearner_scene/fragment57_header.o
 LOAD build/asm/us/data/fragments/move_relearner_scene/fragment57_data.data.o
@@ -45384,7 +45167,6 @@ LOAD build/asm/us/data/fragments/minigame_physics_support/fragment65_header.o
 LOAD build/src/fragments/minigame_physics_support/fragment65_code.o
 LOAD build/asm/us/data/fragments/minigame_physics_support/fragment65_data.data.o
 LOAD build/asm/us/data/fragments/credits/fragment66_header.o
-LOAD build/asm/us/data/fragments/credits/fragment66_data.data.o
 LOAD build/asm/us/data/fragments/credits/fragment66_tail.rodata.o
 LOAD build/asm/us/data/fragments/demo_scenes/fragment67_header.o
 LOAD build/src/fragments/demo_scenes/fragment67_33CB20.o

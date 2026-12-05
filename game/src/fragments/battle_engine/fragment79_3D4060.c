@@ -86,7 +86,7 @@ void OwnerLinkedFourStream_Update(f32 arg0, f32 *arg1, f32 arg2) {
     UNUSED f32 pad[16]; // FAKE: inherited unused matrix-sized storage.
     f32 sp30[4][4];
     f64 two_pi;
-    two_pi = 6.2831854820251465;
+    two_pi = (f64)TWO_PI_F;
     guRotateF(sp30, (arg0 * 360.0) / two_pi, 1.0f, 0.0f, 0.0f);
     guMtxXFMF(sp30, 0.0f, 0.0f, arg2, &arg1[0], &arg1[1], &arg1[2]);
 }

@@ -110,7 +110,7 @@ void TrailEffectPool_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32
 
 void func_8416654C(f32 arg0, f32 *arg1, f32 arg2) {
     f32 sp30[4][4];
-    f32 angle = (arg0 * 360.0) / 6.2831854820251465;
+    f32 angle = (arg0 * 360.0) / (f64)TWO_PI_F;
     guRotateRPYF(sp30, 90.0f, angle, angle);
     guMtxXFMF(sp30, 0.0f, 0.0f, arg2, &arg1[0], &arg1[1], &arg1[2]);
 }

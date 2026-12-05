@@ -51,15 +51,15 @@ void func_84105120(void) {
 extern s32 func_84108654(u16, u16);
 extern s32 func_8410922C(s32, u16);
 s32 func_841051D8(u16 arg0, u16 arg1) {
-    if (arg0 < 0x2000) {
+    if (arg0 < MOVE_ANIM_WORD_EFFECT) {
         return func_84108654(arg0, arg1);
     }
-    if (arg0 & 0x1000) {
+    if (arg0 & MOVE_ANIM_WORD_EFFECT_PERSIST) {
         D_841901AC = 1;
-        return func_8410922C(arg0 - 0x3000, arg1);
+        return func_8410922C(arg0 - (MOVE_ANIM_WORD_EFFECT | MOVE_ANIM_WORD_EFFECT_PERSIST), arg1);
     }
     D_841901AC = 0;
-    return func_8410922C(arg0 - 0x2000, arg1);
+    return func_8410922C(arg0 - MOVE_ANIM_WORD_EFFECT, arg1);
 }
 
 extern s32 func_841051D8(u16, u16);

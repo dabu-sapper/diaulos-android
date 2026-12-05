@@ -99,4 +99,32 @@ void func_80001B20(UNUSED void *arg0);
 s32 func_80001CDC(s32 arg0);
 void func_80001FA8(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, void *arg5, s32 arg6, uintptr_t arg7); // PORT: host pointers
 
+
+/* Decomp additions (sync): types and declarations the port header did not have yet. */
+typedef struct S1_SchedClient {
+    /* 0x000 */ OSThread thread;
+    /* 0x1B0 */ OSMesg msgs[4];
+    /* 0x1C0 */ OSMesgQueue queue;
+    /* 0x1D8 */ struct S1_SchedClient *next;
+    /* 0x1DC */ s32 type;
+} S1_SchedClient; // size = 0x1E0
+typedef struct UnkStruct800AA9E0 {
+    /* 0x000 */ S1_SchedClient client;
+    /* 0x1E0 */ u8 stack[0x800]; // Thread5_CreateThread passes &unk_9E0 as the stack top.
+    /* 0x9E0 */ FramebufferInfo *unk_9E0;
+    /* 0x9E4 */ OSMesg unk_9E4;
+    /* 0x9E8 */ OSMesg unk_9E8;
+    /* 0x9EC */ OSMesgQueue unk_9EC;
+    /* 0xA04 */ OSMesgQueue unk_A04;
+    /* 0xA1C */ u8 unk_A1C[4];
+    /* 0xA20 */ S1_UnkStruct80001380 unk_A20;
+    /* 0xA88 */ s16 unk_A88;
+    /* 0xA8A */ u8 unk_A8A;
+    /* 0xA8B */ u8 unk_A8B;
+    /* 0xA8C */ f32 unk_A8C;
+    /* 0xA90 */ unk_func_80001FA8 unk_A90;
+    /* 0xAA0 */ unk_func_80001FA8 unk_AA0;
+    /* 0xAB0 */ unk_func_80001FA8 unk_AB0;
+} UnkStruct800AA9E0; // size = 0xAC0
+
 #endif // _DP_INTRO_H_

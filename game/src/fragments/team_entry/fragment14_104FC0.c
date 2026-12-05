@@ -720,7 +720,7 @@ void func_8130EC9C(Fragment14Detail *arg0) {
 // PORT: D_800CE060 is declared in a header
 extern void func_800226C0(u32 arg0); // PORT: as defined in src/audio_cue_dispatch.c
 void func_8130EF88(Fragment14Detail *arg0) {
-    u8 *input = ((u8 *)D_800CE060) + arg0->controller * 40;
+    u8 *input = (u8 *)&D_800CE060[arg0->controller] /* PORT: typed (0x28 stride on the N64, 0x30 on the host) */;
     u8 *counts = (u8 *)arg0->data;
     s32 dir = -1;
     s32 cur;
