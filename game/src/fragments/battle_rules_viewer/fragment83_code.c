@@ -1,6 +1,7 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment83.h"
+void *D_82C04C50; // PORT: C-owned: the rules record shown (fragment83_main's arg1)
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void func_80064D28(void);
@@ -27,9 +28,9 @@ void func_82C000B0(u16 arg0, u16 arg1, u16 arg2, u16 arg3) {
 }
 
 extern void func_82C000B0(u16, u16, u16, u16);
-void func_82C0012C(s32 arg0) {
+void func_82C0012C(u8 *arg0) { // PORT: the colour bytes (was s32)
     if (arg0 != 0) {
-        u8 *value = (u8 *)(u32)arg0;
+        u8 *value = arg0;
         func_82C000B0(value[0], value[1], value[2], 1);
     }
 }
@@ -161,7 +162,7 @@ void func_82C00C78(void) {
             // out of a saved register; diff score 1255 without it (all three cases passing &D_82C04C44).
             func_82C002B8((u8 *)&((unk_D_82C04C38 *)&D_82C04C38)->panelRect);
             gSPDisplayList(D_800D0510++, D_80094DE0);
-            func_82C0012C((s32)D_82C04918);
+            func_82C0012C((u8 *)D_82C04918);
             func_82C002EC(D_82C04C44 + 8, D_82C04C46 + 2, D_82C04C48 - 19, D_82C04C4A - 20);
             break;
         case 1:
@@ -169,7 +170,7 @@ void func_82C00C78(void) {
         case 4:
             func_82C002B8((u8 *)&((unk_D_82C04C38 *)&D_82C04C38)->panelRect);
             gSPDisplayList(D_800D0510++, D_80094DE0);
-            func_82C0012C((s32)D_82C04918);
+            func_82C0012C((u8 *)D_82C04918);
             func_82C002EC(D_82C04C44 + 8, D_82C04C46 + 40, D_82C04C48 - 19, D_82C04C4A - 58);
             break;
         // Same drawing as modes 1, 2 and 4; the jump table at jtbl_82C04A20 sends modes 5 and 7
@@ -178,14 +179,14 @@ void func_82C00C78(void) {
         case 7:
             func_82C002B8((u8 *)&((unk_D_82C04C38 *)&D_82C04C38)->panelRect);
             gSPDisplayList(D_800D0510++, D_80094DE0);
-            func_82C0012C((s32)D_82C04918);
+            func_82C0012C((u8 *)D_82C04918);
             func_82C002EC(D_82C04C44 + 8, D_82C04C46 + 40, D_82C04C48 - 19, D_82C04C4A - 58);
             break;
         case 3:
             rect = &((unk_D_82C04C38 *)&D_82C04C38)->entries[((unk_D_82C04C38 *)&D_82C04C38)->row].rect;
             func_82C002B8((u8 *)rect);
             gSPDisplayList(D_800D0510++, D_80094DE0);
-            func_82C0012C((s32)D_82C04918);
+            func_82C0012C((u8 *)D_82C04918);
             func_82C002EC(rect->x + 8, rect->y + 36, rect->width - 19, rect->height - 46);
             break;
     }
@@ -241,9 +242,9 @@ void func_82C00F20(void) {
             grid_page = FRAGMENT83_GRID_PAGE(page);
             for (col = 0; col < 6; col++) {
                 if ((grid_page->mask & (1 << col)) && grid_page->slot[col]) {
-                    func_82C0012C((s32)D_82C04918);
+                    func_82C0012C((u8 *)D_82C04918);
                 } else {
-                    func_82C0012C((s32)D_82C0491C);
+                    func_82C0012C((u8 *)D_82C0491C);
                 }
                 left = *panel_x + col * 0x53 + 0x1A;
                 top = *panel_y + row * 0x3D + D_82C05E80.unk_004 + 0x29;
@@ -660,7 +661,7 @@ s32 func_82C02664(u8 *arg0, u8 arg1) {
 }
 
 extern s32 func_82C02664(u8 *, u8);
-s32 func_82C026D4(s32 arg0) {
+s32 func_82C026D4(u8 *arg0) { // PORT: the species bit array (was s32)
     s32 i;
     s32 count;
 
@@ -697,7 +698,7 @@ void func_82C0273C(void) {
             // matching the target's register setup.
             (D_82C05FC8 + i * 0x4B28)[5 + j] = D_82C05E80.order[i * 6 + j];
             *(u16 *)(record + 0xC + j * 2) = record[5 + j];
-            if (func_82C02664((u8 *)(*(s32 *)((u8 *)&D_82C04C38 + 0x18) + 0x14), record[5 + j]) != 0) {
+            if (func_82C02664(((u8 *)D_82C04C50 + 0x14) /* PORT: the rules, was the s32 at D_82C04C38 + 0x18 */, record[5 + j]) != 0) {
                 record[4] |= 1 << j;
             }
         }
@@ -901,7 +902,7 @@ void func_82C02B84(void) {
     for (j = 0; (s32)j != 6; j++) {
         p = (void *)((u8 *)st + k * 0x4B28 + 0x148);
         for (i = 0; i != 6; i++) {
-            if (func_82C02664((u8 *)(*(s32 *)((u8 *)&D_82C04C38 + 0x18) + 0x14), p->unk5[i])) {
+            if (func_82C02664(((u8 *)D_82C04C50 + 0x14) /* PORT: the rules, was the s32 at D_82C04C38 + 0x18 */, p->unk5[i])) {
                 p->unk4 |= 1 << i;
             } else {
                 p->unk4 &= ~(1 << i);
@@ -1067,12 +1068,12 @@ void func_82C03574(void) { func_8004C4B0(21); func_8004C4B0(19); }
 extern s32 func_8004C594(s32, s32);
 // PORT: func_8004C874 is declared in port_types.h
 extern void *func_8004C8A0(void *, s32, s32, s32);
-extern s32 func_82C026D4(s32 arg0);
+extern s32 func_82C026D4(u8 *arg0);
 s32 func_82C0359C(s32 *arg0, s32 arg1, u8 *arg2) {
     s32 result = 0;
     s16 state = *(s16 *)(arg2 + 0x34);
     if (state != 1 && state != 2 && state != 3 && state != 4) {
-        s32 value = func_82C026D4((s32)(arg2 + 0x14));
+        s32 value = func_82C026D4(arg2 + 0x14);
         u16 masked = (u16)value;
         if (value < 0xFB) {
             arg0[0] = 1;
@@ -1088,7 +1089,7 @@ s32 func_82C0359C(s32 *arg0, s32 arg1, u8 *arg2) {
 }
 
 // PORT: func_8004C874 is declared in port_types.h
-s32 func_82C03674(s32 arg0, s32 arg1, void *arg2) {
+s32 func_82C03674(u8 *arg0, s32 arg1, u8 *arg2) { // PORT: arg0 is the text record, arg2 the rules (were s32)
     s32 var_v1;
 
     var_v1 = 0;
@@ -1100,7 +1101,7 @@ s32 func_82C03674(s32 arg0, s32 arg1, void *arg2) {
     return var_v1;
 }
 
-s32 func_82C036E4(s32 arg0, s32 arg1, void *arg2) {
+s32 func_82C036E4(u8 *arg0, s32 arg1, u8 *arg2) { // PORT: arg0 is the text record, arg2 the rules (were s32)
     switch (*(s16 *)((u8 *)arg2 + 0x34)) {
         case 11:
             HAL_Strcpy(arg0 + 4, func_8004C874(21, 10));
@@ -1129,7 +1130,7 @@ s32 func_82C036E4(s32 arg0, s32 arg1, void *arg2) {
     return 1;
 }
 
-s32 func_82C0383C(s32 arg0, s32 arg1, void *arg2) {
+s32 func_82C0383C(u8 *arg0, s32 arg1, u8 *arg2) { // PORT: arg0 is the text record, arg2 the rules (were s32)
     s32 result = 0;
 
     switch (*(u16 *)((u8 *)arg2 + 0x34)) {
@@ -1158,7 +1159,7 @@ s32 func_82C0383C(s32 arg0, s32 arg1, void *arg2) {
     return result;
 }
 
-s32 func_82C03904(s32 arg0, s32 arg1, void *arg2) {
+s32 func_82C03904(u8 *arg0, s32 arg1, u8 *arg2) { // PORT: arg0 is the text record, arg2 the rules (were s32)
     s32 var_v1;
 
     var_v1 = 0;
@@ -1174,7 +1175,7 @@ s32 func_82C03904(s32 arg0, s32 arg1, void *arg2) {
 // choosing messages by the s16 type at arg2+0x34 and, for types 14 and the
 // default, by whether the bytes at arg2+0x36/0x37 are equal (100 at +0x37
 // with +0x36 < 2 selects the fixed pair 21/49). Returns 1.
-s32 func_82C03974(s32 arg0, s32 arg1, void *arg2)
+s32 func_82C03974(u8 *arg0, s32 arg1, u8 *arg2) // PORT: pointers (were s32)
 {
   s16 temp_a1;
   u8 var_v1;
@@ -1299,7 +1300,7 @@ s32 func_82C03974(s32 arg0, s32 arg1, void *arg2)
 
 extern s32 func_8004C594(s32, s32);
 extern void *func_8004C8A0(void *, s32, s32, s32);
-s32 func_82C03CA8(s32 arg0, s32 arg1, void *arg2) {
+s32 func_82C03CA8(u8 *arg0, s32 arg1, u8 *arg2) { // PORT: arg0 is the text record, arg2 the rules (were s32)
     s32 var_v1;
 
     var_v1 = 0;
@@ -1325,7 +1326,7 @@ s32 func_82C03CA8(s32 arg0, s32 arg1, void *arg2) {
     return var_v1;
 }
 
-s32 func_82C03D50(s32 arg0, s32 arg1, s32 arg2) {
+s32 func_82C03D50(u8 *arg0, s32 arg1, u8 *arg2) { // PORT: arg0 is the text record, arg2 the rules (were s32)
     s32 var_v1;
 
     var_v1 = 0;
@@ -1338,7 +1339,7 @@ s32 func_82C03D50(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 // PORT: func_8004C874 is declared in port_types.h
-s32 func_82C03DC0(s32 arg0, s32 arg1, void *arg2) {
+s32 func_82C03DC0(u8 *arg0, s32 arg1, u8 *arg2) { // PORT: arg0 is the text record, arg2 the rules (were s32)
     s32 var_v1;
 
     var_v1 = 0;
@@ -1369,14 +1370,14 @@ s32 func_82C03DC0(s32 arg0, s32 arg1, void *arg2) {
     return var_v1;
 }
 
-s32 func_82C03EE0(s8 *arg0, s32 arg1, s32 arg2) {
+s32 func_82C03EE0(s8 *arg0, s32 arg1, u8 *arg2) { // PORT: arg2 is the rules (was s32)
     HAL_Strcpy(arg0 + 4, func_8004C874(0x15, 7));
     HAL_Strcpy(arg0 + 0x54, func_8004C874(0x15, 0x20));
     return 1;
 }
 
 // PORT: func_8004C874 is declared in port_types.h
-s32 func_82C03F40(s32 arg0, s32 arg1, void *arg2) {
+s32 func_82C03F40(u8 *arg0, s32 arg1, u8 *arg2) { // PORT: arg0 is the text record, arg2 the rules (were s32)
     s32 var_v1;
 
     var_v1 = 0;
@@ -1389,7 +1390,7 @@ s32 func_82C03F40(s32 arg0, s32 arg1, void *arg2) {
 }
 
 // PORT: func_8004C874 is declared in port_types.h
-s32 func_82C03FB4(s32 arg0, s32 arg1, void *arg2) {
+s32 func_82C03FB4(u8 *arg0, s32 arg1, u8 *arg2) { // PORT: arg0 is the text record, arg2 the rules (were s32)
     HAL_Strcpy(arg0 + 4, func_8004C874(0x15, 0x10));
     if ((arg1 & 0xFF00) != 0x200 || (*(s16 *)((u8 *)arg2 + 0x34)) == 5) {
         HAL_Strcpy(arg0 + 0x54, func_8004C874(0x15, 0x2B));
@@ -1399,7 +1400,7 @@ s32 func_82C03FB4(s32 arg0, s32 arg1, void *arg2) {
     return 1;
 }
 
-s32 func_82C0405C(s32 arg0, s32 arg1, void *arg2) {
+s32 func_82C0405C(u8 *arg0, s32 arg1, u8 *arg2) { // PORT: arg0 is the text record, arg2 the rules (were s32)
     s32 result = 0;
 
     if ((arg1 & 0xFF00) == 0x200) {
@@ -1431,7 +1432,7 @@ s32 func_82C0405C(s32 arg0, s32 arg1, void *arg2) {
 }
 
 // PORT: func_8004C874 is declared in port_types.h
-s32 func_82C0412C(s32 arg0, s32 arg1, void *arg2) {
+s32 func_82C0412C(u8 *arg0, s32 arg1, u8 *arg2) { // PORT: arg0 is the text record, arg2 the rules (were s32)
     s32 var_v1;
 
     var_v1 = 0;
@@ -1457,7 +1458,7 @@ s32 func_82C0412C(s32 arg0, s32 arg1, void *arg2) {
     return var_v1;
 }
 
-s32 func_82C041CC(s32 arg0, s32 arg1, s32 arg2) {
+s32 func_82C041CC(u8 *arg0, s32 arg1, u8 *arg2) { // PORT: arg0 is the text record, arg2 the rules (were s32)
     s32 var_v1;
 
     var_v1 = 0;
@@ -1489,20 +1490,20 @@ void func_82C0423C(void) {
 
 /* mkdraft:func_82C04350 begin */
 extern s32 func_82C0359C(s32 *, s32, u8 *);
-extern s32 func_82C03674(s32, s32, void *);
-extern s32 func_82C036E4(s32, s32, void *);
-extern s32 func_82C0383C(s32, s32, void *);
-extern s32 func_82C03904(s32, s32, void *);
-extern s32 func_82C03974(s32, s32, void *);
-extern s32 func_82C03CA8(s32, s32, void *);
-extern s32 func_82C03D50(s32, s32, s32);
-extern s32 func_82C03DC0(s32, s32, void *);
-extern s32 func_82C03EE0(s8 *, s32, s32);
-extern s32 func_82C03F40(s32, s32, void *);
-extern s32 func_82C03FB4(s32, s32, void *);
-extern s32 func_82C0405C(s32, s32, void *);
-extern s32 func_82C0412C(s32, s32, void *);
-extern s32 func_82C041CC(s32, s32, s32);
+extern s32 func_82C03674(u8 *, s32, u8 *);
+extern s32 func_82C036E4(u8 *, s32, u8 *);
+extern s32 func_82C0383C(u8 *, s32, u8 *);
+extern s32 func_82C03904(u8 *, s32, u8 *);
+extern s32 func_82C03974(u8 *, s32, u8 *);
+extern s32 func_82C03CA8(u8 *, s32, u8 *);
+extern s32 func_82C03D50(u8 *, s32, u8 *);
+extern s32 func_82C03DC0(u8 *, s32, u8 *);
+extern s32 func_82C03EE0(s8 *, s32, u8 *);
+extern s32 func_82C03F40(u8 *, s32, u8 *);
+extern s32 func_82C03FB4(u8 *, s32, u8 *);
+extern s32 func_82C0405C(u8 *, s32, u8 *);
+extern s32 func_82C0412C(u8 *, s32, u8 *);
+extern s32 func_82C041CC(u8 *, s32, u8 *);
 
 // Rebuilds the text records of the menu at D_82C04C38. The 0x11F8-byte record
 // area starts at D_82C04C88 (offset 0x50 of the menu state) and holds records of
@@ -1518,29 +1519,29 @@ extern s32 func_82C041CC(s32, s32, s32);
 
 void func_82C04350(void) {
     s32 settings;
-    s32 context;
+    u8 *context; // PORT: the rules (D_82C04C50, C-owned: the N64 word at menu + 0x18 cannot hold it)
     s32 count;
     u8 *menu;
 
     menu = &D_82C04C38;
     settings = *(s32 *)(menu + 0x14);
-    context = *(s32 *)(menu + 0x18);
+    context = (u8 *)D_82C04C50;
     count = 0;
     _bzero((s32 *)&D_82C04C88, 0x11F8);
     count += func_82C0359C((s32 *)&D_82C04C88, settings, (u8 *)context);
-    count += func_82C03674((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, (void *)context);
-    count += func_82C036E4((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, (void *)context);
-    count += func_82C0383C((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, (void *)context);
-    count += func_82C03904((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, (void *)context);
-    count += func_82C03974((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, (void *)context);
-    count += func_82C03CA8((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, (void *)context);
+    count += func_82C03674((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, context);
+    count += func_82C036E4((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, context);
+    count += func_82C0383C((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, context);
+    count += func_82C03904((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, context);
+    count += func_82C03974((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, context);
+    count += func_82C03CA8((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, context);
     count += func_82C03D50((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, context);
-    count += func_82C03DC0((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, (void *)context);
+    count += func_82C03DC0((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, context);
     count += func_82C03EE0((s8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, context);
-    count += func_82C03F40((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, (void *)context);
-    count += func_82C03FB4((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, (void *)context);
-    count += func_82C0405C((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, (void *)context);
-    count += func_82C0412C((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, (void *)context);
+    count += func_82C03F40((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, context);
+    count += func_82C03FB4((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, context);
+    count += func_82C0405C((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, context);
+    count += func_82C0412C((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, context);
     count += func_82C041CC((u8 *)&D_82C04C38 + count * 0x1CC + 0x50, settings, context);
     ((u8 *)&D_82C04C38)[3] = count;
 }
@@ -1604,14 +1605,14 @@ void func_82C0458C(void) {
 
 extern s32 func_8004C594(s32, s32);
 extern void *func_8004C8A0(void *, s32, s32, s32);
-s32 func_82C026D4(s32);
+s32 func_82C026D4(u8 *);
 void func_82C04778(void) {
-    func_8004C594(3, func_82C026D4(D_82C04C50 + 0x14));
+    func_8004C594(3, func_82C026D4((u8 *)D_82C04C50 + 0x14));
     func_8004C8A0(&D_82C05E90, 0x3C, 0x15, 4);
 }
 
 // PORT: func_8004C09C is declared in port_types.h
-s32 func_82C047C4(s32 arg0, s32 arg1) {
+s32 func_82C047C4(s32 arg0, uintptr_t arg1) { // PORT: arg1 is the rules record
     typedef struct { u8 bytes[8]; } Blob;
     typedef struct { u8 a, b, c, d, e, pad; s16 f, g; u8 h; u8 pad2[9]; s32 i, j; } State;
     State *state;
@@ -1629,7 +1630,7 @@ s32 func_82C047C4(s32 arg0, s32 arg1) {
     state->f = 0;
     state->g = 0;
     state->i = arg0;
-    state->j = arg1;
+    D_82C04C50 = (void *)arg1; // PORT: was state->j (the N64 word at D_82C04C50 cannot hold a host pointer)
     func_82C04350();
     func_82C0423C();
     func_82C0458C();
@@ -1638,16 +1639,16 @@ s32 func_82C047C4(s32 arg0, s32 arg1) {
 
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
-extern s32 func_82C047C4(s32, s32);
+extern s32 func_82C047C4(s32, uintptr_t);
 extern void func_80008624(void);
 extern void StageLoader_WaitForRetrace(void);
 extern void func_800226C0(s32);
-s32 fragment83_main(void *arg0, s32 arg1) {
+s32 fragment83_main(uintptr_t arg0, uintptr_t arg1) { // PORT: fragment entry (pointer-wide args)
     if (arg1 == 0) {
         return 0;
     }
     main_pool_push_state(0x524C5649);
-    func_82C047C4((s32)arg0, arg1);
+    func_82C047C4((s32)arg0, arg1); // arg0 is a mode number (0x100, 0x200, ...)
     func_80008624();
     func_800226C0(4);
     func_82C034C8();
