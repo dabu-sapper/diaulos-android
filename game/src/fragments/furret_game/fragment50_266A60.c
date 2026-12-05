@@ -134,7 +134,7 @@ void SceneMotion_CreateThreeModels(void) {
     for (i = 0; i < 3; i++) {
         result = func_87F025B8(&FURRET_HOST->pool2, 0);
         if (result != 0) {
-            model = (u8 *)result + 36;
+            model = (u8 *)&((MinigameModelSlot *)result)->model; // PORT: the slot's model (was N64 offset 0x24)
             func_8003F1DC(model);
             func_8003F114(model, 0, -1, FURRET_HOST->models155[i]);
         }
@@ -770,9 +770,9 @@ void func_8620218C(MinigameModelSlot *arg0, MinigameModelSlot *arg1) {
                     p.y = arg1->unk_10.y - arg0->unk_10.y;
                     p.z = arg1->unk_10.z - arg0->unk_10.z;
                     if (dist == 0.0f) {
-                        n.x = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
-                        n.y = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
-                        n.z = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
+                        n.x = 2.0f * (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f) - 1.0f;
+                        n.y = 2.0f * (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f) - 1.0f;
+                        n.z = 2.0f * (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f) - 1.0f;
                         if (n.x == 0.0f && n.y == 0.0f && n.z == 0.0f) {
                             n.x = 1.0f;
                         }

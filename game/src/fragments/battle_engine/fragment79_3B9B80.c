@@ -155,8 +155,8 @@ void func_8414A59C(u8 *recp, u8 side) {
         hp[other] = ((A59CMon *)D_841951F8[other])[ent->idx[other]].hp;
         hq[side] = ((A59CMon *)D_841951F8[side])[ent->idx[side]].hq;
         hq[other] = ((A59CMon *)D_841951F8[other])[ent->idx[other]].hq;
-        hr[side] = *(u16 *)(D_84195208[side] + 0x46);
-        hr[other] = *(u16 *)(D_84195208[other] + 0x46);
+        hr[side] = ((unk_D_84195208 *)D_84195208[side])->unk_46;
+        hr[other] = ((unk_D_84195208 *)D_84195208[other])->unk_46;
 
         hs[side] = ((hp[other] < rec->ent[i].sub.hA[side]) ? hp[other] : sub->hA[side]) + ((hr[other] < sub->h16[side]) ? hr[other] : sub->h16[side]);
         hs[other] = ((hp[side] < sub->hA[other]) ? hp[side] : sub->hA[other]) + ((hr[side] < sub->h16[other]) ? hr[side] : sub->h16[other]);
@@ -247,8 +247,8 @@ void func_8414A59C(u8 *recp, u8 side) {
             r0 >>= 2;
         }
         if ((rec->flags & 2) && !(rec->flags & 4)) {
-            r0 = r0 * *(u16 *)(D_84195200[side] + 0x26) / *(u16 *)(D_84195200[side] + 0x28);
-            r2 = r2 * *(u16 *)(D_84195200[side] + 0x26) / *(u16 *)(D_84195200[side] + 0x28);
+            r0 = r0 * ((unk_D_84195200 *)D_84195200[side])->unk_26 / ((unk_D_84195200 *)D_84195200[side])->unk_28;
+            r2 = r2 * ((unk_D_84195200 *)D_84195200[side])->unk_26 / ((unk_D_84195200 *)D_84195200[side])->unk_28;
         }
         sub->w2C[side] = r0;
         sub->w2C[other] = r1;
@@ -293,12 +293,14 @@ void func_8414B574(void)
   s32 var_s2;
   u8 *var_s0;
   u8 *temp_t0;
-  u8 **new_var;
+  u8 **slot;
   temp_v0 = func_84154B24();
   if (func_8414A3C0((u8) temp_v0, 4) == 0)
   {
     func_84149294(1 - temp_v0);
   }
+  // The side's record pointer is re-read on every pass; the calls below can replace it.
+  slot = &D_841951F8[temp_v0];
   // Comma init/incr keeps both walkers in one for-clause; this is what lets the
   // loop-invariant &D_841951F8 / &D_84195208 bases materialize before the
   // var_s0 / var_s2 initializations in the target's prologue.
@@ -306,9 +308,7 @@ void func_8414B574(void)
   {
     if ((*var_s0) & 1)
     {
-      // FAKE: pointer-to-pointer alias retained only for codegen; the plain
-      // `temp_t0 = D_841951F8[temp_v0]` scores 320.
-      temp_t0 = *(new_var = &D_841951F8[temp_v0]);
+      temp_t0 = *slot;
       if ((var_s2 / 4) == temp_t0[0xA])
       {
         if (((&D_84195208[temp_v0][var_s2 % 4])[9] & 0x3F) > 0)
@@ -428,7 +428,7 @@ void func_8414B9D0(void) {
     for (i = lo; i < lo + 4; i++) {
         e = &D_8419D7C0[i * 0xA8];
         if (e[0] & 1) {
-            func_841485A4(&dmg, *(u16 *)(e + 8), *(u16 *)(D_84195200[side] + 0x28));
+            func_841485A4(&dmg, *(u16 *)(e + 8), ((unk_D_84195200 *)D_84195200[side])->unk_28);
             if (dmg < best) {
                 best = dmg;
             }
@@ -436,7 +436,7 @@ void func_8414B9D0(void) {
         }
     }
     party = D_841951F8[side];
-    hp = (*(u16 *)(D_84195200[side] + 0x26) * 0xFF) / *(u16 *)(D_84195200[side] + 0x28);
+    hp = (((unk_D_84195200 *)D_84195200[side])->unk_26 * 0xFF) / ((unk_D_84195200 *)D_84195200[side])->unk_28;
     for (i = 0; i < party[8] * 4; i++) {
         e = &D_8419D7C0[i * 0xA8];
         if ((i & 3) == 0) {
@@ -458,7 +458,6 @@ void func_8414B9D0(void) {
                     val = ((0xFF - hp) / 128) * val * ((0xFF - b) / 64);
                     party = D_841951F8[side];
                 } else {
-                    if (e && e) {} // FAKE
                     val = func_8414B7BC(side);
                     val += func_8414B878(side);
                     val += func_8414B958(side);

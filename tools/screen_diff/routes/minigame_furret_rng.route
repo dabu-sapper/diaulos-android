@@ -14,7 +14,7 @@ A 400 shot:a1
 DOWN 60 A 400
 A 500 shot:grid
 LEFT 60 LEFT 60 100 shot:picked
-A 400 shot:instructions
+A sync:load 400 shot:instructions
 START 300 shot:start
 600 shot:play1
 600 shot:play2

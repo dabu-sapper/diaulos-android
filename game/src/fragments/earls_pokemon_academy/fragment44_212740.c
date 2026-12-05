@@ -292,7 +292,7 @@ void func_8AF24AE0(void) {
 
 
 
-extern struct Panel44 D_8AF3A470, D_8AF3A4E8, D_8AF3A560;
+// PORT: D_8AF3A470, D_8AF3A4E8 and D_8AF3A560 are declared in fragment44.h
 
 // PORT: D_8AF3A6E0 is declared in fragment44.h
 
@@ -637,7 +637,7 @@ extern void func_80021ED8(s32);
 extern void func_8AF00130(s32);
 
 s32 func_8AF25F40(s16 mode) {
-    struct Panel44 *panel;
+    F43_49A8State *panel; // PORT: was an N64-offset view (unk_40..unk_54)
     f32 x;
     f32 y;
     f32 scale;
@@ -662,32 +662,32 @@ s32 func_8AF25F40(s16 mode) {
     }
     switch (mode) {
         case 0:
-            tx = panel->unk_50;
-            ty = panel->unk_54;
+            tx = panel->x2;
+            ty = panel->y2;
             x = D_8AF3A6E0->x;
             y = D_8AF3A6E0->y;
             scale = 0.1f;
             sStepX = (tx - x) / 15.0f;
             sStepY = (ty - y) / 15.0f;
-            panel->unk_48 = x;
-            panel->unk_4C = y;
-            panel->unk_40 = scale;
-            panel->unk_44 = scale;
+            panel->x = x;
+            panel->y = y;
+            panel->scaleX = scale;
+            panel->scaleY = scale;
             sScaleStep = (1.0f - scale) / 15.0f;
             sFrame = 0;
             func_800225C4(0xF);
             func_8AF00130(0xEC);
             return 0;
         case 1:
-            panel->unk_40 += sScaleStep;
-            panel->unk_44 += sScaleStep;
-            panel->unk_48 += sStepX;
-            panel->unk_4C += sStepY;
+            panel->scaleX += sScaleStep;
+            panel->scaleY += sScaleStep;
+            panel->x += sStepX;
+            panel->y += sStepY;
             if (sFrame >= 15) {
-                panel->unk_40 = 1.0f;
-                panel->unk_48 = panel->unk_50;
-                panel->unk_44 = 1.0f;
-                panel->unk_4C = panel->unk_54;
+                panel->scaleX = 1.0f;
+                panel->x = panel->x2;
+                panel->scaleY = 1.0f;
+                panel->y = panel->y2;
                 func_80021ED8(0x49);
                 func_8AF00130(0xED);
                 return -1;

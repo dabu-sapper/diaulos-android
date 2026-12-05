@@ -783,7 +783,7 @@ void func_86502B88(void)
 
 extern MinigameModelSlot *func_87F0328C(MinigameTwinklePool *, s32, f32, f32, f32, f32, s32);
 
-#define RAND01() ((f32)func_8003570C() / 4294967296.0f)
+#define RAND01() (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f)
 #define ABSF(x) ((x) < 0 ? -(x) : (x))
 
 void func_86502D80(s32 arg0) {

@@ -190,9 +190,9 @@ void func_87E18B0C(MinigameDifficultyMenu *arg0) {
                           node->model.unk_024.z, 0xF, 0x2000);
             // func_8003570C returns an unsigned 32-bit value: mapped onto -45..45 and -180..180 degrees.
             func_87F0B2F4(row->motion, (f32 *)&node->model.unk_01E.x,
-                          ((f32) func_8003570C() / 4294967296.0f) * 90.0f - 45.0f,
-                          ((f32) func_8003570C() / 4294967296.0f) * 90.0f - 45.0f,
-                          ((f32) func_8003570C() / 4294967296.0f) * 360.0f - 180.0f, 0xF, 0);
+                          (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f) * 90.0f - 45.0f,
+                          (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f) * 90.0f - 45.0f,
+                          (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f) * 360.0f - 180.0f, 0xF, 0);
         }
     }
 }
@@ -212,8 +212,8 @@ void func_87E18D20(MinigameDifficultyMenu *arg0) {
         a = func_8003570C();
         b = func_8003570C();
         c = func_8003570C();
-        func_87F0B2F4(row->motion, (f32 *)&node->model.unk_01E.x, (((f32)a / 4294967296.0f) * 90.0f) - 45.0f,
-                      (((f32)b / 4294967296.0f) * 90.0f) - 45.0f, (((f32)c / 4294967296.0f) * 360.0f) - 180.0f, 0xF,
+        func_87F0B2F4(row->motion, (f32 *)&node->model.unk_01E.x, ((Port_IdoU32ToF32(a) / 4294967296.0f) * 90.0f) - 45.0f,
+                      ((Port_IdoU32ToF32(b) / 4294967296.0f) * 90.0f) - 45.0f, ((Port_IdoU32ToF32(c) / 4294967296.0f) * 360.0f) - 180.0f, 0xF,
                       0);
     }
 }

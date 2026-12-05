@@ -3,6 +3,7 @@
 #include "dp_intro.h"
 #include "fragments/minigame_shared_library/fragment64.h"
 #include "controller.h"
+#include "port_endian.h"
 
 
 // PORT: func_87F04314 is declared in fragment64_shared.h
@@ -10,7 +11,10 @@ void func_86303C00(Fragment51Vec3 *arg0) {
     ((Fragment51SettingsState *)D_863075D8)->ballSpeed = 4.0f;
     ((Fragment51SettingsState *)D_863075D8)->smashDecay = 1.0f;
     ((Fragment51SettingsState *)D_863075D8)->goalScore = 5;
-    ((Fragment51SettingsState *)D_863075D8)->unk_8F3C = *arg0;
+    // PORT: arg0 is a row of D_86307428, lifted as bytes (big-endian words): swap each word
+    ((Fragment51SettingsState *)D_863075D8)->unk_8F3C.words[0] = Port_ReadBE32(&arg0->words[0]);
+    ((Fragment51SettingsState *)D_863075D8)->unk_8F3C.words[1] = Port_ReadBE32(&arg0->words[1]);
+    ((Fragment51SettingsState *)D_863075D8)->unk_8F3C.words[2] = Port_ReadBE32(&arg0->words[2]);
     ((Fragment51SettingsState *)D_863075D8)->unk_8F50 = 2;
     ((Fragment51SettingsState *)D_863075D8)->time = (func_80001FF0() >> 1) * 60;
     func_87F0455C();
