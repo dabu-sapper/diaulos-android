@@ -1,13 +1,14 @@
 #!/bin/sh
 # Regenerates the data lifter tables (src/port/generated/lift_data.c, abs_syms.S, lift_aliases.ld).
-# Needs: a built pokestadiumgs checkout (`make init && make rom`: build/pokestadiumgs-us.map), a configured build/ here
+# Needs: the decomp's link map (default: the copy committed at tools/lift/decomp_map/pokestadiumgs-us.map, which is
+# names and addresses only; or a built pokestadiumgs checkout, `make init && make rom`), a configured build/ here
 # whose libraries are built (`ninja -C build diaulos` may fail to link; the libraries are enough), and libclang
-# (`pip install libclang`).
-# Usage: tools/lift/regen_lift.sh <pokestadiumgs checkout>
+# (`pip install libclang`). No ROM: the tables only reserve storage that the game fills from the user's ROM at startup.
+# Usage: tools/lift/regen_lift.sh [<pokestadiumgs checkout, or its link map>]
 set -e
 root=$(cd "$(dirname "$0")/../.." && pwd)
 tmp=$(mktemp -d)
-python3 "$root/tools/lift/read_map.py" "$1" "$tmp/syms.json"
+python3 "$root/tools/lift/read_map.py" "${1:-$root/tools/lift/decomp_map/pokestadiumgs-us.map}" "$tmp/syms.json"
 nm "$root/build/libdiaulos_game.a" > "$tmp/nm.txt"
 awk 'NF==2 && $1=="U"{print $2}' "$tmp/nm.txt" | sort -u > "$tmp/u.txt"
 awk 'NF==3 && $2 ~ /[TDBRCSVW]/{print $3}' "$tmp/nm.txt" | sort -u > "$tmp/d.txt"

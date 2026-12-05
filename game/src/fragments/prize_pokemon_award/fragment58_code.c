@@ -398,15 +398,15 @@ void func_83400EA4(s32 arg0) {
                 fx = -2.8f;
                 fy = 2.8f;
             }
-            fx = (f32)func_8003570C() / 4294967296.0f * fx;
-            fy = (f32)func_8003570C() / 4294967296.0f * fy;
+            fx = Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f * fx;
+            fy = Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f * fy;
             rnd = func_8003570C();
             rnd2 = func_8003570C();
             obj = func_87F0328C(&blob, 0,
                                 30.0f * D_83403F0C * fx + ((F58Pos *)&D_83404188)->x,
                                 35.0f * D_83403F0C * fy + D_83403F00,
                                 ((F58Pos *)&D_83404188)->z + 100.0f,
-                                (f32)((f32)rnd / 4294967296.0f * 0.8f * 4.5),
+                                (f32)(Port_IdoU32ToF32(rnd) / 4294967296.0f * 0.8f * 4.5),
                                 (s32)((f32)(rnd2 % 9) + D_83403F04));
             if (obj != NULL) {
                 D_83403F10++;

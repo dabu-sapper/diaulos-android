@@ -598,9 +598,9 @@ void func_86401920(MinigameModelSlot *arg0, MinigameModelSlot *arg1) {
             v.y = v.y / dist;
             v.z = v.z / dist;
         } else {
-            v.x = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
-            v.y = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
-            v.z = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
+            v.x = 2.0f * (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f) - 1.0f;
+            v.y = 2.0f * (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f) - 1.0f;
+            v.z = 2.0f * (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f) - 1.0f;
             func_87D005E8(&v.x, &v.y, &v.z);
         }
         *(f32 *)(pa + 0x2C) = *(f32 *)(pa + 0x2C) + (-v.x * diff * 0.5f);
@@ -646,7 +646,7 @@ void func_86401DBC(MinigameModelSlot *arg0, u8 *arg1, f32 arg2) {
     f32 random;
     s32 mask;
     if (*(f32 *)&arg0->model.unk_024.y <= 0.0f) {
-        if (D_86416C00->unk_00 * ((f32)func_8003570C() / 4294967296.0f) < arg2) {
+        if (D_86416C00->unk_00 * (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f) < arg2) {
             mask = 0x10000000;
             if (*(u32 *)&arg0->flags & 0x01000000) {
                 flags = 0x01000000 << *(s32 *)((u8 *)arg1 + 0);
@@ -660,7 +660,7 @@ void func_86401DBC(MinigameModelSlot *arg0, u8 *arg1, f32 arg2) {
             } else {
                 scale = 0.75f;
             }
-            random = (f32)func_8003570C();
+            random = Port_IdoU32ToF32(func_8003570C());
             scale *= (random / 4294967296.0f) + 0.5f;
             func_86400804(
                 *(f32 *)&arg0->model.unk_024.x,
@@ -1161,13 +1161,13 @@ void func_86403550(u8 *arg0) {
     value = (s8)D_86416C00->session->unk_2181;
     switch (value) {
         case 0:
-            scale = func_8003570C() / 4294967296.0f + 1.0f;
+            scale = Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f + 1.0f;
             break;
         case 1:
-            scale = func_8003570C() / 4294967296.0f * 0.2f + 0.3f;
+            scale = Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f * 0.2f + 0.3f;
             break;
         case 2:
-            scale = func_8003570C() / 4294967296.0f * 0.3f + 0.2f;
+            scale = Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f * 0.3f + 0.2f;
             break;
         case 3:
             scale = 0.0f;
@@ -1349,21 +1349,21 @@ s32 func_86403CDC(void *arg0, void *arg1, f32 arg2) {
     switch (mode) {
     case 0:
         if (func_86403CB4() == 0) {
-            if ((f32)func_8003570C() / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)] * 0.2f) {
+            if (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)] * 0.2f) {
                 result = 0x8000;
             }
         }
         break;
     case 1:
         if (func_86403CB4() == 0) {
-            if ((f32)func_8003570C() / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)] * 0.7f) {
+            if (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)] * 0.7f) {
                 result = 0x8000;
             }
         }
         break;
     case 2:
         if (func_86403CB4() == 0) {
-            if ((f32)func_8003570C() / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)]) {
+            if (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)]) {
                 result = 0x8000;
             }
         }
@@ -1371,7 +1371,7 @@ s32 func_86403CDC(void *arg0, void *arg1, f32 arg2) {
     case 3:
         if (*(s32 *)((u8 *)arg1 + 4) == 0 || *(s32 *)((u8 *)arg1 + 4) == 1 || *(s32 *)((u8 *)arg1 + 4) == 3 || *(s32 *)((u8 *)arg1 + 4) == 2) {
             if (func_86403CB4() == 0) {
-                if ((f32)func_8003570C() / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)]) {
+                if (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)]) {
                     result = 0x8000;
                 }
             }
@@ -1589,11 +1589,11 @@ f32 func_86404724(void) {
     kind = (s8)D_86416C00->session->unk_2181;
     switch (kind) {
     case 0:
-        result = (f32)func_8003570C();
+        result = Port_IdoU32ToF32(func_8003570C());
         result = (((result / 4294967296.0f) + (result / 4294967296.0f)) - 1.0f) * 23.2f * 6.0f;
         break;
     case 1:
-        result = (f32)func_8003570C();
+        result = Port_IdoU32ToF32(func_8003570C());
         result = (((result / 4294967296.0f) + (result / 4294967296.0f)) - 1.0f) * 23.2f * 2.0f;
         break;
     default:

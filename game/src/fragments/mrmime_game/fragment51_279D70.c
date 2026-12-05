@@ -25,7 +25,7 @@ void func_86303F50(s32 arg0, s32 arg1) {
         gDPSetCombine(D_800D0510++, 0x309BFF, 0x5FFEFE38);
         gDPSetPrimColor(D_800D0510++, context->materialAlpha, context->materialAlpha, context->unk_0A0.r, context->unk_0A0.g, context->unk_0A0.b, context->unk_0A0.a);
         gDPSetEnvColor(D_800D0510++, context->unk_03C.r, context->unk_03C.g, context->unk_03C.b, context->materialAlpha);
-        gSPDisplayList(D_800D0510++, *(s32 *)(D_863075D8 + 0x8F20));
+        gSPDisplayList(D_800D0510++, MM_HOST->auxDL);
         GeoRender_ApplyMaterialState();
     }
 }
@@ -47,7 +47,7 @@ void func_863040C4(s32 arg0, s32 arg1) {
         gDPSetCombine(D_800D0510++, 0x371BFF, 0x5FFEFE38);
         gDPSetPrimColor(D_800D0510++, node->materialAlpha, node->materialAlpha, node->unk_0A0.r, node->unk_0A0.g, node->unk_0A0.b, node->unk_0A0.a);
         gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, node->materialAlpha);
-        gSPDisplayList(D_800D0510++, *(s32 *)(D_863075D8 + 0x8F20));
+        gSPDisplayList(D_800D0510++, MM_HOST->auxDL);
         GeoRender_ApplyMaterialState();
     }
 }
@@ -60,13 +60,13 @@ void func_8630421C(void)
   s32 temp_v0;
   float new_var;
   ;
-  if ((*((s32 *) (0x1C + ((u8 *) D_87F119DC)))) >= 8)
+  if (((MinigameModelSlot *)D_87F119DC)->frames >= 8)
   {
     func_87F026E8(D_87F119D8, D_87F119DC);
     return;
   }
  dummy_label_621702: ;
-  new_var = 1.0f - (((f32) (*((s32 *) (0x1C + ((u8 *) D_87F119DC))))) / 7.0f);
+  new_var = 1.0f - (((f32) (((MinigameModelSlot *)D_87F119DC)->frames)) / 7.0f);
   temp_v0 = (s8) ((u32) (200.0f * new_var));
   *((s8 *) &((MinigameModelSlot *)D_87F119DC)->model.materialAlpha) = temp_v0;
 }
@@ -74,23 +74,23 @@ void func_8630421C(void)
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 void func_86304318(f32 x, f32 y, f32 z, f32 scale, u8 kind) {
-    u8 *object;
-    u8 *base;
+    MinigameModelSlot *object;
+    S1_unk_D_86002F58_004_000 *base;
 
-    object = func_87F025B8(D_863075D8 + 0x1F84, func_8630421C);
+    object = func_87F025B8(&MM_HOST->pool1F84, func_8630421C);
     if (object != NULL) {
-        base = object + 0x24;
+        base = &object->model;
         func_8003F1DC(base);
-        func_8003F114(base, 0, -1, *(s32 *)(D_863075D8 + 0x128));
-        *(f32 *)(object + 0x48) = x;
-        *(f32 *)(object + 0x4C) = y;
-        *(f32 *)(object + 0x50) = z;
-        *(f32 *)(object + 0x54) = scale;
-        *(f32 *)(object + 0x58) = scale;
-        *(f32 *)(object + 0x5C) = scale;
-        *(s32 *)(object + 0x60) = D_86306FB8[kind][1];
-        *(s32 *)(object + 0xC4) = D_86306FB8[kind][0];
-        object[0x26] |= 8;
+        func_8003F114((u8 *)base, 0, -1, MM_HOST->graph128);
+        base->unk_024.x = x;
+        base->unk_024.y = y;
+        base->unk_024.z = z;
+        base->unk_030.x = scale;
+        base->unk_030.y = scale;
+        base->unk_030.z = scale;
+        base->unk_03C.rgba = D_86306FB8[kind][1];
+        base->unk_0A0.rgba = D_86306FB8[kind][0];
+        base->unk_000.unk_02 |= 8;
     }
 }
 
@@ -100,12 +100,12 @@ void func_86304318(f32 x, f32 y, f32 z, f32 scale, u8 kind) {
 
 void func_863043E4(void)
 {
-    void *parent;
-    void *owner;
+    MinigameModelSlot *parent;
+    u8 *owner;
     f32 scale;
 
-    parent = *((void **) &((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_14);
-    if (!(*((s32 *) (((u8 *) parent) + 0xC)) & 1))
+    parent = (MinigameModelSlot *)((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_14;
+    if (!(parent->flags & 1))
     {
         func_87F026E8(D_87F119D8, D_87F119DC);
     }
@@ -116,11 +116,9 @@ void func_863043E4(void)
         // record whose 0x20 kind byte selects the D_86306FB8 entry.
         //@src/fragments/51/fragment51_279D70.c
         scale = D_86307540;
-        owner = *((void **) (((u8 *) parent) + 0x20));
-        *((Vec3f *) &((MinigameModelSlot *)D_87F119DC)->model.unk_024.x) =
-            *((Vec3f *) (((u8 *) parent) + 0x48));
-        *((Vec3f *) &((MinigameModelSlot *)D_87F119DC)->model.unk_030.x) =
-            *((Vec3f *) (((u8 *) parent) + 0x54));
+        owner = parent->data;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_024 = parent->model.unk_024;
+        ((MinigameModelSlot *)D_87F119DC)->model.unk_030 = parent->model.unk_030;
         *((f32 *) &((MinigameModelSlot *)D_87F119DC)->model.unk_030.x) *= scale;
         *((f32 *) &((MinigameModelSlot *)D_87F119DC)->model.unk_030.y) *= scale;
         *((f32 *) &((MinigameModelSlot *)D_87F119DC)->model.unk_030.z) *= scale;
@@ -141,25 +139,25 @@ void func_863043E4(void)
 }
 /* mkdraft:func_863043E4 end */
 
-void func_86304544(u8 *parent) {
-    u8 *object;
+void func_86304544(MinigameModelSlot *parent) {
+    MinigameModelSlot *object;
 
-    object = func_87F025B8(D_863075D8 + 0x8298, func_863043E4);
+    object = func_87F025B8(&MM_HOST->pool8298, func_863043E4);
     if (object != NULL) {
         f32 scale;
         u8 *owner;
 
-        func_8003F1DC(object + 0x24);
-        func_8003F114(object + 0x24, 0, -1, *(s32 *)(D_863075D8 + 0x124));
+        func_8003F1DC(&object->model);
+        func_8003F114((u8 *)&object->model, 0, -1, MM_HOST->graph124);
         scale = D_86307548;
-        owner = *(u8 **)(parent + 0x20);
-        *(u8 **)(object + 0x38) = parent;
-        *(f32 *)(object + 0x54) = scale;
-        *(f32 *)(object + 0x58) = scale;
-        *(f32 *)(object + 0x5C) = scale;
-        *(s32 *)(object + 0x60) = D_86306FB8[*(s8 *)(owner + 0x20) + 1][1];
-        *(s32 *)(object + 0xC4) = D_86306FB8[*(s8 *)(owner + 0x20) + 1][0];
-        object[0x41] = 255;
-        object[0x26] |= 8;
+        owner = parent->data;
+        object->model.unk_000.unk_14 = (intptr_t)parent;
+        object->model.unk_030.x = scale;
+        object->model.unk_030.y = scale;
+        object->model.unk_030.z = scale;
+        object->model.unk_03C.rgba = D_86306FB8[*(s8 *)(owner + 0x20) + 1][1];
+        object->model.unk_0A0.rgba = D_86306FB8[*(s8 *)(owner + 0x20) + 1][0];
+        object->model.materialAlpha = 255; // N64 slot +0x41
+        object->model.unk_000.unk_02 |= 8;
     }
 }

@@ -722,26 +722,17 @@ void func_84152408(void *arg0, u8 arg1) {
 // Counts the side's entries that are active and have hp left.
 // K&R definition: `side` is a FAKE second parameter, written before it is
 // read, so the side pointer is allocated to $a1 as in the target.
-u8 func_841524B4(arg0, side)
-    u8 arg0;
-    B0Side841524B4 *side;
-{
+u8 func_841524B4(u8 arg0) {
     u8 count = 0;
     s32 i;
-    B0Ent841524B4 *ent;
     B0Ent841524B4 *e;
 
-    side = ((B0Side841524B4 **)D_841951F8)[arg0];
-    for (i = 0; i < side->count; i++) {
-        ent = side->ents;
-        e = ent;
-        e += i;
+    for (i = 0; i < ((B0Side841524B4 **)D_841951F8)[arg0]->count; i++) {
+        e = &((B0Side841524B4 **)D_841951F8)[arg0]->ents[i];
         if (e->hp > 0 && e->active) {
             count++;
         }
     }
-    // FAKE: dead store; keeps the entry pointer copied into $v0 as in the target.
-    e = ent;
     return count;
 }
 

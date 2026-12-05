@@ -5,9 +5,13 @@ Values come from the decomp's linker map, so they are the ROM offsets / virtual 
 original build used. Leftover undefined names are written to build/leftover_syms.txt."""
 import re, subprocess, pathlib, sys
 root = pathlib.Path(__file__).resolve().parent.parent
-# the unmodified decomp checkout and build the game is patched from (PORT_DECOMP_DIR, default ../pokestadiumgs)
+# the unmodified decomp checkout and build the game is patched from (PORT_DECOMP_DIR, default ../pokestadiumgs); its link
+# map is read from PORT_DECOMP_MAP if set, else from that checkout, else the copy committed at tools/lift/decomp_map/
 decomp = pathlib.Path(__import__("os").environ.get("PORT_DECOMP_DIR", root.parent / "pokestadiumgs"))
-mapfile = decomp / "build/pokestadiumgs-us.map"
+_mapf = __import__("os").environ.get("PORT_DECOMP_MAP") or decomp / "build/pokestadiumgs-us.map"
+if not pathlib.Path(_mapf).exists() and not __import__("os").environ.get("PORT_DECOMP_DIR"):
+    _mapf = root / "tools/lift/decomp_map/pokestadiumgs-us.map"
+mapfile = pathlib.Path(_mapf)
 # C symbols carry a leading underscore in Mach-O (macOS) object files, not in ELF (Linux)
 CPFX = "_" if __import__("sys").platform == "darwin" else ""
 lib = root / "build/libdiaulos_game.a"

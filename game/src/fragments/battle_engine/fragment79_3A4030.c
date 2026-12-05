@@ -249,9 +249,9 @@ void BattleSnapshot_SetPartyMember(u8 *snapshot, u8 side, u8 index) {
     u8 *dst = (u8 *)&((u8(*)[16])snapshot)[side];
     party = (u8 *)D_841951F8[side] + index * 88 + 24;
     if (index == ((u8 *)D_841951F8[side])[10]) {
-        *(u16 *)(dst + 12) = *(u16 *)(D_84195208[side] + 44);
-        *(u16 *)(dst + 20) = *(u16 *)(D_84195200[side] + 22);
-        *(ColorAdjustment *)(dst + 24) = *(ColorAdjustment *)(D_84195208[side] + 80);
+        *(u16 *)(dst + 12) = ((unk_D_84195208 *)D_84195208[side])->unk_2C;
+        *(u16 *)(dst + 20) = ((unk_D_84195200 *)D_84195200[side])->unk_16;
+        *(ColorAdjustment *)(dst + 24) = ((unk_D_84195208 *)D_84195208[side])->unk_50;
     } else {
         *(u16 *)(dst + 12) = Pokemon_GetDisplaySpecies(party);
         *(u16 *)(dst + 20) = *(u16 *)(party + 22);
@@ -262,12 +262,14 @@ void BattleSnapshot_SetPartyMember(u8 *snapshot, u8 side, u8 index) {
 }
 
 void func_841351EC(void *arg0, u8 arg1) {
-    struct WordCopy { s32 value; };
+    struct WordCopy {
+        s32 value;
+    };
     u8 *dst;
 
     dst = (u8 *)arg0 + arg1 * 0x10;
-    *(u16 *)(dst + 0xC) = *(u16 *)(D_84195208[arg1] + 0x2C);
-    *(u16 *)(dst + 0x14) = *(u16 *)(D_84195200[arg1] + 0x16);
+    *(u16 *)(dst + 0xC) = ((unk_D_84195208 *)D_84195208[arg1])->unk_2C;
+    *(u16 *)(dst + 0x14) = ((unk_D_84195200 *)D_84195200[arg1])->unk_16;
     *(struct WordCopy *)(dst + 0x18) = *(struct WordCopy *)(D_84195208[arg1] + 0x50);
 }
 
@@ -475,11 +477,11 @@ extern void func_84135BDC(void *, u8, s16, u16, u16);
 void func_84135CD4(u8 arg0, s16 arg1, u16 arg2, u16 arg3) {
     s32 var_v0;
 
-    var_v0 = (*(u8 *)((u8 *)(D_84195280) + (0x4D81))) - 1;
+    var_v0 = *(u8 *)((u8 *)(D_84195280) + (0x4D81)) - 1;
     if (var_v0 < 0) {
         var_v0 = 0x1D;
     }
-    func_84135BDC(D_84195280 + (var_v0 * 0x280), arg0, arg1, arg2, (s32) arg3);
+    func_84135BDC(D_84195280 + (var_v0 * 0x280), arg0, arg1, arg2, (s32)arg3);
 }
 
 extern u32 func_8003570C(void);
@@ -589,11 +591,11 @@ extern s32 func_84136014(void *, u8, s16, u16, s32, s32);
 s32 func_84136124(u8 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4) {
     s32 var_v0;
 
-    var_v0 = (*(u8 *)((u8 *)(D_84195280) + (0x4D81))) - 1;
+    var_v0 = *(u8 *)((u8 *)(D_84195280) + (0x4D81)) - 1;
     if (var_v0 < 0) {
         var_v0 = 0x1D;
     }
-    return func_84136014(D_84195280 + (var_v0 * 0x280), arg0, arg1, arg2, (s32) arg3, (s32) arg4);
+    return func_84136014(D_84195280 + (var_v0 * 0x280), arg0, arg1, arg2, (s32)arg3, (s32)arg4);
 }
 
 extern s32 func_84136014(void *, u8, s16, u16, s32, s32);
@@ -782,11 +784,11 @@ extern void BattleSnapshot_SetSideChange(void *, u8, s16, s16, u8);
 void func_84136AF8(u8 arg0, s16 arg1, s16 arg2, u8 arg3) {
     s32 var_v0;
 
-    var_v0 = (*(u8 *)((u8 *)(D_84195280) + (0x4D81))) - 1;
+    var_v0 = *(u8 *)((u8 *)(D_84195280) + (0x4D81)) - 1;
     if (var_v0 < 0) {
         var_v0 = 0x1D;
     }
-    BattleSnapshot_SetSideChange(D_84195280 + (var_v0 * 0x280), arg0, arg1, arg2, (s32) arg3);
+    BattleSnapshot_SetSideChange(D_84195280 + (var_v0 * 0x280), arg0, arg1, arg2, (s32)arg3);
 }
 
 void func_84136B60(void *arg0, u8 arg1, s16 arg2, u16 arg3) {
@@ -2430,13 +2432,13 @@ void func_8413C6AC(u8 arg0, u16 arg1) {
 extern void GfxImage_FillCurrent(s32 *, s32);
 void func_8413C7C0(void) {
     GfxImage_FillCurrent(&D_800D0510, 1);
-    if ((*(u8 *)((u8 *)(D_84195280) + (0x4B02))) != 0) {
-        (*(u16 *)((u8 *)(D_84195280) + (0x4B06))) = 0x2DU;
-        (*(u8 *)((u8 *)(D_84195280) + (0x4B02))) = 0U;
-        (*(s8 *)((u8 *)(D_84195280) + (0x4B01))) = 5;
+    if (*(u8 *)((u8 *)(D_84195280) + (0x4B02)) != 0) {
+        *(u16 *)((u8 *)(D_84195280) + (0x4B06)) = 0x2DU;
+        *(u8 *)((u8 *)(D_84195280) + (0x4B02)) = 0U;
+        *(s8 *)((u8 *)(D_84195280) + (0x4B01)) = 5;
     }
-    if ((s32) (*(u16 *)((u8 *)(D_84195280) + (0x4B06))) > 0) {
-        (*(u16 *)((u8 *)(D_84195280) + (0x4B06))) = (u16) ((*(u16 *)((u8 *)(D_84195280) + (0x4B06))) - 1);
+    if ((s32)(*(u16 *)((u8 *)(D_84195280) + (0x4B06))) > 0) {
+        *(u16 *)((u8 *)(D_84195280) + (0x4B06)) = (u16)(*(u16 *)((u8 *)(D_84195280) + (0x4B06)) - 1);
     }
 }
 
@@ -2560,10 +2562,10 @@ s32 func_8413CE84(void) {
     s32 sp20;
 
     if ((D_8419A01A & 3) && !(D_8419A01A & 4)) {
-        *(s32 *)(((u8 *)&D_8419A008) + 8) = func_80002014() + *(s32 *)(((u8 *)&D_8419A008) + 8);
-        *(s16 *)(((u8 *)&D_8419A008) + 0xC) = func_80002014() + *(s16 *)(((u8 *)&D_8419A008) + 0xC);
-        sp2C = *(s32 *)(((u8 *)&D_8419A008) + 0) - *(s32 *)(((u8 *)&D_8419A008) + 8);
-        sp28 = *(s32 *)(((u8 *)&D_8419A008) + 4) - *(s16 *)(((u8 *)&D_8419A008) + 0xC);
+        *(s32 *)((u8 *)&D_8419A008 + 8) = func_80002014() + *(s32 *)((u8 *)&D_8419A008 + 8);
+        *(s16 *)((u8 *)&D_8419A008 + 0xC) = func_80002014() + *(s16 *)((u8 *)&D_8419A008 + 0xC);
+        sp2C = *(s32 *)((u8 *)&D_8419A008 + 0) - *(s32 *)((u8 *)&D_8419A008 + 8);
+        sp28 = *(s32 *)((u8 *)&D_8419A008 + 4) - *(s16 *)((u8 *)&D_8419A008 + 0xC);
         if (sp2C < 0) {
             sp2C = 0;
             D_84186158 = 1;
@@ -2582,22 +2584,23 @@ s32 func_8413CE84(void) {
             sp28 = 0;
             D_84186154 = 1;
         }
-        if ((u32) D_8419A00C < (u32) sp28) {
+        if ((u32)D_8419A00C < (u32)sp28) {
             sp28 = D_8419A00C;
         }
-        sp24 = ((s32) (sp2C * 0x64) / func_80001FF0()) + 0x63;
-        sp20 = ((s32) (sp28 * 0x64) / func_80001FF0()) + 0x63;
+        sp24 = ((s32)(sp2C * 0x64) / func_80001FF0()) + 0x63;
+        sp20 = ((s32)(sp28 * 0x64) / func_80001FF0()) + 0x63;
         if (*D_8419A0A0 == 0) {
             if ((func_841484CC(0x15, 0, 0, 1) == 0) && ((sp24 / 100) != (func_84148494(0x15, 0, 0) / 100U))) {
                 func_80023A3C(0x32, 0, 0);
             }
-            if (((func_841484CC(0x16, 0, 0, 1) == 0) || (func_841484CC(0x16, 1, 0, 1) == 0)) && (func_84148494(0x16, 0, 0) != 0)) {
+            if (((func_841484CC(0x16, 0, 0, 1) == 0) || (func_841484CC(0x16, 1, 0, 1) == 0)) &&
+                (func_84148494(0x16, 0, 0) != 0)) {
                 if ((sp20 / 100) != (func_84148494(0x16, 0, 0) / 100U)) {
                     func_80023A3C(0x33, sp20 / 100, 0);
                 }
             }
         }
-        D_8419A016 = (s16) ((u32) D_8419A010 / func_80001FF0());
+        D_8419A016 = (s16)((u32)D_8419A010 / func_80001FF0());
         func_84147228(0x15, 0U, 0, 7, sp24);
         func_84147228(0x16, 0U, 0, 7, sp20);
         func_84147228(0x16, 1U, 0, 7, sp20);
@@ -2626,9 +2629,8 @@ void func_8413D2C0(u8 arg0, s32 arg1) {
 
 extern void func_8413C6AC(u8, u16);
 void func_8413D2E4(u8 arg0) {
-    (*(u8 *)((u8 *)D_841951F0 + 0x9C6)) = arg0;
-    if ((*(u16 *)((u8 *) D_84195200[0] + 0x26)) != 0 ||
-        (*(u16 *)((u8 *) D_84195200[1] + 0x26)) != 0) {
+    *(u8 *)((u8 *)D_841951F0 + 0x9C6) = arg0;
+    if (((unk_D_84195200 *)D_84195200[0])->unk_26 != 0 || ((unk_D_84195200 *)D_84195200[1])->unk_26 != 0) {
         func_8413C6AC(arg0, 0x67);
     } else {
         func_8413C6AC(arg0, 0x69);
@@ -2762,12 +2764,14 @@ extern char *func_800647C8(u8);
 extern s8 *HAL_Strcpy(s8 *, s8 *);
 extern void func_800619E8(u8 *);
 void BattleParty_InitializeFallbackTeam(u8 arg0) {
-    struct Label7 { u8 bytes[7]; };
+    struct Label7 {
+        u8 bytes[7];
+    };
     u8 *data;
     s32 i;
     s32 j;
 
-    D_841951F8[arg0] = ((u8 (*)[1248])D_841951F0)[arg0];
+    D_841951F8[arg0] = ((u8(*)[1248])D_841951F0)[arg0];
     ((u8 *)D_841951F8[arg0])[2] = 1;
     ((u8 *)D_841951F8[arg0])[7] = 6;
     ((u8 *)D_841951F8[arg0])[8] = 3;
@@ -2781,19 +2785,19 @@ void BattleParty_InitializeFallbackTeam(u8 arg0) {
             D_84195200[arg0][j + 24] = func_80062E10(D_84195200[arg0][j + 2]);
         }
         D_84195200[arg0][29] = 100;
-        *(s32 *)(D_84195200[arg0] + 8) = func_80061B88(D_84195200[arg0][0], D_84195200[arg0][29]);
-        *(u16 *)(D_84195200[arg0] + 12) = 0xFFFF;
-        *(u16 *)(D_84195200[arg0] + 14) = 0xFFFF;
-        *(u16 *)(D_84195200[arg0] + 16) = 0xFFFF;
-        *(u16 *)(D_84195200[arg0] + 18) = 0xFFFF;
-        *(u16 *)(D_84195200[arg0] + 20) = 0xFFFF;
-        *(u16 *)(D_84195200[arg0] + 22) = func_8003570C() & 0xFFFF;
+        ((unk_D_84195200 *)D_84195200[arg0])->unk_08 = func_80061B88(D_84195200[arg0][0], D_84195200[arg0][29]);
+        ((unk_D_84195200 *)D_84195200[arg0])->unk_0C = 0xFFFF;
+        ((unk_D_84195200 *)D_84195200[arg0])->unk_0E = 0xFFFF;
+        ((unk_D_84195200 *)D_84195200[arg0])->unk_10 = 0xFFFF;
+        ((unk_D_84195200 *)D_84195200[arg0])->unk_12 = 0xFFFF;
+        ((unk_D_84195200 *)D_84195200[arg0])->unk_14 = 0xFFFF;
+        ((unk_D_84195200 *)D_84195200[arg0])->unk_16 = func_8003570C() & 0xFFFF;
         D_84195200[arg0][28] = 255;
         data = (u8 *)func_800647C8(D_84195200[arg0][0]);
         HAL_Strcpy((s8 *)(D_84195200[arg0] + 52), (s8 *)data);
         *(struct Label7 *)(D_84195200[arg0] + 64) = *(struct Label7 *)D_8418AF68;
         func_800619E8(D_84195200[arg0]);
-        *(u16 *)(D_84195200[arg0] + 38) = *(u16 *)(D_84195200[arg0] + 40);
+        ((unk_D_84195200 *)D_84195200[arg0])->unk_26 = ((unk_D_84195200 *)D_84195200[arg0])->unk_28;
     }
     data = (u8 *)D_841951F8[arg0];
     D_84195200[arg0] = data + 24;
