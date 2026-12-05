@@ -30,27 +30,7 @@ void func_86300020(s32 arg0) {
     StageFade_StartFromTransparent(0xA);
 }
 
-typedef struct Fragment51PlayerActor Fragment51PlayerActor;
-typedef struct {
-    s32 player_index;
-    f32 angle_degrees;
-    f32 slope;
-    f32 intercept;
-    f32 min_x;
-    f32 max_x;
-    u8 unk_18[8];
-    f32 spawn_x;
-    f32 spawn_y;
-    f32 position_x;
-    f32 position_y;
-    s32 unk_30;
-    f32 unk_34;
-    f32 unk_38;
-    s32 score;
-    Fragment51PlayerActor *companion;
-    f32 companion_x;
-    f32 companion_y;
-} Fragment51PlayerRecord;
+
 extern Fragment51PlayerRecord D_863072F8[4];
 s32 Fragment51_CountTopScorers(s32 *top_score) {
     s32 ties = 0;
@@ -146,7 +126,7 @@ void Fragment51_UpdateScores(void) {
 }
 
 
-void func_863003DC(void *arg0)
+void func_863003DC(MinigameModelSlot *arg0)
 {
   f32 offset_x;
   f32 offset_y;
@@ -158,11 +138,11 @@ void func_863003DC(void *arg0)
   // Both tables hold four 8-byte entries of two floats (asm/us/data/fragments/51/
   // fragment51_data.data.s: D_86307190 and D_863071F0); the byte offsets 0x10/0x14 are
   // scaled by the context field at 0x8F24 and the products are kept for the loop.
-  offset_x = *(f32 *) ((u8 *) D_863075D8 + 0x8F24) * *(f32 *) ((u8 *) arg0 + 0x10);
-  offset_y = *(f32 *) ((u8 *) D_863075D8 + 0x8F24) * *(f32 *) ((u8 *) arg0 + 0x14);
-  *(f32 *) ((u8 *) arg0 + 0x48) = offset_x;
-  *(f32 *) ((u8 *) arg0 + 0x4C) = offset_y;
-  entry_indices = *(u8 **) ((u8 *) arg0 + 0x20);
+  offset_x = *(f32 *) ((u8 *) D_863075D8 + 0x8F24) * arg0->unk_10.x;
+  offset_y = *(f32 *) ((u8 *) D_863075D8 + 0x8F24) * arg0->unk_10.y;
+  arg0->model.unk_024.x = offset_x;
+  arg0->model.unk_024.y = offset_y;
+  entry_indices = arg0->data;
   for (i = 0; i < 3; i++)
   {
     // D_863071F0 is declared u8[] by this file, so index its 8-byte entries through a cast.
@@ -174,15 +154,12 @@ void func_863003DC(void *arg0)
 }
 /* mkdraft:func_863003DC end */
 
-extern void func_863003DC(void *);
+extern void func_863003DC(MinigameModelSlot *);
 void func_86300494(void) {
     s32 i;
-    void *p;
 
-    p = (u8 *)D_863075D8 + 0x149C;
     for (i = 0; i != 4; i += 1) {
-        func_863003DC(p);
-        p = (u8 *)p + 0x18C;
+        func_863003DC(&MM_HOST->pool1488Slots[i]);
     }
 }
 
@@ -213,23 +190,23 @@ extern void func_8003F114(u8 *, s16, s16, void *);
 
 s32 func_863005B8(void) {
     s32 i;
-    u8 *obj;
+    MinigameModelSlot *obj;
     f32 step;
     f32 angle;
     step = HALF_PI_F;
     angle = 0.1f;
     for (i = 0; i < 4; i++) {
-        obj = func_87F025B8((u8 *)D_863075D8 + 0x1488, func_863004E8);
+        obj = func_87F025B8(&MM_HOST->pool1488, func_863004E8);
         if (obj != NULL) {
-            func_8003F1DC(obj + 0x24);
-            func_8003F114(obj + 0x24, 0, -1, *(void **)((u8 *)D_863075D8 + i * 4 + 0x104));
-            *(f32 *)(obj + 0x5C) = angle;
-            *(f32 *)(obj + 0x58) = angle;
-            *(f32 *)(obj + 0x54) = angle;
-            *(f32 *)(obj + 0x10) = __cosf((f32)(i + 1) * step);
-            *(f32 *)(obj + 0x14) = __sinf((f32)(i + 1) * step);
-            *(f32 *)(obj + 0x18) = 0.0f;
-            *(u8 **)(obj + 0x20) = D_863072EC[i];
+            func_8003F1DC((u8 *)&obj->model);
+            func_8003F114((u8 *)&obj->model, 0, -1, MM_HOST->models100[i + 1]);
+            obj->model.unk_030.z = angle;
+            obj->model.unk_030.y = angle;
+            obj->model.unk_030.x = angle;
+            obj->unk_10.x = __cosf((f32)(i + 1) * step);
+            obj->unk_10.y = __sinf((f32)(i + 1) * step);
+            obj->unk_10.z = 0.0f;
+            obj->data = D_863072EC[i];
         }
     }
 }
@@ -241,16 +218,16 @@ extern void func_8003F114(u8 *, s16, s16, void *);
 //!bug: declared to return a value but never returns one; the caller ignores it.
 s32 func_863006F8(void) {
     s32 i;
-    u8 *obj;
+    MinigameModelSlot *obj;
 
     for (i = 0; i < 3; i++) {
-        obj = func_87F025B8((u8 *)D_863075D8 + 0x1ACC, NULL);
+        obj = func_87F025B8(&MM_HOST->pool1ACC, NULL);
         if (obj != NULL) {
-            func_8003F1DC(obj + 0x24);
-            func_8003F114(obj + 0x24, 0, -1, *(void **)((u8 *)D_863075D8 + 0x114 + i * 4));
-            *(f32 *)(obj + 0x5C) = 0.1f;
-            *(f32 *)(obj + 0x58) = 0.1f;
-            *(f32 *)(obj + 0x54) = 0.1f;
+            func_8003F1DC((u8 *)&obj->model);
+            func_8003F114((u8 *)&obj->model, 0, -1, MM_HOST->models114[i]);
+            obj->model.unk_030.z = 0.1f;
+            obj->model.unk_030.y = 0.1f;
+            obj->model.unk_030.x = 0.1f;
         }
     }
 }
@@ -266,7 +243,7 @@ extern s32 func_87D00670(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 
 s32 func_86300818(f32 *arg0, f32 *arg1, f32 *arg2, f32 arg3) {
     u8 *child;
-    u8 *node;
+    MinigameModelSlot *node;
     u8 *obj;
     f32 scale;
     s8 mode;  // Unused: reserving a home for it keeps projected/origin/pos at their target offsets; removing the declaration shifts those slots +4 and scores 99.
@@ -288,13 +265,13 @@ s32 func_86300818(f32 *arg0, f32 *arg1, f32 *arg2, f32 arg3) {
 
     child = ((MinigameModelSlot *)D_87F119DC)->data;
     *arg1 = 3.4028235e38f;
-    node = *(u8 **)((u8 *)D_863075D8 + 0xDC0);
+    node = MM_HOST->poolDB4.head;
     found = 0;
     best = 3.4028235e38f;
     limit = arg3;
     while (node != NULL) {
-        obj = *(u8 **)(node + 0x20);
-        if ((*(s8 *)((u8 *)D_863075D8 + 0x8FE0) == 0) && ((1 << *(s8 *)(obj + 0x20)) & *(u8 *)(*(u8 **)((u8 *)D_863075D8 + 0xC) + 0x2182))) {
+        obj = node->data;
+        if ((*(s8 *)((u8 *)D_863075D8 + 0x8FE0) == 0) && ((1 << *(s8 *)(obj + 0x20)) & *(u8 *)(MM_HOST->session + 0x2182))) {
             limit *= 0.1f;
         }
         switch (*(s8 *)((u8 *)D_863075D8 + 0x8FE0)) {
@@ -311,15 +288,15 @@ s32 func_86300818(f32 *arg0, f32 *arg1, f32 *arg2, f32 arg3) {
             scale = 1.0f;
             break;
         }
-        pos.x = (*(f32 *)(obj + 0x10) * scale) + *(f32 *)(node + 0x10);
-        pos.y = (*(f32 *)(obj + 0x14) * scale) + *(f32 *)(node + 0x14);
+        pos.x = (*(f32 *)(obj + 0x10) * scale) + node->unk_10.x;
+        pos.y = (*(f32 *)(obj + 0x14) * scale) + node->unk_10.y;
         if (((*(f32 *)(child + 0x24) * pos.y) + (*(f32 *)(child + 0x20) * pos.x)) < 0.0f) {
             projected[0] = (*(f32 *)(child + 0x20) * 50.54625) + ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x;
             projected[1] = (*(f32 *)(child + 0x24) * 50.54625) + ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y;
-            origin[0] = *(f32 *)(node + 0x48);
-            origin[1] = *(f32 *)(node + 0x4C);
+            origin[0] = node->model.unk_024.x;
+            origin[1] = node->model.unk_024.y;
             func_87D00720(origin, projected, (f32 *)(child + 0x18), out, &length);
-            dist = sqrtf((*(f32 *)(node + 0x14) * *(f32 *)(node + 0x14)) + (*(f32 *)(node + 0x10) * *(f32 *)(node + 0x10)));
+            dist = sqrtf((node->unk_10.y * node->unk_10.y) + (node->unk_10.x * node->unk_10.x));
             func_87D00670(projected, (f32 *)(child + 0x18), &perp, (f32 *)obj, (f32 *)&pos, &t);
             if (((*(f32 *)(obj + 0x18) + dist) <= limit) || (t < 0.0f)) {
                 halfwidth = *(f32 *)((u8 *)D_863075D8 + 0x8F24) * 1.4142135f;
@@ -340,7 +317,7 @@ s32 func_86300818(f32 *arg0, f32 *arg1, f32 *arg2, f32 arg3) {
                 }
             }
         }
-        node = *(u8 **)(node + 4);
+        node = node->next;
     }
     if (found != 0) {
         arg0[0] += (((-*(f32 *)(child + 0x20)) * (101.0925 * *(f32 *)(child + 0x34))) + (*(f32 *)(child + 0x18) * 120.0f * *(f32 *)(child + 0x38)));
@@ -387,7 +364,7 @@ void Fragment51_ComputeActorInput(s32 *arg0, s32 *arg1) {
     f32 z;
     *arg0 = *arg1 = 0;
     scale = (*(f32 *)((u8 *)D_863075D8 + 0x8F3C));
-    for (i = 0; i < (*(s32 *)((u8 *)D_863075D8 + 0xDB8)) - 1; i++) {
+    for (i = 0; i < (MM_HOST->poolDB4.used) - 1; i++) {
         scale *= (*(f32 *)((u8 *)D_863075D8 + 0x8F40));
     }
     if (func_86300818(&x, &y, &z, scale) != 0) {
@@ -404,12 +381,12 @@ void Fragment51_ComputeActorInput(s32 *arg0, s32 *arg1) {
 
 extern void func_87F06094(f32 *, u16 *);
 extern void MtxF_Multiply(void *, void *, void *);
-void func_86300EF8(u8 *arg0) {
+void func_86300EF8(MinigameModelSlot *arg0) {
     f32 unused[2][4][4]; // FAKE: unreferenced; retail's frame has 0x80 more bytes of locals
     f32 rotation[4][4];
     f32 axes[4][4];
 
-    func_87F06094((f32 *)rotation, (u16 *)(arg0 + 0x42));
+    func_87F06094((f32 *)rotation, (u16 *)&arg0->model.unk_01E);
     axes[0][0] = 1.0f;
     axes[0][1] = 0.0f;
     axes[0][2] = 0.0f;
@@ -426,18 +403,18 @@ void func_86300EF8(u8 *arg0) {
     axes[3][1] = 0.0f;
     axes[3][2] = 0.0f;
     axes[3][3] = 1.0f;
-    MtxF_Multiply(arg0 + 0x84, axes, rotation);
-    *(f32 *)(arg0 + 0xB4) = *(f32 *)(arg0 + 0x48);
-    *(f32 *)(arg0 + 0xB8) = *(f32 *)(arg0 + 0x4C);
-    *(f32 *)(arg0 + 0xBC) = *(f32 *)(arg0 + 0x50);
-    *(f32 *)(arg0 + 0xC0) = 1.0f;
+    MtxF_Multiply(&arg0->model.unk_060, axes, rotation);
+    arg0->model.unk_060.mf[3][0] = arg0->model.unk_024.x;
+    arg0->model.unk_060.mf[3][1] = arg0->model.unk_024.y;
+    arg0->model.unk_060.mf[3][2] = arg0->model.unk_024.z;
+    arg0->model.unk_060.mf[3][3] = 1.0f;
 }
 
 extern void MtxF_Copy(u32 *dest, u32 *src);
 void func_86300FB4(void) {
-    void *state = D_87F119DC;
-    void *source = *(void **)((u8 *)state + 0x20);
-    MtxF_Copy((u32 *)((u8 *)state + 0x84), (u32 *)((u8 *)source + 0x84));
+    MinigameModelSlot *state = D_87F119DC;
+    MinigameModelSlot *source = state->data;
+    MtxF_Copy((u32 *)&state->model.unk_060, (u32 *)&source->model.unk_060);
 }
 
 // PORT: func_87F025B8 is declared in port_types.h
@@ -446,18 +423,18 @@ extern void func_8003F114(u8 *, s16, s16, void *);
 extern s32 ModelAnim_SetAnimation(void *, s32);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 void *Fragment51_CloneScaledActor(void *arg0) {
-    u8 *node;
-    node = func_87F025B8((u8 *)D_863075D8 + 0x770, func_86300FB4);
+    MinigameModelSlot *node;
+    node = func_87F025B8(&MM_HOST->pool770, func_86300FB4);
     if (node != NULL) {
-        func_8003F1DC(node + 0x24);
-        ModelAnim_SetAnimation(node + 0x24, 2);
-        ModelAnim_SetSpeed(node + 0x24, 0x20000);
-        node[0x26] |= 0x10;
-        *(void **)(node + 0x20) = arg0;
-        MtxF_Copy((u32 *)(node + 0x84), (u32 *)((u8 *)arg0 + 0x84));
-        *(Vec3f *)(node + 0x54) = *(Vec3f *)((u8 *)arg0 + 0x54);
-        ((Vec3f *)(node + 0x54))->x *= 0.9f;
-        ((Vec3f *)(node + 0x54))->y *= 0.9f;
+        func_8003F1DC((u8 *)&node->model);
+        ModelAnim_SetAnimation((u8 *)&node->model, 2);
+        ModelAnim_SetSpeed((u8 *)&node->model, 0x20000);
+        node->model.unk_000.unk_02 |= 0x10;
+        node->data = arg0;
+        MtxF_Copy((u32 *)&node->model.unk_060, (u32 *)&((MinigameModelSlot *)arg0)->model.unk_060);
+        node->model.unk_030 = ((MinigameModelSlot *)arg0)->model.unk_030;
+        node->model.unk_030.x *= 0.9f;
+        node->model.unk_030.y *= 0.9f;
     }
     return node;
 }
@@ -472,20 +449,20 @@ void Fragment51_UpdatePlayerAnimations(void *arg0) {
     case 0:
         if (ModelAnim_IsFinished((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00)) {
             func_8003F1DC((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00);
-            func_8003F114(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 0, -1, ((Fragment51TransitionResources *)D_863075D8)->resources[*(s32 *)arg0][D_8630745E]);
+            func_8003F114(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 0, -1, MM_HOST->playerResources[*(s32 *)arg0][D_8630745E]);
             ModelAnim_SetAnimation(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), D_8630745F);
-            func_8003F114((u8 *)*(void **)((u8 *)arg0 + 0x40) + 0x24, 0, -1, *(void **)((u8 *)D_863075D8 + 0x120));
-            ModelAnim_SetAnimation((u8 *)*(void **)((u8 *)arg0 + 0x40) + 0x24, 1);
+            func_8003F114((u8 *)&((Fragment51PlayerRecord *)arg0)->companion->model, 0, -1, MM_HOST->model120);
+            ModelAnim_SetAnimation((u8 *)&((Fragment51PlayerRecord *)arg0)->companion->model, 1);
         }
         break;
     case 1:
         if (ModelAnim_IsFinished((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00)) {
             func_8003F1DC((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00);
-            func_8003F114(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 0, -1, ((Fragment51TransitionResources *)D_863075D8)->resources[*(s32 *)arg0][D_86307458]);
+            func_8003F114(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 0, -1, MM_HOST->playerResources[*(s32 *)arg0][D_86307458]);
             ModelAnim_SetAnimation(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), D_86307459);
             ModelAnim_SetSpeed(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 0x10000);
-            ModelAnim_SetAnimation((u8 *)*(void **)((u8 *)arg0 + 0x40) + 0x24, 2);
-            ModelAnim_SetSpeed((u8 *)*(void **)((u8 *)arg0 + 0x40) + 0x24, 0x10000);
+            ModelAnim_SetAnimation((u8 *)&((Fragment51PlayerRecord *)arg0)->companion->model, 2);
+            ModelAnim_SetSpeed((u8 *)&((Fragment51PlayerRecord *)arg0)->companion->model, 0x10000);
         }
         break;
     default:
@@ -517,12 +494,12 @@ void Fragment51_UpdateResultAnimations(void *arg0) {
         }
         func_8003F1DC((void *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00);
         func_8003F114((void *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00, 0, -1,
-                     ((Func86301250ResourceGrid *)D_863075D8)->resources[*(s32 *)arg0][selection[0]]);
+                     MM_HOST->playerResources[*(s32 *)arg0][selection[0]]);
         ModelAnim_SetAnimation((void *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00, selection[1]);
         ModelAnim_SetEventTrack((void *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00, 0);
         *(s16 *)((u8 *)((MinigameModelSlot *)D_87F119DC)->model.unk_040.unk_04 + 6) = speed;
-        ModelAnim_SetAnimation((void *)((u8 *)*(void **)((u8 *)arg0 + 0x40) + 0x24), animation);
-        *(s16 *)((u8 *)*(void **)((u8 *)*(void **)((u8 *)arg0 + 0x40) + 0x68) + 6) = speed;
+        ModelAnim_SetAnimation((void *)&((Fragment51PlayerRecord *)arg0)->companion->model, animation);
+        ((Fragment51PlayerRecord *)arg0)->companion->model.unk_040.unk_04->unk_06 = speed;
     }
 }
 
@@ -564,7 +541,7 @@ void func_863013C8(void)
       break;
 
     case 4:
-      if (((*((u8 *) ((*((u8 **) (((u8 *) D_863075D8) + 0xC))) + 0x2180))) != 4) && ((*((s32 *) &((MinigameModelSlot *)D_87F119DC)->flags)) & 0x10000000))
+      if (((*(u8 *)(MM_HOST->session + 0x2180)) != 4) && ((*((s32 *) &((MinigameModelSlot *)D_87F119DC)->flags)) & 0x10000000))
     {
       temp_fv0 = ctrl->stickXNorm;
       if (temp_fv0 >= 0.0f)
@@ -660,7 +637,7 @@ void func_863013C8(void)
     {
       if (!((*((s32 *) &((MinigameModelSlot *)D_87F119DC)->flags)) & 0x01000000))
       {
-        func_80027A28(0x6F01, actor[3]);
+        func_80027A28(0x6F01, ((Fragment51PlayerRecord *)actor)->player_index);
         // FAKE: unreachable self-test; needed to keep the retail store
         // address register assignment.
         if ((!D_863075D8) && (!D_863075D8))
@@ -685,7 +662,7 @@ void func_863013C8(void)
       if (rounded >= 0x19)
       {
         ModelAnim_SetAnimation(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 0);
-        ModelAnim_SetAnimation((*((s32 *) (((u8 *) actor) + 0x40))) + 0x24, 2);
+        ModelAnim_SetAnimation((u8 *)&((Fragment51PlayerRecord *)actor)->companion->model, 2);
       }
     }
     else
@@ -694,8 +671,8 @@ void func_863013C8(void)
       *((s32 *) &((MinigameModelSlot *)D_87F119DC)->frames) = 0;
       *((s32 *) &((MinigameModelSlot *)D_87F119DC)->flags) |= 0x40000000;
       ModelAnim_SetAnimation(((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_000.unk_00), 1);
-      ModelAnim_SetAnimation((*((s32 *) (((u8 *) actor) + 0x40))) + 0x24, 0);
-      func_80027A28(0x6F00, actor[3]);
+      ModelAnim_SetAnimation((u8 *)&((Fragment51PlayerRecord *)actor)->companion->model, 0);
+      func_80027A28(0x6F00, ((Fragment51PlayerRecord *)actor)->player_index);
     }
       break;
 
@@ -714,7 +691,7 @@ void Fragment51_DrawTintedMaterial(s32 arg0, void *arg1) {
     if (arg0 == 5) {
         color.r = 255.0f;
         scene_object = D_8009491C;
-        material = scene_object->unk_000.unk_14;
+        material = (u8 *)scene_object->unk_000.unk_14;
         if (((*(u32 *)(material + 0xC)) & 0x40000000) != 0) {
             color.g = color.b = ((f32)(*(s32 *)(material + 0x1C)) / 31.0f) * 255.0f;
         } else {
@@ -727,14 +704,6 @@ void Fragment51_DrawTintedMaterial(s32 arg0, void *arg1) {
     }
 }
 
-struct Fragment51PlayerActor {
-    u8 unk_00[12];
-    u32 flags;
-    Vec3f unk_10;
-    u8 unk_1C[4];
-    Fragment51PlayerRecord *player;
-    Fragment51PlayerModel model;
-};
 extern void func_863013C8(void);
 extern void func_80037E3C(void *, s32 (*)(s32, void *), void *);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
@@ -748,37 +717,37 @@ void Fragment51_InitPlayerActor(s32 player_index) {
     Fragment51PlayerRecord *player;
     f32 angle;
     f32 width;
-    actor = func_87F025B8((u8 *)D_863075D8 + 0x12C, func_863013C8);
+    actor = func_87F025B8(&MM_HOST->players, func_863013C8);
     if (actor != NULL) {
-        player = actor->player;
+        player = (Fragment51PlayerRecord *)actor->data;
         func_8003F1DC(&actor->model);
-        func_8003F114((u8 *)&actor->model, 0, -1, ((Fragment51PlayerSetupContext *)D_863075D8)->resources[player_index][D_8630745C]);
+        func_8003F114((u8 *)&actor->model, 0, -1, MM_HOST->playerResources[player_index][D_8630745C]);
         ModelAnim_SetAnimation(&actor->model, D_8630745D);
         ModelAnim_SetSpeed((u8 *)&actor->model, 0x20000);
         func_80037E3C(&actor->model, NULL, actor);
-        actor->model.position.x = -player->spawn_x * 220.0f;
-        actor->model.position.y = -player->spawn_y * 220.0f;
-        actor->model.position.z = 0.0f;
+        actor->model.unk_024.x = -player->spawn_x * 220.0f;
+        actor->model.unk_024.y = -player->spawn_y * 220.0f;
+        actor->model.unk_024.z = 0.0f;
         angle = (player->angle_degrees / 360.0f) * 65535.0f;
-        if (angle >= 0.0f) actor->model.rotation[2] = (s32)(angle + 0.5f);
-        else actor->model.rotation[2] = (s32)(angle - 0.5f);
+        if (angle >= 0.0f) actor->model.unk_01E.z = (s32)(angle + 0.5f);
+        else actor->model.unk_01E.z = (s32)(angle - 0.5f);
         actor->unk_10.x = actor->unk_10.y = actor->unk_10.z = 0.0f;
-        actor->model.flags |= 0x10;
-        actor->model.scale.x = actor->model.scale.y = actor->model.scale.z = 0.15f;
+        actor->model.unk_000.unk_02 |= 0x10;
+        actor->model.unk_030.x = actor->model.unk_030.y = actor->model.unk_030.z = 0.15f;
         func_86300EF8(actor);
-        player->intercept = actor->model.position.y - player->slope * actor->model.position.x;
+        player->intercept = actor->model.unk_024.y - player->slope * actor->model.unk_024.x;
         width = ((((Fragment51PlayerSetupContext *)D_863075D8)->offset_scale + ((Fragment51PlayerSetupContext *)D_863075D8)->offset_scale) * 0.7071067691f - 120.0f) * 0.7071067691f * 0.5f;
-        player->min_x = actor->model.position.x - width;
-        player->max_x = actor->model.position.x + width;
+        player->min_x = actor->model.unk_024.x - width;
+        player->max_x = actor->model.unk_024.x + width;
         player->score = 0;
-        player->position_x = actor->model.position.x;
-        player->position_y = actor->model.position.y;
+        player->position_x = actor->model.unk_024.x;
+        player->position_y = actor->model.unk_024.y;
         player->unk_38 = func_8003570C() / 4294967296.0f - 0.5f;
         player->unk_34 = 0.5;
         player->companion = Fragment51_CloneScaledActor(actor);
-        player->companion_x = player->companion->model.position.x;
-        player->companion_y = player->companion->model.position.y;
-        if (*(u8 *)((u8 *)((Fragment51PlayerSetupContext *)D_863075D8)->game_context + 0x2182) & (1 << player_index)) actor->flags |= 0x10000000;
+        player->companion_x = player->companion->model.unk_024.x;
+        player->companion_y = player->companion->model.unk_024.y;
+        if (*(u8 *)((u8 *)MM_HOST->session + 0x2182) & (1 << player_index)) actor->flags |= 0x10000000;
         else actor->flags |= 0x20000000;
         actor->flags |= 0x80000000;
     }
@@ -808,11 +777,11 @@ void func_86301E54(void) {
         s32 source;
     } State;
 
-    func_87F02684((u8 *)D_863075D8 + 0xDB4);
-    func_87F02684((u8 *)D_863075D8 + 0x12C);
-    func_87F02684((u8 *)D_863075D8 + 0x770);
-    func_87F02684((u8 *)D_863075D8 + 0x8298);
-    func_87F02684((u8 *)D_863075D8 + 0x1F84);
+    func_87F02684(&MM_HOST->poolDB4);
+    func_87F02684(&MM_HOST->players);
+    func_87F02684(&MM_HOST->pool770);
+    func_87F02684(&MM_HOST->pool8298);
+    func_87F02684(&MM_HOST->pool1F84);
     ((State *)D_863075D8)->angle = 180.0f;
     func_86300494();
     ((State *)D_863075D8)->zero = 0;
@@ -834,7 +803,7 @@ void func_86301E54(void) {
 extern u8 *func_8004DF38(void *, s32, s32);
 extern void *WidgetTree_RunMessagePanelSilent(void *, s32);
 extern void *func_8004DFEC(void *, s32, Fragment51InitTint);
-extern Fragment51InitTint func_87F0AD50(s32, s32, s32);
+extern Fragment51InitTint func_87F0AD50(void *, s32, s32); // PORT: the session is a pointer
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
 extern void func_87F01870(void *);
@@ -856,7 +825,7 @@ void Fragment51_InitScene(void) {
     Fragment51InitContext *context;
     Fragment51InitTint tint;
     func_87F0C650((u8 *)D_863075D8 + 0x38);
-    if (*(u8 *)((u8 *)((Fragment51InitContext *)D_863075D8)->game_context + 0x2180) == 4) {
+    if (*(u8 *)((u8 *)MM_HOST->session + 0x2180) == 4) {
         func_87F0C694((u8 *)D_863075D8 + 0x38, 20);
     }
     func_8004DDF4(120);
@@ -864,64 +833,64 @@ void Fragment51_InitScene(void) {
     func_8004DDF4(146);
     func_8004DDF4(154);
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    ((Fragment51InitContext *)D_863075D8)->scene = process_geo_layout(pool, D_86306EA0);
-    ((Fragment51InitContext *)D_863075D8)->models_114[0] = func_8004DF38((s32)pool, 120, 0);
-    ((Fragment51InitContext *)D_863075D8)->models_114[1] = func_8004DF38((s32)pool, 120, 1);
-    ((Fragment51InitContext *)D_863075D8)->models_114[2] = func_8004DF38((s32)pool, 120, 2);
-    ((Fragment51InitContext *)D_863075D8)->models_100[0] = func_8004DF38((s32)pool, 154, 0);
-    ((Fragment51InitContext *)D_863075D8)->models_100[1] = func_8004DF38((s32)pool, 120, 3);
-    ((Fragment51InitContext *)D_863075D8)->models_100[2] = func_8004DF38((s32)pool, 120, 4);
-    ((Fragment51InitContext *)D_863075D8)->models_100[3] = func_8004DF38((s32)pool, 120, 5);
-    ((Fragment51InitContext *)D_863075D8)->models_100[4] = func_8004DF38((s32)pool, 120, 6);
-    ((Fragment51InitContext *)D_863075D8)->model_120 = (void *)WidgetTree_RunMessagePanelSilent((s32)pool, 141);
-    ((Fragment51InitContext *)D_863075D8)->graph_124 = process_geo_layout(pool, D_86306F50);
-    ((Fragment51InitContext *)D_863075D8)->graph_128 = process_geo_layout(pool, D_86306F84);
+    MM_HOST->scene = process_geo_layout(pool, D_86306EA0);
+    MM_HOST->models114[0] = func_8004DF38(pool, 120, 0);
+    MM_HOST->models114[1] = func_8004DF38(pool, 120, 1);
+    MM_HOST->models114[2] = func_8004DF38(pool, 120, 2);
+    MM_HOST->models100[0] = func_8004DF38(pool, 154, 0);
+    MM_HOST->models100[1] = func_8004DF38(pool, 120, 3);
+    MM_HOST->models100[2] = func_8004DF38(pool, 120, 4);
+    MM_HOST->models100[3] = func_8004DF38(pool, 120, 5);
+    MM_HOST->models100[4] = func_8004DF38(pool, 120, 6);
+    MM_HOST->model120 = func_8004DF38(pool, 141, 0);
+    MM_HOST->graph124 = process_geo_layout(pool, D_86306F50);
+    MM_HOST->graph128 = process_geo_layout(pool, D_86306F84);
     MainPool_FinalizeAllocation(pool);
     for (i = 0; i < 4; i++) {
         func_8004DDF4(218);
         pool = MainPool_AllocState(main_pool_get_available(), 0);
-        tint = func_87F0AD50((s32)((Fragment51InitContext *)D_863075D8)->game_context, 4, i);
-        ((Fragment51InitContext *)D_863075D8)->player_resources[i][0] = func_8004DFEC((s32)pool, 218, tint);
+        tint = func_87F0AD50(MM_HOST->session, 4, i);
+        MM_HOST->playerResources[i][0] = func_8004DFEC(pool, 218, tint);
         MainPool_FinalizeAllocation(pool);
         func_8004DDF4(129);
         pool = MainPool_AllocState(main_pool_get_available(), 0);
-        tint = func_87F0AD50((s32)((Fragment51InitContext *)D_863075D8)->game_context, 4, i);
-        ((Fragment51InitContext *)D_863075D8)->player_resources[i][1] = func_8004DFEC((s32)pool, 129, tint);
+        tint = func_87F0AD50(MM_HOST->session, 4, i);
+        MM_HOST->playerResources[i][1] = func_8004DFEC(pool, 129, tint);
         MainPool_FinalizeAllocation(pool);
     }
-    func_87F01870(((Fragment51InitContext *)D_863075D8)->game_context);
-    func_87F01F34(((Fragment51InitContext *)D_863075D8)->game_context);
+    func_87F01870(MM_HOST->session);
+    func_87F01F34(MM_HOST->session);
     func_87F00030();
     ModelRenderer_InitDisplayRoots();
     GeoNode_CreateContainer(NULL, D_863075C0);
     func_87F024CC();
-    func_87F024F4((u8 *)D_863075D8 + 0x1488, (u8 *)D_863075D8 + 0x149C, 4);
+    func_87F024F4(&MM_HOST->pool1488, MM_HOST->pool1488Slots, 4);
     func_863005B8();
-    func_87F024F4((u8 *)D_863075D8 + 0x12C, (u8 *)D_863075D8 + 0x140, 4);
+    func_87F024F4(&MM_HOST->players, MM_HOST->playerSlots, 4);
     for (i = 0, player = D_863072F8; player < D_863072F8 + 4; i++, player++) {
-        ((Fragment51InitActor *)((u8 *)D_863075D8 + 0x140))[i].user_data = player;
+        MM_HOST->playerSlots[i].data = player;
     }
-    func_87F024F4((u8 *)D_863075D8 + 0x770, (u8 *)D_863075D8 + 0x784, 4);
-    func_87F0252C(D_863075C0, (u8 *)D_863075D8 + 0x1ACC, (u8 *)D_863075D8 + 0x1AE0, 3);
+    func_87F024F4(&MM_HOST->pool770, MM_HOST->pool770Slots, 4);
+    func_87F0252C(D_863075C0, &MM_HOST->pool1ACC, MM_HOST->pool1ACCSlots, 3);
     func_863006F8();
-    func_87F0252C(D_863075C0, (u8 *)D_863075D8 + 0x1F84, (u8 *)D_863075D8 + 0x1F98, 64);
-    func_87F024F4((u8 *)D_863075D8 + 0xDB4, (u8 *)D_863075D8 + 0xDC8, 4);
+    func_87F0252C(D_863075C0, &MM_HOST->pool1F84, MM_HOST->pool1F84Slots, 64);
+    func_87F024F4(&MM_HOST->poolDB4, MM_HOST->poolDB4Slots, 4);
     for (i = 0; i < 4; i++) {
-        ((Fragment51InitActor *)((u8 *)D_863075D8 + 0xDC8))[i].user_data = &((Fragment51InitActorData *)((u8 *)D_863075D8 + 0x13F8))[i];
+        MM_HOST->poolDB4Slots[i].data = &((Fragment51InitActorData *)MM_ADDR(0x13F8))[i];
     }
-    func_87F024F4((u8 *)D_863075D8 + 0x8298, (u8 *)D_863075D8 + 0x82AC, 4);
-    ((Fragment51InitContext *)D_863075D8)->resource_8F20 = func_87F08E3C((void *)func_8004C990(151, 0), 0x0F000000);
-    func_87F0D48C((u8 *)D_863075D8 + 0x10, ((Fragment51InitContext *)D_863075D8)->game_context, 0);
+    func_87F024F4(&MM_HOST->pool8298, MM_HOST->pool8298Slots, 4);
+    MM_HOST->auxDL = func_87F08E3C((void *)func_8004C990(151, 0), 0x0F000000);
+    func_87F0D48C(&MM_HOST->glow, MM_HOST->session, 0);
     func_863048D4();
     func_86300120();
     ((Fragment51InitContext *)D_863075D8)->unk_8F54 = 0;
     func_86303C00(&((Fragment51InitConfig *)D_86307428)[((Fragment51InitContext *)D_863075D8)->config_index]);
     for (i = 0; i < 4; i++) {
         context = (Fragment51InitContext *)D_863075D8;
-        ((Fragment51InitContext *)D_863075D8)->player_codes[i] = (*(u8 *)((u8 *)context->game_context + 0x2182) & (1 << i) ? 6 : 2) + i;
+        ((Fragment51InitContext *)D_863075D8)->player_codes[i] = (*(u8 *)((u8 *)MM_HOST->session + 0x2182) & (1 << i) ? 6 : 2) + i;
     }
     func_86301E54();
-    if (*(u8 *)((u8 *)((Fragment51InitContext *)D_863075D8)->game_context + 0x2180) == 4) {
+    if (*(u8 *)((u8 *)MM_HOST->session + 0x2180) == 4) {
         func_86301E14();
         ((Fragment51InitContext *)D_863075D8)->state = 3;
         func_87F00688();
@@ -933,14 +902,14 @@ void func_86302404(void) {
     s32 i;
 
     for (i = 0; i != 3; i += 1) {
-        func_87F0277C((u8 *)D_863075D8 + 0x12C);
-        func_87F0277C((u8 *)D_863075D8 + 0xDB4);
+        func_87F0277C(&MM_HOST->players);
+        func_87F0277C(&MM_HOST->poolDB4);
         func_86305B44();
-        func_87F0277C((u8 *)D_863075D8 + 0x8298);
-        func_87F0277C((u8 *)D_863075D8 + 0x1F84);
+        func_87F0277C(&MM_HOST->pool8298);
+        func_87F0277C(&MM_HOST->pool1F84);
     }
-    func_87F0277C((u8 *)D_863075D8 + 0x770);
-    func_87F0277C((u8 *)D_863075D8 + 0x1488);
+    func_87F0277C(&MM_HOST->pool770);
+    func_87F0277C(&MM_HOST->pool1488);
 }
 
 
@@ -953,25 +922,25 @@ void Fragment51_UpdateResults(void) {
     ((Fragment51ResultFrameContext *)D_863075D8)->result_frame = ((Fragment51ResultFrameContext *)D_863075D8)->result_frame + 1;
     if (((Fragment51ResultFrameContext *)D_863075D8)->result_frame == 8) {
         if (Fragment51_CountTopScorers(&top_score) < 4) {
-            if ((*(u8 *)((u8 *)*(void **)((u8 *)D_863075D8 + 12) + 0x2180)) == 4) {
+            if ((*(u8 *)((u8 *)MM_HOST->session + 0x2180)) == 4) {
                 func_87F0C930((u8 *)D_863075D8 + 0x38);
             } else {
-                Fragment64_StartPlayerPanel((u8 *)D_863075D8 + 0x7C, *(void **)((u8 *)D_863075D8 + 12), 4,
+                Fragment64_StartPlayerPanel(&MM_HOST->panel, MM_HOST->session, 4,
                               top_score == ((Fragment51PlayerRecord *)D_863072F8)[0].score,
                               top_score == ((Fragment51PlayerRecord *)D_863072F8)[1].score,
                               top_score == ((Fragment51PlayerRecord *)D_863072F8)[2].score,
                               top_score == ((Fragment51PlayerRecord *)D_863072F8)[3].score);
             }
         } else {
-            if ((*(u8 *)((u8 *)*(void **)((u8 *)D_863075D8 + 12) + 0x2180)) == 4) {
+            if ((*(u8 *)((u8 *)MM_HOST->session + 0x2180)) == 4) {
                 func_87F0C930((u8 *)D_863075D8 + 0x38);
             } else {
-                Fragment64_StartPlayerPanel((u8 *)D_863075D8 + 0x7C, *(void **)((u8 *)D_863075D8 + 12), 4, 0, 0, 0, 0);
+                Fragment64_StartPlayerPanel(&MM_HOST->panel, MM_HOST->session, 4, 0, 0, 0, 0);
             }
         }
     }
-    if (Fragment64_UpdateBounceAndConfirm((u8 *)D_863075D8 + 0x7C) != 0) {
-        if ((*(u8 *)((u8 *)*(void **)((u8 *)D_863075D8 + 12) + 0x2180)) == 1) {
+    if (Fragment64_UpdateBounceAndConfirm(&MM_HOST->panel) != 0) {
+        if ((*(u8 *)((u8 *)MM_HOST->session + 0x2180)) == 1) {
             func_86300020(2);
         } else {
             *(s32 *)D_863075D8 = 6;
@@ -1018,7 +987,7 @@ void func_8630271C(void) {
     s32 pad[10];
     s32 first;
 
-    if ((*(u8 *)((u8 *)*(void **)((u8 *)D_863075D8 + 0xC) + 0x2180)) != 4) {
+    if ((*(u8 *)((u8 *)MM_HOST->session + 0x2180)) != 4) {
         gSPDisplayList(D_800D0510++, D_80094E38);
 
         /* Four 0x6F-byte tiles from the box index stored at D_863075D8+0x8FDC. */
@@ -1087,10 +1056,10 @@ void func_8630271C(void) {
         }
         GfxRect_DrawTextured(0x108, 0xCB, (s16)(s32)(bx + xa), (s16)(s32)(by + ya), 0, 0, 0x500, 0x500, 0);
 
-        func_87F0D600((u8 *)D_863075D8 + 0x10, 0, 0x1C, 0x10, scale, scale);
-        func_87F0D600((u8 *)D_863075D8 + 0x10, 1, 0x108, 0x10, scale, scale);
-        func_87F0D600((u8 *)D_863075D8 + 0x10, 2, 0x1C, 0xCB, scale, scale);
-        func_87F0D600((u8 *)D_863075D8 + 0x10, 3, 0x108, 0xCB, scale, scale);
+        func_87F0D600(&MM_HOST->glow, 0, 0x1C, 0x10, scale, scale);
+        func_87F0D600(&MM_HOST->glow, 1, 0x108, 0x10, scale, scale);
+        func_87F0D600(&MM_HOST->glow, 2, 0x1C, 0xCB, scale, scale);
+        func_87F0D600(&MM_HOST->glow, 3, 0x108, 0xCB, scale, scale);
 
         /* Number of columns of the tile grid that fit: (total + half a period - 1)
            over half a period, where both periods come from func_80001FF0. */
@@ -1146,11 +1115,11 @@ void Fragment51_DrawSceneFrame(void) {
     if (func_87F00930() == 0) {
         GeoRender_AdvanceFrameCounter();
     }
-    Geo_RenderRootNode(*(void **)((u8 *)D_863075D8 + 8));
+    Geo_RenderRootNode(MM_HOST->scene);
     if (*(s32 *)D_863075D8 == 5) {
         func_8630271C();
         if ((*(s32 *)((u8 *)D_863075D8 + 0x8F2C)) >= 8) {
-            func_87F0A5BC((u8 *)D_863075D8 + 0x7C);
+            func_87F0A5BC(&MM_HOST->panel);
         }
     } else {
         if (((*(s32 *)((u8 *)D_863075D8 + 0x8F54)) & 1) == 0) {
@@ -1158,7 +1127,7 @@ void Fragment51_DrawSceneFrame(void) {
         }
     }
     if (((*(s32 *)((u8 *)D_863075D8 + 0x8F54)) & 1) != 0) {
-        func_87F07FE8((u8 *)D_863075D8 + 0x44);
+        func_87F07FE8(&MM_HOST->instructions);
     }
     if (((*(s32 *)((u8 *)D_863075D8 + 0x8F54)) & 2) != 0) {
         func_87F022F0();
@@ -1180,7 +1149,7 @@ void func_86303110(void) {
     s32 temp_v0;
 
     func_863048A8();
-    temp_v0 = func_87F08208((u8 *)D_863075D8 + 0x44);
+    temp_v0 = func_87F08208(&MM_HOST->instructions);
     switch (temp_v0) {
     case 1:
         StageContext_SetClearColor(0xFFFF);
@@ -1207,7 +1176,8 @@ void Fragment51_UpdateSpawnCount(void) {
             }
             ((Fragment51SpawnContext *)D_863075D8)->elapsed_frames = 0;
         }
-        if (((Fragment51SpawnContext *)D_863075D8)->actor_count < ((Fragment51SpawnContext *)D_863075D8)->desired_count) {
+        // PORT: the ball pool's in-use count lives in the host pool (was N64 offset 0xDB8, poolDB4.used)
+        if (MM_HOST->poolDB4.used < ((Fragment51SpawnContext *)D_863075D8)->desired_count) {
             func_86306D3C();
         }
     }
@@ -1318,17 +1288,17 @@ void func_86303610(void) {
         func_86300020(1);
         break;
     }
-    func_87F0277C((u8 *)D_863075D8 + 0x12C);
-    func_87F0277C((u8 *)D_863075D8 + 0x770);
+    func_87F0277C(&MM_HOST->players);
+    func_87F0277C(&MM_HOST->pool770);
 }
 
 extern void func_87C037C0(void *, void *);
 extern u32 func_87F00930(void);
-extern void *func_87F006BC(void);
+extern s32 func_87F006BC(void);
 extern s32 func_87F02104(void);
 extern s32 func_87F0C6F4(void *);
 void Fragment51_UpdateState(void) {
-    func_87C037C0((u8 *)D_863075D8 + 0x8F5C, *(void **)((u8 *)*(void **)((u8 *)D_863075D8 + 8) + 12));
+    func_87C037C0((u8 *)D_863075D8 + 0x8F5C, ((S1_GraphNode *)MM_HOST->scene)->unk_0C);
     if (func_87F00930() == 0) {
         func_87F006BC();
     }
@@ -1393,7 +1363,7 @@ void Fragment51_UpdateState(void) {
         }
         break;
     }
-    func_87F0D5B8((u8 *)D_863075D8 + 0x10);
+    func_87F0D5B8(&MM_HOST->glow);
     if (func_87F0C6F4((u8 *)D_863075D8 + 0x38) != 0) {
         (*(s32 *)((u8 *)D_863075D8 + 0x8F58)) = 3;
         (*(s32 *)((u8 *)D_863075D8 + 0)) = 8;
@@ -1433,19 +1403,19 @@ s32 Fragment51_Run(s32 arg0, void *arg1) {
     ControllerState *controller;
     ControllerState *controllers_end;
     main_pool_push_state(0x4D59524D);
-    D_863075D8 = D_863075E0;
-    *(void **)((u8 *)D_863075D8 + 12) = arg1;
-    if (*(u8 *)((u8 *)*(void **)((u8 *)D_863075D8 + 12) + 0x2182) == 15) {
+    D_863075D8 = &D_863075E0;
+    MM_HOST->session = arg1;
+    if (*(u8 *)((u8 *)MM_HOST->session + 0x2182) == 15) {
         *(s8 *)((u8 *)D_863075D8 + 0x8FE0) = 1;
     } else {
-        *(s8 *)((u8 *)D_863075D8 + 0x8FE0) = *(s8 *)((u8 *)*(void **)((u8 *)D_863075D8 + 12) + 0x2181);
+        *(s8 *)((u8 *)D_863075D8 + 0x8FE0) = *(s8 *)((u8 *)MM_HOST->session + 0x2181);
     }
-    if (*(u8 *)((u8 *)*(void **)((u8 *)D_863075D8 + 12) + 0x2180) == 4) func_80027EE0(0xFFF);
+    if (*(u8 *)((u8 *)MM_HOST->session + 0x2180) == 4) func_80027EE0(0xFFF);
     Gfx_InitDisplayListBuffers(0x20000, 0);
     display = StageContext_Allocate(0, 0, 2, 1, 2, 1);
     func_8004C09C(291);
-    func_87F09EBC((u8 *)D_863075D8 + 0x7C, *(void **)((u8 *)D_863075D8 + 12));
-    func_87F06EAC(153, (u8 *)D_863075D8 + 0x44, *(void **)((u8 *)D_863075D8 + 12));
+    func_87F09EBC(&MM_HOST->panel, MM_HOST->session);
+    func_87F06EAC(153, &MM_HOST->instructions, MM_HOST->session);
     func_8004C8C0(260);
     func_8004C8C0(147);
     func_8004C8C0(307);
@@ -1453,8 +1423,8 @@ s32 Fragment51_Run(s32 arg0, void *arg1) {
     func_8004C8C0(434);
     func_8004C8C0(415);
     func_87F061D0();
-    func_80047588(*(s32 *)((u8 *)D_863075D8 + 0x4C) | 8, 0);
-    Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
+    func_80047588(MM_HOST->instructions.status | 8, 0);
+    Asset_LoadToSegment(1 /* segment of D_1000000 */, D_446E30, D_447D00, 0);
     controller = D_800CE060; controllers_end = &D_800CE060[4];
     do {
         func_80006148(controller);
@@ -1469,7 +1439,7 @@ s32 Fragment51_Run(s32 arg0, void *arg1) {
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4D59524D);
-    func_87F0F480(*(void **)((u8 *)D_863075D8 + 12));
+    func_87F0F480(MM_HOST->session);
     func_80027EE0(0xFFE);
     return *(s32 *)((u8 *)D_863075D8 + 0x8F58);
 }

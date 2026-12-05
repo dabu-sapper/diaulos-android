@@ -24,11 +24,11 @@ void func_87C02138(u8 *arg0, f64 arg3, f64 arg4) {
     *(f64 *)(arg0 + 0x18) = temp_fv0;
 }
 
-void func_87C021A4(u8 *arg0, s32 arg1, u8 *arg2) {
-    s32 temp[7];
-    s32 value;
-    value = (s32)func_87C00160((u8 *)(temp + 1), (void *)arg1, arg0 + 0xA0);
-    value = (s32)func_87C00238(arg2, arg0 + 0x58, (void *)value);
+void func_87C021A4(u8 *arg0, void *arg1, u8 *arg2) {
+    u8 temp[0x18];
+    void *value;
+    value = func_87C00160(temp, arg1, arg0 + 0xA0);
+    value = func_87C00238(arg2, arg0 + 0x58, value);
     func_87C00198(arg2, arg2, arg0 + 0x20);
 }
 
@@ -62,10 +62,10 @@ f64 func_87C022A0(void *arg0, void *arg1, void *arg2, f64 arg3, f64 arg4, f64 ar
     f64 weight;
     f64 eye_normal[3];
     f64 temp[3];
-    func_87C00628((s32)clip_position, (s32)arg2, (s32)((u8 *)arg0 + 0x38));
+    func_87C00628(clip_position, arg2, ((u8 *)arg0 + 0x38));
     func_87C00160(clip_direction, arg1, (u8 *)arg0 + 0xA0);
-    func_87C00628((s32)clip_direction, (s32)clip_direction, (s32)((u8 *)arg0 + 0x38));
-    func_87C021A4(arg0, (s32)arg1, projected);
+    func_87C00628(clip_direction, clip_direction, ((u8 *)arg0 + 0x38));
+    func_87C021A4(arg0, arg1, projected);
     clip_distance = func_87C00438(projected, arg2, eye_position, eye_direction);
     if (clip_distance >= 0.0) {
         return 0.0;
@@ -91,14 +91,14 @@ void func_87C02488(void* arg0, s32 arg1, void* arg2) {
     func_87C00144((u8*)arg0 + 32);
     func_87C00144((u8*)arg0 + 88);
     func_87C008B0((u8*)arg0 + 56);
-    func_87C02508((s32)arg0);
+    func_87C02508(arg0);
     func_87C02538(arg0);
 }
 
 
-void func_87C02508(s32 arg0) {
-    func_87C00144((void*)(arg0 + 112));
-    func_87C00144((void*)(arg0 + 136));
+void func_87C02508(u8 *arg0) {
+    func_87C00144(arg0 + 112);
+    func_87C00144(arg0 + 136);
 }
 
 void func_87C02538(u8 *arg0) {
@@ -109,14 +109,14 @@ void func_87C02538(u8 *arg0) {
                   func_87C004C4(temp, *(u8 **)arg0 + 0x20, arg0 + 0x38));
 }
 
-void func_87C02594(u8 *arg0, s32 arg1, s32 arg2) {
+void func_87C02594(u8 *arg0, void *arg1, void *arg2) {
     u8 temp0[0x18];
     u8 temp1[0x18];
-    s32 value;
-    func_87C00198(arg0 + 0x70, arg0 + 0x70, (void *)arg2);
-    func_87C00160(temp0, (void *)arg1, arg0 + 0xA0);
-    value = (s32)func_87C00238(temp1, temp0, (void *)arg2);
-    func_87C00198(arg0 + 0x88, arg0 + 0x88, (void *)value);
+    void *value;
+    func_87C00198(arg0 + 0x70, arg0 + 0x70, arg2);
+    func_87C00160(temp0, arg1, arg0 + 0xA0);
+    value = func_87C00238(temp1, temp0, arg2);
+    func_87C00198(arg0 + 0x88, arg0 + 0x88, value);
 }
 
 /* mkdraft:func_87C025FC begin */
@@ -128,7 +128,7 @@ f64 func_87C025FC(u8 *arg0, u8 *arg1, u8 *arg2) {
 
     func_87C00160(temp0, arg2, arg0 + 0xA0);
     func_87C00238(temp1, temp0, arg1);
-    func_87C00628((s32)temp1, (s32)temp1, (s32)(arg0 + 0x38));
+    func_87C00628(temp1, temp1, (arg0 + 0x38));
 
     // The three quotients are the per-axis terms v[i]*v[i] / inertia[i]; the
     // inertia triple is the three doubles at *(u8 **)arg0 + 8 (func_87C0288C
@@ -167,16 +167,16 @@ f64 func_87C02764(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, f64 arg4, f64 arg6, f6
     f64 var_sp58[3];
     f64 var_sp40[3];
 
-    func_87C021A4(arg0, (s32)arg3, (u8 *)var_sp58);
-    func_87C021A4(arg1, (s32)arg3, (u8 *)var_sp40);
+    func_87C021A4(arg0, arg3, var_sp58);
+    func_87C021A4(arg1, arg3, var_sp40);
     func_87C00160(var_sp88, var_sp40, var_sp58);
     func_87C003BC(var_spA0, var_sp88, arg2);
     func_87C00718(var_spA0, var_spA0, 1.0);
     result = func_87C02690(arg0, arg1, arg4, arg2, arg3, arg8);
     func_87C00198(var_sp70, func_87C002A8(var_spD0, arg2, result),
                   func_87C002A8(var_spB8, var_spA0, arg6 * result));
-    func_87C02594(arg0, (s32)arg3, (s32)var_sp70);
-    func_87C02594(arg1, (s32)arg3, (s32)func_87C002DC(var_spE8, var_sp70));
+    func_87C02594(arg0, arg3, var_sp70);
+    func_87C02594(arg1, arg3, func_87C002DC(var_spE8, var_sp70));
     return result;
 }
 
@@ -234,7 +234,7 @@ void func_87C02ADC(u8 *arg0, u8 *arg1, f64 arg2) {
     f64 var_sp48[3];
 
     func_87C02594(arg0, arg0 + 0xA0,
-                  (s32)func_87C002A8(var_spC0, arg1, *(f64 *)(*(void **)arg0)));
+                  func_87C002A8(var_spC0, arg1, *(f64 *)(*(void **)arg0)));
     func_87C00198(arg0 + 0x20, arg0 + 0x20,
                   func_87C002A8(var_spC0, arg0 + 0x70, arg2 / *(f64 *)(*(void **)arg0)));
     func_87C00198(arg0 + 8, arg0 + 8, func_87C002A8(var_spC0, arg0 + 0x20, arg2));
@@ -244,7 +244,7 @@ void func_87C02ADC(u8 *arg0, u8 *arg1, f64 arg2) {
     func_87C02924(var_sp60, var_sp90, var_spA8, *(u8 **)arg0 + 8, arg2);
     func_87C004C4(var_sp48, var_sp60, arg0 + 0x38);
     func_87C00198(arg0 + 0x58, arg0 + 0x58, var_sp48);
-    func_87C02508((s32)arg0);
+    func_87C02508(arg0);
     func_87C02538(arg0);
 }
 
@@ -260,8 +260,8 @@ void func_87C02C30(u8 *arg0, void *arg1, void *arg2) {
                   func_87C002A8(var_spA8, arg2, 1.0 / **(f64 **)arg0));
     func_87C00160(var_sp90, arg1, arg0 + 160);
     func_87C00238(var_sp78, var_sp90, arg2);
-    func_87C00628((s32)var_sp48, (s32)(arg0 + 88), (s32)(arg0 + 56));
-    func_87C00628((s32)var_sp60, (s32)var_sp78, (s32)(arg0 + 56));
+    func_87C00628(var_sp48, (arg0 + 88), (arg0 + 56));
+    func_87C00628(var_sp60, var_sp78, (arg0 + 56));
     func_87C0288C(var_sp30, var_sp48, var_sp60, (f64 *)(*(u8 **)arg0 + 8));
     func_87C00198(var_sp48, var_sp48, var_sp30);
     func_87C004C4(arg0 + 88, var_sp48, arg0 + 56);

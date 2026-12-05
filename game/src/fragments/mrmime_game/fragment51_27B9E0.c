@@ -6,22 +6,22 @@
 #include "3FBE0.h"
 #include "fragments/minigame_physics_support/fragment65.h"
 
-void func_86305BC0(u8 *arg0, u8 *arg1, u8 *arg2, f32 scale) {
+void func_86305BC0(MinigameModelSlot *arg0, u8 *arg1, u8 *arg2, f32 scale) {
     f32 dot = ((Vec2f *)arg1)->x * ((Vec2f *)arg2)->x + ((Vec2f *)arg1)->y * ((Vec2f *)arg2)->y;
 
     if (dot >= 0.0f) {
-        *(f32 *)(arg0 + 0x48) += ((Vec2f *)arg1)->x * scale;
-        *(f32 *)(arg0 + 0x4C) += ((Vec2f *)arg1)->y * scale;
+        arg0->model.unk_024.x += ((Vec2f *)arg1)->x * scale;
+        arg0->model.unk_024.y += ((Vec2f *)arg1)->y * scale;
         return;
     }
-    *(f32 *)(arg0 + 0x48) -= ((Vec2f *)arg1)->x * scale;
-    //!bug: subtracts the x component from 0x4C; the branch above adds y.
-    *(f32 *)(arg0 + 0x4C) -= ((Vec2f *)arg1)->x * scale;
+    arg0->model.unk_024.x -= ((Vec2f *)arg1)->x * scale;
+    //!bug: subtracts the x component from the y position; the branch above adds y.
+    arg0->model.unk_024.y -= ((Vec2f *)arg1)->x * scale;
 }
 
-void func_86305C48(void *arg0, void *arg1, f32 arg2) {
-    *(f32 *)((u8 *)arg0 + 0x48) += *(f32 *)((u8 *)arg1 + 0) * arg2;
-    *(f32 *)((u8 *)arg0 + 0x4C) += *(f32 *)((u8 *)arg1 + 4) * arg2;
+void func_86305C48(MinigameModelSlot *arg0, void *arg1, f32 arg2) {
+    arg0->model.unk_024.x += *(f32 *)((u8 *)arg1 + 0) * arg2;
+    arg0->model.unk_024.y += *(f32 *)((u8 *)arg1 + 4) * arg2;
 }
 
 /* mkdraft:func_86305C78 begin */
@@ -32,7 +32,7 @@ void func_86305C48(void *arg0, void *arg1, f32 arg2) {
 // divided by 2^32, times 0.005, minus 0.0025). The caller then rescales the
 // resulting vector with func_86305D88.
 
-void func_86305C78(u8* arg0, f32* arg1) {
+void func_86305C78(MinigameModelSlot* arg0, f32* arg1) {
     // FAKE: the two reserved slots keep the frame at 0x28 and put dir_x's spill
     // at 0x18. Diff score 50 without the pad, 8 with pad[1], 58 with pad[3].
     s32 pad[2];
@@ -42,41 +42,39 @@ void func_86305C78(u8* arg0, f32* arg1) {
 
     dir_x = (arg1[0] + ((f32)func_8003570C() / 4294967296.0f) * D_86307580) - D_86307584;
     dir_y = (arg1[1] + ((f32)func_8003570C() / 4294967296.0f) * D_86307588) - D_8630758C;
-    dot_scale = (*((f32*)(arg0 + 0x14)) * arg1[1] + arg1[0] * *((f32*)(arg0 + 0x10))) * -2.0f;
-    *(f32*)(arg0 + 0x10) += dir_x * dot_scale;
-    *(f32*)(arg0 + 0x14) += dir_y * dot_scale;
+    dot_scale = (arg0->unk_10.y * arg1[1] + arg1[0] * arg0->unk_10.x) * -2.0f;
+    arg0->unk_10.x += dir_x * dot_scale;
+    arg0->unk_10.y += dir_y * dot_scale;
 }
 /* mkdraft:func_86305C78 end */
 
-extern u8 *D_863075D8;
 // Rescales the 2D vector at +0x10/+0x14 to length (its current length + 1),
-// clamped to the f32 limit at D_863075D8 + 0x8F34. A zero vector is left unchanged.
-void func_86305D88(u8 *arg0) {
+// clamped to the f32 limit at MM_ADDR(0x8F34). A zero vector is left unchanged.
+void func_86305D88(MinigameModelSlot *arg0) {
     f32 max_length;
-    f32 x = *(f32 *)(arg0 + 0x10);
-    f32 y = *(f32 *)(arg0 + 0x14);
+    f32 x = arg0->unk_10.x;
+    f32 y = arg0->unk_10.y;
     f32 length = sqrtf(x * x + y * y);
 
     if (length > 0) {
-        *(f32 *)(arg0 + 0x10) = x / length;
-        *(f32 *)(arg0 + 0x14) = y / length;
+        arg0->unk_10.x = x / length;
+        arg0->unk_10.y = y / length;
         length += 1.0f;
-        max_length = *(f32 *)(D_863075D8 + 0x8F34);
+        max_length = *(f32 *)MM_ADDR(0x8F34);
         if (max_length < length) {
             length = max_length;
         }
-        *(f32 *)(arg0 + 0x10) *= length;
-        *(f32 *)(arg0 + 0x14) *= length;
+        arg0->unk_10.x *= length;
+        arg0->unk_10.y *= length;
     }
 }
 
-extern u8 *D_863075D8;
 extern void func_800277F0(u16, void *);
-void func_86305E20(u8 *arg0) {
+void func_86305E20(MinigameModelSlot *arg0) {
     s8 position[2];
 
     if (*(s32 *)D_863075D8 == 4) {
-        func_87C03B60(D_863075D8 + 0x8F5C, arg0 + 0x48, position);
+        func_87C03B60(MM_ADDR(0x8F5C), &arg0->model.unk_024, position);
         func_800277F0(0x6F04, position);
     }
 }
@@ -92,8 +90,7 @@ typedef struct {
 extern Unk_86307254 D_86307254[];
 extern s32 func_86304CA8(void *, void *, void *, void *, void *, void *, void *);
 
-s32 func_86305E70(arg0)
-u8 *arg0;
+s32 func_86305E70(MinigameModelSlot *arg0)
 {
     s32 pad0; // FAKE: never referenced; reserves the 1-word slot at 0x9C (frame 0xA0); diff score 100 without both pads.
     f32 rel[2];
@@ -156,7 +153,7 @@ extern unk_D_863072B8 D_863072B8[];
 // the actor velocity at +0x10/+0x14 about the step direction, func_86305D88
 // rescales it and func_86305E20 queues the effect.
 
-void func_86305FD8(s32 arg0) {
+void func_86305FD8(MinigameModelSlot *arg0) {
     // FAKE: 12 bytes reserved above the other locals set the frame to 0x68.
     // Scores by pad size: none 24, 1 10, 2 14, 3 (this) 0, 4 24, 5 10, 6 24;
     // at pad[1] only the two `addiu sp` lines differ.
@@ -174,10 +171,10 @@ void func_86305FD8(s32 arg0) {
             entry_dir = &entry->dir;
             if (func_86304ACC(arg0, (Vec2f *) &D_863071F0[entry->vector_index * 8], entry_dir,
                                &step_dir, &step_length) != 0) {
-                func_86305BC0((u8 *) arg0, (u8 *) &step_dir, (u8 *) entry_dir, step_length);
+                func_86305BC0(arg0, (u8 *) &step_dir, (u8 *) entry_dir, step_length);
                 func_86305C78(arg0, &step_dir);
-                func_86305D88((u8 *) arg0);
-                func_86305E20((u8 *) arg0);
+                func_86305D88(arg0);
+                func_86305E20(arg0);
             }
             i += 1;
             entry += 1;
@@ -186,20 +183,14 @@ void func_86305FD8(s32 arg0) {
 }
 /* mkdraft:func_86305FD8 end */
 
-s32 func_86305E70();
-
-void func_863060CC(s32 arg0) {
-#ifdef CC_CHECK
-    if (func_86305E70(0) != 0) {
-#else
-    if (func_86305E70(PORT_MISSING_ARG) != 0) {
-#endif
+void func_863060CC(MinigameModelSlot *arg0) {
+    // PORT: retail calls func_86305E70 without arguments and it reads the caller's a0 (the slot)
+    if (func_86305E70(arg0) != 0) {
         func_86305FD8(arg0);
     }
 }
 
 /* mkdraft:func_863060FC begin */
-extern u8 *D_863075D8;
 extern f32 D_86307590;
 extern f32 D_86307594;
 extern f32 D_86307598;
@@ -356,9 +347,9 @@ void func_8630665C(void *arg0) {
     (*(f32 *)((u8 *)(arg0) + (0xC))) = (f32) ((((MinigameModelSlot *)D_87F119DC)->model.unk_024.y) - (*(f32 *)((u8 *)(arg0) + (4))));
 }
 
-void func_86306690(u8 *arg0, s8 *arg1) {
+void func_86306690(MinigameModelSlot *arg0, s8 *arg1) {
     if (arg1[33] != -1) {
-        if (func_86304920(*(f32 *)(arg0 + 72), *(f32 *)(arg0 + 76),
+        if (func_86304920(arg0->model.unk_024.x, arg0->model.unk_024.y,
                          0.0f, 180.0f, -180.0f, 0.0f, 0.0f, -180.0f, 180.0f, 0.0f) != 0) {
             arg1[32] = arg1[33];
             arg1[33] = -1;
@@ -400,7 +391,7 @@ void func_86306710(void **arg0) {
         ((MinigameModelSlot *)D_87F119DC)->unk_10.y /= scale;
     }
     drag = D_863075A4;
-    *(f32 *)((u8 *)arg0 + 0x18) *= *(f32 *)(D_863075D8 + 0x8F38);
+    *(f32 *)((u8 *)arg0 + 0x18) *= *(f32 *)MM_ADDR(0x8F38);
     dx = *(f32 *)((u8 *)arg0 + 0x18) * ((MinigameModelSlot *)D_87F119DC)->unk_10.x;
     dy = *(f32 *)((u8 *)arg0 + 0x18) * ((MinigameModelSlot *)D_87F119DC)->unk_10.y;
     *(f32 *)((u8 *)arg0 + 0x10) *= drag;
@@ -416,7 +407,7 @@ void func_86306710(void **arg0) {
         D_863075A8;
     ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x += ((MinigameModelSlot *)D_87F119DC)->unk_10.x + dx;
     ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y += ((MinigameModelSlot *)D_87F119DC)->unk_10.y + dy;
-    func_863060CC((s32)D_87F119DC);
+    func_863060CC(D_87F119DC);
     if (((MinigameModelSlot *)D_87F119DC)->flags & 0x40000000) {
         if (((MinigameModelSlot *)D_87F119DC)->model.materialAlpha > 0x10) {
             ((MinigameModelSlot *)D_87F119DC)->model.materialAlpha -= 0x10;
@@ -436,7 +427,7 @@ void func_86306710(void **arg0) {
         ((MinigameModelSlot *)D_87F119DC)->flags |= 0x40000000;
         *(f32 *)((u8 *)arg0 + 0x10) = 0.0f;
         *(f32 *)((u8 *)arg0 + 0x14) = 0.0f;
-        func_87C03B60(D_863075D8 + 0x8F5C, ((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024.x), position);
+        func_87C03B60(MM_ADDR(0x8F5C), ((u8 *)&((MinigameModelSlot *)D_87F119DC)->model.unk_024.x), position);
         func_800277F0(0x6F05, position);
         func_800277F0(0x6F0B, position);
     }
@@ -444,11 +435,10 @@ void func_86306710(void **arg0) {
     if (*(s32 *)D_863075D8 == 5) {
         ((MinigameModelSlot *)D_87F119DC)->flags |= 0x20000000;
     }
-    func_86306690(((u8 *)D_87F119DC), arg0);
+    func_86306690(D_87F119DC, arg0);
     func_8630665C(arg0);
 }
 
-extern u8 *D_863075D8;
 extern f32 D_863075AC;
 extern f32 D_863075B0;
 extern f32 D_863075B4;
@@ -480,7 +470,7 @@ void func_86306AC0(void **arg0) {
         ((MinigameModelSlot *)D_87F119DC)->unk_10.y /= scale;
     }
     kb = D_863075B0;
-    *(f32 *)(object + 0x18) *= *(f32 *)(D_863075D8 + 0x8F38) * k;
+    *(f32 *)(object + 0x18) *= *(f32 *)MM_ADDR(0x8F38) * k;
     dx = *(f32 *)((u8 *)object + 0x18) * ((MinigameModelSlot *)D_87F119DC)->unk_10.x;
     dy = *(f32 *)((u8 *)object + 0x18) * ((MinigameModelSlot *)D_87F119DC)->unk_10.y;
     *(f32 *)(object + 0x10) *= kb;
@@ -496,7 +486,7 @@ void func_86306AC0(void **arg0) {
         D_863075B4;
     ((MinigameModelSlot *)D_87F119DC)->model.unk_024.x += ((MinigameModelSlot *)D_87F119DC)->unk_10.x + dx;
     ((MinigameModelSlot *)D_87F119DC)->model.unk_024.y += ((MinigameModelSlot *)D_87F119DC)->unk_10.y + dy;
-    func_863060CC((s32)D_87F119DC);
+    func_863060CC(D_87F119DC);
     func_863063C0(object);
     func_8630665C(object);
 }
@@ -525,37 +515,35 @@ extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// POR
 extern void func_86304544(void *);
 
 void func_86306D3C(void) {
-    u8 *obj;
+    MinigameModelSlot *obj;
     u8 *data;
     s8 position[2];
-    u8 *node;
 
-    obj = func_87F025B8(D_863075D8 + 0xDB4, (void *)func_86306CC4);
+    obj = func_87F025B8(&MM_HOST->poolDB4, (void *)func_86306CC4);
     if (obj != NULL) {
-        data = *(u8 **)(obj + 0x20);
-        node = obj + 0x24;
-        func_8003F1DC(node);
-        func_8003F114(node, 0, -1, *(s32 *)(D_863075D8 + 0x100));
-        *(u8 **)(obj + 0x38) = obj;
-        *(s32 *)(obj + 0xC) |= 0x10000000;
-        *(s16 *)(obj + 0x46) = -0x2000;
-        *(f32 *)(obj + 0x4C) = 0.0f;
-        *(f32 *)(obj + 0x48) = 0.0f;
-        *(f32 *)(obj + 0x5C) = 0.0f;
-        *(f32 *)(obj + 0x58) = 0.0f;
-        *(f32 *)(obj + 0x54) = 0.0f;
-        *(f32 *)(obj + 0x50) = 100.0f;
+        data = obj->data;
+        func_8003F1DC(&obj->model);
+        func_8003F114((u8 *)&obj->model, 0, -1, MM_HOST->models100[0]);
+        obj->model.unk_000.unk_14 = (intptr_t)obj;
+        obj->flags |= 0x10000000;
+        obj->model.unk_01E.z = -0x2000;
+        obj->model.unk_024.y = 0.0f;
+        obj->model.unk_024.x = 0.0f;
+        obj->model.unk_030.z = 0.0f;
+        obj->model.unk_030.y = 0.0f;
+        obj->model.unk_030.x = 0.0f;
+        obj->model.unk_024.z = 100.0f;
         *(f32 *)(data + 0) = 0.0f;
-        *(f32 *)(data + 0x4) = *(f32 *)(obj + 0x4C);
+        *(f32 *)(data + 0x4) = obj->model.unk_024.y;
         *(s8 *)(data + 0x20) = -1;
         *(s8 *)(data + 0x21) = -1;
         *(s32 *)(data + 0x1C) = 0;
         *(f32 *)(data + 0x10) = 0.0f;
         *(f32 *)(data + 0x14) = 0.0f;
         *(f32 *)(data + 0x18) = 0.0f;
-        *(s32 *)(obj + 0x1C) = (s32)((((f32)func_8003570C() / 4294967296.0f) + 2.0f) * -48.0f);
+        obj->frames = (s32)((((f32)func_8003570C() / 4294967296.0f) + 2.0f) * -48.0f);
         func_86304544(obj);
-        func_87C03B60(D_863075D8 + 0x8F5C, obj + 0x48, position);
+        func_87C03B60(MM_ADDR(0x8F5C), &obj->model.unk_024, position);
         func_800277F0(0x6F02, position);
     }
 }

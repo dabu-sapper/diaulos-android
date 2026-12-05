@@ -31,7 +31,8 @@ then update the commit above. Go one decomp PR (first-parent merge on `master`) 
    leaves undeclared (IDO's implicit declarations) get the port's old declaration back.
 4. `tools/check_proto_width.py` (libclang) and `tools/audit_width.py <build dir>` on the old and new trees: no new
    declaration/definition width mismatches, and every new pointer/integer warning explained.
-5. Build the decomp at `<to>` (`make extract && make rom`), then `tools/lift/regen_lift.sh`, `tools/gen_func_table.py`
+5. Build the decomp at `<to>` (`make extract && make rom`), copy its `build/pokestadiumgs-us.map` to
+   `tools/lift/decomp_map/` (the tables are regenerated from that copy), then `tools/lift/regen_lift.sh`, `tools/gen_func_table.py`
    and `tools/gen_fragment_entries.py` with `PORT_DECOMP_DIR` pointing at it.
 6. Boot to game frame 1540 (`PORT_SHOT_AT=300,600,900,1200,1540 PORT_STOP_AT=1540`) and byte-compare the pictures
    with the same run of the tree before the sync; the boot is deterministic at those frames.
@@ -88,14 +89,16 @@ port's text: the data migration (#2791) turns labelled data into statics, which 
 reach. A function that the build rejects after the merge goes back to the port's text. func_86106784 (Gutsy Golbat),
 hand assembly until #2783, is ported from the decomp's new C with host types.
 
-The data migration also drops labels from the link map and adds new ones, which would re-cut the lifted storage. Run
-the lift with `LIFT_KEEP_LABELS_FROM=<the decomp built at the previous sync commit>` (tools/lift/keep_labels.py): it
-keeps the older map's cuts, which is safe while the ROM stays byte-identical.
+The data migration also drops labels from the link map and adds new ones, which would re-cut the lifted storage. The
+lift keeps the cuts of the map before the migration (`edc73b6` + PR #2798), committed as
+tools/lift/decomp_map/keep-labels-from.map next to this step's map (`3a9853a` + PR #2798): regen_lift.sh reads it
+through tools/lift/keep_labels.py, so tools/lift/regen_all.sh and the Lift tables workflow cut the data the same way.
+That is safe while the ROM stays byte-identical.
 
 Macros, fakes, GB Tower split, annotations (decomp PRs #2814 to #2823, Dec 2026): merged the same way. The decomp's new
 `#define`s are appended to the port's headers where the port names them nowhere, its new headers (items.h, moves.h,
 pokemon.h, types.h) are added whole, and a function taken from the decomp brings its new `#include` lines along.
 `M_PI` is defined in math.h when libultraship's gu.h doesn't define it. The GB Tower files (#2798) are the port's own
 since PR #35, so they are not merged. #2823 took the Diaulos names in tools/port_names.txt upstream, so those lines are
-gone. The lift uses `LIFT_KEEP_LABELS_FROM=<decomp at edc73b6 + PR #2798>`, whose cuts match main's lift;
-keep_labels.py takes the newer map's name where only a label's name changed.
+gone. The committed map is now `71c7527`'s; keep-labels-from.map
+stays the pre-migration one, and keep_labels.py takes the newer map's name where only a label's name changed.

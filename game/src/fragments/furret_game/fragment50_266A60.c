@@ -35,9 +35,6 @@ void func_8004C398(void);
 // PORT: func_8004C8C0 is declared in 4CC20.h
 void func_80064D28(void);
 void func_87F061D0(void);
-void func_87F06EAC(s32, u8*, u8*);
-void func_87F09EBC(u8*, s32);
-s32 func_87F0F480(void*);
 // PORT: main_pool_pop_state is declared in main_pool.h
 // PORT: main_pool_push_state is declared in main_pool.h
 void SceneMotion_ResolvePlayerContacts(void);
@@ -47,7 +44,6 @@ void SceneMotion_ResolvePlayerContacts(void);
 
 // PORT: D_8620E198 is declared in a header
 extern void *D_87F119DC;
-extern void func_862005B4(s32, s32, s32);
 void func_86200020(s32 arg0) {
     *(s32 *)((u8 *)D_8620E198 + 0x73CC0) = arg0;
     *(s32 *)((u8 *)D_8620E198 + 0xE8) = 7;
@@ -59,51 +55,42 @@ void func_86200020_padding(void) {}
 
 /* mkdraft:func_86200080 begin */
 
-void func_86200080(s32 arg0, u8 *arg1) {
+void func_86200080(Vtx *vtx, FurretCollisionSet *set) {
     s32 node_index;
     s32 point_index;
-    F86200080Node *node;
+    FurretTriangle *node;
 
-    node = (F86200080Node *)*(u32 *)(arg1 + 4);
-    for (node_index = 0; node_index < *(s32 *)(arg1 + 8); node_index++, node++) {
+    node = set->triangles;
+    for (node_index = 0; node_index < set->count; node_index++, node++) {
         point_index = 0;
         while (point_index != 3) {
-            Vec3f *point = &((Vec3f *)*(u32 *)arg1)[node->indices[point_index]];
+            Vec3f *point = &set->points[node->indices[point_index]];
 
             point_index++;
-            arg0 += 0x10;
-            *(s16 *)(arg0 - 0x10) = (s16)point->x;
-            *(s16 *)(arg0 - 0xE) = (s16)point->y;
-            *(s16 *)(arg0 - 0xC) = (s16)point->z;
-            *(s16 *)(arg0 - 0xA) = 0;
-            *(s16 *)(arg0 - 8) = (s16)(point->x * 32.0f);
-            *(s16 *)(arg0 - 6) = (s16)(point->z * 32.0f);
-            *(s8 *)(arg0 - 4) = (s8)(node->r * 127.0f);
-            *(s8 *)(arg0 - 3) = (s8)(node->g * 127.0f);
-            *(s8 *)(arg0 - 2) = (s8)(node->b * 127.0f);
-            *(u8 *)(arg0 - 1) = 0xFF;
+            vtx++;
+            vtx[-1].v.ob[0] = (s16)point->x;
+            vtx[-1].v.ob[1] = (s16)point->y;
+            vtx[-1].v.ob[2] = (s16)point->z;
+            vtx[-1].v.flag = 0;
+            vtx[-1].v.tc[0] = (s16)(point->x * 32.0f);
+            vtx[-1].v.tc[1] = (s16)(point->z * 32.0f);
+            vtx[-1].v.cn[0] = (s8)(node->x * 127.0f);
+            vtx[-1].v.cn[1] = (s8)(node->y * 127.0f);
+            vtx[-1].v.cn[2] = (s8)(node->z * 127.0f);
+            vtx[-1].v.cn[3] = 0xFF;
         }
     }
 }
 /* mkdraft:func_86200080 end */
 
-extern void func_86200080(s32, u8 *);
 // PORT: D_8620E198 is declared in a header
 void func_862002A4(void) {
     s32 i;
-    u8 *p;
 
-    p = D_8620DF60;
-    i = 0;
-    if (D_8620DF90 > 0) {
-        do {
-            func_86200080(*(s32 *)((u8 *)D_8620E198 + i * 4 + 0x72254), p);
-            i += 1;
-            p += 0xC;
-        } while (i < D_8620DF90);
+    for (i = 0; i < D_8620DF90; i++) {
+        func_86200080(FURRET_HOST->triangleVertices[i], &D_8620DF60[i]);
     }
 }
-
 /* mkdraft:func_86200344 begin */
 extern Gfx *D_800D0510;
 // PORT: D_8620E198 is declared in a header
@@ -113,28 +100,24 @@ void func_86200344(s32 arg0, s32 arg1) {
     s32 i;
     s32 j;
     s32 n;
-    s32 vtx;
+    Vtx *vtx;
 
-    i = 0;
-    if (D_8620DF90 > 0) {
-        do {
-            vtx = *(s32 *)((u8 *)D_8620E198 + i * 4 + 0x72254);
-            n = *(s32 *)(D_8620DF60 + i * 12 + 8);
-            if (arg0 == 5) {
-                gDPPipeSync(D_800D0510++);
-                gSPSetGeometryMode(D_800D0510++, 0x400);
-                gDPSetCombine(D_800D0510++, 0x5259FF, 0xFFFFFE38);
-                gDPSetEnvColor(D_800D0510++, 0x78, 0xC8, 0x78, 0xFF);
-                gSPTexture(D_800D0510++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
-                for (j = 0; j < n * 3; j += 3) {
-                    gSPVertex(D_800D0510++, vtx, 4, 0);
-                    gSP1Triangle(D_800D0510++, 0, 1, 2, 0);
-                    vtx += 0x30;
-                }
-                GeoRender_ApplyMaterialState();
+    for (i = 0; i < D_8620DF90; i++) {
+        vtx = FURRET_HOST->triangleVertices[i];
+        n = D_8620DF60[i].count;
+        if (arg0 == 5) {
+            gDPPipeSync(D_800D0510++);
+            gSPSetGeometryMode(D_800D0510++, 0x400);
+            gDPSetCombine(D_800D0510++, 0x5259FF, 0xFFFFFE38);
+            gDPSetEnvColor(D_800D0510++, 0x78, 0xC8, 0x78, 0xFF);
+            gSPTexture(D_800D0510++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
+            for (j = 0; j < n * 3; j += 3) {
+                gSPVertex(D_800D0510++, vtx, 4, 0);
+                gSP1Triangle(D_800D0510++, 0, 1, 2, 0);
+                vtx += 3;
             }
-            i += 1;
-        } while (i < D_8620DF90);
+            GeoRender_ApplyMaterialState();
+        }
     }
 }
 /* mkdraft:func_86200344 end */
@@ -149,70 +132,48 @@ void SceneMotion_CreateThreeModels(void) {
     void *result;
     u8 *model;
     for (i = 0; i < 3; i++) {
-        result = func_87F025B8((u8 *)D_8620E198 + 466332, 0);
+        result = func_87F025B8(&FURRET_HOST->pool2, 0);
         if (result != 0) {
-            model = (u8 *)result + 36;
+            model = (u8 *)&((MinigameModelSlot *)result)->model; // PORT: the slot's model (was N64 offset 0x24)
             func_8003F1DC(model);
-            func_8003F114(model, 0, -1, *(s32 *)((u8 *)D_8620E198 + 320 + i * 4));
+            func_8003F114(model, 0, -1, FURRET_HOST->models155[i]);
         }
     }
 }
 
 extern void func_80035A10(f32 *);
 
-void func_862005B4(s32 arg0, s32 arg1, s32 arg2) {
-    struct Record {
-        f32 x; f32 y; f32 z; f32 w;
-        u8 index0; u8 index1; u8 index2; u8 pad;
-    };
-    s32 pad[2];
+void func_862005B4(Vec3f *points, FurretTriangle *triangle, s32 count) {
     f32 cross[3];
     s32 i;
-    i = 0;
-    if (arg2 > 0) {
-        do {
-            Vec3f_CrossProductFromPoints(
-                cross,
-                (f32 *)(u32)(((u32)(((struct Record *)(u32)arg1)->index0) * 12) + (u32)arg0),
-                (f32 *)(u32)(((u32)(((struct Record *)(u32)arg1)->index1) * 12) + (u32)arg0),
-                (f32 *)(u32)(((u32)(((struct Record *)(u32)arg1)->index2) * 12) + (u32)arg0)
-            );
-            func_80035A10(cross);
-            ((struct Record *)(u32)arg1)->x = cross[0];
-            ((struct Record *)(u32)arg1)->y = cross[1];
-            ((struct Record *)(u32)arg1)->z = cross[2];
-            ((struct Record *)(u32)arg1)->w =
-                -((((struct Record *)(u32)arg1)->x * ((Vec3f *)(u32)arg0)[((struct Record *)(u32)arg1)->index0].x) +
-                  (((struct Record *)(u32)arg1)->y * ((Vec3f *)(u32)arg0)[((struct Record *)(u32)arg1)->index0].y) +
-                  (((struct Record *)(u32)arg1)->z * ((Vec3f *)(u32)arg0)[((struct Record *)(u32)arg1)->index0].z));
-            arg1 += 0x14;
-            i += 1;
-        } while (i != arg2);
+
+    for (i = 0; i < count; i++, triangle++) {
+        Vec3f_CrossProductFromPoints(cross, (f32 *)&points[triangle->indices[0]], (f32 *)&points[triangle->indices[1]],
+                                     (f32 *)&points[triangle->indices[2]]);
+        func_80035A10(cross);
+        triangle->x = cross[0];
+        triangle->y = cross[1];
+        triangle->z = cross[2];
+        triangle->w = -((triangle->x * points[triangle->indices[0]].x) + (triangle->y * points[triangle->indices[0]].y) +
+                        (triangle->z * points[triangle->indices[0]].z));
     }
 }
 
 void func_862006C8(void) {
-    s32 *var_s0;
-    s32 var_s1;
+    s32 i;
 
-    var_s0 = (s32 *)D_8620DF60;
-    var_s1 = 0;
-    if (D_8620DF90 > 0) {
-        do {
-            func_862005B4(var_s0[0], var_s0[1], var_s0[2]);
-            var_s1 += 1;
-            var_s0 += 3;
-        } while (var_s1 < D_8620DF90);
+    for (i = 0; i < D_8620DF90; i++) {
+        func_862005B4(D_8620DF60[i].points, D_8620DF60[i].triangles, D_8620DF60[i].count);
     }
 }
 
 extern void func_80038E14(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7);// PORT: as defined in game/src/38A00.c
 // PORT: D_8620E198 is declared in a header
-s32 func_86200738(s32 arg0, s32 arg1) {
-    func_80038E14(arg1, (*(f32 *)((u8 *)(D_8620E198) + (0x70))), (*(f32 *)((u8 *)(D_8620E198) + (0x74))), (*(f32 *)((u8 *)(D_8620E198) + (0x78))), (*(f32 *)((u8 *)(D_8620E198) + (0x7C))), (*(f32 *)((u8 *)(D_8620E198) + (0x80))), (*(f32 *)((u8 *)(D_8620E198) + (0x84))), 0);
+s32 func_86200738(s32 arg0, S1_GraphNode *arg1) {
+    func_80038E14(arg1, *(f32 *)FURRET_ADDR(0x70), *(f32 *)FURRET_ADDR(0x74), *(f32 *)FURRET_ADDR(0x78),
+                  *(f32 *)FURRET_ADDR(0x7C), *(f32 *)FURRET_ADDR(0x80), *(f32 *)FURRET_ADDR(0x84), 0);
     return 1;
 }
-
 extern void func_80037120(void *, void *, s32 *, s16 *, s16 *); // PORT: void * where the definition takes a pointer
 s32 func_86200794(s32 a, SceneDirectionalLight *p) {
     s16 pad;
@@ -251,56 +212,48 @@ void func_862007FC_padding(void) {}
 
 extern s32 Geometry_IsPointInTriangleXZ(f32, f32, f32, f32, f32, f32, f32, f32);
 
-s32 func_86200870(void *arg0) {
+FurretTriangle *func_86200870(MinigameModelSlot *slot) {
     s32 index;
     s32 i;
-    s32 *entry;
-    s32 result;
-    u8 *record;
-    u8 *p0;
-    u8 *p1;
-    u8 *p2;
+    FurretCollisionSet *set;
+    FurretTriangle *triangle;
+    FurretTriangle *result;
+    Vec3f *p0;
+    Vec3f *p1;
+    Vec3f *p2;
     f32 c0 = 0.70710677f;
     f32 c1 = -0.70710677f;
     f32 a;
     f32 b;
 
-    result = 0;
+    result = NULL;
     index = 0;
-    a = *(f32 *)((u8 *)arg0 + 0x50) * c1 + *(f32 *)((u8 *)arg0 + 0x48) * c0;
-    b = *(f32 *)((u8 *)arg0 + 0x50) * c0 + -(*(f32 *)((u8 *)arg0 + 0x48)) * c1;
+    a = slot->model.unk_024.z * c1 + slot->model.unk_024.x * c0;
+    b = slot->model.unk_024.z * c0 + -(slot->model.unk_024.x) * c1;
     if (a > 0.0f) {
         index = 1;
     }
     if (b > 0.0f) {
         index += 2;
     }
-    entry = (s32 *)((u8 *)D_8620DF60 + index * 12);
-    record = (u8 *)entry[1];
-    for (i = 0; i < entry[2]; i++) {
-        p0 = (u8 *)entry[0] + record[0x10] * 12u;
-        p1 = (u8 *)entry[0] + record[0x11] * 12u;
-        p2 = (u8 *)entry[0] + record[0x12] * 12u;
-        if (Geometry_IsPointInTriangleXZ(
-                *(f32 *)((u8 *)arg0 + 0x48),
-                *(f32 *)((u8 *)arg0 + 0x50),
-                *(f32 *)p0,
-                *(f32 *)(p0 + 8),
-                *(f32 *)p1,
-                *(f32 *)(p1 + 8),
-                *(f32 *)p2,
-                *(f32 *)(p2 + 8))) {
-            result = (s32)record;
+    set = &D_8620DF60[index];
+    triangle = set->triangles;
+    for (i = 0; i < set->count; i++) {
+        p0 = &set->points[triangle->indices[0]];
+        p1 = &set->points[triangle->indices[1]];
+        p2 = &set->points[triangle->indices[2]];
+        if (Geometry_IsPointInTriangleXZ(slot->model.unk_024.x, slot->model.unk_024.z, p0->x, p0->z, p1->x, p1->z, p2->x,
+                                         p2->z)) {
+            result = triangle;
             break;
         }
-        record += 20;
+        triangle++;
     }
     return result;
 }
-
 extern f32 Geometry_ComputePlaneParameter(f32 *, f32 *, f32 *);
 extern s32 Geometry_IsPointInTriangleXZ(f32, f32, f32, f32, f32, f32, f32, f32);
-s32 SceneCollision_TestBoundedPlaneHit(u8 *node, f32 *plane, f32 limit, f32 *first, f32 *second, f32 *third) {
+s32 SceneCollision_TestBoundedPlaneHit(MinigameModelSlot *node, f32 *plane, f32 limit, f32 *first, f32 *second, f32 *third) {
     s32 result;
     f32 distance;
     Vec3f direction;
@@ -309,42 +262,41 @@ s32 SceneCollision_TestBoundedPlaneHit(u8 *node, f32 *plane, f32 limit, f32 *fir
     direction.x = -plane[0];
     direction.y = -plane[1];
     direction.z = -plane[2];
-    distance = Geometry_ComputePlaneParameter(plane, (f32 *)(node + 72), (f32 *)&direction);
+    distance = Geometry_ComputePlaneParameter(plane, (f32 *)&node->model.unk_024, (f32 *)&direction);
     if (distance >= 0.0f && distance <= limit) {
-        hit_x = *(f32 *)(node + 72) + direction.x * distance;
-        hit_z = *(f32 *)(node + 80) + direction.z * distance;
+        hit_x = node->model.unk_024.x + direction.x * distance;
+        hit_z = node->model.unk_024.z + direction.z * distance;
         if (Geometry_IsPointInTriangleXZ(hit_x, hit_z, first[0], first[2], second[0], second[2], third[0], third[2])) result = 1;
     }
     return result;
 }
-
 extern void func_800277F0(u32, void *);
 // PORT: D_8620E198 is declared in a header
-void func_86200AD4(Candidate86200AD4Obj *arg0, Candidate86200AD4Obj1 *arg1, Vec3f *arg2, Vec3f *arg3, f32 arg4) {
+void func_86200AD4(MinigameModelSlot *arg0, FurretBall *arg1, Vec3f *arg2, Vec3f *arg3, f32 arg4) {
     f32 temp_fv0;
     f32 temp_fv1;
 
-    arg0->p.x = arg0->p.x + arg3->x * arg4;
-    arg0->p.y = arg0->p.y + arg3->y * arg4;
-    arg0->p.z = arg0->p.z + arg3->z * arg4;
+    arg0->model.unk_024.x = arg0->model.unk_024.x + arg3->x * arg4;
+    arg0->model.unk_024.y = arg0->model.unk_024.y + arg3->y * arg4;
+    arg0->model.unk_024.z = arg0->model.unk_024.z + arg3->z * arg4;
     temp_fv0 = arg3->x;
-    temp_fv1 = *(f32 *)((u8 *)D_8620E198 + 0xC) * -2.0f * (temp_fv0 * arg0->v.x + arg3->y * arg0->v.y + arg3->z * arg0->v.z);
+    temp_fv1 = *(f32 *)FURRET_ADDR(0xC) * -2.0f * (temp_fv0 * arg0->unk_10.x + arg3->y * arg0->unk_10.y + arg3->z * arg0->unk_10.z);
     arg2->x = arg2->x + temp_fv0 * temp_fv1;
     arg2->y = arg2->y + arg3->y * temp_fv1;
     arg2->z = arg2->z + arg3->z * temp_fv1;
-    if (*(f32 *)((u8 *)D_8620E198 + 0x64) * 0.75f * 100.0f * arg1->q34 * 0.04f < arg4 && arg1->q48 > 55.0f) {
-        func_800277F0(0xBF03U, (u8 *)arg1 + 0x38);
+    if (*(f32 *)FURRET_ADDR(0x64) * 0.75f * 100.0f * arg1->scale * 0.04f < arg4 && arg1->unk_48 > 55.0f) {
+        func_800277F0(0xBF03U, arg1->screen);
     }
 }
-
 extern s32 Geometry_TestSphereContact(f32 *, f32, f32 *, f32 *, f32 *);
 extern s32 Geometry_TestSegmentContact(f32 *, f32, f32 *, f32 *, f32 *, f32 *);
-void func_86200C30(s32 baseAddr, void *objv, void *triv, s32 *count, f32 *arg4) {
-    f32 *node = *(f32 **)((u8 *)objv + 0x20);
+void func_86200C30(Vec3f *points, MinigameModelSlot *objv, FurretTriangle *triv, s32 *count, f32 *arg4) {
+    FurretBall *ball = objv->data;
+    f32 *node = (f32 *)ball;
     f32 p[3];
     f32 q[3];
     f32 d[3];
-    f32 *of = (f32 *)objv;
+    f32 *of = (f32 *)&objv->model.unk_024; // the slot's position
     f32 *tf = (f32 *)triv;
     f32 t;
     f32 x;
@@ -357,12 +309,12 @@ void func_86200C30(s32 baseAddr, void *objv, void *triv, s32 *count, f32 *arg4) 
     f32 pt[3];
     f32 n[3];
 
-#define KA (100.0f * ((*(f32 *)((u8 *)D_8620E198 + 0x64)) * 0.75f) * node[0x34 / 4])
-#define KC (node[0x34 / 4] * ((*(f32 *)((u8 *)D_8620E198 + 0x64)) * 0.75f * 100.0f))
+#define KA (100.0f * ((*(f32 *)FURRET_ADDR(0x64)) * 0.75f) * node[0x34 / 4])
+#define KC (node[0x34 / 4] * ((*(f32 *)FURRET_ADDR(0x64)) * 0.75f * 100.0f))
 
-    d[0] = of[0x48 / 4] - node[0];
-    d[1] = of[0x4C / 4] - node[1];
-    d[2] = of[0x50 / 4] - node[2];
+    d[0] = of[0] - node[0];
+    d[1] = of[1] - node[1];
+    d[2] = of[2] - node[2];
     if (d[0] == 0.0f * d[0] && d[1] == 0.0f * d[1] && d[2] == 0.0f * d[2]) {
         d[0] = -tf[0];
         d[1] = -tf[1];
@@ -373,43 +325,43 @@ void func_86200C30(s32 baseAddr, void *objv, void *triv, s32 *count, f32 *arg4) 
     p[0] = node[0] - KA * d[0];
     p[1] = node[1] - KA * d[1];
     p[2] = node[2] - KA * d[2];
-    q[0] = of[0x48 / 4] + d[0] * KA - p[0];
-    q[1] = of[0x4C / 4] + d[1] * KA - p[1];
-    q[2] = of[0x50 / 4] + d[2] * KA - p[2];
+    q[0] = of[0] + d[0] * KA - p[0];
+    q[1] = of[1] + d[1] * KA - p[1];
+    q[2] = of[2] + d[2] * KA - p[2];
     t = Geometry_ComputePlaneParameter(tf, p, q);
-    v0 = (f32 *)((u8 *)baseAddr + ((u8 *)triv)[0x10] * 0xC);
-    v1 = (f32 *)((u8 *)baseAddr + ((u8 *)triv)[0x11] * 0xC);
-    v2 = (f32 *)((u8 *)baseAddr + ((u8 *)triv)[0x12] * 0xC);
+    v0 = (f32 *)&points[triv->indices[0]];
+    v1 = (f32 *)&points[triv->indices[1]];
+    v2 = (f32 *)&points[triv->indices[2]];
     x = p[0] + q[0] * t;
     z = p[2] + q[2] * t;
     if ((0.0f < t && t < 1.0f && Geometry_IsPointInTriangleXZ(x, z, v0[0], v0[2], v1[0], v1[2], v2[0], v2[2]))
         || SceneCollision_TestBoundedPlaneHit(objv, tf, KC, v0, v1, v2)) {
-        pt[0] = of[0x48 / 4] - KA * tf[0];
-        pt[1] = of[0x4C / 4] - KA * tf[1];
-        pt[2] = of[0x50 / 4] - KA * tf[2];
+        pt[0] = of[0] - KA * tf[0];
+        pt[1] = of[1] - KA * tf[1];
+        pt[2] = of[2] - KA * tf[2];
         n[0] = tf[0];
         n[1] = tf[1];
         n[2] = tf[2];
         t = Geometry_ComputePlaneParameter(tf, pt, n);
-        func_86200AD4(objv, node, arg4, n, t);
+        func_86200AD4(objv, ball, (Vec3f *)arg4, (Vec3f *)n, t);
         *count += 1;
-    } else if (Geometry_TestSegmentContact(of + 0x48 / 4, KC, v0, v1, hit, &dep)) {
-        func_86200AD4(objv, node, arg4, hit, dep);
+    } else if (Geometry_TestSegmentContact(of, KC, v0, v1, hit, &dep)) {
+        func_86200AD4(objv, ball, (Vec3f *)arg4, (Vec3f *)hit, dep);
         *count += 1;
-    } else if (Geometry_TestSegmentContact(of + 0x48 / 4, KC, v1, v2, hit, &dep)) {
-        func_86200AD4(objv, node, arg4, hit, dep);
+    } else if (Geometry_TestSegmentContact(of, KC, v1, v2, hit, &dep)) {
+        func_86200AD4(objv, ball, (Vec3f *)arg4, (Vec3f *)hit, dep);
         *count += 1;
-    } else if (Geometry_TestSegmentContact(of + 0x48 / 4, KC, v2, v0, hit, &dep)) {
-        func_86200AD4(objv, node, arg4, hit, dep);
+    } else if (Geometry_TestSegmentContact(of, KC, v2, v0, hit, &dep)) {
+        func_86200AD4(objv, ball, (Vec3f *)arg4, (Vec3f *)hit, dep);
         *count += 1;
-    } else if (Geometry_TestSphereContact(of + 0x48 / 4, KC, v0, hit, &dep)) {
-        func_86200AD4(objv, node, arg4, hit, dep);
+    } else if (Geometry_TestSphereContact(of, KC, v0, hit, &dep)) {
+        func_86200AD4(objv, ball, (Vec3f *)arg4, (Vec3f *)hit, dep);
         *count += 1;
-    } else if (Geometry_TestSphereContact(of + 0x48 / 4, KC, v1, hit, &dep)) {
-        func_86200AD4(objv, node, arg4, hit, dep);
+    } else if (Geometry_TestSphereContact(of, KC, v1, hit, &dep)) {
+        func_86200AD4(objv, ball, (Vec3f *)arg4, (Vec3f *)hit, dep);
         *count += 1;
-    } else if (Geometry_TestSphereContact(of + 0x48 / 4, KC, v2, hit, &dep)) {
-        func_86200AD4(objv, node, arg4, hit, dep);
+    } else if (Geometry_TestSphereContact(of, KC, v2, hit, &dep)) {
+        func_86200AD4(objv, ball, (Vec3f *)arg4, (Vec3f *)hit, dep);
         *count += 1;
     }
 }
@@ -419,35 +371,33 @@ void func_86200C30(s32 baseAddr, void *objv, void *triv, s32 *count, f32 *arg4) 
 void func_862012F8(void) {
 }
 
-extern void func_86200C30(s32, void *, void *, s32 *, f32 *);
-void func_86201300(void *arg0, void *arg1) {
+void func_86201300(MinigameModelSlot *arg0, FurretCollisionSet *arg1) {
     s32 i;
     f32 v[3];
     s32 count;
-    u8 *p;
+    FurretTriangle *p;
 
     count = 0;
     v[2] = 0.0f;
     v[1] = 0.0f;
     v[0] = 0.0f;
-    p = *(u8 **)((u8 *)arg1 + 4);
+    p = arg1->triangles;
     i = 0;
-    if (*(s32 *)((u8 *)arg1 + 8) > 0) {
+    if (arg1->count > 0) {
         do {
-            func_86200C30(*(s32 *)arg1, arg0, p, &count, v);
+            func_86200C30(arg1->points, arg0, p, &count, v);
             i += 1;
-            p += 0x14;
-        } while (i < *(s32 *)((u8 *)arg1 + 8));
+            p++;
+        } while (i < arg1->count);
     }
     if (count > 0) {
-        *(f32 *)((u8 *)arg0 + 0x10) += v[0] / (f32)count;
-        *(f32 *)((u8 *)arg0 + 0x14) += v[1] / (f32)count;
-        *(f32 *)((u8 *)arg0 + 0x18) += v[2] / (f32)count;
+        arg0->unk_10.x += v[0] / (f32)count;
+        arg0->unk_10.y += v[1] / (f32)count;
+        arg0->unk_10.z += v[2] / (f32)count;
     }
 }
-
 extern f32 Geometry_ComputePlaneParameter();
-void func_86201418(s32 arg0, s32 arg1, void *arg2) {
+void func_86201418(FurretTriangle *arg0, MinigameModelSlot *arg1, Vec3f *arg2) {
     Vec3f direction;
     u8 pad[0x80];
     f32 distance;
@@ -455,12 +405,11 @@ void func_86201418(s32 arg0, s32 arg1, void *arg2) {
     direction.x = 0.0f;
     direction.z = 0.0f;
     direction.y = -1.0f;
-    distance = Geometry_ComputePlaneParameter(arg0, arg2, &direction);
-    *(f32 *)((u8 *)arg1 + 0x48) = ((Vec3f *)arg2)->x;
-    *(f32 *)((u8 *)arg1 + 0x4C) = ((Vec3f *)arg2)->y + direction.y * distance;
-    *(f32 *)((u8 *)arg1 + 0x50) = ((Vec3f *)arg2)->z;
+    distance = Geometry_ComputePlaneParameter((f32 *)arg0, (f32 *)arg2, (f32 *)&direction);
+    arg1->model.unk_024.x = arg2->x;
+    arg1->model.unk_024.y = arg2->y + direction.y * distance;
+    arg1->model.unk_024.z = arg2->z;
 }
-
 extern void *D_87F119D8;
 extern void *D_87F119DC;
 // PORT: func_87F026E8 is declared in port_types.h
@@ -485,46 +434,41 @@ void func_862014B8(s32 arg0, s32 arg1) {
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 // PORT: D_8620E198 is declared in a header
-s32 func_8620157C(s32 arg0) {
-    void *result; void *ptr; f32 scale;
-    result = func_87F025B8((u8 *)D_8620E198 + 0xED88, (void *)func_8620148C);
+MinigameModelSlot *func_8620157C(FurretBall *ball) {
+    MinigameModelSlot *result;
+    f32 scale;
+    result = func_87F025B8(&FURRET_HOST->pool1, func_8620148C);
     if (result != NULL) {
-        ptr = (u8 *)result + 0x24;
-        func_8003F1DC(ptr);
-        func_8003F114(ptr, 0, -1, *(s32 *)((u8 *)D_8620E198 + 0x13C));
-        scale = *(f32 *)((u8 *)arg0 + 0x34) * (*(f32 *)((u8 *)D_8620E198 + 0x64) * 0.75f);
-        *(f32 *)((u8 *)result + 0x5C) = scale;
-        *(f32 *)((u8 *)result + 0x58) = scale;
-        *(f32 *)((u8 *)result + 0x54) = scale;
+        func_8003F1DC((u8 *)&result->model);
+        func_8003F114((u8 *)&result->model, 0, -1, FURRET_HOST->shadowGeo);
+        scale = ball->scale * (*(f32 *)FURRET_ADDR(0x64) * 0.75f);
+        result->model.unk_030.z = scale;
+        result->model.unk_030.y = scale;
+        result->model.unk_030.x = scale;
     }
-    return (s32)result;
+    return result;
 }
-
 // PORT: D_8620E198 is declared in a header
-extern s32 func_8620157C(s32);
-extern void func_86201418(s32, s32, void *);
 void func_86201620(void) {
-    s32 temp_s1;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    void *var_s0;
-    var_s0 = *(void **)((u8 *)D_8620E198 + 0x180);
+    FurretBall *temp_s1;
+    FurretTriangle *temp_v0;
+    MinigameModelSlot *temp_v0_2;
+    MinigameModelSlot *var_s0;
+    var_s0 = FURRET_HOST->ballPool.head;
     if (var_s0 != NULL) {
         do {
-            temp_s1 = *(s32 *)((u8 *)var_s0 + 0x20);
+            temp_s1 = var_s0->data;
             temp_v0 = func_86200870(var_s0);
-            if (temp_v0 != 0) {
+            if (temp_v0 != NULL) {
                 temp_v0_2 = func_8620157C(temp_s1);
-                if (temp_v0_2 != 0) {
-                    func_86201418(temp_v0, temp_v0_2, (u8 *)var_s0 + 0x48);
+                if (temp_v0_2 != NULL) {
+                    func_86201418(temp_v0, temp_v0_2, &var_s0->model.unk_024);
                 }
             }
-            var_s0 = *(void **)((u8 *)var_s0 + 4);
+            var_s0 = var_s0->next;
         } while (var_s0 != NULL);
     }
 }
-
-
 // Shuffles order[0..3] (initially 0, 1, 2, 3) with up to ten random swaps, then clears unk73BB8.
 void func_8620169C(void) {
     s32 i;
@@ -552,24 +496,23 @@ extern void * D_87F119DC;
 s32 SceneMotion_IsCrossXZNonnegative(f32 start_x, f32 start_z, f32 end_x, f32 end_z) {
     OrientedSideDelta start;
     OrientedSideDelta end;
-    u8 *origin;
+    MinigameModelSlot *origin;
     s32 result;
     origin = D_87F119DC;
     result = 0;
-    start.x = start_x - *(f32 *)(origin + 72);
-    start.z = start_z - *(f32 *)(origin + 80);
-    end.x = end_x - *(f32 *)(origin + 72);
-    end.z = end_z - *(f32 *)(origin + 80);
+    start.x = start_x - origin->model.unk_024.x;
+    start.z = start_z - origin->model.unk_024.z;
+    end.x = end_x - origin->model.unk_024.x;
+    end.z = end_z - origin->model.unk_024.z;
     if (start.x * end.z >= end.x * start.z) result = 1;
     return result;
 }
-
 /* mkdraft:func_862017F8 begin */
 // PORT: D_8620E198 is declared in a header
 extern void *D_87F119DC;
 extern s32 SceneMotion_IsCrossXZNonnegative(f32, f32, f32, f32);
 
-void func_862017F8(void *arg0) {
+void func_862017F8(FurretBall *arg0) {
     s32 index;
     s32 i;
     u8 *entry;
@@ -606,7 +549,7 @@ void func_862017F8(void *arg0) {
                 }
             }
             ((MinigameModelSlot *)D_87F119DC)->flags |= 0x10000000;
-            *(s32 *)entry += *(s32 *)((u8 *)arg0 + 0x30);
+            *(s32 *)entry += arg0->size;
         }
     }
 }
@@ -615,33 +558,33 @@ void func_862017F8(void *arg0) {
 extern void *D_87F119D8;
 // PORT: func_87F026E8 is declared in port_types.h
 #define G ((u8 *)D_8620E198)
-#define O ((u8 *)D_87F119DC)
-#define F(p, off) (*(f32 *)((p) + (off)))
 void func_86201A58(void) {
     f32 len;
     f32 f;
     f32 k[3];
     f32 scale;
-    u8 *st;
+    MinigameModelSlot *slot;
+    FurretBall *st;
     f32 a, b;
 
-    st = *(u8 **)(O + 0x20);
+    slot = D_87F119DC;
+    st = slot->data;
     a = len; b = len; // FAKE
     if (&k) {} // FAKE
-    scale = F(st, 0x34) * (F(G, 0x64) * 0.75f);
-    F(O, 0x5C) = scale;
-    F(O, 0x58) = scale;
-    F(O, 0x54) = scale;
-    f = F(st, 0x24);
-    F(O, 0x10) += F(st, 0x0C) + f;
-    F(O, 0x14) += F(st, 0x10) + F(st, 0x28);
-    F(O, 0x18) += F(st, 0x14) + F(st, 0x2C);
-    F(O, 0x10) *= F(G, 0x30);
-    F(O, 0x14) *= F(G, 0x30);
-    F(O, 0x18) *= F(G, 0x30);
-    len = sqrtf(F(O, 0x18) * F(O, 0x18) + (F(O, 0x14) * F(O, 0x14) + F(O, 0x10) * F(O, 0x10)));
+    scale = st->scale * (*(f32 *)(G + 0x64) * 0.75f);
+    slot->model.unk_030.z = scale;
+    slot->model.unk_030.y = scale;
+    slot->model.unk_030.x = scale;
+    f = st->force.x;
+    slot->unk_10.x += st->velDelta.x + f;
+    slot->unk_10.y += st->velDelta.y + st->force.y;
+    slot->unk_10.z += st->velDelta.z + st->force.z;
+    slot->unk_10.x *= *(f32 *)(G + 0x30);
+    slot->unk_10.y *= *(f32 *)(G + 0x30);
+    slot->unk_10.z *= *(f32 *)(G + 0x30);
+    len = sqrtf(slot->unk_10.z * slot->unk_10.z + (slot->unk_10.y * slot->unk_10.y + slot->unk_10.x * slot->unk_10.x));
     if (a != b) {} // FAKE
-    switch (*(s32 *)(st + 0x30)) {
+    switch (st->size) {
         case 1:
             f = 1.0f;
             break;
@@ -658,47 +601,45 @@ void func_86201A58(void) {
             f = 0;
             break;
     }
-    if (F(O, 0x14)) {} if (F(O, 0x18)) {} // FAKE
-    if (F(G, 0x24) < len) {
-        scale = F(G, 0x24) / len * f;
-        F(O, 0x10) *= scale;
-        F(O, 0x14) *= scale;
-        F(O, 0x18) *= scale;
+    if (slot->unk_10.y) {} if (slot->unk_10.z) {} // FAKE
+    if (*(f32 *)(G + 0x24) < len) {
+        scale = *(f32 *)(G + 0x24) / len * f;
+        slot->unk_10.x *= scale;
+        slot->unk_10.y *= scale;
+        slot->unk_10.z *= scale;
     }
-    F(st, 0x0) = F(O, 0x48);
-    F(st, 0x4) = F(O, 0x4C);
-    F(st, 0x8) = F(O, 0x50);
-    F(O, 0x48) += F(st, 0x18);
-    F(O, 0x4C) += F(st, 0x1C);
-    F(O, 0x50) += F(st, 0x20);
-    F(O, 0x48) += F(O, 0x10);
-    F(O, 0x4C) += F(O, 0x14);
-    F(O, 0x50) += F(O, 0x18);
-    func_87C03B60(G + 0x73CC4, O + 0x48, st + 0x38);
-    F(st, 0x14) = 0.0f;
-    F(st, 0x0C) = 0.0f;
-    F(st, 0x10) = F(G, 0);
-    F(st, 0x18) = 0.0f;
-    F(st, 0x1C) = 0.0f;
-    F(st, 0x20) = 0.0f;
-    F(st, 0x24) = 0.0f;
-    F(st, 0x28) = 0.0f;
-    F(st, 0x2C) = 0.0f;
+    st->unk_00.x = slot->model.unk_024.x;
+    st->unk_00.y = slot->model.unk_024.y;
+    st->unk_00.z = slot->model.unk_024.z;
+    slot->model.unk_024.x += st->posDelta.x;
+    slot->model.unk_024.y += st->posDelta.y;
+    slot->model.unk_024.z += st->posDelta.z;
+    slot->model.unk_024.x += slot->unk_10.x;
+    slot->model.unk_024.y += slot->unk_10.y;
+    slot->model.unk_024.z += slot->unk_10.z;
+    func_87C03B60(G + 0x73CC4, &slot->model.unk_024, st->screen);
+    st->velDelta.z = 0.0f;
+    st->velDelta.x = 0.0f;
+    st->velDelta.y = *(f32 *)(G + 0);
+    st->posDelta.x = 0.0f;
+    st->posDelta.y = 0.0f;
+    st->posDelta.z = 0.0f;
+    st->force.x = 0.0f;
+    st->force.y = 0.0f;
+    st->force.z = 0.0f;
     func_862017F8(st);
-    if (F(O, 0x4C) < -200.0f) {
-        func_87F026E8(D_87F119D8, O);
+    if (slot->model.unk_024.y < -200.0f) {
+        func_87F026E8(D_87F119D8, slot);
     }
-    if (*(s32 *)(G + 0x73BAC) == 0 && (*(s32 *)(O + 0xC) << 3) >= 0) {
-        if (O[0x41] >= 9) {
-            O[0x41] -= 8;
+    if (*(s32 *)(G + 0x73BAC) == 0 && !(slot->flags & 0x10000000)) {
+        if (slot->model.materialAlpha >= 9) {
+            slot->model.materialAlpha -= 8;
         } else {
-            func_87F026E8(D_87F119D8, O);
+            func_87F026E8(D_87F119D8, slot);
         }
     }
 }
 #undef G
-#undef O
-#undef F
 
 extern Gfx *D_800D0510;
 void func_86201DE4(s32 arg0, s32 arg1) {
@@ -717,118 +658,116 @@ extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// POR
 // PORT: D_8620E198 is declared in a header
 
 void func_86201E70(s32 arg0) {
-    void *data;
-    s32 value;
-    u8 *child;
+    MinigameModelSlot *data;
+    void *value;
+    FurretBall *child;
 
-    if (*(s32 *)((u8 *)D_8620E198 + 0x178) < *(s32 *)((u8 *)D_8620E198 + 0x48)) {
-        data = func_87F025B8((u8 *)D_8620E198 + 0x174, (void *)func_86201A58);
+    if (FURRET_HOST->ballPool.used < *(s32 *)FURRET_ADDR(0x48)) {
+        data = func_87F025B8(&FURRET_HOST->ballPool, func_86201A58);
         if (data != NULL) {
-            child = *(u8 **)((u8 *)data + 0x20);
-            *(void **)((u8 *)data + 0x38) = data;
+            child = data->data;
+            data->model.unk_000.unk_14 = (long)data; // the model's callback data is its slot
             switch (arg0) {
             case 1:
-                value = *(s32 *)((u8 *)D_8620E198 + 0x12C);
-                *(f32 *)(child + 0x34) = 1.0f;
+                value = FURRET_HOST->ballModels[0];
+                child->scale = 1.0f;
                 break;
             case 2:
-                value = *(s32 *)((u8 *)D_8620E198 + 0x130);
-                *(f32 *)(child + 0x34) = 1.5f;
+                value = FURRET_HOST->ballModels[1];
+                child->scale = 1.5f;
                 break;
             case 3:
-                value = *(s32 *)((u8 *)D_8620E198 + 0x134);
-                *(f32 *)(child + 0x34) = 2.0f;
+                value = FURRET_HOST->ballModels[2];
+                child->scale = 2.0f;
                 break;
             case 5:
-                value = *(s32 *)((u8 *)D_8620E198 + 0x138);
-                *(f32 *)(child + 0x34) = 2.5f;
+                value = FURRET_HOST->ballModels[3];
+                child->scale = 2.5f;
                 break;
             default:
-                value = *(s32 *)((u8 *)D_8620E198 + 0x12C);
-                *(f32 *)(child + 0x34) = 1.0f;
+                value = FURRET_HOST->ballModels[0];
+                child->scale = 1.0f;
                 arg0 = 1;
                 break;
             }
             switch (((unk_func_8620169C *)D_8620E198)->order[((unk_func_8620169C *)D_8620E198)->unk73BB8]) {
             case 0:
-                *(f32 *)((u8 *)data + 0x48) = 950.0f;
-                *(f32 *)((u8 *)data + 0x50) = 0.0f;
-                *(f32 *)((u8 *)data + 0x4C) = 700.0f;
+                data->model.unk_024.x = 950.0f;
+                data->model.unk_024.z = 0.0f;
+                data->model.unk_024.y = 700.0f;
                 break;
             case 1:
-                *(f32 *)((u8 *)data + 0x48) = -950.0f;
-                *(f32 *)((u8 *)data + 0x50) = 0.0f;
-                *(f32 *)((u8 *)data + 0x4C) = 700.0f;
+                data->model.unk_024.x = -950.0f;
+                data->model.unk_024.z = 0.0f;
+                data->model.unk_024.y = 700.0f;
                 break;
             case 2:
-                *(f32 *)((u8 *)data + 0x48) = 0.0f;
-                *(f32 *)((u8 *)data + 0x4C) = 700.0f;
-                *(f32 *)((u8 *)data + 0x50) = 950.0f;
+                data->model.unk_024.x = 0.0f;
+                data->model.unk_024.y = 700.0f;
+                data->model.unk_024.z = 950.0f;
                 break;
             case 3:
-                *(f32 *)((u8 *)data + 0x48) = 0.0f;
-                *(f32 *)((u8 *)data + 0x4C) = 700.0f;
-                *(f32 *)((u8 *)data + 0x50) = -950.0f;
+                data->model.unk_024.x = 0.0f;
+                data->model.unk_024.y = 700.0f;
+                data->model.unk_024.z = -950.0f;
                 break;
             }
             ((unk_func_8620169C *)D_8620E198)->unk73BB8++;
             if (((unk_func_8620169C *)D_8620E198)->unk73BB8 >= 4) {
                 func_8620169C();
             }
-            *(f32 *)((u8 *)data + 0x54) =
-            *(f32 *)((u8 *)data + 0x58) =
-            *(f32 *)((u8 *)data + 0x5C) =
-              *(f32 *)(child + 0x34) * (*(f32 *)((u8 *)D_8620E198 + 0x64) * 0.75f);
-            *(Vec3f *)(child + 0x0) = *(Vec3f *)((u8 *)data + 0x48);
-            *(f32 *)(child + 0x0C) = 0.0f;
-            *(f32 *)(child + 0x10) = 0.0f;
-            *(f32 *)(child + 0x14) = 0.0f;
-            *(f32 *)(child + 0x18) = 0.0f;
-            *(f32 *)(child + 0x1C) = 0.0f;
-            *(f32 *)(child + 0x20) = 0.0f;
-            *(f32 *)(child + 0x24) = 0.0f;
-            *(f32 *)(child + 0x28) = 0.0f;
-            *(f32 *)(child + 0x2C) = 0.0f;
-            *(s32 *)(child + 0x30) = arg0;
-            *(f32 *)(child + 0x48) = 0.0f;
-            *(Vec3f *)(child + 0x3C) = *(Vec3f *)((u8 *)data + 0x48);
-            func_8003F1DC((u8 *)data + 0x24);
-            func_8003F114((u8 *)data + 0x24, 0, -1, value);
-            *(u8 *)((u8 *)data + 0x26) |= 0x10;
+            data->model.unk_030.x =
+            data->model.unk_030.y =
+            data->model.unk_030.z =
+              child->scale * (*(f32 *)FURRET_ADDR(0x64) * 0.75f);
+            child->unk_00 = data->model.unk_024;
+            child->velDelta.x = 0.0f;
+            child->velDelta.y = 0.0f;
+            child->velDelta.z = 0.0f;
+            child->posDelta.x = 0.0f;
+            child->posDelta.y = 0.0f;
+            child->posDelta.z = 0.0f;
+            child->force.x = 0.0f;
+            child->force.y = 0.0f;
+            child->force.z = 0.0f;
+            child->size = arg0;
+            child->unk_48 = 0.0f;
+            child->unk_3C = data->model.unk_024;
+            func_8003F1DC((u8 *)&data->model);
+            func_8003F114((u8 *)&data->model, 0, -1, value);
+            data->model.unk_000.unk_02 |= 0x10;
         }
     }
 }
 /* mkdraft:func_86201E70 end */
 
-void func_8620218C(void *a0, void *a1) {
-    u8 *arg0 = a0;
-    u8 *arg1 = a1;
+void func_8620218C(MinigameModelSlot *arg0, MinigameModelSlot *arg1) {
     f32 pad;
     f32 dist;
     f32 r;
-    Body8620218C *a;
-    Body8620218C *b;
+    FurretBall *a;
+    FurretBall *b;
     Vec3f n;
     Vec3f p;
     f32 dx, dy, dz;
     f32 k;
     f32 s;
 
-    dx = *(f32 *)(arg1 + 0x48) - *(f32 *)(arg0 + 0x48);
-    dy = *(f32 *)(arg1 + 0x4C) - *(f32 *)(arg0 + 0x4C);
-    dz = *(f32 *)(arg1 + 0x50) - *(f32 *)(arg0 + 0x50);
-    s = *(f32 *)((u8 *)D_8620E198 + 0x64) * 0.75f * 100.0f;
-    a = *(Body8620218C **)(arg0 + 0x20);
-    b = *(Body8620218C **)(arg1 + 0x20);
-    r = *(f32 *)((u8 *)D_8620E198 + 0x64) * 0.75f * 100.0f * a->radius + s * b->radius;
+    dx = arg1->model.unk_024.x - arg0->model.unk_024.x;
+    dy = arg1->model.unk_024.y - arg0->model.unk_024.y;
+    dz = arg1->model.unk_024.z - arg0->model.unk_024.z;
+    s = *(f32 *)FURRET_ADDR(0x64) * 0.75f * 100.0f;
+    a = arg0->data;
+    b = arg1->data;
+    r = *(f32 *)FURRET_ADDR(0x64) * 0.75f * 100.0f * a->scale + s * b->scale;
     if ((dx > 0.0f ? dx : -dx) < r) {
         if ((dy > 0.0f ? dy : -dy) < r) {
             if ((dz > 0.0f ? dz : -dz) < r) {
                 dist = sqrtf(dx * dx + dy * dy + dz * dz);
                 if (dist < r) {
-                    p.x = *(f32 *)(arg1 + 0x10) - *(f32 *)(arg0 + 0x10);
-                    p.y = *(f32 *)(arg1 + 0x14) - *(f32 *)(arg0 + 0x14);
-                    p.z = *(f32 *)(arg1 + 0x18) - *(f32 *)(arg0 + 0x18);
+                    p.x = arg1->unk_10.x - arg0->unk_10.x;
+                    p.y = arg1->unk_10.y - arg0->unk_10.y;
+                    p.z = arg1->unk_10.z - arg0->unk_10.z;
                     if (dist == 0.0f) {
                         n.x = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
                         n.y = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
@@ -843,47 +782,45 @@ void func_8620218C(void *a0, void *a1) {
                     }
                     func_80035A10((f32 *)&n);
                     k = (p.x * n.x + p.y * n.y + p.z * n.z) * 0.1f;
-                    a->vel[0] += n.x * k;
-                    a->vel[1] += n.y * k;
-                    a->vel[2] += n.z * k;
-                    b->vel[0] -= n.x * k;
-                    b->vel[1] -= n.y * k;
-                    b->vel[2] -= n.z * k;
+                    a->velDelta.x += n.x * k;
+                    a->velDelta.y += n.y * k;
+                    a->velDelta.z += n.z * k;
+                    b->velDelta.x -= n.x * k;
+                    b->velDelta.y -= n.y * k;
+                    b->velDelta.z -= n.z * k;
                     k = (r - dist) * 0.5f;
-                    a->pos[0] -= n.x * k;
-                    a->pos[1] -= n.y * k;
-                    a->pos[2] -= n.z * k;
-                    b->pos[0] += n.x * k;
-                    b->pos[1] += n.y * k;
-                    b->pos[2] += n.z * k;
+                    a->posDelta.x -= n.x * k;
+                    a->posDelta.y -= n.y * k;
+                    a->posDelta.z -= n.z * k;
+                    b->posDelta.x += n.x * k;
+                    b->posDelta.y += n.y * k;
+                    b->posDelta.z += n.z * k;
                 }
             }
         }
     }
 }
-
 // PORT: D_8620E198 is declared in a header
 void func_86202574(void) {
-    void *outer;
-    void *inner;
-    outer = *(void **)((u8 *)D_8620E198 + 0x180);
+    MinigameModelSlot *outer;
+    MinigameModelSlot *inner;
+    outer = FURRET_HOST->ballPool.head;
     while (outer != NULL) {
-        inner = *(void **)((u8 *)outer + 4);
+        inner = outer->next;
         while (inner != NULL) {
             if (outer != inner) {
                 func_8620218C(outer, inner);
             }
-            inner = *(void **)((u8 *)inner + 4);
+            inner = inner->next;
         }
-        outer = *(void **)((u8 *)outer + 4);
+        outer = outer->next;
     }
 }
-
-// For each node in the list at D_8620E198 + 0x180, picks one of the four 12-byte D_8620DF60
+// For each node in the list at FURRET_HOST->ballPool.head, picks one of the four 12-byte D_8620DF60
 // entries from the signs of the node's floats at +0x48 and +0x50 rotated by 45 degrees
 // (a quadrant test on what are likely the x and z coordinates).
 void func_862025E0(void) {
-    u8 *node = *(u8 **)((u8 *)D_8620E198 + 0x180);
+    MinigameModelSlot *node = FURRET_HOST->ballPool.head;
     u32 index;
     f32 a;
     f32 b;
@@ -891,25 +828,24 @@ void func_862025E0(void) {
     if (node != NULL) {
         do {
             index = 0;
-            a = *(f32 *)(node + 0x50) * -0.70710677f + *(f32 *)(node + 0x48) * 0.70710677f;
-            b = *(f32 *)(node + 0x50) * 0.70710677f + -*(f32 *)(node + 0x48) * -0.70710677f;
+            a = node->model.unk_024.z * -0.70710677f + node->model.unk_024.x * 0.70710677f;
+            b = node->model.unk_024.z * 0.70710677f + -node->model.unk_024.x * -0.70710677f;
             if (a > 0.0f) {
                 index++;
             }
             if (b > 0.0f) {
                 index += 2;
             }
-            func_86201300(node, (u8 *)D_8620DF60 + index * 12);
-            node = *(u8 **)(node + 4);
+            func_86201300(node, &D_8620DF60[index]);
+            node = node->next;
         } while (node != NULL);
     }
 }
-
 // PORT: D_8620E198 is declared in a header
 
 // Fills word +0xC of records that func_862028F0 marks with 0x20000000. That function
 // stores 0x10000000 in the first word of a record when the record's bit is set in the byte
-// at +0x2182 of the object at D_8620E198 + 0xF4, and 0x20000000 otherwise; this function
+// at +0x2182 of the object at FURRET_HOST->session, and 0x20000000 otherwise; this function
 // counts the four 24-byte records at D_8620E198 + 0x73BBC that carry 0x20000000, selects a
 // 16-byte table from D_862090A8..D_862090B4 by the byte at +0x2181 of the same object,
 // shuffles the table with 256 exchanges indexed by func_8003570C() % count, and then writes
@@ -938,7 +874,7 @@ void func_862026C8(void) {
         p += 24;
     } while (i < 4);
 
-    switch (*(s8 *)(*(u8 **)((u8 *)D_8620E198 + 0xF4) + 0x2181)) {
+    switch (*(s8 *)(FURRET_HOST->session + 0x2181)) {
     case 0:
         src = D_862090A8;
         break;
@@ -954,7 +890,7 @@ void func_862026C8(void) {
     }
 
     for (i = 0; i < 4; i++) {
-        table[i] = ((u32 *)src)[i];
+        table[i] = Port_ReadBE32((u8 *)src + i * 4); // PORT: ROM table, big-endian words
     }
 
     if (count > 0) {
@@ -982,7 +918,7 @@ void func_862026C8(void) {
 
 // Initializes the four 24-byte slots at D_8620E198 + 0x73BBC. The word at slot +0x0 is
 // 0x10000000 when the slot's bit is set in the byte at +0x2182 of the object whose pointer
-// sits at D_8620E198 + 0xF4, and 0x20000000 otherwise; func_862026C8 counts the slots that
+// sits at FURRET_HOST->session, and 0x20000000 otherwise; func_862026C8 counts the slots that
 // carry the 0x20000000 bit. The signed halfword at slot +0x10 is copied from
 // D_86208F28 + 0x3C, and the byte at slot +0x16 starts as the slot's own index; the first
 // and last of those bytes are then exchanged, and when the byte at +0x60 is nonzero they
@@ -998,7 +934,7 @@ void func_862028F0(void) {
     u8 swap_value;
 
     for (slot = 0; slot < 4; slot++) {
-        *((s32 *)(((u8 *)D_8620E198) + (slot * 24) + 0x73BBC)) = (((*(u8 *)((u8 *)(*(void **)(((u8 *)D_8620E198) + 0xF4)) + 0x2182))) & (1 << slot)) != 0 ? 0x10000000 : 0x20000000;
+        *((s32 *)(((u8 *)D_8620E198) + (slot * 24) + 0x73BBC)) = (((*(u8 *)((u8 *)(FURRET_HOST->session) + 0x2182))) & (1 << slot)) != 0 ? 0x10000000 : 0x20000000;
         *((s32 *)(((u8 *)D_8620E198) + (slot * 24) + 0x73BC0)) = 0;
         *((s32 *)(((u8 *)D_8620E198) + (slot * 24) + 0x73BC4)) = 0;
         *((s16 *)(((u8 *)D_8620E198) + (slot * 24) + 0x73BCC)) = (*((s16 *)(((u8 *)&D_86208F28) + 0x3C)));
@@ -1040,18 +976,13 @@ extern void func_87F0C094(void *, f32, f32, f32, f32, s16, s16);
 
 void func_86202AC4(void) {
     s32 i;
-    u8 *ptr;
 
     func_80035700(Port_XcheckOsGetCount(5, "func_86202AC4", (u32)osGetTime())); // PORT: mini-game cross-check (xcheck.c)
-    ptr = (u8 *)D_8620E198 + 0x188;
     for (i = 0; i < 0x80; i++) {
-        func_87F026E8((u8 *)D_8620E198 + 0x174, ptr);
-        ptr += 0x18C;
+        func_87F026E8(&FURRET_HOST->ballPool, &FURRET_HOST->ballSlots[i]);
     }
-    ptr = (u8 *)D_8620E198 + 0xED9C;
     for (i = 0; i < 0x400; i++) {
-        func_87F026E8((u8 *)D_8620E198 + 0xED88, ptr);
-        ptr += 0x18C;
+        func_87F026E8(&FURRET_HOST->pool1, &FURRET_HOST->pool1Slots[i]);
     }
     func_86206304();
     func_8620736C();
@@ -1144,11 +1075,9 @@ extern void GeoNode_CreateContainer(void *,void *); // PORT: void * where the de
 
 extern void func_87F024CC(void);
 
-extern void func_87F02CB0(void *,s32);
 
 // PORT: func_87F0252C is declared in port_types.h
 
-extern void func_87F029B8(void *,s32);
 
 
 extern s32 func_87F04314(s16 bank, s8 labelColumn, s8 labelRow, const char *label, s8 column, s8 row, s8 kind, s8 width,
@@ -1159,52 +1088,52 @@ extern void func_87F00688(void);
 
 void func_86202E94(void) {
 s32 i;
-s32 pool;
+void *pool;
 func_87F0C650(((u8 *)D_8620E198)+288);
-if ((*(u8 **)(((u8 *)D_8620E198)+244))[0x2180]==4) {
+if ((FURRET_HOST->session)[0x2180]==4) {
 func_87F0C694(((u8 *)D_8620E198)+288,20);
 }
-func_87F01870(*(void **)(((u8 *)D_8620E198)+244));
-func_87F01F34(*(void **)(((u8 *)D_8620E198)+244));
+func_87F01870(FURRET_HOST->session);
+func_87F01F34(FURRET_HOST->session);
 func_87F00030();
 func_87F0455C();
 func_86202C14();
 func_8004DDF4(155);
 func_8004DDF4(153);
 func_87F0C094(((u8 *)D_8620E198)+112,56.0f,47.0f,56.0f,2708.0f,-9185,8192);
-pool=(s32)MainPool_AllocState(main_pool_get_available(),0);
-*(void **)(((u8 *)D_8620E198)+240)=process_geo_layout(pool,D_86208038);
-*(void **)(((u8 *)D_8620E198)+300)=func_8004DF38(pool,153,0);
-*(void **)(((u8 *)D_8620E198)+304)=func_8004DF38(pool,153,1);
-*(void **)(((u8 *)D_8620E198)+308)=func_8004DF38(pool,153,2);
-*(void **)(((u8 *)D_8620E198)+312)=func_8004DF38(pool,153,3);
-*(void **)(((u8 *)D_8620E198)+316)=process_geo_layout(pool,D_862093B8);
-*(void **)(((u8 *)D_8620E198)+320)=func_8004DF38(pool,155,0);
-*(void **)(((u8 *)D_8620E198)+324)=func_8004DF38(pool,155,1);
-*(void **)(((u8 *)D_8620E198)+328)=func_8004DF38(pool,155,2);
-for(i=0;i<4;i++) ((unk_func_86202E94 *)D_8620E198)->unk_72254[i]=MainPool_AllocAligned(pool,*(s32 *)(D_8620DF60+i*12+8)*48,8);
+pool=MainPool_AllocState(main_pool_get_available(),0);
+FURRET_HOST->stageGeo=process_geo_layout(pool,D_86208038);
+FURRET_HOST->ballModels[0]=func_8004DF38(pool,153,0);
+FURRET_HOST->ballModels[1]=func_8004DF38(pool,153,1);
+FURRET_HOST->ballModels[2]=func_8004DF38(pool,153,2);
+FURRET_HOST->ballModels[3]=func_8004DF38(pool,153,3);
+FURRET_HOST->shadowGeo=process_geo_layout(pool,D_862093B8);
+FURRET_HOST->models155[0]=func_8004DF38(pool,155,0);
+FURRET_HOST->models155[1]=func_8004DF38(pool,155,1);
+FURRET_HOST->models155[2]=func_8004DF38(pool,155,2);
+for(i=0;i<4;i++) FURRET_HOST->triangleVertices[i]=MainPool_AllocAligned(pool,D_8620DF60[i].count*48,8);
 MainPool_FinalizeAllocation(pool);
 ModelRenderer_InitDisplayRoots();
 GeoNode_CreateContainer(0,D_8620E180);
 GeoNode_CreateContainer(0,D_8620E168);
 GeoNode_CreateContainer(0,D_8620E150);
 func_87F024CC();
-func_87F02CB0(((u8 *)D_8620E198)+0x73B88,128);
-func_87F0252C(D_8620E180,((u8 *)D_8620E198)+372,((u8 *)D_8620E198)+392,128);
-func_87F0252C(D_8620E168,((u8 *)D_8620E198)+0xED88,((u8 *)D_8620E198)+0xED9C,1024);
+func_87F02CB0(&FURRET_HOST->twinkles,128);
+func_87F0252C(D_8620E180,&FURRET_HOST->ballPool,FURRET_HOST->ballSlots,128);
+func_87F0252C(D_8620E168,&FURRET_HOST->pool1,FURRET_HOST->pool1Slots,1024);
 for(i=0;i<128;++i) {
-*(void **)(((u8 *)D_8620E198)+i*396+424)=((u8 *)D_8620E198)+i*76+0xC788;
+FURRET_HOST->ballSlots[i].data=FURRET_ADDR(0xC788+i*76);
 }
-func_87F0252C(D_8620E150,((u8 *)D_8620E198)+0x71D9C,((u8 *)D_8620E198)+0x71DB0,3);
+func_87F0252C(D_8620E150,&FURRET_HOST->pool2,FURRET_HOST->pool2Slots,3);
 func_86206508();
-func_87F029B8(((u8 *)D_8620E198)+0x728A8,(*(u8 **)(((u8 *)D_8620E198)+244))[0x2182]);
-func_87F0D48C(((u8 *)D_8620E198)+248,*(void **)(((u8 *)D_8620E198)+244),0);
+func_87F029B8(&FURRET_HOST->markers,(FURRET_HOST->session)[0x2182]);
+func_87F0D48C(&FURRET_HOST->glow,FURRET_HOST->session,0);
 func_862075BC();
 func_862006C8();
 func_862002A4();
 SceneMotion_CreateThreeModels();
 for(i=0;i!=4;i++) {
-((unk_func_86202E94 *)D_8620E198)->unk_73CB8[i]=(((*(u8 **)(((u8 *)D_8620E198)+244))[0x2182] & (1<<i)) ? 6 : 2)+i;
+((unk_func_86202E94 *)D_8620E198)->unk_73CB8[i]=(((FURRET_HOST->session)[0x2182] & (1<<i)) ? 6 : 2)+i;
 }
 SceneAux_LoadResources();
 func_86202AC4();
@@ -1227,7 +1156,7 @@ func_87F04314(2,0,5,"CAM AG_X",14,5,4,5,0,(void *)(((u8 *)D_8620E198)+140),&D_87
 func_87F04314(2,0,6,"CAM AG_Y",14,6,4,5,0,(void *)(((u8 *)D_8620E198)+142),&D_87F0FB08,&D_87F0FB0C);
 func_87F04314(2,0,7,"SHUFFLE  ",12,7,3,1,0,(void *)(((u8 *)D_8620E198)+96),(void *)(((u8 *)D_8620E198)+97),(void *)(((u8 *)D_8620E198)+98));
 ((unk_func_86202E94 *)D_8620E198)->unk_73CBC=0;
-if ((*(u8 **)(((u8 *)D_8620E198)+244))[0x2180]==4) {
+if ((FURRET_HOST->session)[0x2180]==4) {
 func_8620736C();
 func_86206304();
 SceneModel_InitPlayers();
@@ -1240,7 +1169,6 @@ func_87F00688();
 // PORT: D_8620E198 is declared in a header
 
 extern void func_800225C4(s32);
-extern void func_87F0C358(void *, s32, f32, f32, f32, f32, f32, f32);
 
 // Entry in the array at D+0x728BC; the flag word sits at +0xC and consecutive
 // entries are 0x18C apart.
@@ -1250,7 +1178,6 @@ s32 func_8620392C(void) {
     s32 highest;
     s32 count;
     u8 *record;
-    Entry18C *e0, *e1, *e2, *e3;
 
     // Four counter records at D+0x73BBC, 0x18 apart: flag word at +0x0, count at +0x4.
     highest = *(s32 *)((u8 *)D_8620E198 + 0x73BC0);
@@ -1277,97 +1204,73 @@ s32 func_8620392C(void) {
     func_87F0C358((u8 *)D_8620E198 + 0x70, 0x3C, -282.8427124f, 0.0f, -282.8427124f,
                   1400.0f, -45.0f,
                   *(s16 *)((u8 *)D_8620E198 + 0x8E) * 0.005493247882f);
-    // Set bit 0x10000000 in the flag word of four entries 0x18C apart.
-    e0 = (Entry18C *)((u8 *)*(void **)((u8 *)D_8620E198 + 0x728BC) + 0x0);
-    e0->flags |= 0x10000000;
-    e1 = (Entry18C *)((u8 *)*(void **)((u8 *)D_8620E198 + 0x728BC) + 0x18C);
-    e1->flags |= 0x10000000;
-    e2 = (Entry18C *)((u8 *)*(void **)((u8 *)D_8620E198 + 0x728BC) + 0x318);
-    e2->flags |= 0x10000000;
-    e3 = (Entry18C *)((u8 *)*(void **)((u8 *)D_8620E198 + 0x728BC) + 0x4A4);
-    e3->flags |= 0x10000000;
+    // Set bit 0x10000000 in the flag word of the four player markers.
+    for (i = 0; i < 4; i++) {
+        FURRET_HOST->markers.slots[i].flags |= 0x10000000;
+    }
     return 1;
 }
 
-typedef struct F86203B08Node F86203B08Node;
-struct F86203B08Node {
-    u8 pad00[4];
-    F86203B08Node *next;
-    u8 pad08[0x18];
-    f32 *origin;
-    u8 pad24[0x24];
-    f32 x;
-    f32 y;
-    f32 z;
-    u8 pad54[0x30];
-    u8 transform[0x30];
-    f32 savedX;
-    f32 savedY;
-    f32 savedZ;
-};
 // PORT: D_8620E198 is declared in a header
 void func_86203B08(void) {
-    F86203B08Node *p;
+    MinigameModelSlot *p;
     f32 delta[3];
     f32 *origin;
 
-    p = *(F86203B08Node **)((u8 *)D_8620E198 + 0x180);
+    p = FURRET_HOST->ballPool.head;
     if (p != NULL) {
         do {
-            origin = p->origin;
-            delta[0] = p->x - origin[0];
-            delta[1] = p->y - origin[1];
-            delta[2] = p->z - origin[2];
-            func_87D00354(p->transform, delta);
-            p->savedX = p->x;
-            p->savedY = p->y;
-            p->savedZ = p->z;
+            origin = (f32 *)p->data; // the ball's previous position
+            delta[0] = p->model.unk_024.x - origin[0];
+            delta[1] = p->model.unk_024.y - origin[1];
+            delta[2] = p->model.unk_024.z - origin[2];
+            func_87D00354(&p->model.unk_060, delta);
+            p->model.unk_060.xw = p->model.unk_024.x;
+            p->model.unk_060.yw = p->model.unk_024.y;
+            p->model.unk_060.zw = p->model.unk_024.z;
             p = p->next;
         } while (p != NULL);
     }
 }
-
 // PORT: D_8620E198 is declared in a header
 void SceneMotion_CopyNodePositionsToModels(void) {
-    u8 *node;
-    u8 *model;
-    node = *(u8 **)((u8 *)D_8620E198 + 384);
-    while (node != 0) {
-        model = *(u8 **)(node + 32);
-        *(Vec3f *)(model + 60) = *(Vec3f *)(node + 72);
-        node = *(u8 **)(node + 4);
+    MinigameModelSlot *node;
+    FurretBall *ball;
+    node = FURRET_HOST->ballPool.head;
+    while (node != NULL) {
+        ball = node->data;
+        ball->unk_3C = node->model.unk_024;
+        node = node->next;
     }
 }
-
 void func_86203BEC(void) {
     f32 temp_fa0;
     f32 temp_fa1;
     f32 temp_fv1;
-    void *temp_v1;
-    void *var_v0;
+    FurretBall *temp_v1;
+    MinigameModelSlot *var_v0;
 
-    var_v0 = (*(void **)((u8 *)(D_8620E198) + (0x180)));
+    var_v0 = FURRET_HOST->ballPool.head;
     if (var_v0 != NULL) {
         do {
-            temp_v1 = (*(void **)((u8 *)(var_v0) + (0x20)));
-            temp_fv1 = (*(f32 *)((u8 *)(var_v0) + (0x48))) - (*(f32 *)((u8 *)(temp_v1) + (0x3C)));
-            temp_fa0 = (*(f32 *)((u8 *)(var_v0) + (0x4C))) - (*(f32 *)((u8 *)(temp_v1) + (0x40)));
-            temp_fa1 = (*(f32 *)((u8 *)(var_v0) + (0x50))) - (*(f32 *)((u8 *)(temp_v1) + (0x44)));
-            (*(f32 *)((u8 *)(temp_v1) + (0x48))) = sqrtf((temp_fv1 * temp_fv1) + (temp_fa0 * temp_fa0) + (temp_fa1 * temp_fa1));
-            var_v0 = (*(void **)((u8 *)(var_v0) + (4)));
+            temp_v1 = var_v0->data;
+            temp_fv1 = var_v0->model.unk_024.x - temp_v1->unk_3C.x;
+            temp_fa0 = var_v0->model.unk_024.y - temp_v1->unk_3C.y;
+            temp_fa1 = var_v0->model.unk_024.z - temp_v1->unk_3C.z;
+            temp_v1->unk_48 = sqrtf((temp_fv1 * temp_fv1) + (temp_fa0 * temp_fa0) + (temp_fa1 * temp_fa1));
+            var_v0 = var_v0->next;
         } while (var_v0 != NULL);
     }
 }
-
 // PORT: D_8620E198 is declared in a header
 void SceneMotion_RunSubsteps(void) {
     s32 i;
     SceneMotion_CopyNodePositionsToModels();
     for (i = 0; i < *(s32 *)((u8 *)D_8620E198 + 60); i++) {
-        func_87F0277C((u8 *)D_8620E198 + 467556);
-        func_87F0277C((u8 *)D_8620E198 + 372);
-        func_87F0277C((u8 *)D_8620E198 + 60808);
-        func_87F0277C((u8 *)D_8620E198 + 466332);
+        func_87F0277C(&FURRET_HOST->playerPool);
+        func_87F0277C(&FURRET_HOST->ballPool);
+        func_87F0277C(&FURRET_HOST->pool1);
+        func_87F0277C(&FURRET_HOST->pool2);
         if (*(s32 *)((u8 *)D_8620E198 + 474028) > 0) SceneMotion_ResolvePlayerContacts();
         func_86202574();
         func_862025E0();
@@ -1378,7 +1281,6 @@ void SceneMotion_RunSubsteps(void) {
 
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
-extern void func_87F0C000(f32 *);
 // PORT: D_8620E198 is declared in a header
 void func_86203D50(void) { if (*(s32 *)((u8 *)D_8620E198 + 0x90) == 0) { *(s16 *)((u8 *)D_8620E198 + 0x8E) += 0x2E; *(f32 *)((u8 *)D_8620E198 + 0x7C) = D_80087E50[(*(u16 *)((u8 *)D_8620E198 + 0x8E)) >> 4] * -400.0f; *(f32 *)((u8 *)D_8620E198 + 0x84) = D_80088E50[(*(u16 *)((u8 *)D_8620E198 + 0x8E)) >> 4] * -400.0f; func_87F0C000((f32 *)((u8 *)D_8620E198 + 0x70)); } }
 
@@ -1402,10 +1304,9 @@ void SceneFlags_MarkWhenCountsMatch(void) {
 }
 
 // PORT: D_8620E198 is declared in a header
-extern void *Fragment64_UpdateBounceAndConfirm(void *);
 void func_86203ED8(void) {
-    if (Fragment64_UpdateBounceAndConfirm((u8 *)D_8620E198 + 0x73C54) != NULL) {
-        if (*(u8 *)((u8 *)*(void **)((u8 *)D_8620E198 + 0xF4) + 0x2180) == 1) {
+    if (Fragment64_UpdateBounceAndConfirm(&FURRET_HOST->panel) != 0) {
+        if (*(u8 *)((u8 *)FURRET_HOST->session + 0x2180) == 1) {
             func_86200020(2);
         } else {
             *(s32 *)((u8 *)D_8620E198 + 0xE8) = 6;
@@ -1415,7 +1316,6 @@ void func_86203ED8(void) {
     SceneMotion_RunSubsteps();
 }
 
-extern void func_87F06240(s32, s32, f32, f32, s32);
 extern Gfx * D_800D0510;
 void func_86203F50(s32 n, s32 x, s32 y, u8 r1, u8 g1, u8 b1, u8 r2, u8 g2, u8 b2) {
     gDPSetPrimColor(D_800D0510++, 0, 0, r1, g1, b1, 0xFF);
@@ -1433,7 +1333,6 @@ extern void func_87F061F0(void);
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_87F06240(s32, s32, f32, f32, s32);
 extern Gfx * D_800D0510;
 // PORT: D_8620E198 is declared in a header
 void func_862040AC(void) {
@@ -1444,7 +1343,7 @@ void func_862040AC(void) {
     f32 bx, by;
     s32 second, first;
     Gfx *g;
-    if (*(u8 *)((u8 *)*(void **)((u8 *)D_8620E198 + 0xF4) + 0x2180) != 4) {
+    if (*(u8 *)((u8 *)FURRET_HOST->session + 0x2180) != 4) {
     gSPDisplayList(D_800D0510++, D_80094E38);
         p = (u16 *)func_8004C990(0x1B2, *((u8 *)D_8620E198 + 0x73CB8));
         func_8004D1FC(p);
@@ -1483,10 +1382,10 @@ void func_862040AC(void) {
 
         GfxRect_DrawTextured(0xEB, 0x10, (s16)(s32)(bx + xa), (s16)(s32)(by + ya), 0, 0, 0x500, 0x500, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_87F0D600((u8 *)D_8620E198 + 0xF8, 0, 0x1C, 0x10, scale, scale);
-    func_87F0D600((u8 *)D_8620E198 + 0xF8, 1, 0x61, 0x10, scale, scale);
-    func_87F0D600((u8 *)D_8620E198 + 0xF8, 2, 0xA6, 0x10, scale, scale);
-    func_87F0D600((u8 *)D_8620E198 + 0xF8, 3, 0xEB, 0x10, scale, scale);
+    func_87F0D600(&FURRET_HOST->glow, 0, 0x1C, 0x10, scale, scale);
+    func_87F0D600(&FURRET_HOST->glow, 1, 0x61, 0x10, scale, scale);
+    func_87F0D600(&FURRET_HOST->glow, 2, 0xA6, 0x10, scale, scale);
+    func_87F0D600(&FURRET_HOST->glow, 3, 0xEB, 0x10, scale, scale);
     func_87F061F0();
     func_86203F50(*(s32 *)((u8 *)D_8620E198 + 0x73BC0), 0x1C, 0x10, 0x0, 0x0, 0x9B, 0xAA, 0xF5, 0xFF);
     func_86203F50(*(s32 *)((u8 *)D_8620E198 + 0x73BD8), 0x61, 0x10, 0x0, 0x64, 0x0, 0xC8, 0xFF, 0x9B);
@@ -1507,13 +1406,9 @@ void func_862040AC(void) {
 }
 
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
-extern s32 func_87F00930(void);
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
-extern void func_87F0A5BC(u8 *);
-extern void func_87F07FE8(u8 *);
 extern void func_87F022F0(void);
 extern void func_87F01D44(void);
-extern void func_87F0C88C(u8 *);
 // Per-frame draw, the same sequence as Fragment51_DrawSceneFrame: clear the color and
 // depth buffers, render the scene root, then the overlays selected by the state at 0xE8
 // and the flag word at 0x73CBC.
@@ -1525,15 +1420,15 @@ void func_862048B0(void) {
     if (func_87F00930() == 0) {
         GeoRender_AdvanceFrameCounter();
     }
-    Geo_RenderRootNode(*(s32 *)((u8 *)D_8620E198 + 0xF0));
+    Geo_RenderRootNode(FURRET_HOST->stageGeo);
     if (!(*(s32 *)((u8 *)D_8620E198 + 0x73CBC) & 1)) {
         func_862040AC();
     }
     if (*(s32 *)((u8 *)D_8620E198 + 0xE8) == 5) {
-        func_87F0A5BC((u8 *)D_8620E198 + 0x73C54);
+        func_87F0A5BC(&FURRET_HOST->panel);
     }
     if (*(s32 *)((u8 *)D_8620E198 + 0x73CBC) & 1) {
-        func_87F07FE8((u8 *)D_8620E198 + 0x73C1C);
+        func_87F07FE8(&FURRET_HOST->instructions);
     }
     if (*(s32 *)((u8 *)D_8620E198 + 0x73CBC) & 2) {
         func_87F022F0();
@@ -1545,13 +1440,12 @@ void func_862048B0(void) {
     func_80008648();
 }
 
-extern s32 func_87F08208(void *);
 extern void func_800225C4(s32);
 extern void Audio_PlayDefaultSound(s32);
 void func_86204A00(void) {
     s32 temp_v0;
     func_8620739C();
-    temp_v0 = func_87F08208((u8 *)D_8620E198 + 0x73C1C);
+    temp_v0 = func_87F08208(&FURRET_HOST->instructions);
     switch (temp_v0) {
     case 1:
         StageContext_SetClearColor(0xFFFF);
@@ -1571,8 +1465,6 @@ void func_86204A00(void) {
 // PORT: D_8620E198 is declared in a header
 extern void func_86201E70(s32);
 extern void func_862070B0(void);
-extern void func_87F0C930(void *);
-extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
 extern void func_80028118(s32);
 extern void Audio_PlayDefaultSound(s32);
 
@@ -1584,7 +1476,7 @@ void func_86204A9C(void) {
     ((unk_func_86204A9C *)D_8620E198)->unk73BB0 = ((unk_func_86204A9C *)D_8620E198)->unk73BB0 + 1;
     if (((unk_func_86204A9C *)D_8620E198)->unk73BB0 >= 11) {
         ((unk_func_86204A9C *)D_8620E198)->unk73BB0 = 0;
-        if (*(s32 *)((u8 *)D_8620E198 + 0x178) < *(s32 *)((u8 *)D_8620E198 + 0x48) &&
+        if (FURRET_HOST->ballPool.used < *(s32 *)((u8 *)D_8620E198 + 0x48) &&
             ((unk_func_86204A9C *)D_8620E198)->unk73BAC > 0) {
             value = *(s32 *)((u8 *)D_8620E198 + 0x48) * (func_8003570C() % 34);
             if (value >= 81) {
@@ -1613,13 +1505,13 @@ void func_86204A9C(void) {
     if (((unk_func_86204A9C *)D_8620E198)->unk73BAC < 0) {
         ((unk_func_86204A9C *)D_8620E198)->unk73BAC = 0;
         if (func_8620392C() != 0) {
-            if (*(u8 *)((u8 *)*(void **)((u8 *)D_8620E198 + 0xF4) + 0x2180) == 4) {
+            if (*(u8 *)((u8 *)FURRET_HOST->session + 0x2180) == 4) {
                 func_87F0C930((u8 *)D_8620E198 + 0x120);
             } else {
                 *(s32 *)((u8 *)D_8620E198 + 0xE8) = 5;
                 ((unk_func_86204A9C *)D_8620E198)->unk73BA8 = 0;
-                Fragment64_StartPlayerPanel((u8 *)D_8620E198 + 0x73C54,
-                                            *(void **)((u8 *)D_8620E198 + 0xF4),
+                Fragment64_StartPlayerPanel(&FURRET_HOST->panel,
+                                            FURRET_HOST->session,
                                             3,
                                             *(s32 *)((u8 *)D_8620E198 + 0x73BBC) & 0x40000000,
                                             *(s32 *)((u8 *)D_8620E198 + 0x73BD4) & 0x40000000,
@@ -1691,12 +1583,9 @@ void func_86204F20(void) {
 }
 
 extern void func_87C037C0(void *, void *);
-extern void func_87F0C3EC(void *);
-extern void func_87F006BC(void);
 extern s32 func_87F02104(void);
-extern s32 func_87F0C6F4(void *);
 void func_86204FEC(void) {
-    func_87C037C0((u8 *)D_8620E198 + 0x73CC4, *(void **)((u8 *)*(void **)((u8 *)D_8620E198 + 0xF0) + 12));
+    func_87C037C0((u8 *)D_8620E198 + 0x73CC4, ((S1_GraphNode *)FURRET_HOST->stageGeo)->unk_0C);
     func_87F0C3EC((u8 *)D_8620E198 + 0x70);
     if (func_87F00930() == 0) {
         func_87F006BC();
@@ -1764,7 +1653,7 @@ void func_86204FEC(void) {
             }
             break;
     }
-    func_87F0D5B8((u8 *)D_8620E198 + 0xF8);
+    func_87F0D5B8(&FURRET_HOST->glow);
     if (func_87F0C6F4((u8 *)D_8620E198 + 0x120) != 0) {
         *(s32 *)((u8 *)D_8620E198 + 0x73CC0) = 3;
         *(s32 *)((u8 *)D_8620E198 + 0xE8) = 8;
@@ -1787,27 +1676,27 @@ extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
 // PORT: D_800CE100 is declared in a header
-s32 func_86205308(s32 arg0, s32 arg1) {
+s32 func_86205308(uintptr_t arg0, uintptr_t arg1) {
     u8 *var_v0;
     u8 *ptr;
     u8 *end;
 
     main_pool_push_state(0x4D59524D); // 'MYRM'
-    D_8620E198 = D_8620E1A0;
-    *(s32 *)((u8 *)D_8620E198 + 0xF4) = arg1;
-    if (*(u8 *)((u8 *)*(s32 *)((u8 *)D_8620E198 + 0xF4) + 0x2180) == 4) {
+    D_8620E198 = &D_8620E1A0;
+    FURRET_HOST->session = (u8 *)arg1;
+    if (*(u8 *)((u8 *)FURRET_HOST->session + 0x2180) == 4) {
         func_80027EE0(4095);
     }
     Gfx_InitDisplayListBuffers(0x20000, 0);
     var_v0 = StageContext_Allocate(0, 0, 2, 1, 2, 1);
     func_8004C09C(295);
-    func_87F09EBC((u8 *)D_8620E198 + 0x73C54, *(s32 *)((u8 *)D_8620E198 + 0xF4));
+    func_87F09EBC(&FURRET_HOST->panel, FURRET_HOST->session);
     func_8004C8C0(307);
     func_8004C8C0(260);
     func_8004C8C0(434);
-    func_87F06EAC(154, (u8 *)D_8620E198 + 0x73C1C, *(s32 *)((u8 *)D_8620E198 + 0xF4));
+    func_87F06EAC(154, &FURRET_HOST->instructions, FURRET_HOST->session);
     func_80047588(*(s32 *)((u8 *)D_8620E198 + 0x73C24) | 0x28, 0);
-    Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
+    Asset_LoadToSegment(1 /* segment of D_1000000 */, D_446E30, D_447D00, 0);
     // FAKE: both assignments must share one source line; split over two lines diff score 30
     ptr = (u8 *)D_800CE060, end = (u8 *)&D_800CE060[4]; // PORT: host ControllerState stride, stop at the array end (D_800CE100 is not adjacent on the host)
     do {
@@ -1824,7 +1713,7 @@ s32 func_86205308(s32 arg0, s32 arg1) {
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4D59524D); // 'MYRM'
-    func_87F0F480(*(s32 *)((u8 *)D_8620E198 + 0xF4));
+    func_87F0F480(FURRET_HOST->session);
     func_80027EE0(4094);
     return *(s32 *)((u8 *)D_8620E198 + 0x73CC0);
 }
