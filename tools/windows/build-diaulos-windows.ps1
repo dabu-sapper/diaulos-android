@@ -22,9 +22,10 @@ $dependencyRoot = "$PWD\vcpkg_installed_llvm"     # not the default vcpkg_instal
 $overlay        = "$PWD\cmake\vcpkg-triplets"     # x64-mingw-static pinned to x86_64-w64-mingw32-clang
 
 # sdl3[vulkan]: vcpkg builds SDL without Vulkan unless asked, and the game then cannot load any Vulkan driver (the
-# launcher shows Vulkan as unavailable). An sdl3 installed earlier without it is rebuilt with it.
+# launcher shows Vulkan as unavailable). --recurse lets vcpkg rebuild an sdl3 installed earlier without it.
 $packages = @("zlib", "bzip2", "sdl3[vulkan]", "glew", "libzip", "nlohmann-json", "tinyxml2", "spdlog", "fmt", "glslang")
 & "$env:VCPKG_ROOT\vcpkg.exe" install @packages `
+    --recurse `
     --triplet x64-mingw-static --host-triplet x64-mingw-static `
     "--overlay-triplets=$overlay" "--x-install-root=$dependencyRoot"
 if ($LASTEXITCODE -ne 0) { throw "vcpkg install failed. Stop here." }
