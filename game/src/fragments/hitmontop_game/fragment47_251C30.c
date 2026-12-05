@@ -190,14 +190,14 @@ void func_8600BA50(void) {
 #include "3280.h"
 extern void *func_8004DFEC(void *, s32, ColorAdjustment);
 extern ColorAdjustment func_87F0AD50(void *, s32, s32);
-void func_8600CD10(void **arg0, s32 arg1) {
+void func_8600CD10(void **arg0, void *arg1) {
     u8 *pool;
     s32 i;
 
     for (i = 0; i < 4; i++) {
         func_8004DDF4(0x73);
         pool = MainPool_AllocState(main_pool_get_available(), 0);
-        arg0[i] = func_8004DFEC((s32)pool, 0x73, func_87F0AD50(arg1, 1, i));
+        arg0[i] = func_8004DFEC(pool, 0x73, func_87F0AD50(arg1, 1, i));
         MainPool_FinalizeAllocation(pool);
     }
 }
