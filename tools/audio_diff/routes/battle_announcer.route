@@ -1,0 +1,28 @@
+# Battle Now! (same random teams as battle_now.route) -> three turns of 1P's first move, for the announcer's
+# commentary (move used, damage, critical hits, super effective / not very effective, HP-low calls).
+@rng 1234
+2050
+50 START
+350
+50 A
+300
+LEFT 60
+A 600
+600
+A 400
+A 400
+A 400
+A 600
+A 600
+A 900
+1800
+B 60 CL 60 CU 400
+A 400
+A 900 shot:battle_start
+1800 shot:command_menu
+A 290 CU sync:move 600 shot:turn1_move
+1500 shot:turn1_end
+sync:cmd 150 A 290 CU sync:move 600 shot:turn2_move
+1500 shot:turn2_end
+sync:cmd 150 A 290 CU sync:move 600 shot:turn3_move
+1500 shot:turn3_end

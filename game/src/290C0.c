@@ -5,6 +5,8 @@
 #include "638E0.h"
 #include "63CF0.h"
 #include "audio_cue_dispatch.h"
+#include "port_endian.h"
+#include <string.h>
 
 
 // Queued event state at 0x800D1AB8, first in this file's .bss. func_8002A25C and
@@ -343,23 +345,29 @@ void Audio_RemoveRecentSoundAt(u16 arg0) {
 
 extern u8 D_800D1B40[];
 
+// PORT: the candidate lists (count, then that many sound ids) are u16 tables inside D_80091B90, which is lifted
+// as bytes and so keeps its big-endian ROM form. Reading them natively on a little-endian host gave count 0, so
+// every announcer comment drawn from a list was dropped (only the lines played by id, such as the battle intro
+// and the "Oh, it's ..." send-out call, were heard).
+#define SOUND_CANDIDATE(list, i) Port_ReadBE16((const u16 *)(list) + (i))
+
 s32 func_80028ADC(const void *arg0) {
  u32 i;
  u32 j;
  u16 count;
  u16 sound;
- count = (u16)(((const u16 *)arg0)[0] & 0xFF);
+ count = (u16)(SOUND_CANDIDATE(arg0, 0) & 0xFF);
  for (i = 0; i < count; i++) {
   D_800D1B40[i] = i + 1;
  }
  for (i = 0; i < count * 3; i++) Audio_SwapSoundCandidates(D_800D1B40, (func_800194A0() % count) + D_800D1B40);
  for (i = 0; i < count; i++) {
-  sound = Audio_FilterRecentSoundId(((const u16 *)arg0)[D_800D1B40[i]]);
+  sound = Audio_FilterRecentSoundId(SOUND_CANDIDATE(arg0, D_800D1B40[i]));
   if (sound != 0) { func_800289B0(sound); return (u16)sound; }
  }
  for (i = 0; i < 24; i++) {
   for (j = 1; j <= count; j++) {
-   sound = ((const u16 *)arg0)[j];
+   sound = SOUND_CANDIDATE(arg0, j);
    if ((u32)sound == D_800D1AD8[i]) {
     Audio_RemoveRecentSoundAt(i); func_800289B0(sound); return sound;
    }
@@ -382,53 +390,52 @@ void func_80028CA8_padding(void) {}
 
 void func_80028CA8_padding2(void) {}
 
+// PORT: the weighted lists func_80028D9C walks (D_80091B90 and the nodes it links, 0x80091B14..0x80091B90) stay
+// in N64 form: a root {u32 calls; N64 pointer first} and nodes {u32 threshold; N64 pointer candidates; N64 pointer
+// next}, all big-endian words. Read them with Port_ReadBE32 and follow the pointers through Lift_Resolve. The call
+// counter in the root is written back big-endian.
+void *Lift_Resolve(u32 addr); // PORT: src/port/data_lift.c
+#define SOUND_NODE_WORD(node, i) Port_ReadBE32((const u32 *)(node) + (i))
+#define SOUND_NODE_PTR(node, i) (SOUND_NODE_WORD(node, i) != 0 ? Lift_Resolve(SOUND_NODE_WORD(node, i)) : NULL)
+
 void *func_80028CE8(void *arg0, s32 arg1) { // PORT: returns the node pointer (was s32)
-    struct Node { u32 a; u32 b; struct Node *next; };
-    struct Root { u32 a; struct Node *next; };
-    struct Node *node = ((struct Root *)arg0)->next;
+    void *node = SOUND_NODE_PTR(arg0, 1);
     s32 i = 0;
     while (i != arg1) {
-        if (node->next == 0) return node;
-        node = node->next;
+        if (SOUND_NODE_WORD(node, 2) == 0) return node;
+        node = SOUND_NODE_PTR(node, 2);
         i++;
     }
     return node;
 }
 
-/* mkdraft:func_80028D9C begin */
-
-
 void func_80028D9C(void *arg0) {
-    struct Node { u32 a; u32 b; struct Node *next; };
-    struct Root { u32 a; struct Node *next; };
-    u32 pad0;                        // FAKE: unused; holds frame word 0x2c above count; diff score 24 without it.
+    void *node;
+    void *found;
     u32 count;
-    u32 pad1[3];                     // FAKE: unused; holds frame words 0x24-0x1c below count; diff score 66 without it.
-    struct Node *found;              // FAKE: second name for the matched node; keeps it in a stack home across the
-                                     // two calls so uopt emits one reload after func_80028CA8; diff score 100 without it.
-    struct Node *node;
+    u32 calls;
 
-    node = ((struct Root *)arg0)->next;
+    node = SOUND_NODE_PTR(arg0, 1);
     count = 1;
-    if (node->a == 0) {
-loop:
-        if (node->next != 0) {
-            node = node->next;
-            count++;
-            if (node->a == 0) {
-                goto loop;
-            }
-        }
+    while (SOUND_NODE_WORD(node, 0) == 0 && SOUND_NODE_WORD(node, 2) != 0) {
+        node = SOUND_NODE_PTR(node, 2);
+        count++;
     }
     found = node;
-    func_80028CA8((const void *)((struct Node *)func_80028CE8(arg0, func_800194A0() % count))->b);
+    func_80028CA8(SOUND_NODE_PTR(func_80028CE8(arg0, func_800194A0() % count), 1));
     node = found;
-    ((struct Root *)arg0)->a++;
-    if (node->next != 0 && ((struct Root *)arg0)->a >= node->a) {
-        ((struct Root *)arg0)->next = node->next;
+    calls = SOUND_NODE_WORD(arg0, 0) + 1;
+    {
+        u8 *root = (u8 *)arg0;
+        root[0] = (u8)(calls >> 24);
+        root[1] = (u8)(calls >> 16);
+        root[2] = (u8)(calls >> 8);
+        root[3] = (u8)calls;
+    }
+    if (SOUND_NODE_WORD(node, 2) != 0 && calls >= SOUND_NODE_WORD(node, 0)) {
+        memcpy((u8 *)arg0 + 4, (const u8 *)node + 8, 4); // root->next = node->next, N64 word copied as is
     }
 }
-/* mkdraft:func_80028D9C end */
 
 s32 func_80028E60(u32 arg0)
 {
