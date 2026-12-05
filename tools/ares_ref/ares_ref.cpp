@@ -489,7 +489,7 @@ bool hook(u32 address) {
                     (u32)cpu.ipu.r[6].u64, (u32)cpu.ipu.r[7].u64);
             for (long long o : pk.offs) {
                 if (o >= kPeekA0) fprintf(gPeekLog, " a%lld=%08x", o - kPeekA0, peekWord(o, sp));
-                else if (o >= 0x80000000LL) fprintf(gPeekLog, " %08llx=%08x", o, rd32((u32)o));
+                else if (o >= 0x80000000LL) fprintf(gPeekLog, " %08llx=%08x", o, peekWord(o, sp));
                 else fprintf(gPeekLog, " %lld=%08x", o, rd32(sp + (s32)o));
             }
             fputc('\n', gPeekLog);
