@@ -258,22 +258,22 @@ void func_81311894(Frag14State *arg0) {
     s16 count;
     s32 spare; // FAKE: unused word at 0x20(sp); keeps the frame at 0x28
     u16 flags;
-    u8 *entry;
+    ControllerState *entry;
     Frag14Record *record;
 
 
     record = (Frag14Record *)*(void **)arg0;
     count = record->entry_count;
     if (arg0->unk_1A >= 0) {
-        entry = ((u8 *)D_800CE060) + arg0->unk_1A * 0x28;
-        flags = *(u16 *)(entry + 0xC);
-        if (*(u16 *)(entry + 0xC) & 0x8000) {
+        entry = &D_800CE060[arg0->unk_1A];
+        flags = entry->buttonsRepeat;
+        if (entry->buttonsRepeat & 0x8000) {
             s16 idx = arg0->index;
             arg0->status = 3;
             if (idx >= 0) {
                 func_800226C0(arg0->owner->entries[idx].sfx);
             }
-        } else if (*(u16 *)(entry + 0xC) & 0x4000) {
+        } else if (entry->buttonsRepeat & 0x4000) {
             func_800226C0(record->cancelSfx);
             arg0->index = -1;
             arg0->status = 3;

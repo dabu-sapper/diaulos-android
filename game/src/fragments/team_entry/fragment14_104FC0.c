@@ -618,7 +618,7 @@ extern void func_800226C0(u32 arg0); // PORT: as defined in src/audio_cue_dispat
 
 void func_8130EC9C(Fragment14Detail *arg0) {
     s32 sp34;
-    void *temp_v1;
+    ControllerState *temp_v1;
     u8 *sp2C;
     s32 sp28;
     u16 sp26;
@@ -631,16 +631,16 @@ void func_8130EC9C(Fragment14Detail *arg0) {
     u8 temp_v0_3;
 
     sp34 = 0;
-    temp_v1 = (arg0->controller * 0x28) + ((u8 *)D_800CE060);
+    temp_v1 = &D_800CE060[arg0->controller];
     sp2C = (u8 *)arg0->data;
     sp28 = -1;
-    sp26 = M2C_FIELD(temp_v1, u16 *, 0xC);
+    sp26 = temp_v1->buttonsRepeat;
     sp30 = temp_v1;
-    sp24 = M2C_FIELD(temp_v1, u16 *, 8);
+    sp24 = temp_v1->buttonsPressed;
     temp_v0 = func_8130CE3C(arg0);
     sp20 = temp_v0;
     if ((s32) arg0->mode < 2) {
-        if (M2C_FIELD(temp_v1, u16 *, 0xC) & 0x8000) {
+        if (temp_v1->buttonsRepeat & 0x8000) {
             temp_v0_2 = arg0->cursor;
             if (temp_v0_2 == 2) {
                 func_81306C18((u8 *)arg0->grid, (s32) arg0->item, &arg0->unk_3C, 0);
@@ -720,25 +720,25 @@ void func_8130EC9C(Fragment14Detail *arg0) {
 // PORT: D_800CE060 is declared in a header
 extern void func_800226C0(u32 arg0); // PORT: as defined in src/audio_cue_dispatch.c
 void func_8130EF88(Fragment14Detail *arg0) {
-    u8 *input = ((u8 *)D_800CE060) + arg0->controller * 40;
+    ControllerState *input = &D_800CE060[arg0->controller];
     u8 *counts = (u8 *)arg0->data;
     s32 dir = -1;
     s32 cur;
 
     arg0->moveProgress = 12.0f;
     cur = arg0->move;
-    if ((counts + cur)[2] == 0 || (*(u16 *)(input + 8) & 0xC000)) {
+    if ((counts + cur)[2] == 0 || (input->buttonsPressed & 0xC000)) {
         func_800226C0(3);
         arg0->state = 7;
         return;
     }
-    if (*(u16 *)(input + 8) & 8) {
+    if (input->buttonsPressed & 8) {
         dir = 0;
-    } else if (*(u16 *)(input + 8) & 1) {
+    } else if (input->buttonsPressed & 1) {
         dir = 1;
-    } else if (*(u16 *)(input + 8) & 4) {
+    } else if (input->buttonsPressed & 4) {
         dir = 2;
-    } else if (*(u16 *)(input + 8) & 2) {
+    } else if (input->buttonsPressed & 2) {
         dir = 3;
     }
     if (dir >= 0) {

@@ -486,13 +486,13 @@ s32 func_8160B6E4(PartyPanel *arg0) { // PORT: typed
     s8 a3;
     s8 v1;
     u16 a2;
-    u8 *entry;
+    ControllerState *entry;
 
     a3 = arg0->previousCursor;
     v1 = arg0->cursor;
     if (v1 == a3) {
-        entry = ((u8 *)D_800CE060) + arg0->controller * 40;
-        a2 = *(u16 *)(entry + 0xC);
+        entry = &D_800CE060[arg0->controller];
+        a2 = entry->buttonsRepeat;
         if ((a2 & 0x800) && (v1 >= 3)) {
             func_800226C0(1);
             a3 = arg0->previousCursor;

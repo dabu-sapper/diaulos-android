@@ -1,6 +1,7 @@
 #include "global.h"
 #include "fragment64_shared.h" // PORT: the twinkle pool types
 #include "fragment53.h"
+#include "controller.h" // PORT: D_800CE060 is the host ControllerState[4] (was a local 0x28-byte record type)
 #include "36300.h"
 #include "3EA20.h"
 #include "3FBE0.h"
@@ -1022,7 +1023,6 @@ void Fragment53_UpdatePrimaryAnimationState(s32 arg0) {
     }
 }
 
-extern struct Fragment53ControllerRecord D_800CE060[];
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
 extern void ModelAnim_SetAnimation(void *, s32);
 // PORT: func_8003F1DC is declared in port_types.h

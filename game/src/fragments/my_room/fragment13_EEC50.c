@@ -1418,12 +1418,9 @@ void func_82406060(void *arg0) {
     result = 0;
     x_step = 0.0f;
     z_step = 0.0f;
-    btns = (u16 *)((u8 *)&D_800CE060 + 6);
+    btns = &D_800CE060[0].buttonsHeld; // PORT: typed (was D_800CE060 + 6)
 
-    // FAKE: the retail load names D_800CE060+0xC; the alias spelling below
-    // (same address as D_800CE050+0x1C) is what stops uopt from merging it
-    // with the D_800CE070+0xC load. One spelling everywhere scores 535.
-    if ((*(u16 *)((u8 *)&D_800CE060 + 0xC)) & 0x4000) {
+    if (D_800CE060[0].buttonsRepeat & 0x4000) { // PORT: typed (was D_800CE060 + 0xC)
         // 0x82404AE8 loads the record through its argument (`move $a1,$a0;
         // lw $t6,0x194($a1)`), so the pointer has to be passed.
         result = Fragment13_HasSelectionChanges(arg0);
@@ -1576,15 +1573,12 @@ void func_82406560(void *arg0)
   s32 current;
   s32 value;
   s32 changed = 0;
-  // Pad entry 0 as a byte pointer; the u16 at +0xC is buttonsRepeat. Reading it
-  // through this local keeps the load base and the value in a3; testing
-  // D_800CE060[0].buttonsRepeat inline instead scores 65.
-  u8 *controller = (u8 *) D_800CE060;
+  ControllerState *controller = &D_800CE060[0]; // PORT: typed (was a byte pointer)
   if ((*((s32 *) (state + 0x1D4))) < 0)
   {
     *((s32 *) (state + 0x1D4)) = *((s16 *) (((u8 (*)[2]) ((u8 *) state))[*((s32 *) (state + 0x1DC))] + 0x154));
   }
-  if ((*(u16 *) (controller + 0xC)) & 0x4000)
+  if (controller->buttonsRepeat & 0x4000)
   {
     *((s32 *) ((state + ((*((s32 *) (state + 0x1DC))) * 4)) + 0x194)) = *((s32 *) (state + 0x1F0));
     *((s32 *) (state + 0x1E4)) = 1;
