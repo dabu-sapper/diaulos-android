@@ -11,8 +11,13 @@ cmake --build build
 ./build/diaulos "<path to Pokemon Stadium 2 (USA).z64>"
 ```
 
-Needs clang and lld, CMake, Ninja, Python 3 and libultraship's dependencies (SDL3, GLEW, libzip, nlohmann-json,
+Needs Clang, CMake, Ninja, Python 3 and libultraship's dependencies (SDL3, GLEW, libzip, nlohmann-json,
 tinyxml2, spdlog, fmt, zlib, bzip2) as development packages from your distro or vcpkg.
+
+Use Clang on every platform (AppleClang on macOS, llvm-mingw on Windows), as Plethron and Stadion do. GCC and the
+MSVC compiler are not supported: Ubuntu's GCC turns on `_FORTIFY_SOURCE` and reads the decomp's scalar-declared
+globals as one-element objects, so a GCC build can abort or crash where the Clang build runs. A plain `cmake` picks
+GCC on most Linux distributions, hence the `-DCMAKE_C_COMPILER=clang` above.
 
 ## Windows (llvm-mingw + vcpkg)
 

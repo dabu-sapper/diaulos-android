@@ -5246,9 +5246,9 @@ LIFT_STORAGE(D_8AF3A438, 64);
 LIFT_STORAGE(D_8AF3A464, 8);
 LIFT_STORAGE(D_8AF3A468, 8);
 LIFT_STORAGE(D_8AF3A46C, 8);
-LIFT_STORAGE(D_8AF3A470, 360);
-extern unsigned char D_8AF3A4E8[];
-extern unsigned char D_8AF3A560[];
+LIFT_STORAGE(D_8AF3A470, 152);
+LIFT_STORAGE(D_8AF3A4E8, 152);
+LIFT_STORAGE(D_8AF3A560, 152);
 LIFT_STORAGE(D_8AF3A5D8, 8);
 LIFT_STORAGE(D_8AF3A5DC, 8);
 LIFT_STORAGE(D_8AF3A5E0, 8);
@@ -6085,7 +6085,6 @@ enum LiftTypeId {
     LT_e201882a70, // r:struct MinigameTwinkle@fragment64_shared.h
     LT_e2764456c9, // p:r:struct S1_GraphNode@geo_camera.h
     LT_e29703554f, // r:struct BattleEffectFade@fragment79.h
-    LT_e2c10b6e6c, // r:struct Panel44@fragment44.h
     LT_e2eb5d1192, // r:SceneScaleStack@geo.h
     LT_e35ddc43ed, // as2u[2]
     LT_e3b47e88b3, // r:Fragment47TrailColorPair@fragment47.h
@@ -6766,8 +6765,7 @@ enum LiftOpStart {
     LO_e201882a70 = LO_e16f505855 + 1,
     LO_e2764456c9 = LO_e201882a70 + 11,
     LO_e29703554f = LO_e2764456c9 + 1,
-    LO_e2c10b6e6c = LO_e29703554f + 2,
-    LO_e2eb5d1192 = LO_e2c10b6e6c + 2,
+    LO_e2eb5d1192 = LO_e29703554f + 2,
     LO_e35ddc43ed = LO_e2eb5d1192 + 2,
     LO_e3b47e88b3 = LO_e35ddc43ed + 1,
     LO_e3fbf36187 = LO_e3b47e88b3 + 2,
@@ -7447,7 +7445,6 @@ const LiftType gLiftTypes[] = {
     [LT_e201882a70] = { 60, 72, LO_e201882a70, 11 },
     [LT_e2764456c9] = { 4, 8, LO_e2764456c9, 1 },
     [LT_e29703554f] = { 8, 16, LO_e29703554f, 2 },
-    [LT_e2c10b6e6c] = { 88, 88, LO_e2c10b6e6c, 2 },
     [LT_e2eb5d1192] = { 388, 388, LO_e2eb5d1192, 2 },
     [LT_e35ddc43ed] = { 4, 4, LO_e35ddc43ed, 1 },
     [LT_e3b47e88b3] = { 8, 8, LO_e3b47e88b3, 2 },
@@ -10937,8 +10934,6 @@ const LiftOp gLiftOps[] = {
     { 1, 0, 0, 4, 1, 4, 8, LT_99c92487f7, 0, 0, 0, 0 }, // LT_e2764456c9
     { 1, 0, 0, 4, 1, 4, 8, LT_1ea86681eb, 0, 0, 0, 0 }, // LT_e29703554f
     { 1, 4, 8, 4, 1, 4, 8, LT_db683e9966, 0, 0, 0, 0 }, // LT_e29703554f
-    { 0, 0, 0, 1, 64, 1, 1, -1, 0, 0, 0, 0 }, // LT_e2c10b6e6c
-    { 0, 64, 64, 4, 6, 4, 4, -1, 0, 0, 0, 0 }, // LT_e2c10b6e6c
     { 4, 0, 0, 0, 32, 12, 12, LT_b0705e1c7d, 0, 0, 0, 0 }, // LT_e2eb5d1192
     { 0, 384, 384, 4, 1, 4, 4, -1, 0, 0, 0, 0 }, // LT_e2eb5d1192
     { 0, 0, 0, 2, 2, 2, 2, -1, 0, 0, 0, 0 }, // LT_e35ddc43ed
@@ -16918,9 +16913,9 @@ const LiftSym gLiftSyms[] = {
     { 0x8AF3A464, 0x4, 1, LT_20dee37778, 41, 1, 0x0, D_8AF3A464 }, // D_8AF3A464
     { 0x8AF3A468, 0x4, 1, LT_20dee37778, 41, 1, 0x0, D_8AF3A468 }, // D_8AF3A468
     { 0x8AF3A46C, 0x4, 1, LT_20dee37778, 41, 1, 0x0, D_8AF3A46C }, // D_8AF3A46C
-    { 0x8AF3A470, 0x58, 1, LT_e2c10b6e6c, 41, 1, 0x0, D_8AF3A470 }, // D_8AF3A470
-    { 0x8AF3A4E8, 0x58, 1, LT_e2c10b6e6c, 41, 1, 0x0, D_8AF3A4E8 }, // D_8AF3A4E8
-    { 0x8AF3A560, 0x58, 1, LT_e2c10b6e6c, 41, 1, 0x0, D_8AF3A560 }, // D_8AF3A560
+    { 0x8AF3A470, 0x78, 1, LT_fd16088f69, 41, 1, 0x0, D_8AF3A470 }, // D_8AF3A470
+    { 0x8AF3A4E8, 0x78, 1, LT_fd16088f69, 41, 1, 0x0, D_8AF3A4E8 }, // D_8AF3A4E8
+    { 0x8AF3A560, 0x78, 1, LT_fd16088f69, 41, 1, 0x0, D_8AF3A560 }, // D_8AF3A560
     { 0x8AF3A5D8, 0x4, 1, LT_34f7ae88f1, 41, 1, 0x0, D_8AF3A5D8 }, // D_8AF3A5D8
     { 0x8AF3A5DC, 0x4, 1, LT_34f7ae88f1, 41, 1, 0x0, D_8AF3A5DC }, // D_8AF3A5DC
     { 0x8AF3A5E0, 0x4, 1, LT_34f7ae88f1, 41, 1, 0x0, D_8AF3A5E0 }, // D_8AF3A5E0
