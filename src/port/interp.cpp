@@ -79,6 +79,7 @@ std::mutex gLock;
 std::shared_ptr<Frame> gBuilding;                 // game thread
 std::deque<std::shared_ptr<Frame>> gFinished;     // waiting for their task
 const void* gNode = nullptr;
+uint64_t gSubject = 0; // Port_InterpSubject
 uint64_t gSerial = 0;
 std::atomic<bool> gRecording{ false };
 std::atomic<uint64_t> gMapGen{ 0 };
@@ -635,17 +636,24 @@ extern "C" void Port_InterpBeginFrame(const void* dlStart) {
         gBuilding->serial = ++gSerial;
     }
     gNode = nullptr;
+    gSubject = 0;
 }
 
 extern "C" void Port_InterpNode(const void* node) {
     gNode = node;
 }
 
+extern "C" void Port_InterpSubject(const void* object, const void* kind, uint32_t id) {
+    gSubject = object == nullptr ? 0 : Mix(Mix(Mix(1, (uint64_t)(uintptr_t)object), (uint64_t)(uintptr_t)kind), id);
+}
+
 extern "C" void Port_InterpTagMtx(const void* mtx, const void* site) {
     if (!gRecording.load(std::memory_order_relaxed) || (uintptr_t)mtx < 0x100000000ull) return;
     std::lock_guard<std::mutex> g(gLock);
     if (!gBuilding) return;
-    gBuilding->tags.push_back({ mtx, Mix(Mix(0, (uint64_t)(uintptr_t)site), (uint64_t)(uintptr_t)gNode) });
+    uint64_t group = Mix(Mix(0, (uint64_t)(uintptr_t)site), (uint64_t)(uintptr_t)gNode);
+    if (gSubject != 0) group = Mix(group, gSubject);
+    gBuilding->tags.push_back({ mtx, group });
 }
 
 extern "C" void Port_InterpMapsChanged(void) {
