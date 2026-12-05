@@ -3209,9 +3209,7 @@ extern s32 D_8670BD74[];
 extern s32 D_8670BD84[];
 extern f32 D_8670BD98;
 extern f32 D_8670BD9C;
-extern s32 D_8670BDB4[];
-extern s32 D_8670BDB8;
-extern s32 D_8670BDBC;
+extern s32 D_8670BDB4[5]; // PORT: course mirror flags, one per course section (func_8670211C); retail D_8670BDB8..D_8670BDC4 are [1]..[4]
 extern f64 D_8670C358;
 extern f64 D_8670C360;
 extern f64 D_8670C368;

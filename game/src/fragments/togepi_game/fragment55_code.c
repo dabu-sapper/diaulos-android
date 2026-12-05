@@ -938,8 +938,15 @@ void func_86702B28(void)
  * unlabelled words between labelled symbols. IDO word-aligns each s16 global, which also
  * covers the zero halfwords after D_8670BE80/84/88.
  */
-s32 D_8670BDC0 = 0;
-s32 D_8670BDC4 = 0;
+// PORT: retail D_8670BDB4..D_8670BDC4 are one array of course mirror flags, one per course section: func_8670211C
+// writes D_8670BDB4[0..4], func_86702E50 reads D_8670BDB4[section]. Lifted, D_8670BDB4 ended at the data blob's end
+// (0x8670BDC0), so flags 3 and 4 were written past it while D_8670BDC0/C4 here stayed 0: sections 3 and 4 were never
+// mirrored on the host.
+s32 D_8670BDB4[5] = { 0 };
+#define D_8670BDB8 (D_8670BDB4[1])
+#define D_8670BDBC (D_8670BDB4[2])
+#define D_8670BDC0 (D_8670BDB4[3])
+#define D_8670BDC4 (D_8670BDB4[4])
 // PORT: one array (retail: 5, 4, 3, 2 contiguous, indexed by character); two host globals aren't adjacent.
 s32 D_8670BDC8[4] = { 5, 4, 3, 2 };
 f32 D_8670BDD8[12][3] = {
@@ -2729,8 +2736,6 @@ extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void func_87F09040(void);
 extern s32 D_8670C098;
-extern s32 D_8670BDC0;
-extern s32 D_8670BDC4;
 
 void func_86707E2C(void) {
     func_87F09040();
