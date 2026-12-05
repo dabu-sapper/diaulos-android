@@ -23,7 +23,7 @@
 //   N64 when a frame ran late; the game scales animations and timers by it (func_80008970). The console also spends
 //   ~40 frames' time loading a mini-game, which the port does not need. Both shift which game frame a press or a
 //   picture lands on, and with it which frame's random numbers an animation event draws. From each mini-game fragment
-//   mapped on, each display frame (func_800017F8) takes as many retraces as ares's same frame did, and ends no sooner
+//   (and the battle engine's, fragment79: ares lags in heavy move animations such as Whirlpool) mapped on, each display frame (func_800017F8) takes as many retraces as ares's same frame did, and ends no sooner
 //   after the mapping (in route frames) than ares's did (Port_ReplayRetraces / Port_ReplayBehind), until the
 //   recording runs out.
 // Sync events (PORT_SYNC, os_devices.cpp): "cmd" when the engine asks for 1P's action (the command menu comes up),
@@ -215,6 +215,10 @@ void Port_XcheckMoveStart(int side1) {
 // different states.
 void Port_XcheckFragmentMapped(unsigned int id) {
     Init();
+    if (id == 0x31) { // the battle engine (fragment79): replay ares's timing in the battle too (move animations)
+        StartRetraces(id);
+        return;
+    }
     if (id < 0x50 || id > 0x5B) return;
     Port_SyncEvent("load"); // sync:load in a route: a mini-game's fragment was mapped (it starts loading)
     StartRetraces(id);
