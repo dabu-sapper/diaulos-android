@@ -250,6 +250,7 @@ namespace xcheck {
 constexpr u32 kFragmentTable = 0x800CC630;   // gFragments[240] {vaddr, size}
 constexpr u32 kBattleId = 0x31, kLinkBase = 0x84100000;
 constexpr u32 kGameConfirm = 0x87E07330;     // func_87E07330 (fragment63, the select screen)
+constexpr u32 kPartyRoll = 0x82600D38;       // RecordSelection_PrepareTwoParties (fragment20): Battle Now!'s random teams
 constexpr u32 kSetFragmentMap = 0x80002470;  // Memmap_SetFragmentMap(id, vaddr, size): main code
 constexpr u32 kOsGetCount = 0x800799C0;      // osGetCount: main code
 constexpr u32 kGuRandomSeed = 0x800A1430;    // guRandom's xseed (lui 0x800A / lw 0x1430 in guRandom)
@@ -451,12 +452,17 @@ bool hook(u32 address) {
         u32 id = cpu.ipu.r[4].u32, vaddr = cpu.ipu.r[5].u32, size = cpu.ipu.r[6].u32;
         if (id == kBattleId) place(vaddr, size);
         else if (gBase && vaddr < gBase + gBaseSize && gBase < vaddr + size) unplace(); // other code over the old place
-        if (gPeekLog && id != kBattleId) { gFragmentMapped = true; } // (hooks re-armed after the map call returns)
+        if ((gPeekLog || gForce) && id != kBattleId) { gFragmentMapped = true; } // (hooks re-armed after the map call returns)
         if (id >= 0x50 && id <= 0x5B) syncEvent("load"); // sync:load: a mini-game's fragment was mapped
         if (gForce && id >= 0x50 && id <= 0x5B) {
             restartEffects();
             if (gOut) fprintf(gOut, "G %u frame=%llu\n", id, (unsigned long long)gFrame), fflush(gOut);
         }
+        return false;
+    }
+    if (gForce && address == peekAddress(kPartyRoll)) { // Battle Now!'s random teams are drawn (as Port_XcheckPartyRoll)
+        restartEffects();
+        if (gOut) fprintf(gOut, "P frame=%llu\n", (unsigned long long)gFrame), fflush(gOut);
         return false;
     }
     if (address == kGameConfirm) { // the Mini-Game Park's select screen confirmed a game (func_87E07330)
@@ -563,6 +569,7 @@ void setHooks() {
         if (gHit) cpu.hostHooks.addresses.push_back(rt(kAccuracyRolled));
     }
     if (gForce) cpu.hostHooks.addresses.push_back(kGameConfirm);
+    if (gForce) cpu.hostHooks.addresses.push_back(peekAddress(kPartyRoll)); // (fragment20 wherever it is mapped)
     if (gForce) cpu.hostHooks.addresses.push_back(kOsGetCount); // main code: also the COM's pre-battle reseeds
     if (gForce) cpu.hostHooks.addresses.push_back(kLcgSeed);    // main code: the mini-games' osGetTime() seeds
     for (auto& pk : gPeeks) if (gBase || !inBattle(pk.link)) cpu.hostHooks.addresses.push_back(peekAddress(pk.link));

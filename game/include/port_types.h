@@ -59,6 +59,7 @@ void Port_XcheckFragmentMapped(unsigned int id);
 void Port_XcheckApplyMoves(u8 *const teams[2]);
 void Port_XcheckMoveStart(int side1);
 void Port_XcheckGameConfirm(void);
+void Port_XcheckPartyRoll(void);
 void Port_XcheckCommandStart(void);
 unsigned int Port_XcheckAccuracyRoll(unsigned int roll);
 
