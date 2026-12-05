@@ -4,6 +4,9 @@
 each move's animation at the same moments on both sides, and ranks the differences. It is meant to be run one Pokémon
 type at a time or in parallel processes, then the worst pictures are looked at by eye.
 
+Current visual-review exceptions, including Sand Attack and Sleep Powder after
+the noise rollback, are recorded in [KNOWN_DIFFERENCES.md](KNOWN_DIFFERENCES.md).
+
 ## Strict move acceptance
 
 The agreed provisional margin is mean RGB difference **<=6/255**, using the

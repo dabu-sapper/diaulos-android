@@ -1,5 +1,10 @@
 # Move comparison parity checkpoint
 
+**Current PR #46 update:** the colour-noise experiment from `7fe03ae1` is rolled
+back to preserve white arena markings. Sand Attack and Sleep Powder remain
+known visual differences; see [KNOWN_DIFFERENCES.md](KNOWN_DIFFERENCES.md).
+The results below describe the historical pinned build, not current PR coverage.
+
 The fresh **251/251-move full sweep passes on one final combined build**.
 All 5,996 in-scope animation checkpoints meet the mean RGB limit <=6/255
 with timing alignment, and every fixture has matching seed, execution and
