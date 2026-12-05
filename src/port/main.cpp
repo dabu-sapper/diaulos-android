@@ -17,6 +17,7 @@
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
+#include <cerrno>
 #include <cstring>
 #include <thread>
 #include <csignal>
@@ -29,12 +30,62 @@
 #include <sys/ucontext.h>
 #include <unistd.h>
 #endif
+#if defined(__APPLE__)
+#include <mach-o/dyld.h>
+#endif
 
 extern "C" void Main(void); // game entry (game/src/main.c): starts libultra and the idle thread
 extern "C" void Port_InputFinish();
 extern "C" void Lift_LoadImage(int image);
 extern "C" void Lift_AuditAll(void);
 extern "C" void Port_ReserveLowAddressSpace(void);
+
+// The launcher's Restart button (a new renderer, which the window only picks when it is created): starts this program
+// again on its launcher and ends this process. The settings are already saved. Returns only when it could not.
+static void RelaunchToLauncher() {
+    fflush(nullptr);
+#if defined(_WIN32)
+    _putenv_s("PORT_SAFE_MODE", ""); // (--safe-mode would select the safe renderer again over the one just chosen)
+    wchar_t exe[32768];
+    const DWORD n = GetModuleFileNameW(nullptr, exe, (DWORD)(sizeof(exe) / sizeof(exe[0])));
+    if (n == 0 || n >= sizeof(exe) / sizeof(exe[0])) {
+        return;
+    }
+    std::wstring commandLine = L"\"" + std::wstring(exe, n) + L"\" --launcher";
+    STARTUPINFOW startup{ sizeof(startup) };
+    PROCESS_INFORMATION process{};
+    if (!CreateProcessW(exe, commandLine.data(), nullptr, nullptr, FALSE, 0, nullptr, nullptr, &startup, &process)) {
+        fprintf(stderr, "[launcher] restart failed (error %lu)\n", GetLastError());
+        return;
+    }
+    CloseHandle(process.hThread);
+    CloseHandle(process.hProcess);
+    _exit(0);
+#elif defined(__ANDROID__)
+    // (an app cannot start itself again: the renderer applies the next time it is opened)
+#else
+    unsetenv("PORT_SAFE_MODE");
+    std::string exe;
+#if defined(__APPLE__)
+    uint32_t size = 0;
+    _NSGetExecutablePath(nullptr, &size);
+    exe.resize(size);
+    if (_NSGetExecutablePath(exe.data(), &size) != 0) {
+        return;
+    }
+    exe.resize(strlen(exe.c_str()));
+#else
+    std::error_code error;
+    exe = std::filesystem::read_symlink("/proc/self/exe", error).string();
+    if (error) {
+        exe = "/proc/self/exe";
+    }
+#endif
+    char* args[] = { exe.data(), const_cast<char*>("--launcher"), nullptr };
+    execv(exe.c_str(), args);
+    fprintf(stderr, "[launcher] restart failed: %s\n", strerror(errno));
+#endif
+}
 
 #if defined(_WIN32)
 // diaulos.exe is a window-only program (no console window of its own); stdout/stderr (logs, crash reports) still
@@ -226,7 +277,10 @@ static int RunGame(int argc, char** argv) {
     if (romPath.empty()) {
         bool restart = false;
         romPath = Port::RunLauncher(Port::GetWindow(), restart);
-        if (romPath.empty()) { // closed, or (Windows) a restart to apply the renderer: the next start uses it
+        if (romPath.empty()) { // closed, or Restart to apply a new renderer (the window only picks one when created)
+            if (restart) {
+                RelaunchToLauncher();
+            }
             fflush(nullptr);
             _exit(0);
         }
