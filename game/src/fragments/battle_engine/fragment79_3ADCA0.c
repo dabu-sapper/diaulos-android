@@ -2422,6 +2422,40 @@ void func_84145B2C(void *arg0) {
     }
 }
 
+// PORT: in a widescreen picture each side's HUD (its name plate, status box, portrait frame, Poké Ball row and command
+// bar: panel kinds 0-8, side in byte 1) sits at its screen edge and slides in from there instead of out of the middle
+// of the picture (gDPPortAnchorLeft/Right in DiaulosPort.h). The message box and the wipes stay where they are. Emits
+// a marker only when the anchor changes; BattleHud_AnchorEnd closes it. Nothing is emitted at 4:3.
+static s32 sHudAnchor = 0;
+
+static void BattleHud_AnchorFor(u8 *panel) {
+    s32 anchor = 0;
+    if (Port_WideMarginN64Exact() <= 0.0f) {
+        return;
+    }
+    if (!(panel[8] & 1) && panel[0] <= 8) {
+        anchor = panel[1] == 0 ? -1 : 1;
+    }
+    if (anchor == sHudAnchor) {
+        return;
+    }
+    if (anchor < 0) {
+        gDPPortAnchorLeft(D_800D0510++);
+    } else if (anchor > 0) {
+        gDPPortAnchorRight(D_800D0510++);
+    } else {
+        gDPPortAnchorEnd(D_800D0510++);
+    }
+    sHudAnchor = anchor;
+}
+
+static void BattleHud_AnchorEnd(void) {
+    if (sHudAnchor != 0) {
+        gDPPortAnchorEnd(D_800D0510++);
+        sHudAnchor = 0;
+    }
+}
+
 /* mkdraft:func_84145BA0 begin */
 
 extern void func_84141F20(u8 *arg0);
@@ -2442,8 +2476,11 @@ void func_84145BA0(u8 arg0) {
         return;
     }
     gSPDisplayList(D_800D0510++, D_841869A8);
+    BattleHud_AnchorFor(D_841861D8); // PORT: the portraits sit with their side's HUD (BattleHud_AnchorFor)
     func_84140CFC(D_841861D8);
+    BattleHud_AnchorFor(D_84186200);
     func_84140CFC(D_84186200);
+    BattleHud_AnchorEnd();
     gSPDisplayList(D_800D0510++, D_84186A20);
     // Each loop below walks the same 52 entries: the 0x28-byte records from
     // D_84186188 up to D_841869A8 (0x820 bytes), passing one record at a time to
@@ -2458,104 +2495,139 @@ void func_84145BA0(u8 arg0) {
     // same word. Diff score 136 without these spellings.
     p = (u8 *)D_84186188;
     do {
+        BattleHud_AnchorFor(p); // PORT: widescreen edge anchor
         func_84140F1C(p);
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
+    BattleHud_AnchorEnd();
     gSPDisplayList(D_800D0510++, D_841869E0);
     func_8413F034();
     p = (u8 *)D_84186188;
     do {
+        BattleHud_AnchorFor(p); // PORT: widescreen edge anchor
         func_84140F98(p);
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
+    BattleHud_AnchorEnd();
     func_8413EDCC();
     p = (u8 *)D_84186188;
     do {
+        BattleHud_AnchorFor(p); // PORT: widescreen edge anchor
         func_84141020(p);
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
+    BattleHud_AnchorEnd();
     func_8413F1F8();
     p = (u8 *)D_84186188;
     do {
+        BattleHud_AnchorFor(p); // PORT: widescreen edge anchor
         func_841410A0(p);
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
+    BattleHud_AnchorEnd();
     func_8413F27C();
     p = (u8 *)D_84186188;
     do {
+        BattleHud_AnchorFor(p); // PORT: widescreen edge anchor
         func_84141BE0(p);
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
+    BattleHud_AnchorEnd();
     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
     p = (u8 *)D_84186188;
     do {
+        BattleHud_AnchorFor(p); // PORT: widescreen edge anchor
         func_84141F20(p);
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
+    BattleHud_AnchorEnd();
     p = (u8 *)D_84186188;
     do {
+        BattleHud_AnchorFor(p); // PORT: widescreen edge anchor
         func_84141768(p);
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
+    BattleHud_AnchorEnd();
     func_8413F82C();
     p = (u8 *)D_84186188;
     do {
+        BattleHud_AnchorFor(p); // PORT: widescreen edge anchor
         func_8414216C(p);
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
+    BattleHud_AnchorEnd();
     func_8413FA34();
     p = (u8 *)D_84186188;
     do {
+        BattleHud_AnchorFor(p); // PORT: widescreen edge anchor
         func_841420A4(p);
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
+    BattleHud_AnchorEnd();
     p = (u8 *)D_84186188;
     do {
+        BattleHud_AnchorFor(p); // PORT: widescreen edge anchor
         func_841427DC(p);
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
+    BattleHud_AnchorEnd();
     p = (u8 *)D_84186188;
     do {
+        BattleHud_AnchorFor(p); // PORT: widescreen edge anchor
         func_84142B78(p);
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
+    BattleHud_AnchorEnd();
     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
     func_8413FAB8();
     p = (u8 *)D_84186188;
     do {
+        BattleHud_AnchorFor(p); // PORT: widescreen edge anchor
         func_84142DCC(p);
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
+    BattleHud_AnchorEnd();
     func_84142E44(D_841868B8);
     func_8413F300();
     p = (u8 *)D_84186188;
     do {
+        BattleHud_AnchorFor(p); // PORT: widescreen edge anchor
         func_84143D8C(p);
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
+    BattleHud_AnchorEnd();
     func_8413E63C(0, 0, 0, 0);
     p = (u8 *)D_84186188;
     do {
+        BattleHud_AnchorFor(p); // PORT: widescreen edge anchor
         func_84145B2C(p);
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
+    BattleHud_AnchorEnd();
     gSPDisplayList(D_800D0510++, D_80094DE0);
     p = (u8 *)D_84186188;
     do {
+        BattleHud_AnchorFor(p); // PORT: widescreen edge anchor
         func_84145744(p);
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
+    BattleHud_AnchorEnd();
     gSPDisplayList(D_800D0510++, D_84186A60);
+    BattleHud_AnchorFor(D_84186278); // PORT: the Poke Ball rows sit with their side's HUD (BattleHud_AnchorFor)
     func_84140D68(D_84186278);
+    BattleHud_AnchorFor(D_841862A0);
     func_84140D68(D_841862A0);
+    BattleHud_AnchorEnd();
     func_841457C4(D_84186728);
     func_800498C4();
     func_800496A4(2, -1);
     p = (u8 *)D_84186188;
     do {
+        BattleHud_AnchorFor(p); // PORT: widescreen edge anchor
         func_84144C88(p);
         p += 0x28;
     } while (p != D_841869A8);
+    BattleHud_AnchorEnd();
     func_800499EC();
 }
 /* mkdraft:func_84145BA0 end */
