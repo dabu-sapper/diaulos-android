@@ -39,4 +39,5 @@ void func_8F70058C(u8 arg0);
 void func_8F7007B8(u8 arg0);
 void func_8F70107C(void);
 
+
 #endif // _FRAGMENT76_H_

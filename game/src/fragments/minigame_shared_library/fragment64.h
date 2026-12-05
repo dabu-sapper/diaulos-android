@@ -483,4 +483,5 @@ extern u8 D_87F113D0[18];
 
 extern PakSaveHandshake D_87F15BB0; // PORT: typed (was a u32; fragment3_main fills 0x1C bytes of it, and D_87F15BB8 is its result)
 
+
 #endif // _FRAGMENT64_H_

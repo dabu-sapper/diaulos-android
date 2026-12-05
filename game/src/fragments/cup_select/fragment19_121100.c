@@ -857,7 +857,7 @@ s32 func_823019F4(s32 arg0, u8 *arg1) {
             }
             // FAKE: D_82305B9C re-read through its record table, so IDO does not reuse the
             // address it already formed for the read above.
-            arg0 = *(s16 *)(D_82305A78 + 0x124);
+            arg0 = *(s16 *)((u8 *)D_82305A74 + 4 + 0x124);
             if (!(D_82305E72 & 4) && index == 0) {
                 arg0 = (s16)((arg0 + 1) % 12);
                 D_82305B9C = arg0;
@@ -1386,7 +1386,7 @@ s32 func_823030C4(void) {
     }
     buttons = *(u16 *)((u8 *)(*pool_ptr) + 8);
     if (buttons & 0x800) {
-        entry = &D_82305A74[(*index_ptr) * 36];
+        entry = (u8 *)&D_82305A74[*index_ptr];
         next_a = *(s16 *)(entry + 0x10);
         if (next_a >= 0) {
             (*index_ptr) = next_a;
@@ -1394,7 +1394,7 @@ s32 func_823030C4(void) {
         }
     }
     if (buttons & 0x400) {
-        entry = &D_82305A74[(*index_ptr) * 36];
+        entry = (u8 *)&D_82305A74[*index_ptr];
         next_b = *(s16 *)(entry + 0x12);
         if (next_b >= 0) {
             (*index_ptr) = next_b;
@@ -1402,7 +1402,7 @@ s32 func_823030C4(void) {
         }
     }
     if (buttons & 0x200) {
-        entry = &D_82305A74[(*index_ptr) * 36];
+        entry = (u8 *)&D_82305A74[*index_ptr];
         next_c = *(s16 *)(entry + 0x14);
         if (next_c >= 0) {
             (*index_ptr) = next_c;
@@ -1410,7 +1410,7 @@ s32 func_823030C4(void) {
         }
     }
     if (buttons & 0x100) {
-        entry = &D_82305A74[(*index_ptr) * 36];
+        entry = (u8 *)&D_82305A74[*index_ptr];
         next_d = *(s16 *)(entry + 0x16);
         if (next_d >= 0) {
             (*index_ptr) = next_d;
@@ -1420,7 +1420,7 @@ s32 func_823030C4(void) {
         func_800226C0(1);
     }
     {
-        entry = &D_82305A74[(*index_ptr) * 36];
+        entry = (u8 *)&D_82305A74[*index_ptr];
         buttons_final = *(u16 *)((u8 *)(*pool_ptr) + 8);
         if (buttons_final & 0x8000) {
             result = 1;
@@ -1545,7 +1545,7 @@ s32 func_82303508(void) {
     s16 *counter;
 
     result = 0;
-    entry = &D_82305A74[D_82305E6C * 36];
+    entry = (u8 *)&D_82305A74[D_82305E6C];
     counter = D_82305E68;
     ready = func_82305A4C();
     if (ready == 0) {
@@ -1702,7 +1702,7 @@ s32 func_82303A04(s32 arg0, s32 arg1) {
     D_82305E94 = func_8004D690(12);
     func_82302320(arg0, arg1);
     main_pool_push_state(0x63776C70);
-    entry = &D_82305A74[D_82305E6A * 36];
+    entry = (u8 *)&D_82305A74[D_82305E6A];
     D_82305E98 = func_8004D690(*(s16 *)(entry + 8));
     func_80008624();
     if (StageContext_GetFadeMode() != 0) {

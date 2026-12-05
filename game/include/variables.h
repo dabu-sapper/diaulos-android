@@ -2584,7 +2584,6 @@ extern u8 D_8419A0A2;
 extern u8 D_8419A0A3;
 extern void* D_8419A0B0;
 extern u8 D_8419A0B8[];
-extern u8 D_8419C0C0;
 extern u16 D_8419D7A0;
 extern s16 D_8419D7A4[];
 extern s16 D_8419D7A6;
@@ -2799,7 +2798,7 @@ extern u8 D_8600E0E8[];
 extern u8 D_8600E0F0[];
 extern u8 D_8600E0F8[];
 extern u8 D_8600E108[];
-extern u8 D_8600E110[];
+extern u8 D_8600E110[0xAF60]; // PORT: sized: the Topsy-Turvy state blob (players 0x1998 apart, fields up to +0xAF5C), which runs past the fragment image on the N64; as an alias at D_8600DE30 + 0x2E0 its writes ran over the host storage that followed
 extern s32 D_8601569C;
 extern u8 D_86019060[];
 extern u8 D_86100000[];
@@ -2851,7 +2850,7 @@ extern s32 D_86306FB8[][2];
 extern Gfx D_86307020[];
 extern u8 D_863070F0[];
 extern f32 D_86307190[][2];
-extern u8 D_863071F0[];
+extern f32 D_863071F0[][2]; // PORT: Barrier Ball wall corner points (x, y); f32 so they lift as host-order words
 extern s32 D_863072B4;
 extern s32 D_863072E8;
 extern u8 D_863072EC[4][3];
@@ -3275,7 +3274,7 @@ extern void *D_8670FF4C; // PORT: a pointer (was s32)
 extern void *D_8670FF50; // PORT: a pointer (was s32)
 extern void* D_8670FF54;
 extern void *D_8670FF58; // PORT: a pointer (was s32)
-extern f32 D_86710C08[];
+extern f32 D_86710C08[5]; // PORT: lane edges; player i steers between [i] and [i + 1] (func_86701C6C), func_86706E34 writes n + 1 = 5
 extern s16 D_86710C40[][0xB4];
 extern f32 D_86710C4C;
 extern f32 D_86710C50;

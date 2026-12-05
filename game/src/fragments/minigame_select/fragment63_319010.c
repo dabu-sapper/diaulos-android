@@ -117,16 +117,16 @@ void func_87E15AD0(f32 *arg0) {
     a = func_8003570C();
     b = func_8003570C();
     c = func_8003570C();
-    Vec3f_SetComponentsDuplicate(v80, (f32)a / 4294967296.0f * 2.0f - 1.0f, (f32)b / 4294967296.0f * 2.0f - 1.0f,
-                                 (f32)c / 4294967296.0f * 2.0f - 1.0f);
+    Vec3f_SetComponentsDuplicate(v80, Port_IdoU32ToF32(a) / 4294967296.0f * 2.0f - 1.0f, Port_IdoU32ToF32(b) / 4294967296.0f * 2.0f - 1.0f,
+                                 Port_IdoU32ToF32(c) / 4294967296.0f * 2.0f - 1.0f);
     func_87E15A78(v80);
     func_80035A10(v80);
     a = func_8003570C();
     b = func_8003570C();
     c = func_8003570C();
     // FAKE: the 1.00f spelling stops IDO from sharing the 1.0f register with the first vector
-    Vec3f_SetComponentsDuplicate(v68, (f32)a / 4294967296.0f * 2.0f - 1.00f, (f32)b / 4294967296.0f * 2.0f - 1.00f,
-                                 (f32)c / 4294967296.0f * 2.0f - 1.00f);
+    Vec3f_SetComponentsDuplicate(v68, Port_IdoU32ToF32(a) / 4294967296.0f * 2.0f - 1.00f, Port_IdoU32ToF32(b) / 4294967296.0f * 2.0f - 1.00f,
+                                 Port_IdoU32ToF32(c) / 4294967296.0f * 2.0f - 1.00f);
     func_87E15A78(v68);
     func_80035A10(v68);
     Vec3f_CrossProduct(v74, v68, v80);

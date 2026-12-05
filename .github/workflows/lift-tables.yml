@@ -1,0 +1,136 @@
+# Keeps the generated tables in src/port/generated/ (lift_data.c, lift_aliases.ld, abs_syms.S, port_func_table.c) in
+# step with the code, so nobody has to resolve conflicts in them by hand:
+# - after every push to main, regenerates them on main and commits the result if it differs;
+# - then, for every open pull request from this repository that no longer merges with main only because of those
+#   files, merges main into its branch, regenerates them and pushes the merge.
+# Run it by hand (Actions > Lift tables > Run workflow) to regenerate one branch.
+# The tables come from the decomp's link map committed in tools/lift/decomp_map/ (names and addresses only) and from
+# this repository's own build: no ROM, no decomp build (tools/lift/regen_all.sh).
+name: Lift tables
+
+on:
+  push:
+    branches: [main]
+    paths: ['game/**', 'src/**', 'tools/**', 'CMakeLists.txt', '.github/workflows/lift-tables.yml']
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch to regenerate the tables on
+        required: true
+        default: main
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: lift-tables-${{ inputs.branch || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  SDL3_PREFIX: ${{ github.workspace }}/../sdl3-prefix
+  CCACHE_DIR: ${{ github.workspace }}/../ccache
+  CCACHE_MAXSIZE: 2G
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-24.04
+    outputs:
+      prs: ${{ steps.prs.outputs.prs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch || github.ref_name }}
+          submodules: recursive
+      - uses: actions/cache@v4
+        with:
+          path: ${{ env.SDL3_PREFIX }}
+          key: sdl3-release-3.2.x-ubuntu-24.04
+      - uses: actions/cache@v4
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ccache-${{ github.run_id }}-main
+          restore-keys: ccache-
+      - name: Build the libraries
+        run: sh tools/lift/ci_build.sh
+      - name: Regenerate
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install -q libclang==18.1.1
+          PATH="$RUNNER_TEMP/venv/bin:$PATH" sh tools/lift/regen_all.sh
+      - name: Commit
+        run: |
+          if git diff --quiet -- src/port/generated; then echo "tables up to date"; exit 0; fi
+          git diff --stat -- src/port/generated
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/port/generated
+          git commit -q -m "Regenerate lift tables" -m "By the Lift tables workflow (tools/lift/regen_all.sh) after ${GITHUB_SHA::8}."
+          git push origin HEAD:${{ inputs.branch || github.ref_name }}
+      - name: Open pull requests to refresh
+        id: prs
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prs=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" \
+            --jq "[.[] | select(.head.repo.full_name == \"$GITHUB_REPOSITORY\") | .head.ref]")
+          echo "prs=$prs" >> "$GITHUB_OUTPUT"; echo "$prs"
+
+  refresh-pr:
+    needs: regenerate
+    if: needs.regenerate.outputs.prs != '' && needs.regenerate.outputs.prs != '[]'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        branch: ${{ fromJSON(needs.regenerate.outputs.prs) }}
+    concurrency:
+      group: lift-tables-${{ matrix.branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.branch }}
+          fetch-depth: 0
+          submodules: recursive
+      - name: Merge main
+        id: merge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin main
+          if git merge --no-edit -q origin/main >/dev/null 2>&1; then
+            # merges cleanly: leave the branch alone (GitHub merges it as it is)
+            git merge --abort 2>/dev/null || git reset -q --hard "origin/${{ matrix.branch }}"
+            echo "merges cleanly with main"; echo "act=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          others=$(git diff --name-only --diff-filter=U | grep -v '^src/port/generated/' || true)
+          if [ -n "$others" ]; then
+            echo "::notice::${{ matrix.branch }} also conflicts outside the generated tables, left for a person:"; echo "$others"
+            git merge --abort; echo "act=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          # only the generated tables conflict: take main's for now, regenerated below
+          git checkout --theirs -- src/port/generated && git add src/port/generated
+          git submodule update --init --recursive
+          echo "act=yes" >> "$GITHUB_OUTPUT"
+      - if: steps.merge.outputs.act == 'yes'
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.SDL3_PREFIX }}
+          key: sdl3-release-3.2.x-ubuntu-24.04
+      - if: steps.merge.outputs.act == 'yes'
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ccache-${{ github.run_id }}-main
+          restore-keys: ccache-
+      - if: steps.merge.outputs.act == 'yes'
+        name: Build, regenerate and push the merge
+        run: |
+          sh tools/lift/ci_build.sh
+          python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install -q libclang==18.1.1
+          PATH="$RUNNER_TEMP/venv/bin:$PATH" sh tools/lift/regen_all.sh
+          git add src/port/generated
+          git commit -q --no-edit -m "Merge main into ${{ matrix.branch }}; regenerate lift tables" \
+            -m "By the Lift tables workflow: only src/port/generated/ conflicted (tools/lift/regen_all.sh)."
+          git push origin HEAD:${{ matrix.branch }}

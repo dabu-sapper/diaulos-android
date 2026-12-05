@@ -134,7 +134,7 @@ void SceneMotion_CreateThreeModels(void) {
     for (i = 0; i < 3; i++) {
         result = func_87F025B8(&FURRET_HOST->pool2, 0);
         if (result != 0) {
-            model = (u8 *)result + 36;
+            model = (u8 *)&((MinigameModelSlot *)result)->model; // PORT: the slot's model (was N64 offset 0x24)
             func_8003F1DC(model);
             func_8003F114(model, 0, -1, FURRET_HOST->models155[i]);
         }
@@ -189,8 +189,8 @@ s32 func_86200794(s32 a, SceneDirectionalLight *p) {
             &y,
             &z
         );
-        p->pitch = y + 0x2000;
-        p->yaw = z - 0x2000;
+        p->pitch = y + DEG_TO_BINANG(45);
+        p->yaw = z - DEG_TO_BINANG(45);
     }
     return 0;
 }
@@ -203,8 +203,8 @@ s32 func_862007FC(s32 arg0, SceneDirectionalLight *arg1) {
     s16 sp24;
     if (arg0 == 2) {
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
-        arg1->pitch = (s16)(-0x2000 - sp26);
-        arg1->yaw = (s16)(sp24 + 0x6000);
+        arg1->pitch = (s16)(-DEG_TO_BINANG(45) - sp26);
+        arg1->yaw = (s16)(sp24 + DEG_TO_BINANG(135));
     }
     return 0;
 }
@@ -604,7 +604,6 @@ void func_86201A58(void) {
     if (slot->unk_10.y) {} if (slot->unk_10.z) {} // FAKE
     if (*(f32 *)(G + 0x24) < len) {
         scale = *(f32 *)(G + 0x24) / len * f;
-    if (f) {} // FAKE
         slot->unk_10.x *= scale;
         slot->unk_10.y *= scale;
         slot->unk_10.z *= scale;
@@ -770,9 +769,9 @@ void func_8620218C(MinigameModelSlot *arg0, MinigameModelSlot *arg1) {
                     p.y = arg1->unk_10.y - arg0->unk_10.y;
                     p.z = arg1->unk_10.z - arg0->unk_10.z;
                     if (dist == 0.0f) {
-                        n.x = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
-                        n.y = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
-                        n.z = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
+                        n.x = 2.0f * (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f) - 1.0f;
+                        n.y = 2.0f * (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f) - 1.0f;
+                        n.z = 2.0f * (Port_IdoU32ToF32(func_8003570C()) / 4294967296.0f) - 1.0f;
                         if (n.x == 0.0f && n.y == 0.0f && n.z == 0.0f) {
                             n.x = 1.0f;
                         }

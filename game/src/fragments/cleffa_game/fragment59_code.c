@@ -129,8 +129,8 @@ s32 func_869000D0(s32 arg0, SceneDirectionalLight *arg1) {
     s16 z;
     if (arg0 == 2) {
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
-        arg1->pitch = (s16)(y + 0x2000);
-        arg1->yaw = (s16)(z - 0x2000);
+        arg1->pitch = (s16)(y + DEG_TO_BINANG(45));
+        arg1->yaw = (s16)(z - DEG_TO_BINANG(45));
     }
     return 0;
 }
@@ -143,8 +143,8 @@ s32 func_86900138(s32 arg0, SceneDirectionalLight *arg1) {
     s16 z;
     if (arg0 == 2) {
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
-        arg1->pitch = (s16)(-0x2000 - y);
-        arg1->yaw = (s16)(z + 0x6000);
+        arg1->pitch = (s16)(-DEG_TO_BINANG(45) - y);
+        arg1->yaw = (s16)(z + DEG_TO_BINANG(135));
     }
     return 0;
 }
@@ -4718,15 +4718,15 @@ void func_8690CF8C(s32 arg0) {
 
 void func_8690D000(s32 arg0, s32 arg1) {
     void *tex;
-    u8 *base;
     s32 value;
     s32 index;
 
     if (arg0 != 5) {
         return;
     }
-    base = D_8009491C;
-    index = *(s32 *)(base + 0x14);
+    // PORT: the digit slot func_8690CF8C stored in the model (unk_000.unk_14; was a raw N64 offset `base + 0x14`,
+    // which on the host read inside another field, so no case matched and the counters drew a stale texture)
+    index = (s32)D_8009491C->unk_000.unk_14;
     switch (*(s32 *)(D_8691A2A0 + 0x70)) {
         case 0:
             switch (index) {

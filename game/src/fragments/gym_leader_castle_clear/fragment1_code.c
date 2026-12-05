@@ -59,8 +59,8 @@ s32 func_83500198(s32 arg0, SceneDirectionalLight *arg1) {
     s16 v24;
     if (arg0 == 2) {
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &v28, &v26, &v24);
-        arg1->pitch = (s16)(v26 + 0x2000);
-        arg1->yaw = (s16)(v24 - 0x2000);
+        arg1->pitch = (s16)(v26 + DEG_TO_BINANG(45));
+        arg1->yaw = (s16)(v24 - DEG_TO_BINANG(45));
     }
     return 0;
 }
@@ -73,8 +73,8 @@ s32 func_83500200(s32 arg0, SceneDirectionalLight *arg1) {
     s16 v24;
     if (arg0 == 2) {
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &v28, &v26, &v24);
-        arg1->pitch = (s16)(-0x2000 - v26);
-        arg1->yaw = (s16)(v24 + 0x6000);
+        arg1->pitch = (s16)(-DEG_TO_BINANG(45) - v26);
+        arg1->yaw = (s16)(v24 + DEG_TO_BINANG(135));
     }
     return 0;
 }
@@ -474,7 +474,6 @@ void func_83501DC0(void) {
             {
                 done = 0;
                 if (BA8(0x18, s32) < D_83503E88.unk_00[30 + idx]) {
-                    if (idx == 0) {} // FAKE
                     continue;
                 }
                 D_83503E88.unk_00[36 + idx]++;
@@ -900,10 +899,10 @@ void func_83503324(void) {
     // Arena timer read: D_83503AD4+0x14 holds the countdown (580 = 10 s of frames).
     temp_fa0 = ((f32) (*((s32 *) (((u8 *) (&D_83503AD4)) + 0x14)))) - ((*D_83503DA8_ptr) * (*D_83503DA8_ptr));
     if (temp_fa0 <= ((f32) ((s32) (var_fv1 + var_fa0)))) {
-        if (D_83503AC8 == 0) {
+        if (D_83503AC0[2] == 0) {
             func_800226C0(0x66);
             var_fa1 = D_83503E44;
-            D_83503AC8 = 1;
+            D_83503AC0[2] = 1;
             var_fv0 = 32.0f * D_83503BE8;
             var_fa0 = var_fa1 - var_fv0;
         }

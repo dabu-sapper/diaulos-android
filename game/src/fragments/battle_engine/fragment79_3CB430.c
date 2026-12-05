@@ -281,10 +281,8 @@ void Radial20_StartStraight(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s16 typ
     }
 }
 
-void Radial20_StartYVelocityWave(
-    f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz,
-    s16 type, u8 r, u8 g, u8 b, u8 alpha, u8 er,
-    u8 eg, u8 eb, f32 field_18, f32 scale, f32 field_14, s16 duration) {
+void Radial20_StartYVelocityWave(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s16 type, u8 r, u8 g, u8 b, u8 alpha,
+                                 u8 er, u8 eg, u8 eb, f32 field_18, f32 scale, f32 field_14, s16 duration) {
     Fragment79RadialState *state;
     Fragment79RadialNode *node;
     s32 i;
@@ -334,9 +332,9 @@ void Radial20_StartYVelocityWave(
                 node->angle = 0.0f;
                 node->position = position;
                 node->velocity = velocity;
-                sine = __sinf(((phase2 % (period2 + 20)) * 6.2831854820251465) / (period2 + 20));
-                node->velocity.y += 2.0 * __sinf(((phase1 % period1) * 6.2831854820251465) / period1) * sine;
-                node->velocity.z += 0.5 * __sinf(((phase2 % period2) * 6.2831854820251465) / period2);
+                sine = __sinf(((phase2 % (period2 + 20)) * (f64)TWO_PI_F) / (period2 + 20));
+                node->velocity.y += 2.0 * __sinf(((phase1 % period1) * (f64)TWO_PI_F) / period1) * sine;
+                node->velocity.z += 0.5 * __sinf(((phase2 % period2) * (f64)TWO_PI_F) / period2);
                 node->position.x += node->velocity.x * ((j * 0.5) - (s32)(j * 0.5));
             }
             break;
@@ -344,10 +342,8 @@ void Radial20_StartYVelocityWave(
     }
 }
 
-void Radial20_StartZVelocityWave(
-    f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz,
-    s16 type, u8 r, u8 g, u8 b, u8 alpha, u8 er,
-    u8 eg, u8 eb, f32 field_18, f32 scale, f32 field_14, s16 duration) {
+void Radial20_StartZVelocityWave(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s16 type, u8 r, u8 g, u8 b, u8 alpha,
+                                 u8 er, u8 eg, u8 eb, f32 field_18, f32 scale, f32 field_14, s16 duration) {
     Fragment79RadialState *state;
     Fragment79RadialNode *node;
     s32 i;
@@ -397,9 +393,9 @@ void Radial20_StartZVelocityWave(
                 node->angle = 0.0f;
                 node->position = position;
                 node->velocity = velocity;
-                sine = __sinf(((phase2 % (period2 + 20)) * 6.2831854820251465) / (period2 + 20));
-                node->velocity.z += 2.5 * __sinf(((phase1 % period1) * 6.2831854820251465) / period1) * sine;
-                node->velocity.y += 0.5 * __sinf(((phase2 % period2) * 6.2831854820251465) / period2);
+                sine = __sinf(((phase2 % (period2 + 20)) * (f64)TWO_PI_F) / (period2 + 20));
+                node->velocity.z += 2.5 * __sinf(((phase1 % period1) * (f64)TWO_PI_F) / period1) * sine;
+                node->velocity.y += 0.5 * __sinf(((phase2 % period2) * (f64)TWO_PI_F) / period2);
                 node->position.x += node->velocity.x * ((j * 0.5) - (s32)(j * 0.5));
             }
             break;
@@ -407,10 +403,8 @@ void Radial20_StartZVelocityWave(
     }
 }
 
-void Radial20_StartPositionWaves(
-    f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz,
-    s16 type, u8 r, u8 g, u8 b, u8 alpha, f32 field_18,
-    f32 scale, f32 field_14, s16 duration) {
+void Radial20_StartPositionWaves(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s16 type, u8 r, u8 g, u8 b, u8 alpha,
+                                 f32 field_18, f32 scale, f32 field_14, s16 duration) {
     Fragment79RadialState *state;
     Fragment79RadialNode *node;
     s32 i;
@@ -451,8 +445,10 @@ void Radial20_StartPositionWaves(
                 node->scale = scale;
                 node->angle = 0.0f;
                 node->position = position;
-                node->position.y += 5.0 * __sinf((((seed1 + j) % period1) * 6.2831854820251465) / period1) * __sinf((((seed2 + j) % (period2 + 20)) * 6.2831854820251465) / (period2 + 20));
-                node->position.z += 5.0 * __cosf((((seed1 + j) % period1) * 6.2831854820251465) / period1) * __cosf((((seed2 + j) % (period2 + 20)) * 6.2831854820251465) / (period2 + 20));
+                node->position.y += 5.0 * __sinf((((seed1 + j) % period1) * (f64)TWO_PI_F) / period1) *
+                                    __sinf((((seed2 + j) % (period2 + 20)) * (f64)TWO_PI_F) / (period2 + 20));
+                node->position.z += 5.0 * __cosf((((seed1 + j) % period1) * (f64)TWO_PI_F) / period1) *
+                                    __cosf((((seed2 + j) % (period2 + 20)) * (f64)TWO_PI_F) / (period2 + 20));
                 node->velocity = velocity;
                 node->position.x += node->velocity.x * ((j * 0.5) - (s32)(j * 0.5));
                 node++;
@@ -466,7 +462,7 @@ void Radial20_RotateVertexOffset(f32 arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 a
     UNUSED f32 pad[16];
     f32 sp30[4][4];
     UNUSED s32 pad2[2];
-    guRotateF(sp30, (arg0 * 360.0) / 6.2831854820251465, 1.0f, 0.0f, 0.0f);
+    guRotateF(sp30, (arg0 * 360.0) / (f64)TWO_PI_F, 1.0f, 0.0f, 0.0f);
     guMtxXFMF(sp30, 0.0f, 0.0f, arg3, &arg2[0], &arg2[1], &arg2[2]);
 }
 

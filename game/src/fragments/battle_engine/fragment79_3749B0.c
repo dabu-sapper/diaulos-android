@@ -19,15 +19,15 @@ extern s32 D_841901A8;
 #line 21
 
 void func_84105120(void) {
-    u8 *c = (u8 *) (&D_84190218);
+    u8 *c = (u8 *)(&D_84190218);
 
     D_84190180 = 0;
     D_84190184 = 0;
     D_84190190 = 0;
     D_84190188 = 0;
-    *((f32 *) (((u8 *) (&D_84190078)) + 0x0)) = 1.0f;
-    *((f32 *) (((u8 *) (&D_84190078)) + 0x4)) = 1.0f;
-    *((f32 *) (((u8 *) (&D_84190078)) + 0x8)) = 1.0f;
+    *(f32 *)((u8 *)(&D_84190078) + 0x0) = 1.0f;
+    *(f32 *)((u8 *)(&D_84190078) + 0x4) = 1.0f;
+    *(f32 *)((u8 *)(&D_84190078) + 0x8) = 1.0f;
     D_841901A8 = 0;
 #line 26
     c[0] = 0xFF;
@@ -37,7 +37,7 @@ void func_84105120(void) {
     c[5] = c[4];
     c[6] = c[5];
     c[8] = c[6];
-    c[9] = c[8] & 0xFFFF; // FAKE: diff 50 without the truncation
+    c[9] = c[8] & 0xFFFF;  // FAKE: diff 50 without the truncation
     c[10] = c[9] & 0xFFFF; // FAKE: diff 50 without the truncation
     func_8410358C();
     func_8410474C();
@@ -51,15 +51,15 @@ void func_84105120(void) {
 extern s32 func_84108654(u16, u16);
 extern s32 func_8410922C(s32, u16);
 s32 func_841051D8(u16 arg0, u16 arg1) {
-    if (arg0 < 0x2000) {
+    if (arg0 < MOVE_ANIM_WORD_EFFECT) {
         return func_84108654(arg0, arg1);
     }
-    if (arg0 & 0x1000) {
+    if (arg0 & MOVE_ANIM_WORD_EFFECT_PERSIST) {
         D_841901AC = 1;
-        return func_8410922C(arg0 - 0x3000, arg1);
+        return func_8410922C(arg0 - (MOVE_ANIM_WORD_EFFECT | MOVE_ANIM_WORD_EFFECT_PERSIST), arg1);
     }
     D_841901AC = 0;
-    return func_8410922C(arg0 - 0x2000, arg1);
+    return func_8410922C(arg0 - MOVE_ANIM_WORD_EFFECT, arg1);
 }
 
 extern s32 func_841051D8(u16, u16);

@@ -429,6 +429,11 @@ bool inFragment(u32 link) { return link >= 0x81000000 && link < 0x90000000 && !i
 u32 rtAny(u32 link);
 void setHooks();
 std::map<u32, u32> gFragmentMaps; // fragment id -> where Memmap_SetFragmentMap last mapped it
+// where a fragment link address (0x81000000..) runs now, 0 while its fragment is not mapped
+u32 fragmentAt(u32 link) {
+    auto it = gFragmentMaps.find(((link & 0x0FF00000) >> 20) - 0x10);
+    return it == gFragmentMaps.end() ? 0 : it->second + (link & 0xFFFFF);
+}
 u32 peekAddress(const Peek& pk) { return inBattle(pk.link) ? rt(pk.link) : inFragment(pk.link) ? pk.at : pk.link; }
 u32 peekWord(long long o, u32 sp) {
     if (o >= kPeekA0) return rd32((u32)Nintendo64::cpu.ipu.r[4].u64 + (s32)(o - kPeekA0));
@@ -466,6 +471,7 @@ bool hook(u32 address) {
         gFragmentMaps[id] = vaddr;
         for (auto& pk : gPeeks)
             if (inFragment(pk.link) && ((pk.link & 0x0FF00000) >> 20) - 0x10 == id) pk.at = vaddr + (pk.link & 0xFFFFF), remap = true;
+        if (gForce && id == ((kGameConfirm & 0x0FF00000) >> 20) - 0x10) remap = true; // the select screen: hook it
         if (remap && id != kBattleId) setHooks();
         if (id == kBattleId) place(vaddr, size);
         else if (gBase && vaddr < gBase + gBaseSize && gBase < vaddr + size) unplace(); // other code over the old place
@@ -480,7 +486,7 @@ bool hook(u32 address) {
         }
         return false;
     }
-    if (address == kGameConfirm) { // the Mini-Game Park's select screen confirmed a game (func_87E07330)
+    if (address == fragmentAt(kGameConfirm)) { // the Mini-Game Park's select screen confirmed a game (func_87E07330)
         if (gForce) {
             restartEffects();
             if (gOut) fprintf(gOut, "C frame=%llu\n", (unsigned long long)gFrame), fflush(gOut);
@@ -589,7 +595,7 @@ void setHooks() {
         for (u32 a : { rt(kInitState), rt(kCopyActiveRow), rt(kSetCallbacks), rt(kChooseAction) }) cpu.hostHooks.addresses.push_back(a);
         if (gHit) cpu.hostHooks.addresses.push_back(rt(kAccuracyRolled));
     }
-    if (gForce) cpu.hostHooks.addresses.push_back(kGameConfirm);
+    if (gForce && fragmentAt(kGameConfirm)) cpu.hostHooks.addresses.push_back(fragmentAt(kGameConfirm));
     if (gRetraces) cpu.hostHooks.addresses.push_back(kRetraces);
     if (gForce) cpu.hostHooks.addresses.push_back(kOsGetCount); // main code: also the COM's pre-battle reseeds
     if (gForce) cpu.hostHooks.addresses.push_back(kLcgSeed);    // main code: the mini-games' osGetTime() seeds

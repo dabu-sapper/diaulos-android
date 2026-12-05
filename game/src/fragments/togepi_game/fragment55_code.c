@@ -764,8 +764,8 @@ void func_86702434(void)
           temp_ft3 = (f32) (0x19 - (guRandom() % 10));
           *((f32 *) (((u8 *) temp_s0) + 4)) = temp_ft3;
           *((s32 *) (((u8 *) temp_s0) + (0x10 & 0xFFFFFFFF))) = 4;
-          *((f32 *) (((u8 *) temp_s0) + 8)) = (f32) (((f64) (((((f32) func_8003570C()) / 4294967296.0f) * 0.3f) * ((f32) (*(D_8670BDC8 + (*((s32 *) (((u8 *) temp_s0) + 0x30)))))))) + 1.5);
-          *((f32 *) (((u8 *) temp_s0) + 0xC)) = (f32) (((f64) (((((f32) func_8003570C()) / 4294967296.0f) * 0.5f) * ((f32) (*(D_8670BDC8 + (*((s32 *) (((u8 *) temp_s0) + 0x30)))))))) + 4.0);
+          *((f32 *) (((u8 *) temp_s0) + 8)) = (f32) (((f64) ((((Port_IdoU32ToF32(func_8003570C())) / 4294967296.0f) * 0.3f) * ((f32) (*(D_8670BDC8 + (*((s32 *) (((u8 *) temp_s0) + 0x30)))))))) + 1.5);
+          *((f32 *) (((u8 *) temp_s0) + 0xC)) = (f32) (((f64) ((((Port_IdoU32ToF32(func_8003570C())) / 4294967296.0f) * 0.5f) * ((f32) (*(D_8670BDC8 + (*((s32 *) (((u8 *) temp_s0) + 0x30)))))))) + 4.0);
 
           break;
 
@@ -774,8 +774,8 @@ void func_86702434(void)
           temp_ft4 = (f32) (0x19 - (guRandom() % 10));
           *((f32 *) (((u8 *) temp_s0) + 4)) = temp_ft4;
           *((s32 *) (((u8 *) temp_s0) + 0x10)) = 3;
-          *((f32 *) (((u8 *) temp_s0) + 8)) = (f32) (((f64) (((((f32) func_8003570C()) / 4294967296.0f) * 0.2f * ((f32) (*(D_8670BDC8 + (*((s32 *) (((u8 *) temp_s0) + 0x30))))))))) + 1.3);
-          *((f32 *) (((u8 *) temp_s0) + 0xC)) = (f32) (((f64) (((((f32) func_8003570C()) / 4294967296.0f) * 0.2f * ((f32) (*(D_8670BDC8 + (*((s32 *) (((u8 *) temp_s0) + 0x30))))))))) + 3.5);
+          *((f32 *) (((u8 *) temp_s0) + 8)) = (f32) (((f64) ((((Port_IdoU32ToF32(func_8003570C())) / 4294967296.0f) * 0.2f * ((f32) (*(D_8670BDC8 + (*((s32 *) (((u8 *) temp_s0) + 0x30))))))))) + 1.3);
+          *((f32 *) (((u8 *) temp_s0) + 0xC)) = (f32) (((f64) ((((Port_IdoU32ToF32(func_8003570C())) / 4294967296.0f) * 0.2f * ((f32) (*(D_8670BDC8 + (*((s32 *) (((u8 *) temp_s0) + 0x30))))))))) + 3.5);
           break;
 
         case 3:
@@ -1394,7 +1394,7 @@ s16 func_86703D98(s8 arg0, s8 arg1) {
     if (arg1 > 0) {
         arg1 = 0;
     }
-    return MathUtil_Atan2s(arg0, arg1) - 0xC000;
+    return MathUtil_Atan2s(arg0, arg1) - DEG_TO_BINANG(270);
 }
 
 void func_86703DF4(s32 arg0) {
@@ -1430,7 +1430,7 @@ void func_86703E9C(s32 arg0) {
     rand1 = func_8003570C();
     rand2 = func_8003570C();
     func_87F03884(&D_86727CB0, 0, &D_86710C20[arg0], 10.0f, 90.0f, -20.0f, (rand0 % 31) * 0x200,
-                  ((f32)rand1 / 4294967296.0f) * 1.5f * 5.0f, (rand2 % 3) + 2);
+                  (Port_IdoU32ToF32(rand1) / 4294967296.0f) * 1.5f * 5.0f, (rand2 % 3) + 2);
 }
 
 /* mkdraft:func_86703F9C begin */
@@ -2287,8 +2287,8 @@ s32 GeoCallback_OrientToCamera(s32 arg0, SceneDirectionalLight *arg1) {
 
     if (arg0 == 2) {
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
-        arg1->pitch = y + 0x2000;
-        arg1->yaw = z - 0x2000;
+        arg1->pitch = y + DEG_TO_BINANG(45);
+        arg1->yaw = z - DEG_TO_BINANG(45);
     }
     return 0;
 }

@@ -1,6 +1,8 @@
 #include "global.h"
 #include "fragment79.h"
 
+#include "moves.h"
+
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 u8 func_8411E244(ActivePokemon *, s32);
 
@@ -109,7 +111,7 @@ void func_84108940(void *arg0, s32 arg1) {
 
 void func_84108974(s32 arg0) {
     s32 one = 1;
-    if ((D_841901A8 != 0) && (arg0 == one) && (one == D_84190188) && (D_84190180 == 0x5B)) {
+    if ((D_841901A8 != 0) && (arg0 == one) && (one == D_84190188) && (D_84190180 == DIG)) {
         func_8410890C(0x12D, D_84190194);
         D_841901A8 = 0;
     }
@@ -348,8 +350,8 @@ void func_841091CC(void) {
 
     D_841901B4 = 0;
     for (index = 0; index < 8; index++) {
-        D_841901C0[index] = 0;
-        D_841901E0[index] = 0;
+        D_841901C0[index] = NULL;
+        D_841901E0[index] = NULL;
     }
     D_841901AC = 0;
     D_841901B0 = 0;
@@ -399,25 +401,14 @@ void func_8410933C(void* arg0) {
 }
 /* mkdraft:func_8410933C end */
 
-void func_84109394(void)
-{
-  s32 i;
-  s32 j;
-  D_841901B4 = 0;
- do { j = 0; } while (0); // FAKE: single-pass loop around the assignment
-  for (i = 0; i < 2; i++)
-  {
-    D_841901C0[j + 1] = 0;
-    D_841901E0[(i * 4) + 1] = 0;
-    D_841901C0[j + 2] = 0;
-    D_841901E0[(i * 4) + 2] = 0;
-    D_841901C0[j + 3] = 0;
-    D_841901E0[(i * 4) + 3] = 0;
-    j += 4;
-    D_841901C0[j - 4] = 0;
-    D_841901E0[i * 4] = 0;
-  }
+void func_84109394(void) {
+    s32 i;
 
+    D_841901B4 = 0;
+    for (i = 0; i < 8; i++) {
+        D_841901C0[i] = NULL;
+        D_841901E0[i] = NULL;
+    }
 }
 
 void func_841093E8(void) {
@@ -425,8 +416,8 @@ void func_841093E8(void) {
 
     D_841901B4 = 0;
     for (var_v0 = 0; var_v0 < 8; var_v0++) {
-        D_841901C0[var_v0] = 0;
-        D_841901E0[var_v0] = 0;
+        D_841901C0[var_v0] = NULL;
+        D_841901E0[var_v0] = NULL;
     }
     D_841901AC = 0;
     D_841901B0 = 0;

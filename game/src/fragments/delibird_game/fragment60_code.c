@@ -79,8 +79,8 @@ s32 func_86A000DC(s32 arg0, SceneDirectionalLight *arg1) {
 
     if (arg0 == 2) {
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
-        arg1->pitch = (s16)(sp26 + 0x2000);
-        arg1->yaw = (s16)(sp24 - 0x2000);
+        arg1->pitch = (s16)(sp26 + DEG_TO_BINANG(45));
+        arg1->yaw = (s16)(sp24 - DEG_TO_BINANG(45));
     }
     return 0;
 }
@@ -93,8 +93,8 @@ s32 func_86A00144(s32 arg0, SceneDirectionalLight *arg1) {
 
     if (arg0 == 2) {
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
-        arg1->pitch = (s16)(-0x2000 - sp26);
-        arg1->yaw = (s16)(sp24 + 0x6000);
+        arg1->pitch = (s16)(-DEG_TO_BINANG(45) - sp26);
+        arg1->yaw = (s16)(sp24 + DEG_TO_BINANG(135));
     }
     return 0;
 }
@@ -1643,7 +1643,7 @@ s32 func_86A04100(void) {
 
 
 void func_86A041D8(void) {
-    extern s32 D_86A0EFF4[], D_86A452B0;
+    extern s32 D_86A0EFF4[4], D_86A452B0;
     extern u8 D_86A45274[], D_86A45278[], D_86A4527C[], D_86A45280[];
     s32 pad[2]; // FAKE: retains unused frame space.
     s32 mask;
@@ -1983,7 +1983,9 @@ void func_86A05334(void) {
 void func_86A0533C(void) {
 }
 
-extern s32 D_86A0EFF4[];
+// PORT: sized: one bit per player (1, 2, 4, 8). Declared unsized, the lifter gave it 4 bytes, so players 1-3 read
+// other data and func_86A041D8 never knocked the items off a COM.
+extern s32 D_86A0EFF4[4];
 // Returns the OR of the D_86A0EFF4 bits for each of the four D_86A443F0.position points
 // that lies strictly inside the square of half-width D_86A0F62C around (arg0, arg1).
 s32 func_86A05344(f32 arg0, f32 arg1) {

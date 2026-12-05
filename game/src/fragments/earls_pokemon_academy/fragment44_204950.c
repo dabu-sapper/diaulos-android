@@ -477,7 +477,7 @@ s16 func_8AF174DC(void) {
 
 void func_8AF176C4(void) {
     // Function-scope static: retail reloads it with separate lui/lh and lui/sh.
-    static s16 sRedrawCount;
+    static s16 sRedrawCount = 0;
     s32 i;
     s32 j;
     u8 *entry;
