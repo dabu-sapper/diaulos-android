@@ -218,11 +218,16 @@ target_include_directories(port_os PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/src/port
   ${CMAKE_CURRENT_SOURCE_DIR}/src/port/sdk
   ${CMAKE_CURRENT_SOURCE_DIR}/src/port/sdk/PR
-  ${CMAKE_CURRENT_SOURCE_DIR}/game/include
   ${CMAKE_CURRENT_SOURCE_DIR}/game
   ${CMAKE_CURRENT_SOURCE_DIR}/game/lib/ultralib/include
   ${CMAKE_CURRENT_SOURCE_DIR}/libultraship/include
   ${CMAKE_CURRENT_SOURCE_DIR}/libultraship/include/libultraship)
+# Game headers use quotes; their math.h must not shadow libc++'s <math.h>.
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+  target_compile_options(port_os PRIVATE "-iquote${CMAKE_CURRENT_SOURCE_DIR}/game/include")
+else()
+  target_include_directories(port_os PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/game/include)
+endif()
 set(PORT_BUILD_DESCRIPTION "${PORT_VERSION} (${CMAKE_SYSTEM_NAME}/${CMAKE_SYSTEM_PROCESSOR}, ${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION})")
 target_compile_definitions(diaulos PRIVATE PORT_BUILD_VERSION="${PORT_BUILD_DESCRIPTION}")
 target_compile_definitions(port_os PRIVATE LANGUAGE_C _LANGUAGE_C F3DEX_GBI_2 NDEBUG _FINALROM N_MICRO VERSION_US=1 BUILD_VERSION=VERSION_I_P)
