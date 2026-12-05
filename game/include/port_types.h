@@ -67,6 +67,10 @@ static inline float Port_IdoU32ToF32(unsigned int x) {
     float f = (float)(int)x;
     return (int)x < 0 ? f + 4294967296.0f : f;
 }
+void Port_XcheckMoveCommand(unsigned int move);
+void Port_XcheckAnimationRecord(int side1, int index);
+void Port_XcheckCamera(unsigned int side, const float* fovy, const float* eye, const float* at);
+void Port_XcheckModel(int id, unsigned int flags, unsigned int frame, const short* rotation, const float* position, const float* scale);
 void Port_XcheckCommandStart(void);
 unsigned int Port_XcheckAccuracyRoll(unsigned int roll);
 

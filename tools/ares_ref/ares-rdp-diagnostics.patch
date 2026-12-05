@@ -1,0 +1,19 @@
+--- a/ares/n64/vulkan/vulkan.cpp
++++ b/ares/n64/vulkan/vulkan.cpp
+@@ -5,0 +6,4 @@
++
++extern "C" void Diaulos_TraceRdp(const unsigned int*, unsigned) __attribute__((weak));
++extern "C" bool Diaulos_ProbeRdp(const unsigned int*, unsigned) __attribute__((weak));
++extern "C" void Diaulos_LogRdpPixels(const unsigned int*, const char*) __attribute__((weak));
+@@ -132,0 +137,6 @@
++      if(Diaulos_TraceRdp) Diaulos_TraceRdp(buffer + queueOffset * 2, length * 2);
++      bool probe = Diaulos_ProbeRdp && Diaulos_LogRdpPixels && Diaulos_ProbeRdp(buffer + queueOffset * 2, length * 2);
++      if(probe) {
++        implementation->processor->wait_for_timeline(implementation->processor->signal_timeline());
++        Diaulos_LogRdpPixels(static_cast<const unsigned int*>(implementation->processor->begin_read_rdram()), "before");
++      }
+@@ -133,0 +144,4 @@
++      if(probe) {
++        implementation->processor->wait_for_timeline(implementation->processor->signal_timeline());
++        Diaulos_LogRdpPixels(static_cast<const unsigned int*>(implementation->processor->begin_read_rdram()), "after");
++      }

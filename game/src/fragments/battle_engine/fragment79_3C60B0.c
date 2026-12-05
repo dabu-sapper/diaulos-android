@@ -166,20 +166,21 @@ void BattleAnim_ResetSharedEffectMatrix(void) {
 }
 
 void BattleAnim_StartEffect34TerrainGrid_Init(void) {
-    u8 pad[8];
-    f32 sp1C;
+    Vec3f anchor;
 
-    BattleAnim_EffectSecondaryOwnerAnchorPosition(&sp1C);
+    BattleAnim_EffectSecondaryOwnerAnchorPosition((f32 *)&anchor);
     BattleAnim_ResetSharedEffectMatrix();
-    if ((f64)sp1C < 0.0) {
+    if ((f64)anchor.x < 0.0) {
         BattleAnim_InitializeTerrainGrid(1, 0, 0x4650);
         return;
     }
     BattleAnim_InitializeTerrainGrid(-1, 0, 0x4650);
 }
 
-void func_84156C40(void) {
-    BattleAnim_UpdateTerrainGrid();
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 func_84156C40(void) {
+    return BattleAnim_UpdateTerrainGrid();
 }
 
 extern Gfx *D_800D0510; // PORT: the display list head (was s32)
@@ -254,12 +255,14 @@ void func_84156F50(void) {
     func_84156980(&sp34);
     sp30 = func_84156940();
     BattleAnim_ResetSharedEffectMatrix();
-    Strip400_Initialize(sp34.x, sp34.y, *(s32 *)&sp34.z, *(s32 *)&sp30, 0x64, 0xC8, 0xFF, 0, 0x64, 0xC8);
+    Strip400_Initialize(sp34.x, sp34.y, sp34.z, sp30, 0x64, 0xC8, 0xFF, 0, 0x64, 0xC8);
 }
 
 // PORT: Strip400_Update is declared in fragment79.h
-void func_84156FC8(void) {
-    Strip400_Update(0);
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 func_84156FC8(void) {
+    return Strip400_Update(0);
 }
 
 // PORT: Strip400_Draw is declared in fragment79.h
@@ -277,11 +280,13 @@ void func_8415703C(void) {
     func_841569C0(&sp34);
     sp30 = func_841569A0();
     BattleAnim_ResetSharedEffectMatrix();
-    Strip400_Initialize(sp34.x, sp34.y, *(s32 *)&sp34.z, *(s32 *)&sp30, 0x64, 0xC8, 0xFF, 0, 0x64, 0xC8);
+    Strip400_Initialize(sp34.x, sp34.y, sp34.z, sp30, 0x64, 0xC8, 0xFF, 0, 0x64, 0xC8);
 }
 
-void func_841570B4(void) {
-    Strip400_Update(1);
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 func_841570B4(void) {
+    return Strip400_Update(1);
 }
 
 void func_841570D4(void) {
@@ -401,11 +406,13 @@ void BattleAnim_EndEffect32Radial20_Init(void) {
     BattleAnim_EffectSecondaryOwnerBonePosition(&sp34);
     sp30 = BattleAnim_EffectTertiaryOwnerModelScale();
     BattleAnim_ResetSharedEffectMatrix();
-    Strip400_Initialize(sp34.x, sp34.y, *(s32 *)&sp34.z, *(s32 *)&sp30, 0xFF, 0xFF, 0xFF, 0x64, 0x96, 0x96);
+    Strip400_Initialize(sp34.x, sp34.y, sp34.z, sp30, 0xFF, 0xFF, 0xFF, 0x64, 0x96, 0x96);
 }
 
-void func_841576CC(void) {
-    Strip400_Update(0);
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 func_841576CC(void) {
+    return Strip400_Update(0);
 }
 
 void BattleAnim_EndEffect32Radial20_Draw(void) {
@@ -422,11 +429,13 @@ void BattleAnim_EndEffect33Radial20_Init(void) {
     BattleAnim_EffectSecondaryOwnerBonePosition(&sp34);
     sp30 = BattleAnim_EffectTertiaryOwnerModelScale();
     BattleAnim_ResetSharedEffectMatrix();
-    Strip400_Initialize(sp34.x, sp34.y, *(s32 *)&sp34.z, *(s32 *)&sp30, 0xFF, 0xFF, 0x64, 0x96, 0x96, 0);
+    Strip400_Initialize(sp34.x, sp34.y, sp34.z, sp30, 0xFF, 0xFF, 0x64, 0x96, 0x96, 0);
 }
 
-void func_841577B8(void) {
-    Strip400_Update(0);
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 func_841577B8(void) {
+    return Strip400_Update(0);
 }
 
 void BattleAnim_EndEffect33Radial20_Draw(void) {
@@ -572,8 +581,10 @@ void BattleAnim_StartEffect42Trail40_Init(void) {
 }
 
 // PORT: RippleGrid16_Update is declared in fragment79.h
-void BattleAnim_StartEffect42Trail40_Update(void) {
-    RippleGrid16_Update();
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 BattleAnim_StartEffect42Trail40_Update(void) {
+    return RippleGrid16_Update();
 }
 
 // PORT: RippleGrid16_Draw is declared in fragment79.h
@@ -590,8 +601,10 @@ void BattleAnim_StartEffect43Trail40Variant_Init(void) {
 }
 
 // PORT: PhaseGrid16_Update is declared in fragment79.h
-void BattleAnim_StartEffect43Trail40Variant_Update(void) {
-    PhaseGrid16_Update();
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 BattleAnim_StartEffect43Trail40Variant_Update(void) {
+    return PhaseGrid16_Update();
 }
 
 // PORT: PhaseGrid16_Draw is declared in fragment79.h
@@ -609,8 +622,10 @@ void BattleAnim_StartEffect44Trail40GridAlt_Init(void) {
 }
 
 // PORT: FlatGrid16_Update is declared in fragment79.h
-void BattleAnim_StartEffect44Trail40GridAlt_Update(void) {
-    FlatGrid16_Update();
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 BattleAnim_StartEffect44Trail40GridAlt_Update(void) {
+    return FlatGrid16_Update();
 }
 
 // PORT: FlatGrid16_Draw is declared in fragment79.h
@@ -851,8 +866,10 @@ void BattleAnim_StartEffect26DoubleTextureTrail_Init(void) {
 }
 
 // PORT: DoubleTextureTrail_UpdateAll is declared in fragment79.h
-void BattleAnim_StartEffect26DoubleTextureTrail_Update(void) {
-    DoubleTextureTrail_UpdateAll();
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 BattleAnim_StartEffect26DoubleTextureTrail_Update(void) {
+    return DoubleTextureTrail_UpdateAll();
 }
 
 // PORT: DoubleTextureTrail_DrawAll is declared in fragment79.h
@@ -863,6 +880,7 @@ void BattleAnim_StartEffect26DoubleTextureTrail_Draw(void) {
 
 extern f32 __cosf(f32);
 void BattleAnim_StartEffect47SixSlotTrail_Emit(void) {
+    extern void BattleAnim_RecordRetailTrailPhase(u32, u32);
     f32 x;
     f32 y;
     f32 z;
@@ -875,6 +893,7 @@ void BattleAnim_StartEffect47SixSlotTrail_Emit(void) {
     vx *= 12.0f;
     vy *= 12.0f;
     vz *= 12.0f;
+    BattleAnim_RecordRetailTrailPhase(25, 0x84158D98);
     BattleAnim_SixSlotTrail_Spawn(
         0, x, y, z, vx, vy,
         vz, 255, 255, 255, 255, 0,
@@ -942,8 +961,10 @@ void BattleAnim_StartEffect4DoubleTextureTrail_Init(void) {
     BattleAnim_StartEffect4DoubleTextureTrail_Emit();
 }
 
-void BattleAnim_StartEffect4DoubleTextureTrail_Update(void) {
-    DoubleTextureTrail_UpdateAll();
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 BattleAnim_StartEffect4DoubleTextureTrail_Update(void) {
+    return DoubleTextureTrail_UpdateAll();
 }
 
 void BattleAnim_StartEffect4DoubleTextureTrail_Draw(void) {
@@ -986,8 +1007,10 @@ void BattleAnim_StartEffect77DoubleTextureTrail_Init(void) {
     BattleAnim_StartEffect77DoubleTextureTrail_Emit();
 }
 
-void BattleAnim_StartEffect77DoubleTextureTrail_Update(void) {
-    DoubleTextureTrail_UpdateAll();
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 BattleAnim_StartEffect77DoubleTextureTrail_Update(void) {
+    return DoubleTextureTrail_UpdateAll();
 }
 
 void BattleAnim_StartEffect77DoubleTextureTrail_Draw(void) {
@@ -1022,8 +1045,10 @@ void BattleAnim_StartEffect70DoubleTextureTrail_Init(void) {
     BattleAnim_StartEffect70DoubleTextureTrail_Emit();
 }
 
-void BattleAnim_StartEffect70DoubleTextureTrail_Update(void) {
-    DoubleTextureTrail_UpdateAll();
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 BattleAnim_StartEffect70DoubleTextureTrail_Update(void) {
+    return DoubleTextureTrail_UpdateAll();
 }
 
 void BattleAnim_StartEffect70DoubleTextureTrail_Draw(void) {
@@ -1068,6 +1093,7 @@ void BattleAnim_StartEffect39CombinedTrail_EmitDoubleTexture(void) {
 
 extern f32 __cosf(f32);
 void BattleAnim_StartEffect39CombinedTrail_EmitSixSlot(void) {
+    extern void BattleAnim_RecordRetailTrailPhase(u32, u32);
     f32 x;
     f32 y;
     f32 z;
@@ -1080,6 +1106,7 @@ void BattleAnim_StartEffect39CombinedTrail_EmitSixSlot(void) {
     vx *= 12.0f;
     vy *= 12.0f;
     vz *= 12.0f;
+    BattleAnim_RecordRetailTrailPhase(25, 0x84159BA8);
     BattleAnim_SixSlotTrail_Spawn(
         0, x, y, z, vx, vy,
         vz, 255, 255, 100, 50, 200,
@@ -1097,13 +1124,15 @@ void BattleAnim_StartEffect39CombinedTrail_Init(void) {
     BattleAnim_StartEffect39CombinedTrail_EmitSixSlot();
 }
 
-void BattleAnim_StartEffect39CombinedTrail_Update(void) {
+// PORT: v0: an effect poll (D_84183778): its caller ends the effect when it returns nonzero. The N64 returned the
+// last call's v0; on the PC a void function returned garbage and dropped the effect after its first frame.
+s32 BattleAnim_StartEffect39CombinedTrail_Update(void) {
     (*(s16 *)&D_841A4D50) = (*(s16 *)&D_841A4D50) + 1;
     if ((*(s16 *)&D_841A4D50 % 10) == 0) {
         BattleAnim_StartEffect39CombinedTrail_EmitSixSlot();
     }
     BattleAnim_SixSlotTrail_UpdateAll();
-    DoubleTextureTrail_UpdateAll();
+    return DoubleTextureTrail_UpdateAll();
 }
 
 void BattleAnim_StartEffect39CombinedTrail_Draw(void) {
@@ -1462,20 +1491,25 @@ void BattleAnim_SetTerrainGridPointValue(u8 value) {
 }
 
 
-void BattleAnim_UpdateTerrainGrid(void) {
+// PORT: v0: returns func_8415A364's result (left in v0 on the N64): -1 once the sea has run its course.
+s32 BattleAnim_UpdateTerrainGrid(void) {
     s32 status;
+    s32 result;
 
     status = (s32)func_841094EC();
     if (status == 1 && D_841A4D60 == 0) {
         *(s16 *)(D_84187330 + 8) = *(s16 *)(D_84187330 + 4) + 0x463C;
         D_841A4D60 = 1;
     }
-    func_8415A364();
+    result = func_8415A364();
     D_841A4D62 = (D_841A4D62 + 2) & 0x3FFF;
     D_841A4D64 = (D_841A4D64 - 1) & 0x3FFF;
+    return result;
 }
 
 
+extern void Port_XcheckTerrainSample(unsigned, float, float, float);
+extern void Port_XcheckTerrainDraw(const void *, const void *);
 Gfx *func_8415ADE0(Gfx *gfx) {
     s32 i;
     s32 j;
@@ -1573,8 +1607,12 @@ Gfx *func_8415ADE0(Gfx *gfx) {
     x3 = cx + rx + ux;
     y3 = cy + ry + uy;
     z3 = cz + rz + uz;
-    h1 = BattleAnim_SampleTerrainHeightAndSlope(x2 / 10.0f, z2 / 10.0f, &slope) * 10.0f;
-    h2 = BattleAnim_SampleTerrainHeightAndSlope(x3 / 10.0f, z3 / 10.0f, &slope) * 10.0f;
+    h1 = BattleAnim_SampleTerrainHeightAndSlope(x2 / 10.0f, z2 / 10.0f, &slope);
+    Port_XcheckTerrainSample(1, x2 / 10.0f, z2 / 10.0f, h1);
+    h1 *= 10.0f;
+    h2 = BattleAnim_SampleTerrainHeightAndSlope(x3 / 10.0f, z3 / 10.0f, &slope);
+    Port_XcheckTerrainSample(2, x3 / 10.0f, z3 / 10.0f, h2);
+    h2 *= 10.0f;
     if (y2 < h1 || y3 < h2) {
         quad = Gfx_AllocDisplayList(sizeof(Vtx) * 4);
         quad[0].v.ob[0] = x0;
@@ -1604,6 +1642,7 @@ Gfx *func_8415ADE0(Gfx *gfx) {
         gDPSetTileSize(gfx++, 1, 0, D_841A4D64, 31, D_841A4D64 + 31);
         mtx = Gfx_AllocDisplayList(sizeof(Mtx));
         guScale(mtx, D_8418C61C, D_8418C61C, D_8418C61C);
+        Port_XcheckTerrainDraw(mtx, quad);
         gSPMatrix(gfx++, mtx, G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
         gSPVertex(gfx++, quad, 4, 0);
         gSP2Triangles(gfx++, 0, 2, 1, 0, 2, 3, 1, 0);

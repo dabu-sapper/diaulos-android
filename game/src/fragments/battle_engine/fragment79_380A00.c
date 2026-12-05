@@ -126,6 +126,8 @@ void BattleAnim_UpdateAudioProjections(S1_unk_D_86002F34_00C *arg0, S1_unk_D_860
     f32 reference_distance;
     s16 reference_angle;
     s16 reference_pitch;
+    Port_XcheckCamera(1, &arg0->unk_24.fovy, &arg0->unk_60.eye.x, &arg0->unk_60.at.x);
+    Port_XcheckCamera(2, &arg1->unk_24.fovy, &arg1->unk_60.eye.x, &arg1->unk_60.at.x);
     func_80037120((u8 *)&D_84191208->displayObject.unk_024, &arg0->unk_60.eye, &distance, &angle, &pitch);
     func_8002421C(0, (f32)pitch, (s32)distance);
     if (*(u16 *)((u8 *)D_84193DD0 + 4) == 34 || *(u16 *)((u8 *)D_84193DD0 + 4) == 101) {
@@ -221,7 +223,27 @@ void BattleAnim_SelectCameraPreset(BattleCameraController *arg0, u16 arg1) {
 }
 
 extern void func_841206D0(ActivePokemon *);
+// An explicit comparison-fixture clock jump must not alias an actor's cached
+// last-render stamp. Preserve animation/event frames and only invalidate the
+// update guards, symmetrically with the original reference driver.
+void Port_XcheckInvalidateActorAnimationStamps(unsigned clock) {
+    ActivePokemon *actors[2] = { D_84191208, D_8419120C };
+    s32 i;
+    for (i = 0; i < 2; i++) {
+        if (actors[i] != NULL) {
+            actors[i]->displayObject.unk_040.unk_12 = (u16)(clock - 1);
+            actors[i]->displayObject.unk_054.unk_0A = (u16)(clock - 1);
+        }
+    }
+}
+
 void func_84111BEC(ActivePokemon *arg0) {
+    // Read-only presentation completion probe; callback reset alone is not an
+    // effect-end boundary because particles and effect scripts can outlive it.
+    extern void Port_XcheckVisualActorDone(unsigned side);
+    if (arg0 == D_84191208 || arg0 == D_8419120C) {
+        Port_XcheckVisualActorDone(arg0 == D_84191208 ? 1 : 2);
+    }
     arg0->unk_7E8 = 0;
     func_8411FEE8(0);
     func_841206D0(arg0);
@@ -845,7 +867,10 @@ s32 func_84113400(ActivePokemon *arg0) {
 extern void func_8410373C(SceneBackgroundRequest *);
 
 s32 func_84113430(ActivePokemon *arg0) {
-    if (func_84113400(arg0) == 0) {
+    extern void Port_XcheckEffectLoad(int);
+    s32 pending = func_84113400(arg0);
+    Port_XcheckEffectLoad(pending == 0);
+    if (pending == 0) {
         func_8410373C(&D_84193DD8);
         return 1;
     }
@@ -1192,6 +1217,8 @@ void func_84114678(ActivePokemon *arg0) {
 extern ActivePokemon *func_8411E164(ActivePokemon *);
 void BattleAnim_ApplyAnimationRecord(ActivePokemon *arg0, s32 index) {
     u8 *entry;
+
+    Port_XcheckAnimationRecord(arg0 == D_84191208, index);
 
     entry = arg0->animationRecords + index * 20;
     arg0->unk_616 = entry[0];
@@ -3490,9 +3517,9 @@ void func_8411A3D4(ActivePokemon *arg0) {
     void *temp_v1;
 
     if ((arg0->unk_7EC & 1) == 0) {
-        D_841911E0->unk_98 =
-            *(u16 *)((u8 *)&D_84183C74 +
-                ((func_8003570C() % 3) * 2));
+        // The fainting selector is a raw byte table, unlike the neighboring
+        // lifted u16 selector arrays (17 must remain 17, not 0x1100).
+        D_841911E0->unk_98 = Port_ReadBE16((u8 *)&D_84183C74 + (func_8003570C() % 3) * 2);
         temp_v1 = arg0->animationRecords;
         arg0->unk_619 = *(u8 *)((u8 *)temp_v1 + 0x13CF);
         arg0->unk_61A = *(u8 *)((u8 *)temp_v1 + 0x13CE);
@@ -4192,7 +4219,8 @@ void BattleAnim_InitializePackedModelState(ActivePokemon *arg0) {
     arg0->unk_7E8 = 0;
     if (D_841911E0->unk_98 != 33) {
         func_84111248();
-        D_841911E0->unk_98 = *(u16 *)(D_84183AA8 + (func_8003570C() & 1) * 2);
+        // This selector table is also raw bytes; preserve the N64 halfword order.
+        D_841911E0->unk_98 = Port_ReadBE16(D_84183AA8 + (func_8003570C() & 1) * 2);
         func_8410C544(D_841911E0->camera, arg0, D_841911E0->unk_98);
     }
     model.side = func_8411E1F8(arg0);

@@ -2471,7 +2471,7 @@ extern u16 D_841A4D00;
 extern u16 D_841A4D02;
 extern u16 D_841A4D04;
 extern u16 D_841A4D06;
-extern u8 D_841A4D08[];
+extern Mtx D_841A4D08[1]; // Host-written effect matrix; never reinterpret as raw N64 bytes.
 extern u16 D_841A4D48;
 extern u16 D_841A4D4A;
 extern u16 D_841A4D4C;

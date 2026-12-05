@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "data_lift.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void* Vec3s_SetComponents(void*, s16, s16, s16);
@@ -7,12 +8,25 @@ void* Vec3s_SetComponents(void*, s16, s16, s16);
 
 
 s32 func_8411DC80(u16 arg0, s32 *arg1, s32 arg2) {
+    // These halfword lists have mixed decomp declarations (bytes or s32 words).
+    // Read lifted constant tables from their original byte order, including an
+    // odd final halfword; native s32 storage reverses each pair on little-endian hosts.
+    u32 address = Lift_N64Addr(arg1);
+    const u8 *raw = address ? Lift_ImageData(address, arg2) : NULL;
+    const u8 *host = (const u8 *)arg1;
     arg2 >>= 1;
     while (arg2--) {
-        if (arg0 == *(u16 *)arg1) {
+        u16 value;
+        if (raw != NULL) {
+            value = Port_ReadBE16(raw);
+            raw += 2;
+        } else {
+            memcpy(&value, host, sizeof(value));
+        }
+        if (arg0 == value) {
             return 1;
         }
-        arg1 = (s32 *)((u8 *)arg1 + 2);
+        host += 2;
     }
     return 0;
 }

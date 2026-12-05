@@ -28,7 +28,7 @@ def main():
 
     moves = {}
     for e in entries:
-        m = re.match(r"(\d+_[A-Z0-9_]+?)_(\d+)$", e["label"])
+        m = re.match(r"(\d+_[A-Z0-9_]+?(?:_hit)?)_(\d+)$", e["label"])
         if not m:
             continue
         moves.setdefault(m.group(1), []).append((int(m.group(2)), e))
@@ -65,31 +65,36 @@ def main():
     for name in sorted(moves):
         allshots = sorted(moves[name], key=lambda s: s[0])
         missing = [(f, e.get("missing", "?")) for f, e in allshots if not e.get("picture")]
-        shots = [s for s in allshots if s[1].get("picture")]
-        if not shots:
-            sides = sorted({m for _, m in missing})
-            lines += ["## %s" % name, "", "No pictures on the %s side: the move did not play there (see the run lines "
-                      "at the top)." % " and ".join(sides), ""]
-            continue
+        shots = allshots
         picked = [s for s in shots if s[0] % every == 0]
         cols = 2
-        rows = (len(picked) + cols - 1) // cols
+        rows = max(1, (len(picked) + cols - 1) // cols)
         cw, ch = PANEL[0] * 3, PANEL[1] + LABEL_H
         sheet = Image.new("RGB", (cw * cols + 8, ch * rows), (32, 32, 32))
         draw = ImageDraw.Draw(sheet)
         for i, (frame, e) in enumerate(picked):
-            im = Image.open(os.path.join(report, e["picture"])).convert("RGB").resize((PANEL[0] * 3, PANEL[1]))
             x, y = (i % cols) * (cw + 8), (i // cols) * ch
+            if e.get("score") is None or not e.get("picture"):
+                draw.text((x + 4, y + 2), "frame %d   missing %s" % (frame, e.get("missing", "comparison")),
+                          fill=(255, 160, 160))
+                continue
+            im = Image.open(os.path.join(report, e["picture"])).convert("RGB").resize((PANEL[0] * 3, PANEL[1]))
             draw.text((x + 4, y + 2), "frame %d   score %.0f" % (frame, e["score"]), fill=(255, 255, 255))
             sheet.paste(im, (x, y + LABEL_H))
         sheet.save(os.path.join(dest, name + ".jpg"), quality=90)
-        worst = max(shots, key=lambda s: s[1]["score"])
+        scored = [s for s in shots if s[1].get("score") is not None]
         lines.append("## %s" % name)
         lines.append("")
-        lines.append("Sheet: %s.jpg. Worst picture: frame %d (score %.0f; %s)." %
-                     (name, worst[0], worst[1]["score"], "; ".join(worst[1]["hints"][:3])))
+        if scored:
+            worst = max(scored, key=lambda s: s[1]["score"])
+            lines.append("Sheet: %s.jpg. Worst picture: frame %d (score %.0f; %s)." %
+                         (name, worst[0], worst[1]["score"], "; ".join(worst[1]["hints"][:3])))
+        else:
+            lines.append("Sheet: %s.jpg. No paired captures available." % name)
         lines.append("")
-        lines.append("Scores by frame: " + " ".join("%d:%.0f" % (f, e["score"]) for f, e in shots))
+        lines.append("Scores by frame: " + " ".join(
+            "%d:%.0f" % (f, e["score"]) if e.get("score") is not None else
+            "%d:missing-%s" % (f, e.get("missing", "comparison")) for f, e in shots))
         if missing:
             lines.append("")
             lines.append("No %s picture from frame %d on (%d pictures): that side stopped during the move." %

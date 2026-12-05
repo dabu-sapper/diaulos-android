@@ -1148,9 +1148,10 @@ void func_8410E8E4(S1_unk_D_86002F34_00C *arg0, ActivePokemon *arg1) {
 
     func_84120BB4(arg0, arg1);
     arg0->unk_24.fovy = 80.0f;
+    // ROM 0x8410E930 / 0x8410E984 use lhu for the rotation-table index.
     sp44 = *(f32 *)(arg1->unk_678 + 4) + arg1->displayObject.unk_024.y;
-    sp40 = (arg1->displayObject.unk_024.x + (*(f32 *)(arg1->unk_678) * (f32)func_8411E1D4(arg1) * D_80088E50[arg1->displayObject.unk_01E.y >> 4])) - (*(f32 *)(arg1->unk_678 + 8) * D_80087E50[arg1->displayObject.unk_01E.y >> 4]);
-    zf = (arg1->displayObject.unk_024.z + (*(f32 *)(arg1->unk_678) * (f32)func_8411E1D4(arg1) * D_80087E50[arg1->displayObject.unk_01E.y >> 4])) + (*(f32 *)(arg1->unk_678 + 8) * D_80088E50[arg1->displayObject.unk_01E.y >> 4]);
+    sp40 = (arg1->displayObject.unk_024.x + (*(f32 *)(arg1->unk_678) * (f32)func_8411E1D4(arg1) * D_80088E50[(u16)arg1->displayObject.unk_01E.y >> 4])) - (*(f32 *)(arg1->unk_678 + 8) * D_80087E50[(u16)arg1->displayObject.unk_01E.y >> 4]);
+    zf = (arg1->displayObject.unk_024.z + (*(f32 *)(arg1->unk_678) * (f32)func_8411E1D4(arg1) * D_80087E50[(u16)arg1->displayObject.unk_01E.y >> 4])) + (*(f32 *)(arg1->unk_678 + 8) * D_80088E50[(u16)arg1->displayObject.unk_01E.y >> 4]);
     Vec3f_SetComponentsDuplicate(&arg0->unk_60.at.x, sp40, sp44, zf);
     sp38 = *(f32 *)(arg1->unk_678 + 0xC);
     sp36 = *(s16 *)(arg1->unk_678 + 0x10);

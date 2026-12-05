@@ -1,7 +1,7 @@
 #!/usr/bin/env python3 -I
 """Plays one route on the port and on ares with the same input and saves the pictures at its checkpoints.
 
-Usage: tools/screen_diff/run.py <route file> <out dir> [--port-only | --ares-only] [--window B,A] [--port-env K=V ...]
+Usage: tools/screen_diff/run.py <route file> <out dir> [--port-only | --ares-only | --reuse-ares] [--window B,A] [--port-env K=V ...]
 
 The route (tools/screen_diff/routes/*.route) is a list of tokens, counted in VI frames from power-on, as tools/tour.py:
   A B Z START L R UP DOWN LEFT RIGHT CU CD CL CR, A+B ...   tap (held 6 frames, then 1 idle)
@@ -60,6 +60,10 @@ and header lines:
   @moves1 <m1>,<m2>,<m3>,<m4>  every Pokémon of 1P gets these moves (Gold/Silver move ids, tools/move_anim/moves.tsv;
                        0 = none) when the battle starts (PORT_XCHECK_MOVES1 / ARES_REF_MOVES1)
   @moves2 <m1>,...     the same for side 2 (the COM): e.g. 150 (Splash) so that only 1P's moves animate
+  @hp1 <1..100> / @hp2 <1..100>  initial HP percentage for every party member on that side
+  @status1 <byte> / @status2 <byte>  initial status byte (e.g. 3 = asleep for three turns)
+  @effect_clock <0..65535>  deterministic render-clock phase at each move presentation (requires @rng)
+  @effect_clock_ready <0..65535>  also reset at first effect-assets-ready after presentation (requires @rng)
   @hit                 every move hits: the hit check's accuracy roll counts as 0 on both sides (PORT_XCHECK_HIT /
                        ARES_REF_HIT; the roll is still drawn, so the random numbers after it stay the same)
 # starts a comment.
@@ -71,7 +75,7 @@ tools/ares_ref (build it with tools/ares_ref/build.sh). Pictures go to <out>/por
 git). Environment: ROM (Pokemon Stadium 2 (USA) .z64, or the debug menu patched copy: tools/debug_menu), PORT_BIN (default build/diaulos), ARES_REF_BUILD and
 ARES_REF_SRC (default build/ares/{build,ares}).
 """
-import os, shutil, subprocess, sys
+import json, os, runpy, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -81,9 +85,11 @@ BUTTONS = {"A": 0x8000, "B": 0x4000, "Z": 0x2000, "START": 0x1000, "UP": 0x0800,
 
 def parse_route(path):
     """-> dict(presses=[(frame, spec, hold)], shots=[(frame, label)], end, sram, gb, window)"""
-    r = dict(presses=[], shots=[], sram=None, gb=None, gbsav=None, gb2=None, gbsav2=None, window=(12, 120), ares_delay=0, boot_offset=-165, rng=None, save=None, syncs=[], moves=[None, None], hit=False, sticks=[])
+    r = dict(presses=[], shots=[], sram=None, gb=None, gbsav=None, gb2=None, gbsav2=None, window=(12, 120), ares_delay=0, boot_offset=-165, rng=None, save=None, syncs=[], moves=[None, None], fixture={}, hit=False, sticks=[])
     frame = 0
-    for raw in open(path, encoding="utf-8"):
+    with open(path, encoding="utf-8") as f:
+        lines = f.readlines()
+    for raw in lines:
         line = raw.split("#", 1)[0].strip()
         if not line:
             continue
@@ -111,6 +117,14 @@ def parse_route(path):
                 r["rng"] = str(int(val, 0))
             elif key == "hit":
                 r["hit"] = True
+            elif key in ("hp1", "hp2", "status1", "status2", "effect_clock", "effect_clock_ready"):
+                if key.startswith('effect_clock') and not 0 <= int(val, 0) <= 65535:
+                    raise ValueError('%s must be in 0..65535' % key)
+                value = int(val, 0)
+                if not (1 <= value <= 100 if key.startswith("hp") else
+                        0 <= value <= (65535 if key.startswith('effect_clock') else 255)):
+                    sys.exit("%s: invalid @%s %s" % (path, key, val))
+                r["fixture"][key] = value
             elif key in ("moves1", "moves2"):
                 r["moves"][int(key[-1]) - 1] = ",".join(str(int(v, 0)) for v in val.replace(" ", "").split(","))
             else:
@@ -148,11 +162,19 @@ def parse_route(path):
                 frame += 7
     r["end"] = frame + r["ares_delay"] + r["window"][1] + 2
     first = r["presses"][0][0] if r["presses"] else None
-    r["port_shots"] = [(f + r["boot_offset"] if first is None or f <= first else f, l) for f, l in r["shots"]]
+    # At the sync frame the route clock is still waiting for the event. A shot
+    # there would capture the preceding command menu and consume the request.
+    # The next route tick is the first frame after that event (also on timeout).
+    sync_frames = {f for f, _ in r["syncs"]}
+    r["port_shots"] = [(f + 1 if f in sync_frames else
+                        f + r["boot_offset"] if first is None or f <= first else f, l)
+                       for f, l in r["shots"]]
+    if any(k.startswith('effect_clock') for k in r['fixture']) and r['rng'] is None:
+        raise ValueError('effect clock fixture requires @rng for determinism')
     return r
 
 
-SYNC_EVENTS = ("cmd", "move", "anim1", "seed", "load")  # PORT_SYNC events: src/port/xcheck.c (Port_XcheckMoveStart), tools/ares_ref (hooks)
+SYNC_EVENTS = ("cmd", "move", "anim1", "exec1", "record1", "party1", "seed", "load")  # PORT_SYNC events: src/port/xcheck.c (Port_XcheckMoveStart), tools/ares_ref (hooks)
 
 
 def pad_of(spec):
@@ -240,6 +262,7 @@ def run_port(r, out, extra_env):
         make_save(r["save"], flash, "port")
     env = dict(os.environ, PORT_REPLAY=rec, PORT_STOP_AT=str(r["end"]), PORT_SCREENSHOT_DIR=shots,
                PORT_SHOT_AT=",".join(str(f) for f, _ in r["port_shots"]), PORT_SPEED="max", PORT_HIDDEN_WINDOW="1",
+               PORT_SCREENSHOT_NOSTOP="1",  # A shared sync timeout can legitimately wait 6000 retraces.
                PORT_ASPECT=os.environ.get("SCREEN_DIFF_PORT_ASPECT", "4:3"), PORT_UPSCALE="exact",
                PORT_RESOLUTION=os.environ.get("SCREEN_DIFF_PORT_RESOLUTION", "2x"),
                PORT_SRAM_FILE=sram, PORT_FLASH_FILE=flash, PORT_RECORD=os.path.join(out, "port_last.rec"), SHIP_HOME=home)
@@ -276,16 +299,25 @@ def run_port(r, out, extra_env):
         # the console's lag, recorded by ares (run first): the port's frames take as many retraces as ares's did
         if os.path.exists(os.path.join(out, "ares_retraces.txt")):
             env["PORT_RETRACES"] = os.path.join(out, "ares_retraces.txt")
-    if r["rng"] or any(r["moves"]):
+    if r["rng"] or any(r["moves"]) or r["fixture"]:
         env["PORT_XCHECK"] = os.path.join(out, "port_rng.txt")
     if r["hit"]:
         env["PORT_XCHECK_HIT"] = "1"
     for side, moves in enumerate(r["moves"]):
         if moves:
             env["PORT_XCHECK_MOVES%d" % (side + 1)] = moves
+    for key, value in r["fixture"].items():
+        env["PORT_XCHECK_" + key.upper()] = str(value)
     env.update(extra_env)
     binary = os.path.abspath(os.environ.get("PORT_BIN", os.path.join(ROOT, "build", "diaulos")))
-    hung = wait_port([binary, os.environ["ROM"]], os.path.dirname(binary), env, os.path.join(out, "port.log"))
+    error = None
+    hung = None
+    try:
+        hung = wait_port([binary, os.environ["ROM"]], os.path.dirname(binary), env, os.path.join(out, "port.log"))
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as exc:
+        error = exc
+        if isinstance(exc, subprocess.CalledProcessError) and exc.output:
+            hung = exc.output
     got = sorted(int(f[5:-4]) for f in os.listdir(shots) if f.startswith("stop_") and f.endswith(".ppm"))
     missing = []
     for f, label in r["port_shots"]:
@@ -304,6 +336,8 @@ def run_port(r, out, extra_env):
         print("port:", hung)
     if missing:
         print("port: no picture for", " ".join(missing))
+    if error:
+        raise error
 
 
 def gb_board(rom):
@@ -322,7 +356,8 @@ def wait_port(cmd, cwd, env, log_path):
     """Runs the port until it exits. A port whose picture has not changed for SCREEN_DIFF_PORT_HANG retraces (default
     30000: longer than any sync point waits, a few seconds at PORT_SPEED=max) is hung (e.g. a game thread waiting for a
     message that never comes): it is stopped and "*** hang ..." is added to port.log, so the pictures it took before are
-    still kept. Returns that line, or None. SCREEN_DIFF_TIMEOUT (seconds, default 3600) stops it in any case."""
+    still kept. Failed or killed processes raise CalledProcessError after logging the reason.
+    SCREEN_DIFF_TIMEOUT (seconds, default 3600) stops it in any case."""
     import re, time
     limit = int(os.environ.get("SCREEN_DIFF_PORT_HANG", "30000"))
     deadline = time.time() + int(os.environ.get("SCREEN_DIFF_TIMEOUT", "3600"))
@@ -350,6 +385,8 @@ def wait_port(cmd, cwd, env, log_path):
     if hung:
         with open(log_path, "a") as log:
             log.write(hung + "\n")
+    if hung or p.returncode:
+        raise subprocess.CalledProcessError(p.returncode or 1, cmd, output=hung)
     return hung
 
 
@@ -397,22 +434,37 @@ def run_ares(r, out):
     if r["rng"]:
         env["ARES_REF_XCHECK_RNG"] = r["rng"]
         env["ARES_REF_RETRACES"] = os.path.join(out, "ares_retraces.txt")
-    if r["rng"] or any(r["moves"]):
+    if r["rng"] or any(r["moves"]) or r["fixture"]:
         env["ARES_REF_XCHECK"] = os.path.join(out, "ares_rng.txt")
     if r["hit"]:
         env["ARES_REF_HIT"] = "1"
     for side, moves in enumerate(r["moves"]):
         if moves:
             env["ARES_REF_MOVES%d" % (side + 1)] = moves
+    for key, value in r["fixture"].items():
+        env["ARES_REF_" + key.upper()] = str(value)
     link = os.path.join(out, "rom.z64")  # nall rewrites path arguments with spaces
     if os.path.lexists(link):
         os.remove(link)
     os.symlink(os.path.abspath(os.environ["ROM"]), link)
     exe = os.path.join(build, "ares_ref.exe" if os.name == "nt" else "ares_ref")
+    cache_frame, load_args = 0, []
+    if os.environ.get('SCREEN_DIFF_ARES_BOOT_CACHE'):
+        if r['sram'] or r['gb']:
+            raise ValueError('reference boot cache cannot be used with SRAM or Transfer Pak fixtures')
+        cache = runpy.run_path(os.path.join(HERE, 'boot_cache.py'))
+        scr, load_args, cache_frame = cache['prepare'](lines, os.environ['SCREEN_DIFF_ARES_BOOT_CACHE'],
+                                                     exe, os.environ['ROM'], out, r['rng'])
+    error = None
     with open(os.path.join(out, "ares.log"), "w") as log:
-        subprocess.run([exe, link, scr], env=env, stdout=log, stderr=subprocess.STDOUT,
-                       timeout=int(os.environ.get("SCREEN_DIFF_TIMEOUT", "3600")))
+        try:
+            subprocess.run([exe, link, scr] + load_args, env=env, stdout=log, stderr=subprocess.STDOUT,
+                           timeout=int(os.environ.get("SCREEN_DIFF_TIMEOUT", "3600")), check=True)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as exc:
+            error = exc
     os.remove(link)
+    if cache_frame:
+        cache['restore'](out, cache_frame)
     # ~130 frames per checkpoint at 460 KB each as PPM: keep them as PNG (about a fifth of that)
     try:
         from PIL import Image
@@ -427,6 +479,8 @@ def run_ares(r, out):
     empty = [l for _, l in r["shots"] if not os.listdir(os.path.join(adir, l))]
     if empty:
         print("ares: no picture for", " ".join(empty))
+    if error:
+        raise error
 
 
 def main():
@@ -451,16 +505,47 @@ def main():
         f.write("route %s\nwindow %d %d\nboot_offset %d\n" % ((os.path.abspath(route),) + r["window"] + (r["boot_offset"],)))
         for fr, label in r["shots"]:
             f.write("shot %d %s\n" % (fr, label))
+    failures = []
+    sides = [("port", "--ares-only" not in flags, lambda: run_port(r, out, extra)),
+             ("ares", "--port-only" not in flags, lambda: run_ares(r, out))]
     # @rng: ares first, so the port can replay the lag frames it recorded (ares_retraces.txt; a --port-only run uses
     # the one already in <out>)
-    if r["rng"] and "--port-only" not in flags:
-        run_ares(r, out)
-    if "--ares-only" not in flags:
-        run_port(r, out, extra)
-    if "--port-only" not in flags and not r["rng"]:
-        run_ares(r, out)
-    if r["syncs"]:
-        check_sync(out, len(r["syncs"]))
+    if r["rng"]:
+        sides.reverse()
+    for side, enabled, play in sides:
+        if enabled:
+            if side == "ares" and "--reuse-ares" in flags:
+                print("ares: reusing this run directory's reference captures")
+                continue
+            try:
+                play()
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as exc:
+                failures.append(side)
+                print("%s failed: %s" % (side, exc), flush=True)
+    sync = check_sync(out, len(r["syncs"])) if r["syncs"] else {}
+    validation = {"sides": {}, "issues": [], "ares_reused": "--reuse-ares" in flags}
+    for side, enabled in (("port", "--ares-only" not in flags), ("ares", "--port-only" not in flags)):
+        if not enabled:
+            continue
+        labels = [label for _, label in r["shots"]]
+        if side == "port":
+            captured = sum(os.path.isfile(os.path.join(out, "port", label + ".ppm")) for label in labels)
+        else:
+            captured = sum(any(name.endswith((".ppm", ".png")) for name in os.listdir(os.path.join(out, "ares", label)))
+                           if os.path.isdir(os.path.join(out, "ares", label)) else False for label in labels)
+        validation["sides"][side] = dict(expected_captures=len(labels), captures=captured, sync=sync.get(side))
+        if captured != len(labels):
+            validation["issues"].append("%s captured %d/%d checkpoints" % (side, captured, len(labels)))
+        if side in sync and sync[side]["recorded"] != len(r["syncs"]):
+            validation["issues"].append("%s recorded %d/%d sync points" % (side, sync[side]["recorded"], len(r["syncs"])))
+    if len(validation["sides"]) == 2 and sync:
+        if sync["port"]["timeouts"] != sync["ares"]["timeouts"]:
+            validation["issues"].append("port and ares timed out at different sync points")
+    validation["complete"] = not failures and not validation["issues"]
+    with open(os.path.join(out, "validation.json"), "w") as f:
+        json.dump(validation, f, indent=2)
+    for issue in validation["issues"]:
+        print("incomplete comparison:", issue)
     if r["rng"]:
         check_rng(out)
         if os.path.exists(os.path.join(out, "port_phase.txt")) and os.path.exists(os.path.join(out, "ares_phase.txt")):
@@ -468,15 +553,24 @@ def main():
             import phase_diff
             phase_diff.report(os.path.join(out, "port_phase.txt"), os.path.join(out, "ares_phase.txt"))
     print("%s: %d checkpoints, %d frames -> %s" % (os.path.basename(route), len(r["shots"]), r["end"], out))
+    if not validation["complete"]:
+        sys.exit(1)
 
 
 def check_sync(out, n):
     """How long each side waited at each sync point (a timeout: the event never came, so the two went apart)."""
+    result = {}
     for side in ("port", "ares"):
         path = os.path.join(out, side + "_sync.txt")
-        rows = [l.split() for l in open(path)] if os.path.exists(path) else []
+        rows = []
+        if os.path.exists(path):
+            with open(path) as f:
+                rows = [line.split() for line in f]
         waits = " ".join("%s:%s%s" % (r[2], r[5], "(timeout)" if "timeout" in r else "") for r in rows)
-        print("%s sync points reached %d/%d, waited %s" % (side, len(rows), n, waits or "-"))
+        timeouts = [int(r[1]) for r in rows if "timeout" in r]
+        result[side] = dict(recorded=len(rows), reached=len(rows) - len(timeouts), timeouts=timeouts)
+        print("%s sync points reached %d/%d, waited %s" % (side, result[side]["reached"], n, waits or "-"))
+    return result
 
 
 def check_rng(out):

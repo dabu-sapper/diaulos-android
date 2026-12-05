@@ -1466,7 +1466,7 @@ void func_841427DC(u8 *state) {
             func_8413F5F4(((unk_3ADCA0 *)state)->unk_0A + D_84186BD8,
                           ((unk_3ADCA0 *)state)->unk_0C + D_84186BDC,
                           func_80064650((u16)((BattleSnapshotDisplay *)D_84195218)[side].value,
-                                        ((BattleSnapshotDisplay *)D_84195218)[side].status));
+                                        (u8)((BattleSnapshotDisplay *)D_84195218)[side].status));
             break;
         case 11:
             // At most three slots are listed; 0xFF ends the list early.
