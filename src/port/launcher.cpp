@@ -2181,14 +2181,28 @@ class LauncherWindow : public Ship::GuiWindow {
         dl->AddRectFilled(P(x, y), P(x + w, y + h), Hex(Theme::card), 8 * mScale);
         dl->AddRect(P(x, y), P(x + w, y + h), Hex(Theme::cardBorder), 8 * mScale);
         Text(x + 14, y + 14, "ENHANCEMENTS", gFonts.body, Theme::text);
-        Text(x + 140, y + 15, "Additions to the original game. On by default; turn off any you do not want.", gFonts.small,
-             Theme::dim);
+        Text(x + 140, y + 15, "Additions to the original game. Turn off any you do not want.", gFonts.small, Theme::dim);
         if (Button("Done", x + w - 108, y + 9, 94, 26)) {
             mEnhancements = false;
+            mContinueWarning = false;
         }
         dl->AddRectFilled(P(x, y + 44), P(x + w, y + 45), Hex(Theme::cardBorder));
         const float lx = x + 14, cx = x + 190, tx = x + 370;
-        float ry = y + 60;
+        if (mContinueWarning) {
+            ContinueGlitchWarning(x, y + 45, w, h - 45);
+            return;
+        }
+        if (getenv("PORT_LAUNCHER_ENHANCEMENTS_PAGE") != nullptr && !mEnhancementsPageTestSet) { // test hook
+            mEnhancementsPageTestSet = true;
+            mEnhancementsPage = atoi(getenv("PORT_LAUNCHER_ENHANCEMENTS_PAGE")) != 0 ? 1 : 0;
+        }
+        // two pages: the enhancements every Stadium port has (hippodrome-utils docs/specs) and this game's own
+        // (docs/specs/game_specific/2)
+        {
+            const int p = Choice("enh-page", { "All games", "Stadium 2" }, mEnhancementsPage, lx, y + 56, 110);
+            if (p >= 0) mEnhancementsPage = p;
+        }
+        float ry = y + 98;
         auto row = [&](const char* name, const char* id, const char* hint, bool on) {
             Text(lx, ry + 5, name, gFonts.body);
             Text(tx, ry + 1, hint, gFonts.small, Theme::dim);
@@ -2196,7 +2210,23 @@ class LauncherWindow : public Ship::GuiWindow {
             ry += 52;
             return c;
         };
-        int c = row("Order queueing", "queue",
+        int c;
+        if (mEnhancementsPage == 1) {
+            c = row("Continues glitch fix", "continues",
+                    "In a Stadium cup, \"Continue w/o suspending\" uses up a continue as Continue does, so a\n"
+                    "lost battle can no longer be retried for free (the infinite continues glitch).",
+                    Port_Enh_ContinueGlitchFixEnabled() != 0);
+            if (c == 0) Port_Enh_SetContinueGlitchFixEnabled(1);
+            if (c == 1 && Port_Enh_ContinueGlitchFixEnabled()) {
+                if (CVarGetInteger("gEnhancements.ContinueGlitchWarned", 0) != 0) {
+                    Port_Enh_SetContinueGlitchFixEnabled(0);
+                } else {
+                    mContinueWarning = true;
+                }
+            }
+            return;
+        }
+        c = row("Order queueing", "queue",
                     "Against the COM, press Z while the turn plays out to pick your next order (A / B, then its\n"
                     "button). It is entered as soon as your menu comes up; Z takes it back, L goes back a step.",
                     Port_Enh_OrderQueueEnabled() != 0);
@@ -2229,6 +2259,36 @@ class LauncherWindow : public Ship::GuiWindow {
                 CVarSetInteger("gEnhancements.HueChoice", kModes[c]);
                 CVarSave();
             }
+        }
+    }
+
+    // Asked once before the infinite continues glitch fix is turned off (INFINITE_COUNTINUE_GLITCH_FIX.md's text);
+    // Yes turns it off and is remembered (gEnhancements.ContinueGlitchWarned), No leaves it on.
+    void ContinueGlitchWarning(float x, float y, float w, float h) {
+        const float lx = x + 24;
+        float ty = y + 18;
+        static const char* kLines[] = {
+            "The continue system is one of the most memorable things in the Stadium games. It gives a tangible reward",
+            "for superior play through risk management and hedging so that players optimize for completing a stadium",
+            "battle without having any of their Pokémon faint. The existence of this glitch undermines this critical",
+            "feature of the game and was clearly an oversight by the developers. We strongly encourage you to engage",
+            "with the continue system and bet that you will find it a joy to work with that allows for greater player",
+            "expression.",
+        };
+        for (const char* line : kLines) {
+            Text(lx, ty, line, gFonts.small);
+            ty += 20;
+        }
+        ty += 16;
+        Text(lx, ty, "Are you sure you want to re-enable the infinite continues glitch?", gFonts.body);
+        ty += 40;
+        if (Button("Yes", lx, ty, 94, 28)) {
+            CVarSetInteger("gEnhancements.ContinueGlitchWarned", 1);
+            Port_Enh_SetContinueGlitchFixEnabled(0); // (saves the CVars)
+            mContinueWarning = false;
+        }
+        if (Button("No", lx + 104, ty, 94, 28)) {
+            mContinueWarning = false;
         }
     }
 
@@ -2738,6 +2798,9 @@ class LauncherWindow : public Ship::GuiWindow {
     bool mSound = false;    // the sound panel instead of the player cards
     bool mEnhancements = false; // the enhancements panel instead of the player cards
     bool mEnhancementsTestOpened = false;
+    int mEnhancementsPage = 0;           // the Enhancements panel's page: 0 all games, 1 Stadium 2
+    bool mEnhancementsPageTestSet = false;
+    bool mContinueWarning = false;       // the continues glitch warning replaces the panel's rows
     bool mSoundTestOpened = false;
     bool mGraphicsTestOpened = false;
     int mPort = 0;          // whose controls it shows

@@ -29,6 +29,12 @@ void Port_Enh_SetSummaryBarsEnabled(int on);
 int Port_Enh_OrderQueueEnabled(void);
 void Port_Enh_SetOrderQueueEnabled(int on);
 
+// Infinite continues glitch fix (game_specific/2/INFINITE_COUNTINUE_GLITCH_FIX): gEnhancements.ContinueGlitchFix
+// (PORT_CONTINUE_GLITCH_FIX=0/1 overrides it). "Continue w/o suspending" uses up a continue as Continue does.
+// gEnhancements.ContinueGlitchWarned: the launcher's warning was answered Yes once, so it is not shown again.
+int Port_Enh_ContinueGlitchFixEnabled(void);
+void Port_Enh_SetContinueGlitchFixEnabled(int on);
+
 // Trainer memory (TRAINER_MEMORY): gEnhancements.TrainerMemory (PORT_TRAINER_MEMORY=0/1 overrides it). The memory is
 // <save>.memory beside the save (read on first use), written when it changed. Battles keep it up to date even while
 // the setting is off; the setting decides whether the screen and the cards use it.

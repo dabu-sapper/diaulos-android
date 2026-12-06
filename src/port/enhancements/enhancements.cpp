@@ -60,6 +60,14 @@ extern "C" void Port_Enh_SetOrderQueueEnabled(int on) {
     SetSetting("gEnhancements.OrderQueue", on);
 }
 
+extern "C" int Port_Enh_ContinueGlitchFixEnabled(void) {
+    return Setting("PORT_CONTINUE_GLITCH_FIX", "gEnhancements.ContinueGlitchFix");
+}
+
+extern "C" void Port_Enh_SetContinueGlitchFixEnabled(int on) {
+    SetSetting("gEnhancements.ContinueGlitchFix", on);
+}
+
 extern "C" int Port_Enh_TrainerMemoryEnabled(void) {
     return Setting("PORT_TRAINER_MEMORY", "gEnhancements.TrainerMemory");
 }
