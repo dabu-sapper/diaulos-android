@@ -1585,9 +1585,10 @@ void func_84142B78(void *arg0)
     }
 }
 
+// The quit prompt's pointing hand (panel kind 14): drawn beside NO or YES, the choice in the panel's s32 at +4.
 void func_84142DCC(void *arg0) {
     u8 *base = (u8 *)arg0;
-    u8 index = base[7];
+    u8 index = ((unk_3ADCA0 *)base)->unk_04; // PORT: the N64 read byte 7, the low byte of the big-endian s32 at +4
     u8 *entry = base;
     entry += index << 2;
     if ((base[8] & 1) == 0 && (base[8] & 2) == 0 && base[0] == 14) {
