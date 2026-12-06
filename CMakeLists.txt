@@ -171,6 +171,7 @@ list(APPEND PORT_GAME_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/por
      # enhancements that read and draw the battle's own state (hippodrome-utils docs/specs)
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/order_queue.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/battle_cards.c
+     ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/card_models.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/memory_screen.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/hue_choice.c)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/cmake/ultralib_sources.txt)

@@ -6,7 +6,8 @@
 //
 // The battle code (battle_cards.c) publishes what the cards show each frame; this file only draws it. Each card: the
 // name and level, an HP bar (the numbers for the player's own side only) with a status dot, one row per move (its
-// type's colour; "-" while not revealed) and the Speed or its estimated range. (The cards' 3D models come later.)
+// type's colour; "-" while not revealed) and the Speed or its estimated range. Its picture is its own animated copy of
+// the Pokémon's 3D model (card_models.c draws them into one off-screen picture per side, which this file creates).
 #include "enhancements.h"
 #include "overlay_draw.h"
 
@@ -15,15 +16,44 @@
 #include <libultraship/libultraship.h>
 #include <ship/window/gui/Gui.h>
 #include <ship/window/gui/GuiWindow.h>
+#include <fast/Fast3dWindow.h>
+#include <fast/interpreter.h>
 
 #include <algorithm>
+#include <atomic>
 #include <cfloat>
 #include <cmath>
 #include <cstdio>
 #include <memory>
 #include <string>
 
+namespace Port {
+std::shared_ptr<Fast::Fast3dWindow> GetWindow(); // Engine.cpp
+} // namespace Port
+
 namespace {
+
+// the cards' model pictures (card_models.c draws into them): created on the render thread, read by the game thread.
+// One picture per side, a row of cells each.
+std::atomic<int> gCardFb[2] = { 0, 0 };
+ImTextureID gCardTexture[2] = { 0, 0 };
+
+void EnsureCardPictures() {
+    auto window = Port::GetWindow();
+    auto interp = window ? window->GetInterpreterWeak().lock() : nullptr;
+    if (!interp) return;
+    for (int s = 0; s < 2; s++) {
+        if (gCardFb[s].load() <= 0) {
+            // fixed size, no widescreen adjustment: the game's coordinates are the picture's pixels
+            const int fb = gfx_create_framebuffer(PORT_ENH_CARD_ATLAS_W, PORT_ENH_CARD_CELL, PORT_ENH_CARD_ATLAS_W,
+                                                  PORT_ENH_CARD_CELL, 0, false);
+            if (fb > 0) gCardFb[s].store(fb);
+        }
+        if (gCardFb[s].load() > 0) {
+            gCardTexture[s] = (ImTextureID)interp->GetCurrentRenderingAPI()->GetFramebufferTextureId(gCardFb[s].load());
+        }
+    }
+}
 
 using PortOverlay::Rgba;
 using PortOverlay::Text;
@@ -92,14 +122,31 @@ void DrawCard(ImDrawList* dl, ImFont* f, const PortEnhBattleView& v, int s, int 
 
     dl->AddRectFilled(p0, p1, active ? Rgba(0x28, 0x34, 0x58, 0xF0) : Rgba(0x14, 0x18, 0x28, 0xE8), h * 0.12f);
     if (active) dl->AddRect(p0, p1, Rgba(0xF8, 0xD8, 0x30, 0xFF), h * 0.12f, 0, std::max(1.0f, h * 0.025f));
-    if (c.flags & HU_CARD_F_SUBSTITUTE) { // behind a substitute: a white inner frame
-        const float in = std::max(2.0f, h * 0.04f);
-        dl->AddRect(ImVec2(p0.x + in, p0.y + in), ImVec2(p1.x - in, p1.y - in), Rgba(0xFF, 0xFF, 0xFF, 0xC0),
-                    h * 0.10f, 0, std::max(1.0f, h * 0.02f));
+
+    // the picture, on the card's outer side (the left trainer's on the left, the right trainer's on the right), the
+    // text column beside it
+    const bool right = (s == 1);
+    const float m = std::min(h - 2 * pad, w * 0.34f);
+    const ImVec2 m0(right ? p1.x - pad - m : p0.x + pad, p0.y + (h - m) / 2), m1(m0.x + m, m0.y + m);
+    dl->AddRectFilled(m0, m1, Rgba(0x30, 0x3C, 0x60, 0xFF), m * 0.18f);
+    if (v.modelReady[s][i] && gCardTexture[s]) {
+        // the right trainer's cards show their models mirrored, so they face the left trainer's
+        const float cu = 1.0f / HU_SIDE_MAX, u0 = i * cu, u1 = (i + 1) * cu;
+        const ImVec2 uv0(right ? u1 : u0, 0.0f), uv1(right ? u0 : u1, 1.0f);
+        dl->AddImageRounded(gCardTexture[s], m0, m1, uv0, uv1, IM_COL32_WHITE, m * 0.18f);
+    } else {
+        char dex[8];
+        snprintf(dex, sizeof dex, "%u", v.species[s][i]);
+        const float ds = m * 0.32f;
+        const ImVec2 d = f->CalcTextSizeA(ds, FLT_MAX, 0, dex);
+        dl->AddText(f, ds, ImVec2((m0.x + m1.x - d.x) / 2, (m0.y + m1.y - d.y) / 2), Rgba(0xFF, 0xFF, 0xFF, 0xB0), dex);
+    }
+    if (c.flags & HU_CARD_F_SUBSTITUTE) {
+        dl->AddRect(m0, m1, Rgba(0xFF, 0xFF, 0xFF, 0xC0), m * 0.18f, 0, std::max(1.0f, m * 0.05f));
     }
 
     // The text column: name, HP, one move per row, then Speed.
-    const float x = p0.x + pad, tw = w - 2 * pad;
+    const float x = right ? p0.x + pad : m1.x + pad, tw = (right ? m0.x : p1.x) - pad - x;
     const float row = (h - 2 * pad) / (HU_CARD_MOVES + 3), ts = row * 0.86f;
     float y = p0.y + pad;
     const ImU32 white = Rgba(0xFF, 0xFF, 0xFF, alpha);
@@ -162,6 +209,7 @@ class SummaryBarsWindow : public Ship::GuiWindow {
     }
     void Draw() override {
         if (!Port_Enh_SummaryBarsEnabled()) return;
+        EnsureCardPictures();
         PortEnhBattleView v;
         if (!Port_Enh_LatestBattle(&v)) return;
         const ImGuiViewport* vp = ImGui::GetMainViewport();
@@ -193,7 +241,7 @@ class SummaryBarsWindow : public Ship::GuiWindow {
         ImDrawList* dl = ImGui::GetWindowDrawList();
         dl->PushClipRect(ImVec2(vp->Pos.x, top), ImVec2(vp->Pos.x + W, vp->Pos.y + H), false);
         const float margin = H * 0.012f, gap = H * 0.008f;
-        const float cw = std::min(side - 2 * margin, H * 0.30f);
+        const float cw = std::min(side - 2 * margin, H * 0.34f);
         const float ch = (H - 2 * margin - (HU_SIDE_MAX - 1) * gap) / HU_SIDE_MAX;
         // (the smallest text with a '-' in it: the Speed line, DrawCard's ts * 0.85)
         ImFont* f = Port::CardFont(ch / (HU_CARD_MOVES + 3) * 0.86f * 0.85f);
@@ -219,6 +267,10 @@ class SummaryBarsWindow : public Ship::GuiWindow {
 };
 
 } // namespace
+
+extern "C" int Port_Enh_CardModelFramebuffer(int side) {
+    return (side == 0 || side == 1) ? gCardFb[side].load() : 0;
+}
 
 extern "C" void Port_Enh_InstallOverlay(void* gui) {
     static bool added = false;

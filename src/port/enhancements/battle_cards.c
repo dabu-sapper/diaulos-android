@@ -25,6 +25,7 @@
 
 #include "enhancements/enhancements.h"
 #include "enhancements/battle_cards.h"
+#include "enhancements/card_models.h"
 
 #include <hippodrome/speed_estimate.h>
 #include <hippodrome/summary_card.h>
@@ -180,6 +181,7 @@ static struct {
     hu_speed_range fallback;
 } sSpeedSeen;
 static s32 sSpeedCompared;
+static const u8* sTransformedInto[2][6]; // a transformed card's target (its party row), for its model
 
 static s32 CardOfRow(s32 s, s32 row) {
     return (row >= 0 && row < 6) ? sCardOfRow[s][row] : -1;
@@ -296,6 +298,8 @@ void Port_EnhBattleBegin(void) {
     InitSide(0);
     InitSide(1);
     InitMemory();
+    memset(sTransformedInto, 0, sizeof(sTransformedInto));
+    PortEnh_CardModelsFree();
     sReady = 1;
     EnhLog("battle: viewer %d, cards %d/%d (brought %d/%d), mode 0x%04x", (int)sViewer, sSides[0].count,
            sSides[1].count, sSides[0].brought, sSides[1].brought, D_8009DF70 != NULL ? D_8009DF70->unk_00 : 0xFFFF);
@@ -420,6 +424,7 @@ void Port_EnhMovePresented(int side, int move) {
         s32 oc = CardOfRow(o, sShownRow[o]);
         hu_speed_range copied = (oc >= 0) ? hu_card_shown_speed(&sSides[o].cards[oc]) : card->speed;
         hu_side_transform(&sSides[side], c, D_84195208[side][0], copied);
+        if (c < 6) sTransformedInto[side][c] = Row(o, sShownRow[o]);
         EnhLog("transform: side %d card %d into species %u", side, (int)c, D_84195208[side][0]);
     }
 }
@@ -488,6 +493,8 @@ static void Publish(void) {
                 }
             }
             v.speed[s][i] = sr;
+            v.modelReady[s][i] = (u8)PortEnh_CardModelReady(s, i);
+            v.species[s][i] = c->model_species;
         }
     }
     Port_Enh_PublishBattle(&v);
@@ -525,7 +532,21 @@ void Port_EnhBattleFrame(void) {
     Publish();
 }
 
+// The cards' models: each card's own Pokémon (its target's while transformed), drawn after the HUD.
+void Port_EnhBattleDraw(void) {
+    s32 s, i;
+    if (!sReady || !Port_Enh_SummaryBarsEnabled()) return;
+    for (s = 0; s < 2; s++) {
+        for (i = 0; i < sSides[s].count; i++) {
+            const u8* into = (sSides[s].cards[i].flags & HU_CARD_F_TRANSFORMED) ? sTransformedInto[s][i] : NULL;
+            PortEnh_CardModelsLoad(s, i, into != NULL ? into : Row(s, sRowOfCard[s][i]));
+        }
+    }
+    PortEnh_CardModelsDraw(sSides);
+}
+
 void Port_EnhBattleEnd(void) {
+    PortEnh_CardModelsFree();
     if (sReady && sHasKey) {
         Port_Enh_SaveMemory();
     }

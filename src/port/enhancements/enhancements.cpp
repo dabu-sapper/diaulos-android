@@ -98,6 +98,12 @@ extern "C" void Port_Enh_SaveMemory(void) {
     }
 }
 
+extern "C" int Port_Enh_BattleDisplayListRoom(void) {
+    // the twelve card models' display lists (each up to ~32 KB, with the species' effect callbacks) on top of the
+    // battle's own; Stadion found the battle's list too small for them, so the cards' models flickered
+    return Port_Enh_SummaryBarsEnabled() ? 0x30000 : 0;
+}
+
 // ---- the summary bars' view (game thread -> render thread) ----
 
 namespace {
