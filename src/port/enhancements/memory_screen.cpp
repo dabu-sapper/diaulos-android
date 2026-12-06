@@ -1,25 +1,54 @@
 // The trainer memory screen's window (memory_screen.c keeps its state and publishes what it shows), Stadion's
 // memory_screen.cpp: drawn by ImGui over the "Choose from which entry?" dialog, on the game's 4:3 stage (640 x 480
 // units) scaled to the picture. Closed, only a hint shows in the bottom right corner; open, a window lists the trainers
-// on the left and the highlighted one's team on the right: each Pokémon's dex number, name, level, speed estimate and
+// on the left and the highlighted one's picture and team on the right: each Pokémon's dex number, name, level, speed estimate and
 // the moves seen. It expands from its middle, then its contents fade in (hu_window_anim, as the game's windows do).
-// (Stadion shows each Pokémon's icon and the trainer's portrait; Diaulos has no way to draw those here yet.)
+// (Stadion also shows each Pokémon's icon; Diaulos has no icons for it yet: their dex numbers instead.)
 #include "enhancements.h"
 #include "overlay_draw.h"
 
 #include <libultraship/libultraship.h>
+#include <fast/Fast3dWindow.h>
+#include <fast/interpreter.h>
 #include <ship/window/gui/Gui.h>
 #include <ship/window/gui/GuiWindow.h>
 
 #include <algorithm>
 #include <cfloat>
 #include <cstdio>
+#include <map>
 #include <memory>
 
 using PortOverlay::Rgba;
 using PortOverlay::Text;
 
+namespace Port {
+std::shared_ptr<Fast::Fast3dWindow> GetWindow(); // Engine.cpp
+} // namespace Port
+
 namespace {
+
+// a trainer picture's texture, made on first use (render thread)
+std::map<int32_t, ImTextureID> gPortraitTextures;
+
+ImTextureID PortraitTexture(int32_t id) {
+    if (id < 0) return nullptr;
+    auto it = gPortraitTextures.find(id);
+    if (it != gPortraitTextures.end()) return it->second;
+    int32_t w = 0, h = 0;
+    const uint8_t* rgba = Port_Enh_Portrait(id, &w, &h);
+    auto window = Port::GetWindow();
+    auto interp = window ? window->GetInterpreterWeak().lock() : nullptr;
+    if (rgba == nullptr || !interp) return nullptr;
+    auto* api = interp->GetCurrentRenderingAPI();
+    const uint32_t tex = api->NewTexture();
+    api->SelectTexture(0, tex);
+    api->SetSamplerParameters(0, true, 0, 0);
+    api->UploadTexture(rgba, w, h);
+    ImTextureID out = api->GetTextureById((int)tex);
+    gPortraitTextures[id] = out;
+    return out;
+}
 
 // the window on the stage, above the hint's line
 constexpr float kWinX = 24.0f, kWinY = 40.0f, kWinW = 592.0f, kWinH = 404.0f;
@@ -121,10 +150,20 @@ class MemoryScreenWindow : public Ship::GuiWindow {
         // the highlighted trainer's team
         const float x = kWinX + kListW + 30.0f, w = kWinX + kWinW - 12.0f - x;
         float y = listY;
-        if (v.cursor >= 0 && v.cursor < PORT_MEM_ROWS && v.reached[v.cursor]) {
-            Txt(x, y, 18.0f, w, v.rowNames[v.cursor], Col(0xFF, 0xFF, 0xFF, 0xFF));
+        // the trainer's picture (once met), its name beside it
+        ImTextureID portrait = PortraitTexture(v.portrait);
+        const float pic = 52.0f;
+        if (portrait != nullptr) {
+            Rect(x, y, pic, pic, Col(0x30, 0x3C, 0x60, 0xFF), 6.0f);
+            mDl->AddImageRounded(portrait, P(x, y), P(x + pic, y + pic), ImVec2(0, 0), ImVec2(1, 1),
+                                 Col(0xFF, 0xFF, 0xFF, 0xFF), 6.0f * mScale);
         }
-        y += 30.0f;
+        if (v.cursor >= 0 && v.cursor < PORT_MEM_ROWS && v.reached[v.cursor]) {
+            const float nx = portrait != nullptr ? x + pic + 12.0f : x;
+            Txt(nx, portrait != nullptr ? y + (pic - 18.0f) / 2 : y, 18.0f, x + w - nx, v.rowNames[v.cursor],
+                Col(0xFF, 0xFF, 0xFF, 0xFF));
+        }
+        y += portrait != nullptr ? pic + 8.0f : 30.0f;
         if (v.teamCount == 0) {
             Txt(x, y, 14.0f, w, Port_PortString("PORT_MEMORY_TEAM_UNKNOWN"), Col(0xA0, 0xA0, 0xA0, 0xFF));
             return;

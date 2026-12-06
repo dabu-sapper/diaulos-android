@@ -8,7 +8,9 @@
 #include <cstdio>
 #include <cstdlib>
 #include <mutex>
+#include <map>
 #include <string>
+#include <vector>
 
 extern "C" int Port_Enh_Log(void) {
     static const int on = [] {
@@ -146,4 +148,36 @@ extern "C" int Port_Enh_LatestMemory(PortEnhMemoryView* out) {
     }
     *out = gMemView;
     return 1;
+}
+
+// ---- trainer pictures (game thread -> render thread) ----
+
+namespace {
+struct Portrait {
+    std::vector<uint8_t> rgba;
+    int32_t w, h;
+};
+std::mutex gPortraitMutex;
+std::map<int32_t, Portrait> gPortraits;
+} // namespace
+
+extern "C" int Port_Enh_HasPortrait(int32_t id) {
+    std::lock_guard<std::mutex> lock(gPortraitMutex);
+    return gPortraits.count(id) != 0;
+}
+
+extern "C" void Port_Enh_SetPortrait(int32_t id, const uint8_t* rgba, int32_t w, int32_t h) {
+    std::lock_guard<std::mutex> lock(gPortraitMutex);
+    if (gPortraits.count(id) == 0 && w > 0 && h > 0) {
+        gPortraits[id] = Portrait{ std::vector<uint8_t>(rgba, rgba + (size_t)w * h * 4), w, h };
+    }
+}
+
+extern "C" const uint8_t* Port_Enh_Portrait(int32_t id, int32_t* w, int32_t* h) {
+    std::lock_guard<std::mutex> lock(gPortraitMutex);
+    auto it = gPortraits.find(id);
+    if (it == gPortraits.end()) return nullptr;
+    *w = it->second.w;
+    *h = it->second.h;
+    return it->second.rgba.data(); // (never changed or freed once set)
 }
