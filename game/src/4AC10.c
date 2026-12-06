@@ -252,7 +252,7 @@ void func_8004B314(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_8004B09C(arg0, arg1, arg2, arg3, D_80095114, 0xF0, 0xD4, 0x68, 1);
 }
 
-extern void func_800459AC(u8 *image, u8 format, u8 size, u16 width, s32 height, s32 swapped, s32 palette, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
+extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 // PORT: GfxRect_DrawTextured is declared in 44E70.h
 
 // Draws a nine-slice frame from the single texture in arg4. The four corners are drawn at the texture's own size and

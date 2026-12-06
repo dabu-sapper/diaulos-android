@@ -629,7 +629,7 @@ void func_816054FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 /* mkdraft:func_8160551C begin */
 extern u8 *func_8004CA60(u8 *);
-extern void func_800459AC(u8 *, u8, u8, u16, u16, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_8160551C(void) {
     func_800459AC(

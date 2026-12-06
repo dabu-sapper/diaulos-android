@@ -230,7 +230,7 @@ void func_88504A54(void) {
 //@src/4CC20.c
 
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_800459AC(u16 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_800459AC(u16 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 // Phase of the horizontal wobble; bits 4-15 index the D_80087E50 sine table.
 extern f32 D_80087E50[];
 

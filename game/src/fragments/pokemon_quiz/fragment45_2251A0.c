@@ -283,7 +283,7 @@ extern Gfx *D_800D0510;
 // PORT: D_80094E38 is declared in a header
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
-extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 void func_8AB00858(s32 arg0, s32 arg1) {
     s32 var_s0;

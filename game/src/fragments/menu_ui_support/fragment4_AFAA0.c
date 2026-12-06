@@ -406,7 +406,7 @@ s32 func_81802BF0(s32 arg0) {
 }
 
 extern u8 *func_8004CA60(u8 *);
-extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 func_81802BF0(s32);
 s32 func_81802C14(u8 *arg0) {
     s32 result;

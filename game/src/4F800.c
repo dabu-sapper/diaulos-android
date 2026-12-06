@@ -128,8 +128,7 @@ void func_8004EE94(void) {
 // Same layout as TextureRenderHeader in 4CC20.c: texture data begins after this eight-byte header.
 //@src/4CC20.c
 
-extern void func_800459AC(u8 *image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette, s32 cms,
-                          s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
+extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 // Draws the border of the width x height box at (x, y) from four corner textures. Each corner is drawn
 // at its own size; the edges between corners are drawn with dsdx or dtdy 0, which repeats the
