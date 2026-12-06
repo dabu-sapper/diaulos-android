@@ -2224,6 +2224,11 @@ class LauncherWindow : public Ship::GuiWindow {
                     mContinueWarning = true;
                 }
             }
+            c = row("Harder vs Rival", "rival",
+                    "The Rival brings six Pokémon instead of three: Gengar, Celebi and Magneton join him in round 1,\n"
+                    "Mew, Snorlax and Tyranitar in round 2. Off by default.",
+                    Port_Enh_HarderRivalEnabled() != 0);
+            if (c >= 0) Port_Enh_SetHarderRivalEnabled(c == 0);
             return;
         }
         c = row("Order queueing", "queue",
