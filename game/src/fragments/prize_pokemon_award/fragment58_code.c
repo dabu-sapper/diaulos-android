@@ -891,7 +891,7 @@ void func_83401E64(void) {
 
 // PORT: func_8004C990 is declared in port_types.h
 // PORT: func_8004D19C is declared in port_types.h
-extern void Audio_SetPreset(u8);
+extern void Audio_SetPreset(s32);
 
 // Records copied wholesale by the stage setup cases below: D_83404848 gets
 // 0x40 bytes from D_83403D8C and D_83404188 gets 0xA4 bytes from D_83403CC4.
@@ -1225,13 +1225,13 @@ void func_83402F08(void) {
 }
 
 /* mkdraft:func_83402FE8 begin */
-extern s32 StageContext_GetFadeMode(void);
+extern u8 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromOpaque(s32);
 extern s32 StageFade_StartFromTransparent(s32);
-extern void Audio_SetPreset(u8);
+extern void Audio_SetPreset(s32);
 extern void func_80021ED8(s32);
 extern void func_800225C4(s32);
-extern void ModelAnim_SetAnimation(u8 *, s16);
+extern void ModelAnim_SetAnimation(u8 *, s32);
 extern void func_87F0DBFC(u8 *arg0, s32 arg1, u8 arg2, s32 arg3);
 extern void func_87F0DC3C(u8 *arg0);
 extern void func_87F0DC4C(u8 *arg0);

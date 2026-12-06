@@ -353,7 +353,7 @@ void func_8414B73C(void) {
     }
 }
 
-extern u32 func_8414A258(void);
+extern u16 func_8414A258(void);
 s32 func_8414B7BC(u8 side) {
     s32 result;
 
@@ -370,7 +370,7 @@ s32 func_8414B7BC(u8 side) {
     return result;
 }
 
-extern u32 func_8414A258(void);
+extern u16 func_8414A258(void);
 s32 func_8414B878(u8 side) {
     u8 other;
     s32 result = 0;
@@ -390,7 +390,7 @@ s32 func_8414B878(u8 side) {
 }
 
 /* mkdraft:func_8414B958 begin */
-extern u32 func_8414A258(void);
+extern u16 func_8414A258(void);
 
 s32 func_8414B958(u8 arg0) {
     u32 factor;

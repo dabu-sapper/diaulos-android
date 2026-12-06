@@ -154,10 +154,10 @@ extern void GbAudio_UpdateChannelIfEnabled(u8 arg0);
 extern void GbAudio_UpdateSquare1Registers(u8 arg0);
 extern void GbAudio_UpdateSquare2Registers(u8 arg0);
 extern void GbAudio_UpdateNoiseRegisters(u8 arg0);
-extern void func_8003364C(u8 arg0);
-extern void func_800337D8(u8 arg0);
-extern void func_80033864(u8 arg0);
-extern void func_8003386C(u8 arg0);
+extern void func_8003364C(s32 arg0);
+extern void func_800337D8(s32 arg0);
+extern void func_80033864(s32 arg0);
+extern void func_8003386C(s32 arg0);
 // No FAKE construct in this body. The u8 formals above are the real types: every
 // callee masks its own argument (andi a0,a0,0xff in its jal delay slot), and a
 // u8-parameter definition of the wrappers reproduces retail 9/9 (t36.py), while

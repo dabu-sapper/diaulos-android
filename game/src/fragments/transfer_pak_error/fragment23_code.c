@@ -404,7 +404,7 @@ s32 func_82A00ABC(s32 arg0, UiNode *arg1) {
     return 0;
 }
 
-s32 func_800060E8();
+u8 func_800060E8();
 s8 func_8005D8CC(s32);
 s8 func_8005D92C(s32);
 

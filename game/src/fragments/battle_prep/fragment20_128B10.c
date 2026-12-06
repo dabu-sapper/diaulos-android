@@ -62,7 +62,7 @@ void RecordSelection_ChooseSortedIndices(s32 *output, s32 draw_count, s32 pool_c
 }
 
 extern void func_800619E8(void *);
-s32 func_80061B88(u8, u8, void *);
+s32 func_80061B88(s32, u16, void *);
 
 void func_82600CF4(void *arg0) {
     (*(s32 *)((u8 *)(arg0) + (8))) = func_80061B88((*(u8 *)((u8 *)(arg0) + (0))), (*(u8 *)((u8 *)(arg0) + (0x1D))), arg0);
@@ -888,7 +888,7 @@ void func_82602888(void) {
 }
 
 
-extern s32 func_8006AD10(u16, s16, s16);
+extern s32 func_8006AD10(u16, s32, s32);
 extern s32 func_80054AA0(s32);
 extern void func_80054AF4(s32);
 

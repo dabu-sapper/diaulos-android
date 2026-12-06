@@ -1085,7 +1085,7 @@ extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);// PORT: as
 // PORT: func_8AC0665C is declared in fragment43.h
 // PORT: func_8AC0672C is declared in fragment43.h
 // PORT: func_8AC05F00 is declared in fragment43.h
-extern void func_8004B314(s16, s16, s32, s32);
+extern void func_8004B314(s32, s32, s32, s32);
 extern void func_8004D998(s32, s32, u8 *, s32, s32);
 // Declared with an int return (as an implicit declaration would give); the call's v0 def affects register allocation.
 extern s32 Ui_DrawGradientQuad(s32, s32, s32, s32, void *, void *);

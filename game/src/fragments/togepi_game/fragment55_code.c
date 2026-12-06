@@ -2998,7 +2998,7 @@ void func_86708944(void) {
     }
 }
 
-extern s32 StageContext_GetFadeMode(void);
+extern u8 StageContext_GetFadeMode(void);
 extern s32 StageFade_StartFromOpaque(s32);
 // PORT: func_8003F1DC is declared in port_types.h
 extern void func_8003F114(u8 *, s16, s16, void *);

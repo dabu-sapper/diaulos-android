@@ -182,7 +182,7 @@ s32 GbPak_ReadIdAndDetectRam(s32 port, u8 *previous_state, u8 *ram_buffer) {
     return result;
 }
 
-extern s32 func_8005D92C(s32);
+extern u8 func_8005D92C(s32);
 s32 GbPak_ValidateAndRefresh(s32 arg0, u8 *arg1, u8 *arg2) {
     u8 *state;
     struct {

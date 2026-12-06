@@ -3776,7 +3776,7 @@ void func_8260EA60(void *arg0, s32 arg1) {
 /* mkdraft:func_8260ED40 begin */
 extern s32 func_8006CEE8(u16);
 extern s32 func_8006CF70(s16);
-void func_8006D068(void *, s32, u16, s16, s32, s32);
+void func_8006D068(void *, s32, u16, s32, s32, s32);
 
 // Draw the panel anchored at (arg0->0x14 + arg0->0x10, arg0->0x16 + arg0->0x12) from the
 // sub-block at D_8261A490.context + 0x900: three fixed labels (string ids 0x33/0x34/0x37 of group
@@ -4003,7 +4003,7 @@ void func_8260F4E4(PokeIconSlot44300 *arg0) {
 }
 
 extern s32 func_8006456C(s32);
-extern s32 Pokemon_GetDisplaySpecies(void *);
+extern u16 Pokemon_GetDisplaySpecies(void *);
 extern s32 func_8003F970(s32, u16);
 s32 func_8260F6C8(void *arg0, u8 **arg1, s32 arg2) {
     struct ResultSlot {

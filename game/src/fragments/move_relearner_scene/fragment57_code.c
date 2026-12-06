@@ -3708,7 +3708,7 @@ s32 func_83307C2C(s32 arg0) {
 
 extern s32 D_8330AC58;
 extern s32 D_83308E84[];
-extern s32 StageContext_GetFadeMode(void);
+extern u8 StageContext_GetFadeMode(void);
 extern void ModelAnim_SetAnimation(void *, s32);
 extern void StageContext_SetClearColor(u16);
 extern s32 StageFade_StartFromOpaque(s32);

@@ -579,9 +579,9 @@ void func_841098FC(Vec3f *arg0) {
 }
 /* mkdraft:func_841098FC end */
 
-extern s32 func_8411E46C(ActivePokemon *, s32);
-extern s32 func_8411E580(ActivePokemon *, s32);
-extern s32 func_8411ED40(ActivePokemon *, s32);
+extern u8 func_8411E46C(ActivePokemon *, s32);
+extern u8 func_8411E580(ActivePokemon *, s32);
+extern u8 func_8411ED40(ActivePokemon *, s32);
 void func_84109A18(ActivePokemon *arg0, Vec3f *pos) {
     Vec3f offset;
     Vec3f rotated;

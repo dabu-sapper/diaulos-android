@@ -230,7 +230,7 @@ s32 func_8F500544(void) {
     return result;
 }
 
-extern s32 StageContext_GetFadeMode(void);
+extern u8 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromTransparent(s32);
 s32 func_8F500774(s32 incoming) {
     s32 state = incoming;

@@ -17,7 +17,7 @@ extern void _bzero(void *, s32);
 extern void _bzero(void *, s32);
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
-int func_8AB023EC(); // the declaration this file uses below
+u16 func_8AB023EC(); // the declaration this file uses below
 
 
 
@@ -832,7 +832,7 @@ s32 func_8AB07538(s32 arg0) {
 }
 
 /* mkdraft:func_8AB07A34 begin */
-extern int func_8AB023EC();
+extern u16 func_8AB023EC();
 extern void func_80021ED8(s32);
 extern void func_800545B4(s32, s32);
 

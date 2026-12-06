@@ -267,7 +267,7 @@ s32 func_8180128C(u8 *arg0) {
     return func_8004CA24((u16 *)arg0) * scale * value;
 }
 
-extern s32 StageContext_GetFadeMode(void);
+extern u8 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromOpaque(s32);
 s32 func_8180132C(s32 arg0) {
     switch (StageContext_GetFadeMode()) {

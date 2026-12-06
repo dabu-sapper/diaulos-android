@@ -14,7 +14,7 @@ extern void BgStage_DrawFrame(); // PORT: declaration kept from the port branch 
 extern void Font_DisableTwoCycleTexturing(void); // PORT: declaration kept from the port branch (merge)
 extern void Font_EnableTwoCycleTexturing(void); // PORT: declaration kept from the port branch (merge)
 extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle); // PORT: declaration kept from the port branch (merge)
-extern s32 StageContext_GetFadeMode(void); // PORT: declaration kept from the port branch (merge)
+extern u8 StageContext_GetFadeMode(void); // PORT: declaration kept from the port branch (merge)
 extern void func_80008648(); // PORT: declaration kept from the port branch (merge)
 extern void func_800226C0(s32); // PORT: declaration kept from the port branch (merge)
 extern void func_80049064(s32 arg0, s32 arg1, s32 arg2, const char *arg3); // PORT: declaration kept from the port branch (merge)

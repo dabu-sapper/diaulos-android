@@ -720,7 +720,7 @@ void func_82E02658(void) {
     func_80008648();
 }
 
-extern s32 StageContext_GetFadeMode(void);
+extern u8 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromTransparent(s32);
 extern void func_800225C4(s32);
 

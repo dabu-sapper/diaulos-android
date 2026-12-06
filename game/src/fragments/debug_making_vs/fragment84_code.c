@@ -441,7 +441,7 @@ loop_2:
 }
 /* mkdraft:func_8FC0117C end */
 
-extern s32 func_8005D92C(s32);
+extern u8 func_8005D92C(s32);
 void func_8FC01288(void) {
     if ((func_8005D92C(0) != 0xD) &&
         (*(u8 *)((u8 *)&D_8FC0243C + 0) != 0)) {
@@ -469,7 +469,7 @@ void func_8FC01288(void) {
     *(u8 *)((u8 *)&D_8FC02830 + 1) = 0;
 }
 
-extern u8 D_8FC02831; extern u8 D_8FC0C6FB; extern u8 func_8005D8CC(s32); extern s32 func_8005D92C(s32); extern void func_8FC00FD0(void); extern void func_80057908(u8); extern void func_8FC0117C(void); extern void func_8FC01288(void);
+extern u8 D_8FC02831; extern u8 D_8FC0C6FB; extern u8 func_8005D8CC(s32); extern u8 func_8005D92C(s32); extern void func_8FC00FD0(void); extern void func_80057908(u8); extern void func_8FC0117C(void); extern void func_8FC01288(void);
 void func_8FC0135C(void) {
     s32 result;
     D_8FC02831 = 4;

@@ -215,7 +215,7 @@ void func_88103D30(Box *arg0) {
 
 
 
-extern s32 GbTower_PollPortState(s8);
+extern s32 GbTower_PollPortState(s32);
 // Per-frame update. unk_16C counts up to 2 and then runs the GbTower_PollPortState checks on port
 // D_88006868 that set the result byte unk_16F; with unk_16C 0 it handles input: after
 // func_88103D30 set unk_164, A, B or a D-pad button (0xCF00) clears it; otherwise B and A

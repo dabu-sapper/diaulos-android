@@ -214,7 +214,7 @@ s32 *func_81602D70(s32 arg0) {
     return (s32 *)&D_8160BE4C;
 }
 
-extern void func_8004972C(u8, u8, u8, s32);
+extern void func_8004972C(s32, s32, s32, s32);
 void *func_81602C68(s32 arg0);
 
 void func_81602DA4(s32 arg0) {
@@ -358,7 +358,7 @@ s32 func_81603368(s32 arg0) {
     }
 }
 
-extern s32 func_8005D8CC(s32);
+extern u8 func_8005D8CC(s32);
 extern s32 func_80057A80(s32);
 extern s32 GbSave_ReadRtcTimeWithSavedOffset(u8, u16 *, u8 *, u8 *, u8 *);
 extern s32 func_8005DE68(s32);
@@ -745,7 +745,7 @@ const char D_8160C0C0[] = "%d";
 
 /* mkdraft:func_8160615C begin */
 extern void func_800496A4(s32, s32);
-extern void func_8004972C(u8, u8, u8, s32);
+extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 // PORT: func_8004D19C is declared in port_types.h
@@ -1572,7 +1572,7 @@ extern f32 func_816092FC(void);
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
-extern void func_8004972C(u8, u8, u8, s32);
+extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 extern void func_800499EC(void);
 

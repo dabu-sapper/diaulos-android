@@ -406,7 +406,7 @@ void BattlePlan_AddFlinchBonus(u8 *plan, u8 side, u8 chance) {
     }
 }
 
-extern s32 func_8414A2DC(void);
+extern u8 func_8414A2DC(void);
 extern void * func_8414A3A0(u8);
 void func_8415178C(void *arg0, u8 arg1, u8 arg2) {
     void *state;
@@ -439,7 +439,7 @@ void func_841518D0(void *arg0, u8 arg1, u8 arg2) {
     BattlePlan_ScoreParalysis(arg0, arg1, 0xA1, local);
 }
 
-extern s32 func_841493F4(void);
+extern u8 func_841493F4(void);
 extern void * func_8414A3A0(u8);
 void func_84151940(void *arg0, u8 arg1) {
     u8 *state;
@@ -788,7 +788,7 @@ void func_841526CC(void *arg0, u8 arg1) {
     }
 }
 
-extern s32 func_841493F4(void);
+extern u8 func_841493F4(void);
 extern void * func_8414A3A0(u8);
 void func_84152764(void *arg0, u8 arg1)
 {

@@ -762,7 +762,7 @@ s32 func_84107948(BattleEffectSpawn *arg0) {
 
 extern s32 func_8411E21C(ActivePokemon *arg0);
 extern s32 func_8411E224(ActivePokemon *arg0);
-extern s32 func_8411E244(ActivePokemon *arg0, s32 arg1);
+extern u8 func_8411E244(ActivePokemon *arg0, s32 arg1);
 
 // Queries an id for arg0 and dispatches it through func_841072BC. The record
 // behind arg0 selects the query: bit 0 of record+8 gates the id lookups, bit 3

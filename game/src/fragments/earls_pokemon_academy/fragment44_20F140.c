@@ -707,7 +707,7 @@ s32 func_8AF223C8(void) {
 /* mkdraft:func_8AF223C8 end */
 
 extern void func_80051D64(s32, s32);
-extern void func_800545B4(u8, s32);
+extern void func_800545B4(s32, s32);
 extern void func_80054E48(s32);
 
 void func_8AF22594(void) {

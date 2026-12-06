@@ -19,7 +19,7 @@ extern void func_8AB00B78(s32);
 
 extern void func_8004DCFC(u8* cursor, s32* errors);// PORT: as defined in game/src/4CC20.c
 // PORT: func_8004E308 is declared in 4EE50.h
-extern int func_8AB023EC();
+extern u16 func_8AB023EC();
 // PORT: func_8AC05E40 is declared in fragment43.h
 // PORT: func_8AC06D8C is declared in fragment43.h
 

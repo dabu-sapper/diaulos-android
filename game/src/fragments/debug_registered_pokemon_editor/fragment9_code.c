@@ -570,7 +570,7 @@ s32 func_8FB00FE8(void *arg0)
 
 extern u8 *func_800635E0(u8);
 
-extern s32 func_800643CC(s32,u8,s32);
+extern s32 func_800643CC(s32,s32,s32);
 
 
 
@@ -1269,7 +1269,7 @@ void func_8FB029B4(void *arg0) {
     Fragment9_UpdateSelectionPointers(arg0);
 }
 
-extern s32 func_8006461C(u8);
+extern s32 func_8006461C(s32);
 void func_8FB02A10(void *arg0, s32 arg1) {
     s32 pad[3]; // FAKE
     u8 *team;
