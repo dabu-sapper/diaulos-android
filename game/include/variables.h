@@ -3808,7 +3808,7 @@ extern s32 D_882347C0;
 extern s32 D_882347D0;
 extern struct ModelPreviewState *D_882347E0; // PORT: C-owned (fragment31_port_globals.c)
 extern u8 *D_882347E4; // PORT: the preview image (func_80043678); C-owned
-extern u32 D_882347F0;
+extern u8 *D_882347F0; // PORT: a host pointer to the LabPCUseItem block (was u32, truncated)
 extern u8** D_88234800;
 extern struct LabPcTransferSelect *D_88234870;
 extern struct unk_D_882348B0 *D_882348B0;
