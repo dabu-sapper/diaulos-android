@@ -18,6 +18,7 @@
 #include "641E0.h"
 #include "638E0.h"
 #include "36220.h"
+#include "47580.h"
 #include "audio_cue_dispatch.h"
 
 #include "enhancements/enhancements.h"
@@ -47,27 +48,121 @@
 #define MOVE_MAX 251
 
 // The trainer sets (func_8006A73C's numbers) are files of ROM archive 0xB: a count byte, then the trainers' 0x98-byte
-// records from +4, in the order they are met (D_8009DF70 unk_12). The counts are read once per set.
+// records from +4, in the order they are met (D_8009DF70 unk_12). A record's byte 3 is its text group: text table
+// 0x4C + group holds its lines, the first of them its picture (as the castle's trainer list reads it, fragment21).
+// Each set is read once.
 #define TRAINER_SETS 72
-static s16 sSetCount[TRAINER_SETS]; // 0 = not read yet, -1 none
+#define TRAINER_RECORD 0x98
+#define TRAINER_TEXT_GROUP 3
+#define TEXT_TRAINER_LINES 0x4C
+typedef struct TrainerSet {
+    s16 count; // 0 = not read yet, -1 none
+    u8 textGroup[PORT_MEM_ROWS];
+} TrainerSet;
+static TrainerSet sSets[TRAINER_SETS];
 
-static s32 TrainerCount(s32 set) {
+static const TrainerSet* ReadSet(s32 set) {
     void* archive;
     u8* table;
-    if (set < 0 || set >= TRAINER_SETS) return 0;
-    if (sSetCount[set] == 0) {
-        sSetCount[set] = -1;
+    s32 i;
+    if (set < 0 || set >= TRAINER_SETS) return NULL;
+    if (sSets[set].count == 0) {
+        sSets[set].count = -1;
         archive = BinArchive_Open((void*)(uintptr_t)func_800356CC(0xB), 0, 1, 0);
         if (archive != NULL) {
             table = func_80004B4C(archive, set);
             if (table != NULL) {
-                sSetCount[set] = (table[0] > 0 && table[0] <= PORT_MEM_ROWS) ? table[0] : -1;
+                if (table[0] > 0 && table[0] <= PORT_MEM_ROWS) {
+                    sSets[set].count = table[0];
+                    for (i = 0; i < table[0]; i++) {
+                        sSets[set].textGroup[i] = table[4 + i * TRAINER_RECORD + TRAINER_TEXT_GROUP];
+                    }
+                }
                 main_pool_try_free(table);
             }
             main_pool_try_free(archive);
         }
     }
-    return sSetCount[set] > 0 ? sSetCount[set] : 0;
+    return sSets[set].count > 0 ? &sSets[set] : NULL;
+}
+
+// The trainer's picture: its first line names it (picture file, index; func_80049C70 reads the pair), which
+// func_8004E0F0 loads from the pictures archive as an 8-byte header and RGBA16 pixels. Handed to the overlay as RGBA8
+// under (file << 8 | index); -1 none.
+#define PICTURE_HEADER 8
+extern s32 func_8004C4B0(s32 table);
+extern u8* func_8004E0F0(u8* destination, s32 id, s32 index);
+
+// func_8004E0F0 reads the pictures from the resource manager's slot 9 (ROM archive 0xF), which the screens that show
+// them open (func_8004C09C flag 0x40); the entry dialog's manager doesn't have it: open it for the load. (The manager
+// as 4CC20.c's ResourceManager has it.)
+typedef struct PortEnhResourceManager {
+    u16 flags;
+    void* archives[10];
+    intptr_t values[128];
+} PortEnhResourceManager;
+#define ROM_ARCHIVE_PICTURES 0xF
+#define RM_SLOT_PICTURES 9
+#define PICTURE_BYTES 0x2008
+
+// The picture copied into `out` (PICTURE_BYTES); 0 if there is none.
+static s32 LoadPicture(s32 file, s32 index, u8* out) {
+    PortEnhResourceManager* rm = func_8004C4A4();
+    void* own = NULL;
+    u8* img;
+    if (rm == NULL) return 0;
+    if (rm->archives[RM_SLOT_PICTURES] == NULL) {
+        own = BinArchive_Open((void*)(uintptr_t)func_800356CC(ROM_ARCHIVE_PICTURES), 0, 1, 0);
+        if (own == NULL) return 0;
+        rm->archives[RM_SLOT_PICTURES] = own;
+    }
+    img = func_8004E0F0(NULL, file, index);
+    if (img != NULL) {
+        memcpy(out, img, PICTURE_BYTES);
+        main_pool_try_free(img);
+    }
+    if (own != NULL) {
+        rm->archives[RM_SLOT_PICTURES] = NULL;
+        main_pool_try_free(own);
+    }
+    return img != NULL;
+}
+
+static s32 LoadPortrait(u8 textGroup) {
+    static u8 rgba[PORT_ENH_PORTRAIT_MAX * PORT_ENH_PORTRAIT_MAX * 4];
+    s32 file = -1, index = -1, id, w, h, x, y;
+    static u8 img[PICTURE_BYTES];
+    u8* text;
+    main_pool_push_state(0x746D7367); // 'tmsg', as the castle does: the table goes with the state
+    if (func_8004C4B0(TEXT_TRAINER_LINES + textGroup)) {
+        text = func_8004C874(TEXT_TRAINER_LINES + textGroup, 0);
+        if (text != NULL) func_80049C70(&file, &index, text);
+    }
+    main_pool_pop_state(0x746D7367);
+    if (Port_Enh_Log()) fprintf(stderr, "[enh] trainer text group %u: picture %d / %d\n", textGroup, (int)file, (int)index);
+    if (file < 0 || index < 0 || file > 0xFFFF || index > 0xFF) return -1;
+    id = (file << 8) | index;
+    if (Port_Enh_HasPortrait(id)) return id;
+    if (!LoadPicture(file, index, img)) return -1;
+    w = ((u16*)img)[0];
+    h = ((u16*)img)[1];
+    if (w <= 0 || h <= 0 || w > PORT_ENH_PORTRAIT_MAX || h > PORT_ENH_PORTRAIT_MAX || w * h * 2 > 0x2000) return -1;
+    for (y = 0; y < h; y++) {
+        for (x = 0; x < w; x++) {
+            // (loaded with LoadBlock: each odd row is stored with its 32-bit words swapped in 64-bit pairs, as TMEM
+            // keeps them, so pixel x of an odd row is at x ^ 2)
+            const u8* p = img + PICTURE_HEADER + (y * w + ((y & 1) ? (x ^ 2) : x)) * 2;
+            const u16 px = (u16)((p[0] << 8) | p[1]);
+            u8* o = &rgba[(y * w + x) * 4];
+            o[0] = (u8)(((px >> 11) & 0x1F) * 255 / 31);
+            o[1] = (u8)(((px >> 6) & 0x1F) * 255 / 31);
+            o[2] = (u8)(((px >> 1) & 0x1F) * 255 / 31);
+            o[3] = (px & 1) ? 0xFF : 0x00;
+        }
+    }
+    if (Port_Enh_Log()) fprintf(stderr, "[enh] trainer picture 0x%x / %d: %dx%d\n", file, index, w, h);
+    Port_Enh_SetPortrait(id, rgba, w, h);
+    return id;
 }
 
 static s32 sEntered;
@@ -76,23 +171,29 @@ static s32 sRows;
 static hu_tm_key sKeys[PORT_MEM_ROWS];
 static s32 sCursor;
 static hu_window_anim sAnim;
+static s32 sPortrait[PORT_MEM_ROWS]; // each met trainer's picture (LoadPortrait), -1 none
 
 // The dialog comes up: its trainers (the same keys the battles keep, PortEnh_TmKey), the memory file read now
 // rather than on opening.
 static void Enter(void) {
     hu_tm_key key;
     const unk_D_8009DF70* ctx = D_8009DF70;
-    s32 n, i;
-    (void)Port_Enh_Memory();
+    const TrainerSet* set = NULL;
+    const hu_tm* tm = Port_Enh_Memory();
+    s32 i;
     sEntered = 1;
     sCursor = 0;
     sRows = 0;
     hu_window_anim_init(&sAnim, 8, 6);
     if (ctx != NULL && PortEnh_TmKey(&key, 0)) {
-        n = TrainerCount(func_8006A73C(ctx->unk_00, ctx->unk_02, ctx->unk_04 & 1));
-        for (i = 0; i < n && i < PORT_MEM_ROWS; i++) {
+        set = ReadSet(func_8006A73C(ctx->unk_00, ctx->unk_02, ctx->unk_04 & 1));
+        for (i = 0; set != NULL && i < set->count; i++) {
+            const hu_tm_trainer* t;
             sKeys[i] = key;
             sKeys[i].trainer = (u8)i;
+            // the met trainers' pictures only (the spec: nothing of a trainer not met yet), loaded now, not on opening
+            t = hu_tm_find(tm, sKeys[i]);
+            sPortrait[i] = (t != NULL && (t->flags & HU_TM_REACHED)) ? LoadPortrait(set->textGroup[i]) : -1;
         }
         sRows = i;
     }
@@ -129,6 +230,7 @@ static void Publish(void) {
             Utf8(name, v.rowNames[i], sizeof v.rowNames[i]);
         }
     }
+    v.portrait = v.reached[sCursor] ? sPortrait[sCursor] : -1;
     t = hu_tm_find(tm, sKeys[sCursor]);
     v.teamCount = (t != NULL && (t->flags & HU_TM_TEAM_KNOWN)) ? t->team_count : 0;
     for (i = 0; i < v.teamCount; i++) {

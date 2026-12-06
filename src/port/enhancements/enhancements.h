@@ -67,9 +67,16 @@ typedef struct PortEnhMemoryView {
     int32_t rows, cursor;
     char rowNames[PORT_MEM_ROWS][PORT_ENH_TEXT]; // a trainer's name once reached
     uint8_t reached[PORT_MEM_ROWS];
+    int32_t portrait;  // the highlighted trainer's picture (Port_Enh_Portrait), -1 none
     int32_t teamCount; // the highlighted trainer's Pokémon shown (0: its team is not known)
     PortEnhMemoryMon team[HU_TM_TEAM_MAX];
 } PortEnhMemoryView;
+// Trainer pictures for the memory screen, RGBA8 up to PORT_ENH_PORTRAIT_MAX square, kept for the whole run under the
+// game's (picture file << 8 | index).
+#define PORT_ENH_PORTRAIT_MAX 64
+int Port_Enh_HasPortrait(int32_t id);
+void Port_Enh_SetPortrait(int32_t id, const uint8_t* rgba, int32_t w, int32_t h);
+const uint8_t* Port_Enh_Portrait(int32_t id, int32_t* w, int32_t* h); // NULL if none
 void Port_Enh_PublishMemory(const PortEnhMemoryView* view);
 int Port_Enh_LatestMemory(PortEnhMemoryView* out); // 0 when the dialog is not showing
 
