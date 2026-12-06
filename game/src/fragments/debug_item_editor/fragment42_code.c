@@ -166,7 +166,7 @@ extern void func_88A00D0C(void *);
 
 
 void func_88D005CC(void) {
-    s32 pool = mem_pool_try_init(0x14000, 0);
+    void *pool = mem_pool_try_init(0x14000, 0);
     func_80057908(0);
     D_88006868 = 0;
     *(s16 *)(&D_88006868 + 2) = func_8005DA1C(D_88006868);
