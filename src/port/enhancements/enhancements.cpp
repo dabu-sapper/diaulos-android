@@ -32,9 +32,9 @@ int EnvOverride(const char* name) {
     return atoi(v) != 0 ? 1 : 0;
 }
 
-int Setting(const char* env_name, const char* cvar) {
+int Setting(const char* env_name, const char* cvar, int byDefault = 1) {
     const int env = EnvOverride(env_name);
-    return env >= 0 ? env : CVarGetInteger(cvar, 1) != 0; // on by default (an enhancement port)
+    return env >= 0 ? env : CVarGetInteger(cvar, byDefault) != 0; // on by default (an enhancement port), unless the spec says off
 }
 
 void SetSetting(const char* cvar, int on) {
@@ -66,6 +66,14 @@ extern "C" int Port_Enh_ContinueGlitchFixEnabled(void) {
 
 extern "C" void Port_Enh_SetContinueGlitchFixEnabled(int on) {
     SetSetting("gEnhancements.ContinueGlitchFix", on);
+}
+
+extern "C" int Port_Enh_HarderRivalEnabled(void) {
+    return Setting("PORT_HARDER_RIVAL", "gEnhancements.HarderRival", 0); // off by default (the spec)
+}
+
+extern "C" void Port_Enh_SetHarderRivalEnabled(int on) {
+    SetSetting("gEnhancements.HarderRival", on);
 }
 
 extern "C" int Port_Enh_TrainerMemoryEnabled(void) {

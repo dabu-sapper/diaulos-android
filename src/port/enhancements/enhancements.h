@@ -35,6 +35,12 @@ void Port_Enh_SetOrderQueueEnabled(int on);
 int Port_Enh_ContinueGlitchFixEnabled(void);
 void Port_Enh_SetContinueGlitchFixEnabled(int on);
 
+// Harder vs Rival (game_specific/2/HARDER_VS_RIVAL): gEnhancements.HarderRival, OFF by default
+// (PORT_HARDER_RIVAL=0/1 overrides it). harder_rival.c gives the Rival six Pokémon.
+int Port_Enh_HarderRivalEnabled(void);
+void Port_Enh_SetHarderRivalEnabled(int on);
+void Port_Enh_HarderRivalPatchTable(unsigned char* table, unsigned short mode, int round2);
+
 // Trainer memory (TRAINER_MEMORY): gEnhancements.TrainerMemory (PORT_TRAINER_MEMORY=0/1 overrides it). The memory is
 // <save>.memory beside the save (read on first use), written when it changed. Battles keep it up to date even while
 // the setting is off; the setting decides whether the screen and the cards use it.
