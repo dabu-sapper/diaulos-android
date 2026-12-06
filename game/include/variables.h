@@ -3812,8 +3812,8 @@ extern u32 D_882347F0;
 extern u8** D_88234800;
 extern struct LabPcTransferSelect *D_88234870;
 extern struct unk_D_882348B0 *D_882348B0;
-extern s32 D_882348E0;
-extern u32 D_882348F0;
+extern void *D_882348E0; // PORT: a pointer (was s32, truncated)
+extern void *D_882348F0; // PORT: a pointer (was u32, truncated)
 extern u8** D_88234920;
 extern s32 D_88234960;
 extern struct LabPcBoxGrid *D_88234970;
