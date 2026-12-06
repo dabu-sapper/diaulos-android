@@ -128,17 +128,6 @@ std::string FlashPath() {
     return p ? p : "diaulos.flash";
 }
 
-} // namespace
-
-// The save's path (UTF-8), for the side files kept beside it (enhancements.cpp: <save>.memory).
-extern "C" const char* Port_FlashFilePath(void) {
-    static std::string path;
-    path = FlashPath();
-    return path.c_str();
-}
-
-namespace {
-
 void FlashLoad() {
     if (gFlashLoaded) return;
     gFlashLoaded = true;
@@ -221,6 +210,13 @@ void SramWriteFile() {
 
 bool IsFlash(OSPiHandle* h) { return h->type == DEVICE_TYPE_FLASH; }
 } // namespace
+
+// The flash save's path (PORT_FLASH_FILE, else diaulos.flash): enhancements keep their side files beside it.
+extern "C" const char* Port_FlashFilePath(void) {
+    static std::string path;
+    path = FlashPath();
+    return path.c_str();
+}
 
 
 extern "C" void Port_BeginFlashBankWrite() {

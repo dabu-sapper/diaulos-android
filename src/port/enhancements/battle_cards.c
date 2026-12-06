@@ -127,12 +127,14 @@ static s32 IsCom(s32 s) {
 
 // A key is the trainer as the game picks it: `cup` the mode (family >> 4 | variant), `division` the Poké Cup's ball
 // class or the castle's room, `round` Round 1 / 2 and `trainer` the battle's place in the cup or room (D_8009DF70
-// unk_12, the order the trainers are met in, which is fixed). Free Battle, Battle Now!, the Challenge Cup (random
-// teams) and the rest have no memory.
-static s32 SessionKey(hu_tm_key* key) {
+// unk_12, the order the trainers are met in, which is fixed; `trainer` < 0 takes it). Free Battle, Battle Now!, the
+// Challenge Cup (random teams) and the rest have no memory. (Also the memory screen's, memory_screen.c.)
+s32 PortEnh_TmKey(hu_tm_key* key, s32 trainer) {
     const unk_D_8009DF70* ctx = D_8009DF70;
     s32 family, variant, division;
-    if (ctx == NULL || ctx->unk_12 < 0 || ctx->unk_12 > 0xFF) return 0;
+    if (ctx == NULL) return 0;
+    if (trainer < 0) trainer = ctx->unk_12;
+    if (trainer < 0 || trainer > 0xFF) return 0;
     family = ctx->unk_00 & 0xFF00;
     variant = ctx->unk_00 & 0xFF;
     switch (family) {
@@ -153,7 +155,7 @@ static s32 SessionKey(hu_tm_key* key) {
     key->cup = (u8)((family >> 4) | variant);
     key->division = (u8)division;
     key->round = (ctx->unk_04 & 1) ? 1 : 0;
-    key->trainer = (u8)ctx->unk_12;
+    key->trainer = (u8)trainer;
     return 1;
 }
 
@@ -239,7 +241,7 @@ static void InitMemory(void) {
     const hu_tm_trainer* t;
     s32 i, k;
 
-    sHasKey = h >= 0 && IsCom(h) && SessionKey(&sKey);
+    sHasKey = h >= 0 && IsCom(h) && PortEnh_TmKey(&sKey, -1);
     if (!sHasKey) {
         return;
     }
@@ -428,7 +430,7 @@ void Port_EnhMovePresented(int side, int move) {
 }
 
 // GSC type ids (the move data's) -> hippodrome-utils' types
-static u8 HuType(u8 t) {
+u8 PortEnh_HuType(u8 t) {
     switch (t) {
         case 0x00: return HU_TYPE_NORMAL;
         case 0x01: return HU_TYPE_FIGHTING;
@@ -479,7 +481,7 @@ static void Publish(void) {
                 if (move >= 1 && move <= 251) {
                     Port_TextToUtf8((const char*)func_8004C874(TEXT_MOVE_NAMES, move - 1), v.moves[s][i][k],
                                     PORT_ENH_TEXT);
-                    v.moveTypes[s][i][k] = HuType(func_80062D98((u8)move));
+                    v.moveTypes[s][i][k] = PortEnh_HuType(func_80062D98((u8)move));
                 }
             }
             // speed as the turn order compares it now: stage and paralysis applied to the active one
