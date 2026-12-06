@@ -25,6 +25,10 @@ int Port_Enh_Log(void);
 int Port_Enh_SummaryBarsEnabled(void);
 void Port_Enh_SetSummaryBarsEnabled(int on);
 
+// Order queueing (ORDER_QUEUEING): gEnhancements.OrderQueue (PORT_ORDER_QUEUE=0/1 overrides it).
+int Port_Enh_OrderQueueEnabled(void);
+void Port_Enh_SetOrderQueueEnabled(int on);
+
 // Trainer memory (TRAINER_MEMORY): gEnhancements.TrainerMemory (PORT_TRAINER_MEMORY=0/1 overrides it). The memory is
 // <save>.memory beside the save (read on first use), written when it changed. Battles keep it up to date even while
 // the setting is off; the setting decides whether the screen and the cards use it.
