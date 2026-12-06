@@ -1,0 +1,530 @@
+// Order queueing (hippodrome-utils docs/specs/ORDER_QUEUEING.md): while the turn plays out, Z opens a copy of the
+// side's command menu where the real one sits. A goes to the moves, B to the party, then the buttons the game's own
+// menus pick with queue the order: a move with the C buttons (C-Up, C-Right, C-Down, C-Left as in the fight menu), a
+// party member with C-Left / C-Up / C-Right when three were brought, or B, C-Left, C-Up, A, C-Down, C-Right with more
+// (BattleSelection_HandleSmallRosterInput / HandleLargeRosterInput). L goes back a step, Z closes it and drops the
+// order. When the side's next command menu comes up, the order is entered through the same functions the buttons
+// call (func_841397FC opens the fight or Pokémon menu, func_84139528 / BattleSelection_HandlePartyChoice pick), so the
+// game checks it as usual: the menu opens on frame kOpenFrame of the command phase and the order is picked on frame
+// kPickFrame; Z before then takes it back and the player picks by hand.
+//
+// An order is dropped when the moves finish and it was not queued (the window was left open on a menu), when it can
+// no longer be given (the Pokémon fainted or was switched out, the move has no PP left or is disabled, the party
+// member fainted or is the one out), when the side gets no menu next turn (locked into a move, recharging) and when
+// the battle ends. Only for a single human trainer against the COM: with two humans the window would show one side's
+// next order on the shared screen.
+//
+// The window is drawn with the battle HUD's own panels (copies of the side's command bar, move list, party list, and
+// the single-move and party-member panels the game shows when a choice is highlighted), opening as AGENTS.md design
+// principle 2 asks: the frame grows from its middle, then its contents come in.
+#include <string.h>
+
+#include "global.h"
+#include "controller.h"
+#include "audio_cue_dispatch.h"
+#include "variables.h"
+#include "fragments/battle_engine/fragment79.h"
+
+#include "DiaulosPort.h"
+#include "enhancements/order_queue.h"
+
+#include <hippodrome/order_queue.h>
+#include <hippodrome/window_anim.h>
+
+
+// Menu sounds (func_800226C0 cues as the command menus use them)
+#define SFX_OPEN 2 // func_841397FC: a menu opens
+#define SFX_BACK 3 // func_84139958: back to the command bar
+
+// The command phase frames on which a queued order is entered: the fight / Pokémon menu opens on kOpenFrame (the
+// COM's own menu steps take at least 3 frames, func_8413BF58) and the order is picked on kPickFrame (Stadium Zero's
+// 10 frames, as the spec asks). The frames before the pick are the time Z has to take the order back.
+#define kOpenFrame 3
+#define kPickFrame 10
+
+// Battle phases (D_84195278, Battle_UpdatePhase)
+#define PHASE_COMMAND 1    // the sides pick their actions
+#define PHASE_RESOLVE 2    // the turn plays out (the engine thread runs the moves)
+#define PHASE_TURN_START 3 // both picked: the turn begins
+
+// D_84195248[side].kind / .phase values
+#define KIND_COMMAND 1     // the command bar (A BATTLE, B POKéMON, S RUN)
+#define KIND_FORCED_SWITCH 5 // the Pokémon fainted: pick a replacement
+#define KIND_NO_CHOICE 12  // no menu: locked into a move, recharging, or waiting for the other side's replacement
+#define SEL_DONE 11        // phase 11 and up: the side has picked
+
+// Team block (D_841951F8[side]) bytes
+#define TEAM_CONTROLLERS 2 // 1: one controller drives the side
+#define TEAM_BROUGHT 8     // party members brought
+#define TEAM_ACTIVE 10     // the party slot that is out
+#define TEAM_COM_LEVEL 0x49A // the COM's AI parameters; 0 for a human trainer
+#define PARTY_ROW(team, i) ((team) + 0x18 + (i) * 0x58)
+#define PARTY_HP(team, i) (*(u16*)(PARTY_ROW(team, i) + 0x26))
+// Battle state (D_84195208[side]) bytes
+#define MON_MOVE(st, i) ((st)[5 + (i)])
+#define MON_PP(st, i) ((st)[9 + (i)] & 0x3F)
+#define MON_DISABLED_MOVE(st) ((st)[0x25])
+
+// Battle HUD panel kinds the window copies
+#define PANEL_BATTLE 4   // A BATTLE
+#define PANEL_POKEMON 5  // B POKéMON
+#define PANEL_MOVES 9    // the four moves around the C buttons
+#define PANEL_MOVE 10    // one move (value = its slot)
+#define PANEL_PARTY 11   // the party, three brought
+#define PANEL_PARTY6 12  // the party, more than three brought
+#define PANEL_MEMBER 13  // one party member (value = its slot)
+#define MAX_PANELS 3
+// The queued order's bar: a frame of the side's colour holding the order's button and its move or Pokémon name
+#define BAR_MARK 0x51 // unk_26[0] of the bar's panel (unk_26[1]: 1 when its contents show)
+#define BAR_W 104
+#define BAR_H 16
+
+extern s32* func_80062CE0(u8 move); // a move's name (game/src/638E0.c)
+extern s32 func_80048E30(u8* state, s32 x, s32 y, const char* text, s32 draw); // prints text (game/src/47580.c)
+
+typedef struct OrderQueueSide {
+    hu_order_queue q;
+    hu_window_anim win;
+    u8 shown;     // the hu_oq_state the window shows (it keeps showing it while it closes)
+    s8 queuedMon; // the party slot that was out when the order was queued
+    u8 entered;   // the queued state of the order being entered (Move_Queued or Switch_Queued)
+} OrderQueueSide;
+
+static OrderQueueSide sSide[2];
+static u8 sPrevPhase;
+static s32 sTurnSeen; // a command phase came up in this battle (nothing to queue during the opening)
+static BattlePanel sPanels[2 * MAX_PANELS];
+static s32 sPanelCount;
+
+static s32 Log(void) {
+    return PORT_GETENV_ONCE("PORT_ORDER_QUEUE_LOG") != NULL;
+}
+
+static void QueueLog(s32 s, const char* what) {
+    if (Log()) {
+        fprintf(stderr, "[order-queue] VI tick %llu side %d: %s (state %d slot %d, battle phase %d, menu phase %d)\n",
+                (unsigned long long)Port_ViTick(), (int)s, what, (int)sSide[s].q.state, (int)sSide[s].q.slot, (int)D_84195278,
+                (int)D_84195248[s].phase);
+    }
+}
+
+static s32 IsCom(s32 s) {
+    return D_841951F8[s][TEAM_COM_LEVEL] != 0;
+}
+
+// One human trainer with one controller against the COM, in a battle the player plays (not a replay or the demo).
+static s32 QueueAllowed(s32 s) {
+    if (D_841951F0 == NULL || D_841951F8[s] == NULL || D_841951F8[!s] == NULL || D_84195208[s] == NULL) {
+        return 0;
+    }
+    if (D_8419A0A0[0] != 0 || D_841951F0[0x9C2] == 2) {
+        return 0; // a replay, or the title's demo battle
+    }
+    return !IsCom(s) && IsCom(!s) && D_841951F8[s][TEAM_CONTROLLERS] == 1;
+}
+
+static ControllerState* Pad(s32 s) {
+    return (ControllerState*)D_84195248[s].inputs[0];
+}
+
+static s32 Brought(s32 s) {
+    return D_841951F8[s][TEAM_BROUGHT];
+}
+
+// A move the fight menu's C button takes (func_84139528): with no move left to use any C button picks Struggle.
+static s32 MoveLegal(s32 s, s32 slot) {
+    u8* st = D_84195208[s];
+    if (slot < 0 || slot > 3 || MON_MOVE(st, slot) == 0) {
+        return 0;
+    }
+    if (!func_84138960((u8)s)) {
+        return 1;
+    }
+    return MON_PP(st, slot) != 0 && MON_MOVE(st, slot) != MON_DISABLED_MOVE(st);
+}
+
+// A party member BattleSelection_HandlePartyChoice sends in. `at_menu`: the trapping checks, which only mean something
+// when the command menu comes up (the battle sets and clears those flags while it plays the moves out).
+static s32 SwitchLegal(s32 s, s32 slot, s32 at_menu) {
+    u8* team = D_841951F8[s];
+    if (slot < 0 || slot >= Brought(s) || PARTY_HP(team, slot) == 0 || slot == team[TEAM_ACTIVE]) {
+        return 0;
+    }
+    if (at_menu && ((D_84195208[!s][0x11] & 0x80) || D_84195208[s][0x1B] > 0 || !func_8413882C((u8)s, (u8)slot))) {
+        return 0; // held by a trapping move or Mean Look
+    }
+    return 1;
+}
+
+static s32 OrderLegal(s32 s, s32 at_menu) {
+    hu_order_queue* q = &sSide[s].q;
+    u8* team = D_841951F8[s];
+    if (PARTY_HP(team, team[TEAM_ACTIVE]) == 0) {
+        return 0; // fainted: the next menu is the forced replacement
+    }
+    if (sSide[s].queuedMon >= 0 && team[TEAM_ACTIVE] != sSide[s].queuedMon) {
+        return 0; // another Pokémon is out now: the order was for the one before
+    }
+    if (q->state == HU_OQ_MOVE_QUEUED) {
+        return MoveLegal(s, q->slot);
+    }
+    if (q->state == HU_OQ_SWITCH_QUEUED) {
+        return SwitchLegal(s, q->slot, at_menu);
+    }
+    return 1;
+}
+
+static void Drop(s32 s, const char* why) {
+    if (sSide[s].q.state != HU_OQ_HIDDEN || sSide[s].q.entering) {
+        QueueLog(s, why);
+    }
+    hu_oq_cancel(&sSide[s].q);
+    sSide[s].queuedMon = -1;
+}
+
+void Port_OrderQueueBattleBegin(void) {
+    s32 s;
+    for (s = 0; s < 2; s++) {
+        hu_oq_init(&sSide[s].q, kOpenFrame, kPickFrame);
+        hu_window_anim_init(&sSide[s].win, 6, 4);
+        sSide[s].shown = HU_OQ_HIDDEN;
+        sSide[s].queuedMon = -1;
+    }
+    sPrevPhase = D_84195278;
+    sTurnSeen = 0;
+    sPanelCount = 0;
+}
+
+// The pick buttons of the side's party menu, by party slot.
+static const u16 kParty3[3] = { BTN_CLEFT, BTN_CUP, BTN_CRIGHT };
+static const u16 kParty6[6] = { BTN_B, BTN_CLEFT, BTN_CUP, BTN_A, BTN_CDOWN, BTN_CRIGHT };
+// The fight menu's C buttons, by move slot (func_8413A53C)
+static const u16 kMoveButton[4] = { BTN_CUP, BTN_CRIGHT, BTN_CDOWN, BTN_CLEFT };
+
+// The queue's buttons while the turn plays out.
+static void QueueInput(s32 s) {
+    hu_order_queue* q = &sSide[s].q;
+    ControllerState* pad = Pad(s);
+    u16 p;
+    s32 changed = 0, back = 0, i;
+
+    if (pad == NULL || q->entering) {
+        return;
+    }
+    p = pad->buttonsPressed;
+    if (p & BTN_Z) {
+        back = q->state != HU_OQ_HIDDEN;
+        changed = hu_oq_z(q);
+        if (q->state == HU_OQ_HIDDEN) {
+            sSide[s].queuedMon = -1;
+        }
+    } else if (q->state == HU_OQ_MOVE_SELECT) {
+        for (i = 0; i < 4; i++) {
+            if ((p & kMoveButton[i]) && MoveLegal(s, i)) {
+                changed = hu_oq_pick(q, i);
+                break;
+            }
+        }
+        if (!changed && (p & BTN_L)) {
+            back = changed = hu_oq_l(q);
+        }
+    } else if (q->state == HU_OQ_SWITCH_SELECT) {
+        s32 three = Brought(s) < 4;
+        for (i = 0; i < (three ? 3 : 6); i++) {
+            if ((p & (three ? kParty3[i] : kParty6[i])) && SwitchLegal(s, i, 0)) {
+                changed = hu_oq_pick(q, i);
+                break;
+            }
+        }
+        if (!changed && (p & BTN_L)) {
+            back = changed = hu_oq_l(q);
+        }
+    } else if (p & BTN_A) {
+        changed = hu_oq_a(q);
+    } else if (p & BTN_B) {
+        changed = hu_oq_b(q);
+    } else if (p & BTN_L) {
+        back = changed = hu_oq_l(q);
+    }
+    if (hu_oq_queued(q)) {
+        sSide[s].queuedMon = (s8)D_841951F8[s][TEAM_ACTIVE];
+    }
+    if (changed) {
+        func_800226C0(back ? SFX_BACK : SFX_OPEN);
+        QueueLog(s, "menu");
+    }
+    if (hu_oq_queued(q) && !OrderLegal(s, 0)) {
+        Drop(s, "became illegal: dropped");
+    }
+}
+
+// The side's command phase starts (the battle phase turned to PHASE_COMMAND).
+static void CommandPhaseBegins(s32 s) {
+    hu_order_queue* q = &sSide[s].q;
+    u8 kind = D_84195248[s].kind;
+    u8 other = D_84195248[!s].kind;
+
+    if (kind == KIND_NO_CHOICE && other == KIND_FORCED_SWITCH) {
+        return; // the COM sends in a replacement: no menu for this side yet, the turn is not over
+    }
+    hu_window_anim_reset(&sSide[s].win); // the real menu comes up where the window was
+    if (kind != KIND_COMMAND) {
+        Drop(s, kind == KIND_FORCED_SWITCH ? "fainted: dropped" : "no command menu this turn: dropped");
+        return;
+    }
+    if (hu_oq_queued(q) && !OrderLegal(s, 1)) {
+        Drop(s, "illegal at the command menu: dropped");
+        return;
+    }
+    if (!hu_oq_queued(q) && q->state != HU_OQ_HIDDEN) {
+        QueueLog(s, "not queued at the command menu: dropped");
+    }
+    sSide[s].entered = q->state;
+    hu_oq_resolution_end(q);
+    if (q->entering) {
+        QueueLog(s, "entering");
+    } else {
+        sSide[s].queuedMon = -1;
+    }
+}
+
+// Z while a queued order is being entered (the command menu is coming up, or it is up and the order not picked yet)
+// takes it back: the player picks by hand.
+static s32 TakeBack(s32 s) {
+    ControllerState* pad = Pad(s);
+    if (!sSide[s].q.entering || pad == NULL || !(pad->buttonsPressed & BTN_Z)) {
+        return 0;
+    }
+    hu_oq_z(&sSide[s].q);
+    sSide[s].queuedMon = -1;
+    func_800226C0(SFX_BACK);
+    QueueLog(s, "Z: taken back");
+    return 1;
+}
+
+void Port_OrderQueueCommandFrame(u8 side) {
+    s32 s = side & 1;
+    hu_order_queue* q = &sSide[s].q;
+    u8 phase;
+    hu_oq_action act;
+
+    if (!q->entering || !QueueAllowed(s)) {
+        return;
+    }
+    if (TakeBack(s)) {
+        return;
+    }
+    act = hu_oq_command_frame(q);
+    phase = D_84195248[s].phase;
+    switch (act) {
+        case HU_OQ_OPEN_FIGHT:
+        case HU_OQ_OPEN_SWITCH: {
+            u8 want = (act == HU_OQ_OPEN_FIGHT) ? 2 : 5; // func_84139EB0: A opens phase 2, B phase 5
+            if (phase == KIND_COMMAND) {
+                func_841397FC((u8)s, want); // what A / B on the command bar do
+            } else if (phase < want || phase > want + 2) {
+                Drop(s, "the player opened another menu: dropped");
+            }
+            break;
+        }
+        case HU_OQ_PICK: {
+            s32 slot = q->slot;
+            sSide[s].queuedMon = -1;
+            if (phase >= SEL_DONE) {
+                break; // the player picked by hand
+            }
+            if (sSide[s].entered == HU_OQ_MOVE_QUEUED && phase >= 2 && phase <= 4 && MoveLegal(s, slot)) {
+                func_84139528((u8)s, (u8)slot); // the move's C button (func_8413A53C)
+                QueueLog(s, "picked the move");
+            } else if (sSide[s].entered == HU_OQ_SWITCH_QUEUED && phase >= 5 && phase <= 7 && SwitchLegal(s, slot, 1)) {
+                BattleSelection_HandlePartyChoice((u8)s, (u8)slot); // the party member's button
+                QueueLog(s, "picked the party member");
+            } else {
+                QueueLog(s, "the menu could not take it: dropped");
+            }
+            break;
+        }
+        default:
+            break;
+    }
+}
+
+// ---- the window ----
+
+static BattlePanel* AddPanel(u8 kind, s32 s, u8 part, s32 value) {
+    BattlePanel* p = &sPanels[sPanelCount++];
+    memset(p, 0, sizeof(*p));
+    p->kind = kind;
+    p->unk_01 = (u8)s;
+    p->unk_02 = part;
+    p->value = value;
+    func_84146B0C((u8*)p, 0);             // the panel's place, as the game lays it out for this side
+    BattleUi_UpdateElementColor((u8*)p, 0); // and its colours (the side's controller colour)
+    p->flags = 0;
+    p->unk_09 = 0;
+    return p;
+}
+
+// The queued order's bar, where the command bar's A BATTLE button sits: a single-move panel's frame (its contents
+// hidden), with the order drawn in by Port_OrderQueueDrawIcon / Port_OrderQueueDrawText.
+static void AddBar(s32 s) {
+    BattlePanel* at = AddPanel(PANEL_BATTLE, s, 0, 0);
+    s16 x = at->x, y = at->y;
+    BattlePanel* p;
+    sPanelCount--;
+    p = AddPanel(PANEL_MOVE, s, 0, 0);
+    p->x = x;
+    p->y = y;
+    p->width = BAR_W;
+    p->height = BAR_H;
+    p->flags = 2;
+    p->unk_26[0] = BAR_MARK;
+    p->unk_26[1] = 1;
+}
+
+static s32 Framed(u8 kind) {
+    return kind >= PANEL_MOVE && kind <= PANEL_MEMBER;
+}
+
+// Opening: framed panels grow from their middle with their contents hidden (flag 2, which every content pass
+// checks), then the contents come in; the button bar and the move cross have no frame and fade in instead.
+static void Animate(BattlePanel* p, const hu_window_anim* w) {
+    f32 size = hu_window_anim_size(w);
+    f32 fill = hu_window_anim_fill(w);
+    if (Framed(p->kind)) {
+        if (fill <= 0.0f) {
+            s16 W = (s16)(p->width * size), H = (s16)(p->height * size);
+            p->flags |= 2;
+            p->unk_26[1] = 0;
+            p->x += (p->width - W) / 2;
+            p->y += (p->height - H) / 2;
+            p->width = W;
+            p->height = H;
+        }
+    } else {
+        p->a = (u8)(p->a * (size + fill) / 2.0f);
+    }
+}
+
+static void BuildPanels(s32 s) {
+    OrderQueueSide* side = &sSide[s];
+    s32 first = sPanelCount;
+    s32 i;
+    switch (side->shown) {
+        case HU_OQ_SHOWING:
+            AddPanel(PANEL_BATTLE, s, 0, 0);
+            AddPanel(PANEL_POKEMON, s, 0, 0);
+            break;
+        case HU_OQ_MOVE_SELECT: // the fight menu's move list (func_84139F44: R held), without its D-pad hint
+            AddPanel(PANEL_MOVES, s, 0, 0);
+            break;
+        case HU_OQ_SWITCH_SELECT: // the Pokémon menu's party list (BattleSelection_EnterRosterSelection), no hint
+            AddPanel(Brought(s) < 4 ? PANEL_PARTY : PANEL_PARTY6, s, 0, 0);
+            break;
+        case HU_OQ_MOVE_QUEUED:
+        case HU_OQ_SWITCH_QUEUED:
+            AddBar(s);
+            break;
+        default:
+            break;
+    }
+    for (i = first; i < sPanelCount; i++) {
+        Animate(&sPanels[i], &side->win);
+    }
+}
+
+void Port_OrderQueueFrame(void) {
+    u8 phase = D_84195278;
+    s32 s;
+
+    sPanelCount = 0;
+    for (s = 0; s < 2; s++) {
+        OrderQueueSide* side = &sSide[s];
+        s32 resolving;
+        if (!QueueAllowed(s)) {
+            continue;
+        }
+        if (phase == PHASE_COMMAND && sPrevPhase != PHASE_COMMAND) {
+            sTurnSeen = 1;
+            CommandPhaseBegins(s);
+        }
+        TakeBack(s); // also while the menu slides in, before the battle reads the side's input
+        if (side->q.entering && phase != PHASE_COMMAND) {
+            Drop(s, "the command menu went before the order was entered: dropped");
+        }
+        resolving = sTurnSeen && (phase == PHASE_RESOLVE || phase == PHASE_TURN_START ||
+                                  (phase == PHASE_COMMAND && D_84195248[s].kind == KIND_NO_CHOICE &&
+                                   D_84195248[!s].kind == KIND_FORCED_SWITCH));
+        if (resolving) {
+            QueueInput(s);
+        }
+        if (hu_oq_visible(&side->q) && resolving) {
+            side->shown = side->q.state;
+            hu_window_anim_set(&side->win, 1);
+        } else {
+            hu_window_anim_set(&side->win, 0);
+        }
+        hu_window_anim_tick(&side->win);
+        if (hu_window_anim_visible(&side->win)) {
+            BuildPanels(s);
+        }
+    }
+    sPrevPhase = phase;
+}
+
+static s32 IsBar(const u8* panel, s32* s) {
+    const BattlePanel* p = (const BattlePanel*)panel;
+    if (p < sPanels || p >= sPanels + sPanelCount || p->unk_26[0] != BAR_MARK || !p->unk_26[1]) {
+        return 0;
+    }
+    *s = p->unk_01 & 1;
+    return 1;
+}
+
+// The order's button, as the move list (func_84141768, kind 9) and the party list (func_84141538) draw theirs.
+void Port_OrderQueueDrawIcon(u8* panel) {
+    static const u8 kMoveIcon[4] = { 5, 4, 2, 3 };      // C-Up, C-Right, C-Down, C-Left
+    static const u8 kParty3Icon[3] = { 3, 5, 4 };       // C-Left, C-Up, C-Right
+    static const u8 kParty6Icon[6] = { 1, 3, 5, 0, 2, 4 }; // B, C-Left, C-Up, A, C-Down, C-Right
+    const BattlePanel* p = (const BattlePanel*)panel;
+    s32 s, slot;
+    const u8* rgb = D_84186F70;
+    u8 icon;
+    if (!IsBar(panel, &s)) {
+        return;
+    }
+    slot = sSide[s].q.slot < 0 ? 0 : sSide[s].q.slot;
+    if (sSide[s].shown == HU_OQ_MOVE_QUEUED) {
+        icon = kMoveIcon[slot & 3];
+    } else if (Brought(s) < 4) {
+        icon = kParty3Icon[slot % 3];
+    } else {
+        icon = kParty6Icon[slot % 6];
+        rgb = (icon == 1) ? D_84186F6C : (icon == 0) ? D_84186F68 : D_84186F70;
+    }
+    ParticleGfx_SetPrimColor_fragment79(rgb[0], rgb[1], rgb[2], 0xFF);
+    func_8413F6C0((s16)(p->x + 3), (s16)(p->y + 1), icon);
+    ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
+}
+
+// The order's name: the move's (as the single-move panel prints it, func_841442BC), or the party member's nickname.
+void Port_OrderQueueDrawText(u8* panel) {
+    const BattlePanel* p = (const BattlePanel*)panel;
+    s32 s, slot;
+    if (!IsBar(panel, &s)) {
+        return;
+    }
+    slot = sSide[s].q.slot < 0 ? 0 : sSide[s].q.slot;
+    if (sSide[s].shown == HU_OQ_MOVE_QUEUED) {
+        u8 move = MON_MOVE(D_84195208[s], slot & 3);
+        func_80048E30(D_8419A0B0, p->x + 22, p->y + 2, (const char*)func_80062CE0(move), 1);
+    } else {
+        u8* row = PARTY_ROW(D_841951F8[s], slot);
+        func_80048E30(D_8419A0B0, p->x + 22, p->y + 2, (const char*)(row + 0x34), 1); // its nickname (func_84144634)
+    }
+}
+
+u8* Port_OrderQueuePanels(s32* count) {
+    *count = sPanelCount;
+    return (u8*)sPanels;
+}

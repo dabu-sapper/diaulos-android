@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "enhancements/order_queue.h" // PORT: order queueing hooks
 #include "DiaulosPort.h"
 #include "47580.h"
 #include "4CC20.h"
@@ -1983,7 +1984,7 @@ void func_841442BC(void *arg0)
     id = (*(s32 *)((u8 *)arg0 + 4) + D_84195208[index])[5];
     func_80048E30(D_8419A0B0, *(s16 *)((u8 *)arg0 + 0xA) + D_84186CB8, *(s16 *)((u8 *)arg0 + 0xC) + D_84186CBC, func_80062CE0(id), 1);
     func_800496A4(1, 0);
-    u8 *func_8413E490(u8 arg0);
+    text = func_8413E490(id); // PORT: the call was lost as a stray declaration (retail 0x84144338), leaving text unset
     func_8004989C(D_84186CD0);
     func_8004972C(20, 20, 20, 255);
     func_80048E30(D_8419A0B0, *(s16 *)((u8 *)arg0 + 0xA) + D_84186CC8 + 1, *(s16 *)((u8 *)arg0 + 0xC) + D_84186CCC + 1, text, 1);
@@ -2460,6 +2461,23 @@ static void BattleHud_AnchorEnd(void) {
 
 /* mkdraft:func_84145BA0 begin */
 
+// PORT: order queueing (src/port/enhancements/order_queue.c) draws its window with copies of the side's own command
+// panels: each pass of func_84145BA0 draws them after the game's 52 panels, with the same anchors.
+static void BattleHud_DrawOrderQueue(void (*pass)()) {
+    s32 count, i;
+    u8 *panels = Port_OrderQueuePanels(&count);
+    for (i = 0; i < count; i++) {
+        BattleHud_AnchorFor(panels + i * 0x28);
+        pass(panels + i * 0x28);
+        if (pass == (void (*)())func_84141768) {
+            Port_OrderQueueDrawIcon(panels + i * 0x28);
+        } else if (pass == (void (*)())func_84144C88) {
+            Port_OrderQueueDrawText(panels + i * 0x28);
+        }
+    }
+    BattleHud_AnchorEnd();
+}
+
 extern void func_84141F20(u8 *arg0);
 extern void func_84142B78(void *);
 
@@ -2502,6 +2520,7 @@ void func_84145BA0(u8 arg0) {
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     BattleHud_AnchorEnd();
+    BattleHud_DrawOrderQueue(func_84140F1C); // PORT: order queueing's window panels
     gSPDisplayList(D_800D0510++, D_841869E0);
     func_8413F034();
     p = (u8 *)D_84186188;
@@ -2511,6 +2530,7 @@ void func_84145BA0(u8 arg0) {
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     BattleHud_AnchorEnd();
+    BattleHud_DrawOrderQueue(func_84140F98); // PORT: order queueing's window panels
     func_8413EDCC();
     p = (u8 *)D_84186188;
     do {
@@ -2519,6 +2539,7 @@ void func_84145BA0(u8 arg0) {
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     BattleHud_AnchorEnd();
+    BattleHud_DrawOrderQueue(func_84141020); // PORT: order queueing's window panels
     func_8413F1F8();
     p = (u8 *)D_84186188;
     do {
@@ -2527,6 +2548,7 @@ void func_84145BA0(u8 arg0) {
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     BattleHud_AnchorEnd();
+    BattleHud_DrawOrderQueue(func_841410A0); // PORT: order queueing's window panels
     func_8413F27C();
     p = (u8 *)D_84186188;
     do {
@@ -2535,6 +2557,7 @@ void func_84145BA0(u8 arg0) {
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     BattleHud_AnchorEnd();
+    BattleHud_DrawOrderQueue(func_84141BE0); // PORT: order queueing's window panels
     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
     p = (u8 *)D_84186188;
     do {
@@ -2543,6 +2566,7 @@ void func_84145BA0(u8 arg0) {
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     BattleHud_AnchorEnd();
+    BattleHud_DrawOrderQueue(func_84141F20); // PORT: order queueing's window panels
     p = (u8 *)D_84186188;
     do {
         BattleHud_AnchorFor(p); // PORT: widescreen edge anchor
@@ -2550,6 +2574,7 @@ void func_84145BA0(u8 arg0) {
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     BattleHud_AnchorEnd();
+    BattleHud_DrawOrderQueue(func_84141768); // PORT: order queueing's window panels
     func_8413F82C();
     p = (u8 *)D_84186188;
     do {
@@ -2558,6 +2583,7 @@ void func_84145BA0(u8 arg0) {
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     BattleHud_AnchorEnd();
+    BattleHud_DrawOrderQueue(func_8414216C); // PORT: order queueing's window panels
     func_8413FA34();
     p = (u8 *)D_84186188;
     do {
@@ -2566,6 +2592,7 @@ void func_84145BA0(u8 arg0) {
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     BattleHud_AnchorEnd();
+    BattleHud_DrawOrderQueue(func_841420A4); // PORT: order queueing's window panels
     p = (u8 *)D_84186188;
     do {
         BattleHud_AnchorFor(p); // PORT: widescreen edge anchor
@@ -2573,6 +2600,7 @@ void func_84145BA0(u8 arg0) {
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     BattleHud_AnchorEnd();
+    BattleHud_DrawOrderQueue(func_841427DC); // PORT: order queueing's window panels
     p = (u8 *)D_84186188;
     do {
         BattleHud_AnchorFor(p); // PORT: widescreen edge anchor
@@ -2580,6 +2608,7 @@ void func_84145BA0(u8 arg0) {
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     BattleHud_AnchorEnd();
+    BattleHud_DrawOrderQueue(func_84142B78); // PORT: order queueing's window panels
     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
     func_8413FAB8();
     p = (u8 *)D_84186188;
@@ -2589,6 +2618,7 @@ void func_84145BA0(u8 arg0) {
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     BattleHud_AnchorEnd();
+    BattleHud_DrawOrderQueue(func_84142DCC); // PORT: order queueing's window panels
     func_84142E44(D_841868B8);
     func_8413F300();
     p = (u8 *)D_84186188;
@@ -2598,6 +2628,7 @@ void func_84145BA0(u8 arg0) {
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     BattleHud_AnchorEnd();
+    BattleHud_DrawOrderQueue(func_84143D8C); // PORT: order queueing's window panels
     func_8413E63C(0, 0, 0, 0);
     p = (u8 *)D_84186188;
     do {
@@ -2606,6 +2637,7 @@ void func_84145BA0(u8 arg0) {
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     BattleHud_AnchorEnd();
+    BattleHud_DrawOrderQueue(func_84145B2C); // PORT: order queueing's window panels
     gSPDisplayList(D_800D0510++, D_80094DE0);
     p = (u8 *)D_84186188;
     do {
@@ -2614,6 +2646,7 @@ void func_84145BA0(u8 arg0) {
         p += 0x28;
     } while (p < (u8 *)(D_84186188 + 52)); // PORT: the end of the panel table (the decomp spelled it from neighbouring N64 symbols)
     BattleHud_AnchorEnd();
+    BattleHud_DrawOrderQueue(func_84145744); // PORT: order queueing's window panels
     gSPDisplayList(D_800D0510++, D_84186A60);
     BattleHud_AnchorFor(D_84186278); // PORT: the Poke Ball rows sit with their side's HUD (BattleHud_AnchorFor)
     func_84140D68(D_84186278);
@@ -2630,6 +2663,7 @@ void func_84145BA0(u8 arg0) {
         p += 0x28;
     } while (p != D_841869A8);
     BattleHud_AnchorEnd();
+    BattleHud_DrawOrderQueue(func_84144C88); // PORT: order queueing's window panels
     func_800499EC();
 }
 /* mkdraft:func_84145BA0 end */

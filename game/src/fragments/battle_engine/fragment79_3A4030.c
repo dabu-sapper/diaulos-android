@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "enhancements/order_queue.h" // PORT: order queueing hooks
 #include "6AA80.h" // PORT: unk_D_8009DF70_1C, the battle block D_841951F0 points to
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
@@ -2380,7 +2381,10 @@ void func_8413C3A8(void) {
                 else if (D_8419A0A0[0] != 0) func_8413C2C0((u8)i);
                 else if (D_84186154 != 0) func_8413C0A4((u8)i);
                 else if (active) func_8413BF58(i);
-                else func_8413BE84(i);
+                else {
+                    Port_OrderQueueCommandFrame((u8)i); // PORT: order queueing enters a queued order (src/port/enhancements)
+                    func_8413BE84(i);
+                }
             }
         }
     }
@@ -2710,6 +2714,7 @@ void func_8413D37C(void) {
     }
     func_84147228(1, 0U, 0, 0xF, 0);
     func_84147228(1, 1U, 0, 0xF, 0);
+    Port_OrderQueueBattleBegin(); // PORT: order queueing (src/port/enhancements/order_queue.c)
     do {
         func_80064D28();
         func_8413CE84();
@@ -2718,6 +2723,7 @@ void func_8413D37C(void) {
         }
         func_841482BC();
         Battle_UpdatePhase();
+        Port_OrderQueueFrame(); // PORT: order queueing (src/port/enhancements/order_queue.c)
         if (var_s7 == 0) {
             var_s7 = 1;
             func_8002B1CC();

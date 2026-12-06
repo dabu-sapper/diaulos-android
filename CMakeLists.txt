@@ -161,7 +161,9 @@ list(APPEND PORT_GAME_SOURCES ${PORT_ULTRALIB_SOURCES})
 # game/ holds only decomp code
 list(APPEND PORT_GAME_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/port_func_table.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/port_fragment_entries.c
-     ${CMAKE_CURRENT_SOURCE_DIR}/src/port/game_asm.c)
+     ${CMAKE_CURRENT_SOURCE_DIR}/src/port/game_asm.c
+     # enhancements that read and draw the battle's own state (hippodrome-utils docs/specs)
+     ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/order_queue.c)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/cmake/ultralib_sources.txt)
 # Game-code diagnostics: -Wall -Wextra without -Werror, minus the warnings decompiled code produces by design.
 set(PORT_GAME_WARNINGS

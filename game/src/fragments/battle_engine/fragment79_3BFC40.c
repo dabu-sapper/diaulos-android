@@ -1234,7 +1234,7 @@ void func_84153D94(void *arg0, u8 arg1)
   void *table;
   u8 *new_var;
   volatile unsigned char amount;
-  base = ((s32) ((uintptr_t)arg0)) + 4;
+  base = (uintptr_t)arg0 + 4; // PORT: no (s32) on the pointer (it truncated the plan's address)
   if ((*((u8 *) (((u8 *) func_84154B64(arg1)) + 0x22))) == 0)
   {
     *((u8 *) ((((u8 *) ((uintptr_t)base)) + ((u32) arg1)) + 8)) = 0xFF;
