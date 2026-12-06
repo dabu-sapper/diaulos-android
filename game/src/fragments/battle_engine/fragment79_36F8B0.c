@@ -1,6 +1,7 @@
 #include "global.h"
 #include "interp_hooks.h"
 #include "fragment79.h"
+#include "DiaulosPort.h"
 s16 Port_ModelAnimFlags(const void *curve); // PORT: game/src/3EA20.c
 #include "229E0.h" // PORT: ModelFrame
 
@@ -1105,6 +1106,13 @@ void func_841027B4(BattleParticle *arg0) {
         arg0->model->unk_030.x = (f32) arg0->scale;
         arg0->model->unk_030.y = (f32) arg0->scale;
         arg0->model->unk_030.z = (f32) arg0->scale;
+        // PORT: an effect placed along the camera's view ray (emitter flag 1: the full-screen glows of Leer, Scary Face,
+        // Glare and Fly's dive, models 486, 469, 476 and 450) is sized for the 4:3 view and left the corners of a 16:9
+        // picture bare; widen it across the view like the effect grids (unchanged at 4:3).
+        if (sp24 != NULL && (sp24->flags & 1)) {
+            arg0->model->unk_030.x = Port_WidenEffectGridX(arg0->model->unk_030.x);
+            arg0->model->unk_030.z = Port_WidenEffectGridX(arg0->model->unk_030.z);
+        }
         arg0->model->unk_01E.x = (s16) arg0->rotation.x;
         arg0->model->unk_01E.y = (s16) arg0->rotation.y;
         arg0->model->unk_01E.z = (s16) arg0->rotation.z;
