@@ -24,6 +24,10 @@ void Port_EnhMovePresented(int side, int move);
 // The HUD shows `side`'s party row `row` sent out (a BattleSnapshot side change of kind 4).
 void Port_EnhSentOut(int side, int row);
 
+// The battle order screen (fragment12) draws a frame (before func_80008648) / has ended.
+void Port_EnhOrderSelectFrame(void);
+void Port_EnhOrderSelectEnd(void);
+
 // The trainer memory key of the cup's / castle room's trainer number `trainer` (< 0: the one of this battle, D_8009DF70
 // unk_12); 0 for a mode without memory.
 int32_t PortEnh_TmKey(hu_tm_key* key, int32_t trainer);

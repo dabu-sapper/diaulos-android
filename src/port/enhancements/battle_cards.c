@@ -22,6 +22,7 @@
 #include "641E0.h"
 #include "638E0.h"
 #include "fragments/battle_engine/fragment79.h"
+#include "fragments/battle_order_select/fragment12.h" // the order screen's state (D_81407BB8)
 
 #include "enhancements/enhancements.h"
 #include "enhancements/battle_cards.h"
@@ -85,7 +86,13 @@ static u8* Team(s32 s) {
     return D_841951F8[s];
 }
 
+// On the battle order screen the cards read its own party records (sOrderRows, the same 0x58-byte rows); in battle,
+// the engine's team blocks.
+static s32 sOrderSelect;
+static u8* sOrderRows[2][6];
+
 static u8* Row(s32 s, s32 row) {
+    if (sOrderSelect) return sOrderRows[s][(row >= 0 && row < 6) ? row : 0];
     return Team(s) + TEAM_ROWS + row * ROW_SIZE;
 }
 
@@ -209,15 +216,20 @@ static void OrderCards(s32 s, s32 count, s32 hidden) {
     for (i = 0; i < count; i++) sCardOfRow[s][(s32)sRowOfCard[s][i]] = (s8)i;
 }
 
-static void InitSide(s32 s) {
-    const u8* team = Team(s);
-    s32 count = team[TEAM_PARTY_COUNT];
-    s32 brought = team[TEAM_BROUGHT];
+static void InitSideOf(s32 s, s32 count, s32 brought) {
     s32 i, k;
     if (count < 1 || count > 6) count = 6;
     if (brought < 1 || brought > count) brought = count;
-    OrderCards(s, count, s != sViewer);
-    hu_side_init(&sSides[s], count, brought, s == sViewer ? HU_REVEAL_ALL : HU_REVEAL_AS_USED);
+    if (sOrderSelect) {
+        // the order screen lists the party in its own order, for both sides: the cards follow it
+        for (i = 0; i < count; i++) sRowOfCard[s][i] = (s8)i;
+        memset(sCardOfRow[s], -1, sizeof(sCardOfRow[s]));
+        for (i = 0; i < count; i++) sCardOfRow[s][i] = (s8)i;
+        hu_side_init_order_select(&sSides[s], count, brought, s == sViewer ? HU_REVEAL_ALL : HU_REVEAL_AS_USED);
+    } else {
+        OrderCards(s, count, s != sViewer);
+        hu_side_init(&sSides[s], count, brought, s == sViewer ? HU_REVEAL_ALL : HU_REVEAL_AS_USED);
+    }
     for (i = 0; i < count; i++) {
         const u8* row = Row(s, sRowOfCard[s][i]);
         u16 moves[HU_CARD_MOVES];
@@ -225,7 +237,7 @@ static void InitSide(s32 s) {
         hu_side_set_mon(&sSides[s], i, row[ROW_SPECIES], row[ROW_LEVEL], Half(row + ROW_HP), Half(row + ROW_MAX_HP),
                         moves, BaseSpeed(row[ROW_SPECIES]), s == sViewer ? Half(row + ROW_SPEED) : 0);
     }
-    if (s == sViewer) {
+    if (s == sViewer && !sOrderSelect) {
         u8 mask = 0;
         for (i = 0; i < brought; i++) mask |= (u8)(1 << CardOfRow(s, i));
         hu_side_set_picked(&sSides[s], mask); // (its own picks are known)
@@ -233,12 +245,17 @@ static void InitSide(s32 s) {
     sShownRow[s] = -1;
 }
 
+static void InitSide(s32 s) {
+    InitSideOf(s, Team(s)[TEAM_PARTY_COUNT], Team(s)[TEAM_BROUGHT]);
+}
+
+static void ApplyMemory(s32 h);
+
 // The trainer memory of the COM's side: the team it showed, and what the memory already knows (moves seen, speeds).
 static void InitMemory(void) {
     s32 h = (sViewer >= 0) ? !sViewer : -1;
     hu_tm_team_entry team[HU_TM_TEAM_MAX];
     char name[9];
-    const hu_tm_trainer* t;
     s32 i, k;
 
     sHasKey = h >= 0 && IsCom(h) && PortEnh_TmKey(&sKey, -1);
@@ -260,9 +277,15 @@ static void InitMemory(void) {
     hu_tm_record_name(Port_Enh_Memory(), sKey, name);
     Port_Enh_SaveMemory();
 
-    t = hu_tm_find(Port_Enh_Memory(), sKey);
+    ApplyMemory(h);
+}
+
+// What the memory already knows of side `h` (the COM's) goes on its cards: the moves seen and the speed estimates.
+static void ApplyMemory(s32 h) {
+    const hu_tm_trainer* t = hu_tm_find(Port_Enh_Memory(), sKey);
+    s32 i, k;
     if (!Port_Enh_TrainerMemoryEnabled() || t == NULL) {
-        return; // the memory is still kept, but this battle's cards start from scratch
+        return; // the memory is still kept, but these cards start from scratch
     }
     for (i = 0; i < sSides[h].count; i++) {
         hu_card* c = &sSides[h].cards[i];
@@ -289,6 +312,7 @@ static void InitMemory(void) {
 }
 
 void Port_EnhBattleBegin(void) {
+    if (sOrderSelect) Port_EnhOrderSelectEnd();
     sReady = 0;
     sSpeedSeen.pending = 0;
     if (D_841951F8[0] == NULL || D_841951F8[1] == NULL) {
@@ -463,6 +487,7 @@ static void Publish(void) {
     s32 s, i, k;
     memset(&v, 0, sizeof(v));
     v.viewer = sViewer;
+    v.orderSelect = (uint8_t)sOrderSelect;
     for (s = 0; s < 2; s++) {
         const s32 active = CardOfRow(s, sShownRow[s]);
         v.sides[s] = sSides[s];
@@ -562,4 +587,72 @@ void Port_EnhBattleEnd(void) {
         }
     }
     sReady = 0;
+}
+
+// ---- the battle order screen (fragment12) ----
+// The summary bars show both parties there too, as the battle will start them (PARTY_SUMMARY_BARS "State"): every card
+// starts Unknown, the viewer's picks mark theirs Picked (the rest Not Picked once all are picked); the COM's picks stay
+// hidden. The opponent's cards start from what the trainer memory knows. A tag battle (two trainers a side) has no
+// cards. The battle starts its own (Port_EnhBattleBegin).
+void Port_EnhOrderSelectFrame(void) {
+    Fragment12State* st = &D_81407BB8;
+    s32 s, i;
+
+    if (!Port_Enh_SummaryBarsEnabled()) return;
+    for (s = 0; s < 2; s++) {
+        const Fragment12Selection* sel = st->sides[s].selections[0];
+        if (sel == NULL || st->sides[s].selections[1] != NULL) return; // (none yet, or a tag battle)
+    }
+    if (!sOrderSelect) {
+        const Fragment12Selection* sel0 = st->sides[0].selections[0];
+        const Fragment12Selection* sel1 = st->sides[1].selections[0];
+        s32 count[2];
+        PortEnh_CardModelsFree();
+        sReady = 0;
+        sOrderSelect = 1;
+        sViewer = (sel0->controller >= 0 && sel1->controller < 0) ? 0 : (sel0->controller < 0 && sel1->controller >= 0) ? 1 : -1;
+        for (s = 0; s < 2; s++) {
+            const Fragment12Selection* sel = st->sides[s].selections[0];
+            count[s] = 0;
+            for (i = 0; i < 6; i++) {
+                sOrderRows[s][i] = (u8*)&sel->entries[i];
+                if (sOrderRows[s][i][ROW_SPECIES] != 0) count[s] = i + 1;
+            }
+            InitSideOf(s, count[s], sel->count);
+        }
+        sHasKey = sViewer >= 0 && PortEnh_TmKey(&sKey, -1);
+        if (sHasKey) ApplyMemory(!sViewer);
+        memset(sTransformedInto, 0, sizeof(sTransformedInto));
+        EnhLog("order select: viewer %d, cards %d/%d, picks %d/%d, memory %d, row0 species %u hp %u/%u speed %u", (int)sViewer,
+               sSides[0].count, sSides[1].count, sel0->count, sel1->count, (int)sHasKey, sOrderRows[0][0][ROW_SPECIES],
+               Half(sOrderRows[0][0] + ROW_HP), Half(sOrderRows[0][0] + ROW_MAX_HP), Half(sOrderRows[0][0] + ROW_SPEED));
+    }
+    // the viewer's picks (order[] holds the picked entries; the COM's are not shown, so its cards stay Unknown)
+    for (s = 0; s < 2; s++) {
+        const Fragment12Selection* sel = st->sides[s].selections[0];
+        u8 picked = 0;
+        if (s != sViewer) continue;
+        for (i = 0; i < 6; i++) {
+            if (sel->order[i] >= 0 && sel->order[i] < sSides[s].count) picked |= (u8)(1 << sel->order[i]);
+        }
+        for (i = 0; i < sSides[s].count; i++) { // (take-backs first)
+            if (!(picked & (1 << i))) hu_side_unpick(&sSides[s], i);
+        }
+        for (i = 0; i < sSides[s].count; i++) {
+            if (picked & (1 << i)) hu_side_pick(&sSides[s], i);
+        }
+    }
+    for (s = 0; s < 2; s++) {
+        hu_side_tick(&sSides[s]);
+        for (i = 0; i < sSides[s].count; i++) PortEnh_CardModelsLoad(s, i, Row(s, i));
+    }
+    PortEnh_CardModelsDraw(sSides);
+    Publish();
+}
+
+void Port_EnhOrderSelectEnd(void) {
+    if (!sOrderSelect) return;
+    PortEnh_CardModelsFree();
+    sOrderSelect = 0;
+    sViewer = -1;
 }
