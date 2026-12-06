@@ -4954,7 +4954,6 @@ extern u8 D_8F600C08[];
 extern char D_8F7022D4[];
 extern u8 D_8F702360;
 extern u8 D_8F702361;
-extern u8 D_8F702368;
 extern u8 D_8F7023AC;
 extern s32 D_8F7023B0;
 extern s32 D_8F7023B4;
