@@ -47,6 +47,7 @@ typedef struct PortEnhBattleView {
     char moves[2][HU_SIDE_MAX][HU_CARD_MOVES][PORT_ENH_TEXT];
     uint8_t moveTypes[2][HU_SIDE_MAX][HU_CARD_MOVES]; // hu_type, for the move names' colours
     hu_speed_range speed[2][HU_SIDE_MAX];             // as shown: the active one's with its stage and paralysis
+    char items[2][HU_SIDE_MAX][PORT_ENH_TEXT];        // the held item's name once known, "" otherwise
     int32_t viewer; // the side whose own Pokémon are known (0 against the COM), -1 if none
     uint8_t modelReady[2][HU_SIDE_MAX]; // the card's 3D model is drawn into its cell of the side's picture
     uint8_t species[2][HU_SIDE_MAX];    // (the dex number shown while there is no model)

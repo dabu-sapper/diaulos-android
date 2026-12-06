@@ -992,6 +992,8 @@ void func_841374D0(void *arg0) {
 
     for (i = 0; i < *(u8 *)((u8 *)arg0 + 0x182); i++) {
         func_84137404(*(u8 *)((u8 *)arg0 + 0x180), *(u16 *)((u8 *)arg0 + 0x184 + i * 2));
+        // PORT: summary cards: the line as shown (its text in the 0x80-byte row i), for the held items it names
+        Port_EnhBattleText(*(u8 *)((u8 *)arg0 + 0x180), *(u16 *)((u8 *)arg0 + 0x184 + i * 2), (const char *)arg0 + i * 0x80);
     }
     func_8002C2E0(*(u8 *)((u8 *)arg0 + 0x180));
 }

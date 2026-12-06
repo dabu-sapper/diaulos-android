@@ -10,9 +10,13 @@
 //
 // Block layouts (team D_841951F8, party rows, battle state D_84195208): project memory diaulos-battle-state-layout.
 //
+// Held items: the viewer's own are known from the start; the others' come up when a battle message names them (the
+// messages with the item-name token #42, see Port_EnhBattleText). The card keeps the item it brought,
+// also once it is eaten or stolen.
+//
 // Trainer memory: against a COM trainer of a cup (not the Challenge Cup, whose teams are random), a Gym Leader Castle
 // room or the rival, what the cards learn is kept in <save>.memory: the team, each Pokémon sent out, each move used and
-// each narrowed speed estimate. With the setting on, the opponent's cards start from what the memory already knows.
+// each narrowed speed estimate and each held item seen. With the setting on, the opponent's cards start from what the memory already knows.
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
@@ -42,6 +46,7 @@
 #define ROW_SIZE 0x58
 // Party row bytes
 #define ROW_SPECIES 0x00
+#define ROW_ITEM 0x01
 #define ROW_MOVES 0x02
 #define ROW_LEVEL 0x1D
 #define ROW_STATUS 0x24
@@ -188,6 +193,7 @@ static struct {
     hu_speed_range fallback;
 } sSpeedSeen;
 static s32 sSpeedCompared;
+static u16 sItem[2][6]; // each card's held item (the game's item id) once known, 0 otherwise
 static const u8* sTransformedInto[2][6]; // a transformed card's target (its party row), for its model
 
 static s32 CardOfRow(s32 s, s32 row) {
@@ -236,6 +242,7 @@ static void InitSideOf(s32 s, s32 count, s32 brought) {
         for (k = 0; k < HU_CARD_MOVES; k++) moves[k] = row[ROW_MOVES + k];
         hu_side_set_mon(&sSides[s], i, row[ROW_SPECIES], row[ROW_LEVEL], Half(row + ROW_HP), Half(row + ROW_MAX_HP),
                         moves, BaseSpeed(row[ROW_SPECIES]), s == sViewer ? Half(row + ROW_SPEED) : 0);
+        sItem[s][i] = (s == sViewer) ? row[ROW_ITEM] : 0;
     }
     if (s == sViewer && !sOrderSelect) {
         u8 mask = 0;
@@ -306,8 +313,9 @@ static void ApplyMemory(s32 h) {
         for (k = 0; k < HU_CARD_MOVES; k++) {
             if (hu_tm_move_seen(m, c->moves[k])) c->revealed |= (u8)(1 << k);
         }
-        EnhLog("memory: card %d (species %u) speed %u-%u, moves seen 0x%x", (int)i, c->species, c->speed.min,
-               c->speed.max, c->revealed);
+        if (m->item != 0) sItem[h][i] = m->item;
+        EnhLog("memory: card %d (species %u) speed %u-%u, moves seen 0x%x, item %u", (int)i, c->species, c->speed.min,
+               c->speed.max, c->revealed, m->item);
     }
 }
 
@@ -453,6 +461,77 @@ void Port_EnhMovePresented(int side, int move) {
     }
 }
 
+// The battle messages that name a held item (text file 16; #42 is the item's name), each about the item's holder
+// (the record's side): THIEF taking it (45), LEFTOVERS (64), an item protecting from a status (71), a berry restoring
+// HP (72), curing confusion (95), FOCUS BAND (134), BERSERK GENE (151) and MYSTERYBERRY (153).
+#define TEXT_BATTLE 0x10
+#define TEXT_ITEM_TOKEN "#42"
+#define ITEM_MAX 255
+
+static s32 NamesItem(s32 textId) {
+    switch (textId) {
+        case 45: case 64: case 71: case 72: case 95: case 134: case 151: case 153: return 1;
+        default: return 0;
+    }
+}
+
+// The item a formatted line names: the template's text around #42 (from the last placeholder before it) must surround
+// the item's name exactly; the longest name that fits wins (GOLD BERRY over BERRY). 0 if none.
+static u16 ItemNamedBy(s32 textId, const char* line) {
+    const char* tpl = (const char*)func_8004C874(TEXT_BATTLE, textId);
+    const char *token, *lit, *p;
+    size_t litLen, postLen, lineLen;
+    s32 anchored = 1;
+    u16 best = 0;
+    size_t bestLen = 0;
+    s32 item;
+    if (tpl == NULL || line == NULL || (token = strstr(tpl, TEXT_ITEM_TOKEN)) == NULL) return 0;
+    lit = tpl;
+    for (p = tpl; p < token; p++) {
+        if (p[0] == '#' && p + 3 <= token) {
+            lit = p + 3;
+            anchored = 0;
+        }
+    }
+    litLen = (size_t)(token - lit);
+    postLen = strlen(token + 3);
+    lineLen = strlen(line);
+    for (item = 1; item <= ITEM_MAX; item++) {
+        const char* name = (const char*)func_800635E0((u8)item);
+        size_t nameLen = (name != NULL) ? strlen(name) : 0;
+        size_t tail = litLen + nameLen + postLen;
+        const char* at;
+        if (nameLen == 0 || nameLen <= bestLen || tail > lineLen || (anchored && tail != lineLen)) continue;
+        at = line + lineLen - tail;
+        if (memcmp(at, lit, litLen) == 0 && memcmp(at + litLen, name, nameLen) == 0 &&
+            memcmp(at + litLen + nameLen, token + 3, postLen) == 0) {
+            best = (u16)item;
+            bestLen = nameLen;
+        }
+    }
+    return best;
+}
+
+void Port_EnhBattleText(int side, int textId, const char* line) {
+    s32 c;
+    u16 item;
+    hu_card* card;
+    if (!sReady || side < 0 || side > 1 || !NamesItem(textId)) return;
+    c = CardOfRow(side, sShownRow[side]);
+    item = ItemNamedBy(textId, line);
+    if (c < 0 || item == 0) {
+        EnhLog("item message %d: side %d card %d, no item in \"%s\"", textId, side, (int)c, line);
+        return;
+    }
+    card = &sSides[side].cards[c];
+    if (sItem[side][c] != item) EnhLog("item: side %d card %d (species %u) holds item %u", side, (int)c, card->species, item);
+    sItem[side][c] = item;
+    if (sHasKey && side != sViewer) {
+        hu_tm_record_item(Port_Enh_Memory(), sKey, card->species, item);
+        Port_Enh_SaveMemory(); // (a reset can end the battle at any time)
+    }
+}
+
 // GSC type ids (the move data's) -> hippodrome-utils' types
 u8 PortEnh_HuType(u8 t) {
     switch (t) {
@@ -518,6 +597,9 @@ static void Publish(void) {
                 }
             }
             v.speed[s][i] = sr;
+            if (sItem[s][i] != 0) {
+                Port_TextToUtf8((const char*)func_800635E0((u8)sItem[s][i]), v.items[s][i], PORT_ENH_TEXT);
+            }
             v.modelReady[s][i] = (u8)PortEnh_CardModelReady(s, i);
             v.species[s][i] = c->model_species;
         }

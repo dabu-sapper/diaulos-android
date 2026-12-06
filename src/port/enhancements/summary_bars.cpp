@@ -199,7 +199,24 @@ void DrawCard(ImDrawList* dl, ImFont* f, const PortEnhBattleView& v, int s, int 
         const char* label = Port_PortString("PORT_SUMMARY_SPEED");
         if (r.min == r.max) snprintf(sp, sizeof sp, "%s %u", label, r.min);
         else snprintf(sp, sizeof sp, "%s %u-%u", label, r.min, r.max);
-        Text(dl, f, x, y, ts * 0.85f, tw, sp, Rgba(0x90, 0xD8, 0xFF, alpha));
+        const float ss = ts * 0.85f;
+        Text(dl, f, x, y, ss, tw, sp, Rgba(0x90, 0xD8, 0xFF, alpha));
+        // the held item once known, after the Speed at the right end of the line: down to 80% of the line's size to
+        // fit the room left, and scrolling like a move name past that
+        if (v.items[s][i][0] != '\0') {
+            const ImU32 ic = Rgba(0xF8, 0xD8, 0x78, alpha);
+            const float spw = f->CalcTextSizeA(ss, FLT_MAX, 0, sp).x + ss * 0.6f;
+            const float room = tw - spw;
+            const float nameW = f->CalcTextSizeA(ss, FLT_MAX, 0, v.items[s][i]).x;
+            const float fit = (nameW > 0) ? std::min(1.0f, room / nameW) : 1.0f;
+            if (fit >= 0.8f) {
+                const float is = ss * fit;
+                dl->AddText(f, is, ImVec2(x + tw - nameW * fit, y + (ss - is) * 0.8f), ic, v.items[s][i]);
+            } else if (room > 0) {
+                const float is = ss * 0.8f, irow = is / 0.86f; // (DrawMoveName's text is 0.86 of its row)
+                DrawMoveName(dl, f, x + spw, y + (ss - is) * 0.8f - (irow - is) / 2, irow, room, v.items[s][i], ic);
+            }
+        }
     }
 }
 
