@@ -17,6 +17,7 @@
 #include "43700.h"
 #include "memmap.h"
 #include "main_pool.h"
+#include "641E0.h"
 
 #include "enhancements/enhancements.h"
 #include "enhancements/card_models.h"
@@ -33,6 +34,12 @@ extern void Gfx_ApplyScissorRect(void **);
 extern s32 Gfx_GetDisplayListRemaining(void);
 extern void Geo_RenderRootNode(u8 *node);
 extern s32 ModelAnim_SetSpeed(u8 *object, s32 speed);
+extern void ModelAnim_SetFrame(u8 *object, s16 frame);
+extern s32 ModelAnim_IsFinished(void *object);
+extern void ModelAnim_SetEventFrame(u8 *object, s16 frame);
+extern void func_8003EF60(u8 *object); // the event track (the eyes' texture changes) held where it is
+extern void func_8003EF70(u8 *object); // ... and stepped again
+extern u16 Port_ModelAnimEndFrame(const void *curve);
 extern void func_8003F454(void *object, s32 r, s32 g, s32 b, u8 amount); // the model's material colour and amount
 extern void func_80043500(u8 *state); // ModelPreview: rotation controls (off here) and the species' scale
 extern u16 D_80094904; // the model frame counter (GeoRender_AdvanceFrameCounter): animations step once per new value
@@ -44,6 +51,12 @@ typedef struct CardModel {
     const u8 *record;  // whose model it shows (a party row; another one's while transformed)
     u8 requested, loaded;
     s32 speed; // 16.16
+    s16 species; // the model's species
+    s16 anim;    // the animation bound (-1 none yet)
+    s16 eyes;    // the event track bound (-1 none)
+    u8 faintStarted, faintHeld;
+    u16 faintFrame;           // frames since its fainting animation started
+    PortEnhCardCues cues;     // what its battle model showed (cues.species 0: never in battle yet)
     u32 random; // the card's own guRandom state (its species effects draw from it: Moltres's embers)
     u16 frame;  // its own model frame counter (D_80094904)
     s16 tick;   // its own species effect clock (D_80129078)
@@ -92,6 +105,8 @@ void PortEnh_CardModelsLoad(s32 side, s32 card, const u8 *record) {
     if (c == NULL) return;
     sCards[side][card] = c;
     c->record = record;
+    c->species = (s16)Pokemon_GetDisplaySpecies((u8 *)record);
+    c->anim = c->eyes = -1;
     c->layoutMemory = malloc(CARD_LAYOUT_POOL);
     PokeIcon_InitLoadContext(&c->load, 1, CARD_MODEL_BUFFER);
     c->load.modelBuffers[0] = malloc(CARD_MODEL_BUFFER);
@@ -129,21 +144,130 @@ s32 PortEnh_CardModelReady(s32 side, s32 card) {
            Port_Enh_CardModelFramebuffer(side) > 0;
 }
 
-// The look (the spec's "Model"): idle (half speed when statused), held when frozen, not picked or fainted (then in
-// grey), tinted with the status colour. (Stadium 2's fainting and sleeping animations are not used yet.)
-static void SetLook(CardModel *c, const hu_card *card) {
-    const hu_model_look look = hu_card_model_look(card, PORT_ENH_FAINT_FRAMES);
-    hu_rgb tint = look.tint;
-    f32 amount = look.tint_amount;
-    s32 speed = (s32)(look.anim_speed * 0x10000);
-    if (look.anim == HU_ANIM_FROZEN || look.anim == HU_ANIM_HOLD || look.anim == HU_ANIM_FAINT) speed = 0;
-    if (look.anim == HU_ANIM_FAINT) {
-        tint.r = tint.g = tint.b = 0x80;
-        amount = 0.7f;
-    }
+static void SetSpeed(CardModel *c, s32 speed) {
     if (c->speed != speed) {
         ModelAnim_SetSpeed(c->preview.model, speed);
         c->speed = speed;
+    }
+}
+
+// Binds animation `anim` of the model's bank (loaded into the card's own animation buffer, as the battle loads its).
+static void Play(CardModel *c, s32 anim, s32 speed) {
+    if (c->anim != anim && ModelAnim_SetResourceAnimation(&c->load, c->preview.model, anim)) {
+        c->anim = (s16)anim;
+        c->speed = 0x10000; // (bound at normal speed)
+    }
+    SetSpeed(c, speed);
+}
+
+#define EYES_LAST 0x7FFF
+
+// The eyes: event track `track` held on `frame` (EYES_LAST: its last frame), or none (-1). Battle_* set the frame and then
+// hold the track (func_84112464) or set it every frame; held here, the shown frame is the one set minus one
+// (ModelAnim_SetEventFrame), so `frame` + 1 is set.
+static void Eyes(CardModel *c, s32 track, s32 frame) {
+    u8 *model = c->preview.model;
+    s32 end;
+    if (track < 0) {
+        if (c->eyes >= 0) {
+            ModelAnim_SetEventTrack(model, -1);
+            func_8003EF70(model);
+            c->eyes = -1;
+        }
+        return;
+    }
+    if (c->eyes != track) {
+        if (!ModelAnim_SetEventTrack(model, track)) return;
+        c->eyes = (s16)track;
+        if (Port_Enh_Log()) fprintf(stderr, "[enh] card model: species %d eyes: event track %d\n", c->species, track);
+    }
+    end = Port_ModelAnimEndFrame(((S1_unk_D_86002F58_004_000 *)model)->unk_054.unk_04);
+    if (frame > end - 1) frame = end - 1;
+    ModelAnim_SetEventFrame(model, (s16)(frame + 1));
+    func_8003EF60(model);
+}
+
+// The look (the spec's "Model"), as the battle model shows it: idle (half speed when statused), held when not picked,
+// tinted with the status colour; frozen: the species' frozen pose (held on frame 6 of its cue row 254, with its eyes);
+// asleep: its own sleeping animation or the idle with closed eyes; fainting: its fainting animation, started with the
+// battle model's, with the eyes shut at the cue's frame, then held on its last frame, in grey. Cards whose Pokémon has
+// not been in battle yet (so its cues are unknown) hold their pose for these.
+static void SetLook(CardModel *c, const hu_card *card, const PortEnhCardCues *battle) {
+    const hu_model_look look = hu_card_model_look(card, PORT_ENH_FAINT_FRAMES);
+    const PortEnhCardCues *cues = (c->cues.species == c->species) ? &c->cues : NULL;
+    const s32 inBattle = battle != NULL && battle->species == c->species;
+    hu_rgb tint = look.tint;
+    f32 amount = look.tint_amount;
+    s32 eyes = -1, eyesFrame = EYES_LAST;
+    if (inBattle) c->cues = *battle;
+    if (cues == NULL && inBattle) cues = &c->cues;
+    if (look.anim != HU_ANIM_FAINT) c->faintStarted = c->faintHeld = 0;
+    switch (look.anim) {
+    case HU_ANIM_FAINT:
+        if (c->faintHeld) {
+            eyes = c->eyes; // (as they were when it finished)
+            eyesFrame = (cues != NULL) ? cues->faintEyesFrame : EYES_LAST;
+            break;
+        }
+        if (!c->faintStarted && cues != NULL && cues->faintAnim >= 0 &&
+            (!inBattle || battle->battleAnim == cues->faintAnim)) {
+            c->faintStarted = 1; // with the battle model's (or now, if it has left the field)
+            if (Port_Enh_Log()) fprintf(stderr, "[enh] card model: species %d fainting (animation %d)\n", c->species, cues->faintAnim);
+            c->faintFrame = 0;
+            c->anim = -1; // (from its start)
+            Play(c, cues->faintAnim, 0x10000);
+        }
+        if (c->faintStarted) {
+            c->faintFrame++;
+            if (cues->faintEvents >= 0 && c->faintFrame >= cues->faintEyesFrame) {
+                eyes = cues->faintEvents;
+                eyesFrame = cues->faintEyesFrame;
+            }
+            if (ModelAnim_IsFinished(c->preview.model)) {
+                c->faintHeld = 1;
+                SetSpeed(c, 0);
+                if (Port_Enh_Log()) fprintf(stderr, "[enh] card model: species %d fainted after %d frames\n", c->species, c->faintFrame);
+            }
+        } else if (cues == NULL || cues->faintAnim < 0) {
+            c->faintHeld = 1; // (its fainting animation is not known: it stops where it is)
+            SetSpeed(c, 0);
+        } else {
+            Play(c, IDLE_ANIM, 0x10000); // idling until the battle model faints
+        }
+        break;
+    case HU_ANIM_SLEEP:
+        if (cues != NULL && cues->sleepAnim >= 0) {
+            Play(c, cues->sleepAnim, 0x10000);
+            if (ModelAnim_IsFinished(c->preview.model)) ModelAnim_SetFrame(c->preview.model, 0); // (it loops)
+            if (c->species == 0x6E) eyes = cues->sleepEvents; // Weezing: both (func_84112324)
+        } else {
+            Play(c, IDLE_ANIM, (s32)(look.anim_speed * 0x10000));
+            if (cues != NULL) eyes = cues->sleepEvents;
+        }
+        break;
+    case HU_ANIM_FROZEN:
+        if (cues != NULL && cues->freezeAnim >= 0) {
+            Play(c, cues->freezeAnim, 0);
+            ModelAnim_SetFrame(c->preview.model, cues->freezeFrame);
+            eyes = cues->freezeEvents;
+            eyesFrame = cues->freezeFrame - 1; // (func_84112464 sets the frame, then holds the track)
+        } else {
+            if (c->anim < 0) Play(c, IDLE_ANIM, 0);
+            SetSpeed(c, 0); // the pose it has, held
+        }
+        break;
+    case HU_ANIM_HOLD:
+        if (c->anim != IDLE_ANIM) Play(c, IDLE_ANIM, 0);
+        SetSpeed(c, 0);
+        break;
+    default:
+        Play(c, IDLE_ANIM, (s32)(look.anim_speed * 0x10000));
+        break;
+    }
+    Eyes(c, eyes, eyesFrame);
+    if (look.anim == HU_ANIM_FAINT) {
+        tint.r = tint.g = tint.b = 0x80;
+        amount = c->faintHeld ? 0.7f : 0.0f;
     }
     func_8003F454(c->preview.model, tint.r, tint.g, tint.b,
                   (u8)(amount <= 0.0f ? 0 : amount >= 1.0f ? 0xFF : (s32)(amount * 0xFF)));
@@ -159,7 +283,7 @@ static void SetFramebuffer(s32 fb) {
     D_800D0510++;
 }
 
-void PortEnh_CardModelsDraw(const hu_side sides[2]) {
+void PortEnh_CardModelsDraw(const hu_side sides[2], const PortEnhCardCues cues[2]) {
     s32 s, i;
     for (s = 0; s < 2; s++) {
         const s32 fb = Port_Enh_CardModelFramebuffer(s);
@@ -172,6 +296,7 @@ void PortEnh_CardModelsDraw(const hu_side sides[2]) {
                     ModelPreview_RefreshSelection(&c->preview);
                     c->loaded = 1;
                     c->speed = 0x10000;
+                    c->anim = IDLE_ANIM; // (ModelPreview_RefreshSelection binds it)
                     if (Port_Enh_Log()) fprintf(stderr, "[enh] card model: side %d card %d loaded\n", s, i);
                 } else {
                     c->requested = 0; // (the worker found no model)
@@ -189,7 +314,7 @@ void PortEnh_CardModelsDraw(const hu_side sides[2]) {
             // a model takes up to ~32 KB of the frame's display list: with less room left it is not drawn this frame
             // (its cell keeps the last picture)
             if (Gfx_GetDisplayListRemaining() < CARD_MODEL_DL_ROOM) continue;
-            SetLook(c, &sides[s].cards[i]);
+            SetLook(c, &sides[s].cards[i], (cues != NULL && cues[s].card == i) ? &cues[s] : NULL);
             camera = ((S1_GraphNode *)c->layout)->unk_0C;
             GeoCamera_SetViewport(camera, left, 0, PORT_ENH_CARD_CELL, PORT_ENH_CARD_CELL);
             GeoCamera_SetPerspective(camera, 30.0f, 100.0f, 12800.0f);
