@@ -5043,12 +5043,6 @@ extern s32 D_8FD020E8;
 extern u16 D_8FD02180;
 extern u16 D_8FD02182;
 extern u16 D_8FD02184;
-extern u8 D_8FD02188;
-extern s16 D_8FD02194;
-extern u8 D_8FD02198[];
-extern u8 D_8FD0219C[];
-extern u8 D_8FD021A8[];
-extern u16 D_8FD022A8;
 extern u32 D_8FE00118;
 extern f32 D_8670B3D4f;
 
