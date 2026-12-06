@@ -34,7 +34,7 @@ void func_8F800020(s32 arg0, s32 arg1, s32 arg2) {
 /* mkdraft:func_8F8000D0 begin */
 extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);
 extern s32 *func_800635E0();
-extern s32 func_800643CC(s32 arg0, u8 arg1, s32 arg2);
+extern s32 func_800643CC(s32 arg0, s32 arg1, s32 arg2);
 extern s32 func_8006461C(s32 arg0);
 
 
@@ -224,7 +224,7 @@ extern s32 D_8F809F98, D_8F809FB4, D_8F809FEC;
 extern char D_8F803930[], D_8F803938[], D_8F80393C[], D_8F803944[], D_8F80394C[];
 extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);
 extern s32 *func_800635E0();
-extern s32 func_800643CC(s32, u8, s32);
+extern s32 func_800643CC(s32, s32, s32);
 extern void func_8F800020(s32, s32, s32);
 
 
@@ -368,7 +368,7 @@ extern char D_8F803478[][12], D_8F803848[][12];
 extern char D_8F803954[], D_8F803964[], D_8F80396C[], D_8F803974[], D_8F80397C[];
 extern u16 D_8F809FE6;
 extern u8 D_8F809FE4, D_8F809FE8, D_8F809FE9, D_8F809FEA;
-extern s32 func_8005D92C(s32);
+extern u8 func_8005D92C(s32);
 extern void func_8F8000D0(void*, s32);
 void func_8F8010E4(void) {
     s32 index;

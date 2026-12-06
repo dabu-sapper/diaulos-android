@@ -3,7 +3,7 @@
 #include "6AA80.h" // PORT: unk_D_8009DF70_1C, the battle block D_841951F0 points to
 extern u8 func_80063454(u8, u8, u8, s32); // PORT: declaration kept from the port branch (merge)
 extern u8 func_80063660(u8); // PORT: declaration kept from the port branch (merge)
-extern s32 func_800632CC(s32 *, u8, u8, u8, s32); // PORT: declaration kept from the port branch (merge)
+extern u8 func_800632CC(s32 *, u8, u8, u8, s32); // PORT: declaration kept from the port branch (merge)
 extern u8 func_80063690(u8); // PORT: declaration kept from the port branch (merge)
 extern s32 func_800636C0(u8, u8); // PORT: declaration kept from the port branch (merge)
 extern s32 func_800643CC(s32, s32, s32); // PORT: declaration kept from the port branch (merge)
@@ -488,7 +488,7 @@ void MoveDamage_ComputeBase_fragment79(Fragment79DamageContext *arg0) {
 /* mkdraft:MoveDamage_ComputeBase_fragment79 end */
 
 extern void func_84124360(s32 *, u8, u8);
-extern s32 func_800632CC(s32 *, u8, u8, u8, s32);
+extern u8 func_800632CC(s32 *, u8, u8, u8, s32);
 void func_841496C0(Fragment79DamageContext *arg0) {
     Fragment79DamageContext *ctx = arg0;
 

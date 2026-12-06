@@ -1792,7 +1792,7 @@ void func_86604370(void) {
     func_86600EEC();
 }
 
-extern s32 StageContext_GetFadeMode(void);
+extern u8 StageContext_GetFadeMode(void);
 extern s32 D_8660672C;
 extern f32 D_86606884[];
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);// PORT: as defined in game/src/3FBE0.c
@@ -1912,7 +1912,7 @@ void func_8660484C(void) {
 
 extern void StageFade_StartFromOpaque(s32);
 void func_87F00688(void);
-s32 StageContext_GetFadeMode(void);
+u8 StageContext_GetFadeMode(void);
 void func_866048EC(void) {
     if ((*(u8 *)((u8 *)(D_86607230) + (0x2180))) == 4) {
         StageFade_StartFromOpaque(0x14);
@@ -2537,7 +2537,7 @@ void func_86605DCC(void) {
     }
 }
 
-extern s32 StageContext_GetFadeMode(void);
+extern u8 StageContext_GetFadeMode(void);
 extern void func_87F02328(void);
 extern s32 func_87F02104(void);
 extern void func_87F0C9D0(s32);

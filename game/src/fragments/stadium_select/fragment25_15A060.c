@@ -305,7 +305,7 @@ void func_82100D20(WhiteCityState *arg0) {
 }
 
 /* mkdraft:func_82100D9C begin */
-extern s32 StageContext_GetFadeMode();
+extern u8 StageContext_GetFadeMode();
 extern s32 StageContext_SetClearColor(s32);
 extern s32 StageFade_StartFromTransparent(s32);
 extern s32 func_800225C4(s32);

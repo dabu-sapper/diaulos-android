@@ -263,9 +263,9 @@ extern s32 func_8004D334(s32, s32);
 extern void func_8004D40C();
 extern void func_8004D5B8(s32 x, s32 y, s32 alignment, const char *format, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 // PORT: func_8004C874 is declared in port_types.h
-extern s32 Envelope_Advance();
+extern s16 Envelope_Advance();
 extern u8 *func_88000308(u8 *, s16);
-extern s32 func_80062D98(u8);
+extern u8 func_80062D98(u8);
 extern s32 *func_80062CE0(u8);
 
 // Menu state that D_88234860 points to.
@@ -1110,10 +1110,10 @@ extern void func_8004C8C0(s32);
 // PORT: func_8004C990 is declared in port_types.h
 extern u16 func_800532C4(s32);
 extern void func_80053524(s32, void *);
-extern u16 func_8005CB38(s8, s32);
-extern void func_8005EE88(s8, u32, void *);
+extern u16 func_8005CB38(s32, s32);
+extern void func_8005EE88(s32, u32, void *);
 // PORT: func_88002AA8 is declared in fragment30_globals.h
-extern s32 func_880032C4(void *);
+extern u8 func_880032C4(void *);
 // PORT: main_pool_push_state is declared in main_pool.h
 
 #define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
@@ -1256,7 +1256,7 @@ void func_88227A04(void *arg0) {
 }
 
 extern s32 func_8800005C(void);
-extern s32 func_88203FB4(void);
+extern u8 func_88203FB4(void);
 
 
 

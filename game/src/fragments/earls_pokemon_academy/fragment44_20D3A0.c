@@ -202,7 +202,7 @@ s32 func_8AF1F590(s16 arg0) {
     return var_v1;
 }
 
-extern s32 func_80063804(u8);
+extern u8 func_80063804(u8);
 // PORT: func_8AC00FAC is declared in fragment43.h
 
 void func_8AF1F5F0(void) {
@@ -264,7 +264,7 @@ void func_8AF1F5F0(void) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-s32 func_80063804(u8);                               /* extern */
+u8 func_80063804(u8);                               /* extern */
 /* PORT: func_8AC00FAC is declared in fragment43.h */                               /* extern */
 
 void func_8AF1F7B8(void) {
@@ -308,7 +308,7 @@ void func_8AF1F7B8(void) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-s32 func_80063804(u8);                               /* extern */
+u8 func_80063804(u8);                               /* extern */
 /* PORT: func_8AC00FAC is declared in fragment43.h */                               /* extern */
 
 void func_8AF1F898(void) {

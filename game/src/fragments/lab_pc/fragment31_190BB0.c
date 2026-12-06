@@ -27,7 +27,7 @@ extern void func_80006F70(Gfx **,s16,s16,s16,s16);
 extern void *func_88A00938(void *);
 extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw); // PORT: as defined in src/47580.c
 extern void func_882027F0(void *,s16,s16,s16,s32,s32,s32);
-extern s32 func_88203FB4(void);
+extern u8 func_88203FB4(void);
 
 
 
@@ -784,7 +784,7 @@ s32 func_8821FFB4(u8 *arg0, u8 *arg1) {
 
 /* mkdraft:func_88220050 begin */
 extern u8 *func_88A00710(s32, s32);
-extern u32 func_88A007BC(s32);
+extern u8 func_88A007BC(s32);
 
 
 void func_88220050(s32 arg0, u8 *arg1) {
@@ -865,7 +865,7 @@ next:
 }
 /* mkdraft:func_88220050 end */
 
-extern s32 func_88203FB4(void);
+extern u8 func_88203FB4(void);
 s32 func_88220248(u8 *arg0) {
     s32 result = 0;
 

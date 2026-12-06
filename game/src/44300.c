@@ -77,7 +77,7 @@ PokeIconList44300 *func_800437B4(struct SceneLoadContext *arg0, s32 arg1, s32 ar
     }
     return list;
 }
-extern s32 Pokemon_GetDisplaySpecies();
+extern u16 Pokemon_GetDisplaySpecies();
 
 // Points slot arg1 at a species (arg2 == 0) or a party record (arg2 != 0, arg3 is
 // the record) and marks it for rendering.
@@ -177,7 +177,7 @@ s32 func_80043BD4(PokeIconList44300 *arg0, s32 arg1, PokeIconSlotCallback44300 a
 /* mkdraft:func_80043C14 begin */
 extern s8 D_80094CF4;
 extern Gfx *D_800D0510;
-extern s32 Pokemon_GetDisplaySpecies();
+extern u16 Pokemon_GetDisplaySpecies();
 // PORT: func_8003F1DC is declared in port_types.h
 extern void GfxImage_SetRenderTarget(Gfx **displayList, GfxImage *image);// PORT: as defined in game/src/7A50.c
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c

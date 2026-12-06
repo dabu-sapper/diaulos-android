@@ -452,7 +452,7 @@ void func_82C01FE4(void) {
 // PORT: func_8004C874 is declared in port_types.h
 extern void func_80049064(s32 arg0, s32 arg1, s32 arg2, s8 *text);
 extern void func_800496A4(s32 arg0, s32 arg1);
-extern void func_8004972C(u8 r, u8 g, u8 b, u8 a);
+extern void func_8004972C(s32 r, s32 g, s32 b, s32 a);
 extern void func_8004989C(s32 arg0);
 extern void func_800498C4(void);
 extern void func_800499EC(void);

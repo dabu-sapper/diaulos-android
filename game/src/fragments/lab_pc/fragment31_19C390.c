@@ -32,7 +32,7 @@ void func_88229138(void) {
 }
 
 /* mkdraft:func_882291A4 begin */
-extern s32 GbTower_PollPortState(s8);
+extern s32 GbTower_PollPortState(s32);
 extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as defined in game/src/4CC20.c
 // PORT: func_8004C874 is declared in port_types.h
 
@@ -40,7 +40,7 @@ extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);// PORT: as
 extern s32 func_8005A228(s8);
 extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3); // PORT: as defined in src/4CC20.c
 extern void *func_8004C874(s32 arg0, s32 arg1); // PORT: as defined in src/4CC20.c
-extern s32 Envelope_Advance(void *);
+extern s16 Envelope_Advance(void *);
 
 
 // Every field access re-reads the global D_882348B0 rather than caching the

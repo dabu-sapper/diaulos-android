@@ -372,7 +372,7 @@ void func_88501570(void) {
 
 
 
-extern s32 Envelope_Advance(u8 *);
+extern s16 Envelope_Advance(u8 *);
 extern s32 GbSave_GetRecordCapacity(s32);
 extern void func_88002C2C(u8, u8, u8);
 extern s32 func_8004D1FC(u8 *arg0);// PORT: as defined in game/src/4CC20.c

@@ -15,7 +15,7 @@ extern s32 func_88903B00[];
 // PORT: func_88002AA8 is declared in fragment30_globals.h
 extern s32 *func_800635E0(u8 arg0);// PORT: as defined in game/src/641E0.c
 // PORT: func_8004C54C is declared in port_types.h
-extern s32 func_80063754(u8);
+extern s32 func_80063754(s32);
 s32 func_882304B0(u8 *node, u8 index) {
     u32 i;
     s16 selection;

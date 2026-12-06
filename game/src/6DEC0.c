@@ -56,7 +56,7 @@ extern u8 fragment40_ROM_START[];
 
 extern void PokeIcon_InitResourceArchives(void);
 extern void *PokeIcon_AllocLoadContext(s32); // PORT: void * where the definition takes a pointer
-extern s32 func_8005D92C(s32);
+extern u8 func_8005D92C(s32);
 
 void func_8006D440(void) {
     LocalState sp;

@@ -221,7 +221,7 @@ s32 func_88506B2C(void) {
 
 /* mkdraft:func_8850716C begin */
 
-s32 GbTower_PollPortState(s8);
+s32 GbTower_PollPortState(s32);
 s32 func_88506B2C();
 
 void func_8850716C(void) {

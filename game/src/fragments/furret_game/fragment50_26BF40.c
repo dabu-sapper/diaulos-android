@@ -8,7 +8,7 @@
 
 /* The first 24 bytes of the per-player model metadata. */
 
-extern void ModelAnim_SetAnimation(u8 *, s16);
+extern void ModelAnim_SetAnimation(u8 *, s32);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_862055F0(MinigameModelSlot *, s32, s32);
 extern s32 func_8002781C(s32, u8, u8 *);

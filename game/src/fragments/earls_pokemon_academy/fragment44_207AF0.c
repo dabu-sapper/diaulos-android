@@ -760,7 +760,7 @@ extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
-extern void func_8004B314(s16, s16, s32, s32);
+extern void func_8004B314(s32, s32, s32, s32);
 // PORT: func_8AC00738 is declared in fragment43.h
 // PORT: func_8AC0077C is declared in fragment43.h
 // PORT: func_8AC05F00 is declared in fragment43.h

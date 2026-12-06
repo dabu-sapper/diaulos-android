@@ -893,7 +893,7 @@ void func_86006364(u8 *arg0) {
 }
 
 extern s32 func_87F08208(void *);
-extern s32 StageContext_GetFadeMode(void);
+extern u8 StageContext_GetFadeMode(void);
 extern void func_860057D0(u8 *, f64);
 extern void func_86006364(u8 *);
 void func_86006448(u8 *arg0) {
@@ -1123,7 +1123,7 @@ void func_86006C30(u8 *arg0) {
 }
 
 extern void StageFade_StartFromOpaque(s32);
-s32 StageContext_GetFadeMode();
+u8 StageContext_GetFadeMode();
 
 void func_86006D24(u8 *arg0) {
     if (StageContext_GetFadeMode() == 1) {

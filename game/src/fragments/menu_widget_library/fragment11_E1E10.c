@@ -281,7 +281,7 @@ extern void func_81607360(s16 *arg0); // PORT: as defined in src/fragments/menu_
 extern void func_81607408();
 extern void func_81600F0C(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);// PORT: as defined in game/src/fragments/menu_widget_library/fragment11_D7BC0.c
 extern void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);// PORT: as defined in game/src/4CC20.c
-extern void func_816099E0(s32, s32, f32, f32);
+extern void func_816099E0(s32, s32, s32, f32);
 // PORT: func_8004C874 is declared in port_types.h
 
 // PORT: arg4 (the frame color), arg5 (the title bar's widget id), arg7 (the clip rect) and arg8 (the icon drawn
@@ -336,7 +336,7 @@ void func_8160ABF0(s32 arg0, s32 arg1, PartyPanelEntry *arg2, u8 *arg3, u8 *arg4
             if (((u8 *)arg3)[i] != 0) {
                 x = func_8160A2E8(i);
                 y = func_8160A31C(i);
-                func_816099E0(x + arg0 + 0x10, y + arg1 + 0x10, 1.0f, f);
+                func_816099E0(x + arg0 + 0x10, y + arg1 + 0x10, 1, f);
             }
         }
     }

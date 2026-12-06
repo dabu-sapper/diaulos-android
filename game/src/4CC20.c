@@ -744,7 +744,7 @@ typedef union ResourceIconTint {
     S1_arg1_func_80010CA8 tint;
     Result_8004B9E0 result;
 } ResourceIconTint;
-extern s32 Pokemon_GetDisplaySpecies(u8*);
+extern u16 Pokemon_GetDisplaySpecies(u8*);
 extern s32 func_8003F954(u16);
 extern s32 func_8006456C(s32);
 extern s32 func_8004B98C(s32);

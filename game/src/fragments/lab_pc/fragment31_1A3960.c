@@ -39,7 +39,7 @@ void func_88230708(void) {
 
 // PORT: func_8004C54C is declared in port_types.h
 // PORT: func_8004C874 is declared in port_types.h
-extern void func_88A017B4(u8, s16);
+extern void func_88A017B4(u8, s32);
 void func_88230770(void) {
     u8 *list;
     s32 pressed;

@@ -372,7 +372,7 @@ void func_8F100740(Fragment69MenuState *arg0) {
     func_800499EC();
 }
 
-extern s32 func_80073420(s32);
+extern u8 func_80073420(s32);
 extern void *func_8004B7A4(s32);
 void func_8F1008EC(Fragment69MenuState *arg0) {
     void *title;
@@ -1284,7 +1284,7 @@ s32 func_8F102BC8(void) {
     return result;
 }
 
-extern s32 func_80073420(s32);
+extern u8 func_80073420(s32);
 s32 func_8F102D98(void) {
     s32 old_state;
     s32 state;

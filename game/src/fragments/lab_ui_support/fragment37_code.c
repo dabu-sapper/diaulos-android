@@ -444,7 +444,7 @@ void func_888010B0(void) {
     func_80048E30(D_8800687C, 0x1D1, 0x5E, (const char *)func_8004B7A4(*D_880068B0), 1);
 }
 
-extern s32 func_8800335C(void);
+extern u8 func_8800335C(void);
 
 
 void func_88801138(void) {
@@ -575,24 +575,24 @@ extern s32 func_88005CC0(s32, s8 *);
 extern void func_8004D27C(u8 *, s32, s32);
 extern void func_88002EC0(s32, s32, s32, s32, s32);
 extern void func_88002CB8(s32, s32, s32, s32);
-extern u8 func_8006461C(u8);
-extern s32 Envelope_Advance(u8 *);
+extern u8 func_8006461C(s32);
+extern s16 Envelope_Advance(u8 *);
 extern void *Color_SetRGB(void *, u8, u8, u8);
 // PORT: func_8004D19C is declared in port_types.h
 extern void func_880008B0(s32, s32, s32);
-extern s32 func_8006397C(u8);
-extern s32 func_800639C0(u8);
+extern u8 func_8006397C(u8);
+extern u8 func_800639C0(u8);
 extern void func_80049064(s32, s32, s32, const char *);
-extern const char *func_800646C8(u16, u8);
+extern const char *func_800646C8(s32, s32);
 extern void func_88000308(u8 *, s16);
-extern s32 func_8006456C(u16);
-extern s32 func_80063754(u8);
+extern s32 func_8006456C(s32);
+extern s32 func_80063754(s32);
 extern s32 func_8006483C(u8 *);
 extern void func_88005F08(void);
 extern void func_880015F4(s16 arg0, s16 arg1, u16 arg2, u16 arg3, s16 *arg4, s32 arg5, s32 arg6, s32 arg7);// PORT: as defined in game/src/fragments/pokemon_lab_support/fragment29_166060.c
 extern void func_8004B2CC(s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_8004B314(s32, s32, s32, s32);
-extern s32 func_8800335C(void);
+extern u8 func_8800335C(void);
 
 #define DU8(o) (D_88804050[o])
 #define DS32(o) (*(s32 *)(D_88804050 + (o)))

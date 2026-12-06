@@ -187,7 +187,7 @@ s32 func_882025B4(u32 mode, u8 slot) {
 
 extern s32 func_80063754(s32);
 extern u8 *func_8820137C(u8 *);
-extern void func_88A017B4(u8, s16);
+extern void func_88A017B4(u8, s32);
 
 void func_882026A4(u8 *arg0, s32 arg1) {
     u8 *obj = NULL;
@@ -239,7 +239,7 @@ extern u8 func_80062DD4(u8);
 // The definition in 638E0.c returns u8, but declaring it u8 here makes IDO reserve
 // an extra (unreferenced) stack word, pushing sp46's spill from 0x24 to 0x20 (score 8).
 //@src/638E0.c
-extern s32 func_80062E10(u8); // FAKE: declared s32 (real return type u8, //@src/638E0.c); diff score 8 with the u8 prototype.
+extern u8 func_80062E10(u8); // FAKE: declared s32 (real return type u8, //@src/638E0.c); diff score 8 with the u8 prototype.
 extern s32 *func_80062CE0(u8 arg0);// PORT: as defined in game/src/638E0.c
 extern char *func_80063270(u8);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
