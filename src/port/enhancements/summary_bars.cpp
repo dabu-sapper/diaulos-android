@@ -215,7 +215,9 @@ class SummaryBarsWindow : public Ship::GuiWindow {
         const ImGuiViewport* vp = ImGui::GetMainViewport();
         const float W = vp->Size.x, H = vp->Size.y;
         if (W <= 0 || H <= 0) return;
-        const float picW = std::min(W, H * (Port::AspectSetting() == 1 ? 16.0f / 9.0f : 4.0f / 3.0f));
+        // (the battle order screen is a 2D screen: it stays 4:3 in widescreen too)
+        const bool wide = Port::AspectSetting() == 1 && !v.orderSelect;
+        const float picW = std::min(W, H * (wide ? 16.0f / 9.0f : 4.0f / 3.0f));
         const float side = (W - picW) / 2;
         if (side < kMinSide * H) return; // no room beside the picture: no bars
 
