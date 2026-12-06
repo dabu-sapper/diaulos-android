@@ -65,7 +65,8 @@ int Port_Enh_LatestBattle(PortEnhBattleView* out);
 #define PORT_MEM_ROWS 8
 typedef struct PortEnhMemoryMon {
     char name[PORT_ENH_TEXT];
-    uint8_t species; // (its dex number shows where Stadion has an icon)
+    uint8_t species; // (its dex number shows when it has no icon)
+    int32_t icon;    // its icon (Port_Enh_Portrait, PORT_ENH_ICON_ID), -1 none
     uint8_t level;   // 0: not shown
     uint8_t hasSpeed;
     hu_speed_range speed;
@@ -82,9 +83,10 @@ typedef struct PortEnhMemoryView {
     int32_t teamCount; // the highlighted trainer's Pokémon shown (0: its team is not known)
     PortEnhMemoryMon team[HU_TM_TEAM_MAX];
 } PortEnhMemoryView;
-// Trainer pictures for the memory screen, RGBA8 up to PORT_ENH_PORTRAIT_MAX square, kept for the whole run under the
-// game's (picture file << 8 | index).
+// Trainer pictures and Pokémon icons for the memory screen, RGBA8 up to PORT_ENH_PORTRAIT_MAX square, kept for the
+// whole run: a picture under the game's (picture file << 8 | index), an icon under PORT_ENH_ICON_ID(species).
 #define PORT_ENH_PORTRAIT_MAX 64
+#define PORT_ENH_ICON_ID(species) (0x1000000 | (species))
 int Port_Enh_HasPortrait(int32_t id);
 void Port_Enh_SetPortrait(int32_t id, const uint8_t* rgba, int32_t w, int32_t h);
 const uint8_t* Port_Enh_Portrait(int32_t id, int32_t* w, int32_t* h); // NULL if none
