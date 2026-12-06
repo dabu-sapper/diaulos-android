@@ -1,3 +1,4 @@
+#include "enhancements/battle_cards.h" // PORT: summary cards, speed estimates, trainer memory
 #include "global.h"
 #include "fragment79.h"
 #include "enhancements/order_queue.h" // PORT: order queueing hooks
@@ -906,6 +907,7 @@ void BattleSnapshot_AdvanceSideChanges(void) {
             if (func_84134A10(duration, &snapshot->changes[i].start, &snapshot->changes[i].timer)) {
                 party = (u8 *)D_841951F8[i];
                 D_84195200[i] = (u8 *)&((struct BattleSnapshotParty *)party)->members[(u16)snapshot->changes[i].delta];
+                Port_EnhSentOut(i, (u16)snapshot->changes[i].delta); // PORT: summary cards (src/port/enhancements)
                 ((struct BattleSnapshotDisplayState *)D_84195218)[i].name = snapshot->changes[i].name;
                 ((struct BattleSnapshotDisplayState *)D_84195218)[i].value = (f32)snapshot->changes[i].value;
                 ((struct BattleSnapshotDisplayState *)D_84195218)[i].maximum = snapshot->changes[i].maximum;
@@ -1100,6 +1102,7 @@ void BattleSnapshot_ApplySideChanges(u8 *arg0) {
                 break;
             case 4:
                 D_84195200[i] = (u8 *)D_841951F8[i] + (u16)change->delta * 88 + 24;
+                Port_EnhSentOut(i, (u16)change->delta); // PORT: summary cards (src/port/enhancements)
                 state->name = change->name;
                 state->value = change->value;
                 state->dvs = change->dvs;
@@ -2715,6 +2718,9 @@ void func_8413D37C(void) {
     func_84147228(1, 0U, 0, 0xF, 0);
     func_84147228(1, 1U, 0, 0xF, 0);
     Port_OrderQueueBattleBegin(); // PORT: order queueing (src/port/enhancements/order_queue.c)
+    if (*D_8419A0A0 == 0) {
+        Port_EnhBattleBegin(); // PORT: summary cards, speed estimates, trainer memory (src/port/enhancements)
+    }
     do {
         func_80064D28();
         func_8413CE84();
@@ -2724,6 +2730,7 @@ void func_8413D37C(void) {
         func_841482BC();
         Battle_UpdatePhase();
         Port_OrderQueueFrame(); // PORT: order queueing (src/port/enhancements/order_queue.c)
+        Port_EnhBattleFrame(); // PORT: summary cards (src/port/enhancements/battle_cards.c)
         if (var_s7 == 0) {
             var_s7 = 1;
             func_8002B1CC();
@@ -2770,6 +2777,7 @@ void func_8413D37C(void) {
             D_8419A0A2 = 1;
         }
     } while (D_84186150 != 0);
+    Port_EnhBattleEnd(); // PORT: summary cards (src/port/enhancements/battle_cards.c)
     func_84134944();
 }
 

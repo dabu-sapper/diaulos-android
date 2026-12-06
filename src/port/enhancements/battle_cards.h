@@ -1,0 +1,21 @@
+// The summary bars' cards, speed estimates and trainer memory in battle (battle_cards.c), compiled with the game code:
+// the battle engine (fragment79) calls these hooks.
+#ifndef DIAULOS_BATTLE_CARDS_H
+#define DIAULOS_BATTLE_CARDS_H
+
+#include <stdint.h>
+
+// The battle's UI loop starts (func_8413D37C) / runs a frame (after Battle_UpdatePhase) / has ended.
+void Port_EnhBattleBegin(void);
+void Port_EnhBattleFrame(void);
+void Port_EnhBattleEnd(void);
+// The engine compares the two sides' Speed to order the turn (func_8413207C: same priority, no Quick Claw).
+void Port_EnhSpeedCompared(void);
+// The engine has ordered the turn (Battle_SelectTurnOrder's result: 1 side 0 first, 2 side 1 first, 3-5 switches).
+void Port_EnhTurnOrder(int order);
+// "<user> used <move>!" starts on screen (func_841125F4 set 2).
+void Port_EnhMovePresented(int side, int move);
+// The HUD shows `side`'s party row `row` sent out (a BattleSnapshot side change of kind 4).
+void Port_EnhSentOut(int side, int row);
+
+#endif

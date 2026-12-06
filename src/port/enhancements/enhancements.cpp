@@ -1,0 +1,95 @@
+// Settings and side files of the hippodrome-utils enhancements (enhancements.h). Stadion's enhancements.cpp, cut to
+// what Diaulos has so far.
+#include "enhancements.h"
+
+#include <libultraship/libultraship.h>
+
+#include <cstdio>
+#include <cstdlib>
+#include <string>
+
+extern "C" int Port_Enh_Log(void) {
+    static const int on = [] {
+        const char* v = getenv("PORT_ENH_LOG");
+        return (v != nullptr && *v != '\0' && *v != '0') ? 1 : 0;
+    }();
+    return on;
+}
+
+// ---- the On / Off settings ----
+
+namespace {
+
+int EnvOverride(const char* name) {
+    const char* v = getenv(name);
+    if (v == nullptr || *v == '\0') {
+        return -1;
+    }
+    return atoi(v) != 0 ? 1 : 0;
+}
+
+int Setting(const char* env_name, const char* cvar) {
+    const int env = EnvOverride(env_name);
+    return env >= 0 ? env : CVarGetInteger(cvar, 1) != 0; // on by default (an enhancement port)
+}
+
+void SetSetting(const char* cvar, int on) {
+    CVarSetInteger(cvar, on ? 1 : 0);
+    CVarSave();
+}
+
+} // namespace
+
+extern "C" int Port_Enh_SummaryBarsEnabled(void) {
+    return Setting("PORT_SUMMARY_BARS", "gEnhancements.SummaryBars");
+}
+
+extern "C" void Port_Enh_SetSummaryBarsEnabled(int on) {
+    SetSetting("gEnhancements.SummaryBars", on);
+}
+
+extern "C" int Port_Enh_TrainerMemoryEnabled(void) {
+    return Setting("PORT_TRAINER_MEMORY", "gEnhancements.TrainerMemory");
+}
+
+extern "C" void Port_Enh_SetTrainerMemoryEnabled(int on) {
+    SetSetting("gEnhancements.TrainerMemory", on);
+}
+
+// ---- trainer memory: <save>.memory ----
+
+namespace {
+hu_tm* gMemory = nullptr;
+std::string gMemoryPath;
+} // namespace
+
+extern "C" const char* Port_Enh_MemoryPath(void) {
+    if (gMemoryPath.empty()) {
+        gMemoryPath = std::string(Port_FlashFilePath()) + ".memory";
+    }
+    return gMemoryPath.c_str();
+}
+
+extern "C" hu_tm* Port_Enh_Memory(void) {
+    if (gMemory != nullptr) {
+        return gMemory;
+    }
+    gMemory = hu_tm_new();
+    const char* path = Port_Enh_MemoryPath();
+    const hu_tm_io r = hu_tm_load(gMemory, path);
+    if (r == HU_TM_CORRUPT || r == HU_TM_IO_ERROR) {
+        fprintf(stderr, "[enhancements] %s could not be read (%d): trainer memory starts empty\n", path, (int)r);
+    }
+    return gMemory;
+}
+
+extern "C" void Port_Enh_SaveMemory(void) {
+    if (gMemory == nullptr || !hu_tm_dirty(gMemory)) {
+        return;
+    }
+    if (hu_tm_save(gMemory, Port_Enh_MemoryPath()) != HU_TM_OK) {
+        fprintf(stderr, "[enhancements] could not write %s\n", Port_Enh_MemoryPath());
+    } else if (Port_Enh_Log()) {
+        fprintf(stderr, "[enh] memory saved: %zu trainers\n", hu_tm_count(gMemory));
+    }
+}

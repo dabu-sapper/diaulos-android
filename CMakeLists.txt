@@ -73,6 +73,8 @@ set(PORT_MAIN_SOURCES
   src/port/gb_cart_art.cpp
   src/port/graphics_advisor.cpp
   src/port/pad_assign.cpp
+  # the hippodrome-utils enhancements' settings and side files (the game-side parts are with the game code below)
+  src/port/enhancements/enhancements.cpp
   # data the decomp keeps in assembly: host storage for it, filled from the ROM at runtime (tools/lift/gen_lift.py,
   # src/port/data_lift.c). Compiled without the game headers: the storage is plain bytes.
   src/port/data_lift.c
@@ -163,7 +165,8 @@ list(APPEND PORT_GAME_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/por
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/port_fragment_entries.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/game_asm.c
      # enhancements that read and draw the battle's own state (hippodrome-utils docs/specs)
-     ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/order_queue.c)
+     ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/order_queue.c
+     ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/battle_cards.c)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/cmake/ultralib_sources.txt)
 # Game-code diagnostics: -Wall -Wextra without -Werror, minus the warnings decompiled code produces by design.
 set(PORT_GAME_WARNINGS

@@ -128,6 +128,17 @@ std::string FlashPath() {
     return p ? p : "diaulos.flash";
 }
 
+} // namespace
+
+// The save's path (UTF-8), for the side files kept beside it (enhancements.cpp: <save>.memory).
+extern "C" const char* Port_FlashFilePath(void) {
+    static std::string path;
+    path = FlashPath();
+    return path.c_str();
+}
+
+namespace {
+
 void FlashLoad() {
     if (gFlashLoaded) return;
     gFlashLoaded = true;
