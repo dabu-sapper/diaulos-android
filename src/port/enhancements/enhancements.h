@@ -34,6 +34,72 @@ hu_tm* Port_Enh_Memory(void);
 void Port_Enh_SaveMemory(void);
 const char* Port_Enh_MemoryPath(void);
 
+// What the summary bars show, published by the battle each frame its HUD is up (battle_cards.c, game thread) and
+// drawn by summary_bars.cpp beside the game's picture (render thread). Strings are UTF-8.
+#define PORT_ENH_TEXT 32
+typedef struct PortEnhBattleView {
+    hu_side sides[2]; // 0 = the left trainer (1P), 1 = the right one
+    char names[2][HU_SIDE_MAX][PORT_ENH_TEXT];
+    char moves[2][HU_SIDE_MAX][HU_CARD_MOVES][PORT_ENH_TEXT];
+    uint8_t moveTypes[2][HU_SIDE_MAX][HU_CARD_MOVES]; // hu_type, for the move names' colours
+    hu_speed_range speed[2][HU_SIDE_MAX];             // as shown: the active one's with its stage and paralysis
+    int32_t viewer; // the side whose own Pokémon are known (0 against the COM), -1 if none
+    uint8_t modelReady[2][HU_SIDE_MAX]; // the card's 3D model is drawn into its cell of the side's picture
+    uint8_t species[2][HU_SIDE_MAX];    // (the dex number shown while there is no model)
+} PortEnhBattleView;
+// The cards' 3D models (card_models.c) are drawn into one off-screen picture per side, a row of
+// PORT_ENH_CARD_CELL x PORT_ENH_CARD_CELL cells, one per card; summary_bars.cpp creates it on the render thread and
+// shows each card's cell. The framebuffer's id (0 until it exists).
+#define PORT_ENH_CARD_CELL 160
+#define PORT_ENH_CARD_ATLAS_W (PORT_ENH_CARD_CELL * HU_SIDE_MAX)
+#define PORT_ENH_FAINT_FRAMES 40
+int Port_Enh_CardModelFramebuffer(int side);
+// The battle's display list room for the card models (fragment79: added to its 0x20000 while the bars are on).
+int Port_Enh_BattleDisplayListRoom(void);
+void Port_Enh_PublishBattle(const PortEnhBattleView* view);
+// The last view if one was published in the last quarter second (a battle is on screen); 0 otherwise.
+int Port_Enh_LatestBattle(PortEnhBattleView* out);
+
+// What the trainer memory screen shows, published by the "Choose from which entry?" dialog each frame
+// (memory_screen.c, game thread) and drawn by memory_screen.cpp over the game's picture (render thread). UTF-8.
+#define PORT_MEM_ROWS 8
+typedef struct PortEnhMemoryMon {
+    char name[PORT_ENH_TEXT];
+    uint8_t species; // (its dex number shows where Stadion has an icon)
+    uint8_t level;   // 0: not shown
+    uint8_t hasSpeed;
+    hu_speed_range speed;
+    char moves[HU_TM_MOVES][PORT_ENH_TEXT]; // "" for an empty slot; "-" for one not seen yet
+    uint8_t moveTypes[HU_TM_MOVES];         // hu_type
+} PortEnhMemoryMon;
+typedef struct PortEnhMemoryView {
+    int32_t open;     // 0: only the hint shows
+    float size, fill; // the window's animation (hu_window_anim_size / _fill)
+    int32_t rows, cursor;
+    char rowNames[PORT_MEM_ROWS][PORT_ENH_TEXT]; // a trainer's name once reached
+    uint8_t reached[PORT_MEM_ROWS];
+    int32_t portrait;  // the highlighted trainer's picture (Port_Enh_Portrait), -1 none
+    int32_t teamCount; // the highlighted trainer's Pokémon shown (0: its team is not known)
+    PortEnhMemoryMon team[HU_TM_TEAM_MAX];
+} PortEnhMemoryView;
+// Trainer pictures for the memory screen, RGBA8 up to PORT_ENH_PORTRAIT_MAX square, kept for the whole run under the
+// game's (picture file << 8 | index).
+#define PORT_ENH_PORTRAIT_MAX 64
+int Port_Enh_HasPortrait(int32_t id);
+void Port_Enh_SetPortrait(int32_t id, const uint8_t* rgba, int32_t w, int32_t h);
+const uint8_t* Port_Enh_Portrait(int32_t id, int32_t* w, int32_t* h); // NULL if none
+void Port_Enh_PublishMemory(const PortEnhMemoryView* view);
+int Port_Enh_LatestMemory(PortEnhMemoryView* out); // 0 when the dialog is not showing
+
+// The port's own strings (translation/port.csv, Stadion's table; port_text.cpp): the English cell as UTF-8, the id
+// itself when the table has none. Kept for the whole run. (Only English for now: no translations yet.)
+const char* Port_PortString(const char* id);
+// The game's text (the N64 font's encoding: ASCII, ♂ / ♀ and the accented letters) as UTF-8, cut to fit `size`.
+int Port_TextToUtf8(const char* text, char* out, int size);
+
+// Adds the summary bars' and the trainer memory screen's ImGui windows to the window's Gui once (main.cpp, before the game starts).
+void Port_Enh_InstallOverlay(void* gui);
+
 // The save's path (os_devices.cpp), which the side files are named after.
 const char* Port_FlashFilePath(void);
 

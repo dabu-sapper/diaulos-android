@@ -4,9 +4,13 @@
 
 #include <libultraship/libultraship.h>
 
+#include <chrono>
 #include <cstdio>
 #include <cstdlib>
+#include <mutex>
+#include <map>
 #include <string>
+#include <vector>
 
 extern "C" int Port_Enh_Log(void) {
     static const int on = [] {
@@ -92,4 +96,94 @@ extern "C" void Port_Enh_SaveMemory(void) {
     } else if (Port_Enh_Log()) {
         fprintf(stderr, "[enh] memory saved: %zu trainers\n", hu_tm_count(gMemory));
     }
+}
+
+extern "C" int Port_Enh_BattleDisplayListRoom(void) {
+    // the twelve card models' display lists (each up to ~32 KB, with the species' effect callbacks) on top of the
+    // battle's own; Stadion found the battle's list too small for them, so the cards' models flickered
+    return Port_Enh_SummaryBarsEnabled() ? 0x30000 : 0;
+}
+
+// ---- the summary bars' view (game thread -> render thread) ----
+
+namespace {
+std::mutex gViewMutex;
+PortEnhBattleView gView;
+std::chrono::steady_clock::time_point gViewTime;
+bool gViewSet = false;
+} // namespace
+
+extern "C" void Port_Enh_PublishBattle(const PortEnhBattleView* view) {
+    std::lock_guard<std::mutex> lock(gViewMutex);
+    gView = *view;
+    gViewTime = std::chrono::steady_clock::now();
+    gViewSet = true;
+}
+
+extern "C" int Port_Enh_LatestBattle(PortEnhBattleView* out) {
+    std::lock_guard<std::mutex> lock(gViewMutex);
+    // a battle publishes every frame its HUD is up: a view older than a quarter of a second is a battle that has ended
+    if (!gViewSet || std::chrono::steady_clock::now() - gViewTime > std::chrono::milliseconds(250)) {
+        return 0;
+    }
+    *out = gView;
+    return 1;
+}
+
+// ---- the trainer memory screen's view (game thread -> render thread) ----
+
+namespace {
+std::mutex gMemViewMutex;
+PortEnhMemoryView gMemView;
+std::chrono::steady_clock::time_point gMemViewTime;
+bool gMemViewSet = false;
+} // namespace
+
+extern "C" void Port_Enh_PublishMemory(const PortEnhMemoryView* view) {
+    std::lock_guard<std::mutex> lock(gMemViewMutex);
+    gMemView = *view;
+    gMemViewTime = std::chrono::steady_clock::now();
+    gMemViewSet = true;
+}
+
+extern "C" int Port_Enh_LatestMemory(PortEnhMemoryView* out) {
+    std::lock_guard<std::mutex> lock(gMemViewMutex);
+    // (the dialog publishes every frame it is up)
+    if (!gMemViewSet || std::chrono::steady_clock::now() - gMemViewTime > std::chrono::milliseconds(250)) {
+        return 0;
+    }
+    *out = gMemView;
+    return 1;
+}
+
+// ---- trainer pictures (game thread -> render thread) ----
+
+namespace {
+struct Portrait {
+    std::vector<uint8_t> rgba;
+    int32_t w, h;
+};
+std::mutex gPortraitMutex;
+std::map<int32_t, Portrait> gPortraits;
+} // namespace
+
+extern "C" int Port_Enh_HasPortrait(int32_t id) {
+    std::lock_guard<std::mutex> lock(gPortraitMutex);
+    return gPortraits.count(id) != 0;
+}
+
+extern "C" void Port_Enh_SetPortrait(int32_t id, const uint8_t* rgba, int32_t w, int32_t h) {
+    std::lock_guard<std::mutex> lock(gPortraitMutex);
+    if (gPortraits.count(id) == 0 && w > 0 && h > 0) {
+        gPortraits[id] = Portrait{ std::vector<uint8_t>(rgba, rgba + (size_t)w * h * 4), w, h };
+    }
+}
+
+extern "C" const uint8_t* Port_Enh_Portrait(int32_t id, int32_t* w, int32_t* h) {
+    std::lock_guard<std::mutex> lock(gPortraitMutex);
+    auto it = gPortraits.find(id);
+    if (it == gPortraits.end()) return nullptr;
+    *w = it->second.w;
+    *h = it->second.h;
+    return it->second.rgba.data(); // (never changed or freed once set)
 }
