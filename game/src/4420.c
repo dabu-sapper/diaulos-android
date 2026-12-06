@@ -505,12 +505,13 @@ s32 Port_FragmentSlotOf(void *image, s32 fallback);
 // model blobs are (41B60.c), so its entry code (Port_CallBlobEntry) and the data it returns resolve through
 // func_80003240. This must run before the relocation table past sizeInRam is released.
 static int sPortArchiveBlob;
+// Only a fresh load gets here (a cached file returns earlier), so the image always holds link addresses: relocate it
+// even when a blob is still registered at this host address. The pool hands a released blob's memory out again
+// without telling the port, so that entry is stale; skipping it left the new file's pointers at 0x8FF0xxxx, which
+// then resolved into another loaded blob (Gym Leader Castle crash at Falkner's battle).
 static void Port_RegisterArchiveBlob(void *image) {
-    struct Fragment *f = image;
-    u32 insn = PORT_BE32(f->inst[0]);
-    u32 link = (((insn & 0x03FFFFFF) << 2) | 0x80000000) & 0xFFF00000;
-    if (sPortArchiveBlob && Port_VAddrOfLink(f, link) == 0) {
-        Port_RelocateDataBlob(f);
+    if (sPortArchiveBlob) {
+        Port_RelocateDataBlob((struct Fragment *)image);
     }
 }
 
