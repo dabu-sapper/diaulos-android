@@ -639,8 +639,39 @@ void Port_EnhBattleFrame(void) {
     Publish();
 }
 
+// What side s's battle model shows from its species' battle cues (rows of 0x14 bytes: [0] animation, [1] event track,
+// -1 none): fainting (row 253, eyes at its byte 0xA: func_8411A3D4/func_8411A310), frozen (row 254 on frame 6, or 0
+// for the D_84183A50 species: func_84112464), asleep (row 261: its own animation for the func_84111C8C species,
+// otherwise the idle with the row's eyes: func_84112324).
+#define CUE_ROW(n) ((n) * 0x14)
+#define CUE_FAINT 253
+#define CUE_FREEZE 254
+#define CUE_SLEEP 261
+extern ActivePokemon* D_84191200[2];
+extern s32 func_84111C8C(ActivePokemon*);
+static void BattleCues(s32 s, PortEnhCardCues* cues) {
+    const ActivePokemon* a = D_84191200[s];
+    const u8* r;
+    memset(cues, 0, sizeof(*cues));
+    cues->card = -1;
+    if (a == NULL || a->animationRecords == NULL || sShownRow[s] < 0) return;
+    r = a->animationRecords;
+    cues->card = (s16)CardOfRow(s, sShownRow[s]);
+    cues->species = a->displayObject.modelId;
+    cues->battleAnim = a->displayObject.unk_040.unk_00;
+    cues->faintAnim = r[CUE_ROW(CUE_FAINT)];
+    cues->faintEvents = (s8)r[CUE_ROW(CUE_FAINT) + 1];
+    cues->faintEyesFrame = r[CUE_ROW(CUE_FAINT) + 0xA];
+    cues->freezeAnim = r[CUE_ROW(CUE_FREEZE)];
+    cues->freezeEvents = (s8)r[CUE_ROW(CUE_FREEZE) + 1];
+    cues->freezeFrame = func_8411DC80((u16)a->displayObject.modelId, D_84183A50, 10) ? 0 : 6;
+    cues->sleepAnim = func_84111C8C((ActivePokemon*)a) ? r[CUE_ROW(CUE_SLEEP)] : -1;
+    cues->sleepEvents = (s8)r[CUE_ROW(CUE_SLEEP) + 1];
+}
+
 // The cards' models: each card's own Pokémon (its target's while transformed), drawn after the HUD.
 void Port_EnhBattleDraw(void) {
+    PortEnhCardCues cues[2];
     s32 s, i;
     if (!sReady || !Port_Enh_SummaryBarsEnabled()) return;
     for (s = 0; s < 2; s++) {
@@ -649,7 +680,8 @@ void Port_EnhBattleDraw(void) {
             PortEnh_CardModelsLoad(s, i, into != NULL ? into : Row(s, sRowOfCard[s][i]));
         }
     }
-    PortEnh_CardModelsDraw(sSides);
+    for (s = 0; s < 2; s++) BattleCues(s, &cues[s]);
+    PortEnh_CardModelsDraw(sSides, cues);
 }
 
 void Port_EnhBattleEnd(void) {
@@ -728,7 +760,7 @@ void Port_EnhOrderSelectFrame(void) {
         hu_side_tick(&sSides[s]);
         for (i = 0; i < sSides[s].count; i++) PortEnh_CardModelsLoad(s, i, Row(s, i));
     }
-    PortEnh_CardModelsDraw(sSides);
+    PortEnh_CardModelsDraw(sSides, NULL);
     Publish();
 }
 
