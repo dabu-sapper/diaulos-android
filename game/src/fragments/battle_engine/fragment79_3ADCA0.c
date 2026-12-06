@@ -1983,7 +1983,9 @@ void func_841442BC(void *arg0)
     id = (*(s32 *)((u8 *)arg0 + 4) + D_84195208[index])[5];
     func_80048E30(D_8419A0B0, *(s16 *)((u8 *)arg0 + 0xA) + D_84186CB8, *(s16 *)((u8 *)arg0 + 0xC) + D_84186CBC, func_80062CE0(id), 1);
     func_800496A4(1, 0);
-    u8 *func_8413E490(u8 arg0);
+    // PORT: the 2026-12-03 decomp-sync merge (1bbee97) turned this call into a local prototype, so text
+    // was never set and the move-info panel drew from a stale register (crash on Windows).
+    text = func_8413E490(id);
     func_8004989C(D_84186CD0);
     func_8004972C(20, 20, 20, 255);
     func_80048E30(D_8419A0B0, *(s16 *)((u8 *)arg0 + 0xA) + D_84186CC8 + 1, *(s16 *)((u8 *)arg0 + 0xC) + D_84186CCC + 1, text, 1);
