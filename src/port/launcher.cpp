@@ -25,6 +25,7 @@
 #include "Engine.h"
 #include "rom_check.h"
 #include "pad_assign.h"
+#include "enhancements/enhancements.h"
 
 #include <chrono>
 #include <libultraship/libultraship.h>
@@ -1117,10 +1118,15 @@ class LauncherWindow : public Ship::GuiWindow {
         if (getenv("PORT_LAUNCHER_OPEN_SOUND") != nullptr && !mSoundTestOpened) { // test hook (as OPEN_TOOLS)
             mSoundTestOpened = mSound = true;
         }
+        if (getenv("PORT_LAUNCHER_OPEN_ENHANCEMENTS") != nullptr && !mEnhancementsTestOpened) { // test hook
+            mEnhancementsTestOpened = mEnhancements = true;
+        }
         if (mTools) {
             ToolsPanel(16, 58, DesignW() - 32, 366);
         } else if (mControls) {
             ControlsPanel(16, 58, DesignW() - 32, 366);
+        } else if (mEnhancements) {
+            EnhancementsPanel(16, 58, DesignW() - 32, 366);
         } else if (mGraphics) {
             GraphicsPanel(16, 58, DesignW() - 32, 366);
         } else if (mSound) {
@@ -2168,6 +2174,64 @@ class LauncherWindow : public Ship::GuiWindow {
     }
 
     // launcher > Sound: CVars gSound.*, handed to the audio paths at once (Port::ApplySoundSettings, sound_settings.h)
+    // launcher > Enhancements: the hippodrome-utils options (enhancements/enhancements.h), on by default (Diaulos is an
+    // enhancement port), as Stadion's panel
+    void EnhancementsPanel(float x, float y, float w, float h) {
+        ImDrawList* dl = ImGui::GetWindowDrawList();
+        dl->AddRectFilled(P(x, y), P(x + w, y + h), Hex(Theme::card), 8 * mScale);
+        dl->AddRect(P(x, y), P(x + w, y + h), Hex(Theme::cardBorder), 8 * mScale);
+        Text(x + 14, y + 14, "ENHANCEMENTS", gFonts.body, Theme::text);
+        Text(x + 140, y + 15, "Additions to the original game. On by default; turn off any you do not want.", gFonts.small,
+             Theme::dim);
+        if (Button("Done", x + w - 108, y + 9, 94, 26)) {
+            mEnhancements = false;
+        }
+        dl->AddRectFilled(P(x, y + 44), P(x + w, y + 45), Hex(Theme::cardBorder));
+        const float lx = x + 14, cx = x + 190, tx = x + 370;
+        float ry = y + 60;
+        auto row = [&](const char* name, const char* id, const char* hint, bool on) {
+            Text(lx, ry + 5, name, gFonts.body);
+            Text(tx, ry + 1, hint, gFonts.small, Theme::dim);
+            const int c = Choice(id, { "On", "Off" }, on ? 0 : 1, cx, ry);
+            ry += 52;
+            return c;
+        };
+        int c = row("Order queueing", "queue",
+                    "Against the COM, press Z while the turn plays out to pick your next order (A / B, then its\n"
+                    "button). It is entered as soon as your menu comes up; Z takes it back, L goes back a step.",
+                    Port_Enh_OrderQueueEnabled() != 0);
+        if (c >= 0) Port_Enh_SetOrderQueueEnabled(c == 0);
+        c = row("Summary bars", "bars",
+                "During a battle, a card for each Pokémon of both sides beside the picture (in the room a\n"
+                "wider window leaves): its model, HP, status, the moves seen so far and the Speed estimate.",
+                Port_Enh_SummaryBarsEnabled() != 0);
+        if (c >= 0) Port_Enh_SetSummaryBarsEnabled(c == 0);
+        c = row("Trainer memory", "memory",
+                "On a cup's or the castle's \"Choose from which entry?\", press a C button to see what you have\n"
+                "learned about its trainers: their teams, the moves seen and Speed estimates. Kept beside the save.",
+                Port_Enh_TrainerMemoryEnabled() != 0);
+        if (c >= 0) Port_Enh_SetTrainerMemoryEnabled(c == 0);
+        {
+            // three wider choices (CVar gEnhancements.HueChoice: 2 restricted, 1 unrestricted, 0 off; hue_choice.c)
+            static const int kModes[3] = { 2, 1, 0 };
+            const int mode = CVarGetInteger("gEnhancements.HueChoice", 2);
+            int chosen = 2;
+            for (int i = 0; i < 3; i++) {
+                if (kModes[i] == mode) chosen = i;
+            }
+            Text(lx, ry + 5, "Hue choice", gFonts.body);
+            c = Choice("hue", { "Restricted", "Unrestricted", "Off" }, chosen, cx, ry, 96);
+            Text(lx, ry + 33,
+                 "Pick each Pokémon's colour on its card in the team entry screens: L / R (15° steps) or the stick (smooth),\n"
+                 "Z for the game's own. Restricted: only the hues a nickname can give that species. Kept in a file beside the save.",
+                 gFonts.small, Theme::dim);
+            if (c >= 0) {
+                CVarSetInteger("gEnhancements.HueChoice", kModes[c]);
+                CVarSave();
+            }
+        }
+    }
+
     void SoundPanel(float x, float y, float w, float h) {
         ImDrawList* dl = ImGui::GetWindowDrawList();
         dl->AddRectFilled(P(x, y), P(x + w, y + h), Hex(Theme::card), 8 * mScale);
@@ -2306,21 +2370,28 @@ class LauncherWindow : public Ship::GuiWindow {
         Check("Debug", &s.debug, x + 164, y + 88);
         if (Button(mSound ? "Players" : "Sound", x + 234, y + 86, 96, 26)) {
             mSound = !mSound;
-            mGraphics = mControls = mTools = false;
+            mGraphics = mControls = mTools = mEnhancements = false;
         }
         if (ImGui::IsItemHovered()) {
             ImGui::SetTooltip("Volume of music, sound effects, voices and the Game Boy; mute in the background");
         }
         if (Button(mGraphics ? "Players" : "Graphics", x + 340, y + 86, 100, 26)) {
             mGraphics = !mGraphics;
-            mControls = mTools = mSound = false;
+            mControls = mTools = mSound = mEnhancements = false;
         }
         if (ImGui::IsItemHovered()) {
             ImGui::SetTooltip("Resolution, anti-aliasing, VSync, Smooth motion; a preset for slow graphics chips");
         }
         if (Button(mControls ? "Players" : "Controls", x + 450, y + 86, 100, 26)) {
             mControls = !mControls;
-            mGraphics = mTools = mSound = false;
+            mGraphics = mTools = mSound = mEnhancements = false;
+        }
+        if (Button(mEnhancements ? "Players" : "Enhancements", x + 560, y + 86, 124, 26)) {
+            mEnhancements = !mEnhancements;
+            mGraphics = mControls = mTools = mSound = false;
+        }
+        if (ImGui::IsItemHovered()) {
+            ImGui::SetTooltip("Optional additions to the game from hippodrome-utils (on by default; each can be turned off)");
         }
         // the game picture's shape (the rest of the window gets black bars)
         Text(x + 700, y + 91, "Screen", gFonts.small, Theme::dim);
@@ -2397,7 +2468,8 @@ class LauncherWindow : public Ship::GuiWindow {
         if (ImGui::IsItemHovered()) {
             ImGui::SetTooltip("Start the game directly next time (hold Shift while starting to see this launcher)");
         }
-        if (ImGui::IsKeyPressed(ImGuiKey_Enter) && romError.empty() && !mControls && !mTools && !mGraphics && !mSound) {
+        if (ImGui::IsKeyPressed(ImGuiKey_Enter) && romError.empty() && !mControls && !mTools && !mGraphics && !mSound &&
+            !mEnhancements) {
             RequestPlay(s);
         }
         (void)mQuit;
@@ -2497,6 +2569,7 @@ class LauncherWindow : public Ship::GuiWindow {
         mControls = page == kPageControls;
         mGraphics = page == kPageGraphics;
         mSound = page == kPageSound;
+        mEnhancements = page == kPageEnhancements;
         mFocus = -1; // the page's default item
         mNavItems.clear();
     }
@@ -2510,13 +2583,14 @@ class LauncherWindow : public Ship::GuiWindow {
             mNavBack = false;
         }
         if ((mPage == kPageControls && !mControls) || (mPage == kPageGraphics && !mGraphics) ||
-            (mPage == kPageSound && !mSound)) { // the panel's Done button
+            (mPage == kPageSound && !mSound) || (mPage == kPageEnhancements && !mEnhancements)) { // the panel's Done button
             GoToPage(kPageHome);
         }
         ImDrawList* dl = ImGui::GetWindowDrawList();
         Text(24, 14, "diaulos", gFonts.title);
         const char* pageName = mPage == kPageTransferPak ? "Transfer Pak" : mPage == kPageControls ? "Controls"
                                : mPage == kPageGraphics ? "Graphics" : mPage == kPageSound ? "Sound"
+                               : mPage == kPageEnhancements ? "Enhancements"
                                : mPage == kPageTools ? "Files & help" : "";
         Text(220, 17, pageName, gFonts.body, Theme::dim);
         dl->AddRectFilled(P(0, 50), P(DesignW(), 51), Hex(Theme::cardBorder));
@@ -2532,9 +2606,10 @@ class LauncherWindow : public Ship::GuiWindow {
             if (Button("Back", 16, 444, 160, 48, gFonts.game)) {
                 GoToPage(kPageHome);
             }
-        } else if (mPage == kPageGraphics || mPage == kPageSound) {
+        } else if (mPage == kPageGraphics || mPage == kPageSound || mPage == kPageEnhancements) {
             if (mPage == kPageGraphics) GraphicsPanel(16, 62, DesignW() - 32, 366);
-            else SoundPanel(16, 62, DesignW() - 32, 366);
+            else if (mPage == kPageSound) SoundPanel(16, 62, DesignW() - 32, 366);
+            else EnhancementsPanel(16, 62, DesignW() - 32, 366);
             mDefaultFocus = 2; // the first setting (0: the header's Files & help, 1: Done)
             if (Button("Back", 16, 444, 160, 48, gFonts.game)) {
                 GoToPage(kPageHome);
@@ -2620,6 +2695,10 @@ class LauncherWindow : public Ship::GuiWindow {
             GoToPage(kPageSound);
         }
         y += bh + 14;
+        if (Button("Enhancements", rx, y, rw, bh, gFonts.game)) {
+            GoToPage(kPageEnhancements);
+        }
+        y += bh + 14;
         // what Graphics is set to, at a glance
         const Port::ResolutionSetting r = Port::GetResolutionSetting();
         const int cur = ResIndex(r);
@@ -2636,7 +2715,7 @@ class LauncherWindow : public Ship::GuiWindow {
         ImVec2 min, max;
     };
     static constexpr int kPageHome = 0, kPageTransferPak = 1, kPageControls = 2, kPageTools = 3, kPageGraphics = 5,
-                         kPageSound = 6;
+                         kPageSound = 6, kPageEnhancements = 7;
     int mPage = kPageHome;
     std::vector<NavRect> mNavItems, mNavPrev; // this frame's and last frame's focus targets, in drawing order
     int mFocus = -1, mDefaultFocus = 0;
@@ -2657,6 +2736,8 @@ class LauncherWindow : public Ship::GuiWindow {
     bool mGpuKnown = false;
     Port::GraphicsPick mPick;
     bool mSound = false;    // the sound panel instead of the player cards
+    bool mEnhancements = false; // the enhancements panel instead of the player cards
+    bool mEnhancementsTestOpened = false;
     bool mSoundTestOpened = false;
     bool mGraphicsTestOpened = false;
     int mPort = 0;          // whose controls it shows

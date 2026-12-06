@@ -52,6 +52,14 @@ extern "C" void Port_Enh_SetSummaryBarsEnabled(int on) {
     SetSetting("gEnhancements.SummaryBars", on);
 }
 
+extern "C" int Port_Enh_OrderQueueEnabled(void) {
+    return Setting("PORT_ORDER_QUEUE", "gEnhancements.OrderQueue");
+}
+
+extern "C" void Port_Enh_SetOrderQueueEnabled(int on) {
+    SetSetting("gEnhancements.OrderQueue", on);
+}
+
 extern "C" int Port_Enh_TrainerMemoryEnabled(void) {
     return Setting("PORT_TRAINER_MEMORY", "gEnhancements.TrainerMemory");
 }
