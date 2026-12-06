@@ -34,6 +34,30 @@ hu_tm* Port_Enh_Memory(void);
 void Port_Enh_SaveMemory(void);
 const char* Port_Enh_MemoryPath(void);
 
+// What the summary bars show, published by the battle each frame its HUD is up (battle_cards.c, game thread) and
+// drawn by summary_bars.cpp beside the game's picture (render thread). Strings are UTF-8.
+#define PORT_ENH_TEXT 32
+typedef struct PortEnhBattleView {
+    hu_side sides[2]; // 0 = the left trainer (1P), 1 = the right one
+    char names[2][HU_SIDE_MAX][PORT_ENH_TEXT];
+    char moves[2][HU_SIDE_MAX][HU_CARD_MOVES][PORT_ENH_TEXT];
+    uint8_t moveTypes[2][HU_SIDE_MAX][HU_CARD_MOVES]; // hu_type, for the move names' colours
+    hu_speed_range speed[2][HU_SIDE_MAX];             // as shown: the active one's with its stage and paralysis
+    int32_t viewer; // the side whose own Pokémon are known (0 against the COM), -1 if none
+} PortEnhBattleView;
+void Port_Enh_PublishBattle(const PortEnhBattleView* view);
+// The last view if one was published in the last quarter second (a battle is on screen); 0 otherwise.
+int Port_Enh_LatestBattle(PortEnhBattleView* out);
+
+// The port's own strings (translation/port.csv, Stadion's table; port_text.cpp): the English cell as UTF-8, the id
+// itself when the table has none. Kept for the whole run. (Only English for now: no translations yet.)
+const char* Port_PortString(const char* id);
+// The game's text (the N64 font's encoding: ASCII, ♂ / ♀ and the accented letters) as UTF-8, cut to fit `size`.
+int Port_TextToUtf8(const char* text, char* out, int size);
+
+// Adds the summary bars' ImGui window to the window's Gui once (main.cpp, before the game starts).
+void Port_Enh_InstallOverlay(void* gui);
+
 // The save's path (os_devices.cpp), which the side files are named after.
 const char* Port_FlashFilePath(void);
 

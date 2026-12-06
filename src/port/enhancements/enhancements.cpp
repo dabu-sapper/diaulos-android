@@ -4,8 +4,10 @@
 
 #include <libultraship/libultraship.h>
 
+#include <chrono>
 #include <cstdio>
 #include <cstdlib>
+#include <mutex>
 #include <string>
 
 extern "C" int Port_Enh_Log(void) {
@@ -92,4 +94,30 @@ extern "C" void Port_Enh_SaveMemory(void) {
     } else if (Port_Enh_Log()) {
         fprintf(stderr, "[enh] memory saved: %zu trainers\n", hu_tm_count(gMemory));
     }
+}
+
+// ---- the summary bars' view (game thread -> render thread) ----
+
+namespace {
+std::mutex gViewMutex;
+PortEnhBattleView gView;
+std::chrono::steady_clock::time_point gViewTime;
+bool gViewSet = false;
+} // namespace
+
+extern "C" void Port_Enh_PublishBattle(const PortEnhBattleView* view) {
+    std::lock_guard<std::mutex> lock(gViewMutex);
+    gView = *view;
+    gViewTime = std::chrono::steady_clock::now();
+    gViewSet = true;
+}
+
+extern "C" int Port_Enh_LatestBattle(PortEnhBattleView* out) {
+    std::lock_guard<std::mutex> lock(gViewMutex);
+    // a battle publishes every frame its HUD is up: a view older than a quarter of a second is a battle that has ended
+    if (!gViewSet || std::chrono::steady_clock::now() - gViewTime > std::chrono::milliseconds(250)) {
+        return 0;
+    }
+    *out = gView;
+    return 1;
 }

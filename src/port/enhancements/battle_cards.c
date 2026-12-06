@@ -20,6 +20,7 @@
 #include "global.h"
 #include "6AA80.h"
 #include "641E0.h"
+#include "638E0.h"
 #include "fragments/battle_engine/fragment79.h"
 
 #include "enhancements/enhancements.h"
@@ -421,6 +422,75 @@ void Port_EnhMovePresented(int side, int move) {
     }
 }
 
+// GSC type ids (the move data's) -> hippodrome-utils' types
+static u8 HuType(u8 t) {
+    switch (t) {
+        case 0x00: return HU_TYPE_NORMAL;
+        case 0x01: return HU_TYPE_FIGHTING;
+        case 0x02: return HU_TYPE_FLYING;
+        case 0x03: return HU_TYPE_POISON;
+        case 0x04: return HU_TYPE_GROUND;
+        case 0x05: return HU_TYPE_ROCK;
+        case 0x07: return HU_TYPE_BUG;
+        case 0x08: return HU_TYPE_GHOST;
+        case 0x09: return HU_TYPE_STEEL;
+        case 0x14: return HU_TYPE_FIRE;
+        case 0x15: return HU_TYPE_WATER;
+        case 0x16: return HU_TYPE_GRASS;
+        case 0x17: return HU_TYPE_ELECTRIC;
+        case 0x18: return HU_TYPE_PSYCHIC;
+        case 0x19: return HU_TYPE_ICE;
+        case 0x1A: return HU_TYPE_DRAGON;
+        case 0x1B: return HU_TYPE_DARK;
+        default: return HU_TYPE_UNKNOWN; // (0x13, Curse's ???)
+    }
+}
+
+#define TEXT_MOVE_NAMES 6 // func_8004C874 table: entry move - 1 (0 = POUND)
+#define ROW_NICKNAME 0x34
+#define NICKNAME_LEN 11
+
+// What the summary bars draw (summary_bars.cpp), each frame the HUD is up.
+static void Publish(void) {
+    static PortEnhBattleView v;
+    s32 s, i, k;
+    memset(&v, 0, sizeof(v));
+    v.viewer = sViewer;
+    for (s = 0; s < 2; s++) {
+        const s32 active = CardOfRow(s, sShownRow[s]);
+        v.sides[s] = sSides[s];
+        for (i = 0; i < sSides[s].count; i++) {
+            const hu_card* c = &sSides[s].cards[i];
+            const u8* r = Row(s, sRowOfCard[s][i]);
+            hu_speed_range sr = hu_card_shown_speed(c);
+            char nick[NICKNAME_LEN + 1];
+            // its nickname (an unnamed Pokémon's is its species name); it stays while transformed
+            memcpy(nick, r + ROW_NICKNAME, NICKNAME_LEN);
+            nick[NICKNAME_LEN] = '\0';
+            Port_TextToUtf8(nick, v.names[s][i], PORT_ENH_TEXT);
+            for (k = 0; k < HU_CARD_MOVES; k++) {
+                const u16 move = c->moves[k];
+                v.moveTypes[s][i][k] = HU_TYPE_UNKNOWN;
+                if (move >= 1 && move <= 251) {
+                    Port_TextToUtf8((const char*)func_8004C874(TEXT_MOVE_NAMES, move - 1), v.moves[s][i][k],
+                                    PORT_ENH_TEXT);
+                    v.moveTypes[s][i][k] = HuType(func_80062D98((u8)move));
+                }
+            }
+            // speed as the turn order compares it now: stage and paralysis applied to the active one
+            if (i == active && (c->flags & HU_CARD_F_ACTIVE)) {
+                if (s == sViewer && !(c->flags & HU_CARD_F_TRANSFORMED)) {
+                    sr = hu_speed_exact(Half(D_84195208[s] + STATE_SPEED));
+                } else {
+                    sr = hu_speed_shown(sr, &hu_gb_speed_rules, ModsOf(s));
+                }
+            }
+            v.speed[s][i] = sr;
+        }
+    }
+    Port_Enh_PublishBattle(&v);
+}
+
 // Each frame: the HP and status the HUD shows for the Pokémon out, the party's for the others.
 void Port_EnhBattleFrame(void) {
     s32 s, i;
@@ -450,6 +520,7 @@ void Port_EnhBattleFrame(void) {
         }
         hu_side_tick(side);
     }
+    Publish();
 }
 
 void Port_EnhBattleEnd(void) {

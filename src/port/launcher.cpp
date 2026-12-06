@@ -15,6 +15,7 @@
 // Transfer Pak cards and the controls on pages of their own, everything reachable with the gamepad (D-pad or stick
 // moves the focus, A presses, B goes back) as well as by touch.
 #include "launcher.h"
+#include "app_file.h"
 #include "launcher_files.h"
 #include "gb_cart_art.h"
 #include "launcher_reliability.h"
@@ -730,15 +731,28 @@ std::vector<FontSet> gFontSets;
 
 void LoadFonts(const State&) {
     ImGuiIO& io = ImGui::GetIO();
-    auto add = [&](float size, float rasterScale) {
+    // The game size also draws the summary bars' cards (Port::CardFont): Nidoran's ♂ / ♀, which the built-in font
+    // lacks, come from hippodrome-utils' Unifont subset (fonts/unifont_subset.otf in diaulos.o2r), merged in.
+    static std::string unifont;
+    if (unifont.empty() && !Port::ReadAppFile("fonts/unifont_subset.otf", unifont)) unifont.clear();
+    static const ImWchar kSymbols[] = { 0x2640, 0x2640, 0x2642, 0x2642, 0 };
+    auto add = [&](float size, float rasterScale, bool symbols = false) {
         ImFontConfig cfg;
         cfg.SizePixels = size * rasterScale;
         ImFont* font = io.Fonts->AddFontDefault(&cfg);
+        if (symbols && !unifont.empty()) {
+            ImFontConfig merge;
+            merge.MergeMode = true;
+            merge.FontDataOwnedByAtlas = false;
+            merge.SizePixels = size * rasterScale;
+            io.Fonts->AddFontFromMemoryTTF(unifont.data(), (int)unifont.size(), size * rasterScale, &merge, kSymbols);
+        }
         font->Scale = 1.0f / rasterScale;
         return font;
     };
     for (float scale : {0.625f, 0.75f, 1.0f, 1.25f, 1.5f, 2.0f, 2.5f, 3.0f}) {
-        gFontSets.push_back({scale, {add(13, scale), add(11, scale), add(16, scale), add(20, scale), add(32, scale)}});
+        gFontSets.push_back(
+            {scale, {add(13, scale), add(11, scale), add(16, scale, true), add(20, scale), add(32, scale)}});
     }
 }
 
