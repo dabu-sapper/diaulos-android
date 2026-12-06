@@ -35,6 +35,28 @@ struct PortVBlob {
 };
 static struct PortVBlob sVBlobs[PORT_VBLOBS];
 
+// Drops every blob that overlaps [start, start + size): its memory is being handed out again. The pools release blobs
+// without telling the port (a pool reset, a freed block), and a stale entry keeps the new contents looking like blob
+// data: display-list translation then byte-swaps and caches them (a Gym Leader Castle order screen's projection
+// matrices, allocated over a released model, flickered every other frame) and an archive file loaded there kept its
+// link addresses.
+void Port_VForgetRange(const void* start, size_t size) {
+    int i;
+    int dropped = 0;
+    for (i = 0; i < PORT_VBLOBS; i++) {
+        if (sVBlobs[i].host != NULL && sVBlobs[i].host < (const u8*)start + size &&
+            (const u8*)start < sVBlobs[i].host + sVBlobs[i].size) {
+            if (PORT_GETENV_ONCE("PORT_TRACE_VBLOB"))
+                fprintf(stderr, "[vblob] forget slot %d host %p\n", i, sVBlobs[i].host);
+            sVBlobs[i].host = NULL;
+            dropped = 1;
+        }
+    }
+    if (dropped) {
+        Port_GfxFlushCache();
+    }
+}
+
 u32 Port_VAlloc(void* host, u32 size, u32 link) {
     int i;
     if (size > 0x100000) {
@@ -46,19 +68,7 @@ u32 Port_VAlloc(void* host, u32 size, u32 link) {
     // translations made from the old blob's bytes must go: they are cached by host address, and the next model loaded
     // at that address drew with the previous one's display lists and vertices wherever a list started at the same
     // offset (the intro's Charizard and Blastoise, loaded one after another into the same pool, spiked).
-    {
-        int dropped = 0;
-        for (i = 0; i < PORT_VBLOBS; i++) {
-            if (sVBlobs[i].host != NULL && sVBlobs[i].host < (u8*)host + size &&
-                (u8*)host < sVBlobs[i].host + sVBlobs[i].size) {
-                sVBlobs[i].host = NULL;
-                dropped = 1;
-            }
-        }
-        if (dropped) {
-            Port_GfxFlushCache();
-        }
-    }
+    Port_VForgetRange(host, size);
     for (i = 0; i < PORT_VBLOBS; i++) {
         if (sVBlobs[i].host == NULL) {
             sVBlobs[i].host = host;

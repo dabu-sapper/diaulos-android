@@ -55,6 +55,7 @@ uintptr_t func_80003240(uintptr_t arg0);
 /* Data blobs (models and the like) in a pseudo 32-bit address space (game/src/port_memmap.c, from Stadion) */
 u32 Port_RelocateDataBlob(struct Fragment* f);
 void Port_VFree(void* host);
+void Port_VForgetRange(const void* start, size_t size);
 u32 Port_VAlloc(void* host, u32 size, u32 link);
 void* Port_VResolve(uintptr_t addr);
 int Port_VIsRaw(const void* p);
