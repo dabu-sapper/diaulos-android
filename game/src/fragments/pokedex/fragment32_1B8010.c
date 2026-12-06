@@ -207,7 +207,7 @@ void func_8830765C(u16 *arg0, u16 *arg1, s16 arg2, s16 arg3, u16 arg4) {
 /* mkdraft:func_8830765C end */
 
 /* mkdraft:func_8830780C begin */
-extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_8830780C(unk_func_8830780C *arg0, s8 arg1) {
     unk_func_8830780C_pos var_v1;

@@ -90,7 +90,7 @@ void func_82900798(void) {
 }
 
 
-extern s32 func_800459AC(u8 *, s32, s32, u32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 
 void func_829007A0(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7, s32 arg8, s32 arg9) {

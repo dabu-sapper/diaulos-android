@@ -315,7 +315,7 @@ void func_8290F36C(void) {
 #endif
 
 M2C_UNK GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32); /* extern */
-void func_800459AC(u8 *image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt); // PORT: as defined in src/44E70.c (the image was an s32)
+void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32); // PORT: as defined in src/44E70.c (the image was an s32)
 u8 *func_8004CA60(u8 *arg0);                          /* extern */ // PORT: as defined in game/src/4CC20.c
 
 void func_8290F374(arg0, arg1, arg2, arg3, arg4)
