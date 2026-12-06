@@ -201,7 +201,7 @@ void func_80018078(AudioCmd *cmd) {
     u32 freqIndex;
     s32 flags;
 
-    seqPlayer = gAudioContext.seqPlayerPtrs[cmd->arg0];
+    seqPlayer = AUDIO_SEQ_PLAYER(cmd->arg0);
     switch (cmd->op) {
         case 0x81:
             func_800144E4(cmd->arg1, cmd->arg2, cmd->asInt, &gAudioContext.externalLoadQueue);
@@ -232,8 +232,8 @@ void func_80018078(AudioCmd *cmd) {
         case 0xF1:
             if (cmd->arg0 == 0xFF) {
                 for (i = 0; i < gAudioContext.audioBufferParameters.numSequencePlayers; i++) {
-                    gAudioContext.seqPlayers[i].muted = TRUE;
-                    gAudioContext.seqPlayers[i].recalculateVolume = TRUE;
+                    AUDIO_SEQ_PLAYER(i)->muted = TRUE;
+                    AUDIO_SEQ_PLAYER(i)->recalculateVolume = TRUE;
                 }
             } else {
                 seqPlayer->muted = TRUE;
@@ -252,8 +252,8 @@ void func_80018078(AudioCmd *cmd) {
             }
             if (cmd->arg0 == 0xFF) {
                 for (i = 0; i < gAudioContext.audioBufferParameters.numSequencePlayers; i++) {
-                    gAudioContext.seqPlayers[i].muted = FALSE;
-                    gAudioContext.seqPlayers[i].recalculateVolume = TRUE;
+                    AUDIO_SEQ_PLAYER(i)->muted = FALSE;
+                    AUDIO_SEQ_PLAYER(i)->recalculateVolume = TRUE;
                 }
             } else {
                 seqPlayer->muted = FALSE;
@@ -323,8 +323,8 @@ void func_80018078(AudioCmd *cmd) {
             flags = cmd->asInt;
             if (flags == 1) {
                 for (i = 0; i < gAudioContext.audioBufferParameters.numSequencePlayers; i++) {
-                    if (gAudioContext.seqPlayers[i].enabled) {
-                        func_8001CA14(&gAudioContext.seqPlayers[i]);
+                    if (AUDIO_SEQ_PLAYER(i)->enabled) {
+                        func_8001CA14(AUDIO_SEQ_PLAYER(i));
                     }
                 }
             }
@@ -345,7 +345,7 @@ void func_80018078(AudioCmd *cmd) {
 
 // MM AudioThread_SetFadeOutTimer
 void func_800185A8(s32 seqPlayerIndex, s32 fadeTimer) {
-    SequencePlayer *seqPlayer = gAudioContext.seqPlayerPtrs[seqPlayerIndex];
+    SequencePlayer *seqPlayer = AUDIO_SEQ_PLAYER(seqPlayerIndex);
 
     if (fadeTimer == 0) {
         fadeTimer = 1;
@@ -360,7 +360,7 @@ void func_800185E8(s32 seqPlayerIndex, s32 fadeTimer) {
     SequencePlayer *seqPlayer;
 
     if (fadeTimer != 0) {
-        seqPlayer = gAudioContext.seqPlayerPtrs[seqPlayerIndex];
+        seqPlayer = AUDIO_SEQ_PLAYER(seqPlayerIndex);
         seqPlayer->state = 1;
         seqPlayer->storedFadeTimer = fadeTimer;
         seqPlayer->fadeTimer = fadeTimer;
@@ -476,7 +476,7 @@ void func_80018828(AudioCmd *cmd) {
     }
 
     if (cmd->arg0 < gAudioContext.audioBufferParameters.numSequencePlayers) {
-        seqPlayer = gAudioContext.seqPlayerPtrs[cmd->arg0];
+        seqPlayer = AUDIO_SEQ_PLAYER(cmd->arg0);
         if (cmd->op & 0x80) {
             func_80018078(cmd);
             return;
@@ -607,7 +607,7 @@ void func_80018C14(void) {
 
 // MM AudioThread_GetChannelIO
 s8 func_80018C60(s32 seqPlayerIndex, s32 channelIndex, s32 ioPort) {
-    SequencePlayer *seqPlayer = gAudioContext.seqPlayerPtrs[seqPlayerIndex];
+    SequencePlayer *seqPlayer = AUDIO_SEQ_PLAYER(seqPlayerIndex);
     SequenceChannel *channel;
 
     if (seqPlayer->enabled) {
@@ -619,7 +619,7 @@ s8 func_80018C60(s32 seqPlayerIndex, s32 channelIndex, s32 ioPort) {
 
 // MM AudioThread_GetSeqPlayerIO
 s8 func_80018CA4(s32 seqPlayerIndex, s32 ioPort) {
-    return gAudioContext.seqPlayerPtrs[seqPlayerIndex]->seqScriptIO[ioPort];
+    return AUDIO_SEQ_PLAYER(seqPlayerIndex)->seqScriptIO[ioPort];
 }
 
 // MM AudioThread_InitExternalPool
@@ -884,7 +884,7 @@ s32 func_80019230(s32 seqPlayerIndex, s32 channelIndex, s32 layerIndex) {
 
 // Same code as Majora's Mask AudioThread_GetSamplePos; Stadium 2 reaches the player through seqPlayerPtrs.
 s32 func_8001926C(s32 seqPlayerIndex, s32 channelIndex, s32 layerIndex, s32 *loopEnd, s32 *samplePosInt) {
-    SequencePlayer *seqPlayer = gAudioContext.seqPlayerPtrs[seqPlayerIndex];
+    SequencePlayer *seqPlayer = AUDIO_SEQ_PLAYER(seqPlayerIndex);
     SequenceLayer *layer;
     Note *note;
     TunedSample *tunedSample;
