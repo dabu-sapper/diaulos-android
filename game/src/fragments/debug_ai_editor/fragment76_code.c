@@ -64,7 +64,7 @@ extern s32 D_8F701350, D_8F701354;
 void func_8F700420(void) {
     s32 index;
 
-    Ui_DrawGradientPanel(0, 0, 640, 480, (s32)&D_8F701350, (s32)&D_8F701354);
+    Ui_DrawGradientPanel(0, 0, 640, 480, (u8 *)&D_8F701350, (u8 *)&D_8F701354);
     func_800498C4();
     func_800496A4(16, 0);
     func_800495F8(320, 40, 1, D_8F7022D4);

@@ -273,7 +273,7 @@ void func_8F10049C(Fragment69MenuState *arg0) {
         Color_RGB8 top = { 0, 0, 30 };
         Color_RGB8 bottom = { 0, 0, 150 };
 
-        Ui_DrawGradientPanel(x, y, width, height, (s32)&top, (s32)&bottom);
+        Ui_DrawGradientPanel(x, y, width, height, (u8 *)&top, (u8 *)&bottom);
     }
 }
 

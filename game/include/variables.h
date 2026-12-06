@@ -4864,10 +4864,10 @@ extern u8 D_8F1DF282[];
 extern u8 D_8F1DF288[];
 extern s16 D_8F200870;
 extern s32 D_8F200874;
-extern s32 D_8F200900;
+extern void *D_8F200900; // PORT: the resource manager (func_8004C09C; was s32)
 extern s32 D_8F200904;
 extern s32 D_8F200908;
-extern s32 D_8F20090C;
+extern struct UiNode *D_8F20090C; // PORT: the UI tree (func_8004EB58; was s32)
 extern s32 D_8F200910;
 extern u8 D_8F300E10[];
 extern u8 D_8F300E14[];
@@ -4926,7 +4926,7 @@ extern s16 D_8F402100;
 extern s16 D_8F402102;
 extern s16 D_8F402104;
 extern s16 D_8F402106;
-extern s32 D_8F5009A0;
+extern void *D_8F5009A0; // PORT: the background image (func_8004D690; was s32)
 extern s16 D_8F5009A8;
 extern s16 D_8F5009AA;
 extern s16 D_8F5009AC;

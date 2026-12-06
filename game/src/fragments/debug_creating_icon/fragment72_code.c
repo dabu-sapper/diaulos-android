@@ -16,7 +16,7 @@
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 void Font_DisableTwoCycleTexturing(void);
 void Font_EnableTwoCycleTexturing(void);
-void Ui_DrawGradientPanel(s32, s32, s32, s32, s32, s32);
+void Ui_DrawGradientPanel(s32, s32, s32, s32, u8 *, u8 *);
 void func_800495BC(s32, s32, const char*, ...);
 void func_800495F8(s32, s32, s32, const char*, ...);
 void func_800496A4(s32, s32);
