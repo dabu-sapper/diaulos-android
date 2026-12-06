@@ -1,9 +1,8 @@
 // The trainer memory screen's window (memory_screen.c keeps its state and publishes what it shows), Stadion's
 // memory_screen.cpp: drawn by ImGui over the "Choose from which entry?" dialog, on the game's 4:3 stage (640 x 480
 // units) scaled to the picture. Closed, only a hint shows in the bottom right corner; open, a window lists the trainers
-// on the left and the highlighted one's picture and team on the right: each Pokémon's dex number, name, level, speed estimate and
+// on the left and the highlighted one's picture and team on the right: each Pokémon's icon, name, level, speed estimate and
 // the moves seen. It expands from its middle, then its contents fade in (hu_window_anim, as the game's windows do).
-// (Stadion also shows each Pokémon's icon; Diaulos has no icons for it yet: their dex numbers instead.)
 #include "enhancements.h"
 #include "overlay_draw.h"
 
@@ -177,11 +176,15 @@ class MemoryScreenWindow : public Ship::GuiWindow {
             const float ry = y + i * monH;
             char buf[48];
             Rect(x - 4.0f, ry - 2.0f, w + 8.0f, monH - 4.0f, Col(0x20, 0x28, 0x40, 0xC0), 4.0f);
-            // (no icon yet: its dex number in the icon's square)
             Rect(x, ry, icon, icon, Col(0x30, 0x3C, 0x60, 0xFF), 6.0f);
-            snprintf(buf, sizeof buf, "%03u", m.species);
-            Txt(x + (icon - TextW(13.0f, buf)) / 2, ry + (icon - 13.0f) / 2, 13.0f, 0, buf,
-                Col(0xD0, 0xD8, 0xF0, 0xFF));
+            if (ImTextureID tex = PortraitTexture(m.icon)) {
+                mDl->AddImage(tex, P(x, ry), P(x + icon, ry + icon), ImVec2(0, 0), ImVec2(1, 1),
+                              Col(0xFF, 0xFF, 0xFF, 0xFF));
+            } else { // (no icon: its dex number in the icon's square)
+                snprintf(buf, sizeof buf, "%03u", m.species);
+                Txt(x + (icon - TextW(13.0f, buf)) / 2, ry + (icon - 13.0f) / 2, 13.0f, 0, buf,
+                    Col(0xD0, 0xD8, 0xF0, 0xFF));
+            }
             Txt(textX, ry, 14.0f, movesX - textX - 6.0f, m.name, Col(0xFF, 0xFF, 0xFF, 0xFF));
             if (m.level != 0) {
                 snprintf(buf, sizeof buf, "L%u", m.level);

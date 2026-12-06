@@ -128,9 +128,64 @@ static s32 LoadPicture(s32 file, s32 index, u8* out) {
     return img != NULL;
 }
 
+// RGBA5551 (big-endian, as the ROM has it) as RGBA8; `swapped`: odd rows stored as LoadBlock leaves them (32-bit words
+// swapped in 64-bit pairs, so pixel x of an odd row is at x ^ 2).
+static void ToRgba8(const u8* src, s32 w, s32 h, s32 swapped, u8* out) {
+    s32 x, y;
+    for (y = 0; y < h; y++) {
+        for (x = 0; x < w; x++) {
+            const u8* p = src + (y * w + ((swapped && (y & 1)) ? (x ^ 2) : x)) * 2;
+            const u16 px = (u16)((p[0] << 8) | p[1]);
+            u8* o = &out[(y * w + x) * 4];
+            o[0] = (u8)(((px >> 11) & 0x1F) * 255 / 31);
+            o[1] = (u8)(((px >> 6) & 0x1F) * 255 / 31);
+            o[2] = (u8)(((px >> 1) & 0x1F) * 255 / 31);
+            o[3] = (px & 1) ? 0xFF : 0x00;
+        }
+    }
+}
+
+// The Pokémon icons (the party panels' and the order screen's, func_8004D720): 40 x 40 RGBA5551 from ROM archives 4,
+// 0x11 and 0x12 (normal, alternate, Unown's), the resource manager's slots 3 to 5. Opened for the load where the
+// manager doesn't have them. Handed to the overlay under PORT_ENH_ICON_ID(species); -1 none.
+#define ICON_W 40
+#define ICON_BYTES (ICON_W * ICON_W * 2)
+#define RM_SLOT_ICONS 3
+static const s32 sIconArchives[3] = { 4, 0x11, 0x12 };
+extern u8* func_8004D720(u8* destination, s32 id, s32 alternate, s32 variant);
+
+static s32 LoadIcon(u8 species) {
+    static u8 icon[ICON_BYTES];
+    static u8 rgba[ICON_W * ICON_W * 4];
+    PortEnhResourceManager* rm = func_8004C4A4();
+    void* own[3] = { NULL, NULL, NULL };
+    const s32 id = PORT_ENH_ICON_ID(species);
+    s32 i, ok = 1, loaded;
+    if (species < 1 || species > SPECIES_MAX || rm == NULL) return -1;
+    if (Port_Enh_HasPortrait(id)) return id;
+    for (i = 0; i < 3; i++) {
+        if (rm->archives[RM_SLOT_ICONS + i] == NULL) {
+            own[i] = BinArchive_Open((void*)(uintptr_t)func_800356CC(sIconArchives[i]), 0, 1, 0);
+            if (own[i] == NULL) ok = 0;
+            rm->archives[RM_SLOT_ICONS + i] = own[i];
+        }
+    }
+    loaded = ok && func_8004D720(icon, species, 0, 0) != NULL;
+    for (i = 2; i >= 0; i--) { // (freed in the reverse order: the pool's high end is a stack)
+        if (own[i] != NULL) {
+            rm->archives[RM_SLOT_ICONS + i] = NULL;
+            main_pool_try_free(own[i]);
+        }
+    }
+    if (!loaded) return -1;
+    ToRgba8(icon, ICON_W, ICON_W, 0, rgba);
+    Port_Enh_SetPortrait(id, rgba, ICON_W, ICON_W);
+    return id;
+}
+
 static s32 LoadPortrait(u8 textGroup) {
     static u8 rgba[PORT_ENH_PORTRAIT_MAX * PORT_ENH_PORTRAIT_MAX * 4];
-    s32 file = -1, index = -1, id, w, h, x, y;
+    s32 file = -1, index = -1, id, w, h;
     static u8 img[PICTURE_BYTES];
     u8* text;
     main_pool_push_state(0x746D7367); // 'tmsg', as the castle does: the table goes with the state
@@ -147,19 +202,7 @@ static s32 LoadPortrait(u8 textGroup) {
     w = ((u16*)img)[0];
     h = ((u16*)img)[1];
     if (w <= 0 || h <= 0 || w > PORT_ENH_PORTRAIT_MAX || h > PORT_ENH_PORTRAIT_MAX || w * h * 2 > 0x2000) return -1;
-    for (y = 0; y < h; y++) {
-        for (x = 0; x < w; x++) {
-            // (loaded with LoadBlock: each odd row is stored with its 32-bit words swapped in 64-bit pairs, as TMEM
-            // keeps them, so pixel x of an odd row is at x ^ 2)
-            const u8* p = img + PICTURE_HEADER + (y * w + ((y & 1) ? (x ^ 2) : x)) * 2;
-            const u16 px = (u16)((p[0] << 8) | p[1]);
-            u8* o = &rgba[(y * w + x) * 4];
-            o[0] = (u8)(((px >> 11) & 0x1F) * 255 / 31);
-            o[1] = (u8)(((px >> 6) & 0x1F) * 255 / 31);
-            o[2] = (u8)(((px >> 1) & 0x1F) * 255 / 31);
-            o[3] = (px & 1) ? 0xFF : 0x00;
-        }
-    }
+    ToRgba8(img + PICTURE_HEADER, w, h, 1, rgba);
     if (Port_Enh_Log()) fprintf(stderr, "[enh] trainer picture 0x%x / %d: %dx%d\n", file, index, w, h);
     Port_Enh_SetPortrait(id, rgba, w, h);
     return id;
@@ -180,7 +223,7 @@ static void Enter(void) {
     const unk_D_8009DF70* ctx = D_8009DF70;
     const TrainerSet* set = NULL;
     const hu_tm* tm = Port_Enh_Memory();
-    s32 i;
+    s32 i, k;
     sEntered = 1;
     sCursor = 0;
     sRows = 0;
@@ -194,6 +237,9 @@ static void Enter(void) {
             // the met trainers' pictures only (the spec: nothing of a trainer not met yet), loaded now, not on opening
             t = hu_tm_find(tm, sKeys[i]);
             sPortrait[i] = (t != NULL && (t->flags & HU_TM_REACHED)) ? LoadPortrait(set->textGroup[i]) : -1;
+            for (k = 0; t != NULL && (t->flags & HU_TM_TEAM_KNOWN) && k < t->team_count; k++) {
+                (void)LoadIcon(t->team[k].species);
+            }
         }
         sRows = i;
     }
@@ -239,6 +285,7 @@ static void Publish(void) {
         const u8 sp = m->species;
         const u8 base = (sp >= 1 && sp <= SPECIES_MAX) ? Pokemon_GetBaseStat(sp, 3) : 0;
         out->species = sp;
+        out->icon = Port_Enh_HasPortrait(PORT_ENH_ICON_ID(sp)) ? PORT_ENH_ICON_ID(sp) : -1;
         if (sp >= 1 && sp <= SPECIES_MAX) {
             Utf8(func_8004C874(TEXT_SPECIES_NAMES, sp - 1), out->name, sizeof out->name);
         }
