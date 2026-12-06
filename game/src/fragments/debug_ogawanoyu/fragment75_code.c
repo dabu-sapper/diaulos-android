@@ -58,7 +58,7 @@ void func_8FA00020(s16 x, s16 y, s16 w, s16 h) {
 /* mkdraft:func_8FA00380 begin */
 u8 func_8005453C(s32);
 u8 func_80054794();
-s32 func_800547F4(u8);
+u8 func_800547F4(u8);
 
 
 void func_8FA00380(void) {
@@ -163,7 +163,7 @@ void func_8FA0071C(void) {
 // PORT: main_pool_get_available is declared in main_pool.h
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: MainPool_FinalizeAllocation is declared in main_pool.h
-extern s32 func_80054410(s32);
+extern u8 func_80054410(s32);
 extern void func_8FA010B0(s16, s16, u8);
 extern void func_8FA01110(s16);
 extern void *process_geo_layout(S1_MemoryBlock *pool, void *script);// PORT: as defined in game/src/40600.c
@@ -253,7 +253,7 @@ void func_8FA00724(void) {
 void func_8FA00AC0(void) {
 }
 
-extern s32 func_80054410(s32);
+extern u8 func_80054410(s32);
 extern u8 func_8005453C(s32);
 extern u8 func_8005431C(void);
 void func_8FA00AC8(void) {
@@ -400,7 +400,7 @@ void func_8FA00F4C(void)
 /* mkdraft:func_8FA00F4C end */
 
 u8 func_800542B0(s32);
-extern void func_800542E4(s16, s32);
+extern void func_800542E4(s32, s32);
 void func_8FA010B0(s16 arg0, s16 arg1, u8 arg2) {
     s32 temp_a0;
     s32 temp_v1;

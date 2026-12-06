@@ -2218,7 +2218,7 @@ void Fragment46_HandleSelectionInput(void) {
     }
 }
 
-extern s32 StageContext_GetFadeMode(void);
+extern u8 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromTransparent(s32);
 extern void Fragment46_PlaySound(s32 sound);
 s32 func_8AE0605C(s32 arg0) {

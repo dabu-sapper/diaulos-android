@@ -54,7 +54,7 @@ extern void Input_SetRepeatController(void *);
 s32 func_8004C4B0(s32);
 s32 func_8004C8C0(s32);
 // PORT: func_8004C990 is declared in port_types.h
-s32 func_88001C6C(u8 *, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 func_88001C6C(u8 *, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_88005B60(s32, s32 *, s32 *, s32 *);
 void func_882011E0(void *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_174460.c
 void func_88203744(void *pool);// PORT: as defined in game/src/fragments/lab_pc/fragment31_1768F0.c
@@ -982,7 +982,7 @@ extern void func_88000808(u8, s32, s32, s32, s32);
 extern void func_880006BC(Color88217F70 *);
 extern void func_88005C7C(void);
 extern void func_88005F08(void);
-extern s32 func_880032C4(void);
+extern u8 func_880032C4(void);
 extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
 
 

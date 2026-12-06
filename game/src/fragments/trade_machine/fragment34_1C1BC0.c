@@ -863,7 +863,7 @@ extern Gfx *D_800D0510;
 // PORT: D_80094DB8 is declared in a header
 // PORT: D_80094E38 is declared in a header
 // PORT: D_80094F50 is declared in a header
-extern s32 Envelope_Advance(void *);
+extern s16 Envelope_Advance(void *);
 extern void Geo_RenderRootNode(u8 *node);// PORT: as defined in game/src/39C70.c
 // Draws the three-slot menu panel: the prompt strings, each slot's name and "%s %05d" score
 // line from D_8850D678, and the two player-name rows selected by D_8852300C.

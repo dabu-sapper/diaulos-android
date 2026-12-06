@@ -1240,7 +1240,7 @@ loop_3:
     }
 }
 
-extern s32 StageContext_GetFadeMode(void);
+extern u8 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_87F00688(void);
 void func_863035B0(void) {

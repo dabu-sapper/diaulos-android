@@ -18,7 +18,7 @@ extern void _bzero(void *, s32);
 
 
 
-extern s32 func_88203FB4(void);
+extern u8 func_88203FB4(void);
 extern s32 func_8004C594(s32, s32);
 // PORT: LabPC_OpenMessageDialog is declared in fragment38.h
 

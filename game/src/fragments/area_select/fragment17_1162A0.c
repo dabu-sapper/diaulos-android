@@ -21,7 +21,7 @@ extern void func_800226C0(s32);
 extern void func_800503A4(u8 *arg0);// PORT: as defined in game/src/4F800.c
 /* mkdraft:Fragment17_InitFadeState begin */
 // PORT: func_8004D690 is declared in port_types.h
-extern s32 StageContext_GetFadeMode(void);
+extern u8 StageContext_GetFadeMode(void);
 
 void Fragment17_InitFadeState(void) {
     s16 *alpha = &sFadeState.alpha;
@@ -766,7 +766,7 @@ s32 func_822085EC(void) {
 }
 
 /* mkdraft:func_82208678 begin */
-extern u32 func_800060E8(void);
+extern u8 func_800060E8(void);
 extern void *D_80087200;
 
 // Selection update for the two modes of this fragment's menu, dispatched on D_8220EC38.
@@ -863,7 +863,7 @@ s32 func_82208678(void) {
 
 s32 func_822088FC(void) { s32 result = 0; s32 value = func_8220D670(); if (value != -1) { result = 1; if (value == 0) { ((Fragment17SlideState *)D_8220DA08)->unk_24 = 0; } else { ((Fragment17SlideState *)D_8220DA08)->unk_24 = 1; } } return result; }
 
-extern void func_8220B7A0(s16, s16, u8 *, u8 *);
+extern void func_8220B7A0(s32, s32, u8 *, u8 *);
 void func_82208954(s32 arg0) {
     s16 coords[2];
     s32 pad[2];
@@ -1021,7 +1021,7 @@ s32 func_82208A1C(s32 arg0) {
 }
 
 
-extern s32 StageContext_GetFadeMode(void); extern void func_800086A4(s32); extern void StageFade_StartFromOpaque(s32); extern void func_80064D28(void); extern void func_8220B930(void); extern void func_8220C340(void); extern void func_82204148(void); extern s32 func_82208A1C(s32); extern void func_800548C4(void *); extern void func_80051D64(s32, s32); extern s32 D_8220DA0C; extern u8 D_8220EC28[];
+extern u8 StageContext_GetFadeMode(void); extern void func_800086A4(s32); extern void StageFade_StartFromOpaque(s32); extern void func_80064D28(void); extern void func_8220B930(void); extern void func_8220C340(void); extern void func_82204148(void); extern s32 func_82208A1C(s32); extern void func_800548C4(void *); extern void func_80051D64(s32, s32); extern s32 D_8220DA0C; extern u8 D_8220EC28[];
 void func_82208DCC(void) {
     s32 temp_v0;
     s16 temp_v0_2;

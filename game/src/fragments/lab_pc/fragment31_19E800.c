@@ -174,7 +174,7 @@ void func_8822B9EC(void) {
 }
 
 /* mkdraft:func_8822BAF8 begin */
-extern s32 func_80063754(u8 arg0);
+extern s32 func_80063754(s32 arg0);
 extern s32 func_8800005C(void);
 
 
@@ -227,7 +227,7 @@ extern s32 func_8004D334(s32, s32);
 extern void func_8004D40C(s32);
 extern s32 func_8800005C(void);
 extern s32 func_80049290(s32, s32, const char *);
-extern s32 func_80063754(u8);
+extern s32 func_80063754(s32);
 extern void func_8004D5B8(s32, s32, s32, const char *, ...);
 extern void func_8821D930(u8 *arg0);// PORT: as defined in game/src/fragments/lab_pc/fragment31_190BB0.c
 
@@ -271,7 +271,7 @@ void func_8822BC58(void) {
 /* mkdraft:func_8822BC58 end */
 
 
-extern s32 func_882025B4(u8, u8);
+extern s32 func_882025B4(u32, u8);
 
 
 

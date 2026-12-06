@@ -6,7 +6,7 @@
 #include "fragment30_globals.h"
 
 
-extern s32 Envelope_Advance(void *);
+extern s16 Envelope_Advance(void *);
 extern s32 func_8004C8C0();
 // PORT: func_8004C990 is declared in port_types.h
 void func_88004FF0(s32 archive) {

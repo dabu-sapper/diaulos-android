@@ -202,7 +202,7 @@ void func_882089E4(u8 arg0, s32 arg1) {
 
 extern s32 func_8800005C();
 extern s32 func_880007B0();
-extern s32 func_88203FB4();
+extern u8 func_88203FB4();
 extern void *func_88207F18(s32, u8);
 
 
@@ -1143,7 +1143,7 @@ void func_8820B6C8(void) {
     extern void func_88000808(u8, s16, s16, s32, s32);
     // PORT: func_8004D19C is declared in port_types.h
     extern void func_88207D14(u8 *);
-    extern s32 func_880032C4(void);
+    extern u8 func_880032C4(void);
     extern Gfx D_80094E00[], D_80094F50[], D_80094DE0[];
     extern u8 **D_882337C0[8]; extern u8 D_8800686C; // PORT: pointers to the frame image globals
     extern s8 D_88006868;

@@ -251,7 +251,7 @@ void func_88B00700(s16 *arg0) {
 
 extern s32 D_88B05F64;
 extern s16 D_88B05F6C;
-extern s32 GbTower_PollPortState(s8);
+extern s32 GbTower_PollPortState(s32);
 extern void *func_88B04420(void); // PORT: void * where the definition takes a pointer; the call count differs from the definition
 
 extern s32 func_8005A228(s8);
@@ -1032,7 +1032,7 @@ extern void func_8005A014(s32);
 extern void func_8005A034(s32);
 extern void func_80055948(s32);
 extern s32 func_8005DA1C(s32);
-extern s32 func_8005D92C(s32);
+extern u8 func_8005D92C(s32);
 extern s8 *func_8005DC48(s32, void *);
 extern s32 GbSave_ReadRtcTimeWithSavedOffset(u8, void *, void *, void *, void *);
 extern void func_8004C4B0(s32);
@@ -1166,7 +1166,7 @@ extern void func_88B03B78(s32);
 // PORT: func_80008514 is declared in port_types.h
 extern void func_80008574(void);
 extern s32 func_88B0552C(u16, s32, s32, s32);
-extern void GbTower_StartPortSession(s8, s32);
+extern void GbTower_StartPortSession(s32, s32);
 // PORT: Util_Free is declared in port_types.h
 extern void func_80047610(void);
 extern void func_8004C398(void);

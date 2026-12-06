@@ -474,7 +474,7 @@ void func_88206CC0(u8 ***arg0, u8 arg1, s32 arg2, s16 arg3, void *arg4, void *ar
     }
     }
 }
-s32 func_880032C4();
+u8 func_880032C4();
 void func_88207D14(u8 *arg0) {
     if (*arg0 != 0) {
         Gfx_SetScissorRect(&D_800D0510, 0x2C, 0x48, 0x229, 0x17F);

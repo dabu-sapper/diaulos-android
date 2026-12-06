@@ -491,8 +491,8 @@ extern u16 D_88B05F6C;
 extern u16 D_88B05F6E;
 extern void func_80052ECC(s32 arg0);
 extern void func_80054E48(s32 arg0);
-extern s32 func_8005B120(s8 arg0);
-extern void GbSave_RequirePakPresent(s8 arg0);
+extern s32 func_8005B120(s32 arg0);
+extern void GbSave_RequirePakPresent(s32 arg0);
 
 // Hands out Mystery Gift reward Pokemon and saves them to the deck lists.
 // arg2 != 0 is the short path: func_88B04FB0 appends arg0 to the 16-byte entry list at

@@ -443,7 +443,7 @@ s32 func_81805524(void *arg0, void *arg1) {
 
 s32 func_81805594(void *arg0, void *arg1) { return 1; }
 
-s32 StageContext_GetFadeMode(s32);
+u8 StageContext_GetFadeMode(s32);
 
 s32 func_818055A4(void *arg0, void *arg1) {
     s32 var_a0;

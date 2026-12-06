@@ -444,7 +444,7 @@ void func_88C014D8(void) {
 /* mkdraft:func_88C015DC begin */
 extern void func_8005A014(s32);
 extern void func_8005A034(s32);
-extern s32 func_8005D92C(s32);
+extern u8 func_8005D92C(s32);
 extern s32 GbSave_ReadRtcTimeWithSavedOffset(u8, u16 *, u8 *, u8 *, u8 *);
 extern void func_8005F3B0(s32 arg0, u16 *arg1, u8 *arg2, u8 *arg3, u8 *arg4);// PORT: as defined in game/src/585D0.c
 // PORT: Util_Malloc is declared in port_types.h

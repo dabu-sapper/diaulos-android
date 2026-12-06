@@ -483,7 +483,7 @@ s32 func_8AB0B96C(s32 arg0) {
     return result;
 }
 
-extern s32 func_8AB023EC(s32);
+extern u16 func_8AB023EC(s32);
 extern void func_8004C594(s32, s32);
 
 

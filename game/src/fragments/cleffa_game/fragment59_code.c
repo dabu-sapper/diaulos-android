@@ -813,7 +813,7 @@ void func_86901640(void) {
 extern s32 func_87F01A40(void);
 extern s32 func_87F02104(void);
 extern void func_80021ED8(s32);
-extern s32 StageContext_GetFadeMode(void);
+extern u8 StageContext_GetFadeMode(void);
 #define SA ((SA_t *)D_8691A2A0)
 void func_86901AA8(void) {
     s32 i;

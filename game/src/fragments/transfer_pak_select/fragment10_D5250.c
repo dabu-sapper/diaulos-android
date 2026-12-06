@@ -254,7 +254,9 @@ s32 func_828011F8(s32 arg0) {
 // The final loop switches on func_8005D8CC's result. An s32 return type makes
 // uopt emit the comparison with the result as the first operand
 // (`beq $v0,$s6`); a u8 return type emits `beq $s6,$v0`, one differing word.
-extern s32 func_8005D8CC(s32);
+// PORT: declared u8 like the definition: Windows x64 leaves the upper bits of a
+// narrow return value undefined, so an s32 declaration reads garbage there.
+extern u8 func_8005D8CC(s32);
 // PORT: func_8004C874 is declared in port_types.h
 
 

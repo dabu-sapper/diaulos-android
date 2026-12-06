@@ -1642,7 +1642,7 @@ s32 func_86404824(MinigameModelSlot *arg0) {
 }
 
 /* mkdraft:func_86404A0C begin */
-extern void ModelAnim_SetAnimation(u8 *, s16);
+extern void ModelAnim_SetAnimation(u8 *, s32);
 
 
 void func_86404A0C(MinigameModelSlot *arg0) {

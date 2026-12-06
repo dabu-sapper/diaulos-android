@@ -103,7 +103,7 @@ void func_8AF16878(u8 arg0, u8 arg1) {
 // PORT: func_8AC0651C is declared in fragment43.h
 // PORT: func_8004C874 is declared in port_types.h
 // PORT: func_8004C54C is declared in port_types.h
-extern void func_8004C594(s32, s16);
+extern void func_8004C594(s32, s32);
 
 
 
@@ -340,7 +340,7 @@ void func_8AF16EF0(s16 arg0) {
 }
 /* mkdraft:func_8AF16EF0 end */
 
-extern void func_8004C594(s32, s16);
+extern void func_8004C594(s32, s32);
 void func_8AF171D8(u8 *arg0) {
     (UI_TEXT(D_8AF342E0)->archive) = 0x3B;
     (UI_TEXT(D_8AF342E0)->entry) = (s16) (D_8AF34D64 + 0xDB);

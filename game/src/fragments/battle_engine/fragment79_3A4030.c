@@ -4,7 +4,7 @@
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 char* HAL_Memset(char*, s32, u32);
-s32 Pokemon_GetDisplaySpecies(void *); // the declaration this file uses below
+u16 Pokemon_GetDisplaySpecies(void *); // the declaration this file uses below
 void func_80049C70(s32*, s32*, u8*);
 
 
@@ -353,7 +353,7 @@ s32 func_84135778(void) {
 
 void func_84135808(u8 *arg0) { if (arg0[2] != 0) { switch (*(u16 *)(arg0 + 4)) { case 0x21: case 0x23: case 0x24: case 0x29: case 0x2A: case 0x2B: case 0x2D: case 0x2E: case 0x2F: D_8419A006 = 0; break; } } }
 
-extern void StageFade_StartFromTransparent(u8);
+extern void StageFade_StartFromTransparent(s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
 void func_8413584C(u8 arg0) {
     StageFade_StartFromTransparent(arg0);
@@ -1263,7 +1263,7 @@ void func_84138364(u8 arg0) {
 }
 
 extern s32 D_84186170;
-extern void func_8002B47C(u16, u16);
+extern void func_8002B47C(s32, s32);
 extern void func_8002AAFC(s32);
 extern void func_80023A3C(s32, s32, s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
@@ -2767,7 +2767,7 @@ void func_8413D37C(void) {
     func_84134944();
 }
 
-extern s32 Pokemon_GetDisplaySpecies(void *);
+extern u16 Pokemon_GetDisplaySpecies(void *);
 extern u8 func_8006397C(u8);
 extern u8 func_800639C0(u8);
 extern ColorAdjustment func_8003F5AC(u8 *);

@@ -157,8 +157,8 @@ s32 func_82205E04(s32 mode, void *state) {
 
 /* mkdraft:func_82205F2C begin */
 
-extern void func_8220510C(void *, s32, s16, s16);
-extern void func_822056C0(void *, s32, s16, s16, s32);
+extern void func_8220510C(void *, s32, s32, s32);
+extern void func_822056C0(void *, s32, s16, s32, s32);
 
 
 s32 func_82205F2C(s32 arg0, u8 *arg1) {
@@ -217,7 +217,7 @@ s32 func_82205F2C(s32 arg0, u8 *arg1) {
 s32 func_82206124(s32 arg0, void *arg1) { s32 value; s32 result; value = ((UiNode *)arg1)->userData; result = 0; if (arg0 == 0) goto done; if (arg0 != 1) goto done; switch (D_8220EC38) { case 1: if (value == 0) result = 1; break; case 2: if (value == 1) result = 1; break; default: break; } if (result != 0) ((UiNode *)arg1)->status |= 2; else ((UiNode *)arg1)->status &= 0xFFFD; done: return 0; }
 
 /* mkdraft:func_822061A8 begin */
-u32 func_800060E8(void);
+u8 func_800060E8(void);
 
 
 s32 func_822061A8(s32 arg0, void *arg1) {
@@ -308,7 +308,7 @@ s32 func_82206304(s32 arg0, u8 *arg1) {
 }
 
 /* mkdraft:func_82206400 begin */
-u32 func_800060E8(void);
+u8 func_800060E8(void);
 
 s32 func_82206400(s32 arg0, void *arg1) {
     u32 mask;

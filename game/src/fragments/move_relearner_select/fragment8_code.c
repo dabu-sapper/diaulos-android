@@ -423,7 +423,7 @@ u8 *func_82F00C2C(u8 *pokemon) {
 
 extern void WidgetResources_DrawRecords(s32, void *, void *);
 extern void WidgetResources_DrawSelection(s32, void *, void *);
-extern s32 func_80062D98(u8);
+extern u8 func_80062D98(u8);
 extern u8 *func_81602C68(s32);
 extern void func_818006FC(s32, s32, s32, f32);
 // PORT: func_8004D19C is declared in port_types.h
@@ -573,10 +573,10 @@ void func_82F012AC(s32 arg0, u8 *arg1, s16 *arg2) {
     gSPDisplayList((*(Gfx **)&D_800D0510)++, ((u8 *)D_80094F50));
     WidgetResources_DrawSelection(arg0, (s32)arg1, (s32)arg2);
 }
-extern s32 func_80062D5C(u8);
+extern u8 func_80062D5C(u8);
 extern s32 func_80049148(s32 font, s32 flags, const char *format, ...); // PORT: variadic as defined (Apple arm64 passes variadic arguments on the stack)
 extern char *func_80063270(u8);
-extern u32 func_80062DD4(u8);
+extern u8 func_80062DD4(u8);
 extern void func_8004989C(s32);
 void func_82F01658(s32 x, s32 y, s32 arg2, f32 arg3) {
     f32 pct;

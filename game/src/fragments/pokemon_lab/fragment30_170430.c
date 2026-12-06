@@ -14,12 +14,12 @@ extern void _bzero(void *, s32);
 
 
 
-extern void func_88A017B4(u8, s16);
+extern void func_88A017B4(u8, s32);
 extern void func_88A01990(void);
 extern void func_8005DFD4(s32, s32);
 extern s32 func_8005B120(s32);
 extern void GbSave_RequirePakPresent(s32);
-extern void GbTower_StartPortSession(s8);
+extern void GbTower_StartPortSession(s32);
 extern void func_80054E48(s32);
 
 s32 func_88102F60(void) {
@@ -70,7 +70,7 @@ void func_881030BC(void) {
 }
 
 /* mkdraft:func_881030F4 begin */
-extern s32 GbTower_PollPortState(s8);
+extern s32 GbTower_PollPortState(s32);
 extern s32 func_8005A228(s8);
 
 

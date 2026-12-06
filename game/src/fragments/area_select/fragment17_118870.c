@@ -51,7 +51,7 @@ extern s32 func_800562B8(s32);
 extern s32 Fragment17_OptionColorCallback(s32, void *);
 extern s32 func_82205C14(s32, void *);
 // PORT: main_pool_get_available is declared in main_pool.h
-extern u32 func_800060E8(void);
+extern u8 func_800060E8(void);
 // PORT: MainPool_AllocState is declared in main_pool.h
 // PORT: func_8004C874 is declared in port_types.h
 
@@ -81,7 +81,7 @@ extern void func_80050578(UiImageNode *arg0, void *arg1); // PORT: as defined in
 extern void func_8005487C(u8 *);
 extern void func_81600F0C(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4); // PORT: as defined in src/fragments/menu_widget_library/fragment11_D7BC0.c
 extern void Fragment17_InitFadeState(void);
-extern void func_8220B7A0(s16, s16, u8 *, u8 *);
+extern void func_8220B7A0(s32, s32, u8 *, u8 *);
 extern void func_8220B984();
 extern void func_8220BF68(void *arg0); // PORT: as defined in src/fragments/area_select/fragment17_11B210.c
 extern void func_8220D560();

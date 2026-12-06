@@ -792,7 +792,7 @@ void func_8820E6A4(void) {
 
 // PORT: func_8004C874 is declared in port_types.h
 
-extern void func_80048E30(void*, s16, s16, void*, s32);
+extern void func_80048E30(void*, s32, s32, void*, s32);
 void func_8820E9BC(void) {
     u8 color[4];
     s32 category;
