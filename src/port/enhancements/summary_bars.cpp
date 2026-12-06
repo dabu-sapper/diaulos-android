@@ -8,6 +8,7 @@
 // name and level, an HP bar (the numbers for the player's own side only) with a status dot, one row per move (its
 // type's colour; "-" while not revealed) and the Speed or its estimated range. (The cards' 3D models come later.)
 #include "enhancements.h"
+#include "overlay_draw.h"
 
 #include <imgui.h>
 #include <imgui_internal.h>
@@ -22,30 +23,10 @@
 #include <memory>
 #include <string>
 
-namespace Port {
-int AspectSetting();            // Engine.cpp: 0 = 4:3, 1 = 16:9
-ImFont* CardFont(float pixels); // launcher.cpp
-} // namespace Port
-
 namespace {
 
-ImU32 Rgba(int r, int g, int b, int a) {
-    return IM_COL32(std::clamp(r, 0, 255), std::clamp(g, 0, 255), std::clamp(b, 0, 255), std::clamp(a, 0, 255));
-}
-
-// Text at `size` pixels, squeezed down (to 70%) when it is wider than `maxw`, then clipped.
-void Text(ImDrawList* dl, ImFont* f, float x, float y, float size, float maxw, const char* s, ImU32 col) {
-    if (s == nullptr || *s == '\0') return;
-    const float w = f->CalcTextSizeA(size, FLT_MAX, 0, s).x;
-    if (maxw <= 0) {
-        dl->AddText(f, size, ImVec2(x, y), col, s);
-        return;
-    }
-    if (w > maxw) size = std::max(size * 0.7f, size * maxw / w);
-    dl->PushClipRect(ImVec2(x, y - size), ImVec2(x + maxw, y + size * 2), true);
-    dl->AddText(f, size, ImVec2(x, y), col, s);
-    dl->PopClipRect();
-}
+using PortOverlay::Rgba;
+using PortOverlay::Text;
 
 // the cards need at least this much room beside the picture (a fraction of the window's height): a 4:3 picture in
 // a 16:9 window leaves 0.22, a 16:9 picture in a 21:9 window 0.29, a 4:3 picture in a 16:10 window only 0.13 (no bars)
@@ -246,4 +227,5 @@ extern "C" void Port_Enh_InstallOverlay(void* gui) {
     auto w = std::make_shared<SummaryBarsWindow>();
     static_cast<Ship::Gui*>(gui)->AddGuiWindow(w);
     w->Show();
+    PortOverlay::InstallMemoryScreen(gui);
 }
