@@ -1041,7 +1041,7 @@ void func_88221A34(s32 (*arg0)());
 void func_88221F54(s8 arg0, s8 arg1);
 void func_882244F8(s32 arg0);
 void func_882254B8(void);
-void func_88225BC0(s32 arg0);
+void func_88225BC0(u8 *arg0);
 s32 func_88225EA0(void);
 s32 func_88225EEC(void);
 void func_882277F8(void);
