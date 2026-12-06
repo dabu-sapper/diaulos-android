@@ -20,7 +20,7 @@
 extern Gfx *D_800D0510;
 extern s32 func_8004CA10(u8 *);
 extern s32 func_8004CA24(u8 *);
-extern void func_80045DB4(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_80045DB4(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_8FA00020(s16 x, s16 y, s16 w, s16 h) {
     static s16 D_8FA0208A;

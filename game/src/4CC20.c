@@ -430,7 +430,7 @@ u8 *func_8004CB28(u8 *arg0) {
 }
 
 extern Gfx *D_800D0510;
-extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // Texture data begins after this eight-byte header; CI palettes follow the pixels.
 
@@ -556,7 +556,7 @@ s32 func_8004D1FC(u8 *arg0) {
     return sp4C;
 }
 
-extern void func_80045DB4(u8 *, s32, s32, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_80045DB4(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_8004D27C(u8 *arg0, s32 arg1, s32 arg2) {
     s32 sp54;
     sp54 = 0;

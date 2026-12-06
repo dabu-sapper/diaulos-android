@@ -119,7 +119,7 @@ extern void func_88205EB0(s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16,
 
 void func_88208174(void) {
     u32 i;
-    s32 pool;
+    void *pool; // PORT: mem_pool_try_init result (was s32, truncated)
 
     main_pool_push_state(0x4152524D);
     func_88800020();

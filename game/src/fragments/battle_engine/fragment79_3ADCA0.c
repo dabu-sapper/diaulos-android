@@ -156,7 +156,7 @@ extern s32 func_8413E890(f32);
 // function's call site byte-identical (the u16 argument zero-extends into the register the
 // same way) without introducing a u16 prototype, which would change the later
 // func_800459AC callers in this TU from lw to lhu.
-extern s32 func_800459AC(u8 *, s32, s32, unsigned int, s32, s32, s32, s32, s32, s32, s32, s32, s32); // PORT: the image is a pointer (was s32)
+extern s32 func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32); // PORT: the image is a pointer (was s32)
 
 
 void func_8413E8E4(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7,

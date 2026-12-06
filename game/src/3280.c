@@ -106,6 +106,7 @@ void *main_pool_alloc_with_func(u32 arg0, s32 arg1, intptr_t arg2, void *arg3) {
     osRecvMesg(&POOL3280.queue, NULL, 1);
     result = main_pool_alloc_from_pool(arg0, arg1);
     if (result != NULL) {
+        Port_VForgetRange(result, arg0); // PORT: a reused block is no longer a data blob (port_memmap.c)
         main_pool_set_func(result, arg2, arg3);
     }
     osSendMesg(&POOL3280.queue, NULL, 0);
@@ -117,6 +118,10 @@ void *main_pool_alloc(u32 arg0, s32 arg1) {
 
     osRecvMesg(&POOL3280.queue, NULL, 1);
     result = main_pool_alloc_from_pool(arg0, arg1);
+    if (result != NULL) {
+        Port_VForgetRange(result, arg0); // PORT: a reused block is no longer a data blob (port_memmap.c). Not in
+                                         // main_pool_alloc_from_pool: main_pool_realloc goes through it in place.
+    }
     osSendMesg(&POOL3280.queue, NULL, 0);
     return result;
 }

@@ -1351,7 +1351,7 @@ s32 func_83402FE8(s32 arg0) {
         }
         break;
     case 6:
-        D_83404900 = D_834048FC[1] + 1;
+        D_83404900 = D_83404900 + 1; // PORT: was D_834048FC[1] + 1, one past the 4-byte D_834048FC into the next global (0x83404900 on the N64); host globals are not laid out in N64 order
         if (*(s32 *)((u8 *)&D_83404188 + 0x34) > 0) {
             (*(s32 *)((u8 *)&D_83404188 + 0x34))++;
         }

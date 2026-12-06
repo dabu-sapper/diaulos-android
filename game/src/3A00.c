@@ -68,6 +68,7 @@ void *mem_pool_alloc(void *pool, s32 size) {
     osSendMesg(&node->queue, 0, 0);
     if (addr != NULL) { // PORT: a reused block is no longer a GPU render target (as main_pool_alloc_from_pool)
         Port_GfxForgetRenderTargets(addr, size);
+        Port_VForgetRange(addr, size); // PORT: nor a data blob (port_memmap.c)
     }
     return addr;
 }
@@ -185,6 +186,8 @@ void MainPool_ResetStateToOffset(void *arg0, s32 arg1) {
 void MainPool_ResetState(void *arg0) {
     BumpState3A00 *state = arg0;
     u8 *ptr = (u8 *)(state + 1);
+
+    Port_VForgetRange(ptr, (size_t)state->used); // PORT: the blobs loaded into this state are released
 
     state->used = 0;
     state->base = ptr;

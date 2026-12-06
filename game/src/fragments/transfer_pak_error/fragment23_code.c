@@ -485,7 +485,7 @@ void func_82A00C84(s32 arg0, s32 arg1) {
 }
 
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 // PORT: GfxRect_DrawTextured is declared in 44E70.h
 
 // Same code as fragment24's func_82B07C88 with resource 115 and display list

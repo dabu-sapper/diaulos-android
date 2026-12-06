@@ -37,3 +37,6 @@ LabPCStorageList D_88234630[4];
 
 // PORT: box-name tables (see fragment31.h); D_88234670 is &D_8823466C[1].
 s8 **D_8823466C[5];
+
+// PORT: the Lab PC storage-screen control block (Util_Malloc(0x78), fragment31_183700.c); a 4-byte slot on the N64.
+u8 *D_88234720;

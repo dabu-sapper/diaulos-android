@@ -2168,7 +2168,12 @@ void BattleAnim_ConfigureAnimationCamera(ActivePokemon *arg0) {
 extern void func_84116B40(ActivePokemon *, s16);
 extern void func_84112158(ActivePokemon *arg0, s32 arg1);
 extern u8 * D_84193DD0;
-void func_84116EB4(ActivePokemon *arg0) { s16 height; s32 timer; if (arg0->unk_619 <= 0) timer = arg0->unk_619 - 1; func_84112158(arg0, 0xFE); height = (s16)Port_ModelAnimEndFrame(arg0->displayObject.unk_040.unk_04); /* PORT: the curve's end frame (raw big-endian model data; a native read gave 0x6800 for 104, so the hit reaction ended at once) */ if (timer < 0) func_841120AC(arg0, 0xFB, -timer); else func_841120AC(arg0, 0xFB, arg0->unk_7E8); if (height < 0x50) height = 0x50; if ((D_84193DD0[9] & 7) == 2 || (D_84193DD0[9] & 7) == 5) height = (s16)0x3C; func_84116B40(arg0, height); }
+// PORT: for unk_619 > 0 the retail code reads `timer` from a stack slot it never wrote (sw skipped by the bgtz); clang
+// takes that path as impossible and always passed unk_619 - 1 (0 for the usual unk_619 = 1), so the hit reaction's
+// animation started at the wrong frame. ares (Battle Now!, 10 hit reactions, peek at 0x84116EB4) had small positive
+// words there every time (7, 0x2D, 0x3C, 0x3D, 1): the N64 takes the unk_7E8 branch. Same case as stadion's Hyper Beam
+// strands (Plethron stadion_bugfix_ref 055).
+void func_84116EB4(ActivePokemon *arg0) { s16 height; s32 timer; if (arg0->unk_619 <= 0) timer = arg0->unk_619 - 1; else timer = 0; func_84112158(arg0, 0xFE); height = (s16)Port_ModelAnimEndFrame(arg0->displayObject.unk_040.unk_04); /* PORT: the curve's end frame (raw big-endian model data; a native read gave 0x6800 for 104, so the hit reaction ended at once) */ if (timer < 0) func_841120AC(arg0, 0xFB, -timer); else func_841120AC(arg0, 0xFB, arg0->unk_7E8); if (height < 0x50) height = 0x50; if ((D_84193DD0[9] & 7) == 2 || (D_84193DD0[9] & 7) == 5) height = (s16)0x3C; func_84116B40(arg0, height); }
 
 void BattleAnim_BeginMoveAnimation(ActivePokemon *arg0) {
     func_8411FEE8(300);

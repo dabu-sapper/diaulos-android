@@ -3,6 +3,7 @@
 #include "global.h"
 #include "audio_lib.h"
 #include "audio_functions.h"
+#include "../../src/port/DiaulosPort.h" // PORT: Port_SoundPartGainQ15
 
 // Same code as Majora's Mask AudioScript_SequenceChannelProcessSound (six layers in Stadium 2).
 void AudioChannel_Update(SequenceChannel *channel, s32 recalculateVolume, s32 applyBend) {
@@ -67,9 +68,36 @@ void AudioChannel_Update(SequenceChannel *channel, s32 recalculateVolume, s32 ap
     channel->changes.asByte = 0;
 }
 
+// PORT: the launcher's Music / Sound effects / Voices sliders (plethron stadion_bugfix_ref 137a), as a Q15 gain for
+// a sequence player. What each player plays: 0 the songs (title, battle themes); 2 the songs and jingles
+// func_80023A3C picks through player 2's IO port (the intro song); 1 the effects (sequence 0); 3 the Pokemon's
+// voices synced to their animations (func_80024974, per-species cue banks); 4 the announcer and the cries
+// (Audio_QueueDeferredSound; Audio_UpdateCommandQueue waits for player 4).
+// *changed: the gain differs from the one this player last used.
+static s32 Port_SeqPlayerGainQ15(SequencePlayer *seqPlayer, s32 *changed) {
+    static const u8 sPart[5] = { PORT_SOUND_MUSIC, PORT_SOUND_EFFECTS, PORT_SOUND_MUSIC, PORT_SOUND_VOICES,
+                                 PORT_SOUND_VOICES };
+    static s32 sLast[5] = { 32768, 32768, 32768, 32768, 32768 };
+    s32 index = seqPlayer - gAudioContext.seqPlayers;
+    s32 gain;
+
+    *changed = FALSE;
+    if (index < 0 || index >= 5) {
+        return 32768;
+    }
+    gain = Port_SoundPartGainQ15(sPart[index]);
+    if (gain != sLast[index]) {
+        sLast[index] = gain;
+        *changed = TRUE;
+    }
+    return gain;
+}
+
 // Same code as Majora's Mask AudioScript_SequencePlayerProcessSound.
 void AudioSequence_Update(SequencePlayer *seqPlayer) {
     s32 i;
+    s32 gain;
+    s32 changed;
 
     if ((seqPlayer->fadeTimer != 0) && (seqPlayer->skipTicks == 0)) {
         seqPlayer->fadeVolume += seqPlayer->fadeVelocity;
@@ -87,8 +115,17 @@ void AudioSequence_Update(SequencePlayer *seqPlayer) {
         }
     }
 
+    // PORT: the slider gain scales the fade volume, which AudioChannel_Update squares (amplitude = slider^2, as
+    // Master). At 100 % nothing changes. Moving a slider recomputes the channels' volumes.
+    gain = Port_SeqPlayerGainQ15(seqPlayer, &changed);
+    if (changed) {
+        seqPlayer->recalculateVolume = TRUE;
+    }
     if (seqPlayer->recalculateVolume) {
         seqPlayer->appliedFadeVolume = seqPlayer->fadeVolumeScale * seqPlayer->fadeVolume;
+        if (gain < 32768) {
+            seqPlayer->appliedFadeVolume *= gain / 32768.0f;
+        }
     }
 
     for (i = 0; i < 16; i++) {

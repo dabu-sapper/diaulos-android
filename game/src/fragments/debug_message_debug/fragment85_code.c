@@ -51,7 +51,7 @@ void func_8FD00124(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     func_8004D19C((s32)arg0, (s32)arg1, value, 0, 0);
 }
 
-extern void func_800459AC(u8 *, s32, s32, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 
 void func_8FD00170(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7, s32 arg8, s32 arg9) {

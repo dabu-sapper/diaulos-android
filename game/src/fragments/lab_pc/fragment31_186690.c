@@ -69,7 +69,7 @@ s32 func_88205EB0(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s3
 
 void func_88213530(void)
 {
-  s32 temp_v0;
+  void *temp_v0; // PORT: mem_pool_try_init result (was s32, truncated)
   s32 column;
   s32 var_s0;
   s32 var_s1_2;

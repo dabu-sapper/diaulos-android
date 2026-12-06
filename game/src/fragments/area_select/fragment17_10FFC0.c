@@ -253,7 +253,7 @@ s32 func_82200E04(struct Func82201460Record *arg0, s32 x, s32 y, u8 kind, void *
 
 // PORT: func_8004C990 is declared in port_types.h
 extern u8 *func_8004CA60(u8 *);
-extern void func_800459AC(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 /* 0x10 and 0x14 are typed f32 because those two words hold float bit
    patterns: func_82200D28 stores 1.5f at 0x10 through a cast, and func_82200D8C

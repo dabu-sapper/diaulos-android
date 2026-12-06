@@ -5,6 +5,7 @@
 #include "4CC20.h"
 #include "35D60.h"
 #include "26850.h"
+#include "../../src/port/DiaulosPort.h" // PORT: Port_BeginFlashBankWrite
 
 
 // PORT: main_pool_push_state is declared in main_pool.h
@@ -1645,7 +1646,8 @@ s32 func_80054E10(u16 *arg0)
 // PORT: func_80003E84 is declared in port_types.h
 
 
-s32 func_80054E48(s32 arg0) {
+// PORT: the body of func_80054E48 (below), which brackets it
+static s32 Save_FlushBankPages(s32 arg0) {
     SaveBank *entry; // PORT: typed (the decomp's Func80051780Entry view has s32 copies)
     s32 result;
     s32 temp;
@@ -1689,6 +1691,18 @@ s32 func_80054E48(s32 arg0) {
         }
         entry->flags &= ~2;
     }
+    return result;
+}
+
+// Writes a dirty save bank to flash: erase + program the primary copy, then the backup copy.
+s32 func_80054E48(s32 arg0) {
+    s32 result;
+
+    // PORT: every 128-byte page program rewrote the whole save file (with its backup snapshot), 255 file writes when
+    // a blank save is set up; bracketed, a bank flush is one file write (stadion's flash bracket, case 106c).
+    Port_BeginFlashBankWrite();
+    result = Save_FlushBankPages(arg0);
+    Port_EndFlashBankWrite();
     return result;
 }
 /* mkdraft:func_80054E48 end */

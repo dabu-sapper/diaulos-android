@@ -399,7 +399,7 @@ void func_8810106C(u8 *arg0, u8 *arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 
 
 /* mkdraft:func_88101184 begin */
 extern u8 *func_8004CA60(u8 *);
-extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 // Same definition as include/229E0.h, which this translation unit does not include.
 //@{include/229E0.h}
@@ -729,7 +729,7 @@ extern s16 func_88A00248(void *pool, BoxGroup **groups, Box **boxes, BoxEntry58 
 
 #define ctx ((Unk881024F8 *)D_88104E80)
 s32 func_881024F8(s32 arg0) {
-    u32 pool;
+    void *pool; // PORT: mem_pool_try_init result (was u32, truncated)
     u8 buf[16];
 
     pool = mem_pool_try_init(0x18000, 0);

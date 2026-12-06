@@ -141,7 +141,7 @@ void func_884001CC(u8 *arg0) {
 
 // PORT: GfxRect_DrawTextured is declared in 44E70.h
 // PORT: func_8004C990 is declared in port_types.h
-extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_88400284(s32 arg0) {
     s16 var_s0;
     s16 var_s1;
