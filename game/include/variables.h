@@ -5012,7 +5012,7 @@ extern u8 D_8FB034AE;
 extern u8 D_8FB034AF;
 extern u8 D_8FB034B0;
 extern u8 D_8FB034B1;
-extern s32 D_8FB03DF0;
+extern u8 *D_8FB03DF0; // PORT: a text-window handle (func_80047588), was s32
 extern u8 D_8FB03DF8;
 extern u8 D_8FC0242F;
 extern u8 D_8FC02438;
