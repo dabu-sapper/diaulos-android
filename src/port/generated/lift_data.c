@@ -5,10 +5,11 @@
 #include "data_lift.h"
 
 LIFT_STORAGE(D_80000460, 4096);
-LIFT_STORAGE(D_800851A0, 8248);
+LIFT_STORAGE(D_800851A0, 8288);
 extern unsigned char D_80086EF0[];
 extern unsigned char D_800871D0[];
-LIFT_STORAGE(D_800871F0, 16);
+extern unsigned char D_800871D4[];
+extern unsigned char D_800871F0[];
 extern unsigned char D_800871F4[];
 LIFT_STORAGE(D_80087210, 16);
 extern unsigned char D_80087214[];
@@ -11402,7 +11403,8 @@ const LiftSym gLiftSyms[] = {
     { 0x80000460, 0x1000, 4096, LT_1ea86681eb, 0, 0, 0x1060, D_80000460 }, // D_80000460
     { 0x800851A0, 0x1D50, 7504, LT_1ea86681eb, 0, 0, 0x85DA0, D_800851A0 }, // D_800851A0
     { 0x80086EF0, 0x2E0, 92, LT_23914f6f76, 0, 0, 0x87AF0, D_80086EF0 }, // D_80086EF0
-    { 0x800871D0, 0x8, 1, LT_23914f6f76, 0, 0, 0x87DD0, D_800871D0 }, // D_800871D0
+    { 0x800871D0, 0x4, 1, LT_81dce5633a, 0, 0, 0x87DD0, D_800871D0 }, // D_800871D0
+    { 0x800871D4, 0x1C, 28, LT_1ea86681eb, 0, 0, 0x87DD4, D_800871D4 }, // D_800871D4
     { 0x800871F0, 0x4, 1, LT_ab2c983274, 0, 0, 0x87DF0, D_800871F0 }, // D_800871F0
     { 0x800871F4, 0xC, 3, LT_ab2c983274, 0, 0, 0x87DF4, D_800871F4 }, // D_800871F4
     { 0x80087210, 0x4, 2, LT_00cbf98f79, 0, 0, 0x87E10, D_80087210 }, // D_80087210

@@ -10,7 +10,11 @@ extern void *D_80122A20; // gAudioCustomUpdateFunction
 extern void *D_80122A28; // gAudioCustomReverbFunction (MM)
 extern void *D_80122A2C; // gAudioCustomSynthFunction (MM)
 extern s32 D_8008FA78;   // gAudioContextInitialized
-extern u64 D_800871D0[]; // end of the audio microcode data
+// PORT: D_800871D0 is the s32 blackout flag right after the audio microcode data (dp_intro.c Display_EnableBlackout);
+// only its address is used here, as the data's end. Declared u64[] it was lifted as one byte-swapped 8-byte word that
+// took D_800871D4's bytes, so the flag read non-zero and every blank screen between scenes was black instead of the
+// scene's clear colour (white when the menus fade out to white).
+extern s32 D_800871D0;
 
 // File data between func_800179CC's and func_8001895C's statics (rom.yaml .data window).
 AudioTask *D_8008FA80 = NULL; // sWaitingAudioTask
@@ -163,7 +167,7 @@ AudioTask *func_80017B00(void) {
     task->flags = 0;
     task->ucode_boot = (u64 *)D_80000460;
     task->ucode_boot_size = 0x1000;
-    task->ucode_data_size = (size_t)(D_800871D0 - D_80086EF0) * sizeof(u64) - 1;
+    task->ucode_data_size = (size_t)((u8 *)&D_800871D0 - (u8 *)D_80086EF0) - 1;
     task->ucode = (u64 *)D_80000460;
     task->ucode_data = D_80086EF0;
     task->ucode_size = 0x1000;
