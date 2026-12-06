@@ -21,6 +21,9 @@ void Port_EnhSpeedCompared(void);
 void Port_EnhTurnOrder(int order);
 // "<user> used <move>!" starts on screen (func_841125F4 set 2).
 void Port_EnhMovePresented(int side, int move);
+// A battle message (text file 16 entry `textId`, formatted as `line`) about `side`'s Pokémon comes up on screen
+// (func_841374D0): the ones naming a held item reveal it.
+void Port_EnhBattleText(int side, int textId, const char* line);
 // The HUD shows `side`'s party row `row` sent out (a BattleSnapshot side change of kind 4).
 void Port_EnhSentOut(int side, int row);
 
