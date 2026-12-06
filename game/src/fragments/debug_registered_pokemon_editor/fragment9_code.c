@@ -345,7 +345,7 @@ void func_8FB009C0(void *arg0) {
     s32 y;
 
     Ui_DrawGradientPanel(state->x - 70, state->y - 10, state->w + 30, state->h + 20,
-                         (s32)&D_8FB03490, (s32)&D_8FB03494);
+                         (u8 *)&D_8FB03490, (u8 *)&D_8FB03494);
     func_800498C4();
     func_800496A4(8, 0);
     func_80048E30(D_8FB03DF0, state->x, state->y, (u8 *)arg0 + 14, 1);
@@ -581,7 +581,7 @@ void func_8FB011DC(void *arg0, void *arg1) {
     u8 *mon = *(u8 **)((u8 *)arg1 + 72);
     s32 y;
     s32 pick;
-    Ui_DrawGradientPanel(*(u16 *)((u8 *)arg0 + 0) - 10,*(u16 *)((u8 *)arg0 + 2) - 10,*(u16 *)((u8 *)arg0 + 4) + 20,*(u16 *)((u8 *)arg0 + 6) + 20,(s32)D_8FB03490,(s32)D_8FB03494);
+    Ui_DrawGradientPanel(*(u16 *)((u8 *)arg0 + 0) - 10,*(u16 *)((u8 *)arg0 + 2) - 10,*(u16 *)((u8 *)arg0 + 4) + 20,*(u16 *)((u8 *)arg0 + 6) + 20,(s32)D_8FB03490,D_8FB03494);
     func_800498C4();
     func_800496A4(4,0);
     for (i = 0; i < *(u16 *)((u8 *)arg0 + 12); i++) {
@@ -882,7 +882,7 @@ void func_8FB01EC4(void *arg0) {
     s32 var_s0;
     u8 *var_s1;
     struct { u16 x; u16 y; u16 w; u16 h; s16 offset; u16 count; } *state = arg0;
-    Ui_DrawGradientPanel(state->x - 0xA, state->y - 0xA, state->w + 0x14, state->h + 0x14, (s32)&D_8FB03490, (s32)&D_8FB03494);
+    Ui_DrawGradientPanel(state->x - 0xA, state->y - 0xA, state->w + 0x14, state->h + 0x14, (u8 *)&D_8FB03490, (u8 *)&D_8FB03494);
     func_800498C4();
     func_800496A4(4, 0);
     var_s0 = state->count;
@@ -904,7 +904,7 @@ void func_8FB01FCC(void *arg0) {
     s32 var_s0;
     u8 *var_s2;
     struct { u16 x; u16 y; u16 w; u16 h; s16 offset; u16 count; } *state = arg0;
-    Ui_DrawGradientPanel(state->x - 0xA, state->y - 0xA, state->w + 0x14, state->h + 0x14, (s32)&D_8FB03490, (s32)&D_8FB03494);
+    Ui_DrawGradientPanel(state->x - 0xA, state->y - 0xA, state->w + 0x14, state->h + 0x14, (u8 *)&D_8FB03490, (u8 *)&D_8FB03494);
     func_800498C4();
     func_800496A4(4, 0);
     var_s0 = state->count;

@@ -154,7 +154,7 @@ void func_8FC0082C(u8 *item) {
         if (str[0] == 0) {
             func_80049064(0x140, *(u16 *)(item + 6), 1, func_8004C874(0x4B, item[1]));
         } else {
-            func_80049064(0x140, *(u16 *)(item + 6), 1, (s32)str);
+            func_80049064(0x140, *(u16 *)(item + 6), 1, str);
         }
         break;
     case 5:
@@ -162,7 +162,7 @@ void func_8FC0082C(u8 *item) {
         if (str[0] == 0) {
             func_80049064(*(u16 *)(item + 4), *(u16 *)(item + 6), 0, func_8004C874(0x4B, item[1]));
         } else {
-            func_80049064(*(u16 *)(item + 4), *(u16 *)(item + 6), 0, (s32)str);
+            func_80049064(*(u16 *)(item + 4), *(u16 *)(item + 6), 0, str);
         }
         break;
     case 6:
@@ -186,7 +186,7 @@ void func_8FC009C4(void) {
     u8 *names;
 
     // FAKE: the preheader assignments and the loop must share one source line; with the loop on separate lines IDO emits the "%d" address addiu last instead of first, moving four prologue addiu instructions (diff score 55)
-    if (D_8FC0C6FB > 0) { records = (u8 *)&D_8FC0C2D8; ids = D_8FC02448; names = D_8FC02859; do { func_80049064(*ids + 0x1E, 0x136, 0, (s32)names); for (j = 0; j < 3; j++) { func_800495BC(*ids + *(u8 *)(records + 0x1D4 + j) * 0x26 + 0x19, 0x17C, "%d", j + 1); } records += 0x1DC; ids++; names += 0x4D40; } while (names != &D_8FC0C2D9); }
+    if (D_8FC0C6FB > 0) { records = (u8 *)&D_8FC0C2D8; ids = D_8FC02448; names = D_8FC02859; do { func_80049064(*ids + 0x1E, 0x136, 0, names); for (j = 0; j < 3; j++) { func_800495BC(*ids + *(u8 *)(records + 0x1D4 + j) * 0x26 + 0x19, 0x17C, "%d", j + 1); } records += 0x1DC; ids++; names += 0x4D40; } while (names != &D_8FC0C2D9); }
 }
 /* mkdraft:func_8FC009C4 end */
 
@@ -321,8 +321,8 @@ void func_8FC00FF8(void *dst, volatile u8 index) {
     u8 *end;
 
     if (index != 0) {
-        func_80003F74((u8 *)((u32)scratch & ~7U), (end = D_15833A0 + index * 0x44) - 0x44, end, 0);
-        _bcopy((s32 *)((u32)scratch & ~7U), dst, 0x44);
+        func_80003F74((u8 *)((uintptr_t)scratch & ~(uintptr_t)7), (end = D_15833A0 + index * 0x44) - 0x44, end, 0);
+        _bcopy((s32 *)((uintptr_t)scratch & ~(uintptr_t)7), dst, 0x44);
     }
 }
 
