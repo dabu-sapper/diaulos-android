@@ -291,8 +291,9 @@ void Port_HuePickerDraw(s32 x, s32 y, s32 w, s32 h, const u8* mon) {
     restricted = HueRange(species, &lo, &hi);
     if (restricted) {
         shift = hu_hue_clamp(shift, lo, hi);
-        dim_l = hu_hue_step_in_range(shift, -1, lo, hi) == shift;
-        dim_r = hu_hue_step_in_range(shift, 1, lo, hi) == shift;
+        // compared as signed hues: the store keeps a choice modulo a full turn (-20 degrees comes back as 340)
+        dim_l = hu_hue_signed(hu_hue_step_in_range(shift, -1, lo, hi)) == hu_hue_signed(shift);
+        dim_r = hu_hue_signed(hu_hue_step_in_range(shift, 1, lo, hi)) == hu_hue_signed(shift);
     }
     if (restricted && hi - lo < 360) {
         snprintf(buf, sizeof buf, "%+d", hu_hue_signed(shift) / HU_HUE_UNITS_PER_DEGREE);
