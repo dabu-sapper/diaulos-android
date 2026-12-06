@@ -446,7 +446,7 @@ void func_87E16DC0(void *a0) {
     s32 i;
 
     base = (f32 *)(arg0 + 0x40);
-    if (!zero) {} // FAKE
+    // PORT: decomp FAKE dropped: it reads an uninitialised local (UB; clang may compile the path into a trap)
     p = base;
     for (i = 0; i < 8; i++) {
         p[3] += 3.0f * ((MinigameDiePhysics *)arg0)->shot;
