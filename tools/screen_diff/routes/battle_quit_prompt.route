@@ -1,0 +1,40 @@
+# Free Battle -> first command menu -> START opens the QUIT? prompt; Right/Left move the hand between NO and YES
+# (PR: battle quit prompt cursor). Port shots land one input step late: quit_open shows the state after RIGHT.
+@rng 1
+2050
+50 START
+350
+50 A
+300
+A 400 shot:white_city
+LEFT 60 UP 60 RIGHT 60 RIGHT 60
+A 400 shot:combatants
+A 200 A 200 A 200 A 200 A 400
+RIGHT 30 RIGHT 30
+A 400 shot:rental_1p
+A 100 A 100
+RIGHT 20 A 100 A 100
+RIGHT 20 A 100 A 100
+RIGHT 20 A 100 A 100
+DOWN 20 A 100 A 100
+RIGHT 20 A 100 A 100
+A 400
+RIGHT 30 RIGHT 30
+A 400
+A 100 A 100
+RIGHT 20 A 100 A 100
+RIGHT 20 A 100 A 100
+RIGHT 20 A 100 A 100
+DOWN 20 A 100 A 100
+RIGHT 20 A 100 A 100
+A 300 A 300 400 shot:team_order
+A 60 CL 60 CU 60 CD 60 CR 60 B 200
+A 600 shot:battle_start
+sync:cmd 120
+START 120 shot:quit_open
+RIGHT 60 shot:quit_right
+LEFT 60 shot:quit_left
+RIGHT 60 shot:quit_right2
+DOWN 60 shot:quit_down
+UP 60 shot:quit_up
+60 shot:end
