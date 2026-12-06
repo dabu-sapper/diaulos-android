@@ -121,3 +121,29 @@ extern "C" int Port_Enh_LatestBattle(PortEnhBattleView* out) {
     *out = gView;
     return 1;
 }
+
+// ---- the trainer memory screen's view (game thread -> render thread) ----
+
+namespace {
+std::mutex gMemViewMutex;
+PortEnhMemoryView gMemView;
+std::chrono::steady_clock::time_point gMemViewTime;
+bool gMemViewSet = false;
+} // namespace
+
+extern "C" void Port_Enh_PublishMemory(const PortEnhMemoryView* view) {
+    std::lock_guard<std::mutex> lock(gMemViewMutex);
+    gMemView = *view;
+    gMemViewTime = std::chrono::steady_clock::now();
+    gMemViewSet = true;
+}
+
+extern "C" int Port_Enh_LatestMemory(PortEnhMemoryView* out) {
+    std::lock_guard<std::mutex> lock(gMemViewMutex);
+    // (the dialog publishes every frame it is up)
+    if (!gMemViewSet || std::chrono::steady_clock::now() - gMemViewTime > std::chrono::milliseconds(250)) {
+        return 0;
+    }
+    *out = gMemView;
+    return 1;
+}

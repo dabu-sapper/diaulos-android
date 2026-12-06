@@ -5,6 +5,8 @@
 
 #include <stdint.h>
 
+#include <hippodrome/trainer_memory.h>
+
 // The battle's UI loop starts (func_8413D37C) / runs a frame (after Battle_UpdatePhase) / has ended.
 void Port_EnhBattleBegin(void);
 void Port_EnhBattleFrame(void);
@@ -17,5 +19,15 @@ void Port_EnhTurnOrder(int order);
 void Port_EnhMovePresented(int side, int move);
 // The HUD shows `side`'s party row `row` sent out (a BattleSnapshot side change of kind 4).
 void Port_EnhSentOut(int side, int row);
+
+// The trainer memory key of the cup's / castle room's trainer number `trainer` (< 0: the one of this battle, D_8009DF70
+// unk_12); 0 for a mode without memory.
+int32_t PortEnh_TmKey(hu_tm_key* key, int32_t trainer);
+// A GSC type id (the move data's) as hippodrome-utils' hu_type.
+uint8_t PortEnh_HuType(uint8_t type);
+
+// The trainer memory screen (memory_screen.c): the "Choose from which entry?" dialog (func_8131058C) runs a frame with
+// controller `pad`. Nonzero when the memory screen took this frame's buttons.
+int32_t Port_EnhEntryDialogFrame(int32_t pad);
 
 #endif
