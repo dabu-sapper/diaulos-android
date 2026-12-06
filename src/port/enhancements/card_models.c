@@ -26,6 +26,8 @@
 #define CARD_MODEL_BUFFER 0x60000 // the model and one animation (PokeIcon_AllocLoadContext's 0x26000, host-sized)
 #define CARD_MODEL_DL_ROOM (0x8000 / 8 * (s32)sizeof(Gfx)) // a model's display list (N64 bytes, host-sized)
 #define IDLE_ANIM 1 // the previews' idle (ModelPreview_RefreshSelection)
+#define SPECIES_PIDGEOTTO 17
+#define SPECIES_PIDGEOT 18
 
 extern Gfx *D_800D0510; // the frame's display list
 extern u8 D_80094C64;   // the model preview scene's geo layout
@@ -199,7 +201,15 @@ static void SetLook(CardModel *c, const hu_card *card, const PortEnhCardCues *ba
     hu_rgb tint = look.tint;
     f32 amount = look.tint_amount;
     s32 eyes = -1, eyesFrame = EYES_LAST;
-    if (inBattle) c->cues = *battle;
+    if (inBattle) {
+        c->cues = *battle;
+        if (c->species == SPECIES_PIDGEOTTO || c->species == SPECIES_PIDGEOT) {
+            // Their battle poses are flown (battle idle 0), not perched like the idle the cards frame (preview
+            // idle 1): the frozen pose is above the card, so they hold their perched idle when frozen. (Their fainting
+            // animation falls from there into the card, as the battle model's does.)
+            c->cues.freezeAnim = -1;
+        }
+    }
     if (cues == NULL && inBattle) cues = &c->cues;
     if (look.anim != HU_ANIM_FAINT) c->faintStarted = c->faintHeld = 0;
     switch (look.anim) {
