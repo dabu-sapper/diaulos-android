@@ -2768,6 +2768,7 @@ void func_8413D37C(void) {
             func_8414605C();
             break;
         }
+        Port_EnhBattleDraw(); // PORT: the summary cards' models (src/port/enhancements/card_models.c)
         func_80008648();
         if ((*D_8419A0A0 != 0) && (D_8419A0A3 == 0) && (D_84195278 != 7) && (M2C_FIELD(D_80087200, u16 *, 8) & 0xD000)) {
             func_8413584C(0x14U);
@@ -3075,7 +3076,7 @@ u8 func_8413E2EC(s32 arg0, u8 *arg1) { // PORT: arg1 is the battle (D_8009DF70->
     void *sp24; // PORT: a pointer (was 32-bit)
 
     main_pool_push_state(0x504D4254);
-    Gfx_InitDisplayListBuffers(0x20000, 0);
+    Gfx_InitDisplayListBuffers(0x20000 + Port_Enh_BattleDisplayListRoom(), 0); // PORT: + the summary cards' models
     sp24 = StageContext_Allocate(0, 1, 3, 1, 2, 1);
     Asset_LoadToSegment(1 /* PORT: segment of D_1000000 (absolute symbol; avoids a pointer-to-int cast) */, &D_446E30, &D_447D00, 0);
     func_8004C09C(0x43);

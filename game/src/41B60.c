@@ -218,7 +218,7 @@ done:
 // from those instructions. The table and the lists it points at stay big-endian with 32-bit addresses in the blob;
 // this builds the host SceneProcessedModel the game then uses, and remembers it for the blob (Port_SceneModelOf), since
 // the game later asks the blob's entry for the same table (ModelAnim_SetAnimation and the like).
-#define PORT_SCENE_MODELS 64
+#define PORT_SCENE_MODELS 128 // (the summary cards keep twelve models of their own loaded in battle)
 static struct {
     void *blob;
     SceneProcessedModel *model;

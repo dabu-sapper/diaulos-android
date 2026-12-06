@@ -44,7 +44,18 @@ typedef struct PortEnhBattleView {
     uint8_t moveTypes[2][HU_SIDE_MAX][HU_CARD_MOVES]; // hu_type, for the move names' colours
     hu_speed_range speed[2][HU_SIDE_MAX];             // as shown: the active one's with its stage and paralysis
     int32_t viewer; // the side whose own Pokémon are known (0 against the COM), -1 if none
+    uint8_t modelReady[2][HU_SIDE_MAX]; // the card's 3D model is drawn into its cell of the side's picture
+    uint8_t species[2][HU_SIDE_MAX];    // (the dex number shown while there is no model)
 } PortEnhBattleView;
+// The cards' 3D models (card_models.c) are drawn into one off-screen picture per side, a row of
+// PORT_ENH_CARD_CELL x PORT_ENH_CARD_CELL cells, one per card; summary_bars.cpp creates it on the render thread and
+// shows each card's cell. The framebuffer's id (0 until it exists).
+#define PORT_ENH_CARD_CELL 160
+#define PORT_ENH_CARD_ATLAS_W (PORT_ENH_CARD_CELL * HU_SIDE_MAX)
+#define PORT_ENH_FAINT_FRAMES 40
+int Port_Enh_CardModelFramebuffer(int side);
+// The battle's display list room for the card models (fragment79: added to its 0x20000 while the bars are on).
+int Port_Enh_BattleDisplayListRoom(void);
 void Port_Enh_PublishBattle(const PortEnhBattleView* view);
 // The last view if one was published in the last quarter second (a battle is on screen); 0 otherwise.
 int Port_Enh_LatestBattle(PortEnhBattleView* out);

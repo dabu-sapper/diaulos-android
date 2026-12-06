@@ -9,6 +9,10 @@
 void Port_EnhBattleBegin(void);
 void Port_EnhBattleFrame(void);
 void Port_EnhBattleEnd(void);
+// The frame's display list is about to be sent (before func_80008648): the cards' 3D models are drawn.
+void Port_EnhBattleDraw(void);
+// enhancements.h: the battle's display list room for the cards' models.
+int Port_Enh_BattleDisplayListRoom(void);
 // The engine compares the two sides' Speed to order the turn (func_8413207C: same priority, no Quick Claw).
 void Port_EnhSpeedCompared(void);
 // The engine has ordered the turn (Battle_SelectTurnOrder's result: 1 side 0 first, 2 side 1 first, 3-5 switches).
