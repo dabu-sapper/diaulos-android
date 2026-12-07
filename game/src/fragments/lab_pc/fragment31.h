@@ -1308,20 +1308,9 @@ typedef struct LabPcCupGroupMenu {
 } LabPcCupGroupMenu;
 extern LabPcCupGroupMenu *D_882348D0;
 
-/* Accessed through D_88234840 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
-typedef struct unk_D_88234840 {
-    /* 0x00 */ char unk_00[0x4];
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ u8 unk_08;
-    /* 0x09 */ char unk_09[0x1];
-    /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ char unk_0C[0xC];
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ s16 unk_1A;
-    /* 0x1C */ u16 unk_1C;
-    /* 0x1E */ char unk_1E[0x2];
-} unk_D_88234840;
+/* D_88234840: the Lab PC's level-range window (min and max level digits). PORT: host layout, shared with func_882226F0's view
+ * of it (the window pointer at 0 is 8 bytes; N64: 4, with the s16s at 4..0x1C). */
+typedef unk_func_882226F0 unk_D_88234840;
 extern unk_D_88234840 *D_88234840;
 
 /* A two- or three-choice confirmation: func_88228BCC (fragment31_19BCA0.c, D_88234890, 0x64 bytes on the N64,
