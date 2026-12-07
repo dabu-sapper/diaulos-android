@@ -25540,1135 +25540,1442 @@ T038_241,05fb279017b133e71c2501b1dd759196,01DB9892,#12 #13,,#12 #13,,,,,
 T038_242,68c9222303648e35de4e39374087816f,01DB989A,¡Abandonar!,,Desistir!,,,,,
 T038_243,a992b35844db902b2af19314ad374155,01DB98A3,"<COL1,PUSH,160,200,255,255>Antes de empezar<COL1,POP>",,"<COL1,PUSH,160,200,255,255>Antes de começar<COL1,POP>",,,,,
 T038_244,42497b0dae3a7525a210085930e86941,01DB98D8,Prueba de habilidad,,Teste de Habilidade,,,,,
-T039_000,36bf49d70a790e8ab26a387e6accaa4a,01DBA5D0,,,"Certo, aqui vai sua pergunta!",,,,,
-T039_001,93cba07454f06a4a960172bbd6e2a435,01DBA5EA,,,Sim,,,,,
-T039_002,bafd7322c6e97d25b6299b5d6fe8920b,01DBA5EE,,,Não,,,,,
-T039_003,5e9d2ea89891f363e40267b5e27d90f7,01DBA5F1,,,Gostaria de testar sua sabedoria?,,,,,
-T039_004,cb55b6a2d2fe3786d1d8837062eb661d,01DBA615,,,"#03<FONT,POP><COL1,POP><COL2,POP> questão(ões) correta(s)!",,,,,
-T039_005,cf702ceea296e8b56d260032c273cca8,01DBA64C,,,"- Use os Botões C para responder.
+T039_000,36bf49d70a790e8ab26a387e6accaa4a,01DBA5D0,"¡Muy bien, aquí está tu pregunta!",,"Certo, aqui vai sua pergunta!",,,,,
+T039_001,93cba07454f06a4a960172bbd6e2a435,01DBA5EA,Sí,,Sim,,,,,
+T039_002,bafd7322c6e97d25b6299b5d6fe8920b,01DBA5EE,No,,Não,,,,,
+T039_003,5e9d2ea89891f363e40267b5e27d90f7,01DBA5F1,¿Te gustaría poner a prueba tu sabiduría?,,Gostaria de testar sua sabedoria?,,,,,
+T039_004,cb55b6a2d2fe3786d1d8837062eb661d,01DBA615,"¡#03<FONT,POP><COL1,POP><COL2,POP> pregunta(s) correctas!",,"#03<FONT,POP><COL1,POP><COL2,POP> questão(ões) correta(s)!",,,,,
+T039_005,cf702ceea296e8b56d260032c273cca8,01DBA64C,"- Usa los botones C para responder.
+- La primera persona en responder correctamente gana.
+- Si respondes incorrectamente, perderás un turno.",,"- Use os Botões C para responder.
 - A primeira pessoa a responder corretamente vence.
 - Se responder errado, perderá uma vez.",,,,,
-T039_006,5440be37ed07779764390993e6311037,01DBA6C9,,,"Vou marcar os tópicos que vão cair
+T039_006,5440be37ed07779764390993e6311037,01DBA6C9,"Marcaré los temas que aparecerán en
+el examen. ¡Asegúrate de repasarlos!",,"Vou marcar os tópicos que vão cair
 na prova. Não deixe de estudá-los!",,,,,
-T039_007,138bf688fffc22eafe5e3a8ddc806489,01DBA714,,,"Você conseguiu a maior pontuação até hoje,
+T039_007,138bf688fffc22eafe5e3a8ddc806489,01DBA714,"Has obtenido la puntuación más alta hasta ahora,
+así que la anotaré.
+¡Felicidades!",,"Você conseguiu a maior pontuação até hoje,
 então vou registrá-la.
 Parabéns!",,,,,
-T039_008,dfeb5a06757e7add583e740c9d3983ce,01DBA76B,,,"- Use os Botões C para responder.
+T039_008,dfeb5a06757e7add583e740c9d3983ce,01DBA76B,"- Usa los botones C para responder.
+- Responde correctamente diez preguntas para ganar.
+- Si respondes incorrectamente, perderás un turno.
+- Para salir, oprime START en el control del jugador 1.",,"- Use os Botões C para responder.
 - Acerte dez perguntas para vencer.
 - Se responder errado, perderá uma vez.
 - Para sair, aperte START no controle do 1P.",,,,,
-T039_009,599e11b593c34708f0479c32d3d4027c,01DBA80F,,,Oba! Você se classificou! Excelente!,,,,,
-T039_010,4718f4d4e2052646cb6535eb9096a44d,01DBA82F,,,"Ah, por pouco! Revise suas anotações e tente
+T039_009,599e11b593c34708f0479c32d3d4027c,01DBA80F,¡Yuju! ¡Te clasificaste! ¡Magnífico!,,Oba! Você se classificou! Excelente!,,,,,
+T039_010,4718f4d4e2052646cb6535eb9096a44d,01DBA82F,"¡Uy, casi! Repasa tus notas y vuelve
+a intentarlo.",,"Ah, por pouco! Revise suas anotações e tente
 de novo!",,,,,
-T039_011,d6ce9227aeee5158def810b0065e0347,01DBA861,,,"Sua sabedoria é impecável. Muito bem!
+T039_011,d6ce9227aeee5158def810b0065e0347,01DBA861,"Tu sabiduría es impecable. ¡Lo hiciste
+maravillosamente! Siéntete orgulloso y cuéntaselo a los demás.",,"Sua sabedoria é impecável. Muito bem!
 Tenha orgulho e conte para os outros.",,,,,
-T039_012,d6ce9227aeee5158def810b0065e0347,01DBA8AC,,,"Sua sabedoria é impecável. Muito bem!
+T039_012,d6ce9227aeee5158def810b0065e0347,01DBA8AC,"Tu sabiduría es impecable. ¡Lo hiciste
+maravillosamente! Siéntete orgulloso y cuéntaselo a los demás.",,"Sua sabedoria é impecável. Muito bem!
 Tenha orgulho e conte para os outros.",,,,,
-T039_013,d6ce9227aeee5158def810b0065e0347,01DBA8F7,,,"Sua sabedoria é impecável. Muito bem!
+T039_013,d6ce9227aeee5158def810b0065e0347,01DBA8F7,"Tu sabiduría es impecable. ¡Lo hiciste
+maravillosamente! Siéntete orgulloso y cuéntaselo a los demás.",,"Sua sabedoria é impecável. Muito bem!
 Tenha orgulho e conte para os outros.",,,,,
-T039_014,a41b17266986165c76fee8af17eb1529,01DBA942,,,"Sua sabedoria é impecável. Muito bem!
+T039_014,a41b17266986165c76fee8af17eb1529,01DBA942,"Tu sabiduría es impecable. ¡Lo hiciste
+maravillosamente! ¡Te sientes radiante de orgullo!",,"Sua sabedoria é impecável. Muito bem!
 Você está radiante de orgulho!",,,,,
-T039_015,a91ed6cb03c1d81a5592c09887cc8cc0,01DBA98C,,,"<LINE,33>Você entendeu tudo o que ensinei?
+T039_015,a91ed6cb03c1d81a5592c09887cc8cc0,01DBA98C,"<LINE,33>¿Entendiste todo lo que te enseñé?
+Ya veo... Entonces, ¿puedo hacerte una
+pregunta?",,"<LINE,33>Você entendeu tudo o que ensinei?
 Entendo... Então posso fazer uma
 pergunta?",,,,,
-T039_016,b2e74e805b3c8a65bfe939d6895b4c37,01DBA9E9,,,"Correto! Fico feliz que tenha prestado
+T039_016,b2e74e805b3c8a65bfe939d6895b4c37,01DBA9E9,"¡Correcto! Me alegra que hayas escuchado
+atentamente mis lecciones.",,"Correto! Fico feliz que tenha prestado
 atenção nas minhas aulas.",,,,,
-T039_017,16a6e38fef518ca72c934ee32383d0e3,01DBAA28,,,"Você ainda precisa treinar! Vá à BIBLIOTECA
+T039_017,16a6e38fef518ca72c934ee32383d0e3,01DBAA28,"¡Aún te falta entrenamiento! Ve a la BIBLIOTECA
+y despeja la mente.",,"Você ainda precisa treinar! Vá à BIBLIOTECA
 e esfrie a cabeça.",,,,,
-T039_018,1bbceaee11f20f948b18d0d4dc2691a3,01DBAA67,,,"No ESTÁDIO, quantos POKéMON você
+T039_018,1bbceaee11f20f948b18d0d4dc2691a3,01DBAA67,"En el ESTADIO, ¿cuántos POKéMON
+registras para participar?",,"No ESTÁDIO, quantos POKéMON você
 inscreve para competir?",,,,,
-T039_019,29697fc8981a2131ff4be399c7271adf,01DBAAA3,,,"Dos POKéMON inscritos, quantos podem
+T039_019,29697fc8981a2131ff4be399c7271adf,01DBAAA3,"De los POKéMON registrados, ¿cuántos pueden
+combatir?",,"Dos POKéMON inscritos, quantos podem
 de fato batalhar?",,,,,
-T039_020,2fde2e122b0b636157088942274ee68a,01DBAADC,,,#15?,,,,,
-T039_021,074435b49059b2d1f445b291669eb3f3,01DBAAE1,,,"No torneio #47 do ESTÁDIO,
+T039_020,2fde2e122b0b636157088942274ee68a,01DBAADC,¿#15?,,#15?,,,,,
+T039_021,074435b49059b2d1f445b291669eb3f3,01DBAAE1,"En el torneo #47 del ESTADIO,
+¿cuál de estas condiciones no afectará
+a dos POKéMON al mismo tiempo?",,"No torneio #47 do ESTÁDIO,
 qual destas condições não afeta
 dois POKéMON ao mesmo tempo?",,,,,
-T039_022,db14b5320db1e8fb60040329df0ae214,01DBAB48,,,Que golpe CUBONE aprende no nível 41?,,,,,
-T039_023,46b59d7034300871291b178c8672ee06,01DBAB71,,,"Se um POKéMON aprende golpes ao subir de
+T039_022,db14b5320db1e8fb60040329df0ae214,01DBAB48,¿Qué movimiento aprende CUBONE al nivel 41?,,Que golpe CUBONE aprende no nível 41?,,,,,
+T039_023,46b59d7034300871291b178c8672ee06,01DBAB71,"Si un POKéMON aprende movimientos al subir de nivel,
+¿qué pasa con la forma en que aprende movimientos
+después de evolucionar?",,"Se um POKéMON aprende golpes ao subir de
 nível, o que acontece com o aprendizado
 depois que ele evolui?",,,,,
-T039_024,3d28319d1927f9e92e6e9ad970e4becc,01DBABD5,,,Qual POKéMON evolui usando uma PEDRA?,,,,,
-T039_025,b5ee5171aaed3698f1208b713f04b9b2,01DBABFA,,,"O que costuma acontecer com o número de
+T039_024,3d28319d1927f9e92e6e9ad970e4becc,01DBABD5,¿Cuál de estos POKéMON evoluciona con una PIEDRA?,,Qual POKéMON evolui usando uma PEDRA?,,,,,
+T039_025,b5ee5171aaed3698f1208b713f04b9b2,01DBABFA,"¿Qué suele pasar con la cantidad de
+movimientos que puede aprender un POKéMON
+después de evolucionar con una PIEDRA?",,"O que costuma acontecer com o número de
 golpes que podem ser aprendidos depois que
 um POKéMON evolui usando uma PEDRA?",,,,,
-T039_026,81ad1b8ba17d3e94d47eb1f1dc6e46b2,01DBAC58,,,"Qual é o tipo de #64 entre
+T039_026,81ad1b8ba17d3e94d47eb1f1dc6e46b2,01DBAC58,"¿Cuál de los siguientes es el tipo de #64
+?",,"Qual é o tipo de #64 entre
 os seguintes?",,,,,
-T039_027,0ee0f31601860efa536d2cfcccea3e4b,01DBAC7E,,,"Qual é o tipo do golpe de #65
+T039_027,0ee0f31601860efa536d2cfcccea3e4b,01DBAC7E,"¿Cuál de los siguientes es el tipo de movimiento de #65
+?",,"Qual é o tipo do golpe de #65
 entre os seguintes?",,,,,
-T039_028,34284772a6ad7c588e4ccd030c813fa8,01DBACA9,,,"Se aparecer a mensagem ""Não afeta
+T039_028,34284772a6ad7c588e4ccd030c813fa8,01DBACA9,"Si aparece el mensaje «No afecta a
+(POKéMON)», ¿cuál es el multiplicador
+de daño del movimiento?",,"Se aparecer a mensagem ""Não afeta
 (POKéMON)"", qual é o multiplicador
 de dano do golpe?",,,,,
-T039_029,e126f80d2d935a1a6cf5724674ea49e4,01DBAD0A,,,"POKéMON do tipo #47 são fracos
+T039_029,e126f80d2d935a1a6cf5724674ea49e4,01DBAD0A,"¿Contra qué tipo de movimiento son débiles los POKéMON de tipo #47
+?",,"POKéMON do tipo #47 são fracos
 contra golpes de que tipo?",,,,,
-T039_030,9a6308cee288bf57efbbe545ed2610b3,01DBAD40,,,"Qual destes tipos é novo nas versões
+T039_030,9a6308cee288bf57efbbe545ed2610b3,01DBAD40,"¿Cuál de estos tipos es nuevo en las
+versiones Oro y Plata de POKéMON?",,"Qual destes tipos é novo nas versões
 Gold e Silver de POKéMON?",,,,,
-T039_031,9a6308cee288bf57efbbe545ed2610b3,01DBAD90,,,"Qual destes tipos é novo nas versões
+T039_031,9a6308cee288bf57efbbe545ed2610b3,01DBAD90,"¿Cuál de estos tipos es nuevo en las
+versiones Oro y Plata de POKéMON?",,"Qual destes tipos é novo nas versões
 Gold e Silver de POKéMON?",,,,,
-T039_032,b15ee55d37f1a9d5d22955cd1994c810,01DBADE0,,,"Qual atributo diminui com esta
+T039_032,b15ee55d37f1a9d5d22955cd1994c810,01DBADE0,"¿Qué estadística disminuye con esta
+condición: #65?",,"Qual atributo diminui com esta
 condição: #65?",,,,,
-T039_033,b7bc4dde8031813e05461effac0dd1ac,01DBAE0F,,,"Qual atributo diminui com esta
+T039_033,b7bc4dde8031813e05461effac0dd1ac,01DBAE0F,"¿Qué estadística disminuye con esta
+condición: #65?",,"Qual atributo diminui com esta
 condição: #65?",,,,,
-T039_034,5e473f4336099485bbe2f13c5022c820,01DBAE3D,,,"O poder de qual golpe é multiplicado por 1,5
+T039_034,5e473f4336099485bbe2f13c5022c820,01DBAE3D,"¿Qué movimiento multiplicará su potencia por 1.5
+si lo usa #64?",,"O poder de qual golpe é multiplicado por 1,5
 quando usado pelo #64?",,,,,
-T039_035,5e473f4336099485bbe2f13c5022c820,01DBAE80,,,"O poder de qual golpe é multiplicado por 1,5
+T039_035,5e473f4336099485bbe2f13c5022c820,01DBAE80,"¿Qué movimiento multiplicará su potencia por 1.5
+si lo usa #64?",,"O poder de qual golpe é multiplicado por 1,5
 quando usado pelo #64?",,,,,
-T039_036,446ca7f3fea278aa1c4bf0fde6df8d09,01DBAEC3,,,"Qual golpe impede problemas de status
+T039_036,446ca7f3fea278aa1c4bf0fde6df8d09,01DBAEC3,"¿Qué movimiento evita los problemas de estado
+durante cinco turnos?",,"Qual golpe impede problemas de status
 por cinco turnos?",,,,,
-T039_037,004280c6d6168180df96955da3ff883c,01DBAEF7,,,"Qual golpe restaura todos os atributos
+T039_037,004280c6d6168180df96955da3ff883c,01DBAEF7,"¿Qué movimiento restaura todas las estadísticas alteradas
+de ambos POKéMON que combaten?",,"Qual golpe restaura todos os atributos
 alterados dos dois POKéMON em batalha?",,,,,
-T039_038,396442f973425b7d12c55827a0c421c2,01DBAF38,,,"Qual golpe pode causar esta condição
+T039_038,396442f973425b7d12c55827a0c421c2,01DBAF38,"¿Qué movimiento podría causar esta
+condición al oponente: #65?",,"Qual golpe pode causar esta condição
 no oponente: #65?",,,,,
-T039_039,be530f7b7b2d59a88d1677220b0f2f81,01DBAF71,,,"Qual golpe pode causar esta condição
+T039_039,be530f7b7b2d59a88d1677220b0f2f81,01DBAF71,"¿Qué movimiento podría causar esta
+condición al oponente: #65?",,"Qual golpe pode causar esta condição
 no oponente: #65?",,,,,
-T039_040,ac634154a7f54d5f60a25d1a0d6997cb,01DBAFA9,,,Qual golpe pode curar problemas de status?,,,,,
-T039_041,eeebd2ffb8e3ac50870909c0ace92baf,01DBAFD1,,,"Qual golpe normalmente recupera metade
+T039_040,ac634154a7f54d5f60a25d1a0d6997cb,01DBAFA9,¿Qué movimiento puede curar problemas de estado?,,Qual golpe pode curar problemas de status?,,,,,
+T039_041,eeebd2ffb8e3ac50870909c0ace92baf,01DBAFD1,"¿Qué movimiento puede restaurar normalmente la mitad
+de los PS máximos?",,"Qual golpe normalmente recupera metade
 do PS máximo?",,,,,
-T039_042,e466d66479cac7f9aff5a3476ee5270e,01DBB003,,,"O #65 não funciona contra que tipo
+T039_042,e466d66479cac7f9aff5a3476ee5270e,01DBB003,"¿Contra qué tipo de POKéMON no funciona #65
+?",,"O #65 não funciona contra que tipo
 de POKéMON?",,,,,
-T039_043,a7c80d2cc14fcb1f56b466f77036a173,01DBB02C,,,"Quanto dano o #65
+T039_043,a7c80d2cc14fcb1f56b466f77036a173,01DBB02C,"¿Cuánto daño puede infligir #65
+?",,"Quanto dano o #65
 pode causar?",,,,,
-T039_044,bac75a0fd0126e46fdb7f1063fb67207,01DBB04D,,,"Qual golpe faz o usuário subir aos céus
+T039_044,bac75a0fd0126e46fdb7f1063fb67207,01DBB04D,"¿Qué movimiento hace que el usuario se eleve
+por los aires y luego ataque?",,"Qual golpe faz o usuário subir aos céus
 e depois atacar?",,,,,
-T039_045,2e9972ac313949645f79ccd828befc31,01DBB08B,,,"Qual golpe faz o usuário cavar para baixo
+T039_045,2e9972ac313949645f79ccd828befc31,01DBB08B,"¿Qué movimiento hace que el usuario excave
+bajo tierra y luego ataque?",,"Qual golpe faz o usuário cavar para baixo
 da terra e depois atacar?",,,,,
-T039_046,6b6716bb2b7bb49031ce86c265aefce2,01DBB0C6,,,Por quantos turnos LIGHT SCREEN dura?,,,,,
-T039_047,fa01039cfc54d96e7ad3ff4ae8cea088,01DBB0ED,,,Por quantos turnos REFLECT dura?,,,,,
-T039_048,0737742ed7ce69db81d2487d82cb73f0,01DBB10F,,,#15,,,,,
-T039_049,0737742ed7ce69db81d2487d82cb73f0,01DBB113,,,#15,,,,,
-T039_050,2507ac3793438a645e89d082053231c8,01DBB117,,,Quantos turnos leva para trocar?,,,,,
-T039_051,6730cfec5a12f68b58761577805c7305,01DBB13E,,,"Para ganhar uma continuação, qual destas
+T039_046,6b6716bb2b7bb49031ce86c265aefce2,01DBB0C6,¿Cuántos turnos dura PANTALLA DE LUZ?,,Por quantos turnos LIGHT SCREEN dura?,,,,,
+T039_047,fa01039cfc54d96e7ad3ff4ae8cea088,01DBB0ED,¿Cuántos turnos dura REFLEJO?,,Por quantos turnos REFLECT dura?,,,,,
+T039_048,0737742ed7ce69db81d2487d82cb73f0,01DBB10F,#15,,#15,,,,,
+T039_049,0737742ed7ce69db81d2487d82cb73f0,01DBB113,#15,,#15,,,,,
+T039_050,2507ac3793438a645e89d082053231c8,01DBB117,¿Cuántos turnos se tarda en cambiar?,,Quantos turnos leva para trocar?,,,,,
+T039_051,6730cfec5a12f68b58761577805c7305,01DBB13E,"Para ganar una oportunidad
+de continuar, ¿qué condición
+deben evitar todos tus POKéMON?",,"Para ganhar uma continuação, qual destas
 condições todos os seus POKéMON devem
 evitar?",,,,,
-T039_052,0737742ed7ce69db81d2487d82cb73f0,01DBB18C,,,#15,,,,,
-T039_053,0737742ed7ce69db81d2487d82cb73f0,01DBB190,,,#15,,,,,
-T039_054,e9f7b55b075784f54202819fdc9acba3,01DBB194,,,"De que tipo é o golpe
+T039_052,0737742ed7ce69db81d2487d82cb73f0,01DBB18C,#15,,#15,,,,,
+T039_053,0737742ed7ce69db81d2487d82cb73f0,01DBB190,#15,,#15,,,,,
+T039_054,e9f7b55b075784f54202819fdc9acba3,01DBB194,"¿Qué tipo de movimiento es
+#15?",,"De que tipo é o golpe
 #15?",,,,,
-T039_055,bc16ab4c581e184ebe7eaf46f8fcafe8,01DBB1B1,,,"De que tipo é um
+T039_055,bc16ab4c581e184ebe7eaf46f8fcafe8,01DBB1B1,"¿De qué tipo es
+#15?",,"De que tipo é um
 #15?",,,,,
-T039_056,e094c0b965aff51c7ccd068bbe7cd55f,01DBB1C6,,,"O que o item
+T039_056,e094c0b965aff51c7ccd068bbe7cd55f,01DBB1C6,"¿Qué hace el objeto
+#65?",,"O que o item
 #65 faz?",,,,,
-T039_057,e01f2e6a1f1689bf0cf47ab22cda5464,01DBB1E1,,,"Qual destes não pode ser levado para
+T039_057,e01f2e6a1f1689bf0cf47ab22cda5464,01DBB1E1,"¿Cuál de estos no se puede llevar al
+#47 del ESTADIO?",,"Qual destes não pode ser levado para
 o #47 do ESTÁDIO?",,,,,
-T039_058,155430a2330541e0b527ca30a6bd4f91,01DBB215,,,"Que golpe causaria apenas um quarto do dano
+T039_058,155430a2330541e0b527ca30a6bd4f91,01DBB215,"¿Qué movimiento podría infligir solo una cuarta parte
+del daño habitual a los
+POKéMON de tipo #47?",,"Que golpe causaria apenas um quarto do dano
 normal em POKéMON do tipo
 #47?",,,,,
-T039_059,0c93b332ff016421e2921412fe7c6262,01DBB266,,,"Qual seria o multiplicador de dano se
+T039_059,0c93b332ff016421e2921412fe7c6262,01DBB266,"¿Cuál sería el multiplicador de daño si
+#64 recibe un movimiento de tipo
+AGUA?",,"Qual seria o multiplicador de dano se
 #64 fosse atingido por um golpe do tipo
 ÁGUA?",,,,,
-T039_060,97caa26436fa5e8b477bc82867b47848,01DBB2AE,,,"Qual seria o multiplicador de dano se
+T039_060,97caa26436fa5e8b477bc82867b47848,01DBB2AE,"¿Cuál sería el multiplicador de daño si
+#64 recibe un movimiento de tipo
+ELÉCTRICO?",,"Qual seria o multiplicador de dano se
 #64 fosse atingido por um golpe do tipo
 ELÉTRICO?",,,,,
-T039_061,eda12d9bcbecdaa6dc31780ddb8e98b1,01DBB2FA,,,"Qual seria o multiplicador de dano se
+T039_061,eda12d9bcbecdaa6dc31780ddb8e98b1,01DBB2FA,"¿Cuál sería el multiplicador de daño si
+#64 recibe un movimiento de tipo
+TIERRA?",,"Qual seria o multiplicador de dano se
 #64 fosse atingido por um golpe do tipo
 TERRESTRE?",,,,,
-T039_062,47439c3f98740f19b120e2f71bdf16dd,01DBB343,,,"Se um POKéMON tiver #15,
+T039_062,47439c3f98740f19b120e2f71bdf16dd,01DBB343,"Si un POKéMON tiene un #15,
+¿qué condición aún puede afectarlo?",,"Se um POKéMON tiver #15,
 que condição ainda pode afetá-lo?",,,,,
-T039_063,3b9973647c677d25bafc969301b907ed,01DBB380,,,"Um certo tipo de golpe descongela POKéMON
+T039_063,3b9973647c677d25bafc969301b907ed,01DBB380,"Un cierto tipo de movimiento descongela a los
+POKéMON congelados. ¿Qué condición causaría
+normalmente ese movimiento?",,"Um certo tipo de golpe descongela POKéMON
 congelados. Que condição esse golpe
 normalmente causaria?",,,,,
-T039_064,fc568095862397e24055be174999e9c5,01DBB3E0,,,"Se um golpe de dano fixo for usado em um
+T039_064,fc568095862397e24055be174999e9c5,01DBB3E0,"Si se usa un movimiento de daño fijo contra un
+POKéMON que usó #65,
+¿cuánto daño se infligirá?",,"Se um golpe de dano fixo for usado em um
 POKéMON que usou #65,
 quanto dano será causado?",,,,,
-T039_065,7691502e4687c33ee36fe9f9e2c201da,01DBB43D,,,"#64 aprende qual destes
+T039_065,7691502e4687c33ee36fe9f9e2c201da,01DBB43D,"¿Cuál de los siguientes movimientos de daño fijo aprende #64
+?",,"#64 aprende qual destes
 golpes de dano fixo?",,,,,
-T039_066,b36d82ed3316e9a6b490e57ae414822d,01DBB471,,,"Qual dos golpes a seguir acerta
+T039_066,b36d82ed3316e9a6b490e57ae414822d,01DBB471,"De los siguientes, ¿qué movimiento alcanza
+a #15?",,"Qual dos golpes a seguir acerta
 #15?",,,,,
-T039_067,b36d82ed3316e9a6b490e57ae414822d,01DBB498,,,"Qual dos golpes a seguir acerta
+T039_067,b36d82ed3316e9a6b490e57ae414822d,01DBB498,"De los siguientes, ¿qué movimiento alcanza
+a #15?",,"Qual dos golpes a seguir acerta
 #15?",,,,,
-T039_068,cb86c6c732c5887143efd103adc7162e,01DBB4BF,,,"Qual golpe é super eficaz contra POKéMON
+T039_068,cb86c6c732c5887143efd103adc7162e,01DBB4BF,"¿Qué movimiento es supereficaz contra los
+POKéMON de tipo AGUA y puede aprender
+#64?",,"Qual golpe é super eficaz contra POKéMON
 do tipo ÁGUA e pode ser aprendido
 por #64?",,,,,
-T039_069,0a51f48a1e37b58f8a5e87de05d9c010,01DBB513,,,"Qual golpe é super eficaz contra POKéMON
+T039_069,0a51f48a1e37b58f8a5e87de05d9c010,01DBB513,"¿Qué movimiento es supereficaz contra los
+POKéMON de tipo FUEGO y puede aprender
+#64?",,"Qual golpe é super eficaz contra POKéMON
 do tipo FOGO e pode ser aprendido por
 #64?",,,,,
-T039_070,c4d2e573bc06c272e8f8de88a5974504,01DBB566,,,"Dos tipos a seguir, qual tem menos
+T039_070,c4d2e573bc06c272e8f8de88a5974504,01DBB566,"De los siguientes, ¿qué tipo tiene
+menos debilidades?",,"Dos tipos a seguir, qual tem menos
 fraquezas?",,,,,
-T039_071,ac32e012e877ce9fdef13c2480a969da,01DBB5A0,,,"Golpes do tipo #47 não funcionam
+T039_071,ac32e012e877ce9fdef13c2480a969da,01DBB5A0,"¿Contra qué tipo de POKéMON no funcionan los movimientos de tipo #47
+?",,"Golpes do tipo #47 não funcionam
 contra POKéMON de que tipo?",,,,,
-T039_072,a087422d0564f2e595e1c2c2048f64ef,01DBB5DC,,,"#65 não funciona
+T039_072,a087422d0564f2e595e1c2c2048f64ef,01DBB5DC,"¿Contra qué POKéMON no funciona #65
+?",,"#65 não funciona
 contra qual POKéMON?",,,,,
-T039_073,cf7080ceba2e9aac88e94c582324c01e,01DBB602,,,"Em POKéMON do tipo #47,
+T039_073,cf7080ceba2e9aac88e94c582324c01e,01DBB602,"¿Qué movimiento no funciona contra los POKéMON de tipo #47
+?",,"Em POKéMON do tipo #47,
 qual golpe não funciona?",,,,,
-T039_074,80ccdd0443db8fb68fa54df697bae388,01DBB62D,,,"Qual golpe físico o
+T039_074,80ccdd0443db8fb68fa54df697bae388,01DBB62D,"¿Qué movimiento de ataque físico puede
+aprender #64?",,"Qual golpe físico o
 #64 pode aprender?",,,,,
-T039_075,4c315b475d0f64f7cd14e03c979f66a7,01DBB657,,,"Qual golpe especial o
+T039_075,4c315b475d0f64f7cd14e03c979f66a7,01DBB657,"¿Qué movimiento de ataque especial puede
+aprender #64?",,"Qual golpe especial o
 #64 pode aprender?",,,,,
-T039_076,70be7d359d6616efdbcc9ea629ed65b2,01DBB680,,,"Qual item carregado é útil ao usar
+T039_076,70be7d359d6616efdbcc9ea629ed65b2,01DBB680,"¿Qué objeto equipado es útil al usar
+#65?",,"Qual item carregado é útil ao usar
 #65?",,,,,
-T039_077,70be7d359d6616efdbcc9ea629ed65b2,01DBB6AA,,,"Qual item carregado é útil ao usar
+T039_077,70be7d359d6616efdbcc9ea629ed65b2,01DBB6AA,"¿Qué objeto equipado es útil al usar
+#65?",,"Qual item carregado é útil ao usar
 #65?",,,,,
-T039_078,4d8f2ccbdab4935b1286363f946644aa,01DBB6D4,,,"Qual POKéMON pertence ao mesmo grupo de OVOS
+T039_078,4d8f2ccbdab4935b1286363f946644aa,01DBB6D4,"¿Qué POKéMON pertenece al mismo grupo HUEVO
+que #64?",,"Qual POKéMON pertence ao mesmo grupo de OVOS
 que #64?",,,,,
-T039_079,4d8f2ccbdab4935b1286363f946644aa,01DBB708,,,"Qual POKéMON pertence ao mesmo grupo de OVOS
+T039_079,4d8f2ccbdab4935b1286363f946644aa,01DBB708,"¿Qué POKéMON pertenece al mismo grupo HUEVO
+que #64?",,"Qual POKéMON pertence ao mesmo grupo de OVOS
 que #64?",,,,,
-T039_080,1d07accbaf0208ec30392b439079ad4d,01DBB73C,,,"Que tipo de golpe fica mais forte
+T039_080,1d07accbaf0208ec30392b439079ad4d,01DBB73C,"¿Qué tipo de movimiento aumenta su potencia
+mientras está activo DANZA DE LLUVIA?",,"Que tipo de golpe fica mais forte
 durante RAIN DANCE?",,,,,
-T039_081,2d07b0cb73f373ebd02fb668de1de823,01DBB784,,,"Que tipo de golpe fica mais forte
+T039_081,2d07b0cb73f373ebd02fb668de1de823,01DBB784,"¿Qué tipo de movimiento aumenta su potencia
+mientras está activo DÍA SOLEADO?",,"Que tipo de golpe fica mais forte
 durante SUNNY DAY?",,,,,
-T039_082,bc6e3dd961e9f1a68f8b3e691adea389,01DBB7CB,,,"Qual golpe pode ser ineficaz dependendo
+T039_082,bc6e3dd961e9f1a68f8b3e691adea389,01DBB7CB,"¿Qué movimiento podría ser ineficaz según
+#47?",,"Qual golpe pode ser ineficaz dependendo
 de #47?",,,,,
-T039_083,5417e5fb1085fa68da0a7f21c7a02333,01DBB7FB,,,"Dos golpes a seguir, qual funciona
+T039_083,5417e5fb1085fa68da0a7f21c7a02333,01DBB7FB,"De los siguientes, ¿qué movimiento funciona
+sin importar #47?",,"Dos golpes a seguir, qual funciona
 independentemente de #47?",,,,,
-T039_084,85e8cd88fa2942a647436b88388fee33,01DBB831,,,"Qual golpe garante que o usuário atacará
+T039_084,85e8cd88fa2942a647436b88388fee33,01DBB831,"¿Qué movimiento garantiza que el usuario ataque
+primero?",,"Qual golpe garante que o usuário atacará
 primeiro?",,,,,
-T039_085,91bb33e9341cd854e07d93b1c0bede3e,01DBB862,,,"Qual golpe permite uma estratégia que não
+T039_085,91bb33e9341cd854e07d93b1c0bede3e,01DBB862,"¿Qué movimiento permite una táctica que no
+depende de la VELOCIDAD?",,"Qual golpe permite uma estratégia que não
 depende da VELOCIDADE?",,,,,
-T039_086,a0a8b84abf169141ab27bf4651ccc0d7,01DBB89C,,,"Por incrível que pareça, #64 pode aprender
+T039_086,a0a8b84abf169141ab27bf4651ccc0d7,01DBB89C,"Sorprendentemente, ¿cuál de los siguientes movimientos puede aprender #64
+?",,"Por incrível que pareça, #64 pode aprender
 qual dos golpes a seguir?",,,,,
-T039_087,a0a8b84abf169141ab27bf4651ccc0d7,01DBB8D6,,,"Por incrível que pareça, #64 pode aprender
+T039_087,a0a8b84abf169141ab27bf4651ccc0d7,01DBB8D6,"Sorprendentemente, ¿cuál de los siguientes movimientos puede aprender #64
+?",,"Por incrível que pareça, #64 pode aprender
 qual dos golpes a seguir?",,,,,
-T039_088,4857e58b0df067f697d82f9d477004c4,01DBB910,,,"Qual golpe é especialmente eficaz depois
+T039_088,4857e58b0df067f697d82f9d477004c4,01DBB910,"¿Qué movimiento es especialmente eficaz después
+de usar #15?",,"Qual golpe é especialmente eficaz depois
 de usar #15?",,,,,
-T039_089,4857e58b0df067f697d82f9d477004c4,01DBB944,,,"Qual golpe é especialmente eficaz depois
+T039_089,4857e58b0df067f697d82f9d477004c4,01DBB944,"¿Qué movimiento es especialmente eficaz después
+de usar #15?",,"Qual golpe é especialmente eficaz depois
 de usar #15?",,,,,
-T039_090,2fde2e122b0b636157088942274ee68a,01DBB978,,,#15?,,,,,
-T039_091,2fde2e122b0b636157088942274ee68a,01DBB97D,,,#15?,,,,,
-T039_092,971ed76cea63ad8786886e8983b6ddd4,01DBB982,,,"Se a prioridade for a defesa,
+T039_090,2fde2e122b0b636157088942274ee68a,01DBB978,¿#15?,,#15?,,,,,
+T039_091,2fde2e122b0b636157088942274ee68a,01DBB97D,¿#15?,,#15?,,,,,
+T039_092,971ed76cea63ad8786886e8983b6ddd4,01DBB982,"Si das prioridad a la defensa,
+¿qué POKéMON deberías cambiar por uno que sea eficaz contra
+el tipo de #64?",,"Se a prioridade for a defesa,
 qual POKéMON deve entrar quando
 o oponente for do tipo #64?",,,,,
-T039_093,408678483b616f82767b821469205b93,01DBB9EB,,,"Se o oponente for um POKéMON
+T039_093,408678483b616f82767b821469205b93,01DBB9EB,"Si el oponente es un POKéMON de tipo
+TIERRA, ¿qué tipo deberías cambiar
+para obtener la mejor ventaja?",,"Se o oponente for um POKéMON
 do tipo TERRESTRE, que tipo deve ser trocado
 para obter a melhor vantagem?",,,,,
-T039_094,39900e09fa26931356dc92a857c193b8,01DBBA4F,,,"Qual golpe pode causar dano quádruplo
+T039_094,39900e09fa26931356dc92a857c193b8,01DBBA4F,"¿Qué movimiento puede infligir el cuádruple de daño
+a #64?",,"Qual golpe pode causar dano quádruplo
 a #64?",,,,,
-T039_095,f796d199ecc6e355ac1d1f58e1de8589,01DBBA7F,,,"Qual é o atributo mais alto do
+T039_095,f796d199ecc6e355ac1d1f58e1de8589,01DBBA7F,"De los siguientes, ¿cuál es la estadística
+más alta de #64?",,"Qual é o atributo mais alto do
 #64?",,,,,
-T039_096,55b0358a24fe281294ffba082b86d412,01DBBAAE,,,"Qual golpe do tipo NORMAL
+T039_096,55b0358a24fe281294ffba082b86d412,01DBBAAE,"¿Qué movimiento de tipo NORMAL puede
+aprender #65?",,"Qual golpe do tipo NORMAL
 #65 pode aprender?",,,,,
-T039_097,e1c1db5c7f766292f33337526ca8036e,01DBBAE0,,,"Qual golpe pode ser aprendido pelo
+T039_097,e1c1db5c7f766292f33337526ca8036e,01DBBAE0,"¿Qué movimiento puede aprender
+#64?",,"Qual golpe pode ser aprendido pelo
 #64?",,,,,
-T039_098,b64177233c6319b56d79bb10bc640931,01DBBB02,,,"Qual POKéMON se beneficiaria por carregar
+T039_098,b64177233c6319b56d79bb10bc640931,01DBBB02,"¿Qué POKéMON se beneficiaría de llevar
+el objeto #65?",,"Qual POKéMON se beneficiaria por carregar
 o item #65?",,,,,
-T039_099,e79534b6993cdbb5f854b31ef9b4f68a,01DBBB39,,,"Qual POKéMON se beneficia por carregar uma
+T039_099,e79534b6993cdbb5f854b31ef9b4f68a,01DBBB39,"¿Qué POKéMON se beneficia de llevar una
+BOLA LUMINOSA?",,"Qual POKéMON se beneficia por carregar uma
 LIGHT BALL?",,,,,
-T039_100,5489096b28fdcc6e92a1b4b88bd8cc55,01DBBB6B,,,"Qual POKéMON pode passar um golpe de OVO
+T039_100,5489096b28fdcc6e92a1b4b88bd8cc55,01DBBB6B,"¿Qué POKéMON puede heredar un movimiento
+HUEVO si lo dejas en la GUARDERÍA?",,"Qual POKéMON pode passar um golpe de OVO
 quando fica na CRECHE?",,,,,
-T039_101,28418b73ec68997e8ef9a4d7143fabb2,01DBBBB0,,,Qual golpe de OVO #64 pode aprender?,,,,,
-T039_102,395c98c38f9dcd7ac169c76e1a8e5ee0,01DBBBCE,,,"Adoro falar de POKéMON. Qual é o meu
+T039_101,28418b73ec68997e8ef9a4d7143fabb2,01DBBBB0,¿Qué movimiento HUEVO puede aprender #64?,,Qual golpe de OVO #64 pode aprender?,,,,,
+T039_102,395c98c38f9dcd7ac169c76e1a8e5ee0,01DBBBCE,"Me encanta hablar de POKéMON. ¿Cómo me
+llamo?",,"Adoro falar de POKéMON. Qual é o meu
 nome?",,,,,
-T039_103,ee911e991ba53a1de7c46ec8a42a64fe,01DBBBFD,,,"O que acabei de dizer se aplica a qual batalha
+T039_103,ee911e991ba53a1de7c46ec8a42a64fe,01DBBBFD,"¿A qué combate de POKéMON se aplica lo que
+acabo de decir?",,"O que acabei de dizer se aplica a qual batalha
 de POKéMON?",,,,,
-T039_104,05f08232b72f4d14153177a68983d97f,01DBBC32,,,"Em que tipo de POKéMON CUBONE
+T039_104,05f08232b72f4d14153177a68983d97f,01DBBC32,"¿En qué tipo de POKéMON evoluciona
+CUBONE?",,"Em que tipo de POKéMON CUBONE
 se transforma?",,,,,
-T039_105,22813e241160c59c4aad94159c8f7e44,01DBBC5D,,,"Ao evoluir POKéMON, o que eu disse que você
+T039_105,22813e241160c59c4aad94159c8f7e44,01DBBC5D,"Al evolucionar POKéMON, ¿qué dije que
+debías tomar en cuenta?",,"Ao evoluir POKéMON, o que eu disse que você
 deve levar em consideração?",,,,,
-T039_106,eec69e9a03d4e34f3f21746f72fa44ed,01DBBC98,,,"Quantos tipos de POKéMON existem
+T039_106,eec69e9a03d4e34f3f21746f72fa44ed,01DBBC98,"¿Cuántos tipos de POKéMON hay en
+total?",,"Quantos tipos de POKéMON existem
 no total?",,,,,
-T039_107,1e85672d5a592943ef0449d1e6e5ea34,01DBBCC4,,,"SELFDESTRUCT não funciona contra qual
+T039_107,1e85672d5a592943ef0449d1e6e5ea34,01DBBCC4,"¿Contra qué tipo de POKéMON no funciona
+AUTODESTRUCCIÓN?",,"SELFDESTRUCT não funciona contra qual
 tipo de POKéMON?",,,,,
-T039_108,86b9f6c2e4a8d4a6bcf313a1c6dbbf77,01DBBCFE,,,"Onde recomendo que você estude e
+T039_108,86b9f6c2e4a8d4a6bcf313a1c6dbbf77,01DBBCFE,"¿Dónde recomiendo estudiar y repasar los
+datos?",,"Onde recomendo que você estude e
 revise os dados?",,,,,
-T039_109,2cb57acd6b0fa690413baa22f923ee8f,01DBBD33,,,"Falei sobre condições que parecem
+T039_109,2cb57acd6b0fa690413baa22f923ee8f,01DBBD33,"Te hablé de condiciones que parecen
+problemas de estado. ¿De cuál de estas
+hablaba?",,"Falei sobre condições que parecem
 semelhantes a problemas de status. De qual
 delas eu estava falando?",,,,,
-T039_110,833b25332da8dd2c6e2ead696d593f16,01DBBD9B,,,"Que tipo de golpe fica 1,5 vez mais forte
+T039_110,833b25332da8dd2c6e2ead696d593f16,01DBBD9B,"¿Qué tipo de movimiento aumenta su poder 1.5 veces
+cuando lo usa un POKéMON de tipo #47?",,"Que tipo de golpe fica 1,5 vez mais forte
 quando usado por um POKéMON do tipo #47?",,,,,
-T039_111,a6aae57d7096295e91d0234822c847ba,01DBBDE7,,,"Qual golpe cura todos os problemas de status
+T039_111,a6aae57d7096295e91d0234822c847ba,01DBBDE7,"¿Qué movimiento cura todos los problemas de
+estado de todos los POKéMON de tu equipo?",,"Qual golpe cura todos os problemas de status
 de todos os POKéMON da sua equipe?",,,,,
-T039_112,2fd6b23dc672bbfda2965aff13d8ab68,01DBBE31,,,"Qual é o efeito adicional do golpe
+T039_112,2fd6b23dc672bbfda2965aff13d8ab68,01DBBE31,"¿Cuál es el efecto adicional del movimiento
+#65?",,"Qual é o efeito adicional do golpe
 #65?",,,,,
-T039_113,57b6823cd48c78c30c79f08983fb8e9e,01DBBE5B,,,"Qual golpe causa dano e restaura
+T039_113,57b6823cd48c78c30c79f08983fb8e9e,01DBBE5B,"¿Qué movimiento causa daño y restaura
+los PS del usuario en la mitad del daño
+infligido?",,"Qual golpe causa dano e restaura
 os PS do usuário em metade do dano
 causado?",,,,,
-T039_114,9abdb932f7e093636635f5d300de1293,01DBBEAF,,,"Qual golpe causa dano independentemente
+T039_114,9abdb932f7e093636635f5d300de1293,01DBBEAF,"¿Qué movimiento causa daño sin importar
+las estadísticas de ATAQUE y DEFENSA?",,"Qual golpe causa dano independentemente
 dos atributos de ATAQUE e DEFESA?",,,,,
-T039_115,038060039a404e5e2cf4bdf300819a36,01DBBEF6,,,"O golpe DIG tem uma característica
+T039_115,038060039a404e5e2cf4bdf300819a36,01DBBEF6,"EXCAVAR tiene una característica bastante
+particular. ¿Cuál es?",,"O golpe DIG tem uma característica
 relativamente única. Qual é?",,,,,
-T039_116,e60797d0e91a45ed5a01b1deaec0b154,01DBBF30,,,"Qual golpe teve seu poder alterado em relação às
+T039_116,e60797d0e91a45ed5a01b1deaec0b154,01DBBF30,"¿A qué movimiento le cambiaron el poder
+respecto a las versiones Roja, Azul y Amarilla
+de POKéMON?",,"Qual golpe teve seu poder alterado em relação às
 versões Red, Blue e Yellow de
 POKéMON?",,,,,
-T039_117,05b954499cf2ed1ba6324b2712f90ed7,01DBBF88,,,"Qual condição os POKéMON do tipo #47
+T039_117,05b954499cf2ed1ba6324b2712f90ed7,01DBBF88,"¿Qué condición no suelen contraer los POKéMON de tipo #47
+?",,"Qual condição os POKéMON do tipo #47
 não sofrem facilmente?",,,,,
-T039_118,9ba0923551941f1b32b312100e66dfa8,01DBBFBF,,,"O que eu disse que era importante ao trocar de
+T039_118,9ba0923551941f1b32b312100e66dfa8,01DBBFBF,"¿Qué dije que era importante al cambiar de
+POKéMON?",,"O que eu disse que era importante ao trocar de
 POKéMON?",,,,,
-T039_119,975f667770282bbbcffb1004c270e127,01DBBFFB,,,"O atributo SPECIAL foi dividido em SPCL.ATK
+T039_119,975f667770282bbbcffb1004c270e127,01DBBFFB,"¿En qué estadística se dividió ESPECIAL,
+además de ATA.ESP.?",,"O atributo SPECIAL foi dividido em SPCL.ATK
 e qual outro?",,,,,
-T039_120,ed25fdb4aaf5454790057b61ee684a3e,01DBC02E,,,"O poder do golpe #65 depende
+T039_120,ed25fdb4aaf5454790057b61ee684a3e,01DBC02E,"¿De qué estadística depende el poder del movimiento #65
+?",,"O poder do golpe #65 depende
 de qual atributo?",,,,,
-T039_121,6d936517d47360dc0885e9a90f8ccb54,01DBC05A,,,"Que tipo de golpe fica mais forte se um
+T039_121,6d936517d47360dc0885e9a90f8ccb54,01DBC05A,"¿Qué tipo de movimiento aumenta su poder si un
+POKéMON lleva una PIEDRA DURA?",,"Que tipo de golpe fica mais forte se um
 POKéMON estiver carregando uma HARD STONE?",,,,,
-T039_122,55781b91d0010e8b9f7c11d0b98ff0d0,01DBC0A1,,,"Que tipo de golpe causará dano quádruplo em
+T039_122,55781b91d0010e8b9f7c11d0b98ff0d0,01DBC0A1,"¿Qué tipo de movimiento causará el cuádruple
+de daño a los POKéMON de tipo FUEGO y ROCA?",,"Que tipo de golpe causará dano quádruplo em
 POKéMON dos tipos FOGO e PEDRA?",,,,,
-T039_123,4cd960c97e26f0403a3b8cb3ac4d8eff,01DBC0F0,,,"Qual é o menor multiplicador de dano
+T039_123,4cd960c97e26f0403a3b8cb3ac4d8eff,01DBC0F0,"¿Cuál es el multiplicador de daño más bajo
+posible?",,"Qual é o menor multiplicador de dano
 possível?",,,,,
-T039_124,ad72d74c49fdcd919646f8bf18f26ff1,01DBC11F,,,"Qual das opções perde o efeito se os
+T039_124,ad72d74c49fdcd919646f8bf18f26ff1,01DBC11F,"De los siguientes, ¿cuál pierde
+eficacia si los POKéMON cambian?",,"Qual das opções perde o efeito se os
 POKéMON forem trocados?",,,,,
-T039_125,3f102405e343bd036f9358a23d5c4c62,01DBC15E,,,"Quanto dano um golpe de dano fixo causará em
+T039_125,3f102405e343bd036f9358a23d5c4c62,01DBC15E,"¿Cuánto daño causará un movimiento de daño fijo
+a un objetivo que usó REFLEJO?",,"Quanto dano um golpe de dano fixo causará em
 um alvo que usou REFLECT?",,,,,
-T039_126,f0c5ee65057798b1d97384d88e1d1498,01DBC1AC,,,"Qual golpe causará o dobro de dano em um
+T039_126,f0c5ee65057798b1d97384d88e1d1498,01DBC1AC,"¿Qué movimiento causará el doble de daño a un
+POKéMON que esté usando #65?",,"Qual golpe causará o dobro de dano em um
 POKéMON usando #65?",,,,,
-T039_127,9793074935a56519670d09c5e7e5863b,01DBC1EA,,,"Qual golpe é super eficaz contra POKéMON
+T039_127,9793074935a56519670d09c5e7e5863b,01DBC1EA,"¿Qué movimiento es supereficaz contra
+POKéMON de tipo AGUA y puede aprenderlo
+TYPHLOSION?",,"Qual golpe é super eficaz contra POKéMON
 do tipo ÁGUA e pode ser aprendido
 por TYPHLOSION?",,,,,
-T039_128,94178cc060217bfa2df1604c295b6f86,01DBC245,,,"O que eu disse para levar em conta ao
+T039_128,94178cc060217bfa2df1604c295b6f86,01DBC245,"¿Qué dije que debías tomar en cuenta al
+escoger tu POKéMON inicial?",,"O que eu disse para levar em conta ao
 escolher seu POKéMON inicial?",,,,,
-T039_129,8304d64746083017cc82165980c62f80,01DBC28C,,,"Que tipo de golpe não funciona contra
+T039_129,8304d64746083017cc82165980c62f80,01DBC28C,"¿Qué tipo de movimiento no funciona contra
+#65?",,"Que tipo de golpe não funciona contra
 #65?",,,,,
-T039_130,3c2ec50f53f8eb2dfd8e8730b9cf0c26,01DBC2BA,,,"Se o adversário for BLISSEY, qual golpe
+T039_130,3c2ec50f53f8eb2dfd8e8730b9cf0c26,01DBC2BA,"Si el rival es BLISSEY, ¿qué movimiento
+causará más daño?",,"Se o adversário for BLISSEY, qual golpe
 causará mais dano?",,,,,
-T039_131,3f7cb66e227803051fae78335999cfa6,01DBC2FF,,,"#65 corrige qual problema de
+T039_131,3f7cb66e227803051fae78335999cfa6,01DBC2FF,"¿Qué problema de estado corrige #65
+?",,"#65 corrige qual problema de
 status?",,,,,
-T039_132,ba1a937048da2764cedb8e267702b03f,01DBC322,,,"Se #65 for a mãe,
+T039_132,ba1a937048da2764cedb8e267702b03f,01DBC322,"Si #65 es el progenitor hembra,
+¿qué POKéMON saldrá de su HUEVO?",,"Se #65 for a mãe,
 qual POKéMON nascerá do seu OVO?",,,,,
-T039_133,fafbf4c8e8ea683c220f52a453913154,01DBC366,,,"Qual item dobra o poder de ataque físico
+T039_133,fafbf4c8e8ea683c220f52a453913154,01DBC366,"¿Qué objeto duplica el poder de ataque físico
+de CUBONE?",,"Qual item dobra o poder de ataque físico
 de CUBONE?",,,,,
-T039_134,81e1725d583df7822584c5f638b77962,01DBC39E,,,"THUNDER WAVE não funciona contra
+T039_134,81e1725d583df7822584c5f638b77962,01DBC39E,"ONDA TRUENO no es eficaz contra
+POKéMON de qué tipo?",,"THUNDER WAVE não funciona contra
 POKéMON de qual tipo?",,,,,
-T039_135,3a3f6043818af9684d54c4aa2f7f5e1a,01DBC3D9,,,Qual golpe aumenta a VELOCIDADE?,,,,,
-T039_136,76161e4368b7e0d08a2a56c6c8b9a1f4,01DBC3F5,,,"Se STARMIE fosse aprender um golpe
+T039_135,3a3f6043818af9684d54c4aa2f7f5e1a,01DBC3D9,¿Qué movimiento aumenta la VELOCIDAD?,,Qual golpe aumenta a VELOCIDADE?,,,,,
+T039_136,76161e4368b7e0d08a2a56c6c8b9a1f4,01DBC3F5,"Si quieres enseñarle a STARMIE un movimiento
+que odia, ¿cuál de los siguientes deberías
+enseñarle?",,"Se STARMIE fosse aprender um golpe
 que odeia, qual dos seguintes deveria
 aprender?",,,,,
-T039_137,6adaaacd8f941579acc1e24cd01c92b0,01DBC44A,,,"O poder de qual golpe dobra se ele for usado
+T039_137,6adaaacd8f941579acc1e24cd01c92b0,01DBC44A,"¿Qué movimiento duplica su poder si se usa
+después de HACERSE BOLITA?",,"O poder de qual golpe dobra se ele for usado
 depois de DEFENSE CURL?",,,,,
-T039_138,9f73cd8a97bf1b4fdaa3eda93a545631,01DBC489,,,"O poder de qual golpe dobra se for usado
+T039_138,9f73cd8a97bf1b4fdaa3eda93a545631,01DBC489,"¿Qué movimiento duplica su poder si se usa
+contra un objetivo que usó REDUCCIÓN?",,"O poder de qual golpe dobra se for usado
 contra um alvo que usou MINIMIZE?",,,,,
-T039_139,877366a02e43cf5b8bb0559711ae8ea7,01DBC4D3,,,"Trocar de POKéMON é muito importante.
+T039_139,877366a02e43cf5b8bb0559711ae8ea7,01DBC4D3,"Cambiar de POKéMON es muy importante.
+¿Qué se necesita para cambiar?",,"Trocar de POKéMON é muito importante.
 O que é necessário para trocar?",,,,,
-T039_140,9f2679610be3e908fd6d1fc139a3e2a0,01DBC519,,,"Qual golpe fica 1,5 vez mais forte se for
+T039_140,9f2679610be3e908fd6d1fc139a3e2a0,01DBC519,"¿Qué tipo de movimiento aumenta su poder 1.5 veces
+si lo usa TAUROS?",,"Qual golpe fica 1,5 vez mais forte se for
 usado por TAUROS?",,,,,
-T039_141,88b587ee6e3a480af7956449161a5061,01DBC555,,,"Qual golpe do tipo NORMAL pode ser aprendido
+T039_141,88b587ee6e3a480af7956449161a5061,01DBC555,"¿Qué movimiento de tipo NORMAL puede aprender
+MEGANIUM?",,"Qual golpe do tipo NORMAL pode ser aprendido
 por MEGANIUM?",,,,,
-T039_142,001f51b89e8b7d25dc8ce2aaa02a30a5,01DBC588,,,"Uma CLEFAIRY selvagem pode estar carregando
+T039_142,001f51b89e8b7d25dc8ce2aaa02a30a5,01DBC588,"Un CLEFAIRY salvaje podría llevar un objeto
+que no sea una BAYA MISTERIO.
+¿Cuál sería?",,"Uma CLEFAIRY selvagem pode estar carregando
 um item além de MYSTERYBERRY.
 Que item é esse?",,,,,
-T039_143,48304fcd015d0350f64b1add2dcea511,01DBC5D9,,,"Seria fácil conseguir um OVO entre
+T039_143,48304fcd015d0350f64b1add2dcea511,01DBC5D9,"¿Entre el macho y la hembra
+de qué tipo de POKéMON sería
+fácil encontrar un HUEVO?",,"Seria fácil conseguir um OVO entre
 o macho e a fêmea de que tipo de
 POKéMON?",,,,,
-T039_144,fe49ac367a55daebc88cec30ea1dd2fd,01DBC62F,,,"Qual dos seguintes POKéMON é o
+T039_144,fe49ac367a55daebc88cec30ea1dd2fd,01DBC62F,"¿Cuál de los siguientes POKéMON es
+#47?",,"Qual dos seguintes POKéMON é o
 #47?",,,,,
-T039_145,92190ef203f8a5fcdd2566a69cb07fb1,01DBC656,,,"UMBREON é um POKéMON preto. Qual
+T039_145,92190ef203f8a5fcdd2566a69cb07fb1,01DBC656,"UMBREON es un POKéMON negro. ¿Qué
+POKéMON es #47?",,"UMBREON é um POKéMON preto. Qual
 POKéMON é o #47?",,,,,
-T039_146,add7db7aa6416e9e4baa974fb741cad9,01DBC688,,,"OCTILLERY é um POKéMON vermelho. Qual
+T039_146,add7db7aa6416e9e4baa974fb741cad9,01DBC688,"OCTILLERY es un POKéMON rojo. ¿Qué
+POKéMON es #47?",,"OCTILLERY é um POKéMON vermelho. Qual
 POKéMON é o #47?",,,,,
-T039_147,7bb7bca369f321ec68edb5075b148805,01DBC6BA,,,"HYPNO é um POKéMON amarelo. Qual POKéMON
+T039_147,7bb7bca369f321ec68edb5075b148805,01DBC6BA,"HYPNO es un POKéMON amarillo. ¿Qué POKéMON
+es #47?",,"HYPNO é um POKéMON amarelo. Qual POKéMON
 é o #47?",,,,,
-T039_148,240d8a4b1cebb3873a8fae3cf131c557,01DBC6EB,,,"WOOPER é um POKéMON azul. Qual POKéMON
+T039_148,240d8a4b1cebb3873a8fae3cf131c557,01DBC6EB,"WOOPER es un POKéMON azul. ¿Qué POKéMON
+es #47?",,"WOOPER é um POKéMON azul. Qual POKéMON
 é o #47?",,,,,
-T039_149,f5af9dcac0b4787e9f578a45651c5ca6,01DBC71B,,,Que POKéMON é este?,,,,,
-T039_150,4d8d269dc1b4f205a23aa8b20776aff4,01DBC731,,,O grito de qual POKéMON é este?,,,,,
-T039_151,8c465f98dca1ba5966eeb9955916d662,01DBC753,,,"O nome de qual POKéMON começa com as
+T039_149,f5af9dcac0b4787e9f578a45651c5ca6,01DBC71B,¿Qué POKéMON es este?,,Que POKéMON é este?,,,,,
+T039_150,4d8d269dc1b4f205a23aa8b20776aff4,01DBC731,¿De qué POKéMON es este grito?,,O grito de qual POKéMON é este?,,,,,
+T039_151,8c465f98dca1ba5966eeb9955916d662,01DBC753,"¿Qué POKéMON empieza su nombre con las
+letras ""#47""?",,"O nome de qual POKéMON começa com as
 letras ""#47""?",,,,,
-T039_152,21d9544ceaa72f74d6daad2eae7cce25,01DBC787,,,"PORYGON começa com as letras ""PO"".
+T039_152,21d9544ceaa72f74d6daad2eae7cce25,01DBC787,"PORYGON empieza con las letras ""PO"".
+¿Qué POKéMON empieza su nombre con las
+letras ""#47""?",,"PORYGON começa com as letras ""PO"".
 O nome de qual POKéMON começa com as
 letras ""#47""?",,,,,
-T039_153,53530b02d50fc1c4cab286338f6414a6,01DBC7E1,,,"PARASECT começa com as letras ""PA"".
+T039_153,53530b02d50fc1c4cab286338f6414a6,01DBC7E1,"PARASECT empieza con las letras ""PA"".
+¿Qué POKéMON empieza su nombre con las
+letras ""#47""?",,"PARASECT começa com as letras ""PA"".
 O nome de qual POKéMON começa com as
 letras ""#47""?",,,,,
-T039_154,7710fcba2e0deb9e1d925d9b433aefc3,01DBC83C,,,"PICHU começa com as letras ""PI"". O nome de
+T039_154,7710fcba2e0deb9e1d925d9b433aefc3,01DBC83C,"PICHU empieza con las letras ""PI"". ¿Qué
+POKéMON empieza su nombre con las letras
+""#47""?",,"PICHU começa com as letras ""PI"". O nome de
 qual POKéMON começa com as letras
 ""#47""?",,,,,
-T039_155,1ffd9e753c8054cc61456ac7fac1ac89,01DBC894,,,preto,,,,,
-T039_156,bda9643ac6601722a28f238714274da4,01DBC89A,,,vermelho,,,,,
-T039_157,d487dd0b55dfcacdd920ccbdaeafa351,01DBC89E,,,amarelo,,,,,
-T039_158,48d6215903dff56238e52e8891380c8f,01DBC8A5,,,azul,,,,,
-T039_159,35fcc022f293e1026af20501de189d88,01DBC8AA,,,EARL,,,,,
-T039_160,5a34aa08a16ab3afcb054fac6a2710ee,01DBC8AF,,,ERNEST,,,,,
-T039_161,e6b391a8d2c4d45902a23a8b6585703d,01DBC8B6,,,URL,,,,,
-T039_162,cd890ff50d3ade7ee866656ad0bf25cf,01DBC8BA,,,OAK,,,,,
-T039_163,d0a2729356263156d63de03cab53074d,01DBC8BE,,,BILL,,,,,
-T039_164,e591a6135ee0a3a0ea90a4783be8a169,01DBC8C3,,,ELM,,,,,
-T039_165,282a473a1d16b1b337f27b0d01396755,01DBC8C7,,,SETH,,,,,
-T039_166,570c7e85f740a56abaf836b5f76bc073,01DBC8CC,,,APAGADOR DE GOLPES,,,,,
-T039_167,cfcd208495d565ef66e7dff9f98764da,01DBC8D9,,,0,,,,,
-T039_168,c4ca4238a0b923820dcc509a6f75849b,01DBC8DB,,,1,,,,,
-T039_169,c81e728d9d4c2f636f067f89cc14862c,01DBC8DD,,,2,,,,,
-T039_170,eccbc87e4b5ce2fe28308fd9f2a7baf3,01DBC8DF,,,3,,,,,
-T039_171,a87ff679a2f3e71d9181a67b7542122c,01DBC8E1,,,4,,,,,
-T039_172,e4da3b7fbbce2345d7772b0674a318d5,01DBC8E3,,,5,,,,,
-T039_173,1679091c5a880faf6fb5e6087eb1b2dc,01DBC8E5,,,6,,,,,
-T039_174,8f14e45fceea167a5a36dedd4bea2543,01DBC8E7,,,7,,,,,
-T039_175,c9f0f895fb98ab9159f51fd0297e236d,01DBC8E9,,,8,,,,,
-T039_176,c20ad4d76fe97759aa27a0c99bff6710,01DBC8EB,,,12,,,,,
-T039_177,aab3238922bcc25a6f606eb525ffdc56,01DBC8EE,,,14,,,,,
-T039_178,70efdf2ec9b086079795c442636b55fb,01DBC8F1,,,17,,,,,
-T039_179,1f0e3dad99908345f7439f8ffabdffc4,01DBC8F4,,,19,,,,,
-T039_180,98f13708210194c475687be6106a3b84,01DBC8F7,,,20,,,,,
-T039_181,1ff1de774005f8da13f42943881c655f,01DBC8FA,,,24,,,,,
-T039_182,02e74f10e0327ad868d138f2b4fdd6f0,01DBC8FD,,,27,,,,,
-T039_183,02a82e0d2593a3116cf3e98ad291c7ab,01DBC900,,,COPA PEQUENA,,,,,
-T039_184,10a0c40e0d18438c0455c489b6551dc8,01DBC90B,,,BATALHAR AGORA,,,,,
-T039_185,45c48cce2e2d7fbdea1afc51c7c6ad26,01DBC916,,,9,,,,,
-T039_186,554db45835c9061978e1d2005892c616,01DBC918,,,COPA SUPREMA,,,,,
-T039_187,9bee1ebdb10ed4c5903779b958ae8e7a,01DBC922,,,Todas as Batalhas,,,,,
-T039_188,767bd4aac4a2bbca30f64a64bc0dbf49,01DBC92E,,,Batalha de Evento,,,,,
-T039_189,6adf97f83acf6453d4a6a4b1070f3754,01DBC93B,,,Nenhum,,,,,
-T039_190,dd3aabadc3c8dfe8aaca04955400e228,01DBC940,,,Botão Z,,,,,
-T039_191,194aec8ce32ce2ebaea534b8f7e9bab1,01DBC949,,,Botão A,,,,,
-T039_192,220c1fcfaf74948799cbd8e49db3d8c7,01DBC952,,,Botão B,,,,,
-T039_193,390af1934b020aabd57c57c4ee46f712,01DBC95B,,,Botão C,,,,,
-T039_194,7f41693d06f620562d06924bbdb4a598,01DBC964,,,Botão D,,,,,
-T039_195,f5d8ad1587f0394f8e6294a5943ef75d,01DBC96D,,,"
+T039_155,1ffd9e753c8054cc61456ac7fac1ac89,01DBC894,negro,,preto,,,,,
+T039_156,bda9643ac6601722a28f238714274da4,01DBC89A,rojo,,vermelho,,,,,
+T039_157,d487dd0b55dfcacdd920ccbdaeafa351,01DBC89E,amarillo,,amarelo,,,,,
+T039_158,48d6215903dff56238e52e8891380c8f,01DBC8A5,azul,,azul,,,,,
+T039_159,35fcc022f293e1026af20501de189d88,01DBC8AA,EARL,,EARL,,,,,
+T039_160,5a34aa08a16ab3afcb054fac6a2710ee,01DBC8AF,ERNEST,,ERNEST,,,,,
+T039_161,e6b391a8d2c4d45902a23a8b6585703d,01DBC8B6,URL,,URL,,,,,
+T039_162,cd890ff50d3ade7ee866656ad0bf25cf,01DBC8BA,OAK,,OAK,,,,,
+T039_163,d0a2729356263156d63de03cab53074d,01DBC8BE,BILL,,BILL,,,,,
+T039_164,e591a6135ee0a3a0ea90a4783be8a169,01DBC8C3,ELM,,ELM,,,,,
+T039_165,282a473a1d16b1b337f27b0d01396755,01DBC8C7,SETH,,SETH,,,,,
+T039_166,570c7e85f740a56abaf836b5f76bc073,01DBC8CC,QUITAMOVIMIENTOS,,APAGADOR DE GOLPES,,,,,
+T039_167,cfcd208495d565ef66e7dff9f98764da,01DBC8D9,0,,0,,,,,
+T039_168,c4ca4238a0b923820dcc509a6f75849b,01DBC8DB,1,,1,,,,,
+T039_169,c81e728d9d4c2f636f067f89cc14862c,01DBC8DD,2,,2,,,,,
+T039_170,eccbc87e4b5ce2fe28308fd9f2a7baf3,01DBC8DF,3,,3,,,,,
+T039_171,a87ff679a2f3e71d9181a67b7542122c,01DBC8E1,4,,4,,,,,
+T039_172,e4da3b7fbbce2345d7772b0674a318d5,01DBC8E3,5,,5,,,,,
+T039_173,1679091c5a880faf6fb5e6087eb1b2dc,01DBC8E5,6,,6,,,,,
+T039_174,8f14e45fceea167a5a36dedd4bea2543,01DBC8E7,7,,7,,,,,
+T039_175,c9f0f895fb98ab9159f51fd0297e236d,01DBC8E9,8,,8,,,,,
+T039_176,c20ad4d76fe97759aa27a0c99bff6710,01DBC8EB,12,,12,,,,,
+T039_177,aab3238922bcc25a6f606eb525ffdc56,01DBC8EE,14,,14,,,,,
+T039_178,70efdf2ec9b086079795c442636b55fb,01DBC8F1,17,,17,,,,,
+T039_179,1f0e3dad99908345f7439f8ffabdffc4,01DBC8F4,19,,19,,,,,
+T039_180,98f13708210194c475687be6106a3b84,01DBC8F7,20,,20,,,,,
+T039_181,1ff1de774005f8da13f42943881c655f,01DBC8FA,24,,24,,,,,
+T039_182,02e74f10e0327ad868d138f2b4fdd6f0,01DBC8FD,27,,27,,,,,
+T039_183,02a82e0d2593a3116cf3e98ad291c7ab,01DBC900,COPA MINI,,COPA PEQUENA,,,,,
+T039_184,10a0c40e0d18438c0455c489b6551dc8,01DBC90B,COMBATIR AHORA,,BATALHAR AGORA,,,,,
+T039_185,45c48cce2e2d7fbdea1afc51c7c6ad26,01DBC916,9,,9,,,,,
+T039_186,554db45835c9061978e1d2005892c616,01DBC918,COPA PRINCIPAL,,COPA SUPREMA,,,,,
+T039_187,9bee1ebdb10ed4c5903779b958ae8e7a,01DBC922,Todos los combates,,Todas as Batalhas,,,,,
+T039_188,767bd4aac4a2bbca30f64a64bc0dbf49,01DBC92E,Combate de evento,,Batalha de Evento,,,,,
+T039_189,6adf97f83acf6453d4a6a4b1070f3754,01DBC93B,Ninguno,,Nenhum,,,,,
+T039_190,dd3aabadc3c8dfe8aaca04955400e228,01DBC940,Botón Z,,Botão Z,,,,,
+T039_191,194aec8ce32ce2ebaea534b8f7e9bab1,01DBC949,Botón A,,Botão A,,,,,
+T039_192,220c1fcfaf74948799cbd8e49db3d8c7,01DBC952,Botón B,,Botão B,,,,,
+T039_193,390af1934b020aabd57c57c4ee46f712,01DBC95B,Botón C,,Botão C,,,,,
+T039_194,7f41693d06f620562d06924bbdb4a598,01DBC964,Botón D,,Botão D,,,,,
+T039_195,f5d8ad1587f0394f8e6294a5943ef75d,01DBC96D,"
++ Cruz de control",,"
 + Direcional",,,,,
-T039_196,749ac7cbb31c206e9137144b95a50b63,01DBC97C,,,Acelera,,,,,
-T039_197,c8c7a369d0f407f8d0711112d60100ce,01DBC986,,,Desacelera,,,,,
-T039_198,24e8d747e65fd697cbb67e7e05178cca,01DBC991,,,Se encolhe,,,,,
-T039_199,7ea0dfa204bdcd76ace7644cb3af8300,01DBC99A,,,Endurece,,,,,
-T039_200,be75e24c8efdfbf51eeedcfccb142ea0,01DBC9A2,,,Aumenta,,,,,
-T039_201,0d380780cf94d755beef9809a8934385,01DBC9AC,,,Diminui,,,,,
-T039_202,cfb3f67c4cc05eb2157187d18bfdcdcb,01DBC9B6,,,Fica mais fácil,,,,,
-T039_203,aac5547e06508ea36db8141d1d258efb,01DBC9C2,,,Fica com sono,,,,,
-T039_204,88fe07e8f0a38b602aaa22f518a82012,01DBC9CE,,,Fica mais difícil,,,,,
-T039_205,41fc0f91110901360a582f6a908b1a1d,01DBC9DA,,,Sentimentos,,,,,
-T039_206,fc695b213343c13c886e3cc970d264ba,01DBC9E3,,,Golpes,,,,,
-T039_207,1441df6b1c10f910ccdc400e40b5fce9,01DBC9E9,,,Clima,,,,,
-T039_208,452a7601dbc6f2c38aa89e68bda8b603,01DBC9F1,,,Atributos,,,,,
-T039_209,7b9cf007806ed854cd12ab800c8a982b,01DBC9F7,,,Local,,,,,
-T039_210,cb0a59495dfabbf78b33afa5ea3aa341,01DBC9FD,,,BIBLIOTECA,,,,,
-T039_211,8df129806ec688f8b8b1fc536438ed8b,01DBCA05,,,ESTÁDIO,,,,,
-T039_212,5ec378726d0d503e5625c5d5a6faeac4,01DBCA0D,,,GB TOWER,,,,,
-T039_213,cd12547f90822ee3aad32a32dea01f7d,01DBCA16,,,LABORATÓRIO POKéMON,,,,,
-T039_214,5898499b59a06408c9186ca299bdc5db,01DBCA22,,,Meu Quarto,,,,,
-T039_215,d0b64589fb6dd7f97d51e57f9c0caa93,01DBCA2A,,,CIDADE DE NEW BARK,,,,,
-T039_216,1c51bf691191b229f8549c5bc1c79ba6,01DBCA38,,,USINA DE ENERGIA,,,,,
-T039_217,c5f77221f10bce86291a4fbc71afc14c,01DBCA44,,,MANSÃO POKéMON,,,,,
-T039_218,1c51bf691191b229f8549c5bc1c79ba6,01DBCA54,,,USINA DE ENERGIA,,,,,
-T039_219,478d70098cce411e031883a39f739524,01DBCA60,,,SILVER CAVE,,,,,
-T039_220,45349a1c5682e8820861d8f7ca13efbc,01DBCA6C,,,CIDADE DE GOLDENROD,,,,,
-T039_221,62026c9a8b991512474a3369deeb2550,01DBCA7B,,,POÇO SLOWPOKE,,,,,
-T039_222,3a9d1818d0d7f5646e63465baf7d366f,01DBCA89,,,Veneno,,,,,
-T039_223,8244b6f24fdf45c12569d16abb3ffe48,01DBCA90,,,Paralisia,,,,,
-T039_224,11635778f116ce6922f6068638a39028,01DBCA9A,,,Queimadura,,,,,
-T039_225,243924bfd56a682be235638b53961e09,01DBCA9F,,,Sono,,,,,
-T039_226,68abcc3d0869f8a52c2b286b3c511dd3,01DBCAA5,,,Congelado,,,,,
-T039_227,54894e44b2caf1104cfb21288a0e449e,01DBCAAC,,,Confusão,,,,,
-T039_228,f4585aa757a34d8abb06dfb83c8243ef,01DBCAB6,,,CURSE,,,,,
-T039_229,12edb945ea92bb0ac2133aa5b549f79d,01DBCABC,,,NIGHTMARE,,,,,
-T039_230,269c6adabfee8035f1271ace401d7413,01DBCAC6,,,ATTRACT,,,,,
-T039_231,16d1bfa931066fc5c7876947e11295af,01DBCACE,,,Recuo,,,,,
-T039_232,3cbaed5f8be481b777798935a4c9c845,01DBCAD5,,,LEECH SEED,,,,,
-T039_233,dac303a913d77fc43c8e23bcf946d39c,01DBCAE0,,,TOXIC,,,,,
-T039_234,39ed73949319329361607ea6e8fb856c,01DBCAE6,,,Desmaiou,,,,,
-T039_235,c6ddd0f72ff2fd344693b9ca8d483871,01DBCAEE,,,ATAQUE,,,,,
-T039_236,65a59338b99aee6a451e86b17b462b5a,01DBCAF5,,,VELOCIDADE,,,,,
-T039_237,97f380976e65f683a02ec855289ebfc0,01DBCAFB,,,DEFESA,,,,,
-T039_238,911bb5d4c008802f614ec9dc131f57a3,01DBCB03,,,DEF.ESP,,,,,
-T039_239,945065c49f8756fe837f3bb77d3d8a06,01DBCB0C,,,ATQ.ESP,,,,,
-T039_240,a72e4a34f10af98a9814d865e717399f,01DBCB15,,,ESPECIAL,,,,,
-T039_241,e6fc8ce107f2bdf0955f021a391514ce,01DBCB1D,,,PS,,,,,
-T039_242,4baee84af7a92177c9064ddc2fc010ce,01DBCB20,,,PP,,,,,
-T039_243,4cf8b511015443a661197f977bcf1918,01DBCB23,,,SELFDESTRUCT,,,,,
-T039_244,a38212126678f7fac595493e69064fc9,01DBCB30,,,EXPLOSION,,,,,
-T039_245,127ea4cb35348a9da6b9e67f12a467ac,01DBCB3A,,,Dano fixo,,,,,
-T039_246,c945ade4bf8e82c50fc8ad5257c3656e,01DBCB45,,,ataque físico,,,,,
-T039_247,c72fb69c7344798a5d32e62906d780ae,01DBCB55,,,ataque especial,,,,,
-T039_248,a2bec276a54439fe011eb523b845dac5,01DBCB64,,,RETURN,,,,,
-T039_249,194493634d790ccdb037e77b08231b32,01DBCB6B,,,STRUGGLE,,,,,
-T039_250,2342d1783901e9030f418cc8c8644c76,01DBCB74,,,Igual ao nível,,,,,
-T039_251,98f13708210194c475687be6106a3b84,01DBCB86,,,20,,,,,
-T039_252,34173cb38f07f89ddbebc2ac9128303f,01DBCB89,,,30,,,,,
-T039_253,1c383cd30b7c298ab50293adfecb7b18,01DBCB8C,,,35,,,,,
-T039_254,d645920e395fedad7bbbed0eca3fe2e0,01DBCB8F,,,40,,,,,
-T039_255,6c8349cc7260ae62e3b1396831a8398f,01DBCB92,,,45,,,,,
-T039_256,b53b3a3d6ab90ce0268229151c9bde11,01DBCB95,,,55,,,,,
-T039_257,0f3649ad343ef4bb93e140b45ddfd39b,01DBCB98,,,Golpe de 2 turnos,,,,,
-T039_258,127ea4cb35348a9da6b9e67f12a467ac,01DBCBA6,,,Dano fixo,,,,,
-T039_259,787ea4d5bdba008f5d4d7f3797a48af4,01DBCBB1,,,Corta PS pela metade,,,,,
-T039_260,bbf6ef5ddb76bbdbfc03f1a6575a1587,01DBCBBB,,,Ataca primeiro,,,,,
-T039_261,89634a9a53800d98197a2d9640f078aa,01DBCBC9,,,Sempre acerta,,,,,
-T039_262,659b9e8c88b1dcae8cba2c29afdc33ec,01DBCBD5,,,Devolve o dano,,,,,
-T039_263,cd413f740dd4d3a19a8d1c0dcdc019ae,01DBCBE4,,,Muda o clima,,,,,
-T039_264,cfc036de320812b546c5095ea53f7ba5,01DBCBF4,,,Muda o tipo,,,,,
-T039_265,ca679881425b3151c4bd15a52863c6cb,01DBCC01,,,Recupera PS,,,,,
-T039_266,93cba07454f06a4a960172bbd6e2a435,01DBCC0D,,,Sim,,,,,
-T039_267,bafd7322c6e97d25b6299b5d6fe8920b,01DBCC11,,,Não,,,,,
-T039_268,0405b1b31450a3a70f793f3fc031e618,01DBCC14,,,Faz desmaiar,,,,,
-T039_269,16d1bfa931066fc5c7876947e11295af,01DBCC24,,,Recuo,,,,,
-T039_270,dbe032e2e314412a932c89fdc564ac46,01DBCC2B,,,Resistir,,,,,
-T039_271,e14198ce0af2d4f0e80e6236fa190e29,01DBCC35,,,Desmaiar,,,,,
-T039_272,ce62d4dfb1a6c96a800a8a091a828924,01DBCC3E,,,Usar SELFDESTRUCT,,,,,
-T039_273,2063ee13ed20e2d2a422983c1f94b28b,01DBCC4E,,,Usar ROAR,,,,,
-T039_274,eaff7bbc63bf7bde5c24e0f95d5804a2,01DBCC56,,,Fortalece golpes,,,,,
-T039_275,ca679881425b3151c4bd15a52863c6cb,01DBCC66,,,Recupera PS,,,,,
-T039_276,9efced6e4c56081c84463b78843e5dbb,01DBCC72,,,Recupera PP,,,,,
-T039_277,48e9f35b5ea91ff0b4a8a68301d1bd3e,01DBCC7E,,,Desperta,,,,,
-T039_278,078db0279b89d7698951ae4dcc9418aa,01DBCC86,,,Derrete o gelo,,,,,
-T039_279,434bbd69bcf7a86b7decf465003d15a1,01DBCC90,,,Cura confusão,,,,,
-T039_280,e10acae2ebdb717e2903fb089ece5ff8,01DBCCA0,,,Cura envenenamento,,,,,
-T039_281,d2c70de876f28d55ae9cb6218e18f57f,01DBCCAD,,,Cura paralisia,,,,,
-T039_282,0e68c031e469f91cb0732d2eed67017b,01DBCCBD,,,Cura queimaduras,,,,,
-T039_283,bbf6ef5ddb76bbdbfc03f1a6575a1587,01DBCCC9,,,Ataca primeiro,,,,,
-T039_284,1e9211164d98d1484182199aa99f220f,01DBCCD7,,,Faz hesitar,,,,,
-T039_285,6ea2ef7311b482724a9b7b0bc0dd85c6,01DBCCE8,,,480,,,,,
-T039_286,8248a99e81e752cb9b41da3fc43fbe7f,01DBCCEC,,,1140,,,,,
-T039_287,f4a331b7a22d1b237565d8813a34d8ac,01DBCCF1,,,1440,,,,,
-T039_288,fe2d010308a6b3799a3d9c728ee74244,01DBCCF6,,,1200,,,,,
-T039_289,f033ab37c30201f73f142449d037028d,01DBCCFB,,,80,,,,,
-T039_290,b73ce398c39f506af761d2277d853a92,01DBCCFE,,,160,,,,,
-T039_291,c4ca4238a0b923820dcc509a6f75849b,01DBCD02,,,1,,,,,
-T039_292,e4da3b7fbbce2345d7772b0674a318d5,01DBCD04,,,5,,,,,
-T039_293,d3d9446802a44259755d38e6d163e820,01DBCD06,,,10,,,,,
-T039_294,aab3238922bcc25a6f606eb525ffdc56,01DBCD09,,,14,,,,,
-T039_295,9bf31c7ff062936a96d3c8bd1f8f2ff3,01DBCD0C,,,15,,,,,
-T039_296,6f4922f45568161a8cdf4ad2299f6d23,01DBCD0F,,,18,,,,,
-T039_297,98f13708210194c475687be6106a3b84,01DBCD12,,,20,,,,,
-T039_298,8e296a067a37563370ded05f5a3bf3ec,01DBCD15,,,25,,,,,
-T039_299,34173cb38f07f89ddbebc2ac9128303f,01DBCD18,,,30,,,,,
-T039_300,1c383cd30b7c298ab50293adfecb7b18,01DBCD1B,,,35,,,,,
-T039_301,d645920e395fedad7bbbed0eca3fe2e0,01DBCD1E,,,40,,,,,
-T039_302,6c8349cc7260ae62e3b1396831a8398f,01DBCD21,,,45,,,,,
-T039_303,c0c7c76d30bd3dcaefc96f40275bdc0a,01DBCD24,,,50,,,,,
-T039_304,b53b3a3d6ab90ce0268229151c9bde11,01DBCD27,,,55,,,,,
-T039_305,072b030ba126b2f4b2374f342be9ed44,01DBCD2A,,,60,,,,,
-T039_306,fc490ca45c00b1249bbe3554a4fdf6fb,01DBCD2D,,,65,,,,,
-T039_307,7cbbc409ec990f19c78c75bd1e06f215,01DBCD30,,,70,,,,,
-T039_308,d09bf41544a3365a46c9077ebb5e35c3,01DBCD33,,,75,,,,,
-T039_309,f033ab37c30201f73f142449d037028d,01DBCD36,,,80,,,,,
-T039_310,3ef815416f775098fe977004015c6193,01DBCD39,,,85,,,,,
-T039_311,8613985ec49eb8f757ae6439e879bb2a,01DBCD3C,,,90,,,,,
-T039_312,812b4ba287f5ee0bc9d43bbf5bbe87fb,01DBCD3F,,,95,,,,,
-T039_313,f899139df5e1059396431415e770c6dd,01DBCD42,,,100,,,,,
-T039_314,da4fb5c6e93e74d3df8527599fa62642,01DBCD46,,,120,,,,,
-T039_315,1385974ed5904a438616ff7bdb3f7439,01DBCD4A,,,140,,,,,
-T039_316,7ef605fc8dba5425d6965fbd4c8fbe1f,01DBCD4E,,,150,,,,,
-T039_317,3644a684f98ea8fe223c713b77189a77,01DBCD52,,,200,,,,,
-T039_318,6c9882bbac1c7093bd25041881277658,01DBCD56,,,250,,,,,
-T039_319,1846cdbb1781ea32332fe1d46aeb470f,01DBCD5A,,,Não muda,,,,,
-T039_320,960b594fec65ccf236000bb7cfd36021,01DBCD69,,,Cai pela metade,,,,,
-T039_321,d377a814a535e903b00f35c7e07acfb9,01DBCD77,,,Dobra,,,,,
-T039_322,fb9909597204e6bc21be70ee60a832e7,01DBCD7F,,,Quadruplica,,,,,
-T039_323,7d857f7f3b099158dba8fcb53e8fdd9f,01DBCD8A,,,Devolve em dobro,,,,,
-T039_324,772d2846db71ffd9bcbe580a58b1a3fe,01DBCD98,,,É absorvido,,,,,
-T039_325,5712d3ceddb9e5257851f4c2afcf7793,01DBCDA6,,,Não tem efeito,,,,,
-T039_326,2bf36235c5644a227d5fd3b4c2e03fe8,01DBCDB4,,,Ponto fraco,,,,,
-T039_327,97f380976e65f683a02ec855289ebfc0,01DBCDBF,,,DEFESA,,,,,
-T039_328,945065c49f8756fe837f3bb77d3d8a06,01DBCDC7,,,ATQ.ESP,,,,,
-T039_329,c6ddd0f72ff2fd344693b9ca8d483871,01DBCDD0,,,ATAQUE,,,,,
-T039_330,e6fc8ce107f2bdf0955f021a391514ce,01DBCDD7,,,PS,,,,,
-T039_331,30a90cd89c2fdaa1bd138737b7d73634,01DBCDDA,,,POKéMON macho,,,,,
-T039_332,e96fa1f0b3b21e1b3856f9bfc532472c,01DBCDE7,,,POKéMON domesticado,,,,,
-T039_333,7b0d1b6cf4fa87e9ab2b760bd83cda5e,01DBCDF5,,,POKéMON fofo,,,,,
-T039_334,f4885a4bdfe764f4b73038e7da7dc96c,01DBCE02,,,POKéMON fêmeas,,,,,
-T039_335,473dc3b1dac4d3d3e1f745900b44ef98,01DBCE11,,,Mesmo POKéMON,,,,,
-T039_336,28bf026c7eb7f128653b18a5a3356b81,01DBCE1E,,,POKéMON pequeno,,,,,
-T039_337,0926c2db3c3d6c20108886d29930c084,01DBCE2C,,,POKéMON grande,,,,,
-T039_338,ae9c534575ff794696c3530d2a62d58c,01DBCE38,,,Vários POKéMON,,,,,
-T039_339,a2aa6b4bebf569d55787e53bb224c072,01DBCE48,,,Moedas,,,,,
-T039_340,ac7a4fbd0d788d94f43454817e1c208c,01DBCE4E,,,TM,,,,,
-T039_341,4bdeeb2e61c16dbc81956e1bd9148809,01DBCE51,,,BICICLETA,,,,,
-T039_342,54433ea8a1f7d793404e093f92058989,01DBCE59,,,OVO,,,,,
-T039_343,7d74f3b92b19da5e606d737d339a9679,01DBCE5D,,,Item,,,,,
-T039_344,889c646b529050377a36cc6ce485be2f,01DBCE62,,,INSÍGNIA,,,,,
-T039_345,34173cb38f07f89ddbebc2ac9128303f,01DBCE68,,,30,,,,,
-T039_346,c0c7c76d30bd3dcaefc96f40275bdc0a,01DBCE6B,,,50,,,,,
-T039_347,b53b3a3d6ab90ce0268229151c9bde11,01DBCE6E,,,55,,,,,
-T039_348,072b030ba126b2f4b2374f342be9ed44,01DBCE71,,,60,,,,,
-T039_349,7cbbc409ec990f19c78c75bd1e06f215,01DBCE74,,,70,,,,,
-T039_350,d09bf41544a3365a46c9077ebb5e35c3,01DBCE77,,,75,,,,,
-T039_351,f033ab37c30201f73f142449d037028d,01DBCE7A,,,80,,,,,
-T039_352,3ef815416f775098fe977004015c6193,01DBCE7D,,,85,,,,,
-T039_353,8613985ec49eb8f757ae6439e879bb2a,01DBCE80,,,90,,,,,
-T039_354,812b4ba287f5ee0bc9d43bbf5bbe87fb,01DBCE83,,,95,,,,,
-T039_355,f899139df5e1059396431415e770c6dd,01DBCE86,,,100,,,,,
-T039_356,1f4da964f8eab62e96e8cfe406e44364,01DBCE8A,,,Regras,,,,,
-T039_357,49cc8e6220245b65cd7d20fc6ccc74f5,01DBCE90,,,Instruções,,,,,
-T039_358,7656913fd74f03e8a31411a3ab1ce524,01DBCE9D,,,Aqui vai a pergunta!,,,,,
-T039_359,382b0f5185773fa0f67a8ed8056c7759,01DBCEB2,,,N/D,,,,,
-T039_360,99fd60fbfd705d5d5fc466df475bfd45,01DBCEB6,,,A próxima pergunta.,,,,,
-T039_361,1628c152408280df4b70e52f45e7339f,01DBCEC9,,,"Vou testar sua sabedoria! Você precisa acertar
+T039_196,749ac7cbb31c206e9137144b95a50b63,01DBC97C,Acelera,,Acelera,,,,,
+T039_197,c8c7a369d0f407f8d0711112d60100ce,01DBC986,Desacelera,,Desacelera,,,,,
+T039_198,24e8d747e65fd697cbb67e7e05178cca,01DBC991,Se acurruca,,Se encolhe,,,,,
+T039_199,7ea0dfa204bdcd76ace7644cb3af8300,01DBC99A,Se endurece,,Endurece,,,,,
+T039_200,be75e24c8efdfbf51eeedcfccb142ea0,01DBC9A2,Aumenta,,Aumenta,,,,,
+T039_201,0d380780cf94d755beef9809a8934385,01DBC9AC,Disminuye,,Diminui,,,,,
+T039_202,cfb3f67c4cc05eb2157187d18bfdcdcb,01DBC9B6,Se vuelve más fácil,,Fica mais fácil,,,,,
+T039_203,aac5547e06508ea36db8141d1d258efb,01DBC9C2,Le da sueño,,Fica com sono,,,,,
+T039_204,88fe07e8f0a38b602aaa22f518a82012,01DBC9CE,Se vuelve más difícil,,Fica mais difícil,,,,,
+T039_205,41fc0f91110901360a582f6a908b1a1d,01DBC9DA,Sentimientos,,Sentimentos,,,,,
+T039_206,fc695b213343c13c886e3cc970d264ba,01DBC9E3,Movimientos,,Golpes,,,,,
+T039_207,1441df6b1c10f910ccdc400e40b5fce9,01DBC9E9,Clima,,Clima,,,,,
+T039_208,452a7601dbc6f2c38aa89e68bda8b603,01DBC9F1,Estadísticas,,Atributos,,,,,
+T039_209,7b9cf007806ed854cd12ab800c8a982b,01DBC9F7,Lugar,,Local,,,,,
+T039_210,cb0a59495dfabbf78b33afa5ea3aa341,01DBC9FD,BIBLIOTECA,,BIBLIOTECA,,,,,
+T039_211,8df129806ec688f8b8b1fc536438ed8b,01DBCA05,ESTADIO,,ESTÁDIO,,,,,
+T039_212,5ec378726d0d503e5625c5d5a6faeac4,01DBCA0D,TORRE GB,,GB TOWER,,,,,
+T039_213,cd12547f90822ee3aad32a32dea01f7d,01DBCA16,LABORATORIO POKéMON,,LABORATÓRIO POKéMON,,,,,
+T039_214,5898499b59a06408c9186ca299bdc5db,01DBCA22,Mi habitación,,Meu Quarto,,,,,
+T039_215,d0b64589fb6dd7f97d51e57f9c0caa93,01DBCA2A,PUEBLO PRIMAVERA,,CIDADE DE NEW BARK,,,,,
+T039_216,1c51bf691191b229f8549c5bc1c79ba6,01DBCA38,CENTRAL ELÉCTRICA,,USINA DE ENERGIA,,,,,
+T039_217,c5f77221f10bce86291a4fbc71afc14c,01DBCA44,MANSIÓN POKéMON,,MANSÃO POKéMON,,,,,
+T039_218,1c51bf691191b229f8549c5bc1c79ba6,01DBCA54,CENTRAL ELÉCTRICA,,USINA DE ENERGIA,,,,,
+T039_219,478d70098cce411e031883a39f739524,01DBCA60,CUEVA PLATEADA,,SILVER CAVE,,,,,
+T039_220,45349a1c5682e8820861d8f7ca13efbc,01DBCA6C,CIUDAD CAÑA DORADA,,CIDADE DE GOLDENROD,,,,,
+T039_221,62026c9a8b991512474a3369deeb2550,01DBCA7B,POZO SLOWPOKE,,POÇO SLOWPOKE,,,,,
+T039_222,3a9d1818d0d7f5646e63465baf7d366f,01DBCA89,Veneno,,Veneno,,,,,
+T039_223,8244b6f24fdf45c12569d16abb3ffe48,01DBCA90,Parálisis,,Paralisia,,,,,
+T039_224,11635778f116ce6922f6068638a39028,01DBCA9A,Quemadura,,Queimadura,,,,,
+T039_225,243924bfd56a682be235638b53961e09,01DBCA9F,Sueño,,Sono,,,,,
+T039_226,68abcc3d0869f8a52c2b286b3c511dd3,01DBCAA5,Congelado,,Congelado,,,,,
+T039_227,54894e44b2caf1104cfb21288a0e449e,01DBCAAC,Confusión,,Confusão,,,,,
+T039_228,f4585aa757a34d8abb06dfb83c8243ef,01DBCAB6,MALDICIÓN,,CURSE,,,,,
+T039_229,12edb945ea92bb0ac2133aa5b549f79d,01DBCABC,PESADILLA,,NIGHTMARE,,,,,
+T039_230,269c6adabfee8035f1271ace401d7413,01DBCAC6,ATRACCIÓN,,ATTRACT,,,,,
+T039_231,16d1bfa931066fc5c7876947e11295af,01DBCACE,Retroceso,,Recuo,,,,,
+T039_232,3cbaed5f8be481b777798935a4c9c845,01DBCAD5,DRENADORAS,,LEECH SEED,,,,,
+T039_233,dac303a913d77fc43c8e23bcf946d39c,01DBCAE0,TÓXICO,,TOXIC,,,,,
+T039_234,39ed73949319329361607ea6e8fb856c,01DBCAE6,Debilitado,,Desmaiou,,,,,
+T039_235,c6ddd0f72ff2fd344693b9ca8d483871,01DBCAEE,ATAQUE,,ATAQUE,,,,,
+T039_236,65a59338b99aee6a451e86b17b462b5a,01DBCAF5,VELOCIDAD,,VELOCIDADE,,,,,
+T039_237,97f380976e65f683a02ec855289ebfc0,01DBCAFB,DEFENSA,,DEFESA,,,,,
+T039_238,911bb5d4c008802f614ec9dc131f57a3,01DBCB03,DEF. ESP.,,DEF.ESP,,,,,
+T039_239,945065c49f8756fe837f3bb77d3d8a06,01DBCB0C,AT. ESP.,,ATQ.ESP,,,,,
+T039_240,a72e4a34f10af98a9814d865e717399f,01DBCB15,ESPECIAL,,ESPECIAL,,,,,
+T039_241,e6fc8ce107f2bdf0955f021a391514ce,01DBCB1D,PS,,PS,,,,,
+T039_242,4baee84af7a92177c9064ddc2fc010ce,01DBCB20,PP,,PP,,,,,
+T039_243,4cf8b511015443a661197f977bcf1918,01DBCB23,AUTODESTRUCCIÓN,,SELFDESTRUCT,,,,,
+T039_244,a38212126678f7fac595493e69064fc9,01DBCB30,EXPLOSIÓN,,EXPLOSION,,,,,
+T039_245,127ea4cb35348a9da6b9e67f12a467ac,01DBCB3A,Daño fijo,,Dano fixo,,,,,
+T039_246,c945ade4bf8e82c50fc8ad5257c3656e,01DBCB45,ataque físico,,ataque físico,,,,,
+T039_247,c72fb69c7344798a5d32e62906d780ae,01DBCB55,ataque especial,,ataque especial,,,,,
+T039_248,a2bec276a54439fe011eb523b845dac5,01DBCB64,RETRIBUCIÓN,,RETURN,,,,,
+T039_249,194493634d790ccdb037e77b08231b32,01DBCB6B,FORCEJEO,,STRUGGLE,,,,,
+T039_250,2342d1783901e9030f418cc8c8644c76,01DBCB74,Igual al nivel,,Igual ao nível,,,,,
+T039_251,98f13708210194c475687be6106a3b84,01DBCB86,20,,20,,,,,
+T039_252,34173cb38f07f89ddbebc2ac9128303f,01DBCB89,30,,30,,,,,
+T039_253,1c383cd30b7c298ab50293adfecb7b18,01DBCB8C,35,,35,,,,,
+T039_254,d645920e395fedad7bbbed0eca3fe2e0,01DBCB8F,40,,40,,,,,
+T039_255,6c8349cc7260ae62e3b1396831a8398f,01DBCB92,45,,45,,,,,
+T039_256,b53b3a3d6ab90ce0268229151c9bde11,01DBCB95,55,,55,,,,,
+T039_257,0f3649ad343ef4bb93e140b45ddfd39b,01DBCB98,Ataque de 2 turnos,,Golpe de 2 turnos,,,,,
+T039_258,127ea4cb35348a9da6b9e67f12a467ac,01DBCBA6,Daño fijo,,Dano fixo,,,,,
+T039_259,787ea4d5bdba008f5d4d7f3797a48af4,01DBCBB1,Reduce los PS a la mitad,,Corta PS pela metade,,,,,
+T039_260,bbf6ef5ddb76bbdbfc03f1a6575a1587,01DBCBBB,Ataca primero,,Ataca primeiro,,,,,
+T039_261,89634a9a53800d98197a2d9640f078aa,01DBCBC9,Siempre acierta,,Sempre acerta,,,,,
+T039_262,659b9e8c88b1dcae8cba2c29afdc33ec,01DBCBD5,Devuelve el daño,,Devolve o dano,,,,,
+T039_263,cd413f740dd4d3a19a8d1c0dcdc019ae,01DBCBE4,Cambia el clima,,Muda o clima,,,,,
+T039_264,cfc036de320812b546c5095ea53f7ba5,01DBCBF4,Cambia de tipo,,Muda o tipo,,,,,
+T039_265,ca679881425b3151c4bd15a52863c6cb,01DBCC01,Recupera PS,,Recupera PS,,,,,
+T039_266,93cba07454f06a4a960172bbd6e2a435,01DBCC0D,Sí,,Sim,,,,,
+T039_267,bafd7322c6e97d25b6299b5d6fe8920b,01DBCC11,No,,Não,,,,,
+T039_268,0405b1b31450a3a70f793f3fc031e618,01DBCC14,Causa debilitamiento,,Faz desmaiar,,,,,
+T039_269,16d1bfa931066fc5c7876947e11295af,01DBCC24,Retroceso,,Recuo,,,,,
+T039_270,dbe032e2e314412a932c89fdc564ac46,01DBCC2B,Resistir,,Resistir,,,,,
+T039_271,e14198ce0af2d4f0e80e6236fa190e29,01DBCC35,Debilitarse,,Desmaiar,,,,,
+T039_272,ce62d4dfb1a6c96a800a8a091a828924,01DBCC3E,Usar AUTODESTRUCCIÓN,,Usar SELFDESTRUCT,,,,,
+T039_273,2063ee13ed20e2d2a422983c1f94b28b,01DBCC4E,Usar RUGIDO,,Usar ROAR,,,,,
+T039_274,eaff7bbc63bf7bde5c24e0f95d5804a2,01DBCC56,Potencia los movimientos,,Fortalece golpes,,,,,
+T039_275,ca679881425b3151c4bd15a52863c6cb,01DBCC66,Recupera PS,,Recupera PS,,,,,
+T039_276,9efced6e4c56081c84463b78843e5dbb,01DBCC72,Recupera PP,,Recupera PP,,,,,
+T039_277,48e9f35b5ea91ff0b4a8a68301d1bd3e,01DBCC7E,Despierta,,Desperta,,,,,
+T039_278,078db0279b89d7698951ae4dcc9418aa,01DBCC86,Descongela,,Derrete o gelo,,,,,
+T039_279,434bbd69bcf7a86b7decf465003d15a1,01DBCC90,Cura la confusión,,Cura confusão,,,,,
+T039_280,e10acae2ebdb717e2903fb089ece5ff8,01DBCCA0,Cura el envenenamiento,,Cura envenenamento,,,,,
+T039_281,d2c70de876f28d55ae9cb6218e18f57f,01DBCCAD,Cura la parálisis,,Cura paralisia,,,,,
+T039_282,0e68c031e469f91cb0732d2eed67017b,01DBCCBD,Cura las quemaduras,,Cura queimaduras,,,,,
+T039_283,bbf6ef5ddb76bbdbfc03f1a6575a1587,01DBCCC9,Ataca primero,,Ataca primeiro,,,,,
+T039_284,1e9211164d98d1484182199aa99f220f,01DBCCD7,Causa retroceso,,Faz hesitar,,,,,
+T039_285,6ea2ef7311b482724a9b7b0bc0dd85c6,01DBCCE8,480,,480,,,,,
+T039_286,8248a99e81e752cb9b41da3fc43fbe7f,01DBCCEC,1140,,1140,,,,,
+T039_287,f4a331b7a22d1b237565d8813a34d8ac,01DBCCF1,1440,,1440,,,,,
+T039_288,fe2d010308a6b3799a3d9c728ee74244,01DBCCF6,1200,,1200,,,,,
+T039_289,f033ab37c30201f73f142449d037028d,01DBCCFB,80,,80,,,,,
+T039_290,b73ce398c39f506af761d2277d853a92,01DBCCFE,160,,160,,,,,
+T039_291,c4ca4238a0b923820dcc509a6f75849b,01DBCD02,1,,1,,,,,
+T039_292,e4da3b7fbbce2345d7772b0674a318d5,01DBCD04,5,,5,,,,,
+T039_293,d3d9446802a44259755d38e6d163e820,01DBCD06,10,,10,,,,,
+T039_294,aab3238922bcc25a6f606eb525ffdc56,01DBCD09,14,,14,,,,,
+T039_295,9bf31c7ff062936a96d3c8bd1f8f2ff3,01DBCD0C,15,,15,,,,,
+T039_296,6f4922f45568161a8cdf4ad2299f6d23,01DBCD0F,18,,18,,,,,
+T039_297,98f13708210194c475687be6106a3b84,01DBCD12,20,,20,,,,,
+T039_298,8e296a067a37563370ded05f5a3bf3ec,01DBCD15,25,,25,,,,,
+T039_299,34173cb38f07f89ddbebc2ac9128303f,01DBCD18,30,,30,,,,,
+T039_300,1c383cd30b7c298ab50293adfecb7b18,01DBCD1B,35,,35,,,,,
+T039_301,d645920e395fedad7bbbed0eca3fe2e0,01DBCD1E,40,,40,,,,,
+T039_302,6c8349cc7260ae62e3b1396831a8398f,01DBCD21,45,,45,,,,,
+T039_303,c0c7c76d30bd3dcaefc96f40275bdc0a,01DBCD24,50,,50,,,,,
+T039_304,b53b3a3d6ab90ce0268229151c9bde11,01DBCD27,55,,55,,,,,
+T039_305,072b030ba126b2f4b2374f342be9ed44,01DBCD2A,60,,60,,,,,
+T039_306,fc490ca45c00b1249bbe3554a4fdf6fb,01DBCD2D,65,,65,,,,,
+T039_307,7cbbc409ec990f19c78c75bd1e06f215,01DBCD30,70,,70,,,,,
+T039_308,d09bf41544a3365a46c9077ebb5e35c3,01DBCD33,75,,75,,,,,
+T039_309,f033ab37c30201f73f142449d037028d,01DBCD36,80,,80,,,,,
+T039_310,3ef815416f775098fe977004015c6193,01DBCD39,85,,85,,,,,
+T039_311,8613985ec49eb8f757ae6439e879bb2a,01DBCD3C,90,,90,,,,,
+T039_312,812b4ba287f5ee0bc9d43bbf5bbe87fb,01DBCD3F,95,,95,,,,,
+T039_313,f899139df5e1059396431415e770c6dd,01DBCD42,100,,100,,,,,
+T039_314,da4fb5c6e93e74d3df8527599fa62642,01DBCD46,120,,120,,,,,
+T039_315,1385974ed5904a438616ff7bdb3f7439,01DBCD4A,140,,140,,,,,
+T039_316,7ef605fc8dba5425d6965fbd4c8fbe1f,01DBCD4E,150,,150,,,,,
+T039_317,3644a684f98ea8fe223c713b77189a77,01DBCD52,200,,200,,,,,
+T039_318,6c9882bbac1c7093bd25041881277658,01DBCD56,250,,250,,,,,
+T039_319,1846cdbb1781ea32332fe1d46aeb470f,01DBCD5A,No cambia,,Não muda,,,,,
+T039_320,960b594fec65ccf236000bb7cfd36021,01DBCD69,Se reduce a la mitad,,Cai pela metade,,,,,
+T039_321,d377a814a535e903b00f35c7e07acfb9,01DBCD77,Se duplica,,Dobra,,,,,
+T039_322,fb9909597204e6bc21be70ee60a832e7,01DBCD7F,Se cuadruplica,,Quadruplica,,,,,
+T039_323,7d857f7f3b099158dba8fcb53e8fdd9f,01DBCD8A,Devuelve el doble,,Devolve em dobro,,,,,
+T039_324,772d2846db71ffd9bcbe580a58b1a3fe,01DBCD98,Se absorbe,,É absorvido,,,,,
+T039_325,5712d3ceddb9e5257851f4c2afcf7793,01DBCDA6,No tiene efecto,,Não tem efeito,,,,,
+T039_326,2bf36235c5644a227d5fd3b4c2e03fe8,01DBCDB4,Punto débil,,Ponto fraco,,,,,
+T039_327,97f380976e65f683a02ec855289ebfc0,01DBCDBF,DEFENSA,,DEFESA,,,,,
+T039_328,945065c49f8756fe837f3bb77d3d8a06,01DBCDC7,AT. ESP.,,ATQ.ESP,,,,,
+T039_329,c6ddd0f72ff2fd344693b9ca8d483871,01DBCDD0,ATAQUE,,ATAQUE,,,,,
+T039_330,e6fc8ce107f2bdf0955f021a391514ce,01DBCDD7,PS,,PS,,,,,
+T039_331,30a90cd89c2fdaa1bd138737b7d73634,01DBCDDA,POKéMON macho,,POKéMON macho,,,,,
+T039_332,e96fa1f0b3b21e1b3856f9bfc532472c,01DBCDE7,POKéMON domesticados,,POKéMON domesticado,,,,,
+T039_333,7b0d1b6cf4fa87e9ab2b760bd83cda5e,01DBCDF5,POKéMON adorables,,POKéMON fofo,,,,,
+T039_334,f4885a4bdfe764f4b73038e7da7dc96c,01DBCE02,POKéMON hembra,,POKéMON fêmeas,,,,,
+T039_335,473dc3b1dac4d3d3e1f745900b44ef98,01DBCE11,Mismo POKéMON,,Mesmo POKéMON,,,,,
+T039_336,28bf026c7eb7f128653b18a5a3356b81,01DBCE1E,POKéMON pequeños,,POKéMON pequeno,,,,,
+T039_337,0926c2db3c3d6c20108886d29930c084,01DBCE2C,POKéMON grandes,,POKéMON grande,,,,,
+T039_338,ae9c534575ff794696c3530d2a62d58c,01DBCE38,Varios POKéMON,,Vários POKéMON,,,,,
+T039_339,a2aa6b4bebf569d55787e53bb224c072,01DBCE48,Monedas,,Moedas,,,,,
+T039_340,ac7a4fbd0d788d94f43454817e1c208c,01DBCE4E,MT,,TM,,,,,
+T039_341,4bdeeb2e61c16dbc81956e1bd9148809,01DBCE51,BICI,,BICICLETA,,,,,
+T039_342,54433ea8a1f7d793404e093f92058989,01DBCE59,HUEVO,,OVO,,,,,
+T039_343,7d74f3b92b19da5e606d737d339a9679,01DBCE5D,Objeto,,Item,,,,,
+T039_344,889c646b529050377a36cc6ce485be2f,01DBCE62,MEDALLA,,INSÍGNIA,,,,,
+T039_345,34173cb38f07f89ddbebc2ac9128303f,01DBCE68,30,,30,,,,,
+T039_346,c0c7c76d30bd3dcaefc96f40275bdc0a,01DBCE6B,50,,50,,,,,
+T039_347,b53b3a3d6ab90ce0268229151c9bde11,01DBCE6E,55,,55,,,,,
+T039_348,072b030ba126b2f4b2374f342be9ed44,01DBCE71,60,,60,,,,,
+T039_349,7cbbc409ec990f19c78c75bd1e06f215,01DBCE74,70,,70,,,,,
+T039_350,d09bf41544a3365a46c9077ebb5e35c3,01DBCE77,75,,75,,,,,
+T039_351,f033ab37c30201f73f142449d037028d,01DBCE7A,80,,80,,,,,
+T039_352,3ef815416f775098fe977004015c6193,01DBCE7D,85,,85,,,,,
+T039_353,8613985ec49eb8f757ae6439e879bb2a,01DBCE80,90,,90,,,,,
+T039_354,812b4ba287f5ee0bc9d43bbf5bbe87fb,01DBCE83,95,,95,,,,,
+T039_355,f899139df5e1059396431415e770c6dd,01DBCE86,100,,100,,,,,
+T039_356,1f4da964f8eab62e96e8cfe406e44364,01DBCE8A,Reglas,,Regras,,,,,
+T039_357,49cc8e6220245b65cd7d20fc6ccc74f5,01DBCE90,Instrucciones,,Instruções,,,,,
+T039_358,7656913fd74f03e8a31411a3ab1ce524,01DBCE9D,¡Aquí está la pregunta!,,Aqui vai a pergunta!,,,,,
+T039_359,382b0f5185773fa0f67a8ed8056c7759,01DBCEB2,N/D,,N/D,,,,,
+T039_360,99fd60fbfd705d5d5fc466df475bfd45,01DBCEB6,La siguiente pregunta.,,A próxima pergunta.,,,,,
+T039_361,1628c152408280df4b70e52f45e7339f,01DBCEC9,"¡Pondré a prueba tu sabiduría! ¡Debes acertar
+ocho de diez para pasar!",,"Vou testar sua sabedoria! Você precisa acertar
 oito de dez para passar!",,,,,
-T039_362,382b0f5185773fa0f67a8ed8056c7759,01DBCF0B,,,N/D,,,,,
-T039_363,93cba07454f06a4a960172bbd6e2a435,01DBCF0F,,,Sim,,,,,
-T039_364,bafd7322c6e97d25b6299b5d6fe8920b,01DBCF13,,,Não,,,,,
-T039_365,dd362a88c4b226f0b5b95759ae17ad03,01DBCF16,,,Conferir nota,,,,,
-T039_366,382b0f5185773fa0f67a8ed8056c7759,01DBCF22,,,N/D,,,,,
-T039_367,ff93da2c5dd600b59b1c60c1f7f2de5e,01DBCF26,,,Boletim,,,,,
-T039_368,a6fb8cf9c901d0b855fb13d3ee730d9a,01DBCF32,,,Nº ,,,,,
-T039_369,6fd26411e272c46ffc9e199232a55519,01DBCF37,,,Seu recorde é: ,,,,,
-T039_370,a52d963df8a061b52b593cec1c769a38,01DBCF4F,,,"#15!
+T039_362,382b0f5185773fa0f67a8ed8056c7759,01DBCF0B,N/D,,N/D,,,,,
+T039_363,93cba07454f06a4a960172bbd6e2a435,01DBCF0F,Sí,,Sim,,,,,
+T039_364,bafd7322c6e97d25b6299b5d6fe8920b,01DBCF13,No,,Não,,,,,
+T039_365,dd362a88c4b226f0b5b95759ae17ad03,01DBCF16,Ver calificación,,Conferir nota,,,,,
+T039_366,382b0f5185773fa0f67a8ed8056c7759,01DBCF22,N/D,,N/D,,,,,
+T039_367,ff93da2c5dd600b59b1c60c1f7f2de5e,01DBCF26,Boleta de calificaciones,,Boletim,,,,,
+T039_368,a6fb8cf9c901d0b855fb13d3ee730d9a,01DBCF32,N.º ,,Nº ,,,,,
+T039_369,6fd26411e272c46ffc9e199232a55519,01DBCF37,Tu puntuación más alta es: ,,Seu recorde é: ,,,,,
+T039_370,a52d963df8a061b52b593cec1c769a38,01DBCF4F,"¡#15!
+¡La primera respuesta correcta gana!",,"#15!
 Quem acertar primeiro vence!",,,,,
-T039_371,3c7b18171d9efbf5fccafd23433299fc,01DBCF6F,,, vence!,,,,,
-T039_372,930f02696cca99663aca6af4541e6f6e,01DBCF76,,,INSETO/VENENOSO,,,,,
-T039_373,79d8018003596253aeac0f6ac33ca0ee,01DBCF81,,,VENENOSO/VOADOR,,,,,
-T039_374,9391e1e4b2ad2b633191fdc332bddfbe,01DBCF8F,,,INSETO/PLANTA,,,,,
-T039_375,927097081b8d1587e259aed09c6f566b,01DBCF99,,,ELÉTRICO/AÇO,,,,,
-T039_376,ff38162d6f5c5c36e94bd03fd9e53525,01DBCFA8,,,AÇO/TERRESTRE,,,,,
-T039_377,7f9c5303b3cc45832cc84b060b2d3e9e,01DBCFB5,,,"Próxima pergunta, nº #02! Pense bem!",,,,,
-T039_378,23de859ad83f2b1901695d288fcc3dd9,01DBCFD9,,,"Próxima pergunta, nº #02! Está embalado?",,,,,
-T039_379,9e2044fac63b3138e7dab83fc6f0f67a,01DBD004,,,"Próxima pergunta, nº #02! Concentre-se e
+T039_371,3c7b18171d9efbf5fccafd23433299fc,01DBCF6F, gana!,, vence!,,,,,
+T039_372,930f02696cca99663aca6af4541e6f6e,01DBCF76,INSECTO/VENENO,,INSETO/VENENOSO,,,,,
+T039_373,79d8018003596253aeac0f6ac33ca0ee,01DBCF81,VENENO/VOLADOR,,VENENOSO/VOADOR,,,,,
+T039_374,9391e1e4b2ad2b633191fdc332bddfbe,01DBCF8F,INSECTO/PLANTA,,INSETO/PLANTA,,,,,
+T039_375,927097081b8d1587e259aed09c6f566b,01DBCF99,ELÉCTRICO/ACERO,,ELÉTRICO/AÇO,,,,,
+T039_376,ff38162d6f5c5c36e94bd03fd9e53525,01DBCFA8,ACERO/TIERRA,,AÇO/TERRESTRE,,,,,
+T039_377,7f9c5303b3cc45832cc84b060b2d3e9e,01DBCFB5,"¡Siguiente, pregunta n.º #02! ¡Piensa bien!",,"Próxima pergunta, nº #02! Pense bem!",,,,,
+T039_378,23de859ad83f2b1901695d288fcc3dd9,01DBCFD9,"¡Siguiente, pregunta n.º #02! ¿Vas en racha?",,"Próxima pergunta, nº #02! Está embalado?",,,,,
+T039_379,9e2044fac63b3138e7dab83fc6f0f67a,01DBD004,"¡Siguiente, pregunta n.º #02! ¡Concéntrate y ponte a
+trabajar!",,"Próxima pergunta, nº #02! Concentre-se e
 mãos à obra!",,,,,
-T039_380,962514eea5ab4b6818290418df25cd63,01DBD039,,,"Próxima pergunta, nº #02! Não precisa entrar em pânico!",,,,,
-T039_381,b36a4a7a1db041ae12f329a2ba32fc7d,01DBD063,,,"Próxima pergunta, nº #02! Moleza! Muito fácil!",,,,,
-T039_382,5d3b58035e3ebf39b287f9d813d6b21b,01DBD090,,,"Próxima pergunta, nº #02! Tudo bem, continue tentando!",,,,,
-T039_383,cfc268bd8472008d0422023de62ceda3,01DBD0BD,,,"Próxima pergunta, nº #02! Você consegue resolver?",,,,,
-T039_384,8cc1ec339d96150da465c44ee311deb9,01DBD0E7,,,"Próxima pergunta, nº #02! Vou continuar mandando!",,,,,
-T039_385,f93d0745ed3bb9f3707de3bdfe6102ee,01DBD115,,,"Próxima pergunta, nº #02! Como está indo?",,,,,
-T039_386,3e763bbf5bafa413851aa19989d34087,01DBD140,,,"Esta é a pergunta final. Aqui vai
+T039_380,962514eea5ab4b6818290418df25cd63,01DBD039,"¡Siguiente, pregunta n.º #02! ¡No hay que entrar en pánico!",,"Próxima pergunta, nº #02! Não precisa entrar em pânico!",,,,,
+T039_381,b36a4a7a1db041ae12f329a2ba32fc7d,01DBD063,"¡Siguiente, pregunta n.º #02! ¡Fácil! ¡Muy fácil!",,"Próxima pergunta, nº #02! Moleza! Muito fácil!",,,,,
+T039_382,5d3b58035e3ebf39b287f9d813d6b21b,01DBD090,"¡Siguiente, pregunta n.º #02! ¡Sigue intentando!",,"Próxima pergunta, nº #02! Tudo bem, continue tentando!",,,,,
+T039_383,cfc268bd8472008d0422023de62ceda3,01DBD0BD,"¡Siguiente, pregunta n.º #02! ¿Puedes resolverla?",,"Próxima pergunta, nº #02! Você consegue resolver?",,,,,
+T039_384,8cc1ec339d96150da465c44ee311deb9,01DBD0E7,"¡Siguiente, pregunta n.º #02! ¡Seguiré preguntando!",,"Próxima pergunta, nº #02! Vou continuar mandando!",,,,,
+T039_385,f93d0745ed3bb9f3707de3bdfe6102ee,01DBD115,"¡Siguiente, pregunta n.º #02! ¿Cómo te va?",,"Próxima pergunta, nº #02! Como está indo?",,,,,
+T039_386,3e763bbf5bafa413851aa19989d34087,01DBD140,"Esta es la pregunta final. ¡Aquí está
+la pregunta n.º #02!",,"Esta é a pergunta final. Aqui vai
 a pergunta nº #02!",,,,,
-T039_387,1746e39747b42d6625826105892c754e,01DBD175,,,Que pena. Você não passou.,,,,,
-T039_388,c7014f5a6c957a0b380664fec9766a04,01DBD18F,,,Certo! Agora vou anunciar sua nota.,,,,,
-T039_389,7f397928c63c59690457e31f529ee2d9,01DBD1B3,,,"Certo, é só isso!",,,,,
-T039_390,d0b64589fb6dd7f97d51e57f9c0caa93,01DBD1C2,,,CIDADE DE NEW BARK,,,,,
-T039_391,1ff1ecb29d423c9c79e85a441db1dcd2,01DBD1D0,,,CIDADE DE CHERRYGROVE,,,,,
-T039_392,a41f0fd53d2377db5fc71724e6525d46,01DBD1E1,,,CIDADE DE VIOLET,,,,,
-T039_393,b38345c6c8d4ccdfa32e5633842e9ec7,01DBD1ED,,,CIDADE DE AZALEA,,,,,
-T039_394,45349a1c5682e8820861d8f7ca13efbc,01DBD1F9,,,CIDADE DE GOLDENROD,,,,,
-T039_395,0ed0860a0826beed7dc12611047f6ab2,01DBD208,,,CIDADE DE ECRUTEAK,,,,,
-T039_396,b78b1e0bbedd2dc2becf2bb17c5169d2,01DBD216,,,CIDADE DE OLIVINE,,,,,
-T039_397,7453e1f0d49b13cff3489245380bc03e,01DBD223,,,CIDADE DE CIANWOOD,,,,,
-T039_398,f3c820fbaf4a569967ce11994c98ce97,01DBD231,,,CIDADE DE MAHOGANY,,,,,
-T039_399,012aa5f96a7bdfa4e56125dc8f085fe3,01DBD23F,,,CIDADE DE BLACKTHORN,,,,,
-T039_400,95008b102cda3be6fb7d52d4f26fa860,01DBD24F,,,CIDADE DE VERMILION,,,,,
-T039_401,14aacac149b13840af02e784f21ce2d3,01DBD25E,,,CIDADE DE SAFFRON,,,,,
-T039_402,c16a5320fa475530d9583c34fd356ef5,01DBD26B,,,31,,,,,
-T039_403,e369853df766fa44e1ed0ff613f563bd,01DBD26E,,,34,,,,,
-T039_404,d1e392306b5551c91b2c58bcd939ac2d,01DBD271,,,CAVERNA DO DIGLETT,,,,,
-T039_405,cee3b773c138a084899cd3ba895bdc77,01DBD280,,,TÚNEL DA ROCHA,,,,,
-T039_406,1c51bf691191b229f8549c5bc1c79ba6,01DBD28C,,,USINA DE ENERGIA,,,,,
-T039_407,e3763da681cf6781887ba4d597482a56,01DBD298,,,TORRE DE RÁDIO DE LAVENDER,,,,,
-T039_408,476df69ac6a2c8ae3c54c6447985dba7,01DBD2A8,,,ILHAS ESPUMA DO MAR,,,,,
-T039_409,db77039931fd2c42fb509e358cf3ae91,01DBD2B8,,,ILHA CINNABAR,,,,,
-T039_410,d36bf6032a16eafdf9a57a1e9bba18d7,01DBD2C8,,,MUSEU,,,,,
-T039_411,63840f2e059f82c9db70558332897cc2,01DBD2CF,,,PLATÔ ÍNDIGO,,,,,
-T039_412,e444d4a197f83eecff83fe803472a76a,01DBD2DE,,,CATARATAS DE TOHJO,,,,,
-T039_413,02aa0dabf5d928b2583e08981c9f55d4,01DBD2EA,,,MONTE LUA,,,,,
-T039_414,3ab5c80589876ba6caf25613074cd068,01DBD2F3,,,SUBTERRÂNEO,,,,,
-T039_415,7de88c4925b65389bb163dcbc8d8d963,01DBD2FF,,,TORRE BROTO,,,,,
-T039_416,0fed9399489451da3cc4e199559fd337,01DBD30C,,,RUÍNAS DE ALPH,,,,,
-T039_417,783b8ba713d821581f05fd759bb2523d,01DBD31A,,,CASSINO,,,,,
-T039_418,62026c9a8b991512474a3369deeb2550,01DBD326,,,POÇO SLOWPOKE,,,,,
-T039_419,c2a850500aab296005f212a7741beb59,01DBD334,,,FLORESTA ILEX,,,,,
-T039_420,f443eb23a87102fdc4497c3791a0f0a9,01DBD340,,,TORRE DE RÁDIO,,,,,
-T039_421,c4b1a874b4f9d743246be9a26c4defb4,01DBD34C,,,PARQUE NACIONAL,,,,,
-T039_422,59379809bb74653048aafd305b85082d,01DBD35A,,,TORRE DE LATÃO,,,,,
-T039_423,76cc4d74e5357b0f2204b4ce4473096e,01DBD364,,,TORRE QUEIMADA,,,,,
-T039_424,254e263e15d4869976ac453fcbc82324,01DBD371,,,FAROL,,,,,
-T039_425,3829a036adf5c5e13019f03850753c68,01DBD37C,,,ILHAS REDemoinho,,,,,
-T039_426,a6064ae76b443abebfa5024344fb28d0,01DBD38A,,,MONTE MORTAR,,,,,
-T039_427,6df7123eef2615cf2ba2cf05a05d5acf,01DBD395,,,LAGO DA FÚRIA,,,,,
-T039_428,662c405c82f4809a4b37e0ad9f9f35af,01DBD3A2,,,CAMINHO DE GELO,,,,,
-T039_429,cf9dbab74ab0cd8620dcb3c0eb12ca6d,01DBD3AB,,,COVIL DO DRAGÃO,,,,,
-T039_430,d7fa4f28f6e9b905d173397a690ef51f,01DBD3B8,,,CASA DO BLUE,,,,,
-T039_431,478d70098cce411e031883a39f739524,01DBD3C5,,,SILVER CAVE,,,,,
-T039_432,0f8f82729ffa1d20688dbdf52b4b1a53,01DBD3D1,,,CASA DO MAR,,,,,
-T039_433,083aa8e4a93368639b8cce2b8b5c7be0,01DBD3DD,,,S.S. ANNE,,,,,
-T039_434,f5544bf4ccaf1d98ebc15e936f2689e7,01DBD3E7,,,TORRE POKéMON,,,,,
-T039_435,11322da5f05f9fb9f5ec14a95498b4b7,01DBD3F5,,,ZONA SAFÁRI,,,,,
-T039_436,24d61210b31856f55eb802cb2c070222,01DBD401,,,LOJA DE ERVAS,,,,,
-T039_437,ab868637ff96489f115d61e08ddaab9e,01DBD40D,,,ROTA 40,,,,,
-T039_438,8093368f4766c983be571009cc962d93,01DBD416,,,ROTA 29,,,,,
-T039_439,d39466c91d49c31838cd202849970745,01DBD41F,,,ROTA 36,,,,,
-T039_440,2823163088b9407fd980473a8f7d7c9a,01DBD428,,,ROTA 32,,,,,
-T039_441,b1c0670c85aab601199afc1b94b0c60d,01DBD431,,,ROTA 37,,,,,
-T039_442,e31c036b32bbfb56b5f26c02db3f7261,01DBD43A,,,"Quantas folhas o
+T039_387,1746e39747b42d6625826105892c754e,01DBD175,Qué mal. No pasaste.,,Que pena. Você não passou.,,,,,
+T039_388,c7014f5a6c957a0b380664fec9766a04,01DBD18F,¡Bien! Ahora anunciaré tu puntuación.,,Certo! Agora vou anunciar sua nota.,,,,,
+T039_389,7f397928c63c59690457e31f529ee2d9,01DBD1B3,"¡Muy bien, eso es todo!",,"Certo, é só isso!",,,,,
+T039_390,d0b64589fb6dd7f97d51e57f9c0caa93,01DBD1C2,PUEBLO PRIMAVERA,,CIDADE DE NEW BARK,,,,,
+T039_391,1ff1ecb29d423c9c79e85a441db1dcd2,01DBD1D0,CIUDAD CEREZA,,CIDADE DE CHERRYGROVE,,,,,
+T039_392,a41f0fd53d2377db5fc71724e6525d46,01DBD1E1,CIUDAD VIOLETA,,CIDADE DE VIOLET,,,,,
+T039_393,b38345c6c8d4ccdfa32e5633842e9ec7,01DBD1ED,PUEBLO AZÁLEA,,CIDADE DE AZALEA,,,,,
+T039_394,45349a1c5682e8820861d8f7ca13efbc,01DBD1F9,CIUDAD CAÑA DORADA,,CIDADE DE GOLDENROD,,,,,
+T039_395,0ed0860a0826beed7dc12611047f6ab2,01DBD208,CIUDAD IRIS,,CIDADE DE ECRUTEAK,,,,,
+T039_396,b78b1e0bbedd2dc2becf2bb17c5169d2,01DBD216,CIUDAD OLIVO,,CIDADE DE OLIVINE,,,,,
+T039_397,7453e1f0d49b13cff3489245380bc03e,01DBD223,CIUDAD ORQUÍDEA,,CIDADE DE CIANWOOD,,,,,
+T039_398,f3c820fbaf4a569967ce11994c98ce97,01DBD231,PUEBLO CAOBA,,CIDADE DE MAHOGANY,,,,,
+T039_399,012aa5f96a7bdfa4e56125dc8f085fe3,01DBD23F,CIUDAD ESPINANEGRA,,CIDADE DE BLACKTHORN,,,,,
+T039_400,95008b102cda3be6fb7d52d4f26fa860,01DBD24F,CIUDAD CARMÍN,,CIDADE DE VERMILION,,,,,
+T039_401,14aacac149b13840af02e784f21ce2d3,01DBD25E,CIUDAD AZAFRÁN,,CIDADE DE SAFFRON,,,,,
+T039_402,c16a5320fa475530d9583c34fd356ef5,01DBD26B,31,,31,,,,,
+T039_403,e369853df766fa44e1ed0ff613f563bd,01DBD26E,34,,34,,,,,
+T039_404,d1e392306b5551c91b2c58bcd939ac2d,01DBD271,CUEVA DIGLETT,,CAVERNA DO DIGLETT,,,,,
+T039_405,cee3b773c138a084899cd3ba895bdc77,01DBD280,TÚNEL ROCA,,TÚNEL DA ROCHA,,,,,
+T039_406,1c51bf691191b229f8549c5bc1c79ba6,01DBD28C,CENTRAL ELÉCTRICA,,USINA DE ENERGIA,,,,,
+T039_407,e3763da681cf6781887ba4d597482a56,01DBD298,TORRE RADIO LAVANDA,,TORRE DE RÁDIO DE LAVENDER,,,,,
+T039_408,476df69ac6a2c8ae3c54c6447985dba7,01DBD2A8,ISLAS ESPUMA,,ILHAS ESPUMA DO MAR,,,,,
+T039_409,db77039931fd2c42fb509e358cf3ae91,01DBD2B8,ISLA CANELA,,ILHA CINNABAR,,,,,
+T039_410,d36bf6032a16eafdf9a57a1e9bba18d7,01DBD2C8,MUSEO,,MUSEU,,,,,
+T039_411,63840f2e059f82c9db70558332897cc2,01DBD2CF,MESETA AÑIL,,PLATÔ ÍNDIGO,,,,,
+T039_412,e444d4a197f83eecff83fe803472a76a,01DBD2DE,CATARATAS TOHJO,,CATARATAS DE TOHJO,,,,,
+T039_413,02aa0dabf5d928b2583e08981c9f55d4,01DBD2EA,MT. MOON,,MONTE LUA,,,,,
+T039_414,3ab5c80589876ba6caf25613074cd068,01DBD2F3,SUBTERRÁNEO,,SUBTERRÂNEO,,,,,
+T039_415,7de88c4925b65389bb163dcbc8d8d963,01DBD2FF,TORRE BELLSPROUT,,TORRE BROTO,,,,,
+T039_416,0fed9399489451da3cc4e199559fd337,01DBD30C,RUINAS ALFA,,RUÍNAS DE ALPH,,,,,
+T039_417,783b8ba713d821581f05fd759bb2523d,01DBD31A,CASINO,,CASSINO,,,,,
+T039_418,62026c9a8b991512474a3369deeb2550,01DBD326,POZO SLOWPOKE,,POÇO SLOWPOKE,,,,,
+T039_419,c2a850500aab296005f212a7741beb59,01DBD334,ENCINAR,,FLORESTA ILEX,,,,,
+T039_420,f443eb23a87102fdc4497c3791a0f0a9,01DBD340,TORRE RADIO,,TORRE DE RÁDIO,,,,,
+T039_421,c4b1a874b4f9d743246be9a26c4defb4,01DBD34C,PARQUE NACIONAL,,PARQUE NACIONAL,,,,,
+T039_422,59379809bb74653048aafd305b85082d,01DBD35A,TORRE HOJALATA,,TORRE DE LATÃO,,,,,
+T039_423,76cc4d74e5357b0f2204b4ce4473096e,01DBD364,TORRE QUEMADA,,TORRE QUEIMADA,,,,,
+T039_424,254e263e15d4869976ac453fcbc82324,01DBD371,FARO,,FAROL,,,,,
+T039_425,3829a036adf5c5e13019f03850753c68,01DBD37C,ISLAS REMOLINO,,ILHAS REDemoinho,,,,,
+T039_426,a6064ae76b443abebfa5024344fb28d0,01DBD38A,MONTE MORTERO,,MONTE MORTAR,,,,,
+T039_427,6df7123eef2615cf2ba2cf05a05d5acf,01DBD395,LAGO DE LA FURIA,,LAGO DA FÚRIA,,,,,
+T039_428,662c405c82f4809a4b37e0ad9f9f35af,01DBD3A2,RUTA HELADA,,CAMINHO DE GELO,,,,,
+T039_429,cf9dbab74ab0cd8620dcb3c0eb12ca6d,01DBD3AB,GUARIDA DRAGÓN,,COVIL DO DRAGÃO,,,,,
+T039_430,d7fa4f28f6e9b905d173397a690ef51f,01DBD3B8,CASA DE AZUL,,CASA DO BLUE,,,,,
+T039_431,478d70098cce411e031883a39f739524,01DBD3C5,CUEVA PLATEADA,,SILVER CAVE,,,,,
+T039_432,0f8f82729ffa1d20688dbdf52b4b1a53,01DBD3D1,CASA DEL MAR,,CASA DO MAR,,,,,
+T039_433,083aa8e4a93368639b8cce2b8b5c7be0,01DBD3DD,S.S. ANNE,,S.S. ANNE,,,,,
+T039_434,f5544bf4ccaf1d98ebc15e936f2689e7,01DBD3E7,TORRE POKéMON,,TORRE POKéMON,,,,,
+T039_435,11322da5f05f9fb9f5ec14a95498b4b7,01DBD3F5,ZONA SAFARI,,ZONA SAFÁRI,,,,,
+T039_436,24d61210b31856f55eb802cb2c070222,01DBD401,HERBOLARIO,,LOJA DE ERVAS,,,,,
+T039_437,ab868637ff96489f115d61e08ddaab9e,01DBD40D,RUTA 40,,ROTA 40,,,,,
+T039_438,8093368f4766c983be571009cc962d93,01DBD416,RUTA 29,,ROTA 29,,,,,
+T039_439,d39466c91d49c31838cd202849970745,01DBD41F,RUTA 36,,ROTA 36,,,,,
+T039_440,2823163088b9407fd980473a8f7d7c9a,01DBD428,RUTA 32,,ROTA 32,,,,,
+T039_441,b1c0670c85aab601199afc1b94b0c60d,01DBD431,RUTA 37,,ROTA 37,,,,,
+T039_442,e31c036b32bbfb56b5f26c02db3f7261,01DBD43A,"¿Cuántas hojas tiene
+#64?",,"Quantas folhas o
 #64 tem?",,,,,
-T039_443,04727db60fb2ad05cc88e5368ff8dfdb,01DBD459,,,"CHIKORITA tem uma folha. Quantas caudas
+T039_443,04727db60fb2ad05cc88e5368ff8dfdb,01DBD459,"CHIKORITA tiene una hoja. ¿Cuántas colas
+tiene #64?",,"CHIKORITA tem uma folha. Quantas caudas
 #64 tem?",,,,,
-T039_444,723d90546809d4003bdb9ea4ec0af717,01DBD48F,,,"VICTREEBEL tem três folhas. Quantas
+T039_444,723d90546809d4003bdb9ea4ec0af717,01DBD48F,"VICTREEBEL tiene tres hojas. ¿Cuántas
+colas tiene #64?",,"VICTREEBEL tem três folhas. Quantas
 caudas #64 tem?",,,,,
-T039_445,fc6b8d04067d415a12be19bbae08067b,01DBD4CA,,,"Quantas caudas tem
+T039_445,fc6b8d04067d415a12be19bbae08067b,01DBD4CA,"¿Cuántas colas tiene
+#64?",,"Quantas caudas tem
 #64?",,,,,
-T039_446,6871af1f952379c254e597bd0beeb63d,01DBD4E8,,,"GLIGAR tem uma cauda. Quantas folhas
+T039_446,6871af1f952379c254e597bd0beeb63d,01DBD4E8,"GLIGAR tiene una cola. ¿Cuántas hojas
+tiene #64?",,"GLIGAR tem uma cauda. Quantas folhas
 #64 tem?",,,,,
-T039_447,93d4cc63fe21e621588d561801219dcd,01DBD51C,,,"TAUROS tem três caudas. Quantas folhas
+T039_447,93d4cc63fe21e621588d561801219dcd,01DBD51C,"TAUROS tiene tres colas. ¿Cuántas hojas
+tiene #64?",,"TAUROS tem três caudas. Quantas folhas
 #64 tem?",,,,,
-T039_448,f96e5d1d9bbaeaec7615841a81494b3e,01DBD553,,,"Se este POKéMON evoluir uma vez,
+T039_448,f96e5d1d9bbaeaec7615841a81494b3e,01DBD553,"Si este POKéMON evoluciona una vez,
+¿en qué se convertirá?",,"Se este POKéMON evoluir uma vez,
 no que ele vai se transformar?",,,,,
-T039_449,1783f04bf121aa5d10143efcacf192de,01DBD582,,,"Se este POKéMON evoluir duas vezes,
+T039_449,1783f04bf121aa5d10143efcacf192de,01DBD582,"Si este POKéMON evoluciona dos veces,
+¿en qué se convertirá?",,"Se este POKéMON evoluir duas vezes,
 no que ele vai se transformar?",,,,,
-T039_450,382b0f5185773fa0f67a8ed8056c7759,01DBD5B6,,,N/D,,,,,
-T039_451,382b0f5185773fa0f67a8ed8056c7759,01DBD5BA,,,N/D,,,,,
-T039_452,382b0f5185773fa0f67a8ed8056c7759,01DBD5BE,,,N/D,,,,,
-T039_453,382b0f5185773fa0f67a8ed8056c7759,01DBD5C2,,,N/D,,,,,
-T039_454,382b0f5185773fa0f67a8ed8056c7759,01DBD5C6,,,N/D,,,,,
-T039_455,de4f2e9ab19b063f4ae6d0f24cde35ba,01DBD5CA,,,"Qual POKéMON tem o nome começando com as letras ""#47""?",,,,,
-T039_456,47342ee97ccd5b174b0cc21b5d8a5c9a,01DBD5FE,,,"LEDYBA começa com as letras ""LE"". Qual POKéMON tem o nome começando com as letras ""#47""?",,,,,
-T039_457,20deb6516bca332f1d261180952d173e,01DBD657,,,"RATICATE começa com as letras ""RA"". Qual POKéMON tem o nome começando com as letras ""#47""?",,,,,
-T039_458,c64a97875341fdfc5d15cb74ec3a55c6,01DBD6B2,,,"CHARIZARD começa com as letras ""CH"". Qual POKéMON tem o nome começando com as letras ""#47""?",,,,,
-T039_459,382b0f5185773fa0f67a8ed8056c7759,01DBD70E,,,N/D,,,,,
-T039_460,382b0f5185773fa0f67a8ed8056c7759,01DBD712,,,N/D,,,,,
-T039_461,382b0f5185773fa0f67a8ed8056c7759,01DBD716,,,N/D,,,,,
-T039_462,382b0f5185773fa0f67a8ed8056c7759,01DBD71A,,,N/D,,,,,
-T039_463,382b0f5185773fa0f67a8ed8056c7759,01DBD71E,,,N/D,,,,,
-T039_464,7f1f24c728442ab128671216136f37ea,01DBD722,,,Quantas pernas #64 tem?,,,,,
-T039_465,e2163926fe76c315be23b73b87562498,01DBD73F,,,"VULPIX tem seis caudas. Quantas pernas
+T039_450,382b0f5185773fa0f67a8ed8056c7759,01DBD5B6,N/D,,N/D,,,,,
+T039_451,382b0f5185773fa0f67a8ed8056c7759,01DBD5BA,N/D,,N/D,,,,,
+T039_452,382b0f5185773fa0f67a8ed8056c7759,01DBD5BE,N/D,,N/D,,,,,
+T039_453,382b0f5185773fa0f67a8ed8056c7759,01DBD5C2,N/D,,N/D,,,,,
+T039_454,382b0f5185773fa0f67a8ed8056c7759,01DBD5C6,N/D,,N/D,,,,,
+T039_455,de4f2e9ab19b063f4ae6d0f24cde35ba,01DBD5CA,"¿Qué POKéMON tiene un nombre que empieza con las letras ""#47""?",,"Qual POKéMON tem o nome começando com as letras ""#47""?",,,,,
+T039_456,47342ee97ccd5b174b0cc21b5d8a5c9a,01DBD5FE,"LEDYBA empieza con las letras ""LE"". ¿Qué POKéMON tiene un nombre que empieza con las letras ""#47""?",,"LEDYBA começa com as letras ""LE"". Qual POKéMON tem o nome começando com as letras ""#47""?",,,,,
+T039_457,20deb6516bca332f1d261180952d173e,01DBD657,"RATICATE empieza con las letras ""RA"". ¿Qué POKéMON tiene un nombre que empieza con las letras ""#47""?",,"RATICATE começa com as letras ""RA"". Qual POKéMON tem o nome começando com as letras ""#47""?",,,,,
+T039_458,c64a97875341fdfc5d15cb74ec3a55c6,01DBD6B2,"CHARIZARD empieza con las letras ""CH"". ¿Qué POKéMON tiene un nombre que empieza con las letras ""#47""?",,"CHARIZARD começa com as letras ""CH"". Qual POKéMON tem o nome começando com as letras ""#47""?",,,,,
+T039_459,382b0f5185773fa0f67a8ed8056c7759,01DBD70E,N/D,,N/D,,,,,
+T039_460,382b0f5185773fa0f67a8ed8056c7759,01DBD712,N/D,,N/D,,,,,
+T039_461,382b0f5185773fa0f67a8ed8056c7759,01DBD716,N/D,,N/D,,,,,
+T039_462,382b0f5185773fa0f67a8ed8056c7759,01DBD71A,N/D,,N/D,,,,,
+T039_463,382b0f5185773fa0f67a8ed8056c7759,01DBD71E,N/D,,N/D,,,,,
+T039_464,7f1f24c728442ab128671216136f37ea,01DBD722,¿Cuántas patas tiene #64?,,Quantas pernas #64 tem?,,,,,
+T039_465,e2163926fe76c315be23b73b87562498,01DBD73F,"VULPIX tiene seis colas. ¿Cuántas patas tiene
+#64?",,"VULPIX tem seis caudas. Quantas pernas
 #64 tem?",,,,,
-T039_466,5a6f7d582d2f86471f4d1d2fc8e47d44,01DBD772,,,"WEEPINBELL tem duas folhas. Quantas
+T039_466,5a6f7d582d2f86471f4d1d2fc8e47d44,01DBD772,"WEEPINBELL tiene dos hojas. ¿Cuántas
+patas tiene #64?",,"WEEPINBELL tem duas folhas. Quantas
 pernas tem #64?",,,,,
-T039_467,f180657d8265d50ddabe4a28e9e3214c,01DBD7AA,,,"Muitos POKéMON podem aprender REVERSAL. Qual
+T039_467,f180657d8265d50ddabe4a28e9e3214c,01DBD7AA,"Muchos POKéMON pueden aprender INVERSIÓN. ¿Qué
+POKéMON puede aprender #65?",,"Muitos POKéMON podem aprender REVERSAL. Qual
 POKéMON pode aprender #65?",,,,,
-T039_468,975e67385c22c6a2412d66c375d24d11,01DBD7E8,,,"Muitos POKéMON podem aprender DYNAMICPUNCH.
+T039_468,975e67385c22c6a2412d66c375d24d11,01DBD7E8,"Muchos POKéMON pueden aprender PUÑO DINÁMICO.
+¿Qué POKéMON puede aprender #65?",,"Muitos POKéMON podem aprender DYNAMICPUNCH.
 Qual POKéMON pode aprender #65?",,,,,
-T039_469,83ded9b5a529d46b15f8e699ea6bb664,01DBD82A,,,"Muitos POKéMON podem aprender PSYCHIC. Qual
+T039_469,83ded9b5a529d46b15f8e699ea6bb664,01DBD82A,"Muchos POKéMON pueden aprender PSÍQUICO. ¿Qué
+POKéMON puede aprender #65?",,"Muitos POKéMON podem aprender PSYCHIC. Qual
 POKéMON pode aprender #65?",,,,,
-T039_470,7df7cb2dc3fb95ccc8a8e2b84cdd43c1,01DBD867,,,ZEPHYR,,,,,
-T039_471,38bcf2cee3fd0447cf0a923382793cd7,01DBD86E,,,HIVE,,,,,
-T039_472,f62eb0bf5e5c72e80983fbbac1cb70e5,01DBD873,,,PLAIN,,,,,
-T039_473,7eae7611c4a0f90622793e4bdf091e45,01DBD879,,,FOG,,,,,
-T039_474,4cac25d28bea5e08ef731c6caa629e1d,01DBD87D,,,STORM,,,,,
-T039_475,726ff6edf777f86744554276c8fd244d,01DBD883,,,MINERAL,,,,,
-T039_476,37790beef9d78074108178a0e4bd8d4c,01DBD88B,,,GLACIER,,,,,
-T039_477,b3762d500f2ada6030da058853c195d6,01DBD893,,,RISING,,,,,
-T039_478,c222c9a163df0ed33ee2ca88320f2b71,01DBD89A,,,"Quem dá a INSÍGNIA #65
+T039_470,7df7cb2dc3fb95ccc8a8e2b84cdd43c1,01DBD867,CÉFIRO,,ZEPHYR,,,,,
+T039_471,38bcf2cee3fd0447cf0a923382793cd7,01DBD86E,COLMENA,,HIVE,,,,,
+T039_472,f62eb0bf5e5c72e80983fbbac1cb70e5,01DBD873,PLANICIE,,PLAIN,,,,,
+T039_473,7eae7611c4a0f90622793e4bdf091e45,01DBD879,NIEBLA,,FOG,,,,,
+T039_474,4cac25d28bea5e08ef731c6caa629e1d,01DBD87D,TORMENTA,,STORM,,,,,
+T039_475,726ff6edf777f86744554276c8fd244d,01DBD883,MINERAL,,MINERAL,,,,,
+T039_476,37790beef9d78074108178a0e4bd8d4c,01DBD88B,GLACIAR,,GLACIER,,,,,
+T039_477,b3762d500f2ada6030da058853c195d6,01DBD893,DRAGÓN,,RISING,,,,,
+T039_478,c222c9a163df0ed33ee2ca88320f2b71,01DBD89A,"¿Quién te da la #65INSIGNIA
+después de ser derrotado?",,"Quem dá a INSÍGNIA #65
 depois de ser derrotado?",,,,,
-T039_479,56155fc9a9cce12fe6a1a22f8eaec203,01DBD8CB,,,"Qual DJ de rádio está
+T039_479,56155fc9a9cce12fe6a1a22f8eaec203,01DBD8CB,"¿Qué DJ de radio está
+en #47?",,"Qual DJ de rádio está
 em #47?",,,,,
-T039_480,3b670ae77c225b82d6695a88dc997cf7,01DBD8E5,,,JOHTO,,,,,
-T039_481,42963111f0cfdce6913f0930f7c08b8c,01DBD8EB,,,KANTO,,,,,
-T039_482,e75084b2a0b15b1e39202bf35cd515f8,01DBD8F1,,,BEN,,,,,
-T039_483,9997c97d75328d261338a4ff544ce82a,01DBD8F5,,,FERN,,,,,
-T039_484,24ae31eddea51b7652df71534889467f,01DBD8FA,,,CIDADE DE LAVENDER,,,,,
-T039_485,cce343da714a247be7b52e9477574d27,01DBD908,,,CIDADE DE FUCHSIA,,,,,
-T039_486,1e9029a7e0d851acb9facf05bfc1f638,01DBD915,,,CIDADE DE VIRIDIAN,,,,,
-T039_487,007e35a087706f4e22fe6104ae70029b,01DBD923,,,CIDADE DE PALLET,,,,,
-T039_488,ea6e1206e037239bd5175ae353a9c4f5,01DBD92F,,,Qual destes é o POKéMON mais pesado?,,,,,
-T039_489,8bcea132539bc47a449c4696c626f3b1,01DBD957,,,Qual destes é o POKéMON mais leve?,,,,,
-T039_490,2f2b096561e929741c437ec92d148679,01DBD97F,,,Qual destes é o POKéMON mais alto?,,,,,
-T039_491,62f448e36e5e511c1c447b0aa1250e57,01DBD9A6,,,Qual destes é o POKéMON mais baixo?,,,,,
-T039_492,5b94bb74934d927ecc808fd54f81fbe6,01DBD9CE,,,Qual é o poder de #65?,,,,,
-T039_493,0fd796914a804383b96c76ef77c65edd,01DBD9E3,,,"Quantos PP
+T039_480,3b670ae77c225b82d6695a88dc997cf7,01DBD8E5,JOHTO,,JOHTO,,,,,
+T039_481,42963111f0cfdce6913f0930f7c08b8c,01DBD8EB,KANTO,,KANTO,,,,,
+T039_482,e75084b2a0b15b1e39202bf35cd515f8,01DBD8F1,BEN,,BEN,,,,,
+T039_483,9997c97d75328d261338a4ff544ce82a,01DBD8F5,FERN,,FERN,,,,,
+T039_484,24ae31eddea51b7652df71534889467f,01DBD8FA,PUEBLO LAVANDA,,CIDADE DE LAVENDER,,,,,
+T039_485,cce343da714a247be7b52e9477574d27,01DBD908,CIUDAD FUCSIA,,CIDADE DE FUCHSIA,,,,,
+T039_486,1e9029a7e0d851acb9facf05bfc1f638,01DBD915,CIUDAD VERDE,,CIDADE DE VIRIDIAN,,,,,
+T039_487,007e35a087706f4e22fe6104ae70029b,01DBD923,PUEBLO PALETA,,CIDADE DE PALLET,,,,,
+T039_488,ea6e1206e037239bd5175ae353a9c4f5,01DBD92F,¿Cuál de estos POKéMON es el más pesado?,,Qual destes é o POKéMON mais pesado?,,,,,
+T039_489,8bcea132539bc47a449c4696c626f3b1,01DBD957,¿Cuál de estos POKéMON es el más ligero?,,Qual destes é o POKéMON mais leve?,,,,,
+T039_490,2f2b096561e929741c437ec92d148679,01DBD97F,¿Cuál de estos POKéMON es el más alto?,,Qual destes é o POKéMON mais alto?,,,,,
+T039_491,62f448e36e5e511c1c447b0aa1250e57,01DBD9A6,¿Cuál de estos POKéMON es el más bajo?,,Qual destes é o POKéMON mais baixo?,,,,,
+T039_492,5b94bb74934d927ecc808fd54f81fbe6,01DBD9CE,¿Cuál es la potencia de #65?,,Qual é o poder de #65?,,,,,
+T039_493,0fd796914a804383b96c76ef77c65edd,01DBD9E3,"¿Cuántos PP tiene
+#65?",,"Quantos PP
 #65 tem?",,,,,
-T039_494,faba9d875c0af459db5155707096dc2e,01DBD9FE,,,"SPIKE CANNON tem poder 20. Quantos PP
+T039_494,faba9d875c0af459db5155707096dc2e,01DBD9FE,"La potencia de CAÑÓN DE PÚAS es 20. ¿Cuántos PP
+tiene #65?",,"SPIKE CANNON tem poder 20. Quantos PP
 #65 tem?",,,,,
-T039_495,d099ae6ae2bfae75214ae733b046efa5,01DBDA35,,,"#64 tem dois tipos. Um é
+T039_495,d099ae6ae2bfae75214ae733b046efa5,01DBDA35,"#64 tiene dos tipos. Uno es
+VOLADOR. ¿Cuál es el otro tipo?",,"#64 tem dois tipos. Um é
 VOADOR. Qual é o outro tipo?",,,,,
-T039_496,22fb77eba93786121faa55c581785893,01DBDA6F,,,GELO,,,,,
-T039_497,1e23852820b9154316c7c06e2b7ba051,01DBDA73,,,NORMAL,,,,,
-T039_498,2a542f30a3c393aff9183c7b72f2b034,01DBDA7A,,,VENENOSO,,,,,
-T039_499,acaef50d33fc86532c260a045c672f3e,01DBDA81,,,SOMBRIO,,,,,
-T039_500,4184cb920b02716688e27d427ec90147,01DBDA86,,,Em que nível #64 evolui?,,,,,
-T039_501,a5771bce93e200c36f7cd9dfd0e5deaa,01DBDAA5,,,38,,,,,
-T039_502,6f4922f45568161a8cdf4ad2299f6d23,01DBDAA8,,,18,,,,,
-T039_503,b6d767d2f8ed5d21a44b0e5886680cb9,01DBDAAB,,,22,,,,,
-T039_504,d133bf1d72d271466c8620bc9ad0cd19,01DBDAAE,,,"Qual destes POKéMON tem um
+T039_496,22fb77eba93786121faa55c581785893,01DBDA6F,CONGELADO,,GELO,,,,,
+T039_497,1e23852820b9154316c7c06e2b7ba051,01DBDA73,NORMAL,,NORMAL,,,,,
+T039_498,2a542f30a3c393aff9183c7b72f2b034,01DBDA7A,ENVENENADO,,VENENOSO,,,,,
+T039_499,acaef50d33fc86532c260a045c672f3e,01DBDA81,SINIESTRO,,SOMBRIO,,,,,
+T039_500,4184cb920b02716688e27d427ec90147,01DBDA86,¿A qué nivel evoluciona #64?,,Em que nível #64 evolui?,,,,,
+T039_501,a5771bce93e200c36f7cd9dfd0e5deaa,01DBDAA5,38,,38,,,,,
+T039_502,6f4922f45568161a8cdf4ad2299f6d23,01DBDAA8,18,,18,,,,,
+T039_503,b6d767d2f8ed5d21a44b0e5886680cb9,01DBDAAB,22,,22,,,,,
+T039_504,d133bf1d72d271466c8620bc9ad0cd19,01DBDAAE,"¿Cuál de estos POKéMON tiene
+#47 de gran longitud?",,"Qual destes POKéMON tem um
 #47 comprido?",,,,,
-T039_505,1441e6c4ccb7c57c6783e04835735fd3,01DBDAD5,,,par de orelhas,,,,,
-T039_506,50d48c9002eb08e248225c1d91732bbc,01DBDAE2,,,chifre,,,,,
-T039_507,cc99541ff10660a5542cc6eec7b81ac4,01DBDAE7,,,língua,,,,,
-T039_508,7aea2552dfe7eb84b9443b6fc9ba6e01,01DBDAEE,,,rabo,,,,,
-T039_509,c0256c929ec54ac04aa28ef249ff269d,01DBDAF3,,,Qual é o tipo de #64?,,,,,
-T039_510,1ca22c07d547f6ff5cb6b6ed9996cec0,01DBDB05,,,"#64 tem dois tipos. Um é ÁGUA.
+T039_505,1441e6c4ccb7c57c6783e04835735fd3,01DBDAD5,par de orejas,,par de orelhas,,,,,
+T039_506,50d48c9002eb08e248225c1d91732bbc,01DBDAE2,cuerno,,chifre,,,,,
+T039_507,cc99541ff10660a5542cc6eec7b81ac4,01DBDAE7,lengua,,língua,,,,,
+T039_508,7aea2552dfe7eb84b9443b6fc9ba6e01,01DBDAEE,cola,,rabo,,,,,
+T039_509,c0256c929ec54ac04aa28ef249ff269d,01DBDAF3,¿De qué tipo es #64?,,Qual é o tipo de #64?,,,,,
+T039_510,1ca22c07d547f6ff5cb6b6ed9996cec0,01DBDB05,"#64 tiene dos tipos. Uno es AGUA.
+¿Cuál es el otro tipo?",,"#64 tem dois tipos. Um é ÁGUA.
 Qual é o outro tipo?",,,,,
-T039_511,bc059ec59ce211f70752413ed4eef696,01DBDB3E,,,Qual é a altura de #64?,,,,,
-T039_512,e663f40446e983aa780c40c884ff7656,01DBDB54,,,"4' 7""",,,,,
-T039_513,62da9ed89f7c80f4c1e5ae1acd8a36bd,01DBDB5A,,,"4' 11""",,,,,
-T039_514,3a75a8ae96625977a7662b208f052116,01DBDB61,,,"7' 3""",,,,,
-T039_515,daf646fe010ea3ab3c80d74be6ea6def,01DBDB67,,,"13' 1""",,,,,
-T039_516,29b61a9d77d0ac497d22683ea64239d4,01DBDB6E,,,"5' 7""",,,,,
-T039_517,50edcc2b129ab5b08d93ff95cee69dd9,01DBDB74,,,"6' 7""",,,,,
-T039_518,0c94d01c47f6e27bad2bce6de9137c5f,01DBDB7A,,,"17' 1""",,,,,
-T039_519,5a4f972a3a44e76c9b0a2a6aca17f16d,01DBDB81,,,"21' 4""",,,,,
-T039_520,bc059ec59ce211f70752413ed4eef696,01DBDB88,,,Qual é a altura de #64?,,,,,
-T039_521,879144e03eff6f8685383348670d2d3b,01DBDB9E,,,"Quantas libras
+T039_511,bc059ec59ce211f70752413ed4eef696,01DBDB3E,¿Cuánto mide #64?,,Qual é a altura de #64?,,,,,
+T039_512,e663f40446e983aa780c40c884ff7656,01DBDB54,"4' 7""",,"4' 7""",,,,,
+T039_513,62da9ed89f7c80f4c1e5ae1acd8a36bd,01DBDB5A,"4' 11""",,"4' 11""",,,,,
+T039_514,3a75a8ae96625977a7662b208f052116,01DBDB61,"7' 3""",,"7' 3""",,,,,
+T039_515,daf646fe010ea3ab3c80d74be6ea6def,01DBDB67,"13' 1""",,"13' 1""",,,,,
+T039_516,29b61a9d77d0ac497d22683ea64239d4,01DBDB6E,"5' 7""",,"5' 7""",,,,,
+T039_517,50edcc2b129ab5b08d93ff95cee69dd9,01DBDB74,"6' 7""",,"6' 7""",,,,,
+T039_518,0c94d01c47f6e27bad2bce6de9137c5f,01DBDB7A,"17' 1""",,"17' 1""",,,,,
+T039_519,5a4f972a3a44e76c9b0a2a6aca17f16d,01DBDB81,"21' 4""",,"21' 4""",,,,,
+T039_520,bc059ec59ce211f70752413ed4eef696,01DBDB88,¿Cuánto mide #64?,,Qual é a altura de #64?,,,,,
+T039_521,879144e03eff6f8685383348670d2d3b,01DBDB9E,"¿Cuántas libras pesa
+#64?",,"Quantas libras
 #64 pesa?",,,,,
-T039_522,f9e7c882c6db58b208c9050ce8cb5bb0,01DBDBBE,,,Qual destes aumenta o ATAQUE,,,,,
-T039_523,3c653162992da3016313530819037f52,01DBDBDB,,,"Qual destes faz POKéMON de até
+T039_522,f9e7c882c6db58b208c9050ce8cb5bb0,01DBDBBE,¿Cuál de estos aumenta el ATAQUE,,Qual destes aumenta o ATAQUE,,,,,
+T039_523,3c653162992da3016313530819037f52,01DBDBDB,"¿Cuál de estos hace que los POKéMON hasta el
+Nivel 30 obedezcan",,"Qual destes faz POKéMON de até
 Nível 30 obedecerem",,,,,
-T039_524,7dd0b6d7f924ae2ee607a5c164d9a49c,01DBDC0C,,,Qual destes aumenta a VELOCIDADE,,,,,
-T039_525,dee9943f774d4e84c2be08e5c5996702,01DBDC28,,,"Qual destes faz POKéMON de até
+T039_524,7dd0b6d7f924ae2ee607a5c164d9a49c,01DBDC0C,¿Cuál de estos aumenta la VELOCIDAD,,Qual destes aumenta a VELOCIDADE,,,,,
+T039_525,dee9943f774d4e84c2be08e5c5996702,01DBDC28,"¿Cuál de estos hace que los POKéMON hasta el
+Nivel 50 obedezcan",,"Qual destes faz POKéMON de até
 Nível 50 obedecerem",,,,,
-T039_526,46d4059dc44b5b8fb50abc995f807a82,01DBDC59,,,"Qual destes faz POKéMON de até
+T039_526,46d4059dc44b5b8fb50abc995f807a82,01DBDC59,"¿Cuál de estos hace que los POKéMON hasta el 
+Nivel 70 obedezcan",,"Qual destes faz POKéMON de até
 Nível 70 obedecerem",,,,,
-T039_527,9142873a91ee690b8702c11275fcbc3d,01DBDC8B,,,Qual destes aumenta a DEFESA,,,,,
-T039_528,932358eef14f7afe2bb6e63a1b888945,01DBDCA9,,,Qual destes aumenta a DEF.ESP.?,,,,,
-T039_529,2fc250b4629f1976dbd797624f974388,01DBDCC8,,,Qual destes faz todos os POKéMON obedecerem?,,,,,
-T039_530,2fde2e122b0b636157088942274ee68a,01DBDCEE,,,#15?,,,,,
-T039_531,1042e7f06734d2285203e6f706c6b691,01DBDCF3,,,INSÍGNIA ZEPHYR,,,,,
-T039_532,8f0860af91ec46b0acc4961aae96a800,01DBDCFF,,,INSÍGNIA HIVE,,,,,
-T039_533,ef9c0e7f31e17dfad150d0fbf9874735,01DBDD09,,,INSÍGNIA PLAIN,,,,,
-T039_534,795f33ad946044eb5b2a92a3d0e453e5,01DBDD14,,,INSÍGNIA FOG,,,,,
-T039_535,e409670edf381a07c2547810ebd96fb1,01DBDD1D,,,INSÍGNIA STORM,,,,,
-T039_536,a74d363af22a7b31373edcb30106f73a,01DBDD28,,,INSÍGNIA MINERAL,,,,,
-T039_537,87801a442ea32f1aadef61f425cd674a,01DBDD35,,,INSÍGNIA GLACIER,,,,,
-T039_538,afae7415097eafe0a202ce0def3808f2,01DBDD42,,,INSÍGNIA RISING,,,,,
-T039_539,d963010e0b4fdeb3eb5ca1fc101df7f0,01DBDD4E,,,"#15
+T039_527,9142873a91ee690b8702c11275fcbc3d,01DBDC8B,¿Cuál de estos aumenta la DEFENSA,,Qual destes aumenta a DEFESA,,,,,
+T039_528,932358eef14f7afe2bb6e63a1b888945,01DBDCA9,¿Cuál de estos aumenta la DEF. ESP.,,Qual destes aumenta a DEF.ESP.?,,,,,
+T039_529,2fc250b4629f1976dbd797624f974388,01DBDCC8,¿Cuál de estos hace que todos los POKéMON obedezcan,,Qual destes faz todos os POKéMON obedecerem?,,,,,
+T039_530,2fde2e122b0b636157088942274ee68a,01DBDCEE,¿#15?,,#15?,,,,,
+T039_531,1042e7f06734d2285203e6f706c6b691,01DBDCF3,MEDALLA CÉFIRO,,INSÍGNIA ZEPHYR,,,,,
+T039_532,8f0860af91ec46b0acc4961aae96a800,01DBDCFF,MEDALLA COLMENA,,INSÍGNIA HIVE,,,,,
+T039_533,ef9c0e7f31e17dfad150d0fbf9874735,01DBDD09,MEDALLA PLANICIE,,INSÍGNIA PLAIN,,,,,
+T039_534,795f33ad946044eb5b2a92a3d0e453e5,01DBDD14,MEDALLA NIEBLA,,INSÍGNIA FOG,,,,,
+T039_535,e409670edf381a07c2547810ebd96fb1,01DBDD1D,MEDALLA TORMENTA,,INSÍGNIA STORM,,,,,
+T039_536,a74d363af22a7b31373edcb30106f73a,01DBDD28,MEDALLA MINERAL,,INSÍGNIA MINERAL,,,,,
+T039_537,87801a442ea32f1aadef61f425cd674a,01DBDD35,MEDALLA GLACIAR,,INSÍGNIA GLACIER,,,,,
+T039_538,afae7415097eafe0a202ce0def3808f2,01DBDD42,MEDALLA DRAGÓN,,INSÍGNIA RISING,,,,,
+T039_539,d963010e0b4fdeb3eb5ca1fc101df7f0,01DBDD4E,"#15
+¿Qué movimiento es este?",,"#15
 Que golpe é este?",,,,,
-T039_540,b13e8a559a34c20a63ef6f057e8fe9b2,01DBDD65,,,"Impede problemas de status por cinco
+T039_540,b13e8a559a34c20a63ef6f057e8fe9b2,01DBDD65,"Evita problemas de estado durante cinco
+turnos.",,"Impede problemas de status por cinco
 turnos.",,,,,
-T039_541,f9bc5a491fc8bf90025718b01fcbd9ec,01DBDD91,,,"Restaura os atributos dos dois
+T039_541,f9bc5a491fc8bf90025718b01fcbd9ec,01DBDD91,"Restaura las características de ambos
+POKéMON en combate.",,"Restaura os atributos dos dois
 POKéMON em batalha.",,,,,
-T039_542,89826f76bb744a84657441552e6ad64a,01DBDDC1,,,Aumenta ao máximo o poder de ATAQUE.,,,,,
-T039_543,431003061c0c0777bc8ccd0cbbaf08db,01DBDDE3,,,"Impede o oponente de trocar de POKéMON
+T039_542,89826f76bb744a84657441552e6ad64a,01DBDDC1,Aumenta al máximo el poder de ATAQUE.,,Aumenta ao máximo o poder de ATAQUE.,,,,,
+T039_543,431003061c0c0777bc8ccd0cbbaf08db,01DBDDE3,"Impide que el oponente cambie de POKéMON
+usando telarañas.",,"Impede o oponente de trocar de POKéMON
 usando fios.",,,,,
-T039_544,45df8614e35106abb19b6b620449d12b,01DBDE1B,,,"Causa dano sempre que o oponente troca
+T039_544,45df8614e35106abb19b6b620449d12b,01DBDE1B,"Inflige daño cada vez que el oponente
+cambia de POKéMON.",,"Causa dano sempre que o oponente troca
 de POKéMON.",,,,,
-T039_545,2ca6989538b94246e26ba14ac9d1c848,01DBDE50,,,"Deixa pelo menos 1 PS após ser atingido
+T039_545,2ca6989538b94246e26ba14ac9d1c848,01DBDE50,"Deja al usuario con al menos 1 PS después
+de recibir un ataque.",,"Deixa pelo menos 1 PS após ser atingido
 por um golpe.",,,,,
-T039_546,69d8db303613c963461fdeabc8977a53,01DBDE88,,,"Protege contra golpes que reduzem
+T039_546,69d8db303613c963461fdeabc8977a53,01DBDE88,"Protege contra movimientos que reducen
+las características.",,"Protege contra golpes que reduzem
 atributos.",,,,,
-T039_547,184e00ef4a3b0f2324a68375a93da4e0,01DBDEB2,,,"Reduz o PP de um golpe usado pelo
+T039_547,184e00ef4a3b0f2324a68375a93da4e0,01DBDEB2,"Reduce los PP de un movimiento usado por
+el oponente.",,"Reduz o PP de um golpe usado pelo
 oponente.",,,,,
-T039_548,2d2815204c208aaf2105699ddbfdad6e,01DBDEE4,,,"<TEX,1> venceu #15!! 
+T039_548,2d2815204c208aaf2105699ddbfdad6e,01DBDEE4,"<TEX,1> gana #15!! 
+¡¡Felicidades!!",,"<TEX,1> venceu #15!! 
 Parabéns!!",,,,,
-T039_549,3847e23da24f4b534504625b0cc08e5c,01DBDF0A,,,"<TEX,2> venceu #15!!
+T039_549,3847e23da24f4b534504625b0cc08e5c,01DBDF0A,"<TEX,2> gana #15!!
+¡¡Felicidades!!",,"<TEX,2> venceu #15!!
 Parabéns!!",,,,,
-T039_550,fe3e7e50d650cad523947f05940cd165,01DBDF2F,,,"<TEX,3> venceu #15!!
+T039_550,fe3e7e50d650cad523947f05940cd165,01DBDF2F,"<TEX,3> gana #15!!
+¡¡Felicidades!!",,"<TEX,3> venceu #15!!
 Parabéns!!",,,,,
-T039_551,3cd124b3622fe0f55de19e65d1524ca6,01DBDF54,,,"<TEX,4> venceu #15!!
+T039_551,3cd124b3622fe0f55de19e65d1524ca6,01DBDF54,"<TEX,4> gana #15!!
+¡¡Felicidades!!",,"<TEX,4> venceu #15!!
 Parabéns!!",,,,,
-T039_552,59d3c2878359b5b7b96ca0f4fa964c2c,01DBDF79,,,"<TEX,5> venceu #15!!
+T039_552,59d3c2878359b5b7b96ca0f4fa964c2c,01DBDF79,"<TEX,5> gana #15!!
+¡¡Felicidades!!",,"<TEX,5> venceu #15!!
 Parabéns!!",,,,,
-T039_553,5d94338aff113767fbb85cfee0ec475f,01DBDF9E,,,"<TEX,6> venceu #15!!
+T039_553,5d94338aff113767fbb85cfee0ec475f,01DBDF9E,"<TEX,6> gana #15!!
+¡¡Felicidades!!",,"<TEX,6> venceu #15!!
 Parabéns!!",,,,,
-T039_554,3e2470e9399676768b6e2b957812ca09,01DBDFC3,,,"<TEX,7> venceu #15!!
+T039_554,3e2470e9399676768b6e2b957812ca09,01DBDFC3,"<TEX,7> gana #15!!
+¡¡Felicidades!!",,"<TEX,7> venceu #15!!
 Parabéns!!",,,,,
-T039_555,d75d78cf221c9402f6d3cc1d5b42e881,01DBDFE8,,,"<TEX,8> venceu #15!!
+T039_555,d75d78cf221c9402f6d3cc1d5b42e881,01DBDFE8,"<TEX,8> gana #15!!
+¡¡Felicidades!!",,"<TEX,8> venceu #15!!
 Parabéns!!",,,,,
-T039_556,20a079d3736290fda90b7c75a56de30f,01DBE00D,,,"Impede o uso de um dos golpes do
+T039_556,20a079d3736290fda90b7c75a56de30f,01DBE00D,"Impide que se use uno de los movimientos
+del oponente.",,"Impede o uso de um dos golpes do
 oponente.",,,,,
-T039_557,ddf623dc327d567c2dfb10b6a044a064,01DBE048,,,"Se o usuário desmaia, o oponente também
+T039_557,ddf623dc327d567c2dfb10b6a044a064,01DBE048,"Si el usuario se debilita, el oponente
+también se debilita.",,"Se o usuário desmaia, o oponente também
 desmaia.",,,,,
-T039_558,0874c0c4c18a99edcacfc4e14fed2e2d,01DBE076,,,"Um grito horripilante assusta o oponente
+T039_558,0874c0c4c18a99edcacfc4e14fed2e2d,01DBE076,"Un grito aterrador asusta al oponente y lo
+obliga a cambiar de POKéMON.",,"Um grito horripilante assusta o oponente
 e o faz trocar de POKéMON.",,,,,
-T039_559,1aa76a113f6ba37c224ff967252c3e76,01DBE0AF,,,"O usuário perde um quarto dos próprios PS
+T039_559,1aa76a113f6ba37c224ff967252c3e76,01DBE0AF,"El usuario pierde un cuarto de sus PS para
+crear un sustituto.",,"O usuário perde um quarto dos próprios PS
 para criar uma cópia de si mesmo.",,,,,
-T039_560,aa11ff6c92a92eeee6735bd5166b5db7,01DBE0EE,,,"Se for afetado, o alvo desmaia em três
+T039_560,aa11ff6c92a92eeee6735bd5166b5db7,01DBE0EE,"Si el objetivo resulta afectado, se debilita
+en tres turnos.",,"Se for afetado, o alvo desmaia em três
 turnos.",,,,,
-T039_561,9efaeaacc0f6629d65d2139f418ad9fe,01DBE11D,,,"Facilita atingir o ponto fraco do
+T039_561,9efaeaacc0f6629d65d2139f418ad9fe,01DBE11D,"Facilita golpear el punto débil del
+oponente.",,"Facilita atingir o ponto fraco do
 oponente.",,,,,
-T039_562,51909183cdcc731cfd6a8a5df486e584,01DBE151,,,"Copia as mudanças de atributos e os
+T039_562,51909183cdcc731cfd6a8a5df486e584,01DBE151,"Copia los cambios en las características
+y los efectos del oponente.",,"Copia as mudanças de atributos e os
 efeitos do oponente.",,,,,
-T039_563,6ed203e1381319a3410ae611c5cc5f76,01DBE184,,,"Transfere as mudanças de atributos do
+T039_563,6ed203e1381319a3410ae611c5cc5f76,01DBE184,"Al cambiar de POKéMON, transfiere los cambios
+en las características del usuario al siguiente.",,"Transfere as mudanças de atributos do
 usuário ao próximo POKéMON na troca.",,,,,
-T039_564,8788277016d9d27e8d6360ae348d2b24,01DBE1CD,,,"Reduz a evasão do oponente para facilitar
+T039_564,8788277016d9d27e8d6360ae348d2b24,01DBE1CD,"Reduce la evasión del oponente para que
+sea más fácil golpearlo.",,"Reduz a evasão do oponente para facilitar
 acertá-lo.",,,,,
-T039_565,1f375ae20d5f8042bdab9b02c3ec7a9b,01DBE20D,,,"Reduz a precisão do oponente para que o
+T039_565,1f375ae20d5f8042bdab9b02c3ec7a9b,01DBE20D,"Reduce la precisión del oponente para que
+sea más difícil que golpee al usuario.",,"Reduz a precisão do oponente para que o
 usuário seja mais difícil de acertar.",,,,,
-T039_566,cad16de1f21d529f8144bb4414166a46,01DBE253,,,"Faz o oponente usar o golpe mais recente
+T039_566,cad16de1f21d529f8144bb4414166a46,01DBE253,"Hace que el oponente use su movimiento más
+reciente de dos a seis veces.",,"Faz o oponente usar o golpe mais recente
 de duas a seis vezes.",,,,,
-T039_567,34023f53c033bc08dcf1149c31b8e1ab,01DBE294,,,"Aumenta muito o ATAQUE do alvo e causa
+T039_567,34023f53c033bc08dcf1149c31b8e1ab,01DBE294,"Aumenta mucho el ATAQUE del objetivo y
+lo confunde.",,"Aumenta muito o ATAQUE do alvo e causa
 confusão.",,,,,
-T039_568,72c8ece8db76119b6c0f88cf8e6a7e85,01DBE2D6,,,Corta os PS do alvo pela metade.,,,,,
-T039_569,5a8c1f41d8284f0d06da67e20c967f9a,01DBE2F7,,,"Retribui um golpe especial causando o
+T039_568,72c8ece8db76119b6c0f88cf8e6a7e85,01DBE2D6,Reduce a la mitad los PS del objetivo.,,Corta os PS do alvo pela metade.,,,,,
+T039_569,5a8c1f41d8284f0d06da67e20c967f9a,01DBE2F7,"Contraataca un ataque especial e inflige
+el doble de daño.",,"Retribui um golpe especial causando o
 dobro do dano.",,,,,
-T039_570,9d5e8e32fe9d1d79de871c1872382903,01DBE33B,,,"Retribui um golpe físico causando o
+T039_570,9d5e8e32fe9d1d79de871c1872382903,01DBE33B,"Contraataca un ataque físico e inflige
+el doble de daño.",,"Retribui um golpe físico causando o
 dobro do dano.",,,,,
-T039_571,1d43f28b0d18af586e77ef34685b3879,01DBE380,,,"Ele atinge o alvo dois turnos após
+T039_571,1d43f28b0d18af586e77ef34685b3879,01DBE380,"Golpea al objetivo dos turnos después
+de usarse.",,"Ele atinge o alvo dois turnos após
 ser usado.",,,,,
-T039_572,0c30f8a42bfd93d74d630bbc1eb6ddda,01DBE3AB,,,"Seu tipo e poder variam conforme o
+T039_572,0c30f8a42bfd93d74d630bbc1eb6ddda,01DBE3AB,"Su tipo y potencia varían según el
+POKéMON que lo use.",,"Seu tipo e poder variam conforme o
 POKéMON que o usa.",,,,,
-T039_573,bc71726b264fba80f0e7108ec039aeb2,01DBE3E9,,,"Um golpe de ataque que também permite
+T039_573,bc71726b264fba80f0e7108ec039aeb2,01DBE3E9,"Un movimiento de ataque que también permite
+escapar de CONSTRICCIÓN.",,"Um golpe de ataque que também permite
 escapar do WRAP.",,,,,
-T039_574,82c913517bbdd56849f805e5e9c003c8,01DBE41C,,,"Causa o dobro do dano se o oponente
+T039_574,82c913517bbdd56849f805e5e9c003c8,01DBE41C,"Inflige el doble de daño si el oponente
+está cambiando de POKéMON.",,"Causa o dobro do dano se o oponente
 estiver trocando de POKéMON.",,,,,
-T039_575,c6a29441073bbd88308e1f5d79f66487,01DBE45C,,,"Tem o maior poder, mas o usuário sempre
+T039_575,c6a29441073bbd88308e1f5d79f66487,01DBE45C,"Aunque tiene la mayor potencia, el usuario
+siempre se debilita.",,"Tem o maior poder, mas o usuário sempre
 desmaia.",,,,,
-T039_576,5651396546941d8a243e79ebb06fc28e,01DBE497,,,"É um golpe do tipo NORMAL que nunca
+T039_576,5651396546941d8a243e79ebb06fc28e,01DBE497,"Es un movimiento de tipo NORMAL que nunca
+falla.",,"É um golpe do tipo NORMAL que nunca
 erra.",,,,,
-T039_577,7f514e227adc3685f8b6aa40eedcc138,01DBE4C3,,,"É um golpe do tipo SOMBRIO que nunca
+T039_577,7f514e227adc3685f8b6aa40eedcc138,01DBE4C3,"Es un movimiento de tipo SINIESTRO que nunca
+falla.",,"É um golpe do tipo SOMBRIO que nunca
 erra.",,,,,
-T039_578,0946aa396ec82eb0b39ff794949f5c88,01DBE4ED,,,"É um golpe do tipo LUTADOR que nunca
+T039_578,0946aa396ec82eb0b39ff794949f5c88,01DBE4ED,"Es un movimiento de tipo Pelea que nunca
+falla.",,"É um golpe do tipo LUTADOR que nunca
 erra.",,,,,
-T039_579,48d9a876c34bb6714069d8f0518ed4d1,01DBE51B,,,"É um golpe do tipo NORMAL que
+T039_579,48d9a876c34bb6714069d8f0518ed4d1,01DBE51B,"Es un movimiento de ataque de tipo NORMAL que
+puede restaurar los PS del objetivo.",,"É um golpe do tipo NORMAL que
 pode recuperar os PS do alvo.",,,,,
-T039_580,353e2f9cd69155215120d960b22ebe93,01DBE55A,,,Aumenta bastante a VELOCIDADE.,,,,,
-T039_581,5ce07b94409f94b3cab1354461a4cad2,01DBE573,,,"Um ELECTABUZZ pode ficar paralisado por
+T039_580,353e2f9cd69155215120d960b22ebe93,01DBE55A,Aumenta mucho la VELOCIDAD.,,Aumenta bastante a VELOCIDADE.,,,,,
+T039_581,5ce07b94409f94b3cab1354461a4cad2,01DBE573,"¿Puede PARALIZARSE un ELECTABUZZ con
+CHISPA?",,"Um ELECTABUZZ pode ficar paralisado por
 SPARK?",,,,,
-T039_582,5bf992eef9c4290c7ce16cc27b2a6ec9,01DBE59C,,,"Um VULPIX pode facilmente sofrer uma
+T039_582,5bf992eef9c4290c7ce16cc27b2a6ec9,01DBE59C,"¿Puede sufrir quemaduras fácilmente un
+VULPIX por LANZALLAMAS?",,"Um VULPIX pode facilmente sofrer uma
 queimadura com FLAMETHROWER?",,,,,
-T039_583,3ffa9f7cef9ad72fd9df50784498acd9,01DBE5D2,,,"Um GRIMER pode ser envenenado por
+T039_583,3ffa9f7cef9ad72fd9df50784498acd9,01DBE5D2,"¿Puede envenenarse un GRIMER con
+BOMBA LODO?",,"Um GRIMER pode ser envenenado por
 SLUDGE BOMB?",,,,,
-T039_584,aa77cef700ada59552862982a5a44e12,01DBE5FB,,,"Um DELIBIRD pode congelar facilmente com 
+T039_584,aa77cef700ada59552862982a5a44e12,01DBE5FB,"¿DELIBIRD puede congelarse
+fácilmente con RAYO DE HIELO?",,"Um DELIBIRD pode congelar facilmente com 
 ICE BEAM?",,,,,
-T039_585,88b8c2058b5b8609b8eadca77ac04742,01DBE629,,,"Um DELIBIRD pode sofrer uma queimadura com
+T039_585,88b8c2058b5b8609b8eadca77ac04742,01DBE629,"¿Puede DELIBIRD sufrir una
+quemadura de LLAMARADA?",,"Um DELIBIRD pode sofrer uma queimadura com
 FIRE BLAST?",,,,,
-T039_586,c19951ea7e29c8fd745e8409123cd002,01DBE658,,,"Um VULPIX pode ser envenenado por
+T039_586,c19951ea7e29c8fd745e8409123cd002,01DBE658,"¿Puede envenenarse
+VULPIX con BOMBA LODO?",,"Um VULPIX pode ser envenenado por
 SLUDGE BOMB?",,,,,
-T039_587,37b58870547cdb178d811032f7aa748f,01DBE681,,,"Um ELECTABUZZ pode ser congelado por
+T039_587,37b58870547cdb178d811032f7aa748f,01DBE681,"¿Puede congelarse ELECTABUZZ
+con RAYO DE HIELO?",,"Um ELECTABUZZ pode ser congelado por
 ICE BEAM?",,,,,
-T039_588,d73c8e0d8fcd1449453e80d51cda285f,01DBE6AA,,,"Um PIKACHU pode ficar paralisado por
+T039_588,d73c8e0d8fcd1449453e80d51cda285f,01DBE6AA,"¿Puede paralizarse
+PIKACHU con IMPACTRUENO?",,"Um PIKACHU pode ficar paralisado por
 THUNDERSHOCK?",,,,,
-T039_589,c47901c1adbbde7a90252e432a0b45bc,01DBE6D6,,,"Um GROWLITHE pode facilmente sofrer uma
+T039_589,c47901c1adbbde7a90252e432a0b45bc,01DBE6D6,"¿Puede GROWLITHE sufrir fácilmente
+una quemadura de LLAMARADA?",,"Um GROWLITHE pode facilmente sofrer uma
 queimadura com FIRE BLAST?",,,,,
-T039_590,b78124504a1b230ee1f737baa5172ad5,01DBE70E,,,"Um JYNX pode congelar facilmente com
+T039_590,b78124504a1b230ee1f737baa5172ad5,01DBE70E,"¿Puede JYNX congelarse
+fácilmente con RAYO AURORA?",,"Um JYNX pode congelar facilmente com
 AURORA BEAM?",,,,,
-T039_591,44c297aec6ed223433494745f6469ec2,01DBE73B,,,Um NIDOKING pode ser envenenado por SMOG?,,,,,
-T039_592,429d9393815b8158bf1e280100a357b5,01DBE75F,,,o CURSE do tipo NORMAL,,,,,
-T039_593,cf41a2ef0e62fba2063171db28937f94,01DBE775,,,"AMNESIA aumenta bastante qual atributo?
+T039_591,44c297aec6ed223433494745f6469ec2,01DBE73B,¿Puede envenenarse NIDOKING con HUMO?,,Um NIDOKING pode ser envenenado por SMOG?,,,,,
+T039_592,429d9393815b8158bf1e280100a357b5,01DBE75F,MALDICIÓN de tipo NORMAL,,o CURSE do tipo NORMAL,,,,,
+T039_593,cf41a2ef0e62fba2063171db28937f94,01DBE775,"¿Qué estadística aumenta mucho AMNESIA?
+",,"AMNESIA aumenta bastante qual atributo?
 ",,,,,
-T039_594,a922964d02e100255b31757c4306b127,01DBE799,,,Qual atributo GROWTH aumenta?,,,,,
-T039_595,d9167c1164e95b174f5d2271790e8c33,01DBE7B3,,,Qual atributo CRUNCH pode reduzir?,,,,,
-T039_596,ea58e0841d445d8506c502f6ab09aaa6,01DBE7D0,,,Qual atributo PSYCHIC pode reduzir?,,,,,
-T039_597,e21c3e2e85508322d58292512f4c3d9c,01DBE7EE,,,Qual atributo SHADOW BALL pode reduzir?,,,,,
-T039_598,747d99f92ee9c080ba26108ac5d26488,01DBE810,,,Batalha,,,,,
-T039_599,aeecd5ed80178ebafb415299c52e6b60,01DBE817,,,problema de status,,,,,
-T039_600,9569cd2933bf769db04fcb18053f89b3,01DBE826,,,mesmo enquanto está voando,,,,,
-T039_601,feae1c08ad6d9581c9dadc4f083d2368,01DBE838,,,mesmo enquanto está debaixo da terra,,,,,
-T039_602,fe49ac367a55daebc88cec30ea1dd2fd,01DBE84F,,,"Qual dos seguintes POKéMON é o
+T039_594,a922964d02e100255b31757c4306b127,01DBE799,¿Qué estadística aumenta CRECIMIENTO?,,Qual atributo GROWTH aumenta?,,,,,
+T039_595,d9167c1164e95b174f5d2271790e8c33,01DBE7B3,¿Qué estadística puede reducir TRITURAR?,,Qual atributo CRUNCH pode reduzir?,,,,,
+T039_596,ea58e0841d445d8506c502f6ab09aaa6,01DBE7D0,¿Qué estadística puede reducir PSÍQUICO?,,Qual atributo PSYCHIC pode reduzir?,,,,,
+T039_597,e21c3e2e85508322d58292512f4c3d9c,01DBE7EE,¿Qué estadística puede reducir BOLA SOMBRA?,,Qual atributo SHADOW BALL pode reduzir?,,,,,
+T039_598,747d99f92ee9c080ba26108ac5d26488,01DBE810,Combate,,Batalha,,,,,
+T039_599,aeecd5ed80178ebafb415299c52e6b60,01DBE817,problema de estado,,problema de status,,,,,
+T039_600,9569cd2933bf769db04fcb18053f89b3,01DBE826,incluso mientras vuela,,mesmo enquanto está voando,,,,,
+T039_601,feae1c08ad6d9581c9dadc4f083d2368,01DBE838,incluso bajo tierra,,mesmo enquanto está debaixo da terra,,,,,
+T039_602,fe49ac367a55daebc88cec30ea1dd2fd,01DBE84F,"¿Cuál de los siguientes POKéMON es
+#47?",,"Qual dos seguintes POKéMON é o
 #47?",,,,,
-T039_603,dbd6645d343dfee6a80b23c3e56cd04a,01DBE876,,,"MAGNETON é um POKéMON prateado. Qual
+T039_603,dbd6645d343dfee6a80b23c3e56cd04a,01DBE876,"MAGNETON es un POKéMON plateado. ¿Qué
+POKéMON es el #47?",,"MAGNETON é um POKéMON prateado. Qual
 POKéMON é o #47?",,,,,
-T039_604,f52fb6d60aba783752c5ad19e792da3b,01DBE8AA,,,"CORSOLA é um POKéMON rosa. Qual
+T039_604,f52fb6d60aba783752c5ad19e792da3b,01DBE8AA,"CORSOLA es un POKéMON rosa. ¿Qué
+POKéMON es el #47?",,"CORSOLA é um POKéMON rosa. Qual
 POKéMON é o #47?",,,,,
-T039_605,29f2b0d1ba5254cca22ae47c306ed668,01DBE8DB,,,"SWINUB é um POKéMON marrom. Qual
+T039_605,29f2b0d1ba5254cca22ae47c306ed668,01DBE8DB,"SWINUB es un POKéMON marrón. ¿Qué
+POKéMON es el #47?",,"SWINUB é um POKéMON marrom. Qual
 POKéMON é o #47?",,,,,
-T039_606,0b047e5edeb9c810cbbe9d252d2d329d,01DBE90C,,,"TOGETIC é um POKéMON branco. Qual
+T039_606,0b047e5edeb9c810cbbe9d252d2d329d,01DBE90C,"TOGETIC es un POKéMON blanco. ¿Qué
+POKéMON es el #47?",,"TOGETIC é um POKéMON branco. Qual
 POKéMON é o #47?",,,,,
-T039_607,6ff47afa5dc7daa42cc705a03fca8a9b,01DBE93E,,,marrom,,,,,
-T039_608,97f014516561ef487ec368d6158eb3f4,01DBE944,,,prateado,,,,,
-T039_609,4a0b0dcedd48f780778d1cd1bb8f9877,01DBE94B,,,rosa,,,,,
-T039_610,3862d0eebdcfc3df1491dd4f599f7257,01DBE950,,,azul-claro,,,,,
-T039_611,d508fe45cecaf653904a0e774084bb5c,01DBE95B,,,branco,,,,,
-T039_612,cda7a650c5856cf2f6738072447d7825,01DBE961,,,cinza,,,,,
-T039_613,d487dd0b55dfcacdd920ccbdaeafa351,01DBE966,,,amarelo,,,,,
-T039_614,2ad6475d783c397747eeae0993f9473f,01DBE96D,,,"Na Pokédex, qual destes é um
+T039_607,6ff47afa5dc7daa42cc705a03fca8a9b,01DBE93E,marrón,,marrom,,,,,
+T039_608,97f014516561ef487ec368d6158eb3f4,01DBE944,plateado,,prateado,,,,,
+T039_609,4a0b0dcedd48f780778d1cd1bb8f9877,01DBE94B,rosa,,rosa,,,,,
+T039_610,3862d0eebdcfc3df1491dd4f599f7257,01DBE950,azul claro,,azul-claro,,,,,
+T039_611,d508fe45cecaf653904a0e774084bb5c,01DBE95B,blanco,,branco,,,,,
+T039_612,cda7a650c5856cf2f6738072447d7825,01DBE961,gris,,cinza,,,,,
+T039_613,d487dd0b55dfcacdd920ccbdaeafa351,01DBE966,amarillo,,amarelo,,,,,
+T039_614,2ad6475d783c397747eeae0993f9473f,01DBE96D,"En la POKéDEX, ¿cuál de estos es un
+POKéMON #65?",,"Na Pokédex, qual destes é um
 POKéMON #65?",,,,,
-T039_615,d708e8093e348a3c062426c181487c50,01DBE99E,,,"Se usado pelo último POKéMON restante,
+T039_615,d708e8093e348a3c062426c181487c50,01DBE99E,"Si lo usa el último POKéMON que queda,
+¿qué movimiento provoca una derrota
+automática aunque el oponente se debilite?",,"Se usado pelo último POKéMON restante,
 qual golpe causa uma derrota automática
 mesmo que o oponente desmaie",,,,,
-T039_616,ecac65f5ee5067b381d605cc6ddf2eb6,01DBEA09,,,"Se usado pelo último POKéMON restante,
+T039_616,ecac65f5ee5067b381d605cc6ddf2eb6,01DBEA09,"Si lo usa el último POKéMON que
+queda, ¿qué movimiento siempre falla?",,"Se usado pelo último POKéMON restante,
 qual golpe sempre falha",,,,,
-T039_617,252331c0632bf7f5b605dbb9ab6afddf,01DBEA48,,,GUTSY GOLBAT,,,,,
-T039_618,13890afd5699741f38f4add54dc4a937,01DBEA55,,,TOPSY-TURVY,,,,,
-T039_619,0088488cfc4b1cdb7d83cf548ef0e24a,01DBEA61,,,CLEAR CUT CHALLENGE,,,,,
-T039_620,73222f3eb24a21c5ab37cef9593844a4,01DBEA75,,,FURRET's FROLIC,,,,,
-T039_621,c37f352744b49fdfe1ff6c9b4b21d2db,01DBEA85,,,BARRIER BALL,,,,,
-T039_622,3e9d95ac4f6d485d991436e101c2baac,01DBEA92,,,PICHU's POWER PLANT,,,,,
-T039_623,68c836599eb25179318a0bc312cdcac7,01DBEAA6,,,RAMPAGE ROLLOUT,,,,,
-T039_624,c6230c8321c49ff23ce75176cd2bae32,01DBEAB6,,,STREAMING STAMPEDE,,,,,
-T039_625,a2744d92c0108e574d14ec135c63af98,01DBEAC9,,,TUMBLING TOGEPI,,,,,
-T039_626,e2b703a6ab20b00afb3b184e6233629a,01DBEAD9,,,DELIBIRD's DELIVERY,,,,,
-T039_627,c0ea147547eb21f890633616589cc8b9,01DBEAED,,,EGG EMERGENCY,,,,,
-T039_628,b68681055f7a08f73c20f06a36d47b3f,01DBEAFB,,,EAGER EEVEE,,,,,
-T039_629,599dcce2998a6b40b1e38e8c6006cb0a,01DBEB07,,,tipo,,,,,
-T039_630,ef2a702dfea90bb8674bc20536f460e8,01DBEB0C,,,"Tente bater o recorde de respostas
+T039_617,252331c0632bf7f5b605dbb9ab6afddf,01DBEA48,GOLBAT VALIENTE,,GUTSY GOLBAT,,,,,
+T039_618,13890afd5699741f38f4add54dc4a937,01DBEA55,TODO AL REVÉS,,TOPSY-TURVY,,,,,
+T039_619,0088488cfc4b1cdb7d83cf548ef0e24a,01DBEA61,DESAFÍO DE CORTE LIMPIO,,CLEAR CUT CHALLENGE,,,,,
+T039_620,73222f3eb24a21c5ab37cef9593844a4,01DBEA75,TRAVESURAS DE FURRET,,FURRET's FROLIC,,,,,
+T039_621,c37f352744b49fdfe1ff6c9b4b21d2db,01DBEA85,PELOTA BARRERA,,BARRIER BALL,,,,,
+T039_622,3e9d95ac4f6d485d991436e101c2baac,01DBEA92,CENTRAL ELÉCTRICA DE PICHU,,PICHU's POWER PLANT,,,,,
+T039_623,68c836599eb25179318a0bc312cdcac7,01DBEAA6,RODADA DESENFRENADA,,RAMPAGE ROLLOUT,,,,,
+T039_624,c6230c8321c49ff23ce75176cd2bae32,01DBEAB6,ESTAMPIDA EN CADENA,,STREAMING STAMPEDE,,,,,
+T039_625,a2744d92c0108e574d14ec135c63af98,01DBEAC9,VOLTERETAS DE TOGEPI,,TUMBLING TOGEPI,,,,,
+T039_626,e2b703a6ab20b00afb3b184e6233629a,01DBEAD9,ENTREGA DE DELIBIRD,,DELIBIRD's DELIVERY,,,,,
+T039_627,c0ea147547eb21f890633616589cc8b9,01DBEAED,EMERGENCIA DE HUEVOS,,EGG EMERGENCY,,,,,
+T039_628,b68681055f7a08f73c20f06a36d47b3f,01DBEAFB,EEVEE ENTUSIASTA,,EAGER EEVEE,,,,,
+T039_629,599dcce2998a6b40b1e38e8c6006cb0a,01DBEB07,tipo,,tipo,,,,,
+T039_630,ef2a702dfea90bb8674bc20536f460e8,01DBEB0C,"Intenta superar el récord de respuestas
+correctas en 100 segundos. Perderás 10
+segundos por cada respuesta incorrecta.",,"Tente bater o recorde de respostas
 certas em 100 segundos. Você perderá
 10 segundos para cada resposta errada.",,,,,
-T039_631,eca584a2cbcb454ab81d6c4598c349d7,01DBEB82,,,"- Use os botões C para responder.
+T039_631,eca584a2cbcb454ab81d6c4598c349d7,01DBEB82,"- Usa los botones C para responder.
+- Responde correctamente tantas preguntas como puedas.
+- Perderás 10 segundos por cada respuesta incorrecta.
+- Oprime START para salir.",,"- Use os botões C para responder.
 - Acerte o maior número de respostas possível.
 - Você perderá 10 segundos a cada resposta errada.
 - Aperte START para sair.",,,,,
-T039_632,86f5ba4b22feb846dbee2a3c456f6637,01DBEC17,,,"Recupera totalmente os PS se usado enquanto SUNNY DAY
+T039_632,86f5ba4b22feb846dbee2a3c456f6637,01DBEC17,"Restaura todos los PS si se usa
+mientras DÍA SOLEADO está activo",,"Recupera totalmente os PS se usado enquanto SUNNY DAY
 estiver em efeito",,,,,
-T039_633,58e7468c5feb4d21946c0adcbd7c2acf,01DBEC4E,,,"Não erra se usado enquanto estiver chovendo
+T039_633,58e7468c5feb4d21946c0adcbd7c2acf,01DBEC4E,"No falla si se usa mientras
+llueve después de DANZA DE LLUVIA",,"Não erra se usado enquanto estiver chovendo
 após RAIN DANCE",,,,,
-T039_634,4fd43340993de2bb3c6848a63723ab37,01DBEC8B,,,"Multiplica por 1,5 o poder dos golpes do tipo
+T039_634,4fd43340993de2bb3c6848a63723ab37,01DBEC8B,"Multiplica por 1.5 el poder
+de los ataques de tipo AGUA",,"Multiplica por 1,5 o poder dos golpes do tipo
 Água",,,,,
-T039_635,8df8f0accc2c2a8b9825f2bcf0e858b9,01DBECC0,,,"Multiplica por 1,5 o poder dos golpes do tipo
+T039_635,8df8f0accc2c2a8b9825f2bcf0e858b9,01DBECC0,"Multiplica por 1.5 el poder
+de los ataques de tipo FUEGO",,"Multiplica por 1,5 o poder dos golpes do tipo
 Fogo",,,,,
-T039_636,17a0260c6879584462fb35acb5d3d371,01DBECF4,,,"Reduz pela metade o poder dos golpes do tipo
+T039_636,17a0260c6879584462fb35acb5d3d371,01DBECF4,"Reduce a la mitad el poder
+de los ataques de tipo FUEGO",,"Reduz pela metade o poder dos golpes do tipo
 Fogo",,,,,
-T039_637,66390487132f868d322eb65e29b33094,01DBED1D,,,"Reduz pela metade o poder dos golpes do tipo
+T039_637,66390487132f868d322eb65e29b33094,01DBED1D,"Reduce a la mitad el poder
+de los ataques de tipo AGUA",,"Reduz pela metade o poder dos golpes do tipo
 Água",,,,,
-T039_638,06541858b63612a2fb6c2bbd23bc442a,01DBED47,,,"Recupera totalmente os PS se usado enquanto RAIN DANCE
+T039_638,06541858b63612a2fb6c2bbd23bc442a,01DBED47,"Restaura todos los PS si se usa
+mientras DANZA DE LLUVIA está activo",,"Recupera totalmente os PS se usado enquanto RAIN DANCE
 estiver em efeito",,,,,
-T039_639,fbf49be58bc30b5f39765de158bbb06f,01DBED7F,,,"Reduz a precisão de THUNDER por
+T039_639,fbf49be58bc30b5f39765de158bbb06f,01DBED7F,"Reduce la precisión de TRUENO durante
+cinco turnos después de usarlo",,"Reduz a precisão de THUNDER por
 cinco turnos após o uso",,,,,
-T039_640,8994dbc8605947b1d41ba162443856c4,01DBEDBB,,,"Impede o congelamento por cinco turnos
+T039_640,8994dbc8605947b1d41ba162443856c4,01DBEDBB,"Evita el congelamiento durante
+cinco turnos después de usarlo",,"Impede o congelamento por cinco turnos
 a partir do uso",,,,,
-T039_641,4cbe2a71ff30ec461b56c74499f13361,01DBEDE9,,,"Reduz pela metade o poder de SOLARBEAM por
+T039_641,4cbe2a71ff30ec461b56c74499f13361,01DBEDE9,"Reduce a la mitad el poder de RAYO SOLAR
+durante cinco turnos después de usarlo",,"Reduz pela metade o poder de SOLARBEAM por
 cinco turnos após o uso",,,,,
-T039_642,d5e0679881919d857c993bcaeadda47e,01DBEE23,,,"Faz SOLARBEAM ser um golpe de um turno por
+T039_642,d5e0679881919d857c993bcaeadda47e,01DBEE23,"Hace que RAYO SOLAR se ejecute en un turno
+durante cinco turnos después de usarlo",,"Faz SOLARBEAM ser um golpe de um turno por
 cinco turnos após o uso",,,,,
-T039_643,42ed448752cc41e8423515635d148fd5,01DBEE5F,,,Você errou! Perdeu 10 segundos!,,,,,
-T039_644,5f009f99d60684c914f3005bfb78bf4e,01DBEE88,,,"Ah, meu... Ah, meu...",,,,,
-T039_645,4a8ce5b9ff1c0cee755ddba89c782f6c,01DBEE9C,,,Cinco perguntas completadas!,,,,,
-T039_646,28008fa0603d3e8214db05896df4c030,01DBEEB4,,,Dez perguntas completadas!,,,,,
-T039_647,2e06a225e77d2c66dae89fb4e2fb119a,01DBEECB,,,Quinze perguntas completadas!,,,,,
-T039_648,f98457a84161326ef5bfd3f77c9a5216,01DBEEE6,,,Vinte perguntas completadas!,,,,,
-T039_649,fc67b14573cbfc4d74e1fb6a462683d8,01DBEF00,,,Trinta perguntas completadas!,,,,,
-T039_650,25c6358dff3e0c17ebaeb78ec6ddaaed,01DBEF1A,,,Quarenta perguntas completadas!,,,,,
-T039_651,69fd4a512959025cc523a067231dcc13,01DBEF33,,,Cinquenta perguntas completadas!,,,,,
-T039_652,9eca735ec6e9141e2e6e18d5e1b650e4,01DBEF4C,,,Aqui vai uma pergunta!,,,,,
-T039_653,0c0a82fc8cf765aa4f6b77a4e09eac12,01DBEF5F,,,PORYGON2,,,,,
-T039_654,2271b126199634a86fd63c2215d836f9,01DBEF68,,,"PERISH SONG, MEAN LOOK",,,,,
-T039_655,7cbb07f7afd65b83f6f6d34af5b981a1,01DBEF7F,,,"SUBSTITUTE, THUNDER WAVE",,,,,
-T039_656,01e2a4f38d55ba0fc858943166f0a64a,01DBEF98,,,"BELLY DRUM, REST",,,,,
-T039_657,218c4027b7a342281a43b5b5c5499618,01DBEFA9,,,"CURSE, CURSE",,,,,
-T039_658,03a7bfcb146f9cef0333441895bf2800,01DBEFB6,,,"Qual POKéMON #15 em um
+T039_643,42ed448752cc41e8423515635d148fd5,01DBEE5F,¡Te equivocaste! ¡Pierdes 10 segundos!,,Você errou! Perdeu 10 segundos!,,,,,
+T039_644,5f009f99d60684c914f3005bfb78bf4e,01DBEE88,"¡Oh, no...! ¡Oh, no...!",,"Ah, meu... Ah, meu...",,,,,
+T039_645,4a8ce5b9ff1c0cee755ddba89c782f6c,01DBEE9C,¡Cinco preguntas superadas!,,Cinco perguntas completadas!,,,,,
+T039_646,28008fa0603d3e8214db05896df4c030,01DBEEB4,¡Diez preguntas superadas!,,Dez perguntas completadas!,,,,,
+T039_647,2e06a225e77d2c66dae89fb4e2fb119a,01DBEECB,¡Quince preguntas superadas!,,Quinze perguntas completadas!,,,,,
+T039_648,f98457a84161326ef5bfd3f77c9a5216,01DBEEE6,¡Veinte preguntas superadas!,,Vinte perguntas completadas!,,,,,
+T039_649,fc67b14573cbfc4d74e1fb6a462683d8,01DBEF00,¡Treinta preguntas superadas!,,Trinta perguntas completadas!,,,,,
+T039_650,25c6358dff3e0c17ebaeb78ec6ddaaed,01DBEF1A,¡Cuarenta preguntas superadas!,,Quarenta perguntas completadas!,,,,,
+T039_651,69fd4a512959025cc523a067231dcc13,01DBEF33,¡Cincuenta preguntas superadas!,,Cinquenta perguntas completadas!,,,,,
+T039_652,9eca735ec6e9141e2e6e18d5e1b650e4,01DBEF4C,¡Aquí viene una pregunta!,,Aqui vai uma pergunta!,,,,,
+T039_653,0c0a82fc8cf765aa4f6b77a4e09eac12,01DBEF5F,PORYGON2,,PORYGON2,,,,,
+T039_654,2271b126199634a86fd63c2215d836f9,01DBEF68,"CANTO MORTAL, MAL DE OJO",,"PERISH SONG, MEAN LOOK",,,,,
+T039_655,7cbb07f7afd65b83f6f6d34af5b981a1,01DBEF7F,"SUSTITUTO, ONDA TRUENO",,"SUBSTITUTE, THUNDER WAVE",,,,,
+T039_656,01e2a4f38d55ba0fc858943166f0a64a,01DBEF98,"TAMBOR, DESCANSO",,"BELLY DRUM, REST",,,,,
+T039_657,218c4027b7a342281a43b5b5c5499618,01DBEFA9,"MALDICIÓN, MALDICIÓN",,"CURSE, CURSE",,,,,
+T039_658,03a7bfcb146f9cef0333441895bf2800,01DBEFB6,"¿Qué POKéMON es el #15
+en un minijuego?",,"Qual POKéMON #15 em um
 minijogo?",,,,,
-T039_659,47fc214e294f3f9184a15a3825a3fc43,01DBEFD8,,,explora uma caverna,,,,,
-T039_660,8570220484376b83922ffb3224802659,01DBEFE8,,,gira como um pião,,,,,
-T039_661,8509b4b646df9db9b653f12e0b19690b,01DBEFF9,,,usa CUT,,,,,
-T039_662,675aa7fde4afff2f318ae0a12bae6070,01DBF002,,,quica uma bola,,,,,
-T039_663,e7dd39a11fd7a91db863befefecf23d3,01DBF011,,,joga BARRIER BALL,,,,,
-T039_664,76583de08f9429c5637c751ea150df6d,01DBF024,,,gera eletricidade,,,,,
-T039_665,c1da724677d16d7fe03a5f155a3c5c4b,01DBF038,,,corre numa pista,,,,,
-T039_666,a4e7f98204bceb93a59a57e3a7d783bd,01DBF04A,,,conta outros POKéMON,,,,,
-T039_667,72d12aac453433b2fb8e624a0bd6f727,01DBF05F,,,rola por aí,,,,,
-T039_668,5441933cb0341c34d6b9fe4a5a4b9eaa,01DBF06C,,,entrega presentes,,,,,
-T039_669,82ff1ef0b618d560121d05cb0f10d62f,01DBF07B,,,pega ovos,,,,,
-T039_670,df1cdae16920103c37ae214d166c7952,01DBF088,,,dispara em direção às frutas,,,,,
-T039_671,d27b17b1c4fbcf44dd69862509fb7fe0,01DBF09C,,,"Qual POKéMON não está disponível como
+T039_659,47fc214e294f3f9184a15a3825a3fc43,01DBEFD8,explora una cueva,,explora uma caverna,,,,,
+T039_660,8570220484376b83922ffb3224802659,01DBEFE8,gira como un trompo,,gira como um pião,,,,,
+T039_661,8509b4b646df9db9b653f12e0b19690b,01DBEFF9,usa CORTE,,usa CUT,,,,,
+T039_662,675aa7fde4afff2f318ae0a12bae6070,01DBF002,rebota una pelota,,quica uma bola,,,,,
+T039_663,e7dd39a11fd7a91db863befefecf23d3,01DBF011,juega a PELOTA BARRERA,,joga BARRIER BALL,,,,,
+T039_664,76583de08f9429c5637c751ea150df6d,01DBF024,acumula electricidad,,gera eletricidade,,,,,
+T039_665,c1da724677d16d7fe03a5f155a3c5c4b,01DBF038,corre en una carrera de pista,,corre numa pista,,,,,
+T039_666,a4e7f98204bceb93a59a57e3a7d783bd,01DBF04A,cuenta otros POKéMON,,conta outros POKéMON,,,,,
+T039_667,72d12aac453433b2fb8e624a0bd6f727,01DBF05F,rueda por ahí,,rola por aí,,,,,
+T039_668,5441933cb0341c34d6b9fe4a5a4b9eaa,01DBF06C,entrega regalos,,entrega presentes,,,,,
+T039_669,82ff1ef0b618d560121d05cb0f10d62f,01DBF07B,atrapa huevos,,pega ovos,,,,,
+T039_670,df1cdae16920103c37ae214d166c7952,01DBF088,corre hacia la fruta,,dispara em direção às frutas,,,,,
+T039_671,d27b17b1c4fbcf44dd69862509fb7fe0,01DBF09C,"¿Qué POKéMON no está disponible como
+#15 para decorar tu habitación?",,"Qual POKéMON não está disponível como
 #15 para decorar seu quarto?",,,,,
-T039_672,268a155aaa52b56ddc96121a1fd85857,01DBF0DE,,,boneco,,,,,
-T039_673,1de5049d3f39214cb0e3b6c5891831ea,01DBF0E3,,,"Qual POKéMON está disponível como
+T039_672,268a155aaa52b56ddc96121a1fd85857,01DBF0DE,muñeco,,boneco,,,,,
+T039_673,1de5049d3f39214cb0e3b6c5891831ea,01DBF0E3,"¿Qué POKéMON está disponible como
+#15 para decorar tu habitación?",,"Qual POKéMON está disponível como
 #15 para decorar seu quarto?",,,,,
-T039_674,40c31a5cecb012742b6d45a9ac80923f,01DBF121,,,"Qual POKéMON nunca será um
+T039_674,40c31a5cecb012742b6d45a9ac80923f,01DBF121,"¿Qué POKéMON nunca hará un
+#15 si se queda en la GUARDERÍA?",,"Qual POKéMON nunca será um
 #15 se ficar na CRECHE?",,,,,
-T039_675,54433ea8a1f7d793404e093f92058989,01DBF15B,,,OVO,,,,,
-T039_676,e251bd89c17aca4fdab8275fc3146a20,01DBF15F,,,"Na BIBLIOTECA, qual
+T039_675,54433ea8a1f7d793404e093f92058989,01DBF15B,HUEVO,,OVO,,,,,
+T039_676,e251bd89c17aca4fdab8275fc3146a20,01DBF15F,"En la BIBLIOTECA, ¿qué
+POKéMON está clasificado en el grupo de
+HUEVO #15?",,"Na BIBLIOTECA, qual
 POKéMON é classificado no grupo de
 OVOS #15?",,,,,
-T039_677,c8463dd91fdf9f761de74b1568469377,01DBF1A1,,,gênero desconhecido,,,,,
-T039_678,0ff1cf37c5cea070534d0c815b1f3539,01DBF1B0,,,"Qual POKéMON sempre está segurando um
+T039_677,c8463dd91fdf9f761de74b1568469377,01DBF1A1,género desconocido,,gênero desconhecido,,,,,
+T039_678,0ff1cf37c5cea070534d0c815b1f3539,01DBF1B0,"¿Qué POKéMON siempre lleva un
+#65 cuando lo atrapas?",,"Qual POKéMON sempre está segurando um
 #65 quando é capturado?",,,,,
-T039_679,5442a4e83a5a26af019f2ad9fe5f215d,01DBF1E4,,,"Qual POKéMON evolui ao subir de nível quando
+T039_679,5442a4e83a5a26af019f2ad9fe5f215d,01DBF1E4,"¿Qué POKéMON evoluciona si sube de nivel cuando
+siente mucho #65 por su entrenador?",,"Qual POKéMON evolui ao subir de nível quando
 está muito #65 com o Treinador?",,,,,
-T039_680,88855652e21c68cea576ea89f3a8e588,01DBF22E,,,"Qual POKéMON pode ser capturado em
+T039_680,88855652e21c68cea576ea89f3a8e588,01DBF22E,"¿Qué POKéMON se puede atrapar en
+#15?",,"Qual POKéMON pode ser capturado em
 #15?",,,,,
-T039_681,b3c652189da5e0efc59a1b5a8f9b1984,01DBF253,,,"Qual POKéMON não pode ser capturado em
+T039_681,b3c652189da5e0efc59a1b5a8f9b1984,01DBF253,"¿Qué POKéMON no se puede atrapar en
+POKéMON #47?",,"Qual POKéMON não pode ser capturado em
 POKéMON #47?",,,,,
-T039_682,b3c652189da5e0efc59a1b5a8f9b1984,01DBF281,,,"Qual POKéMON não pode ser capturado em
+T039_682,b3c652189da5e0efc59a1b5a8f9b1984,01DBF281,"¿Qué POKéMON no se puede atrapar en
+POKéMON #47?",,"Qual POKéMON não pode ser capturado em
 POKéMON #47?",,,,,
-T039_683,1202d265994dce3cc565993fb838a3da,01DBF2AF,,,"Qual destes #65s
+T039_683,1202d265994dce3cc565993fb838a3da,01DBF2AF,"¿Cuál de los siguientes #65 se
+puede comprar en una TIENDA POKéMON?",,"Qual destes #65s
 pode ser comprado em um POKéMON MART?",,,,,
-T039_684,bc5851e451e31a4cfb6b7b78a3372572,01DBF2EC,,,"Qual destes #65s
+T039_684,bc5851e451e31a4cfb6b7b78a3372572,01DBF2EC,"¿Cuál de los siguientes #65 se
+puede conseguir en un CASINO?",,"Qual destes #65s
 pode ser obtido no GAME CORNER?",,,,,
-T039_685,be68582f77aecadc0389a785aefd64e9,01DBF32A,,,amigável,,,,,
-T039_686,3df8c310772f57e8a27c19c735f7464a,01DBF333,,,o Concurso de Captura de Insetos,,,,,
-T039_687,9768feb3fdb1f267b06093bc572952dd,01DBF34C,,,Gold,,,,,
-T039_688,f96e345fdc19cbd4cf15256c251a39a0,01DBF351,,,Silver,,,,,
-T039_689,ac7a4fbd0d788d94f43454817e1c208c,01DBF358,,,TM,,,,,
-T039_690,4d7205b80c778e99293eacc2899d2ead,01DBF35B,,,"Qual POKéMON está retratado no 
+T039_685,be68582f77aecadc0389a785aefd64e9,01DBF32A,amigable,,amigável,,,,,
+T039_686,3df8c310772f57e8a27c19c735f7464a,01DBF333,el Concurso de captura de INSECTOS,,o Concurso de Captura de Insetos,,,,,
+T039_687,9768feb3fdb1f267b06093bc572952dd,01DBF34C,Oro,,Gold,,,,,
+T039_688,f96e345fdc19cbd4cf15256c251a39a0,01DBF351,Plata,,Silver,,,,,
+T039_689,ac7a4fbd0d788d94f43454817e1c208c,01DBF358,MT,,TM,,,,,
+T039_690,4d7205b80c778e99293eacc2899d2ead,01DBF35B,"¿Qué POKéMON aparece en el
+#15 de las RUINAS ALFA?",,"Qual POKéMON está retratado no 
 #15 nas RUÍNAS DE ALPH?",,,,,
-T039_691,12781ff1745172ebd94729b0792b40ce,01DBF397,,,painéis deslizantes,,,,,
-T039_692,8bf244c1717f705786e4044dfe3e3a47,01DBF3A6,,,POKéMON INSETO são profundos.,,,,,
-T039_693,4455d466373800f89e1cb575d2dff33c,01DBF3BC,,,"Ah! Por que você tinha que aparecer e nos
+T039_691,12781ff1745172ebd94729b0792b40ce,01DBF397,paneles deslizantes,,painéis deslizantes,,,,,
+T039_692,8bf244c1717f705786e4044dfe3e3a47,01DBF3A6,Los POKéMON INSECTO son profundos.,,POKéMON INSETO são profundos.,,,,,
+T039_693,4455d466373800f89e1cb575d2dff33c,01DBF3BC,"¡Ay! ¿Por qué tenían que aparecer y molestarnos
+ahora?",,"Ah! Por que você tinha que aparecer e nos
 incomodar justo agora?",,,,,
-T039_694,4eac8293a045e909de3e55271a6ff9d6,01DBF3ED,,,"Você vai ter dificuldade para causar
+T039_694,4eac8293a045e909de3e55271a6ff9d6,01DBF3ED,"Te costará mucho infligirle
+algo de daño.",,"Você vai ter dificuldade para causar
 qualquer dano.",,,,,
-T039_695,c782bb1a0bd176c220e9bd3b6211132c,01DBF41D,,,"Qual golpe #15
+T039_695,c782bb1a0bd176c220e9bd3b6211132c,01DBF41D,"¿Qué movimiento #15
+a un oponente de mayor nivel?",,"Qual golpe #15
 um oponente de nível mais alto?",,,,,
-T039_696,9349fc374d9285fa27ae4cfdef5751a1,01DBF445,,,"Se o oponente usar #65, 
+T039_696,9349fc374d9285fa27ae4cfdef5751a1,01DBF445,"Si el oponente usa #65,
+¿qué movimiento deberías usar para evitar que te
+golpee?",,"Se o oponente usar #65, 
 qual golpe deve ser usado para evitar ser
 atingido?",,,,,
-T039_697,cda682d16db56e5a5aa7861c39b22634,01DBF48E,,,não vai acertar,,,,,
-T039_698,b7a42fd4460e39a6a333ae29e2b9c135,01DBF498,,,LOCK-ON,,,,,
-T039_699,2a1a43d7f3aea1871594c4a85ae35c41,01DBF4A0,,,"Qual POKéMON pode aparecer em grande
+T039_697,cda682d16db56e5a5aa7861c39b22634,01DBF48E,no acertará,,não vai acertar,,,,,
+T039_698,b7a42fd4460e39a6a333ae29e2b9c135,01DBF498,FIJAR BLANCO,,LOCK-ON,,,,,
+T039_699,2a1a43d7f3aea1871594c4a85ae35c41,01DBF4A0,"¿Qué POKéMON puede aparecer en grandes
+cantidades en #15?",,"Qual POKéMON pode aparecer em grande
 quantidade em #15?",,,,,
-T039_700,2c007fb47070bcf2cdc317e60cab23e3,01DBF4D5,,,"Aonde você deve ir para registrar o número
+T039_700,2c007fb47070bcf2cdc317e60cab23e3,01DBF4D5,"¿Adónde debes ir para registrar el número
+de teléfono de #15?",,"Aonde você deve ir para registrar o número
 de telefone de #15?",,,,,
-T039_701,05459770195d05e50d650ebb8921c60e,01DBF50E,,,YOUNGSTER JOEY,,,,,
-T039_702,5631665ebf619ed919b4356049ad9e44,01DBF51D,,,BUG CATCHER WADE,,,,,
-T039_703,18b730bb81fbc9b565b97608b26c8d02,01DBF52E,,,PICNICKER LIZ,,,,,
-T039_704,9a05f8365ee6447d9e146918986fcb19,01DBF53C,,,HIKER ANTHONY,,,,,
-T039_705,0af942f7c37f73cdaecc1c3cf1d628bb,01DBF54A,,,PICNICKER GINA,,,,,
-T039_706,c58ec9249840d810d964ebc0fb5b5ee9,01DBF559,,,JUGGLER IRWIN,,,,,
-T039_707,bc201043e755beffd3762b086b3df596,01DBF567,,,POKéFAN BEVERLY,,,,,
-T039_708,dfc1f48054808cda7dabeb2d9b7a328c,01DBF577,,,SCHOOLBOY ALAN,,,,,
-T039_709,1ed68b389699c1c4b0b355feb8a14682,01DBF586,,,LASS DANA,,,,,
-T039_710,730d8cc48ea8085bed8ead1acff2af48,01DBF590,,,POKéFAN DEREK,,,,,
-T039_711,ce7e4a02bf61583eaf70bd2a8aad70b4,01DBF59E,,,SAILOR HUEY,,,,,
-T039_712,655dbc1dd462477703c495785a2e9916,01DBF5AA,,,FISHER CHRIS,,,,,
-T039_713,d4a6433f92fc73e014c76fc73b996ff1,01DBF5B7,,,PICNICKER TIFFANY,,,,,
-T039_714,e8031bcd9d897d65ea68408c76768ef1,01DBF5C9,,,BIRD KEEPER VANCE,,,,,
-T039_715,efe58703c65d38b95b433a01587e5910,01DBF5DB,,,BLACKBELT KENJI,,,,,
-T039_716,4282fd9a7ee696083d9928bfdedc6465,01DBF5EB,,,PICNICKER ERIN,,,,,
-T039_717,5c77ebc8cc378b9811bc2df9baa98024,01DBF5FA,,,BIRD KEEPER JOSE,,,,,
-T039_718,eef33b06427f899c20bbf5dfd7f83ebd,01DBF60B,,,COOLTRAINER GAVEN,,,,,
-T039_719,e5f93478f983e248d558473a810bb362,01DBF61D,,,CAVERNA ESCURA,,,,,
-T039_720,7d0f5916fb47b8e66452336593c94103,01DBF627,,,ROTA 35,,,,,
-T039_721,9056ec63f82809621d7e62977bdba2fa,01DBF630,,,ROTA 38,,,,,
-T039_722,22925637e3bc70a7653fc386d10b9da0,01DBF639,,,ROTA 44,,,,,
-T039_723,fffd59ca526420d4d43878fd9c32a3c2,01DBF642,,,ROTA 30,,,,,
-T039_724,8dd289b4f46226b7211a6b2ac6cef876,01DBF64B,,,ROTA 31,,,,,
-T039_725,2823163088b9407fd980473a8f7d7c9a,01DBF654,,,ROTA 32,,,,,
-T039_726,fea7024e681b5f196bfc30532c76bc45,01DBF65D,,,ROTA 33,,,,,
-T039_727,b3f97c1fce8a5600d57e856868cef61d,01DBF666,,,ROTA 34,,,,,
-T039_728,7d0f5916fb47b8e66452336593c94103,01DBF66F,,,ROTA 35,,,,,
-T039_729,c4b1a874b4f9d743246be9a26c4defb4,01DBF678,,,PARQUE NACIONAL,,,,,
-T039_730,d39466c91d49c31838cd202849970745,01DBF686,,,ROTA 36,,,,,
-T039_731,9056ec63f82809621d7e62977bdba2fa,01DBF68F,,,ROTA 38,,,,,
-T039_732,b2c9f60c1cf95d6489fe1a5a083373ec,01DBF698,,,ROTA 39,,,,,
-T039_733,254e263e15d4869976ac453fcbc82324,01DBF6A1,,,FAROL,,,,,
-T039_734,63b32e5d1d3eef24199fcdb88e305824,01DBF6AC,,,ROTA 42,,,,,
-T039_735,0576268ef7559f9c97633e2e8c7b42f4,01DBF6B5,,,ROTA 43,,,,,
-T039_736,22925637e3bc70a7653fc386d10b9da0,01DBF6BE,,,ROTA 44,,,,,
-T039_737,7aea2a5a830d1dd325cc714991405eea,01DBF6C7,,,ROTA 45,,,,,
-T039_738,f86d39ba693ff94930b8b95850290937,01DBF6D0,,,ROTA 46,,,,,
-T039_739,99275abef9fc6d8f8c39c5a6b1e107e0,01DBF6D9,,,ROTA 27,,,,,
-T039_740,af22e1d34e529bd48cc1c49deb26338a,01DBF6E2,,,ROTA 26,,,,,
-T039_741,7e43468d59438de95d92a9b41cd52f2a,01DBF6EB,,,"Qual destes POKéMON só existe como
+T039_701,05459770195d05e50d650ebb8921c60e,01DBF50E,JOVEN JOEY,,YOUNGSTER JOEY,,,,,
+T039_702,5631665ebf619ed919b4356049ad9e44,01DBF51D,CAZAINSECTOS WADE,,BUG CATCHER WADE,,,,,
+T039_703,18b730bb81fbc9b565b97608b26c8d02,01DBF52E,EXCURSIONISTA LIZ,,PICNICKER LIZ,,,,,
+T039_704,9a05f8365ee6447d9e146918986fcb19,01DBF53C,MONTAÑERO ANTHONY,,HIKER ANTHONY,,,,,
+T039_705,0af942f7c37f73cdaecc1c3cf1d628bb,01DBF54A,EXCURSIONISTA GINA,,PICNICKER GINA,,,,,
+T039_706,c58ec9249840d810d964ebc0fb5b5ee9,01DBF559,MALABARISTA IRWIN,,JUGGLER IRWIN,,,,,
+T039_707,bc201043e755beffd3762b086b3df596,01DBF567,POKéFAN BEVERLY,,POKéFAN BEVERLY,,,,,
+T039_708,dfc1f48054808cda7dabeb2d9b7a328c,01DBF577,ESTUDIANTE ALAN,,SCHOOLBOY ALAN,,,,,
+T039_709,1ed68b389699c1c4b0b355feb8a14682,01DBF586,CHICA DANA,,LASS DANA,,,,,
+T039_710,730d8cc48ea8085bed8ead1acff2af48,01DBF590,POKéFAN DEREK,,POKéFAN DEREK,,,,,
+T039_711,ce7e4a02bf61583eaf70bd2a8aad70b4,01DBF59E,MARINERO HUEY,,SAILOR HUEY,,,,,
+T039_712,655dbc1dd462477703c495785a2e9916,01DBF5AA,PESCADOR CHRIS,,FISHER CHRIS,,,,,
+T039_713,d4a6433f92fc73e014c76fc73b996ff1,01DBF5B7,EXCURSIONISTA TIFFANY,,PICNICKER TIFFANY,,,,,
+T039_714,e8031bcd9d897d65ea68408c76768ef1,01DBF5C9,AVICULTOR VANCE,,BIRD KEEPER VANCE,,,,,
+T039_715,efe58703c65d38b95b433a01587e5910,01DBF5DB,CINTURÓN NEGRO KENJI,,BLACKBELT KENJI,,,,,
+T039_716,4282fd9a7ee696083d9928bfdedc6465,01DBF5EB,EXCURSIONISTA ERIN,,PICNICKER ERIN,,,,,
+T039_717,5c77ebc8cc378b9811bc2df9baa98024,01DBF5FA,AVICULTOR JOSE,,BIRD KEEPER JOSE,,,,,
+T039_718,eef33b06427f899c20bbf5dfd7f83ebd,01DBF60B,ENTRENADOR GAVEN,,COOLTRAINER GAVEN,,,,,
+T039_719,e5f93478f983e248d558473a810bb362,01DBF61D,CUEVA OSCURA,,CAVERNA ESCURA,,,,,
+T039_720,7d0f5916fb47b8e66452336593c94103,01DBF627,RUTA 35,,ROTA 35,,,,,
+T039_721,9056ec63f82809621d7e62977bdba2fa,01DBF630,RUTA 38,,ROTA 38,,,,,
+T039_722,22925637e3bc70a7653fc386d10b9da0,01DBF639,RUTA 44,,ROTA 44,,,,,
+T039_723,fffd59ca526420d4d43878fd9c32a3c2,01DBF642,RUTA 30,,ROTA 30,,,,,
+T039_724,8dd289b4f46226b7211a6b2ac6cef876,01DBF64B,RUTA 31,,ROTA 31,,,,,
+T039_725,2823163088b9407fd980473a8f7d7c9a,01DBF654,RUTA 32,,ROTA 32,,,,,
+T039_726,fea7024e681b5f196bfc30532c76bc45,01DBF65D,RUTA 33,,ROTA 33,,,,,
+T039_727,b3f97c1fce8a5600d57e856868cef61d,01DBF666,RUTA 34,,ROTA 34,,,,,
+T039_728,7d0f5916fb47b8e66452336593c94103,01DBF66F,RUTA 35,,ROTA 35,,,,,
+T039_729,c4b1a874b4f9d743246be9a26c4defb4,01DBF678,PARQUE NACIONAL,,PARQUE NACIONAL,,,,,
+T039_730,d39466c91d49c31838cd202849970745,01DBF686,RUTA 36,,ROTA 36,,,,,
+T039_731,9056ec63f82809621d7e62977bdba2fa,01DBF68F,RUTA 38,,ROTA 38,,,,,
+T039_732,b2c9f60c1cf95d6489fe1a5a083373ec,01DBF698,RUTA 39,,ROTA 39,,,,,
+T039_733,254e263e15d4869976ac453fcbc82324,01DBF6A1,FARO,,FAROL,,,,,
+T039_734,63b32e5d1d3eef24199fcdb88e305824,01DBF6AC,RUTA 42,,ROTA 42,,,,,
+T039_735,0576268ef7559f9c97633e2e8c7b42f4,01DBF6B5,RUTA 43,,ROTA 43,,,,,
+T039_736,22925637e3bc70a7653fc386d10b9da0,01DBF6BE,RUTA 44,,ROTA 44,,,,,
+T039_737,7aea2a5a830d1dd325cc714991405eea,01DBF6C7,RUTA 45,,ROTA 45,,,,,
+T039_738,f86d39ba693ff94930b8b95850290937,01DBF6D0,RUTA 46,,ROTA 46,,,,,
+T039_739,99275abef9fc6d8f8c39c5a6b1e107e0,01DBF6D9,RUTA 27,,ROTA 27,,,,,
+T039_740,af22e1d34e529bd48cc1c49deb26338a,01DBF6E2,RUTA 26,,ROTA 26,,,,,
+T039_741,7e43468d59438de95d92a9b41cd52f2a,01DBF6EB,"¿Cuál de estos POKéMON solo existe como
+#47?",,"Qual destes POKéMON só existe como
 um #47?",,,,,
-T039_742,a252c2c85a9e7756d5ba5da9949d57ed,01DBF718,,,♂,,,,,
-T039_743,b2bb8775b7d5bf59c36c8637293a4602,01DBF71A,,,♀,,,,,
-T039_744,0d917a3b529273e3c0a3971555caf0d0,01DBF71C,,,"Qual #15 pode batalhar na
+T039_742,a252c2c85a9e7756d5ba5da9949d57ed,01DBF718,♂,,♂,,,,,
+T039_743,b2bb8775b7d5bf59c36c8637293a4602,01DBF71A,♀,,♀,,,,,
+T039_744,0d917a3b529273e3c0a3971555caf0d0,01DBF71C,"¿Cuál #15 puede combatir en la
+ACADEMIA POKéMON de EARL?",,"Qual #15 pode batalhar na
 ACADEMIA POKéMON do EARL?",,,,,
-T039_745,2c065aae9fcb37b49043a5a2012b3dbf,01DBF74C,,,treinador,,,,,
-T039_746,2bba43574f02ae62a4a307df6b537ae4,01DBF754,,,Quem é o LÍDER #15?,,,,,
-T039_747,26fd70858a8d8f9865e66716bd31d78a,01DBF76B,,,"O LÍDER DO GINÁSIO DE PEWTER É BROCK.
+T039_745,2c065aae9fcb37b49043a5a2012b3dbf,01DBF74C,entrenador,,treinador,,,,,
+T039_746,2bba43574f02ae62a4a307df6b537ae4,01DBF754,¿Quién es el LÍDER #15?,,Quem é o LÍDER #15?,,,,,
+T039_747,26fd70858a8d8f9865e66716bd31d78a,01DBF76B,"El LÍDER del GIMNASIO DE PEWTER es BROCK.
+¿Quién es el LÍDER #15?",,"O LÍDER DO GINÁSIO DE PEWTER É BROCK.
 Quem é o LÍDER #15?",,,,,
-T039_748,099103375dedc347b9cb86a62ec0089c,01DBF7A2,,,"A LÍDER DO GINÁSIO DE CERULEAN É MISTY.
+T039_748,099103375dedc347b9cb86a62ec0089c,01DBF7A2,"La LÍDER del GIMNASIO DE CERULEAN es MISTY.
+¿Quién es la LÍDER #15?",,"A LÍDER DO GINÁSIO DE CERULEAN É MISTY.
 Quem é o LÍDER #15?",,,,,
-T039_749,4f61b2435f8618ab9fe440026753d0a9,01DBF7DB,,,"#15 é líder de ginásio de
+T039_749,4f61b2435f8618ab9fe440026753d0a9,01DBF7DB,"¿De qué GIMNASIO es LÍDER #15
+?",,"#15 é líder de ginásio de
 qual GINÁSIO?",,,,,
-T039_750,44560d82707cce3b8111a770924cf0e2,01DBF7FF,,,indeterminado,,,,,
-T039_751,f0835884d0c00ae93c0dea86bdba8b30,01DBF80D,,,humanoide,,,,,
-T039_752,cfd53639e957b5e8450670f47f78a690,01DBF818,,,HEADBUTT,,,,,
-T039_753,4a18e695cd1987aa31eb7d304ddfd20f,01DBF821,,,Este é o fim?,,,,,
-T039_754,f5f1af0052f3344edf3ddd0fc991a631,01DBF832,,,Vamos terminar este jogo!,,,,,
-T039_755,2cf7a427ff93a41374df575d189b5161,01DBF84A,,,"Qual é o número do #64 na
+T039_750,44560d82707cce3b8111a770924cf0e2,01DBF7FF,indeterminado,,indeterminado,,,,,
+T039_751,f0835884d0c00ae93c0dea86bdba8b30,01DBF80D,forma humana,,humanoide,,,,,
+T039_752,cfd53639e957b5e8450670f47f78a690,01DBF818,GOLPE CABEZA,,HEADBUTT,,,,,
+T039_753,4a18e695cd1987aa31eb7d304ddfd20f,01DBF821,¿Este es el final?,,Este é o fim?,,,,,
+T039_754,f5f1af0052f3344edf3ddd0fc991a631,01DBF832,¡Terminemos este juego!,,Vamos terminar este jogo!,,,,,
+T039_755,2cf7a427ff93a41374df575d189b5161,01DBF84A,"¿Cuál es el número de la POKéDEX de #64
+?",,"Qual é o número do #64 na
 POKéDEX?",,,,,
-T039_756,b5f0772505a6713e08177cc3c7ff6981,01DBF868,,,Qual POKéMON é o #64?,,,,,
-T039_757,1af31ac97d7521fb4ba7e3427cc58360,01DBF87E,,,Qual POKéMON é o #15?,,,,,
-T039_758,707aaf8c7d84de50044716d4f36e53c6,01DBF891,,,é grande e dorme muito,,,,,
-T039_759,f35f52ba9abe8be41c2ebb294bde799e,01DBF8A9,,,"tem uma chama na ponta da
+T039_756,b5f0772505a6713e08177cc3c7ff6981,01DBF868,¿Qué POKéMON es #64?,,Qual POKéMON é o #64?,,,,,
+T039_757,1af31ac97d7521fb4ba7e3427cc58360,01DBF87E,¿Qué POKéMON #15?,,Qual POKéMON é o #15?,,,,,
+T039_758,707aaf8c7d84de50044716d4f36e53c6,01DBF891,es grande y duerme mucho,,é grande e dorme muito,,,,,
+T039_759,f35f52ba9abe8be41c2ebb294bde799e,01DBF8A9,"tiene una llama en la punta de la
+cola",,"tem uma chama na ponta da
 cauda",,,,,
-T039_760,a531fb8c249ee5a74298c54f44a685a9,01DBF8CC,,,tem um redemoinho na barriga,,,,,
-T039_761,04cbe4bc26d5124073bbeb252de3ba04,01DBF8E7,,,"tem cogumelos crescendo
+T039_760,a531fb8c249ee5a74298c54f44a685a9,01DBF8CC,tiene un remolino en el estómago,,tem um redemoinho na barriga,,,,,
+T039_761,04cbe4bc26d5124073bbeb252de3ba04,01DBF8E7,"le crecen
+hongos",,"tem cogumelos crescendo
 no corpo",,,,,
-T039_762,c7713b377482545543e7a43f2b27551c,01DBF905,,,"carrega um ovo na
+T039_762,c7713b377482545543e7a43f2b27551c,01DBF905,"lleva un huevo en el
+estómago",,"carrega um ovo na
 barriga",,,,,
-T039_763,48c0eedd9ad5e946c610f74b8f8aeb38,01DBF923,,,carrega um filhote na bolsa,,,,,
-T039_764,0577e0fc95bd5aeeb009de4bc161fc47,01DBF93E,,,tem uma língua comprida,,,,,
-T039_765,aade680e1076c0cecf960ca90e609a0c,01DBF950,,,tem uma carapaça dura,,,,,
-T039_766,c05c630356bcf03a644c1f424ba05487,01DBF961,,,tem um par de pinças grandes,,,,,
-T039_767,6b520afbb20d7a56243a966b2421ada2,01DBF97B,,,sempre segura um graveto,,,,,
-T039_768,e1c6aecb625eb7f29dcf80036f9d1702,01DBF990,,,oferece leite delicioso,,,,,
-T039_769,ddea08e15bd875b7c8fe18ef3352f18f,01DBF9A6,,,"gira de cabeça para baixo
+T039_763,48c0eedd9ad5e946c610f74b8f8aeb38,01DBF923,lleva una cría en su bolsa,,carrega um filhote na bolsa,,,,,
+T039_764,0577e0fc95bd5aeeb009de4bc161fc47,01DBF93E,tiene una lengua larga,,tem uma língua comprida,,,,,
+T039_765,aade680e1076c0cecf960ca90e609a0c,01DBF950,tiene un caparazón duro,,tem uma carapaça dura,,,,,
+T039_766,c05c630356bcf03a644c1f424ba05487,01DBF961,tiene un par de pinzas grandes,,tem um par de pinças grandes,,,,,
+T039_767,6b520afbb20d7a56243a966b2421ada2,01DBF97B,siempre lleva un palo,,sempre segura um graveto,,,,,
+T039_768,e1c6aecb625eb7f29dcf80036f9d1702,01DBF990,ofrece leche deliciosa,,oferece leite delicioso,,,,,
+T039_769,ddea08e15bd875b7c8fe18ef3352f18f,01DBF9A6,"gira boca abajo sobre la
+cabeza",,"gira de cabeça para baixo
 sobre a cabeça",,,,,
-T039_770,fe4ed117dedb08586688460fbc3dee0c,01DBF9C4,,,"tem um nome que se lê igual
+T039_770,fe4ed117dedb08586688460fbc3dee0c,01DBF9C4,"tiene un nombre que se lee
+igual de izquierda a derecha que de derecha a izquierda",,"tem um nome que se lê igual
  da esquerda para a direita e da direita para a esquerda",,,,,
-T039_771,f376203b75c6d3c27215164acc2ffba9,01DBFA04,,,"tem três fios de cabelo crescendo
+T039_771,f376203b75c6d3c27215164acc2ffba9,01DBFA04,"tiene tres pelos que le crecen
+en la cabeza",,"tem três fios de cabelo crescendo
 no alto da cabeça",,,,,
-T039_772,e1778467a7f8756f08e9a025eae59685,01DBFA35,,,"é redondo, redondo, redondo",,,,,
-T039_773,025756da8dbcdaeda8f6a6183f137352,01DBFA4C,,,Qual destes é o maior POKéMON?,,,,,
-T039_774,3179bf24aa6f5ee6d739eb851be789f5,01DBFA73,,,Qual destes é o menor POKéMON?,,,,,
-T039_775,60bd5483467205d3ccb953921e23aa29,01DBFA9B,,,Qual destes é um POKéMON?,,,,,
-T039_776,8f1754455418f99087c0468ce1fcd9ea,01DBFAB8,,,"Qual destes é um POKéMON que evolui
+T039_772,e1778467a7f8756f08e9a025eae59685,01DBFA35,"es redondo, redondo, redondo",,"é redondo, redondo, redondo",,,,,
+T039_773,025756da8dbcdaeda8f6a6183f137352,01DBFA4C,¿Cuál de estos POKéMON es el más grande?,,Qual destes é o maior POKéMON?,,,,,
+T039_774,3179bf24aa6f5ee6d739eb851be789f5,01DBFA73,¿Cuál de estos POKéMON es el más pequeño?,,Qual destes é o menor POKéMON?,,,,,
+T039_775,60bd5483467205d3ccb953921e23aa29,01DBFA9B,¿Cuál de estos es un POKéMON?,,Qual destes é um POKéMON?,,,,,
+T039_776,8f1754455418f99087c0468ce1fcd9ea,01DBFAB8,"¿Cuál de estos POKéMON
+evoluciona de un fósil?",,"Qual destes é um POKéMON que evolui
 de um fóssil?",,,,,
-T039_777,a2b98307b7e8977404f37224049d616e,01DBFAEC,,,"Qual é o nome do pai da líder de ginásio Janine?
+T039_777,a2b98307b7e8977404f37224049d616e,01DBFAEC,"¿Cómo se llama el padre de
+Janine, la líder de Gimnasio?",,"Qual é o nome do pai da líder de ginásio Janine?
  ",,,,,
-T039_778,deedadc1bfbe2437d32c2e08b801f221,01DBFB1C,,,Qual destes é um POKéMON Peixe-Pescador?,,,,,
-T039_779,2ef0931659bf28ae802dcfff7479a54c,01DBFB41,,,PIDGEY,,,,,
-T039_780,27aed6fe57c2a1936785eac7625ae244,01DBFB48,,,PIDDGEY,,,,,
-T039_781,7f35d628cfcd61d81c29856d7cc72781,01DBFB50,,,PIGGEY,,,,,
-T039_782,316559500e83f3431f32d6d6bdce9304,01DBFB57,,,PIDGIY,,,,,
-T039_783,d72f861289dcb28fa318fafd50672d75,01DBFB5E,,,OMANYTE,,,,,
-T039_784,953b89ebb81d98311aae5e0a08f4efa9,01DBFB66,,,OMANITE,,,,,
-T039_785,434f471b0437f95296115e1ae3df93f5,01DBFB6E,,,OMANIGHT,,,,,
-T039_786,0251abac09252d5e49f7817974402347,01DBFB77,,,OMANYGHT,,,,,
-T039_787,bbb60922f65df9e9bd5939c3093fbc32,01DBFB80,,,KOGA,,,,,
-T039_788,fa8c5a9aa0b6efd4d074ce54d70624ae,01DBFB85,,,KUGA,,,,,
-T039_789,87d91ead6c8ca2c484a62ecf32bbb750,01DBFB8A,,,KAGO,,,,,
-T039_790,9fd4c960997ad9773a6ce57ab4c86e60,01DBFB8F,,,KOGO,,,,,
-T039_791,5e948a2a22ccd71831a692ee482411e2,01DBFB94,,,CHINCHOU,,,,,
-T039_792,7c1cf06240b6e2df9a540d0882c39dab,01DBFB9D,,,CHINCHUO,,,,,
-T039_793,f45497bbe780cb4fca9fc0ea47bde4c0,01DBFBA6,,,CHOCHIN,,,,,
-T039_794,47f114303b0a1ee84147bd0686a82ed3,01DBFBAE,,,CHINCHO,,,,,
-T039_795,ef5f403124f0d9ed16c653a129780cc0,01DBFBB6,,,"Qual POKéMON tem uma espiral no sentido
+T039_778,deedadc1bfbe2437d32c2e08b801f221,01DBFB1C,¿Cuál de estos es un POKéMON Pez?,,Qual destes é um POKéMON Peixe-Pescador?,,,,,
+T039_779,2ef0931659bf28ae802dcfff7479a54c,01DBFB41,PIDGEY,,PIDGEY,,,,,
+T039_780,27aed6fe57c2a1936785eac7625ae244,01DBFB48,PIDDGEY,,PIDDGEY,,,,,
+T039_781,7f35d628cfcd61d81c29856d7cc72781,01DBFB50,PIGGEY,,PIGGEY,,,,,
+T039_782,316559500e83f3431f32d6d6bdce9304,01DBFB57,PIDGIY,,PIDGIY,,,,,
+T039_783,d72f861289dcb28fa318fafd50672d75,01DBFB5E,OMANYTE,,OMANYTE,,,,,
+T039_784,953b89ebb81d98311aae5e0a08f4efa9,01DBFB66,OMANITE,,OMANITE,,,,,
+T039_785,434f471b0437f95296115e1ae3df93f5,01DBFB6E,OMANIGHT,,OMANIGHT,,,,,
+T039_786,0251abac09252d5e49f7817974402347,01DBFB77,OMANYGHT,,OMANYGHT,,,,,
+T039_787,bbb60922f65df9e9bd5939c3093fbc32,01DBFB80,KOGA,,KOGA,,,,,
+T039_788,fa8c5a9aa0b6efd4d074ce54d70624ae,01DBFB85,KUGA,,KUGA,,,,,
+T039_789,87d91ead6c8ca2c484a62ecf32bbb750,01DBFB8A,KAGO,,KAGO,,,,,
+T039_790,9fd4c960997ad9773a6ce57ab4c86e60,01DBFB8F,KOGO,,KOGO,,,,,
+T039_791,5e948a2a22ccd71831a692ee482411e2,01DBFB94,CHINCHOU,,CHINCHOU,,,,,
+T039_792,7c1cf06240b6e2df9a540d0882c39dab,01DBFB9D,CHINCHUO,,CHINCHUO,,,,,
+T039_793,f45497bbe780cb4fca9fc0ea47bde4c0,01DBFBA6,CHOCHIN,,CHOCHIN,,,,,
+T039_794,47f114303b0a1ee84147bd0686a82ed3,01DBFBAE,CHINCHO,,CHINCHO,,,,,
+T039_795,ef5f403124f0d9ed16c653a129780cc0,01DBFBB6,"¿Qué POKéMON tiene un remolino
+en sentido antihorario?",,"Qual POKéMON tem uma espiral no sentido
 anti-horário?",,,,,
-T039_796,4929aa2ba1d81ad4458efc56d9a0e5f4,01DBFBE2,,,"Qual POKéMON é vermelho em cima e
+T039_796,4929aa2ba1d81ad4458efc56d9a0e5f4,01DBFBE2,"¿Qué POKéMON es rojo en la parte
+superior y blanco en la inferior?",,"Qual POKéMON é vermelho em cima e
 branco embaixo?",,,,,
-T039_797,7515875808ef6219fa6fd725e2105588,01DBFC13,,,andar,,,,,
-T039_798,c3d63128134e499499a09386067ee670,01DBFC19,,,por dentro,,,,,
-T039_799,9f27410725ab8cc8854a2769c7a516b8,01DBFC29,,,verde,,,,,
-T039_800,6ff47afa5dc7daa42cc705a03fca8a9b,01DBFC2F,,,marrom,,,,,
-T039_801,bb7aedfa61007447dd6efaf9f37641e3,01DBFC35,,,roxo,,,,,
-T039_802,fe01d67a002dfa0f3ac084298142eccd,01DBFC3C,,,laranja,,,,,
-T039_803,d508fe45cecaf653904a0e774084bb5c,01DBFC43,,,branco,,,,,
-T039_804,97f014516561ef487ec368d6158eb3f4,01DBFC49,,,prateado,,,,,
-T039_805,64e91c05ef5a728a9712b9286688158a,01DBFC50,,,"Qual POKéMON é branco em cima e vermelho
+T039_797,7515875808ef6219fa6fd725e2105588,01DBFC13,piso,,andar,,,,,
+T039_798,c3d63128134e499499a09386067ee670,01DBFC19,desde el interior,,por dentro,,,,,
+T039_799,9f27410725ab8cc8854a2769c7a516b8,01DBFC29,verde,,verde,,,,,
+T039_800,6ff47afa5dc7daa42cc705a03fca8a9b,01DBFC2F,marrón,,marrom,,,,,
+T039_801,bb7aedfa61007447dd6efaf9f37641e3,01DBFC35,morado,,roxo,,,,,
+T039_802,fe01d67a002dfa0f3ac084298142eccd,01DBFC3C,naranja,,laranja,,,,,
+T039_803,d508fe45cecaf653904a0e774084bb5c,01DBFC43,blanco,,branco,,,,,
+T039_804,97f014516561ef487ec368d6158eb3f4,01DBFC49,plateado,,prateado,,,,,
+T039_805,64e91c05ef5a728a9712b9286688158a,01DBFC50,"¿Qué POKéMON es blanco en la parte
+superior y rojo en la inferior?",,"Qual POKéMON é branco em cima e vermelho
 embaixo?",,,,,
-T039_806,2b7ffebb78135adc320380de411d239c,01DBFC81,,,"Qual POKéMON é maior que
+T039_806,2b7ffebb78135adc320380de411d239c,01DBFC81,"¿Qué POKéMON es más grande que
+#64?",,"Qual POKéMON é maior que
 #64?",,,,,
-T039_807,ea740100ba0d05dc6af4524eca503c75,01DBFCA3,,,"Qual POKéMON é menor que
+T039_807,ea740100ba0d05dc6af4524eca503c75,01DBFCA3,"¿Qué POKéMON es más pequeño que
+#64?",,"Qual POKéMON é menor que
 #64?",,,,,
-T039_808,382b0f5185773fa0f67a8ed8056c7759,01DBFCC6,,,N/D,,,,,
-T039_809,382b0f5185773fa0f67a8ed8056c7759,01DBFCCA,,,N/D,,,,,
-T039_810,382b0f5185773fa0f67a8ed8056c7759,01DBFCCE,,,N/D,,,,,
-T039_811,382b0f5185773fa0f67a8ed8056c7759,01DBFCD2,,,N/D,,,,,
-T039_812,382b0f5185773fa0f67a8ed8056c7759,01DBFCD6,,,N/D,,,,,
-T039_813,382b0f5185773fa0f67a8ed8056c7759,01DBFCDA,,,N/D,,,,,
-T039_814,382b0f5185773fa0f67a8ed8056c7759,01DBFCDE,,,N/D,,,,,
-T039_815,382b0f5185773fa0f67a8ed8056c7759,01DBFCE2,,,N/D,,,,,
-T039_816,382b0f5185773fa0f67a8ed8056c7759,01DBFCE6,,,N/D,,,,,
-T039_817,382b0f5185773fa0f67a8ed8056c7759,01DBFCEA,,,N/D,,,,,
-T039_818,382b0f5185773fa0f67a8ed8056c7759,01DBFCEE,,,N/D,,,,,
-T039_819,382b0f5185773fa0f67a8ed8056c7759,01DBFCF2,,,N/D,,,,,
-T039_820,382b0f5185773fa0f67a8ed8056c7759,01DBFCF6,,,N/D,,,,,
-T039_821,382b0f5185773fa0f67a8ed8056c7759,01DBFCFA,,,N/D,,,,,
-T039_822,9dd413c2219208e5e1377d697c87d2c9,01DBFCFE,,,"Qual POKéMON é azul em cima e branco
+T039_808,382b0f5185773fa0f67a8ed8056c7759,01DBFCC6,N/D,,N/D,,,,,
+T039_809,382b0f5185773fa0f67a8ed8056c7759,01DBFCCA,N/D,,N/D,,,,,
+T039_810,382b0f5185773fa0f67a8ed8056c7759,01DBFCCE,N/D,,N/D,,,,,
+T039_811,382b0f5185773fa0f67a8ed8056c7759,01DBFCD2,N/D,,N/D,,,,,
+T039_812,382b0f5185773fa0f67a8ed8056c7759,01DBFCD6,N/D,,N/D,,,,,
+T039_813,382b0f5185773fa0f67a8ed8056c7759,01DBFCDA,N/D,,N/D,,,,,
+T039_814,382b0f5185773fa0f67a8ed8056c7759,01DBFCDE,N/D,,N/D,,,,,
+T039_815,382b0f5185773fa0f67a8ed8056c7759,01DBFCE2,N/D,,N/D,,,,,
+T039_816,382b0f5185773fa0f67a8ed8056c7759,01DBFCE6,N/D,,N/D,,,,,
+T039_817,382b0f5185773fa0f67a8ed8056c7759,01DBFCEA,N/D,,N/D,,,,,
+T039_818,382b0f5185773fa0f67a8ed8056c7759,01DBFCEE,N/D,,N/D,,,,,
+T039_819,382b0f5185773fa0f67a8ed8056c7759,01DBFCF2,N/D,,N/D,,,,,
+T039_820,382b0f5185773fa0f67a8ed8056c7759,01DBFCF6,N/D,,N/D,,,,,
+T039_821,382b0f5185773fa0f67a8ed8056c7759,01DBFCFA,N/D,,N/D,,,,,
+T039_822,9dd413c2219208e5e1377d697c87d2c9,01DBFCFE,"¿Qué POKéMON es azul en la parte
+superior y blanco en la inferior?",,"Qual POKéMON é azul em cima e branco
 embaixo?",,,,,
 T03A_000,5f92d8f377a0200ed5e38aae905a4498,01DC0760,,,QUIZ POKéMON,,,,,
 T03A_001,6c5f749309d64aaaf3a0de0b1b0a16b5,01DC076D,,,Teste sua sabedoria.,,,,,
