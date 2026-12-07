@@ -1441,13 +1441,16 @@ typedef struct LabPcDialog882349B0 {
 } LabPcDialog882349B0;
 extern u8 *D_882349B0; // PORT: untyped (was unk_D_882349B0 *): the block is allocated and read at N64 offsets
 
-/* Accessed through D_88234810 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
+/* D_88234810: the Lab PC's one-line text dialog (func_88221034; 0x240 bytes on the N64: window pointer at 0, a
+ * LabPCTextList at 4, its one string pointer at 0x38, the 512-byte text at 0x3C, close position at 0x23C).
+ * PORT: host layout (the pointers are 8 bytes and the text list is larger than the N64's 0x34). */
 typedef struct unk_D_88234810 {
-    /* 0x00 */ char unk_00[0x38];
-    /* 0x38 */ s32 unk_38;
-    /* 0x3C */ char unk_3C[0x200];
-    /* 0x23C */ s16 unk_23C;
-    /* 0x23E */ s16 unk_23E;
+    LabWindowNode *window;
+    LabPCTextList text;
+    u8 *line[1];
+    char buf[512];
+    s16 unk_23C;
+    s16 unk_23E;
 } unk_D_88234810;
 extern unk_D_88234810 *D_88234810;
 
