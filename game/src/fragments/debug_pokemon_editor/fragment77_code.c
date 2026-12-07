@@ -21,6 +21,41 @@
 #include "4420.h"
 
 
+/* PORT: the 23 field records the editor draws and steps through (kind, x, y, ..., max, digits; then a label). The lifted
+ * D_8F803470 storage is 126 bytes, and D_8F8034CC points into it, so 22 of the 23 records read and wrote past the block, and
+ * the one it holds is big-endian ROM data read as host u16s (the draw handed a garbage pointer to func_80048E30). Host-order copy
+ * of ROM 0x36C58C..0x36C89A; the rest of each 0x22-byte record (the label's tail) is unused. */
+typedef struct { u16 h[8]; char label[18]; } F77Field;
+static F77Field sF77Fields[23] = {
+    { { 0, 390, 70, 0, 0, 0, 3331, 513 }, "EXIT" },
+    { { 1, 190, 70, 0, 10, 8, 3331, 2 }, "LOAD" },
+    { { 2, 290, 70, 0, 0, 0, 3331, 256 }, "SAVE" },
+    { { 33, 210, 98, 0, 65535, 5, 260, 771 }, "GBID" },
+    { { 3, 180, 120, 0, 253, 9, 773, 1028 }, "POKE" },
+    { { 4, 180, 142, 0, 255, 12, 1030, 3598 }, "Item" },
+    { { 5, 180, 164, 0, 251, 11, 1287, 3855 }, "Move1" },
+    { { 6, 180, 186, 0, 251, 11, 1544, 4112 }, "Move2" },
+    { { 7, 180, 208, 0, 251, 11, 1801, 4369 }, "Move3" },
+    { { 8, 180, 230, 0, 251, 11, 2058, 4626 }, "Move4" },
+    { { 9, 180, 252, 0, 65535, 5, 2315, 4883 }, "ID" },
+    { { 31, 180, 274, 0, 0, 11, 2572, 5140 }, "Name" },
+    { { 32, 180, 296, 0, 0, 11, 2829, 5397 }, "Parent" },
+    { { 21, 180, 318, 0, 255, 3, 3073, 5654 }, "Friend" },
+    { { 22, 430, 142, 0, 100, 3, 15, 1285 }, "Level" },
+    { { 24, 430, 164, 0, 999, 3, 3600, 1542 }, "HP" },
+    { { 25, 430, 186, 0, 999, 3, 3857, 1798 }, "MaxHP" },
+    { { 26, 430, 208, 0, 999, 3, 4114, 2055 }, "Attack" },
+    { { 27, 430, 230, 0, 999, 3, 4371, 2312 }, "Defense" },
+    { { 28, 430, 252, 0, 999, 3, 4628, 2570 }, "Quick" },
+    { { 29, 430, 274, 0, 999, 3, 4885, 2827 }, "Sp.Atk" },
+    { { 30, 430, 296, 0, 999, 3, 5142, 3084 }, "Sp.Def" },
+    { { 16, 430, 318, 0, 65535, 4, 5376, 3341 }, "RANDOM" },
+};
+#define D_8F8034CC ((u16 (*)[17])sF77Fields)
+/* PORT: func_80047588's result is a host pointer; the lifted D_8F809FEC was a 4-byte s32, so the font object's address was truncated. */
+static u8 *sF77Font;
+#define D_8F809FEC sF77Font
+
 /* Existing suffix of D_8F80397C, across the aligned rodata boundary. */
 const u32 D_8F803990[1] = { 0x32640000 };
 
@@ -220,7 +255,7 @@ s32 func_8F8006B0(void) {
 extern s32 D_8F803470, D_8F803474;
 extern u16 D_8F809FC2, D_8F809FC4;
 extern s16 D_8F809FC8, D_8F809FCA;
-extern s32 D_8F809F98, D_8F809FB4, D_8F809FEC;
+extern s32 D_8F809F98, D_8F809FB4;
 extern char D_8F803930[], D_8F803938[], D_8F80393C[], D_8F803944[], D_8F80394C[];
 extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);
 extern s32 *func_800635E0();
@@ -567,7 +602,7 @@ void func_8F8015A8(void) {
 }
 
 extern s32 D_8F809FB4, D_8F809F98, D_8F809FD4;
-extern u16 D_8F8034CC[][17], D_8F809FD6, D_8F809FF0;
+extern u16 D_8F809FD6, D_8F809FF0;
 extern u8 func_80073420(u8);
 extern u8 func_80073570(u8);
 extern u8 func_80073510(u8);
