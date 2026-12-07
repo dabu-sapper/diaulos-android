@@ -1,0 +1,103 @@
+# Translations
+
+diaulos' text tables, following the translation architecture in
+[hippodrome-utils' TRANSLATION.md](https://github.com/team-hippodrome/hippodrome-utils/blob/main/docs/specs/TRANSLATION.md).
+
+## The official ROM is the translation
+
+Stadium 2 shipped in six languages, each its own ROM. **The port reads each language from that language's own ROM
+whenever the player has one**, and the AI columns in these files exist only for the gaps that leaves. Nothing here
+replaces an official script; a bundled translation is a stand-in until the player dumps the ROM for their language.
+
+That ordering is the point of the port, and it is the order the spec's language-selection prompt states: an official
+language is told that an AI translation is available *and* that the official script needs that region's ROM dumped and
+loaded in the launcher. So the load order is:
+
+| Player's language | Source of the text | These files used? |
+| --- | --- | --- |
+| matches the loaded ROM's language | the ROM itself | no |
+| official (en, fr, de, it, es, jp) | that language's ROM, if dumped and loaded | only if the player declines to load it |
+| Spanish (Latin American) | the Castilian ROM where the wording agrees | yes, for the cells whose term differs in Latin America |
+| Korean, Portuguese | no official Stadium 2 ROM exists | always; these columns are the only script |
+
+Korean and Portuguese are therefore not fallbacks for anything: their columns have to be complete and usable on their
+own. Spanish is the mixed case: the es column is written in Latin American Spanish per the spec's dialect rule, so
+cells that name something the Castilian ROM already names differently (badges, cups, stat words) are deliberate
+overrides of the official wording, not mistakes, and the rest of the column agrees with the official ROM closely
+enough that loading the Spanish ROM supersedes it.
+
+`kanji.csv` is separate: the Japanese ROM is kana-only, so its kanji column is an enhancement, never a replacement for
+the ROM's text. `<src>_localized.csv` holds COM Pokémon nicknames localized; the standard files transliterate them.
+
+## One file per source ROM
+
+Each official ROM is a **source**, and each source is translated into every other language from its own text only. No
+file takes a cell from another source's file or from another official ROM: an English translation of the German ROM is
+made from the German text, not copied from the US ROM.
+
+| File | Source ROM | md5 of the .z64 | Strings |
+| --- | --- | --- | --- |
+| `en.csv` | USA (the port's base ROM; the file is named "(Kiosk)" but holds the retail text) | `1561c75d11cedf356a8ddb1a4a5f9d5d` | 18,266 |
+| `es.csv` | Spain (NP3S) | `b26aafd452c9816e1b7aa0954e75825f` | 18,209 |
+| `fr.csv` | France (NP3F) | `4748d96916ae2bcc5fc1630515ee2561` | 18,196 |
+| `de.csv` | Germany (NP3D) | `484f3e696c94980acf3d7068f9acc98f` | 18,257 |
+| `it.csv` | Italy (NP3I) | `5a04d7f1ab9c6b080176567aa7168d3a` | 18,218 |
+| `jp.csv` | Japan, ポケモンスタジアム金銀 (NP3J) | `a17aadcc962393d476edc321e59c504b` | 18,239 |
+
+`Pokemon Stadium 2 (E).z64`, the European English ROM, is not a separate source: it holds the same archive as the US
+ROM (`b1271db50d6ef8f6b53cc640c3743e4f`, same text). `Pokemon Stadium 2 (Japan).n64` is a byte-swapped copy of
+Stadium 1 and is not a source at all.
+
+## Format
+
+UTF-8, RFC 4180 quoting, one header row:
+
+```
+id,md5,address,es,jp,pt,de,ko,fr,it,note
+```
+
+The targets are `en,es,jp,pt,de,ko,fr,it` in that order with the source's own code left out (the source text is the
+ROM). `kanji.csv` is `id,md5,address,kanji,note` with the same ids as `jp.csv`.
+
+- `id` names the string. Western and Japanese ROMs both keep all text in one archive of **331 string tables** whose
+  indices line up across regions, so a string is `T<table, 3 hex>_<index, 3 decimal>`, such as `T023_004`, and the
+  same id means the same string in every file. Three hex digits, not Stadion's two: 331 tables need them.
+- `md5` is the lowercase hex md5 of the string's raw bytes in the source ROM (latin-1 in the western ROMs, EUC-JP in
+  the Japanese one), up to but not including the NUL. A port matches by md5 and address, so a table that shifts
+  between regions still finds its row.
+- `address` lists the ROM file offsets of the string's bytes in its source ROM, 8 uppercase hex digits. A port matches
+  by md5 and address, so a table that shifts between regions still finds its row.
+- The language cells are the translations. A line break is a real newline in a quoted cell; a non-printing byte is
+  `\xNN`. Keep the archive's own markup in the same places and the same order: line and column breaks
+  (`<LINE,24>`, `<DIST,1>`, `<COL1,PUSH,...>`), portraits (`<FACE,21,0>`), and the `%`-conversions. An empty cell
+  falls through to the source text.
+- A cell that is a single space is a blank spacer line the ROM itself draws, not an untranslated string.
+- `note` is context for translators. It never holds the source text.
+- Rows are sorted by table and index; a file carries only the ids its own ROM has.
+
+The western ROMs' font draws byte 0xBE as ♀ and 0xA9 as ♂, and 0xA5 as the Pokédollar sign; the dumps and the cells
+show the characters themselves.
+
+## Tools
+
+The tools read the ROM only to check the tables against it; nothing they emit is committed except the id, md5, address
+and translation columns above. `translation/rom-text/` (a full dump of your own ROM) and `translation/work/` (per
+batch agent scratch) are git-ignored.
+
+```
+python3 tools/text/extract_text.py <rom.z64>               # translation/rom-text/<src>.csv: your ROM's text
+python3 tools/text/extract_text.py <rom.z64> --skeleton    # add missing id/md5/address rows to translation/<src>.csv
+python3 tools/text/merge_work.py <src> <lang> <work.csv> [--write]   # merge a batch of cells, checking tokens
+python3 tools/text/check_tables.py                         # format
+python3 tools/text/check_tables.py --rom <rom.z64> ...     # also md5, address and tokens against those ROMs
+```
+
+`check_tables.py --rom` reports a cell that matches another official ROM's own wording for the same id as a
+contamination lead. Set battle lines ("It's not very effective") translate to the same phrase honestly, so the report
+is a review list; `--strict` turns it into a failure.
+
+## Status
+
+Batch 1 (tables `T00C` to `T01A`: types, stat labels, status words, battle menus, badges, cup descriptions, Transfer
+Pak and controller errors, options, stadium descriptions) is translated into all seven columns: 687 strings per
+language. The remaining 17,579 strings per column are the open work, oldest-table first.
