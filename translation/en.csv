@@ -9752,366 +9752,436 @@ T008_245,95015cdabbcca802bae4a57e2e0e178a,01D878D9,MO04,ひでんマシン０４
 T008_246,22877617c2d583086fdef8601dc603a6,01D878DE,MO05,ひでんマシン０５,,VM05,비전머신05,CS05,MN05,
 T008_247,3d5aa18b1827baded8ed66bcf6f9da96,01D878E3,MO06,ひでんマシン０６,,VM06,비전머신06,CS06,MN06,
 T008_248,5d704af956a85db4f3759e46527d59c6,01D878E8,MO07,ひでんマシン０７,,VM07,비전머신07,CS07,MN07,
-T009_000,52e98dc6b05797ca6da4dc158d0c6442,01D87CEC,,,,Der beste BALL. Er trifft immer.,,La meilleure BALL. Ne rate jamais.,,
-T009_001,821510c2a656bcfbb9827ceb9dbb823c,01D87D0C,,,,Ein BALL mit hoher Erfolgsquote.,,Une BALL au taux de réussite élevé.,,
-T009_002,f94229a156f1a5473dbb707f64e5b93f,01D87D30,,,,Senkt die Genauigkeit des Gegners. (TRAGEN),,Baisse la précision de l'ennemi. (TENU),,
-T009_003,96e4c88f9aa0c2c14d4645105652f71b,01D87D52,,,,Ein BALL mit ordentlicher Erfolgsquote.,,Une BALL au taux correct.,,
-T009_004,2614ab643d23507b687394b6537c9581,01D87D75,,,,Ein Item zum Fangen von POKéMON.,,Objet pour capturer les POKéMON.,,
-T009_006,4f6a9b6dc0939da544d6d52cf46c42df,01D87D94,,,,Ein Faltrad für schnelle Fortbewegung.,,Vélo pliable pour se déplacer vite.,,
-T009_007,21f0adc35a942b29248af98d40a88c77,01D87DBA,,,,Entwickelt bestimmte Arten von POKéMON.,,Fait évoluer certains POKéMON.,,
-T009_008,fa5602de174e1122932134d14ca0bc32,01D87DDC,,,,Heilt vergiftete POKéMON.,,Soigne les POKéMON empoisonnés.,,
-T009_009,3af4df153ec0bfd706f0a88f5bafbe05,01D87DF4,,,,Heilt verbrannte POKéMON.,,Soigne les POKéMON brûlés.,,
-T009_010,728673f4cf0b497d5465e7ce5b997228,01D87E0A,,,,Taut eingefrorene POKéMON auf.,,Dégèle les POKéMON gelés.,,
-T009_011,7faa701877eb6682769e813e1e7dea2c,01D87E23,,,,Weckt schlafende POKéMON.,,Réveille les POKéMON endormis.,,
-T009_012,4e36acda931e09cf5afa0a6b02c5f807,01D87E3D,,,,Heilt gelähmte POKéMON.,,Soigne les POKéMON paralysés.,,
-T009_013,8175adb9184086a54b5032a8313ce414,01D87E56,,,,Stellt KP und Status voll wieder her.,,Restaure tous PV et états.,,
-T009_014,a514cd7dc8c9f626926125a126c862b9,01D87E72,,,,Stellt die KP eines POKéMON voll wieder her.,,Restaure tous les PV d'un POKéMON.,,
-T009_015,758392a084c66e8fd9a1258a33c2268a,01D87E8D,,,,Stellt 200 KP eines POKéMON wieder her.,,Rend 200 PV à un POKéMON.,,
-T009_016,37ef3d336b5d60407dc6de3119d28b90,01D87EA9,,,,Stellt 50 KP eines POKéMON wieder her.,,Rend 50 PV à un POKéMON.,,
-T009_017,204e02b0d32912fd5e618e839958dfc1,01D87EC4,,,,Stellt 20 KP eines POKéMON wieder her.,,Rend 20 PV à un POKéMON.,,
-T009_018,527f9d77a60c6b3d04b446bc982bda83,01D87EDF,,,,Zum Entkommen aus Höhlen usw.,,"Sert à fuir une grotte, etc.",,
-T009_019,4ae47d0f65f78a5feb3b05a5cb2c153b,01D87F01,,,,Vertreibt schwache POKéMON für 100 Schritte.,,Repousse les POKéMON faibles 100 pas.,,
-T009_020,8aeed96825be4f4947411a4a6d0bdfe3,01D87F24,,,,Stellt die AP eines POKéMON voll wieder her.,,Restaure tous les PP d'un POKéMON.,,
-T009_021,21f0adc35a942b29248af98d40a88c77,01D87F4A,,,,Entwickelt bestimmte Arten von POKéMON.,,Fait évoluer certains POKéMON.,,
-T009_022,21f0adc35a942b29248af98d40a88c77,01D87F6C,,,,Entwickelt bestimmte Arten von POKéMON.,,Fait évoluer certains POKéMON.,,
-T009_023,21f0adc35a942b29248af98d40a88c77,01D87F8E,,,,Entwickelt bestimmte Arten von POKéMON.,,Fait évoluer certains POKéMON.,,
-T009_025,4d92629d41b2124e2e18a13b7331f656,01D87FB1,,,,Erhöht die KP eines POKéMON.,,Augmente les PV d'un POKéMON.,,
-T009_026,17184f03ba9d96258d61f7cf13b8ee95,01D87FCF,,,,Erhöht den ANGRIFF eines POKéMON.,,Augmente l'ATTAQUE d'un POKéMON.,,
-T009_027,d10c7e92fecd02fef7dbe319829f9787,01D87FED,,,,Erhöht die VERTEIDIGUNG eines POKéMON.,,Augmente la DÉFENSE d'un POKéMON.,,
-T009_028,38051de52bf413c79addeb29350be376,01D8800C,,,,Erhöht die INITIATIVE eines POKéMON.,,Augmente la VITESSE d'un POKéMON.,,
-T009_029,26be776468ba9265fcb61d0bbb21694c,01D88029,,,,Erhöht die Volltrefferquote von CHANEIRA.,,Monte le taux de critique de LEVEINARD.,,
-T009_030,fc7d442c34bcdd551cc83b43b3559bfe,01D8804C,,,,Erhöht die SPEZIAL-Werte eines POKéMON.,,Augmente les stats SPÉCIALES d'un POKéMON.,,
-T009_031,01f7ff31affe442e442ae8f8b9001895,01D8806E,,,,Erhöht das Level eines POKéMON um eins.,,Monte d'un niveau un POKéMON.,,
-T009_032,6cbc287167d4b0cabb55a8c1c1e2b3cf,01D88090,,,,Erhöht die Genauigkeit. (1 KAMPF),,Augmente la précision. (1 COMBAT),,
-T009_033,21f0adc35a942b29248af98d40a88c77,01D880A9,,,,Entwickelt bestimmte Arten von POKéMON.,,Fait évoluer certains POKéMON.,,
-T009_034,5621a07092a198aa2d94bc51a9f4ad39,01D880CB,,,,Erhöht die VERTEIDIGUNG von DITTO. (TRAGEN),,Augmente la DÉFENSE de MÉTAMORPH. (TENU),,
-T009_035,268210d03be9796b93e851154596a41b,01D880EB,,,,Aus reinem Gold. Teuer verkaufen.,,En or pur. Se vend très cher.,,
-T009_036,952b906ff57af8343483bc04fe6d7f0b,01D88109,,,,Zum Entkommen vor einem wilden POKéMON.,,Sert à fuir un POKéMON sauvage.,,
-T009_037,72c9a7f57b17cdae2176e325a50b2281,01D8812C,,,,Beseitigt alle Statusprobleme.,,Élimine tous les problèmes d'état.,,
-T009_038,ebad87ebef455565a6e3c5b6c41e3717,01D8814C,,,,Gibt einem besiegten POKéMON 1/2 KP zurück.,,Ranime un POKéMON K.O. à la moitié des PV.,,
-T009_039,ad83452c8ac3132b3aa93c95700f159c,01D88172,,,,Belebt ein besiegtes POKéMON voll wieder.,,Ranime un POKéMON K.O. et tous ses PV.,,
-T009_040,4151cd4efd7731c529ffd5a16f48a303,01D88194,,,,Verhindert Wertesenkung. (1 KAMPF),,Empêche la baisse des stats. (1 COMBAT),,
-T009_041,97dc47193ff1e2ffac1910c234c8f616,01D881B5,,,,Vertreibt schwache POKéMON für 200 Schritte.,,Repousse les POKéMON faibles 200 pas.,,
-T009_042,61730daac9db7d7aa70a0d2912ab843c,01D881D8,,,,Vertreibt schwache POKéMON für 250 Schritte.,,Repousse les POKéMON faibles 250 pas.,,
-T009_043,f163df28ef157ce0507c1b194eeae76e,01D881FB,,,,Erhöht die Volltrefferquote. (1 KAMPF),,Monte le taux de critique. (1 COMBAT),,
-T009_045,37ef3d336b5d60407dc6de3119d28b90,01D8821C,,,,Stellt 50 KP eines POKéMON wieder her.,,Rend 50 PV à un POKéMON.,,
-T009_046,fe45a36c79b7b915fcf6a4ff5766197c,01D88237,,,,Stellt 60 KP eines POKéMON wieder her.,,Rend 60 PV à un POKéMON.,,
-T009_047,524afb4de779aab005b8b4d3be1a66c4,01D88252,,,,Stellt 80 KP eines POKéMON wieder her.,,Rend 80 PV à un POKéMON.,,
-T009_048,4a1c9c811509ea0e4955ac7a78de91b4,01D8826D,,,,Erhöht den ANGRIFF. (1 KAMPF),,Augmente l'ATTAQUE. (1 COMBAT),,
-T009_050,9fbc5ae12fbe3091c28d9a6d58d1838f,01D88285,,,,Erhöht die VERTEIDIGUNG. (1 KAMPF) ,,Augmente la DÉFENSE. (1 COMBAT) ,,
-T009_051,2aaf75552de5fbc473e1f5764be21359,01D8829E,,,,Erhöht die INITIATIVE. (1 KAMPF),,Augmente la VITESSE. (1 COMBAT),,
-T009_052,7a72c20d2fa1b16b46404c258ef87bb6,01D882B4,,,,Erhöht die SPEZIAL-Werte. (1 KAMPF),,Augmente les stats SPÉCIALES. (1 COMBAT),,
-T009_053,9dfb602ed4aca5e7ba4465c1b5db330d,01D882D2,,,,Fasst bis zu 9.999 Spielmünzen.,,Contient jusqu'à 9 999 jetons.,,
-T009_054,f850e2b7580ceaeec0d447e8e99e5c16,01D882F0,,,,Spürt verborgene Items in der Umgebung auf.,,Détecte les objets invisibles alentour.,,
-T009_056,86a62ddb6f7f160ac89807ca2678b7ff,01D88316,,,,Teilt Kampf-EP. (TRAGEN),,Partage les points EXP. (TENU),,
-T009_057,3b08bdbf6eabc221d3ed93ae5a30dbf5,01D88338,,,,"Am Wasser benutzen, um POKéMON zu angeln.",,Pêche les POKéMON au bord de l'eau.,,
-T009_058,39780e076c690ffe2c5374df263535fd,01D8835A,,,,Eine gute RUTE zum Fangen von POKéMON.,,Une bonne CANNE pour la pêche.,,
-T009_059,08e0ac9a765dcc519326c2423050ff46,01D8837B,,,,"Ein seltsames, silbernes Blatt.",,Une étrange feuille argentée.,,
-T009_060,c6865506f67fa326a667f30f9b73edfc,01D8839B,,,,Die beste RUTE zum Fangen von POKéMON.,,La meilleure CANNE pour la pêche.,,
-T009_061,4eec652e51ad3aa54c8911357bbbd416,01D883BE,,,,Erhöht die max. AP einer gewählten Attacke.,,Augmente les PP max d'une capacité.,,
-T009_062,13b6d29973249714c6779d87b68ccda8,01D883E0,,,,Stellt 10 AP einer Attacke wieder her.,,Rend 10 PP à une capacité.,,
-T009_063,b2f53390c7282444ca3a8bc0f8a2e94b,01D883FF,,,,Stellt die AP einer Attacke voll wieder her.,,Restaure les PP d'une capacité.,,
-T009_064,73cb83e57d5c893bd76f37e03c5c3010,01D8841E,,,,Stellt 10 AP aller Attacken wieder her.,,Rend 10 PP à toutes les capacités.,,
-T009_065,6b03c1be1e81c7c6737844f8555a2b7e,01D8843E,,,,Eine Schuppe des roten GARADOS.,,Une écaille du LÉVIATOR rouge.,,
-T009_066,6ec0d78f73ce36376199765c145845eb,01D8845D,,,,Heilt jedes POKéMON vollständig.,,Soigne totalement un POKéMON.,,
-T009_067,8bb4d8bf752216f9fcc2e67593532267,01D88476,,,,Ein Ticket für die S.S.AQUA.,,Un billet pour l'AQUARIA.,,
-T009_068,0810f67846f25bc80914c639d1aa748e,01D88491,,,,"Ein EI, erhalten von
+T009_000,52e98dc6b05797ca6da4dc158d0c6442,01D87CEC,,,A melhor BOLA. Nunca erra.,Der beste BALL. Er trifft immer.,,La meilleure BALL. Ne rate jamais.,,
+T009_001,821510c2a656bcfbb9827ceb9dbb823c,01D87D0C,,,Uma BOLA com alta taxa de sucesso.,Ein BALL mit hoher Erfolgsquote.,,Une BALL au taux de réussite élevé.,,
+T009_002,f94229a156f1a5473dbb707f64e5b93f,01D87D30,,,Reduz a precisão do inimigo. (ITEM CARREGADO),Senkt die Genauigkeit des Gegners. (TRAGEN),,Baisse la précision de l'ennemi. (TENU),,
+T009_003,96e4c88f9aa0c2c14d4645105652f71b,01D87D52,,,Uma BOLA com uma taxa razoável de sucesso.,Ein BALL mit ordentlicher Erfolgsquote.,,Une BALL au taux correct.,,
+T009_004,2614ab643d23507b687394b6537c9581,01D87D75,,,Um item para capturar POKéMON.,Ein Item zum Fangen von POKéMON.,,Objet pour capturer les POKéMON.,,
+T009_006,4f6a9b6dc0939da544d6d52cf46c42df,01D87D94,,,Uma bicicleta dobrável para se locomover rápido.,Ein Faltrad für schnelle Fortbewegung.,,Vélo pliable pour se déplacer vite.,,
+T009_007,21f0adc35a942b29248af98d40a88c77,01D87DBA,,,Faz certos tipos de POKéMON evoluírem.,Entwickelt bestimmte Arten von POKéMON.,,Fait évoluer certains POKéMON.,,
+T009_008,fa5602de174e1122932134d14ca0bc32,01D87DDC,,,Cura POKéMON envenenados.,Heilt vergiftete POKéMON.,,Soigne les POKéMON empoisonnés.,,
+T009_009,3af4df153ec0bfd706f0a88f5bafbe05,01D87DF4,,,Cura POKéMON queimados.,Heilt verbrannte POKéMON.,,Soigne les POKéMON brûlés.,,
+T009_010,728673f4cf0b497d5465e7ce5b997228,01D87E0A,,,Descongela POKéMON congelados.,Taut eingefrorene POKéMON auf.,,Dégèle les POKéMON gelés.,,
+T009_011,7faa701877eb6682769e813e1e7dea2c,01D87E23,,,Acorda POKéMON adormecidos.,Weckt schlafende POKéMON.,,Réveille les POKéMON endormis.,,
+T009_012,4e36acda931e09cf5afa0a6b02c5f807,01D87E3D,,,Cura POKéMON paralisados.,Heilt gelähmte POKéMON.,,Soigne les POKéMON paralysés.,,
+T009_013,8175adb9184086a54b5032a8313ce414,01D87E56,,,Restaura totalmente os PS e o status.,Stellt KP und Status voll wieder her.,,Restaure tous PV et états.,,
+T009_014,a514cd7dc8c9f626926125a126c862b9,01D87E72,,,Restaura totalmente os PS de um POKéMON.,Stellt die KP eines POKéMON voll wieder her.,,Restaure tous les PV d'un POKéMON.,,
+T009_015,758392a084c66e8fd9a1258a33c2268a,01D87E8D,,,Restaura 200 PS de um POKéMON.,Stellt 200 KP eines POKéMON wieder her.,,Rend 200 PV à un POKéMON.,,
+T009_016,37ef3d336b5d60407dc6de3119d28b90,01D87EA9,,,Restaura 50 PS de um POKéMON.,Stellt 50 KP eines POKéMON wieder her.,,Rend 50 PV à un POKéMON.,,
+T009_017,204e02b0d32912fd5e618e839958dfc1,01D87EC4,,,Restaura 20 PS de um POKéMON.,Stellt 20 KP eines POKéMON wieder her.,,Rend 20 PV à un POKéMON.,,
+T009_018,527f9d77a60c6b3d04b446bc982bda83,01D87EDF,,,Use para escapar de cavernas etc.,Zum Entkommen aus Höhlen usw.,,"Sert à fuir une grotte, etc.",,
+T009_019,4ae47d0f65f78a5feb3b05a5cb2c153b,01D87F01,,,Afasta POKéMON fracos por 100 passos.,Vertreibt schwache POKéMON für 100 Schritte.,,Repousse les POKéMON faibles 100 pas.,,
+T009_020,8aeed96825be4f4947411a4a6d0bdfe3,01D87F24,,,Restaura totalmente o PP de um POKéMON.,Stellt die AP eines POKéMON voll wieder her.,,Restaure tous les PP d'un POKéMON.,,
+T009_021,21f0adc35a942b29248af98d40a88c77,01D87F4A,,,Faz certos tipos de POKéMON evoluírem.,Entwickelt bestimmte Arten von POKéMON.,,Fait évoluer certains POKéMON.,,
+T009_022,21f0adc35a942b29248af98d40a88c77,01D87F6C,,,Faz certos tipos de POKéMON evoluírem.,Entwickelt bestimmte Arten von POKéMON.,,Fait évoluer certains POKéMON.,,
+T009_023,21f0adc35a942b29248af98d40a88c77,01D87F8E,,,Faz certos tipos de POKéMON evoluírem.,Entwickelt bestimmte Arten von POKéMON.,,Fait évoluer certains POKéMON.,,
+T009_025,4d92629d41b2124e2e18a13b7331f656,01D87FB1,,,Aumenta os PS de um POKéMON.,Erhöht die KP eines POKéMON.,,Augmente les PV d'un POKéMON.,,
+T009_026,17184f03ba9d96258d61f7cf13b8ee95,01D87FCF,,,Aumenta o ATAQUE de um POKéMON.,Erhöht den ANGRIFF eines POKéMON.,,Augmente l'ATTAQUE d'un POKéMON.,,
+T009_027,d10c7e92fecd02fef7dbe319829f9787,01D87FED,,,Aumenta a DEFESA de um POKéMON.,Erhöht die VERTEIDIGUNG eines POKéMON.,,Augmente la DÉFENSE d'un POKéMON.,,
+T009_028,38051de52bf413c79addeb29350be376,01D8800C,,,Aumenta a VELOCIDADE de um POKéMON.,Erhöht die INITIATIVE eines POKéMON.,,Augmente la VITESSE d'un POKéMON.,,
+T009_029,26be776468ba9265fcb61d0bbb21694c,01D88029,,,Aumenta a taxa de acerto crítico de CHANSEY.,Erhöht die Volltrefferquote von CHANEIRA.,,Monte le taux de critique de LEVEINARD.,,
+T009_030,fc7d442c34bcdd551cc83b43b3559bfe,01D8804C,,,Aumenta os atributos ESPECIAIS de um POKéMON.,Erhöht die SPEZIAL-Werte eines POKéMON.,,Augmente les stats SPÉCIALES d'un POKéMON.,,
+T009_031,01f7ff31affe442e442ae8f8b9001895,01D8806E,,,Aumenta o nível de um POKéMON em um.,Erhöht das Level eines POKéMON um eins.,,Monte d'un niveau un POKéMON.,,
+T009_032,6cbc287167d4b0cabb55a8c1c1e2b3cf,01D88090,,,Aumenta a precisão. (1 BATALHA),Erhöht die Genauigkeit. (1 KAMPF),,Augmente la précision. (1 COMBAT),,
+T009_033,21f0adc35a942b29248af98d40a88c77,01D880A9,,,Faz certos tipos de POKéMON evoluírem.,Entwickelt bestimmte Arten von POKéMON.,,Fait évoluer certains POKéMON.,,
+T009_034,5621a07092a198aa2d94bc51a9f4ad39,01D880CB,,,Aumenta a DEFESA de DITTO. (ITEM CARREGADO),Erhöht die VERTEIDIGUNG von DITTO. (TRAGEN),,Augmente la DÉFENSE de MÉTAMORPH. (TENU),,
+T009_035,268210d03be9796b93e851154596a41b,01D880EB,,,Feito de ouro puro. Venda por um bom preço.,Aus reinem Gold. Teuer verkaufen.,,En or pur. Se vend très cher.,,
+T009_036,952b906ff57af8343483bc04fe6d7f0b,01D88109,,,Use para fugir de um POKéMON selvagem.,Zum Entkommen vor einem wilden POKéMON.,,Sert à fuir un POKéMON sauvage.,,
+T009_037,72c9a7f57b17cdae2176e325a50b2281,01D8812C,,,Elimina todos os problemas de status.,Beseitigt alle Statusprobleme.,,Élimine tous les problèmes d'état.,,
+T009_038,ebad87ebef455565a6e3c5b6c41e3717,01D8814C,,,Revive um POKéMON desmaiado com metade dos PS.,Gibt einem besiegten POKéMON 1/2 KP zurück.,,Ranime un POKéMON K.O. à la moitié des PV.,,
+T009_039,ad83452c8ac3132b3aa93c95700f159c,01D88172,,,Revive totalmente um POKéMON desmaiado.,Belebt ein besiegtes POKéMON voll wieder.,,Ranime un POKéMON K.O. et tous ses PV.,,
+T009_040,4151cd4efd7731c529ffd5a16f48a303,01D88194,,,Impede a redução de atributos. (1 BATALHA),Verhindert Wertesenkung. (1 KAMPF),,Empêche la baisse des stats. (1 COMBAT),,
+T009_041,97dc47193ff1e2ffac1910c234c8f616,01D881B5,,,Afasta POKéMON fracos por 200 passos.,Vertreibt schwache POKéMON für 200 Schritte.,,Repousse les POKéMON faibles 200 pas.,,
+T009_042,61730daac9db7d7aa70a0d2912ab843c,01D881D8,,,Afasta POKéMON fracos por 250 passos.,Vertreibt schwache POKéMON für 250 Schritte.,,Repousse les POKéMON faibles 250 pas.,,
+T009_043,f163df28ef157ce0507c1b194eeae76e,01D881FB,,,Aumenta a taxa de acerto crítico. (1 BATALHA),Erhöht die Volltrefferquote. (1 KAMPF),,Monte le taux de critique. (1 COMBAT),,
+T009_045,37ef3d336b5d60407dc6de3119d28b90,01D8821C,,,Restaura 50 PS de um POKéMON.,Stellt 50 KP eines POKéMON wieder her.,,Rend 50 PV à un POKéMON.,,
+T009_046,fe45a36c79b7b915fcf6a4ff5766197c,01D88237,,,Restaura 60 PS de um POKéMON.,Stellt 60 KP eines POKéMON wieder her.,,Rend 60 PV à un POKéMON.,,
+T009_047,524afb4de779aab005b8b4d3be1a66c4,01D88252,,,Restaura 80 PS de um POKéMON.,Stellt 80 KP eines POKéMON wieder her.,,Rend 80 PV à un POKéMON.,,
+T009_048,4a1c9c811509ea0e4955ac7a78de91b4,01D8826D,,,Aumenta o ATAQUE. (1 BATALHA),Erhöht den ANGRIFF. (1 KAMPF),,Augmente l'ATTAQUE. (1 COMBAT),,
+T009_050,9fbc5ae12fbe3091c28d9a6d58d1838f,01D88285,,,Aumenta a DEFESA. (1 BATALHA) ,Erhöht die VERTEIDIGUNG. (1 KAMPF) ,,Augmente la DÉFENSE. (1 COMBAT) ,,
+T009_051,2aaf75552de5fbc473e1f5764be21359,01D8829E,,,Aumenta a VELOCIDADE. (1 BATALHA),Erhöht die INITIATIVE. (1 KAMPF),,Augmente la VITESSE. (1 COMBAT),,
+T009_052,7a72c20d2fa1b16b46404c258ef87bb6,01D882B4,,,Aumenta os atributos ESPECIAIS. (1 BATALHA),Erhöht die SPEZIAL-Werte. (1 KAMPF),,Augmente les stats SPÉCIALES. (1 COMBAT),,
+T009_053,9dfb602ed4aca5e7ba4465c1b5db330d,01D882D2,,,Guarda até 9.999 moedas do jogo.,Fasst bis zu 9.999 Spielmünzen.,,Contient jusqu'à 9 999 jetons.,,
+T009_054,f850e2b7580ceaeec0d447e8e99e5c16,01D882F0,,,Procura itens escondidos na área.,Spürt verborgene Items in der Umgebung auf.,,Détecte les objets invisibles alentour.,,
+T009_056,86a62ddb6f7f160ac89807ca2678b7ff,01D88316,,,Compartilha os pontos de EXP. da batalha. (ITEM CARREGADO),Teilt Kampf-EP. (TRAGEN),,Partage les points EXP. (TENU),,
+T009_057,3b08bdbf6eabc221d3ed93ae5a30dbf5,01D88338,,,Use perto da água para pescar POKéMON.,"Am Wasser benutzen, um POKéMON zu angeln.",,Pêche les POKéMON au bord de l'eau.,,
+T009_058,39780e076c690ffe2c5374df263535fd,01D8835A,,,Uma BOA VARA para pescar POKéMON.,Eine gute RUTE zum Fangen von POKéMON.,,Une bonne CANNE pour la pêche.,,
+T009_059,08e0ac9a765dcc519326c2423050ff46,01D8837B,,,"Uma folha estranha, de cor prateada.","Ein seltsames, silbernes Blatt.",,Une étrange feuille argentée.,,
+T009_060,c6865506f67fa326a667f30f9b73edfc,01D8839B,,,A melhor VARA para pescar POKéMON.,Die beste RUTE zum Fangen von POKéMON.,,La meilleure CANNE pour la pêche.,,
+T009_061,4eec652e51ad3aa54c8911357bbbd416,01D883BE,,,Aumenta o PP máximo de um golpe escolhido.,Erhöht die max. AP einer gewählten Attacke.,,Augmente les PP max d'une capacité.,,
+T009_062,13b6d29973249714c6779d87b68ccda8,01D883E0,,,Restaura 10 PP de um golpe.,Stellt 10 AP einer Attacke wieder her.,,Rend 10 PP à une capacité.,,
+T009_063,b2f53390c7282444ca3a8bc0f8a2e94b,01D883FF,,,Restaura todo o PP de um golpe.,Stellt die AP einer Attacke voll wieder her.,,Restaure les PP d'une capacité.,,
+T009_064,73cb83e57d5c893bd76f37e03c5c3010,01D8841E,,,Restaura 10 PP de todos os golpes.,Stellt 10 AP aller Attacken wieder her.,,Rend 10 PP à toutes les capacités.,,
+T009_065,6b03c1be1e81c7c6737844f8555a2b7e,01D8843E,,,Uma escama do GYARADOS vermelho.,Eine Schuppe des roten GARADOS.,,Une écaille du LÉVIATOR rouge.,,
+T009_066,6ec0d78f73ce36376199765c145845eb,01D8845D,,,Cura completamente qualquer POKéMON.,Heilt jedes POKéMON vollständig.,,Soigne totalement un POKéMON.,,
+T009_067,8bb4d8bf752216f9fcc2e67593532267,01D88476,,,Um ingresso para o S.S. AQUA.,Ein Ticket für die S.S.AQUA.,,Un billet pour l'AQUARIA.,,
+T009_068,0810f67846f25bc80914c639d1aa748e,01D88491,,,"Um OVO obtido do
+MR. POKéMON.","Ein EI, erhalten von
 MR. POKéMON.",,"Un ŒUF obtenu auprès de
 M. POKéMON.",,
-T009_069,c2f33284295714f6d4e1c45190ba83c2,01D884B3,,,,Erzeugt ein sanftes Klingeln.,,Tinte doucement.,,
-T009_070,7ab3df0dc8c4ea05cb212198504f76e6,01D884C9,,,,"Eine seltsame, silberne Feder.",,Une étrange plume argentée.,,
-T009_071,b76e769cd3aec65690494185efdba208,01D884EC,,,,Stellt 100 KP eines POKéMON wieder her.,,Rend 100 PV à un POKéMON.,,
-T009_072,bf5bdf10cfdcf36910fd15ceb576267e,01D88508,,,,Erhöht die Erstschlagquote. (TRAGEN),,Monte la chance de frapper en 1er. (TENU),,
-T009_073,9fb5f496e0d0116f127196c39f33d8bf,01D88528,,,,Selbstheilung gegen Gift. (TRAGEN),,Antidote automatique. (TENU),,
-T009_074,65fa7d061442f7f503daf4fc946e96e7,01D88547,,,,"Ein seltsames, goldenes Blatt.",,Une étrange feuille dorée.,,
-T009_075,b802c9f58d525cadd7336a9c022cdf86,01D88565,,,,Stärkt Attacken vom Typ BODEN. (TRAGEN),,Renforce les capacités SOL. (TENU),,
-T009_076,3f013c13bc1a2d271135b0c259316c1f,01D88589,,,,Stärkt Attacken vom Typ FLUG. (TRAGEN),,Renforce les capacités VOL. (TENU),,
-T009_077,f0b45f9c66c1d12224fa17e0cbaf2749,01D885AD,,,,Selbstheilung gegen Lähmung. (TRAGEN),,Anti-paralysie automatique. (TENU),,
-T009_078,44497d11fff7e14ce3f6adeec40e50df,01D885CF,,,,Selbstheilung gegen Einfrieren. (TRAGEN),,Antigel automatique. (TENU),,
-T009_079,b6b57ada25f0ee39f1fd0e1557831a60,01D885F0,,,,Selbstheilung gegen Verbrennung. (TRAGEN),,Anti-brûle automatique. (TENU),,
-T009_080,0c5ba5652829320195618fe594838eba,01D8860F,,,,Stärkt Attacken vom Typ GIFT. (TRAGEN),,Renforce les capacités POISON. (TENU),,
-T009_081,edbd458a37b7ec3c0d8bc9e6fb915629,01D88633,,,,Gegner schreckt vielleicht zurück. (TRAGEN),,Peut effrayer l'ennemi. (TENU),,
-T009_082,9d3f2a6fd508604af0555bf7a0afc42a,01D88653,,,,Selbstheilung gegen Verwirrung. (TRAGEN),,Anti-confusion automatique. (TENU),,
-T009_083,3e7bad3b7e9c5ad59f2d240ba6147116,01D88675,,,,Selbstaufweckung aus Schlaf. (TRAGEN),,Réveil automatique. (TENU),,
-T009_084,97d855f5e4db77b4902056a22c49ea54,01D88698,,,,Eine rote APRIKOKO.,,Une NOIX ROUGE.,,
-T009_085,39328f7934fb581ed9ee797f901c898c,01D886A8,,,,Ein gewöhnlicher Pilz. Billig verkaufen.,,Un champignon banal. Se vend mal.,,
-T009_086,3b44df976410243a3a036dad954320bb,01D886C8,,,,Ein seltener Pilz. Teuer verkaufen.,,Un champignon rare. Se vend cher.,,
-T009_087,cebfe080bd90979c66332942c79f6be8,01D886E4,,,,Stärkt Attacken vom Typ KÄFER. (TRAGEN),,Renforce les capacités INSECTE. (TENU),,
-T009_088,df81c038775bb4a727825019c8e372dc,01D88705,,,,Eine blaue APRIKOKO.,,Une NOIX BLEUE.,,
-T009_090,94935b469b3f9ed68278285f525857a2,01D88717,,,,Verdoppelt das Preisgeld. (TRAGEN),,Double les gains d'argent. (TENU),,
-T009_091,094f7b2ff993480154d105830fb8d2c5,01D88739,,,,Eine gelbe APRIKOKO.,,Une NOIX JAUNE.,,
-T009_092,4bdccf862d018d14a1fc2ea7f80a1683,01D8874C,,,,Eine grüne APRIKOKO.,,Une NOIX VERTE.,,
-T009_093,2de4b0b30ed6a675f05842a58829cb0d,01D8875E,,,,"Hilft, wilde POKéMON abzuwehren. (TRAGEN)",,Aide à repousser les POKéMON. (TENU),,
-T009_094,62d93c008f4281207e0e63b78cc9d7f6,01D8877F,,,,Stärkt Attacken vom Typ WASSER. (TRAGEN),,Renforce les capacités EAU. (TENU),,
-T009_095,bbea095fa0231c0213763f4a0a154b3d,01D887A2,,,,Stärkt Attacken vom Typ PSYCHO. (TRAGEN),,Renforce les capacités PSY. (TENU),,
-T009_096,70554464cd0bf51ed8c6c6268a78db37,01D887C7,,,,Eine weiße APRIKOKO.,,Une NOIX BLANCHE.,,
-T009_097,c777590158418200d6fbf29c59138019,01D887D9,,,,Verstärkt Attacken vom Typ KAMPF. (TRAGEN),,Renforce les capacités COMBAT. (TENU),,
-T009_098,8331c722ef032990b6f16d081c0d4ebe,01D887FC,,,,Eine schwarze APRIKOKO.,,Une NOIX NOIRE.,,
-T009_100,bbd98d8463efb95756af955285f7bbe7,01D8880F,,,,Eine rosa APRIKOKO.,,Une NOIX ROSE.,,
-T009_101,1af18ec917ae4518b18148864a152798,01D88820,,,,Stärkt Attacken vom Typ UNLICHT. (TRAGEN),,Renforce les capacités TÉNÈBRES. (TENU),,
-T009_102,0e1556c49282928fa97b0546c9624be4,01D88842,,,,Sehr schmackhaft. Teuer verkaufen.,,Très savoureux. Se vend cher.,,
-T009_103,311ba603c7ef8920dc8ca6b81da96abe,01D88859,,,,Stärkt Attacken vom Typ NORMAL. (TRAGEN),,Renforce les capacités NORMAL. (TENU),,
-T009_104,c73db71c450e16ba39ff0a4ebc893d94,01D8887D,,,,Ein gewöhnlicher Stock. Billig verkaufen.,,Un bâton banal. Se vend mal.,,
-T009_105,e4b68c33fe0cac22aa46dacef952e821,01D8889A,,,,Flucht vor wilden POKéMON. (TRAGEN),,Fuit les POKéMON sauvages. (TENU),,
-T009_106,4d7cfcd669fbe40b3f536a64a06e1c31,01D888BB,,,,Stärkt Attacken vom Typ EIS. (TRAGEN),,Renforce les capacités GLACE. (TENU),,
-T009_107,d075695808ac0a4786e0c7c587a64777,01D888DC,,,,Verstärkt Attacken vom Typ ELEKTRO. (TRAGEN),,Renforce les capacités ÉLECTRIK. (TENU),,
-T009_108,4332d396ba74fb0abde5e0489e3be895,01D888FF,,,,Heilt alle Statusprobleme. (TRAGEN),,Soigne tous les états. (TENU),,
-T009_109,c8d010e4f1d5855b54d581073be03496,01D88921,,,,Eine schöne Perle. Billig verkaufen.,,Une belle perle. Se vend mal.,,
-T009_110,c17942e30793dc91073510dbf8a6e21b,01D8893E,,,,"Eine große, schöne Perle. Teuer verkaufen.",,Une grosse perle. Se vend cher.,,
-T009_111,4f0e45a831ff685faed37f33806cf6ea,01D88961,,,,Stoppt die Entwicklung. (TRAGEN),,Empêche l'évolution. (TENU),,
-T009_112,4623ba52ed6bb72cd3f8cbef0442b104,01D88979,,,,Stärkt Attacken vom Typ GEIST. (TRAGEN),,Renforce les capacités SPECTRE. (TENU),,
-T009_113,204e02b0d32912fd5e618e839958dfc1,01D8899C,,,,Stellt 20 KP eines POKéMON wieder her.,,Rend 20 PV à un POKéMON.,,
-T009_114,42a2258934c5114468f79d75603a186b,01D889B7,,,,Der geheimnisvolle BALL.,,La BALL mystérieuse.,,
-T009_115,0300f426386f62304cc9531685cba0c2,01D889CC,,,,"Die Karte, die die Punkte des Schlüssel-
+T009_069,c2f33284295714f6d4e1c45190ba83c2,01D884B3,,,Produz um som suave.,Erzeugt ein sanftes Klingeln.,,Tinte doucement.,,
+T009_070,7ab3df0dc8c4ea05cb212198504f76e6,01D884C9,,,"Uma pena estranha, de cor prateada.","Eine seltsame, silberne Feder.",,Une étrange plume argentée.,,
+T009_071,b76e769cd3aec65690494185efdba208,01D884EC,,,Restaura 100 PS de um POKéMON.,Stellt 100 KP eines POKéMON wieder her.,,Rend 100 PV à un POKéMON.,,
+T009_072,bf5bdf10cfdcf36910fd15ceb576267e,01D88508,,,Aumenta a chance de atacar primeiro. (SEGURAR),Erhöht die Erstschlagquote. (TRAGEN),,Monte la chance de frapper en 1er. (TENU),,
+T009_073,9fb5f496e0d0116f127196c39f33d8bf,01D88528,,,Cura o envenenamento. (SEGURAR),Selbstheilung gegen Gift. (TRAGEN),,Antidote automatique. (TENU),,
+T009_074,65fa7d061442f7f503daf4fc946e96e7,01D88547,,,"Uma folha estranha, de cor dourada.","Ein seltsames, goldenes Blatt.",,Une étrange feuille dorée.,,
+T009_075,b802c9f58d525cadd7336a9c022cdf86,01D88565,,,Fortalece golpes do tipo TERRESTRE. (SEGURAR),Stärkt Attacken vom Typ BODEN. (TRAGEN),,Renforce les capacités SOL. (TENU),,
+T009_076,3f013c13bc1a2d271135b0c259316c1f,01D88589,,,Fortalece golpes do tipo VOADOR. (SEGURAR),Stärkt Attacken vom Typ FLUG. (TRAGEN),,Renforce les capacités VOL. (TENU),,
+T009_077,f0b45f9c66c1d12224fa17e0cbaf2749,01D885AD,,,Cura a paralisia. (SEGURAR),Selbstheilung gegen Lähmung. (TRAGEN),,Anti-paralysie automatique. (TENU),,
+T009_078,44497d11fff7e14ce3f6adeec40e50df,01D885CF,,,Cura o congelamento. (SEGURAR),Selbstheilung gegen Einfrieren. (TRAGEN),,Antigel automatique. (TENU),,
+T009_079,b6b57ada25f0ee39f1fd0e1557831a60,01D885F0,,,Cura a queimadura. (SEGURAR),Selbstheilung gegen Verbrennung. (TRAGEN),,Anti-brûle automatique. (TENU),,
+T009_080,0c5ba5652829320195618fe594838eba,01D8860F,,,Fortalece golpes do tipo VENENOSO. (SEGURAR),Stärkt Attacken vom Typ GIFT. (TRAGEN),,Renforce les capacités POISON. (TENU),,
+T009_081,edbd458a37b7ec3c0d8bc9e6fb915629,01D88633,,,Pode fazer o oponente hesitar. (SEGURAR),Gegner schreckt vielleicht zurück. (TRAGEN),,Peut effrayer l'ennemi. (TENU),,
+T009_082,9d3f2a6fd508604af0555bf7a0afc42a,01D88653,,,Cura a confusão. (SEGURAR),Selbstheilung gegen Verwirrung. (TRAGEN),,Anti-confusion automatique. (TENU),,
+T009_083,3e7bad3b7e9c5ad59f2d240ba6147116,01D88675,,,Desperta do sono. (SEGURAR),Selbstaufweckung aus Schlaf. (TRAGEN),,Réveil automatique. (TENU),,
+T009_084,97d855f5e4db77b4902056a22c49ea54,01D88698,,,Uma BOLOTA vermelha.,Eine rote APRIKOKO.,,Une NOIX ROUGE.,,
+T009_085,39328f7934fb581ed9ee797f901c898c,01D886A8,,,Um cogumelo comum. Vale pouco.,Ein gewöhnlicher Pilz. Billig verkaufen.,,Un champignon banal. Se vend mal.,,
+T009_086,3b44df976410243a3a036dad954320bb,01D886C8,,,Um cogumelo raro. Vale muito.,Ein seltener Pilz. Teuer verkaufen.,,Un champignon rare. Se vend cher.,,
+T009_087,cebfe080bd90979c66332942c79f6be8,01D886E4,,,Fortalece golpes do tipo INSETO. (SEGURAR),Stärkt Attacken vom Typ KÄFER. (TRAGEN),,Renforce les capacités INSECTE. (TENU),,
+T009_088,df81c038775bb4a727825019c8e372dc,01D88705,,,Uma BOLOTA azul.,Eine blaue APRIKOKO.,,Une NOIX BLEUE.,,
+T009_090,94935b469b3f9ed68278285f525857a2,01D88717,,,Dobra os ganhos em dinheiro. (SEGURAR),Verdoppelt das Preisgeld. (TRAGEN),,Double les gains d'argent. (TENU),,
+T009_091,094f7b2ff993480154d105830fb8d2c5,01D88739,,,Uma BOLOTA amarela.,Eine gelbe APRIKOKO.,,Une NOIX JAUNE.,,
+T009_092,4bdccf862d018d14a1fc2ea7f80a1683,01D8874C,,,Uma BOLOTA verde.,Eine grüne APRIKOKO.,,Une NOIX VERTE.,,
+T009_093,2de4b0b30ed6a675f05842a58829cb0d,01D8875E,,,Ajuda a afastar POKéMON selvagens. (SEGURAR),"Hilft, wilde POKéMON abzuwehren. (TRAGEN)",,Aide à repousser les POKéMON. (TENU),,
+T009_094,62d93c008f4281207e0e63b78cc9d7f6,01D8877F,,,Fortalece golpes do tipo ÁGUA. (SEGURAR),Stärkt Attacken vom Typ WASSER. (TRAGEN),,Renforce les capacités EAU. (TENU),,
+T009_095,bbea095fa0231c0213763f4a0a154b3d,01D887A2,,,Fortalece golpes do tipo PSÍQUICO. (SEGURAR),Stärkt Attacken vom Typ PSYCHO. (TRAGEN),,Renforce les capacités PSY. (TENU),,
+T009_096,70554464cd0bf51ed8c6c6268a78db37,01D887C7,,,Uma BOLOTA branca.,Eine weiße APRIKOKO.,,Une NOIX BLANCHE.,,
+T009_097,c777590158418200d6fbf29c59138019,01D887D9,,,Fortalece golpes do tipo LUTADOR. (SEGURAR),Verstärkt Attacken vom Typ KAMPF. (TRAGEN),,Renforce les capacités COMBAT. (TENU),,
+T009_098,8331c722ef032990b6f16d081c0d4ebe,01D887FC,,,Uma BOLOTA preta.,Eine schwarze APRIKOKO.,,Une NOIX NOIRE.,,
+T009_100,bbd98d8463efb95756af955285f7bbe7,01D8880F,,,Uma BOLOTA rosa.,Eine rosa APRIKOKO.,,Une NOIX ROSE.,,
+T009_101,1af18ec917ae4518b18148864a152798,01D88820,,,Fortalece golpes do tipo SOMBRIO. (SEGURAR),Stärkt Attacken vom Typ UNLICHT. (TRAGEN),,Renforce les capacités TÉNÈBRES. (TENU),,
+T009_102,0e1556c49282928fa97b0546c9624be4,01D88842,,,Muito saboroso. Vale muito.,Sehr schmackhaft. Teuer verkaufen.,,Très savoureux. Se vend cher.,,
+T009_103,311ba603c7ef8920dc8ca6b81da96abe,01D88859,,,Fortalece golpes do tipo NORMAL. (SEGURAR),Stärkt Attacken vom Typ NORMAL. (TRAGEN),,Renforce les capacités NORMAL. (TENU),,
+T009_104,c73db71c450e16ba39ff0a4ebc893d94,01D8887D,,,Um graveto comum. Vale pouco.,Ein gewöhnlicher Stock. Billig verkaufen.,,Un bâton banal. Se vend mal.,,
+T009_105,e4b68c33fe0cac22aa46dacef952e821,01D8889A,,,Permite fugir de POKéMON selvagens. (SEGURAR),Flucht vor wilden POKéMON. (TRAGEN),,Fuit les POKéMON sauvages. (TENU),,
+T009_106,4d7cfcd669fbe40b3f536a64a06e1c31,01D888BB,,,Fortalece golpes do tipo GELO. (SEGURAR),Stärkt Attacken vom Typ EIS. (TRAGEN),,Renforce les capacités GLACE. (TENU),,
+T009_107,d075695808ac0a4786e0c7c587a64777,01D888DC,,,Fortalece golpes do tipo ELÉTRICO. (SEGURAR),Verstärkt Attacken vom Typ ELEKTRO. (TRAGEN),,Renforce les capacités ÉLECTRIK. (TENU),,
+T009_108,4332d396ba74fb0abde5e0489e3be895,01D888FF,,,Cura todos os problemas de status. (SEGURAR),Heilt alle Statusprobleme. (TRAGEN),,Soigne tous les états. (TENU),,
+T009_109,c8d010e4f1d5855b54d581073be03496,01D88921,,,Uma pérola bonita. Vale pouco.,Eine schöne Perle. Billig verkaufen.,,Une belle perle. Se vend mal.,,
+T009_110,c17942e30793dc91073510dbf8a6e21b,01D8893E,,,Uma pérola grande e bonita. Vale muito.,"Eine große, schöne Perle. Teuer verkaufen.",,Une grosse perle. Se vend cher.,,
+T009_111,4f0e45a831ff685faed37f33806cf6ea,01D88961,,,Impede a evolução. (SEGURAR),Stoppt die Entwicklung. (TRAGEN),,Empêche l'évolution. (TENU),,
+T009_112,4623ba52ed6bb72cd3f8cbef0442b104,01D88979,,,Aumenta o poder de golpes do tipo FANTASMA. (SEGURE),Stärkt Attacken vom Typ GEIST. (TRAGEN),,Renforce les capacités SPECTRE. (TENU),,
+T009_113,204e02b0d32912fd5e618e839958dfc1,01D8899C,,,Restaura 20 PS de um POKéMON.,Stellt 20 KP eines POKéMON wieder her.,,Rend 20 PV à un POKéMON.,,
+T009_114,42a2258934c5114468f79d75603a186b,01D889B7,,,A misteriosa BOLA.,Der geheimnisvolle BALL.,,La BALL mystérieuse.,,
+T009_115,0300f426386f62304cc9531685cba0c2,01D889CC,,,"O cartão que registra os pontos da palavra-
+-chave.","Die Karte, die die Punkte des Schlüssel-
 worts festhält.",,"La carte qui garde les points du mot-
 clé.",,
-T009_116,90724f70a02479066e88f594d7ccb248,01D889FA,,,,Stärkt Attacken vom Typ PFLANZE. (TRAGEN),,Renforce les capacités PLANTE. (TENU),,
-T009_117,29580d4bab3dd9328d56267891f55aef,01D88A1D,,,,Ein Knochen irgendeiner Art. Billig verkaufen.,,Un os quelconque. Se vend mal.,,
-T009_118,d6da42ad8734752d439a23c699137422,01D88A3C,,,,Verhindert vielleicht die Ohnmacht. (TRAGEN),,Peut éviter le K.O. (TENU),,
-T009_120,be1a04c6bb953a7ce1bcb5a6de057ee4,01D88A5A,,,,"Stellt 50 KP eines POKéMON wieder her.
+T009_116,90724f70a02479066e88f594d7ccb248,01D889FA,,,Aumenta o poder de golpes do tipo PLANTA. (SEGURE),Stärkt Attacken vom Typ PFLANZE. (TRAGEN),,Renforce les capacités PLANTE. (TENU),,
+T009_117,29580d4bab3dd9328d56267891f55aef,01D88A1D,,,Um osso de algum tipo. Venda por pouco.,Ein Knochen irgendeiner Art. Billig verkaufen.,,Un os quelconque. Se vend mal.,,
+T009_118,d6da42ad8734752d439a23c699137422,01D88A3C,,,Pode evitar que desmaie. (SEGURE),Verhindert vielleicht die Ohnmacht. (TRAGEN),,Peut éviter le K.O. (TENU),,
+T009_120,be1a04c6bb953a7ce1bcb5a6de057ee4,01D88A5A,,,"Recupera 50 PS de um POKéMON.
+Amargo.","Stellt 50 KP eines POKéMON wieder her.
 Bitter.",,"Rend 50 PV à un POKéMON.
 Amer.",,
-T009_121,5c05ff1bda6d3d40be677d68d82754b7,01D88A7D,,,,"Stellt 200 KP eines POKéMON wieder her.
+T009_121,5c05ff1bda6d3d40be677d68d82754b7,01D88A7D,,,"Recupera 200 PS de um POKéMON.
+Amargo.","Stellt 200 KP eines POKéMON wieder her.
 Bitter.",,"Rend 200 PV à un POKéMON.
 Amer.",,
-T009_122,51ff3c8ae0cff9649ba419269b3b40e9,01D88AA1,,,,Heilt alle Statusprobleme. Bitter.,,Soigne tous les états. Amer.,,
-T009_123,29bad7dab21e9f0f3981a4fbb3e5ab12,01D88AC4,,,,Belebt besiegte POKéMON wieder. Bitter.,,Ranime un POKéMON K.O. Amer.,,
-T009_124,3a53eea9c319b70c4edcccd2b9a62871,01D88AE5,,,,Stärkt Attacken vom Typ GESTEIN. (TRAGEN),,Renforce les capacités ROCHE. (TENU),,
-T009_125,e974cc9706761a5a6a0b05aad5403ceb,01D88B07,,,,Bringt zusätzliche EP. (TRAGEN),,Donne des points EXP. en plus. (TENU),,
-T009_126,c5430712c4aeb07f067246e6e0514b07,01D88B27,,,,Öffnet Rollläden im RADIOTURM.,,Ouvre les volets de la TOUR RADIO.,,
-T009_127,7ed2ce08acd442bee5229e89cc1cb18d,01D88B4A,,,,Ein Maschinenteil für das KRAFTWERK.,,Une pièce de la CENTRALE.,,
-T009_128,75ee0e911d838c75ad3460492414aff5,01D88B6E,,,,"Wird vielleicht im POKéMON Center in
+T009_122,51ff3c8ae0cff9649ba419269b3b40e9,01D88AA1,,,Cura todos os problemas de status. Amargo.,Heilt alle Statusprobleme. Bitter.,,Soigne tous les états. Amer.,,
+T009_123,29bad7dab21e9f0f3981a4fbb3e5ab12,01D88AC4,,,Revive POKéMON desmaiados. Amargo.,Belebt besiegte POKéMON wieder. Bitter.,,Ranime un POKéMON K.O. Amer.,,
+T009_124,3a53eea9c319b70c4edcccd2b9a62871,01D88AE5,,,Aumenta o poder de golpes do tipo PEDRA. (SEGURE),Stärkt Attacken vom Typ GESTEIN. (TRAGEN),,Renforce les capacités ROCHE. (TENU),,
+T009_125,e974cc9706761a5a6a0b05aad5403ceb,01D88B07,,,Dá mais pontos de EXP. (SEGURE),Bringt zusätzliche EP. (TRAGEN),,Donne des points EXP. en plus. (TENU),,
+T009_126,c5430712c4aeb07f067246e6e0514b07,01D88B27,,,Abre as persianas da TORRE DE RÁDIO.,Öffnet Rollläden im RADIOTURM.,,Ouvre les volets de la TOUR RADIO.,,
+T009_127,7ed2ce08acd442bee5229e89cc1cb18d,01D88B4A,,,Uma peça da USINA.,Ein Maschinenteil für das KRAFTWERK.,,Une pièce de la CENTRALE.,,
+T009_128,75ee0e911d838c75ad3460492414aff5,01D88B6E,,,"Pode ser usada no Centro Pokémon da
+Cidade de Goldenrod.","Wird vielleicht im POKéMON Center in
 DUKATIA CITY gebraucht.",,"À utiliser au Centre Pokémon de
 Doublonville.",,
-T009_129,ed0b1d4ce1be78c4a261badf695617cb,01D88BA5,,,,"Die POKé-PUPPE, die die NACHAHMERIN
+T009_129,ed0b1d4ce1be78c4a261badf695617cb,01D88BA5,,,"A POKé DOLL perdida pela
+COPYCAT.","Die POKé-PUPPE, die die NACHAHMERIN
 verloren hat.",,"La POKé POUPÉE perdue par
 COPYCAT.",,
-T009_130,a95110eab103026dc74bbffab89ad45d,01D88BC8,,,,"Hübscher, roter Sand. Teuer verkaufen.",,Du sable rouge. Se vend cher.,,
-T009_131,776d82e4bcf5cccaed888910eeacfb4c,01D88BE5,,,,Ein Brocken rotes Juwel. Sehr teuer verkaufen.,,Un bloc de gemme rouge. Très cher.,,
-T009_132,c095c0b8a63f3086ff3848045199350b,01D88C08,,,,Öffnet Türen.,,Ouvre les portes.,,
-T009_133,26a0840bffd5dce38cb3f3521d87b88c,01D88C15,,,,Ein Ticket für den MAGNETZUG.,,Un billet pour le TRAIN MAGNÉTIQUE.,,
-T009_137,515b6bf65220be402f74bd3c3e496783,01D88C37,,,,Stärkt Attacken vom Typ FEUER. (TRAGEN),,Renforce les capacités FEU. (TENU),,
-T009_138,204e02b0d32912fd5e618e839958dfc1,01D88C59,,,,Stellt 20 KP eines POKéMON wieder her.,,Rend 20 PV à un POKéMON.,,
-T009_139,fd2127f018360310a7d13ea9f0cc1832,01D88C74,,,,Erhöht die Volltrefferquote. (TRAGEN),,Monte le taux de critique. (TENU),,
-T009_142,9d465eb958ed078dd81aca263f89efd7,01D88C98,,,,Stärkt Attacken vom Typ STAHL. (TRAGEN),,Renforce les capacités ACIER. (TENU),,
-T009_143,7e6ca704663ef63a323e907a68979c87,01D88CBB,,,,Stärkt Attacken vom Typ DRACHE. (TRAGEN) ,,Renforce les capacités DRAGON. (TENU) ,,
-T009_145,7cd2cdf657f044bb25c954265e7103a4,01D88CE1,,,,Stellt im Kampf KP wieder her. (TRAGEN),,Rend des PV en combat. (TENU),,
-T009_149,8fb6ef908d4322a6a47bd5bd20077c18,01D88D06,,,,Selbstheilung für AP. (TRAGEN),,Restaure ses PP. (TENU),,
-T009_150,1ea54e7c5a566146740bc8b57e6b77c3,01D88D24,,,,Ein seltenes Item vom Typ DRACHE.,,Un objet rare de type DRAGON.,,
-T009_151,f992c0756085060e2780d7c9aee63824,01D88D3D,,,,"Erhöht den ANGRIFF, verwirrt aber.",,Monte l'ATTAQUE mais rend confus.,,
-T009_155,17e183fa57ab210c1cca96b5dc9d2180,01D88D64,,,,"Belebt alle besiegten
+T009_130,a95110eab103026dc74bbffab89ad45d,01D88BC8,,,Areia vermelha bonita. Venda por um bom preço.,"Hübscher, roter Sand. Teuer verkaufen.",,Du sable rouge. Se vend cher.,,
+T009_131,776d82e4bcf5cccaed888910eeacfb4c,01D88BE5,,,Um pedaço de gema vermelha. Venda por um preço muito alto.,Ein Brocken rotes Juwel. Sehr teuer verkaufen.,,Un bloc de gemme rouge. Très cher.,,
+T009_132,c095c0b8a63f3086ff3848045199350b,01D88C08,,,Abre portas.,Öffnet Türen.,,Ouvre les portes.,,
+T009_133,26a0840bffd5dce38cb3f3521d87b88c,01D88C15,,,Um bilhete para o TREM MAGNÉTICO.,Ein Ticket für den MAGNETZUG.,,Un billet pour le TRAIN MAGNÉTIQUE.,,
+T009_137,515b6bf65220be402f74bd3c3e496783,01D88C37,,,Aumenta o poder de golpes do tipo FOGO. (SEGURE),Stärkt Attacken vom Typ FEUER. (TRAGEN),,Renforce les capacités FEU. (TENU),,
+T009_138,204e02b0d32912fd5e618e839958dfc1,01D88C59,,,Restaura 20 PS de um POKéMON.,Stellt 20 KP eines POKéMON wieder her.,,Rend 20 PV à un POKéMON.,,
+T009_139,fd2127f018360310a7d13ea9f0cc1832,01D88C74,,,Aumenta a chance de acerto crítico. (SEGURE),Erhöht die Volltrefferquote. (TRAGEN),,Monte le taux de critique. (TENU),,
+T009_142,9d465eb958ed078dd81aca263f89efd7,01D88C98,,,Aumenta o poder de golpes do tipo AÇO. (SEGURE),Stärkt Attacken vom Typ STAHL. (TRAGEN),,Renforce les capacités ACIER. (TENU),,
+T009_143,7e6ca704663ef63a323e907a68979c87,01D88CBB,,,Aumenta o poder de golpes do tipo DRAGÃO. (SEGURE) ,Stärkt Attacken vom Typ DRACHE. (TRAGEN) ,,Renforce les capacités DRAGON. (TENU) ,,
+T009_145,7cd2cdf657f044bb25c954265e7103a4,01D88CE1,,,Recupera PS durante a batalha. (SEGURE),Stellt im Kampf KP wieder her. (TRAGEN),,Rend des PV en combat. (TENU),,
+T009_149,8fb6ef908d4322a6a47bd5bd20077c18,01D88D06,,,Recupera os próprios PP. (SEGURE),Selbstheilung für AP. (TRAGEN),,Restaure ses PP. (TENU),,
+T009_150,1ea54e7c5a566146740bc8b57e6b77c3,01D88D24,,,Um item raro do tipo DRAGÃO.,Ein seltenes Item vom Typ DRACHE.,,Un objet rare de type DRAGON.,,
+T009_151,f992c0756085060e2780d7c9aee63824,01D88D3D,,,"Aumenta o ATAQUE, mas causa confusão.","Erhöht den ANGRIFF, verwirrt aber.",,Monte l'ATTAQUE mais rend confus.,,
+T009_155,17e183fa57ab210c1cca96b5dc9d2180,01D88D64,,,"Revive por completo todos os POKéMON
+que desmaiaram.","Belebt alle besiegten
 POKéMON voll wieder.",,"Ranime tous les POKéMON
 K.O.",,
-T009_156,7159d7344098c3f2fae4de2ab25112c5,01D88D87,,,,"Ein BALL zum Fangen schwerer
+T009_156,7159d7344098c3f2fae4de2ab25112c5,01D88D87,,,"Uma BOLA para capturar POKéMON
+pesados.","Ein BALL zum Fangen schwerer
 POKéMON.",,"Une BALL pour les POKéMON
 lourds.",,
-T009_157,ee8c729283a2e462c0bde33a10f3ce39,01D88DAA,,,,MAIL mit Blumenmuster. (TRAGEN),,LETTRE à fleurs. (TENU),,
-T009_158,980875a00a7735b601daf52f0302e43b,01D88DC4,,,,Ein BALL für POKéMON mit niedrigem Level.,,Une BALL pour les bas niveaux.,,
-T009_159,51332a72042ef6e5b09dbd29d6715400,01D88DE4,,,,"Ein BALL für POKéMON, die an einer
+T009_157,ee8c729283a2e462c0bde33a10f3ce39,01D88DAA,,,CARTA com estampa de flores. (SEGURE),MAIL mit Blumenmuster. (TRAGEN),,LETTRE à fleurs. (TENU),,
+T009_158,980875a00a7735b601daf52f0302e43b,01D88DC4,,,Uma BOLA para POKéMON de nível baixo.,Ein BALL für POKéMON mit niedrigem Level.,,Une BALL pour les bas niveaux.,,
+T009_159,51332a72042ef6e5b09dbd29d6715400,01D88DE4,,,"Uma BOLA para POKéMON fisgados
+com uma VARA.","Ein BALL für POKéMON, die an einer
 RUTE hängen.",,"Une BALL pour les POKéMON
 pêchés à la CANNE.",,
-T009_160,eefdd6f4123a47b2278cb63d305fb986,01D88E08,,,,"Ein BALL zum Fangen schneller
+T009_160,eefdd6f4123a47b2278cb63d305fb986,01D88E08,,,"Uma BOLA para capturar POKéMON
+rápidos.","Ein BALL zum Fangen schneller
 POKéMON.",,"Une BALL pour les POKéMON
 rapides.",,
-T009_162,a6411dcb32886b433f298b0816054eaf,01D88E2B,,,,"Eine seltsame, elektrische Kugel. (TRAGEN)",,Une étrange sphère électrique. (TENU),,
-T009_163,4f266b3f3d87f0c9cdaf32e0a7f7ae0c,01D88E4A,,,,"Ein BALL, der POKéMON
+T009_162,a6411dcb32886b433f298b0816054eaf,01D88E2B,,,Um orbe elétrico estranho. (SEGURE),"Eine seltsame, elektrische Kugel. (TRAGEN)",,Une étrange sphère électrique. (TENU),,
+T009_163,4f266b3f3d87f0c9cdaf32e0a7f7ae0c,01D88E4A,,,"Uma BOLA que deixa POKéMON
+amigáveis.","Ein BALL, der POKéMON
 freundlich macht.",,"Une BALL qui rend les POKéMON
 plus amicaux.",,
-T009_164,7638882122a2d98893c869f454546114,01D88E6E,,,,Ein BALL für MONDBERG-Entwickler.,,BALL pour évolutions PIERRE LUNE.,,
-T009_165,47711bd9f47bb33b0d9539886d4f9a8e,01D88E8D,,,,"Ein BALL zum Fangen des anderen
+T009_164,7638882122a2d98893c869f454546114,01D88E6E,,,Uma BOLA para POKéMON que evoluem com MOONSTONE.,Ein BALL für MONDBERG-Entwickler.,,BALL pour évolutions PIERRE LUNE.,,
+T009_165,47711bd9f47bb33b0d9539886d4f9a8e,01D88E8D,,,"Uma BOLA para capturar POKéMON
+do sexo oposto.","Ein BALL zum Fangen des anderen
 Geschlechts.",,"Une BALL pour le sexe
 opposé.",,
-T009_166,3819100ad68b7774a2624d300518dba1,01D88EB6,,,,"Öffne es und sieh nach, was drin ist.",,Ouvrez-la pour voir.,,
-T009_167,3819100ad68b7774a2624d300518dba1,01D88ED5,,,,"Öffne es und sieh nach, was drin ist.",,Ouvrez-la pour voir.,,
-T009_168,532444775b3f64d13539dade80a435c9,01D88EF4,,,,"Entwickelt bestimmte Arten von
+T009_166,3819100ad68b7774a2624d300518dba1,01D88EB6,,,Abra e veja o que tem dentro.,"Öffne es und sieh nach, was drin ist.",,Ouvrez-la pour voir.,,
+T009_167,3819100ad68b7774a2624d300518dba1,01D88ED5,,,Abra e veja o que tem dentro.,"Öffne es und sieh nach, was drin ist.",,Ouvrez-la pour voir.,,
+T009_168,532444775b3f64d13539dade80a435c9,01D88EF4,,,"Evolui certos tipos de
+POKéMON.","Entwickelt bestimmte Arten von
 POKéMON.",,"Fait évoluer certains
 POKéMON.",,
-T009_169,311ba603c7ef8920dc8ca6b81da96abe,01D88F16,,,,Stärkt Attacken vom Typ NORMAL. (TRAGEN),,Renforce les capacités NORMAL. (TENU),,
-T009_171,d5568735972f31e3c378b34fabe350ed,01D88F3B,,,,Eine geheimnisvolle Box von SILPH CO.,,Une boîte mystérieuse de SYLPHE SARL.,,
-T009_172,c364eafba6f867dce75c33beaab53c9d,01D88F5E,,,,"Selbstheilung. (10 KP, TRAGEN)",,"Objet d'auto-soin. (10PV, TENU)",,
-T009_173,75b207b28ee1bfaca6f8e8c97e7c48dd,01D88F80,,,,"Selbstheilung. (30 KP, TRAGEN)",,"Objet d'auto-soin. (30PV, TENU)",,
-T009_174,62b395a7be7c5b29fa74cfe26989ba18,01D88FA2,,,,Eine Flasche zum Gießen von Pflanzen.,,Un arrosoir pour les plantes.,,
-T009_176,981da9da16adcc30bbb56e8377e0fb57,01D88FC6,,,,Der BALL des Käfer-Turniers.,,La BALL du Concours de capture.,,
-T009_177,37c347b01d1f58e7ee7149656e801dbb,01D88FE5,,,,Eine mystische Feder in Regenbogenfarben.,,Une plume aux couleurs de l'arc-en-ciel.,,
-T009_179,ef0c87f9b76662d9f42068c1dd157b5e,01D8900C,,,,Ein seltener Brocken Ziegel.,,Un rare morceau de brique.,,
-T009_180,d5eadf9d2abe51acb908e4a531568084,01D89023,,,,MAIL mit LAPRAS-Muster. (TRAGEN),,LETTRE LOKHLASS. (TENU),,
-T009_181,ddbdde7e9373c20dca63fb8a2c77863a,01D8903D,,,,MAIL mit DRATINI-Muster. (TRAGEN),,LETTRE MINIDRACO. (TENU),,
-T009_182,f2917f9215663d1c8c6766b7e8b512fc,01D89058,,,,MAIL mit dem Abbild des Trägers.,,LETTRE à l'image de son porteur.,,
-T009_183,d47d966a04cd58567e339fb1227d23f6,01D8907E,,,,MAIL mit Herzmuster. (TRAGEN),,LETTRE cœur. (TENU),,
-T009_184,464685458071e11a22e52928d42cdc70,01D89097,,,,MAIL mit EVOLI-Muster. (TRAGEN),,LETTRE ÉVOLI. (TENU),,
-T009_185,954c4363b00bbefb9f71ffbb020011b6,01D890B0,,,,MAIL mit DITTO-Muster. (TRAGEN),,LETTRE MÉTAMORPH. (TENU),,
-T009_186,ca95549df573c8aea73310763a44f7d6,01D890C9,,,,MAIL mit Himmelsmuster. (TRAGEN),,LETTRE ciel. (TENU),,
-T009_187,a8cbba6219e94adf71e4085e99004b17,01D890E0,,,,MAIL mit NATU-Muster. (TRAGEN),,LETTRE NATU. (TENU),,
-T009_188,e1855f9464be706b0dfccde11574d956,01D890F8,,,,MAIL mit MEW-Muster. (TRAGEN),,LETTRE MEW. (TENU),,
-T009_190,a6016d4b8f02822ec4c5f83bdff6b7ca,01D89110,,,,"WUCHTSCHLAG / KAMPF
+T009_169,311ba603c7ef8920dc8ca6b81da96abe,01D88F16,,,Fortalece golpes do tipo NORMAL. (SEGURAR),Stärkt Attacken vom Typ NORMAL. (TRAGEN),,Renforce les capacités NORMAL. (TENU),,
+T009_171,d5568735972f31e3c378b34fabe350ed,01D88F3B,,,Uma caixa misteriosa feita pela SILPH CO.,Eine geheimnisvolle Box von SILPH CO.,,Une boîte mystérieuse de SYLPHE SARL.,,
+T009_172,c364eafba6f867dce75c33beaab53c9d,01D88F5E,,,"Um item de recuperação própria. (10 PS, SEGURE)","Selbstheilung. (10 KP, TRAGEN)",,"Objet d'auto-soin. (10PV, TENU)",,
+T009_173,75b207b28ee1bfaca6f8e8c97e7c48dd,01D88F80,,,"Um item de recuperação própria. (30 PS, SEGURE)","Selbstheilung. (30 KP, TRAGEN)",,"Objet d'auto-soin. (30PV, TENU)",,
+T009_174,62b395a7be7c5b29fa74cfe26989ba18,01D88FA2,,,Uma garrafa usada para regar plantas.,Eine Flasche zum Gießen von Pflanzen.,,Un arrosoir pour les plantes.,,
+T009_176,981da9da16adcc30bbb56e8377e0fb57,01D88FC6,,,A BOLA do Concurso de Captura de Insetos.,Der BALL des Käfer-Turniers.,,La BALL du Concours de capture.,,
+T009_177,37c347b01d1f58e7ee7149656e801dbb,01D88FE5,,,Uma pena mística com as cores do arco-íris.,Eine mystische Feder in Regenbogenfarben.,,Une plume aux couleurs de l'arc-en-ciel.,,
+T009_179,ef0c87f9b76662d9f42068c1dd157b5e,01D8900C,,,Um pedaço raro de tijolo.,Ein seltener Brocken Ziegel.,,Un rare morceau de brique.,,
+T009_180,d5eadf9d2abe51acb908e4a531568084,01D89023,,,CARTA com estampa de LAPRAS. (SEGURE),MAIL mit LAPRAS-Muster. (TRAGEN),,LETTRE LOKHLASS. (TENU),,
+T009_181,ddbdde7e9373c20dca63fb8a2c77863a,01D8903D,,,CARTA com estampa de DRATINI. (SEGURE),MAIL mit DRATINI-Muster. (TRAGEN),,LETTRE MINIDRACO. (TENU),,
+T009_182,f2917f9215663d1c8c6766b7e8b512fc,01D89058,,,CARTA com a imagem de quem a carrega.,MAIL mit dem Abbild des Trägers.,,LETTRE à l'image de son porteur.,,
+T009_183,d47d966a04cd58567e339fb1227d23f6,01D8907E,,,CARTA com estampa de coração. (SEGURAR),MAIL mit Herzmuster. (TRAGEN),,LETTRE cœur. (TENU),,
+T009_184,464685458071e11a22e52928d42cdc70,01D89097,,,CARTA com estampa do EEVEE. (SEGURAR),MAIL mit EVOLI-Muster. (TRAGEN),,LETTRE ÉVOLI. (TENU),,
+T009_185,954c4363b00bbefb9f71ffbb020011b6,01D890B0,,,CARTA com estampa do DITTO. (SEGURAR),MAIL mit DITTO-Muster. (TRAGEN),,LETTRE MÉTAMORPH. (TENU),,
+T009_186,ca95549df573c8aea73310763a44f7d6,01D890C9,,,CARTA com estampa do céu. (SEGURAR),MAIL mit Himmelsmuster. (TRAGEN),,LETTRE ciel. (TENU),,
+T009_187,a8cbba6219e94adf71e4085e99004b17,01D890E0,,,CARTA com estampa do NATU. (SEGURAR),MAIL mit NATU-Muster. (TRAGEN),,LETTRE NATU. (TENU),,
+T009_188,e1855f9464be706b0dfccde11574d956,01D890F8,,,CARTA com estampa do MEW. (SEGURAR),MAIL mit MEW-Muster. (TRAGEN),,LETTRE MEW. (TENU),,
+T009_190,a6016d4b8f02822ec4c5f83bdff6b7ca,01D89110,,,"DYNAMICPUNCH / LUTADOR
+PP/5 PODER/100 PRECISÃO/50","WUCHTSCHLAG / KAMPF
 PP/5 PWR/100 ACCURACY/50",,"DYNAMO-POING / COMBAT
 PP/5 PUI/100 PRÉC/50",,
-T009_191,e070f07d7a6a502a2274d4778f4ca687,01D89141,,,,"KOPFNUSS / NORMAL
+T009_191,e070f07d7a6a502a2274d4778f4ca687,01D89141,,,"HEADBUTT / NORMAL
+PP/15 PODER/70 PRECISÃO/100","KOPFNUSS / NORMAL
 PP/15 PWR/70 ACCURACY/100",,"COUP D'BOULE / NORMAL
 PP/15 PUI/70 PRÉC/100",,
-T009_192,960ce7b13e3379c029bdf0910ce02e13,01D8916D,,,,"FLUCH / N & G
+T009_192,960ce7b13e3379c029bdf0910ce02e13,01D8916D,,,"CURSE / N & F
+PP/10 PODER/-- PRECISÃO/--","FLUCH / N & G
 PP/10 PWR/-- ACCURACY/--",,"MALÉDICTION / N & S
 PP/10 PUI/-- PRÉC/--",,
-T009_193,6c603754b5ceb1defa894cb876fd79dc,01D89194,,,,"WALZER / GESTEIN 
+T009_193,6c603754b5ceb1defa894cb876fd79dc,01D89194,,,"ROLLOUT / PEDRA 
+PP/20 PODER/30 PRECISÃO/90","WALZER / GESTEIN 
 PP/20 PWR/30 ACCURACY/90",,"ROULADE / ROCHE 
 PP/20 PUI/30 PRÉC/90",,
-T009_195,3ad67a0aa2f53263b34a27d5ea4f3085,01D891BE,,,,"BRÜLLER / NORMAL
+T009_195,3ad67a0aa2f53263b34a27d5ea4f3085,01D891BE,,,"ROAR / NORMAL
+PP/20 PODER/-- PRECISÃO/100","BRÜLLER / NORMAL
 PP/20 PWR/-- ACCURACY/100",,"HURLEMENT / NORMAL
 PP/20 PUI/-- PRÉC/100",,
-T009_196,5bc720d5831a812f077ef4e8dea72898,01D891E6,,,,"TOXIN / GIFT
+T009_196,5bc720d5831a812f077ef4e8dea72898,01D891E6,,,"TOXIC / VENENOSO
+PP/10 PODER/-- PRECISÃO/85","TOXIN / GIFT
 PP/10 PWR/-- ACCURACY/85",,"TOXIK / POISON
 PP/10 PUI/-- PRÉC/85",,
-T009_197,eaebadd2ec5bfdfab4269390ea5a16ce,01D8920E,,,,"BLITZKANONE / ELEKTRO
+T009_197,eaebadd2ec5bfdfab4269390ea5a16ce,01D8920E,,,"ZAP CANNON / ELÉTRICO
+PP/5 PODER/100 PRECISÃO/50","BLITZKANONE / ELEKTRO
 PP/5 PWR/100 ACCURACY/50",,"ÉLÉCANON / ÉLECTRIK
 PP/5 PUI/100 PRÉC/50",,
-T009_198,7d969155c188bc45a9ab7978c8812717,01D8923D,,,,"ZERTRÜMMERER / KAMPF
+T009_198,7d969155c188bc45a9ab7978c8812717,01D8923D,,,"ROCK SMASH / LUTADOR
+PP/15 PODER/ 20 PRECISÃO/100","ZERTRÜMMERER / KAMPF
 PP/15 PWR/ 20 ACCURACY/100",,"ÉCLATE-ROC / COMBAT
 PP/15 PUI/ 20 PRÉC/100",,
-T009_199,9b2da70fdcf34e127102cbb206b8b2bc,01D8926E,,,,"PSYCHO-PLUS / NORMAL
+T009_199,9b2da70fdcf34e127102cbb206b8b2bc,01D8926E,,,"PSYCH UP / NORMAL
+PP/10 PODER/-- PRECISÃO/--","PSYCHO-PLUS / NORMAL
 PP/10 PWR/-- ACCURACY/--",,"BOOST / NORMAL
 PP/10 PUI/-- PRÉC/--",,
-T009_200,1c1030d05f29de0670723a0c2b87c482,01D89299,,,,"KRAFTRESERVE / NORMAL
+T009_200,1c1030d05f29de0670723a0c2b87c482,01D89299,,,"HIDDEN POWER / NORMAL
+PP/15 PODER/1 PRECISÃO/100","KRAFTRESERVE / NORMAL
 PP/15 PWR/1 ACCURACY/100",,"PUISSANCE CACHÉE / NORMAL
 PP/15 PUI/1 PRÉC/100",,
-T009_201,3b2f5f3a8e5f2aa273a40d7c49d0045e,01D892C8,,,,"SONNENTAG / FEUER
+T009_201,3b2f5f3a8e5f2aa273a40d7c49d0045e,01D892C8,,,"SUNNY DAY / FOGO
+PP/5 PODER/-- PRECISÃO/--","SONNENTAG / FEUER
 PP/5 PWR/-- ACCURACY/--",,"ZÉNITH / FEU
 PP/5 PUI/-- PRÉC/--",,
-T009_202,9d02d3e3fae9a75fff76de8d8af777c5,01D892F1,,,,"LOCKDUFT / NORMAL
+T009_202,9d02d3e3fae9a75fff76de8d8af777c5,01D892F1,,,"SWEET SCENT / NORMAL
+PP/20 PODER/-- PRECISÃO/100","LOCKDUFT / NORMAL
 PP/20 PWR/-- ACCURACY/100",,"DOUX PARFUM / NORMAL
 PP/20 PUI/-- PRÉC/100",,
-T009_203,93abfa03aeab5132f44ffb95ebdfdd7d,01D89320,,,,"SCHNARCHER / NORMAL
+T009_203,93abfa03aeab5132f44ffb95ebdfdd7d,01D89320,,,"SNORE / NORMAL
+PP/15 PODER/40 PRECISÃO/100","SCHNARCHER / NORMAL
 PP/15 PWR/40 ACCURACY/100",,"RONFLEMENT / NORMAL
 PP/15 PUI/40 PRÉC/100",,
-T009_204,df9fc9dc1282dd347e3caeca803a7976,01D89349,,,,"BLIZZARD / EIS
+T009_204,df9fc9dc1282dd347e3caeca803a7976,01D89349,,,"BLIZZARD / GELO
+PP/5 PODER/120 PRECISÃO/70","BLIZZARD / EIS
 PP/5 PWR/120 ACCURACY/70",,"BLIZZARD / GLACE
 PP/5 PUI/120 PRÉC/70",,
-T009_205,2ebdf63cb73055a18c5edc6ee985edb9,01D89371,,,,"HYPERSTRAHL / NORMAL
+T009_205,2ebdf63cb73055a18c5edc6ee985edb9,01D89371,,,"HYPER BEAM / NORMAL
+PP/5 PODER/150 PRECISÃO/90","HYPERSTRAHL / NORMAL
 PP/5 PWR/150 ACCURACY/90",,"ULTRALASER / NORMAL
 PP/5 PUI/150 PRÉC/90",,
-T009_206,4e7a7b94a83b48835822b194e5026c8a,01D8939E,,,,"EISSTURM / EIS
+T009_206,4e7a7b94a83b48835822b194e5026c8a,01D8939E,,,"ICY WIND / GELO
+PP/15 PODER/55 PRECISÃO/95","EISSTURM / EIS
 PP/15 PWR/55 ACCURACY/95",,"VENT GLACE / GLACE
 PP/15 PUI/55 PRÉC/95",,
-T009_207,2f88b2d16bc2f8561dea9c5f9c6b8bdd,01D893C6,,,,"SCHUTZSCHILD / NORMAL
+T009_207,2f88b2d16bc2f8561dea9c5f9c6b8bdd,01D893C6,,,"PROTECT / NORMAL
+PP/10 PODER/-- PRECISÃO/--","SCHUTZSCHILD / NORMAL
 PP/10 PWR/-- ACCURACY/--",,"ABRI / NORMAL
 PP/10 PUI/-- PRÉC/--",,
-T009_208,1ce27c17b0b78c34d5ea04d5219a3502,01D893F0,,,,"REGENTANZ / WASSER
+T009_208,1ce27c17b0b78c34d5ea04d5219a3502,01D893F0,,,"RAIN DANCE / ÁGUA
+PP/5 PODER/-- PRECISÃO/--","REGENTANZ / WASSER
 PP/5 PWR/-- ACCURACY/--",,"DANSE PLUIE / EAU
 PP/5 PUI/-- PRÉC/--",,
-T009_209,d5115563f76e85ab497b572f9df7d2aa,01D8941B,,,,"GIGASAUGER / PFLANZE
+T009_209,d5115563f76e85ab497b572f9df7d2aa,01D8941B,,,"GIGA DRAIN / PLANTA
+PP/5 PODER/-- PRECISÃO/100","GIGASAUGER / PFLANZE
 PP/5 PWR/-- ACCURACY/100",,"GIGA-SANGSUE / PLANTE
 PP/5 PUI/-- PRÉC/100",,
-T009_210,b1bcfae6c079e5fc86bd85745991aec8,01D89447,,,,"AUSDAUER / NORMAL
+T009_210,b1bcfae6c079e5fc86bd85745991aec8,01D89447,,,"ENDURE / NORMAL
+PP/10 PODER/-- PRECISÃO/--","AUSDAUER / NORMAL
 PP/10 PWR/-- ACCURACY/--",,"TÉNACITÉ / NORMAL
 PP/10 PUI/-- PRÉC/--",,
-T009_211,1f7fedf731bb6fcfd8f25975ef4f7725,01D89470,,,,"FRUSTRATION / NORMAL
+T009_211,1f7fedf731bb6fcfd8f25975ef4f7725,01D89470,,,"FRUSTRATION / NORMAL
+PP/20 PODER/1 PRECISÃO/100","FRUSTRATION / NORMAL
 PP/20 PWR/1 ACCURACY/100",,"FRUSTRATION / NORMAL
 PP/20 PUI/1 PRÉC/100",,
-T009_212,c47c81f9e6272aa2e16b0531da0612d5,01D8949E,,,,"SOLARSTRAHL / PFLANZE
+T009_212,c47c81f9e6272aa2e16b0531da0612d5,01D8949E,,,"SOLARBEAM / PLANTA
+PP/10 PODER/120 PRECISÃO/100","SOLARSTRAHL / PFLANZE
 PP/10 PWR/120 ACCURACY/100",,"LANCE-SOLEIL / PLANTE
 PP/10 PUI/120 PRÉC/100",,
-T009_213,9216112020b2ef57ac4ff08ee470e7b2,01D894CB,,,,"EISENSCHWEIF / STAHL
+T009_213,9216112020b2ef57ac4ff08ee470e7b2,01D894CB,,,"IRON TAIL / AÇO
+PP/15 PODER/100 PRECISÃO/75","EISENSCHWEIF / STAHL
 PP/15 PWR/100 ACCURACY/75",,"QUEUE DE FER / ACIER
 PP/15 PUI/100 PRÉC/75",,
-T009_214,11c46edd9ab9182e6449604c7889b256,01D894F7,,,,"FEUERODEM / DRACHE
+T009_214,11c46edd9ab9182e6449604c7889b256,01D894F7,,,"DRAGONBREATH / DRAGÃO
+PP/20 PODER/60 PRECISÃO/100","FEUERODEM / DRACHE
 PP/20 PWR/60 ACCURACY/100",,"DRACO-SOUFFLE / DRAGON
 PP/20 PUI/60 PRÉC/100",,
-T009_215,41378120c7da7d9b7e86deb7958f35a1,01D89527,,,,"DONNER / ELEKTRO
+T009_215,41378120c7da7d9b7e86deb7958f35a1,01D89527,,,"THUNDER / ELÉTRICO
+PP/10 PODER/120 PRECISÃO/70","DONNER / ELEKTRO
 PP/10 PWR/120 ACCURACY/70",,"FATAL-FOUTRE / ÉLECTRIK
 PP/10 PUI/120 PRÉC/70",,
-T009_216,06dca2d708168482ad1ba3e426f0b414,01D89554,,,,"ERDBEBEN / BODEN
+T009_216,06dca2d708168482ad1ba3e426f0b414,01D89554,,,"EARTHQUAKE / TERRESTRE
+PP/10 PODER/100 PRECISÃO/100","ERDBEBEN / BODEN
 PP/10 PWR/100 ACCURACY/100",,"SÉISME / SOL
 PP/10 PUI/100 PRÉC/100",,
-T009_217,319d3ec17d1e2d6c48b52090f7f01293,01D89583,,,,"RÜCKKEHR / NORMAL
+T009_217,319d3ec17d1e2d6c48b52090f7f01293,01D89583,,,"RETURN / NORMAL
+PP/20 PODER/1 PRECISÃO/100","RÜCKKEHR / NORMAL
 PP/20 PWR/1 ACCURACY/100",,"RETOUR / NORMAL
 PP/20 PUI/1 PRÉC/100",,
-T009_218,285c7b6bdae01de00eb3e16e8c494f05,01D895AC,,,,"SCHAUFLER / BODEN
+T009_218,285c7b6bdae01de00eb3e16e8c494f05,01D895AC,,,"DIG / TERRESTRE
+PP/10 PODER/60 PRECISÃO/100","SCHAUFLER / BODEN
 PP/10 PWR/60 ACCURACY/100",,"TUNNEL / SOL
 PP/10 PUI/60 PRÉC/100",,
-T009_220,ea415fed475237ba13fc7daebd8140a4,01D895D4,,,,"PSYCHOKINESE / PSYCHO
+T009_220,ea415fed475237ba13fc7daebd8140a4,01D895D4,,,"PSYCHIC / PSÍQUICO
+PP/10 PODER/90 PRECISÃO/100","PSYCHOKINESE / PSYCHO
 PP/10 PWR/90 ACCURACY/100",,"PSYKO / PSY
 PP/10 PUI/90 PRÉC/100",,
-T009_221,7ab24af413f727ad0b668f83da6aaab7,01D89600,,,,"SPUKBALL / GEIST
+T009_221,7ab24af413f727ad0b668f83da6aaab7,01D89600,,,"SHADOW BALL / FANTASMA
+PP/15 PODER/80 PRECISÃO/100","SPUKBALL / GEIST
 PP/15 PWR/80 ACCURACY/100",,"BALL'OMBRE / SPECTRE
 PP/15 PUI/80 PRÉC/100",,
-T009_222,03786bd387e49f5c7d92e085d66cea99,01D8962E,,,,"LEHMSCHELLE / BODEN
+T009_222,03786bd387e49f5c7d92e085d66cea99,01D8962E,,,"MUD-SLAP / TERRESTRE
+PP/10 PODER/20 PRECISÃO/100","LEHMSCHELLE / BODEN
 PP/10 PWR/20 ACCURACY/100",,"COUD'BOUE / SOL
 PP/10 PUI/20 PRÉC/100",,
-T009_223,163ae979d526f1155e107e70bc423e55,01D8965A,,,,"DOPPELTEAM / NORMAL
+T009_223,163ae979d526f1155e107e70bc423e55,01D8965A,,,"DOUBLE TEAM / NORMAL
+PP/15 PODER/-- PRECISÃO/--","DOPPELTEAM / NORMAL
 PP/15 PWR/-- ACCURACY/--",,"REFLET / NORMAL
 PP/15 PUI/-- PRÉC/--",,
-T009_224,0f5e08da4725991f3a8bf8cd00c1b53b,01D89688,,,,"EISHIEB / EIS
+T009_224,0f5e08da4725991f3a8bf8cd00c1b53b,01D89688,,,"ICE PUNCH / GELO
+PP/15 PODER/75 PRECISÃO/100","EISHIEB / EIS
 PP/15 PWR/75 ACCURACY/100",,"POING GLACE / GLACE
 PP/15 PUI/75 PRÉC/100",,
-T009_225,03a2dd480ea1e480364653c45334e66b,01D896B2,,,,"ANGEBEREI / NORMAL
+T009_225,03a2dd480ea1e480364653c45334e66b,01D896B2,,,"SWAGGER / NORMAL
+PP/15 PODER/-- PRECISÃO/90","ANGEBEREI / NORMAL
 PP/15 PWR/-- ACCURACY/90",,"VANTARDISE / NORMAL
 PP/15 PUI/-- PRÉC/90",,
-T009_226,e957299887d9e7e7838850cf24e0519a,01D896DC,,,,"SCHLAFREDE / NORMAL
+T009_226,e957299887d9e7e7838850cf24e0519a,01D896DC,,,"SLEEP TALK / NORMAL
+PP/10 PODER/-- PRECISÃO/--","SCHLAFREDE / NORMAL
 PP/10 PWR/-- ACCURACY/--",,"BLABLA DODO / NORMAL
 PP/10 PUI/-- PRÉC/--",,
-T009_227,ccf8c312437aece0bd77c6085fa12e24,01D89709,,,,"MATSCHBOMBE / GIFT
+T009_227,ccf8c312437aece0bd77c6085fa12e24,01D89709,,,"SLUDGE BOMB / VENENOSO
+PP/10 PODER/90 PRECISÃO/100","MATSCHBOMBE / GIFT
 PP/10 PWR/90 ACCURACY/100",,"BOMBE BEURK / POISON
 PP/10 PUI/90 PRÉC/100",,
-T009_228,8306f5eb5c83bac3bb4e5345cd1a6672,01D89738,,,,"SANDSTURM / GESTEIN
+T009_228,8306f5eb5c83bac3bb4e5345cd1a6672,01D89738,,,"SANDSTORM / PEDRA
+PP/10 PODER/-- PRECISÃO/--","SANDSTURM / GESTEIN
 PP/10 PWR/-- ACCURACY/--",,"TEMPÊTE DE SABLE / ROCHE
 PP/10 PUI/-- PRÉC/--",,
-T009_229,53a75c533c4d458f9440ad5b33559076,01D89762,,,,"FEUERSTURM / FEUER
+T009_229,53a75c533c4d458f9440ad5b33559076,01D89762,,,"FIRE BLAST / FOGO
+PP/5 PODER/120 PRECISÃO/85","FEUERSTURM / FEUER
 PP/5 PWR/120 ACCURACY/85",,"DÉFLAGRATION / FEU
 PP/5 PUI/120 PRÉC/85",,
-T009_230,c0fe56d96b6904a415a94a030fcf82e3,01D8978D,,,,"STERNSCHAUER / NORMAL
+T009_230,c0fe56d96b6904a415a94a030fcf82e3,01D8978D,,,"SWIFT / NORMAL
+PP/20 PODER/60 PRECISÃO/--","STERNSCHAUER / NORMAL
 PP/20 PWR/60 ACCURACY/--",,"MÉTÉORES / NORMAL
 PP/20 PUI/60 PRÉC/--",,
-T009_231,cd4633c38140f2815db0006143515efa,01D897B5,,,,"EINIGLER / NORMAL
+T009_231,cd4633c38140f2815db0006143515efa,01D897B5,,,"DEFENSE CURL / NORMAL
+PP/40 PODER/-- PRECISÃO/--","EINIGLER / NORMAL
 PP/40 PWR/-- ACCURACY/--",,"BOUL'ARMURE / NORMAL
 PP/40 PUI/-- PRÉC/--",,
-T009_232,ed5f268c9f14dd073f58de6b63ec7bf0,01D897E4,,,,"DONNERSCHLAG / ELEKTRO
+T009_232,ed5f268c9f14dd073f58de6b63ec7bf0,01D897E4,,,"THUNDERPUNCH / ELÉTRICO
+PP/15 PODER/75 PRECISÃO/100","DONNERSCHLAG / ELEKTRO
 PP/15 PWR/75 ACCURACY/100",,"POING ÉCLAIR / ÉLECTRIK
 PP/15 PUI/75 PRÉC/100",,
-T009_233,a90b81be88265131a9fa521735c5ea1f,01D89816,,,,"TRAUMFRESSER / PSYCHO 
+T009_233,a90b81be88265131a9fa521735c5ea1f,01D89816,,,"DREAM EATER / PSÍQUICO 
+PP/15 PODER/100 PRECISÃO/100","TRAUMFRESSER / PSYCHO 
 PP/15 PWR/100 ACCURACY/100",,"DÉVORÊVE / PSY 
 PP/15 PUI/100 PRÉC/100",,
-T009_234,b178868846105da3afb10d6ab69b983c,01D89848,,,,"SCANNER / KAMPF
+T009_234,b178868846105da3afb10d6ab69b983c,01D89848,,,"DETECT / LUTADOR
+PP/5 PODER/-- PRECISÃO/--","SCANNER / KAMPF
 PP/5 PWR/-- ACCURACY/--",,"DÉTECTION / COMBAT
 PP/5 PUI/-- PRÉC/--",,
-T009_235,95de25cf8b8c4d9236409ff567efcb39,01D89872,,,,"ERHOLUNG / PSYCHO
+T009_235,95de25cf8b8c4d9236409ff567efcb39,01D89872,,,"REST / PSÍQUICO
+PP/10 PODER/-- PRECISÃO/--","ERHOLUNG / PSYCHO
 PP/10 PWR/-- ACCURACY/--",,"REPOS / PSY
 PP/10 PUI/-- PRÉC/--",,
-T009_236,6308e00cd34595fa0b2ce7a9e1ccf125,01D8989A,,,,"ANZIEHUNG / NORMAL
+T009_236,6308e00cd34595fa0b2ce7a9e1ccf125,01D8989A,,,"ATTRACT / NORMAL
+PP/15 PODER/-- PRECISÃO/100","ANZIEHUNG / NORMAL
 PP/15 PWR/-- ACCURACY/100",,"ATTRACTION / NORMAL
 PP/15 PUI/-- PRÉC/100",,
-T009_237,b5bca7fb22c33194e8141b73702d0238,01D898C5,,,,"RAUB / UNLICHT
+T009_237,b5bca7fb22c33194e8141b73702d0238,01D898C5,,,"THIEF / SOMBRIO
+PP/10 PODER/40 PRECISÃO/100","RAUB / UNLICHT
 PP/10 PWR/40 ACCURACY/100",,"LARCIN / TÉNÈBRES
 PP/10 PUI/40 PRÉC/100",,
-T009_238,9723074c1658b3723599bc03b59161f1,01D898EC,,,,"STAHLFLÜGEL / STAHL
+T009_238,9723074c1658b3723599bc03b59161f1,01D898EC,,,"STEEL WING / AÇO
+PP/25 PODER/70 PRECISÃO/90","STAHLFLÜGEL / STAHL
 PP/25 PWR/70 ACCURACY/90",,"AILES D'ACIER / ACIER
 PP/25 PUI/70 PRÉC/90",,
-T009_239,9691150e43c7effcbdaf61660b108e24,01D89918,,,,"FEUERSCHLAG / FEUER
+T009_239,9691150e43c7effcbdaf61660b108e24,01D89918,,,"FIRE PUNCH / FOGO
+PP/15 PODER/75 PRECISÃO/100","FEUERSCHLAG / FEUER
 PP/15 PWR/75 ACCURACY/100",,"POING FEU / FEU
 PP/15 PUI/75 PRÉC/100",,
-T009_240,adfaaf60f8af4b4e59240f81ae142d5f,01D89944,,,,"ZORNKLINGE / KÄFER
+T009_240,adfaaf60f8af4b4e59240f81ae142d5f,01D89944,,,"FURY CUTTER / INSETO
+PP/20 PODER/10 PRECISÃO/95","ZORNKLINGE / KÄFER
 PP/20 PWR/10 ACCURACY/95",,"TAILLADE / INSECTE
 PP/20 PUI/10 PRÉC/95",,
-T009_241,8ee75ce447989edc7be50fe02b739e79,01D8996F,,,,"NACHTMAHR / GEIST
+T009_241,8ee75ce447989edc7be50fe02b739e79,01D8996F,,,"NIGHTMARE / FANTASMA
+PP/15 PODER/-- PRECISÃO/100","NACHTMAHR / GEIST
 PP/15 PWR/-- ACCURACY/100",,"CAUCHEMAR / SPECTRE
 PP/15 PUI/-- PRÉC/100",,
-T009_242,84cda5c5d6243d3def0079c8602170a4,01D8999B,,,,"ZERSCHNEIDER / NORMAL
+T009_242,84cda5c5d6243d3def0079c8602170a4,01D8999B,,,"CUT / NORMAL
+PP/30 PODER/50 PRECISÃO/95","ZERSCHNEIDER / NORMAL
 PP/30 PWR/50 ACCURACY/95",,"COUPE / NORMAL
 PP/30 PUI/50 PRÉC/95",,
-T009_243,bc7fa9b29e32d309adce565d5ff9572d,01D899C1,,,,"FLIEGEN/ FLUG
+T009_243,bc7fa9b29e32d309adce565d5ff9572d,01D899C1,,,"FLY/ VOADOR
+PP/15 PODER/70 PRECISÃO/95","FLIEGEN/ FLUG
 PP/15 PWR/70 ACCURACY/95",,"VOL/ VOL
 PP/15 PUI/70 PRÉC/95",,
-T009_244,451c879608cfceec88b009d7060b2675,01D899E6,,,,"SURFER / WASSER
+T009_244,451c879608cfceec88b009d7060b2675,01D899E6,,,"SURF / ÁGUA
+PP/15 PODER/95 PRECISÃO/100","SURFER / WASSER
 PP/15 PWR/95 ACCURACY/100",,"SURF / EAU
 PP/15 PUI/95 PRÉC/100",,
-T009_245,14669d11e2040abc6b050de3b2d12a03,01D89A0D,,,,"STÄRKE / NORMAL
+T009_245,14669d11e2040abc6b050de3b2d12a03,01D89A0D,,,"STRENGTH / NORMAL
+PP/15 PODER/80 PRECISÃO/100","STÄRKE / NORMAL
 PP/15 PWR/80 ACCURACY/100",,"FORCE / NORMAL
 PP/15 PUI/80 PRÉC/100",,
-T009_246,d2f0be0244da228d180e873c135e2904,01D89A39,,,,"BLITZ / NORMAL
+T009_246,d2f0be0244da228d180e873c135e2904,01D89A39,,,"FLASH / NORMAL
+PP/20 PODER/-- PRECISÃO/70","BLITZ / NORMAL
 PP/20 PWR/-- ACCURACY/70",,"FLASH / NORMAL
 PP/20 PUI/-- PRÉC/70",,
-T009_247,47fcaca91da4193c3bd593d54529c930,01D89A61,,,,"WHIRLPOOL / WASSER
+T009_247,47fcaca91da4193c3bd593d54529c930,01D89A61,,,"WHIRLPOOL / ÁGUA
+PP/15 PODER/15 PRECISÃO/70","WHIRLPOOL / WASSER
 PP/15 PWR/15 ACCURACY/70",,"SIPHON / EAU
 PP/15 PUI/15 PRÉC/70",,
-T009_248,dcb01ac8ca2ef3ccd4bd4b5c228f1898,01D89A8C,,,,"KASKADE / WASSER
+T009_248,dcb01ac8ca2ef3ccd4bd4b5c228f1898,01D89A8C,,,"WATERFALL / ÁGUA
+PP/15 PODER/80 PRECISÃO/100","KASKADE / WASSER
 PP/15 PWR/80 ACCURACY/100",,"CASCADE / EAU
 PP/15 PUI/80 PRÉC/100",,
 T00A_000,aa7d23dcd9e032c362f83a658fd62a3d,01D89EBC,MASTERBOLA,マスターボール,,MEISTERBALL,마스터볼,MASTER BALL,MASTER BALL,
@@ -10248,379 +10318,504 @@ T00A_246,fe90c5af3dfcf916dc2577ccd67a7a6a,01D8A34C,MT47,わざマシン４７,,T
 T00A_247,d63db826a5acb244ef1bf971de8cf1f8,01D8A351,MT48,わざマシン４８,,TM48,기술머신48,CT48,MT48,
 T00A_248,9c4a756f966ef4aeef9b9e888d36a872,01D8A356,MT49,わざマシン４９,,TM49,기술머신49,CT49,MT49,
 T00A_249,36490423d47894fbef2f9b01788f2c69,01D8A35B,MT50,わざマシン５０,,TM50,기술머신50,CT50,MT50,
-T00B_000,e8df2b13e2de02d0857e1ac20527ba8e,01D8A76C,,,,"Ein BALL, der jedes wilde POKéMON
+T00B_000,e8df2b13e2de02d0857e1ac20527ba8e,01D8A76C,,,"Uma BOLA que captura qualquer POKéMON selvagem
+sem falhar.","Ein BALL, der jedes wilde POKéMON
 ausnahmslos fängt.",,"Une BALL qui capture tout POKéMON
 sauvage à coup sûr.",,
-T00B_001,4eb13ca0c5364b77fd36ee8754d35d2b,01D8A7A0,,,,"Ein BALL zum Fangen wilder POKéMON.
+T00B_001,4eb13ca0c5364b77fd36ee8754d35d2b,01D8A7A0,,,"Uma BOLA para capturar POKéMON selvagens.
+Mais eficaz que a GREAT BALL.","Ein BALL zum Fangen wilder POKéMON.
 Besser als ein SUPERBALL.",,"Une BALL pour capturer les POKéMON
 sauvages. Mieux qu'une SUPER BALL.",,
-T00B_002,78d4f5bae06817693fe23900bd5d2e44,01D8A7E4,,,,"Ein BALL zum Fangen wilder POKéMON.
+T00B_002,78d4f5bae06817693fe23900bd5d2e44,01D8A7E4,,,"Uma BOLA para capturar POKéMON selvagens.
+Mais eficaz que a POKé BALL.","Ein BALL zum Fangen wilder POKéMON.
 Besser als ein POKéBALL.",,"Une BALL pour capturer les POKéMON
 sauvages. Mieux qu'une POKÉ BALL.",,
-T00B_003,b81acb3c503bfd67f67d7038cbb5e67a,01D8A827,,,,"Ein BALL, der auf wilde POKéMON geworfen
+T00B_003,b81acb3c503bfd67f67d7038cbb5e67a,01D8A827,,,"Uma BOLA lançada em POKéMON selvagens para
+capturá-los.","Ein BALL, der auf wilde POKéMON geworfen
 wird, um sie zu fangen.",,"Une BALL lancée sur un POKéMON
 sauvage pour le capturer.",,
-T00B_004,eba1172c92af8b0e78294d88abb29158,01D8A854,,,,"Eine Karte der Umgebung.
+T00B_004,eba1172c92af8b0e78294d88abb29158,01D8A854,,,"Um mapa da área local.
+Indica sua localização atual.","Eine Karte der Umgebung.
 Sie zeigt den aktuellen Standort an.",,"Une carte des environs.
 Elle indique votre position.",,
-T00B_005,43521170e7060902a0df5f42867fef71,01D8A892,,,,"Damit reist du doppelt so schnell wie
+T00B_005,43521170e7060902a0df5f42867fef71,01D8A892,,,"Permite viajar duas vezes mais rápido do que
+a pé.","Damit reist du doppelt so schnell wie
 zu Fuß.",,"Permet de se déplacer deux fois plus
 vite qu'à pied.",,
-T00B_007,9ba8712d1b8c1df292a1e52a35b2258f,01D8A8BD,,,,"Ein BALL für die SAFARI-ZONE, um
+T00B_007,9ba8712d1b8c1df292a1e52a35b2258f,01D8A8BD,,,"Uma BOLA usada na SAFARI ZONE para
+capturar POKéMON selvagens.","Ein BALL für die SAFARI-ZONE, um
 wilde POKéMON zu fangen.",,"Une BALL utilisée au PARC SAFARI pour
 capturer les POKéMON sauvages.",,
-T00B_009,249dbab0391526be69a5138213091384,01D8A8F8,,,,"Ein STEIN, der bestimmte Arten von
+T00B_009,249dbab0391526be69a5138213091384,01D8A8F8,,,"Uma PEDRA usada para fazer certos tipos
+de POKéMON evoluírem.","Ein STEIN, der bestimmte Arten von
 POKéMON entwickeln lässt.",,"Une PIERRE qui fait évoluer
 certains POKéMON.",,
-T00B_010,dc62f0682f513b5f365f8dc5dabfccb9,01D8A931,,,,"Ein Gegenmittel gegen vergiftete
+T00B_010,dc62f0682f513b5f365f8dc5dabfccb9,01D8A931,,,"Um antídoto para curar um POKéMON
+envenenado.","Ein Gegenmittel gegen vergiftete
 POKéMON.",,"Un antidote pour soigner un POKéMON
 empoisonné.",,
-T00B_011,545f12770e17d1aab13f400f45e30604,01D8A95C,,,,"Medizin für ein POKéMON, das an einer
+T00B_011,545f12770e17d1aab13f400f45e30604,01D8A95C,,,"Remédio para curar um POKéMON que está
+sofrendo de queimadura.","Medizin für ein POKéMON, das an einer
 Verbrennung leidet.",,"Médicament pour un POKéMON qui 
 souffre d'une brûlure.",,
-T00B_012,e3e2cb98cb738b39036c100291faa7fe,01D8A99A,,,,"Taut ein POKéMON auf, das zu Eis
+T00B_012,e3e2cb98cb738b39036c100291faa7fe,01D8A99A,,,"Descongela um POKéMON que ficou
+completamente congelado.","Taut ein POKéMON auf, das zu Eis
 erstarrt ist.",,"Dégèle un POKéMON qui a été
 complètement gelé.",,
-T00B_013,22dcfc41240c1fb057912dc3a6a1dbf3,01D8A9CA,,,,"Weckt ein POKéMON, das eingeschlafen
+T00B_013,22dcfc41240c1fb057912dc3a6a1dbf3,01D8A9CA,,,"Desperta um POKéMON que caiu
+no sono.","Weckt ein POKéMON, das eingeschlafen
 ist.",,"Réveille un POKéMON qui s'est
 endormi.",,
-T00B_014,803124faf1484b45f6445cc5370eb7fe,01D8A9F4,,,,"Heilt ein POKéMON, das an einer
+T00B_014,803124faf1484b45f6445cc5370eb7fe,01D8A9F4,,,"Cura um POKéMON que está sofrendo de
+paralisia.","Heilt ein POKéMON, das an einer
 Lähmung leidet.",,"Soigne un POKéMON qui souffre de
 paralysie.",,
-T00B_015,d5c658f6ed442effc0533a4254f836fc,01D8AA26,,,,"Stellt die KP voll wieder her und heilt
+T00B_015,d5c658f6ed442effc0533a4254f836fc,01D8AA26,,,"Restaura completamente os PS e cura todos
+os problemas, como envenenamento.","Stellt die KP voll wieder her und heilt
 alle Leiden wie Vergiftung.",,"Restaure tous les PV et soigne tous
 les maux, comme l'empoisonnement.",,
-T00B_016,668d1628ba3cafea3714e4d096c60012,01D8AA63,,,,"Stellt KP voll wieder her, die im
+T00B_016,668d1628ba3cafea3714e4d096c60012,01D8AA63,,,"Restaura completamente os PS perdidos em
+batalha.","Stellt KP voll wieder her, die im
 Kampf verloren wurden.",,"Restaure tous les PV perdus au
 combat.",,
-T00B_017,fca735111983d8c9c987dd653b3aa823,01D8AA94,,,,"Stellt im Kampf verlorene KP um 200 KP
+T00B_017,fca735111983d8c9c987dd653b3aa823,01D8AA94,,,"Restaura 200 PS perdidos em
+batalha.","Stellt im Kampf verlorene KP um 200 KP
 wieder her.",,"Restaure 200 PV perdus au
 combat.",,
-T00B_018,be02a8edbb73421632fa12e41021c862,01D8AAC9,,,,"Stellt im Kampf verlorene KP um 50 KP
+T00B_018,be02a8edbb73421632fa12e41021c862,01D8AAC9,,,"Restaura 50 PS perdidos em
+batalha.","Stellt im Kampf verlorene KP um 50 KP
 wieder her.",,"Restaure 50 PV perdus au
 combat.",,
-T00B_019,623cc5caa9ee5170a59001bbf8bbb7d2,01D8AAFD,,,,"Stellt im Kampf verlorene KP um 20 KP
+T00B_019,623cc5caa9ee5170a59001bbf8bbb7d2,01D8AAFD,,,"Restaura 20 PS perdidos em
+batalha.","Stellt im Kampf verlorene KP um 20 KP
 wieder her.",,"Restaure 20 PV perdus au
 combat.",,
-T00B_028,a2584298c55ec5f0deca4d6c45c49b75,01D8AB39,,,,"An Orten wie Höhlen bringt es dich zum
+T00B_028,a2584298c55ec5f0deca4d6c45c49b75,01D8AB39,,,"Em lugares como cavernas, leva você de volta
+ao último Centro Pokémon visitado.","An Orten wie Höhlen bringt es dich zum
 zuletzt besuchten POKéMON Center zurück.",,"Dans un lieu comme une grotte, ramène
 au dernier Centre POKéMON visité.",,
-T00B_029,1b8966959cddc47703c76acaf178db42,01D8AB8B,,,,"Ein Spray, das wilde POKéMON
+T00B_029,1b8966959cddc47703c76acaf178db42,01D8AB8B,,,"Um spray em aerossol que mantém POKéMON
+selvagens afastados.","Ein Spray, das wilde POKéMON
 fern hält.",,"Un spray qui éloigne les POKéMON
 sauvages.",,
-T00B_030,4bb084c5f978e9b39588fec70102f5bd,01D8ABBA,,,,"Das versteinerte Harz eines Baumes aus
+T00B_030,4bb084c5f978e9b39588fec70102f5bd,01D8ABBA,,,"Resina fossilizada de uma árvore
+dos tempos pré-históricos.","Das versteinerte Harz eines Baumes aus
 prähistorischer Zeit.",,"La résine fossilisée d'un arbre de
 la préhistoire.",,
-T00B_031,249dbab0391526be69a5138213091384,01D8ABF1,,,,"Ein STEIN, der bestimmte Arten von
+T00B_031,249dbab0391526be69a5138213091384,01D8ABF1,,,"Uma PEDRA usada para fazer certos tipos
+de POKéMON evoluírem.","Ein STEIN, der bestimmte Arten von
 POKéMON entwickeln lässt.",,"Une PIERRE qui fait évoluer
 certains POKéMON.",,
-T00B_032,249dbab0391526be69a5138213091384,01D8AC2A,,,,"Ein STEIN, der bestimmte Arten von
+T00B_032,249dbab0391526be69a5138213091384,01D8AC2A,,,"Uma PEDRA usada para fazer certos tipos
+de POKéMON evoluírem.","Ein STEIN, der bestimmte Arten von
 POKéMON entwickeln lässt.",,"Une PIERRE qui fait évoluer
 certains POKéMON.",,
-T00B_033,249dbab0391526be69a5138213091384,01D8AC63,,,,"Ein STEIN, der bestimmte Arten von
+T00B_033,249dbab0391526be69a5138213091384,01D8AC63,,,"Uma PEDRA usada para fazer certos tipos
+de POKéMON evoluírem.","Ein STEIN, der bestimmte Arten von
 POKéMON entwickeln lässt.",,"Une PIERRE qui fait évoluer
 certains POKéMON.",,
-T00B_034,5e8718ec1413afc58b6749f4ae5a7953,01D8AC9C,,,,"Erhöht die maximalen KP des gewählten
+T00B_034,5e8718ec1413afc58b6749f4ae5a7953,01D8AC9C,,,"Aumenta os PS máximos do
+POKéMON selecionado.","Erhöht die maximalen KP des gewählten
 POKéMON.",,"Augmente les PV max du POKéMON
 sélectionné.",,
-T00B_035,31e3d6e5ce881b02ca00bccac9e03f06,01D8ACCE,,,,"Erhöht die ANGRIFFSKRAFT des gewählten
+T00B_035,31e3d6e5ce881b02ca00bccac9e03f06,01D8ACCE,,,"Aumenta o poder de ATAQUE do
+POKéMON selecionado.","Erhöht die ANGRIFFSKRAFT des gewählten
 POKéMON.",,"Augmente la puissance d'ATTAQUE du
 POKéMON sélectionné.",,
-T00B_036,a55785ef81f590751d3086062bb346d7,01D8AD02,,,,"Erhöht den VERTEIDIGUNGSWERT des
+T00B_036,a55785ef81f590751d3086062bb346d7,01D8AD02,,,"Aumenta a DEFESA do
+POKéMON selecionado.","Erhöht den VERTEIDIGUNGSWERT des
 ewählten POKéMON.",,"Augmente la DÉFENSE du POKéMON
 sélectionné.",,
-T00B_037,18f465e4404cc247724f91b2e3f0a612,01D8AD38,,,,"Erhöht die INITIATIVE des gewählten
+T00B_037,18f465e4404cc247724f91b2e3f0a612,01D8AD38,,,"Aumenta a VELOCIDADE do
+POKéMON selecionado.","Erhöht die INITIATIVE des gewählten
 POKéMON.",,"Augmente la VITESSE du POKéMON
 sélectionné.",,
-T00B_038,e3f2f69b7f355748c0367fdf585569e7,01D8AD65,,,,"Erhöht den SPEZIAL-Wert des gewählten
+T00B_038,e3f2f69b7f355748c0367fdf585569e7,01D8AD65,,,"Aumenta o ESPECIAL do
+POKéMON selecionado.","Erhöht den SPEZIAL-Wert des gewählten
 POKéMON.",,"Augmente le SPÉCIAL du POKéMON
 sélectionné.",,
-T00B_039,d28bd59c469eab7895b547762019ccc9,01D8AD9B,,,,"Erhöht das Level des gewählten
+T00B_039,d28bd59c469eab7895b547762019ccc9,01D8AD9B,,,"Aumenta o nível do POKéMON selecionado
+em um.","Erhöht das Level des gewählten
 POKéMON um eins.",,"Monte d'un niveau le POKéMON
 sélectionné.",,
-T00B_040,6afc4fc85013c464a5199d0111f5e12c,01D8ADCC,,,,"Ein Fossil eines POKéMON, das in
+T00B_040,6afc4fc85013c464a5199d0111f5e12c,01D8ADCC,,,"Um fóssil de um POKéMON que viveu
+nos tempos pré-históricos.","Ein Fossil eines POKéMON, das in
 prähistorischer Zeit lebte.",,"Un fossile de POKéMON ayant vécu à
 la préhistoire.",,
-T00B_041,6afc4fc85013c464a5199d0111f5e12c,01D8AE03,,,,"Ein Fossil eines POKéMON, das in
+T00B_041,6afc4fc85013c464a5199d0111f5e12c,01D8AE03,,,"Um fóssil de um POKéMON que viveu
+nos tempos pré-históricos.","Ein Fossil eines POKéMON, das in
 prähistorischer Zeit lebte.",,"Un fossile de POKéMON ayant vécu à
 la préhistoire.",,
-T00B_042,fd691e7289c91406da0e108ef608855a,01D8AE3A,,,,"Der Schlüssel, der zum Betreten einer
+T00B_042,fd691e7289c91406da0e108ef608855a,01D8AE3A,,,"A chave necessária para entrar em um
+Ginásio Pokémon em algum lugar.","Der Schlüssel, der zum Betreten einer
 POKéMON-Arena irgendwo nötig ist.",,"La clé pour entrer dans une ARÈNE
 POKéMON.",,
-T00B_044,8f57aa3f82a581248edba0c5d70882fb,01D8AE6E,,,,"Umtauschbar gegen ein FAHRRAD im
+T00B_044,8f57aa3f82a581248edba0c5d70882fb,01D8AE6E,,,"Pode ser trocado por uma BICICLETA na LOJA DE
+BICICLETAS na CIDADE DE CERULEAN.","Umtauschbar gegen ein FAHRRAD im
 FAHRRADLADEN von AZURIA CITY.",,"À échanger contre un VÉLO au MAGASIN
 DE VÉLOS d'AZURIA.",,
-T00B_045,1c13bab3cbcc95dd4d891ab00bbfbf48,01D8AEAC,,,,"Erhöht die Genauigkeit vorübergehend für
+T00B_045,1c13bab3cbcc95dd4d891ab00bbfbf48,01D8AEAC,,,"Aumenta temporariamente a precisão em
+uma batalha.","Erhöht die Genauigkeit vorübergehend für
 einen Kampf.",,"Augmente la précision pour un
 combat.",,
-T00B_046,249dbab0391526be69a5138213091384,01D8AEDB,,,,"Ein STEIN, der bestimmte Arten von
+T00B_046,249dbab0391526be69a5138213091384,01D8AEDB,,,"Uma PEDRA usada para fazer certos tipos
+de POKéMON evoluírem.","Ein STEIN, der bestimmte Arten von
 POKéMON entwickeln lässt.",,"Une PIERRE qui fait évoluer
 certains POKéMON.",,
-T00B_047,b1a304aee5d1dac9adf8ead7e115dbc7,01D8AF14,,,,"Die Sicherheitskarte zum Öffnen von
+T00B_047,b1a304aee5d1dac9adf8ead7e115dbc7,01D8AF14,,,"O cartão-chave de segurança para abrir
+portas em um certo prédio.","Die Sicherheitskarte zum Öffnen von
 Türen in einem bestimmten Gebäude.",,"La carte magnétique pour ouvrir les
 portes d'un bâtiment.",,
-T00B_048,cd39fc51707aac7e28d795c5474a56ed,01D8AF53,,,,"Kann in jedem POKéMON-MARKT zu einem
+T00B_048,cd39fc51707aac7e28d795c5474a56ed,01D8AF53,,,"Pode ser vendido por um ótimo preço em qualquer
+LOJA POKÉMON.","Kann in jedem POKéMON-MARKT zu einem
 sehr guten Preis verkauft werden.",,"Se vend à bon prix dans toute
 BOUTIQUE POKéMON.",,
-T00B_050,5a1bd6ded5f3b9cd1c5d01e138c1459d,01D8AF8B,,,,"Im Kampf gegen ein wildes POKéMON
+T00B_050,5a1bd6ded5f3b9cd1c5d01e138c1459d,01D8AF8B,,,"Use durante uma batalha contra um POKéMON
+selvagem para fugir.","Im Kampf gegen ein wildes POKéMON
 benutzen, um zu entkommen.",,"À utiliser en combat contre un POKéMON
 sauvage pour s'enfuir.",,
-T00B_051,9fca5ae9ef279b05eabd47a912698cc6,01D8AFC9,,,,"Heilt ein POKéMON von jedem Leiden
+T00B_051,9fca5ae9ef279b05eabd47a912698cc6,01D8AFC9,,,"Cura qualquer problema de um POKéMON,
+exceto desmaio.","Heilt ein POKéMON von jedem Leiden
 außer der Ohnmacht.",,"Soigne un POKéMON de tout mal sauf
 le K.O.",,
-T00B_052,9ece8c0cdf13cdb7b60a54bbdb837628,01D8AFFD,,,,"Belebt ein besiegtes POKéMON wieder und
+T00B_052,9ece8c0cdf13cdb7b60a54bbdb837628,01D8AFFD,,,"Revive um POKéMON desmaiado e
+restaura metade dos PS máximos.","Belebt ein besiegtes POKéMON wieder und
 stellt die Hälfte seiner max. KP her.",,"Ranime un POKéMON K.O. et restaure
 la moitié de ses PV max.",,
-T00B_053,ab2a473193dadb0368e019b7053c65b9,01D8B039,,,,"Belebt ein besiegtes POKéMON wieder und
+T00B_053,ab2a473193dadb0368e019b7053c65b9,01D8B039,,,"Revive um POKéMON desmaiado, restaurando
+completamente seus PS.","Belebt ein besiegtes POKéMON wieder und
 stellt seine KP voll her.",,"Ranime un POKéMON K.O. et restaure
 tous ses PV.",,
-T00B_054,8863e2f7fb1393e75252fdaf051c413b,01D8B06C,,,,"Erhöht vorübergehend die Verteidigung
+T00B_054,8863e2f7fb1393e75252fdaf051c413b,01D8B06C,,,"Aumenta temporariamente a defesa contra
+ataques especiais em uma batalha.","Erhöht vorübergehend die Verteidigung
 gegen Spezial-Attacken für einen Kampf.",,"Monte la défense contre les attaques
 spéciales pour un combat.",,
-T00B_055,34d76980476cdce3c3bf7814ea5efdd2,01D8B0B2,,,,"Hält wilde POKéMON fern. Wirkt länger
+T00B_055,34d76980476cdce3c3bf7814ea5efdd2,01D8B0B2,,,"Mantém POKéMON selvagens afastados. Dura
+mais que o REPEL.","Hält wilde POKéMON fern. Wirkt länger
 als SCHUTZ.",,"Éloigne les POKéMON sauvages. Dure
 plus longtemps que REPOUSSE.",,
-T00B_056,cfb03e4b291058b4722fca033c7a0be9,01D8B0E6,,,,"Hält wilde POKéMON fern. Wirkt länger
+T00B_056,cfb03e4b291058b4722fca033c7a0be9,01D8B0E6,,,"Mantém POKéMON selvagens afastados. Dura
+mais que o SUPER REPEL.","Hält wilde POKéMON fern. Wirkt länger
 als SUPERSCHUTZ.",,"Éloigne les POKéMON sauvages. Dure
 plus longtemps que SUPER REPOUSSE.",,
-T00B_057,1dbc55a934569e20c658360531e829c6,01D8B120,,,,"Erhöht vorübergehend die Chance auf
+T00B_057,1dbc55a934569e20c658360531e829c6,01D8B120,,,"Aumenta temporariamente a chance
+de acertar golpes críticos em uma batalha.","Erhöht vorübergehend die Chance auf
 Volltreffer in einem Kampf.",,"Augmente la chance de coup critique
 pour un combat.",,
-T00B_059,be02a8edbb73421632fa12e41021c862,01D8B16F,,,,"Stellt im Kampf verlorene KP um 50 KP
+T00B_059,be02a8edbb73421632fa12e41021c862,01D8B16F,,,"Restaura 50 PS perdidos em
+batalha.","Stellt im Kampf verlorene KP um 50 KP
 wieder her.",,"Restaure 50 PV perdus au
 combat.",,
-T00B_060,79598eba916af84f40bae8c3ba9ccf43,01D8B1A3,,,,"Stellt im Kampf verlorene KP um 60 KP
+T00B_060,79598eba916af84f40bae8c3ba9ccf43,01D8B1A3,,,"Recupera 60 PS perdidos
+em batalha.","Stellt im Kampf verlorene KP um 60 KP
 wieder her.",,"Restaure 60 PV perdus au
 combat.",,
-T00B_061,278dc68296aedd66ccad88ca25354d49,01D8B1D7,,,,"Stellt im Kampf verlorene KP um 80 KP
+T00B_061,278dc68296aedd66ccad88ca25354d49,01D8B1D7,,,"Recupera 80 PS perdidos
+em batalha.","Stellt im Kampf verlorene KP um 80 KP
 wieder her.",,"Restaure 80 PV perdus au
 combat.",,
-T00B_062,d61ae5ff7dcd2d83a35a9b8ce9b3ea61,01D8B20B,,,,"Die Einladungskarte, die zum Betreten
+T00B_062,d61ae5ff7dcd2d83a35a9b8ce9b3ea61,01D8B20B,,,"O convite necessário para embarcar
+no luxuoso transatlântico S.S. ANNE.","Die Einladungskarte, die zum Betreten
 des Luxusdampfers S.S. ANNE nötig ist.",,"La carte requise pour monter à bord
 du paquebot L'OCÉANE.",,
-T00B_063,5017ffceda6f5883e1c967374e63ecb1,01D8B24E,,,,"Anscheinend verloren und dringend von
+T00B_063,5017ffceda6f5883e1c967374e63ecb1,01D8B24E,,,"Parece perdido e é procurado
+ desesperadamente pelo zelador da SAFARI ZONE.","Anscheinend verloren und dringend von
 der SAFARI-ZONEN-WÄRTERIN gesucht.",,"Perdu et recherché par le GARDIEN
 DU PARC SAFARI.",,
-T00B_064,94543c151fbf2773a40d95ba2934fda2,01D8B290,,,,"Erhöht die ANGRIFFSKRAFT vorübergehend
+T00B_064,94543c151fbf2773a40d95ba2934fda2,01D8B290,,,"Aumenta temporariamente o ATAQUE
+em uma batalha.","Erhöht die ANGRIFFSKRAFT vorübergehend
 für einen Kampf.",,"Augmente l'ATTAQUE pour
 un combat.",,
-T00B_065,cbfc95cc7173750d7baaf5ce5ee192e2,01D8B2C3,,,,"Erhöht die VERTEIDIGUNG vorübergehend
+T00B_065,cbfc95cc7173750d7baaf5ce5ee192e2,01D8B2C3,,,"Aumenta temporariamente a DEFESA
+em uma batalha.","Erhöht die VERTEIDIGUNG vorübergehend
 für einen Kampf.",,"Augmente la DÉFENSE pour
 un combat.",,
-T00B_066,d80c628520d85b9a237bb5f3b558d971,01D8B2F1,,,,"Erhöht die INITIATIVE vorübergehend
+T00B_066,d80c628520d85b9a237bb5f3b558d971,01D8B2F1,,,"Aumenta temporariamente a VELOCIDADE
+em uma batalha.","Erhöht die INITIATIVE vorübergehend
 für einen Kampf.",,"Augmente la VITESSE pour
 un combat.",,
-T00B_067,464c52ee615dd26867e5f979406637b6,01D8B31D,,,,"Erhöht den SPEZIAL-Wert vorübergehend
+T00B_067,464c52ee615dd26867e5f979406637b6,01D8B31D,,,"Aumenta temporariamente o ESPECIAL
+em uma batalha.","Erhöht den SPEZIAL-Wert vorübergehend
 für einen Kampf.",,"Augmente le SPÉCIAL pour
 un combat.",,
-T00B_068,2641f0f8f3bafaafcac3277e27e35d51,01D8B34B,,,,"Nötig für Spielautomaten. Bis zu
+T00B_068,2641f0f8f3bafaafcac3277e27e35d51,01D8B34B,,,"Necessário para jogar nas máquinas de caça-níqueis.
+Você pode carregar até 9.999 moedas.","Nötig für Spielautomaten. Bis zu
 9.999 Münzen können getragen werden.",,"Nécessaire pour jouer aux machines.
 Jusqu'à 9 999 jetons.",,
-T00B_069,b0cc1b8f506326b1235aafa67be51491,01D8B391,,,,"Ein Paket eines POKéMON-MARKTS zur
+T00B_069,b0cc1b8f506326b1235aafa67be51491,01D8B391,,,"Um pacote de um CENTRO POKéMON para
+entregar ao PROF. CARVALHO.","Ein Paket eines POKéMON-MARKTS zur
 Lieferung an PROF. EICH.",,"Un colis d'une BOUTIQUE POKéMON à
 livrer au PROF. CHEN.",,
-T00B_070,3ba0c9be29f24ff23b655ebdee791e6e,01D8B3C9,,,,"Ein Gerät zum Suchen von Items auf
+T00B_070,3ba0c9be29f24ff23b655ebdee791e6e,01D8B3C9,,,"Um aparelho que procura itens no
+chão.","Ein Gerät zum Suchen von Items auf
 dem Boden.",,"Une machine pour chercher les objets
 au sol.",,
-T00B_071,af0f60f702ee2749a344c0bfd5810fd5,01D8B3FA,,,,"Ein Item, das Geister deutlich
+T00B_071,af0f60f702ee2749a344c0bfd5810fd5,01D8B3FA,,,"Um item que permite distinguir claramente
+os fantasmas.","Ein Item, das Geister deutlich
 erkennbar macht.",,"Un objet qui rend les fantômes bien
 visibles.",,
-T00B_072,64caab8fef6163deadc49009203cad47,01D8B42D,,,,"Spielt eine angenehme Melodie, die
+T00B_072,64caab8fef6163deadc49009203cad47,01D8B42D,,,"Toca uma melodia agradável que desperta
+POKéMON adormecidos.","Spielt eine angenehme Melodie, die
 POKéMON aus dem Schlaf weckt.",,"Joue une mélodie qui réveille les
 POKéMON endormis.",,
-T00B_073,b8c280d9e10cd8f84227c9818a1731bb,01D8B465,,,,"Der Schlüssel zum Bedienen des
+T00B_073,b8c280d9e10cd8f84227c9818a1731bb,01D8B465,,,"A chave usada para operar o elevador
+de um certo edifício.","Der Schlüssel zum Bedienen des
 Fahrstuhls in einem bestimmten Gebäude.",,"La clé de l'ascenseur d'un certain
 bâtiment.",,
-T00B_074,8d8f5d49998d73ccedcf514881adde27,01D8B4A4,,,,"Gibt allen POKéMON im Team EP, auch
+T00B_074,8d8f5d49998d73ccedcf514881adde27,01D8B4A4,,,"Dá PONTOS DE EXP. a todos os POKéMON da
+equipe, até mesmo aos que não lutaram.","Gibt allen POKéMON im Team EP, auch
 den nicht am Kampf beteiligten.",,"Donne des POINTS EXP. à toute
 l'équipe, même hors combat.",,
-T00B_075,6496f5ba10135cd89ea6ff06b6c9253c,01D8B4EB,,,,"Vor dem Meer, einem Fluss usw. benutzen,
+T00B_075,6496f5ba10135cd89ea6ff06b6c9253c,01D8B4EB,,,"Use diante do mar, de um rio etc.
+para pescar POKéMON.","Vor dem Meer, einem Fluss usw. benutzen,
 um POKéMON zu angeln.",,"À utiliser face à la mer, une rivière,
 etc., pour pêcher des POKéMON.",,
-T00B_076,6496f5ba10135cd89ea6ff06b6c9253c,01D8B528,,,,"Vor dem Meer, einem Fluss usw. benutzen,
+T00B_076,6496f5ba10135cd89ea6ff06b6c9253c,01D8B528,,,"Use diante do mar, de um rio etc.
+para pescar POKéMON.","Vor dem Meer, einem Fluss usw. benutzen,
 um POKéMON zu angeln.",,"À utiliser face à la mer, une rivière,
 etc., pour pêcher des POKéMON.",,
-T00B_077,6496f5ba10135cd89ea6ff06b6c9253c,01D8B565,,,,"Vor dem Meer, einem Fluss usw. benutzen,
+T00B_077,6496f5ba10135cd89ea6ff06b6c9253c,01D8B565,,,"Use diante do mar, de um rio etc.
+para pescar POKéMON.","Vor dem Meer, einem Fluss usw. benutzen,
 um POKéMON zu angeln.",,"À utiliser face à la mer, une rivière,
 etc., pour pêcher des POKéMON.",,
-T00B_078,41c9b3913c8a9b3285eef68240043700,01D8B5A2,,,,"Erhöht die AP der Attacke des gewählten
+T00B_078,41c9b3913c8a9b3285eef68240043700,01D8B5A2,,,"Aumenta em 20 por cento os PP
+do golpe do POKéMON escolhido.","Erhöht die AP der Attacke des gewählten
 POKéMON um 20 Prozent.",,"Augmente de 20 pour cent les PP
 d'une capacité choisie.",,
-T00B_079,8c45497826794dd31707692326d5bacd,01D8B5E1,,,,"Stellt die AP der gewählten Attacke
+T00B_079,8c45497826794dd31707692326d5bacd,01D8B5E1,,,"Restaura 10 PP do golpe
+selecionado.","Stellt die AP der gewählten Attacke
 um 10 wieder her.",,"Rend 10 PP à la capacité
 choisie.",,
-T00B_080,849213852ad0b3d0b19d2571a9b6f286,01D8B60D,,,,"Stellt die AP der gewählten Attacke
+T00B_080,849213852ad0b3d0b19d2571a9b6f286,01D8B60D,,,"Recupera totalmente o PP do golpe
+selecionado.","Stellt die AP der gewählten Attacke
 voll wieder her.",,"Restaure tous les PP de la capacité
 choisie.",,
-T00B_081,5c8e9b0422825fb363d2b7fefb3c78f0,01D8B639,,,,"Stellt die AP aller Attacken des
+T00B_081,5c8e9b0422825fb363d2b7fefb3c78f0,01D8B639,,,"Recupera 10 PP de todos os golpes do
+POKéMON selecionado.","Stellt die AP aller Attacken des
 ewählten POKéMON um 10 wieder her.",,"Rend 10 PP à toutes les capacités
 du POKéMON choisi.",,
-T00B_082,f57672a70958246120cd5d1ca7256bb1,01D8B674,,,,"Stellt die AP aller Attacken des
+T00B_082,f57672a70958246120cd5d1ca7256bb1,01D8B674,,,"Recupera totalmente o PP de todos os
+golpes do POKéMON selecionado.","Stellt die AP aller Attacken des
 gewählten POKéMON voll wieder her.",,"Restaure tous les PP de toutes les
 capacités du POKéMON choisi.",,
-T00B_195,9b3a30ea0d1ad004a4e0e09e6f022ed5,01D8B71F,,,,"ZERSCHNEIDER / NORMAL 
+T00B_195,9b3a30ea0d1ad004a4e0e09e6f022ed5,01D8B71F,,,"CUT / NORMAL 
+PP/30 POD/50 PRECISÃO/95","ZERSCHNEIDER / NORMAL 
 PP/30 PWR/50 ACCURACY/95",,"COUPE / NORMAL 
 PP/30 PUI/50 PRÉC/95",,
-T00B_196,9eb51f25723d0b825b7cece1626d4fcb,01D8B746,,,,"FLIEGEN / FLUG 
+T00B_196,9eb51f25723d0b825b7cece1626d4fcb,01D8B746,,,"FLY / VOADOR 
+PP/15 POD/70 PRECISÃO/95","FLIEGEN / FLUG 
 PP/15 PWR/70 ACCURACY/95",,"VOL / VOL 
 PP/15 PUI/70 PRÉC/95",,
-T00B_197,3199be99a4f983e6a59102426da945cf,01D8B76D,,,,"SURFER / WASSER 
+T00B_197,3199be99a4f983e6a59102426da945cf,01D8B76D,,,"SURF / ÁGUA 
+PP/15 POD/95 PRECISÃO/100","SURFER / WASSER 
 PP/15 PWR/95 ACCURACY/100",,"SURF / EAU 
 PP/15 PUI/95 PRÉC/100",,
-T00B_198,17d1feb260b3714ff6870aaf0c3c399f,01D8B795,,,,"STÄRKE / NORMAL 
+T00B_198,17d1feb260b3714ff6870aaf0c3c399f,01D8B795,,,"STRENGTH / NORMAL 
+PP/15 POD/80 PRECISÃO/100","STÄRKE / NORMAL 
 PP/15 PWR/80 ACCURACY/100",,"FORCE / NORMAL 
 PP/15 PUI/80 PRÉC/100",,
-T00B_199,e391d52ab089178e50eb1e736ca616c5,01D8B7C2,,,,"BLITZ / NORMAL 
+T00B_199,e391d52ab089178e50eb1e736ca616c5,01D8B7C2,,,"FLASH / NORMAL 
+PP/20 POD/-- PRECISÃO/70","BLITZ / NORMAL 
 PP/20 PWR /-- ACCURACY/70",,"FLASH / NORMAL 
 PP/20 PUI /-- PRÉC/70",,
-T00B_200,dc8bb303ae7a56473c70e22a329b3dd0,01D8B7EC,,,,"MEGAHIEB / NORMAL
+T00B_200,dc8bb303ae7a56473c70e22a329b3dd0,01D8B7EC,,,"MEGA PUNCH / NORMAL
+PP/20 PODER/80 PRECISÃO/85","MEGAHIEB / NORMAL
 PP/20 PWR/80 ACCURACY/85",,"ULTIMAPOING / NORMAL
 PP/20 PUI/80 PRÉC/85",,
-T00B_201,81483a9e90f2a71bd0e33b4692c27b4f,01D8B819,,,,"KLINGENSTURM / NORMAL 
+T00B_201,81483a9e90f2a71bd0e33b4692c27b4f,01D8B819,,,"RAZOR WIND / NORMAL 
+PP/10 POD/80 PRECISÃO/75","KLINGENSTURM / NORMAL 
 PP/10 PWR/80 ACCURACY/75",,"COUPE-VENT / NORMAL 
 PP/10 PUI/80 PRÉC/75",,
-T00B_202,edb59ff8a93fc29c983841c0425c82ff,01D8B847,,,,"SCHWERTTANZ / NORMAL
+T00B_202,edb59ff8a93fc29c983841c0425c82ff,01D8B847,,,"SWORDS DANCE / NORMAL
+PP/30 PODER/-- PRECISÃO/100","SCHWERTTANZ / NORMAL
 PP/30 PWR/-- ACCURACY/100",,"DANSE LAMES / NORMAL
 PP/30 PUI/-- PRÉC/100",,
-T00B_203,f8278b461c13ef3775a6177b0592bf4c,01D8B877,,,,"WIRBELWIND / NORMAL 
+T00B_203,f8278b461c13ef3775a6177b0592bf4c,01D8B877,,,"WHIRLWIND / NORMAL 
+PP/20 POD/-- PRECISÃO/85","WIRBELWIND / NORMAL 
 PP/20 PWR/-- ACCURACY/85",,"CYCLONE / NORMAL 
 PP/20 PUI/-- PRÉC/85",,
-T00B_204,3412e79cf727beb6f1beb1ac684bb6d3,01D8B8A4,,,,"MEGAKICK / NORMAL 
+T00B_204,3412e79cf727beb6f1beb1ac684bb6d3,01D8B8A4,,,"MEGA KICK / NORMAL 
+PP/5 POD/120 PRECISÃO/75","MEGAKICK / NORMAL 
 PP/5 PWR/120 ACCURACY/75",,"ULTIMAWASHI / NORMAL 
 PP/5 PUI/120 PRÉC/75",,
-T00B_205,5bc720d5831a812f077ef4e8dea72898,01D8B8D1,,,,"TOXIN / GIFT
+T00B_205,5bc720d5831a812f077ef4e8dea72898,01D8B8D1,,,"TOXIC / VENENOSO
+PP/10 PODER/-- PRECISÃO/85","TOXIN / GIFT
 PP/10 PWR/-- ACCURACY/85",,"TOXIK / POISON
 PP/10 PUI/-- PRÉC/85",,
-T00B_206,e164578d4b9c779ed2e6f522543b64df,01D8B8F9,,,,"HORNBOHRER / NORMAL
+T00B_206,e164578d4b9c779ed2e6f522543b64df,01D8B8F9,,,"HORN DRILL / NORMAL
+PP/5 PODER/-- PRECISÃO/30","HORNBOHRER / NORMAL
 PP/5 PWR/-- ACCURACY/30",,"EMPAL'KORNE / NORMAL
 PP/5 PUI/-- PRÉC/30",,
-T00B_207,cbf6d2937724c1bbf579ee465b6a0cb8,01D8B925,,,,"BODYSLAM / NORMAL
+T00B_207,cbf6d2937724c1bbf579ee465b6a0cb8,01D8B925,,,"BODY SLAM / NORMAL
+PP/15 PODER/85 PRECISÃO/100","BODYSLAM / NORMAL
 PP/15 PWR/85 ACCURACY/100",,"PLAQUAGE / NORMAL
 PP/15 PUI/85 PRÉC/100",,
-T00B_208,eb037eebabcf4ec9d5dba6fbb2bfbf5a,01D8B952,,,,"BODYCHECK / NORMAL
+T00B_208,eb037eebabcf4ec9d5dba6fbb2bfbf5a,01D8B952,,,"TAKE DOWN / NORMAL
+PP/20 PODER/90 PRECISÃO/85","BODYCHECK / NORMAL
 PP/20 PWR/90 ACCURACY/85",,"BÉLIER / NORMAL
 PP/20 PUI/90 PRÉC/85",,
-T00B_209,4e3cec58cb8aa68e81daf5aa0105ebb8,01D8B97E,,,,"RISIKOTACKLE / NORMAL
+T00B_209,4e3cec58cb8aa68e81daf5aa0105ebb8,01D8B97E,,,"DOUBLE-EDGE / NORMAL
+PP/15 PODER/100 PRECISÃO/100","RISIKOTACKLE / NORMAL
 PP/15 PWR/100 ACCURACY/100",,"DAMOCLÈS / NORMAL
 PP/15 PUI/100 PRÉC/100",,
-T00B_210,d23a11ddb26e92d5b153e4e28bcb2201,01D8B9AE,,,,"BLUBBSTRAHL / WASSER
+T00B_210,d23a11ddb26e92d5b153e4e28bcb2201,01D8B9AE,,,"BUBBLEBEAM / ÁGUA
+PP/20 PODER/65 PRECISÃO/100","BLUBBSTRAHL / WASSER
 PP/20 PWR/65 ACCURACY/100",,"BULLES D'O / EAU
 PP/20 PUI/65 PRÉC/100",,
-T00B_211,2ea9061428ba19715958d9c396e9a325,01D8B9DB,,,,"AQUAKNARRE / WASSER
+T00B_211,2ea9061428ba19715958d9c396e9a325,01D8B9DB,,,"WATER GUN / ÁGUA
+PP/25 PODER/40 PRECISÃO/100","AQUAKNARRE / WASSER
 PP/25 PWR/40 ACCURACY/100",,"PISTOLET À O / EAU
 PP/25 PUI/40 PRÉC/100",,
-T00B_212,351aca29bcdd6d09b55986f70266917e,01D8BA07,,,,"EISSTRAHL / EIS
+T00B_212,351aca29bcdd6d09b55986f70266917e,01D8BA07,,,"ICE BEAM / GELO
+PP/10 PODER/95 PRECISÃO/100","EISSTRAHL / EIS
 PP/10 PWR/95 ACCURACY/100",,"LASER GLACE / GLACE
 PP/10 PUI/95 PRÉC/100",,
-T00B_213,ccb14bd1ea290d9cbeff03493e5502bf,01D8BA30,,,,"BLIZZARD / EIS
+T00B_213,ccb14bd1ea290d9cbeff03493e5502bf,01D8BA30,,,"BLIZZARD / GELO
+PP/5 PODER/120 PRECISÃO/90","BLIZZARD / EIS
 PP/5 PWR/120 ACCURACY/90",,"BLIZZARD / GLACE
 PP/5 PUI/120 PRÉC/90",,
-T00B_214,2ebdf63cb73055a18c5edc6ee985edb9,01D8BA58,,,,"HYPERSTRAHL / NORMAL
+T00B_214,2ebdf63cb73055a18c5edc6ee985edb9,01D8BA58,,,"HYPER BEAM / NORMAL
+PP/5 PODER/150 PRECISÃO/90","HYPERSTRAHL / NORMAL
 PP/5 PWR/150 ACCURACY/90",,"ULTRALASER / NORMAL
 PP/5 PUI/150 PRÉC/90",,
-T00B_215,0188baf583702dc593ffcd81769b96e8,01D8BA85,,,,"ZAHLTAG / NORMAL
+T00B_215,0188baf583702dc593ffcd81769b96e8,01D8BA85,,,"PAY DAY / NORMAL
+PP/20 PODER/40 PRECISÃO/100","ZAHLTAG / NORMAL
 PP/20 PWR/40 ACCURACY/100",,"JACKPOT / NORMAL
 PP/20 PUI/40 PRÉC/100",,
-T00B_216,ca6a027f593d34bc939903f347bb0989,01D8BAB0,,,,"ÜBERROLLER / KAMPF 
+T00B_216,ca6a027f593d34bc939903f347bb0989,01D8BAB0,,,"SUBMISSION / LUTADOR 
+PP/25 POD/80 PRECISÃO/80","ÜBERROLLER / KAMPF 
 PP/25 PWR/80 ACCURACY/80",,"SACRIFICE / COMBAT 
 PP/25 PUI/80 PRÉC/80",,
-T00B_217,4e9ccc1f17ef20e8579dca8f8ef90164,01D8BAE0,,,,"KONTER / KAMPF
+T00B_217,4e9ccc1f17ef20e8579dca8f8ef90164,01D8BAE0,,,"COUNTER / LUTADOR
+PP/20 PODER/-- PRECISÃO/100","KONTER / KAMPF
 PP/20 PWR/-- ACCURACY/100",,"RIPOSTE / COMBAT
 PP/20 PUI/-- PRÉC/100",,
-T00B_218,3645e0bc27fe6f9b3421a6ecc0550f13,01D8BB0D,,,,"GEOWURF / KAMPF
+T00B_218,3645e0bc27fe6f9b3421a6ecc0550f13,01D8BB0D,,,"SEISMIC TOSS / LUTADOR
+PP/20 PODER/-- PRECISÃO/100","GEOWURF / KAMPF
 PP/20 PWR/-- ACCURACY/100",,"FRAPPE ATLAS / COMBAT
 PP/20 PUI/-- PRÉC/100",,
-T00B_219,663ef2eb6e6ba87253674024edd159b0,01D8BB3F,,,,"RASEREI / NORMAL
+T00B_219,663ef2eb6e6ba87253674024edd159b0,01D8BB3F,,,"RAGE / NORMAL
+PP/20 PODER/20 PRECISÃO/100","RASEREI / NORMAL
 PP/20 PWR/20 ACCURACY/100",,"FRÉNÉSIE / NORMAL
 PP/20 PUI/20 PRÉC/100",,
-T00B_220,7ae3e8b2856c0cd8ac1c66cce802e458,01D8BB67,,,,"MEGASAUGER / PFLANZE
+T00B_220,7ae3e8b2856c0cd8ac1c66cce802e458,01D8BB67,,,"MEGA DRAIN / PLANTA
+PP/10 PODER/40 PRECISÃO/100","MEGASAUGER / PFLANZE
 PP/10 PWR/40 ACCURACY/100",,"MÉGA-SANGSUE / PLANTE
 PP/10 PUI/40 PRÉC/100",,
-T00B_221,c47c81f9e6272aa2e16b0531da0612d5,01D8BB94,,,,"SOLARSTRAHL / PFLANZE
+T00B_221,c47c81f9e6272aa2e16b0531da0612d5,01D8BB94,,,"SOLARBEAM / PLANTA
+PP/10 PODER/120 PRECISÃO/100","SOLARSTRAHL / PFLANZE
 PP/10 PWR/120 ACCURACY/100",,"LANCE-SOLEIL / PLANTE
 PP/10 PUI/120 PRÉC/100",,
-T00B_222,028b904d0870e49f9b3b19bc3e507812,01D8BBC1,,,,"DRACHENWUT / DRACHE
+T00B_222,028b904d0870e49f9b3b19bc3e507812,01D8BBC1,,,"DRAGON RAGE / DRAGÃO
+PP/10 PODER/-- PRECISÃO/100","DRACHENWUT / DRACHE
 PP/10 PWR/-- ACCURACY/100",,"DRACO-RAGE / DRAGON
 PP/10 PUI/-- PRÉC/100",,
-T00B_223,8477cc8542ae919dfc13636b1b261c83,01D8BBF0,,,,"DONNERBLITZ / ELEKTRO
+T00B_223,8477cc8542ae919dfc13636b1b261c83,01D8BBF0,,,"THUNDERBOLT / ELÉTRICO
+PP/15 PODER/95 PRECISÃO/100","DONNERBLITZ / ELEKTRO
 PP/15 PWR/95 ACCURACY/100",,"TONNERRE / ÉLECTRIK
 PP/15 PUI/95 PRÉC/100",,
-T00B_224,41378120c7da7d9b7e86deb7958f35a1,01D8BC21,,,,"DONNER / ELEKTRO
+T00B_224,41378120c7da7d9b7e86deb7958f35a1,01D8BC21,,,"THUNDER / ELÉTRICO
+PP/10 PODER/120 PRECISÃO/70","DONNER / ELEKTRO
 PP/10 PWR/120 ACCURACY/70",,"FATAL-FOUTRE / ÉLECTRIK
 PP/10 PUI/120 PRÉC/70",,
-T00B_225,06dca2d708168482ad1ba3e426f0b414,01D8BC4E,,,,"ERDBEBEN / BODEN
+T00B_225,06dca2d708168482ad1ba3e426f0b414,01D8BC4E,,,"EARTHQUAKE / TERRESTRE
+PP/10 PODER/100 PRECISÃO/100","ERDBEBEN / BODEN
 PP/10 PWR/100 ACCURACY/100",,"SÉISME / SOL
 PP/10 PUI/100 PRÉC/100",,
-T00B_226,ca86256c8d4f1ddb62d2e93ae0b1c06a,01D8BC7D,,,,"GEOFISSUR / BODEN
+T00B_226,ca86256c8d4f1ddb62d2e93ae0b1c06a,01D8BC7D,,,"FISSURE / TERRESTRE
+PP/5 PODER/-- PRECISÃO/30","GEOFISSUR / BODEN
 PP/5 PWR/-- ACCURACY/30",,"ABÎME / SOL
 PP/5 PUI/-- PRÉC/30",,
-T00B_227,d6d3362ce6cebf5053507a4aa19c9385,01D8BCA6,,,,"SCHAUFLER / BODEN
+T00B_227,d6d3362ce6cebf5053507a4aa19c9385,01D8BCA6,,,"DIG / TERRESTRE
+PP/10 PODER/100 PRECISÃO/100","SCHAUFLER / BODEN
 PP/10 PWR/100 ACCURACY/100",,"TUNNEL / SOL
 PP/10 PUI/100 PRÉC/100",,
-T00B_228,ea415fed475237ba13fc7daebd8140a4,01D8BCCE,,,,"PSYCHOKINESE / PSYCHO
+T00B_228,ea415fed475237ba13fc7daebd8140a4,01D8BCCE,,,"PSYCHIC / PSÍQUICO
+PP/10 PODER/90 PRECISÃO/100","PSYCHOKINESE / PSYCHO
 PP/10 PWR/90 ACCURACY/100",,"PSYKO / PSY
 PP/10 PUI/90 PRÉC/100",,
-T00B_229,0622c2f188d96c04819b9cad0b51274b,01D8BCFA,,,,"TELEPORT / PSYCHO
+T00B_229,0622c2f188d96c04819b9cad0b51274b,01D8BCFA,,,"TELEPORT / PSÍQUICO
+PP/20 PODER/-- PRECISÃO/100","TELEPORT / PSYCHO
 PP/20 PWR/-- ACCURACY/100",,"TÉLÉPORT / PSY
 PP/20 PUI/-- PRÉC/100",,
-T00B_230,e42b19a5823961b9c14546544296d91c,01D8BD27,,,,"MIMIKRY / NORMAL
+T00B_230,e42b19a5823961b9c14546544296d91c,01D8BD27,,,"MIMIC / NORMAL
+PP/10 PODER/-- PRECISÃO/100","MIMIKRY / NORMAL
 PP/10 PWR/-- ACCURACY/100",,"COPIE / NORMAL
 PP/10 PUI/-- PRÉC/100",,
-T00B_231,60e54e195a7d87ca637516450353b245,01D8BD50,,,,"DOPPELTEAM / NORMAL
+T00B_231,60e54e195a7d87ca637516450353b245,01D8BD50,,,"DOUBLE TEAM / NORMAL
+PP/15 PODER/-- PRECISÃO/100","DOPPELTEAM / NORMAL
 PP/15 PWR/-- ACCURACY/100",,"REFLET / NORMAL
 PP/15 PUI/-- PRÉC/100",,
-T00B_232,584cfb990b191174c9734a4dc2ecfbe1,01D8BD7F,,,,"REFLEKTOR / PSYCHO
+T00B_232,584cfb990b191174c9734a4dc2ecfbe1,01D8BD7F,,,"REFLECT / PSÍQUICO
+PP/20 PODER/-- PRECISÃO/100","REFLEKTOR / PSYCHO
 PP/20 PWR/-- ACCURACY/100",,"PROTECTION / PSY
 PP/20 PUI/-- PRÉC/100",,
-T00B_233,cffd527f6fa139ac992b5ce81e3eef3d,01D8BDAB,,,,"GEDULD / NORMAL
+T00B_233,cffd527f6fa139ac992b5ce81e3eef3d,01D8BDAB,,,"BIDE / NORMAL
+PP/10 PODER/-- PRECISÃO/100","GEDULD / NORMAL
 PP/10 PWR/-- ACCURACY/100",,"PATIENCE / NORMAL
 PP/10 PUI/-- PRÉC/100",,
-T00B_234,0e746e87325315dead473f1ad1d84031,01D8BDD3,,,,"METRONOM / NORMAL
+T00B_234,0e746e87325315dead473f1ad1d84031,01D8BDD3,,,"METRONOME / NORMAL
+PP/10 PODER/-- PRECISÃO/100","METRONOM / NORMAL
 PP/10 PWR/-- ACCURACY/100",,"MÉTRONOME / NORMAL
 PP/10 PUI/-- PRÉC/100",,
-T00B_235,9f15c9cdd9bd84446f1302effc558a52,01D8BE00,,,,"FINALE / NORMAL
+T00B_235,9f15c9cdd9bd84446f1302effc558a52,01D8BE00,,,"SELFDESTRUCT / NORMAL
+PP/5 PODER/260 PRECISÃO/100","FINALE / NORMAL
 PP/5 PWR/260 ACCURACY/100",,"DESTRUCTION / NORMAL
 PP/5 PUI/260 PRÉC/100",,
-T00B_236,520970dd3dfa927b8362fb65dea7c765,01D8BE30,,,,"EIERBOMBE / NORMAL
+T00B_236,520970dd3dfa927b8362fb65dea7c765,01D8BE30,,,"EGG BOMB / NORMAL
+PP/10 PODER/100 PRECISÃO/75","EIERBOMBE / NORMAL
 PP/10 PWR/100 ACCURACY/75",,"BOMBE ŒUF / NORMAL
 PP/10 PUI/100 PRÉC/75",,
-T00B_237,53a75c533c4d458f9440ad5b33559076,01D8BE5C,,,,"FEUERSTURM / FEUER
+T00B_237,53a75c533c4d458f9440ad5b33559076,01D8BE5C,,,"FIRE BLAST / FOGO
+PP/5 PODER/120 PRECISÃO/85","FEUERSTURM / FEUER
 PP/5 PWR/120 ACCURACY/85",,"DÉFLAGRATION / FEU
 PP/5 PUI/120 PRÉC/85",,
-T00B_238,761d065bc5caf53509403bc0c075df93,01D8BE87,,,,"STERNSCHAUER / NORMAL
+T00B_238,761d065bc5caf53509403bc0c075df93,01D8BE87,,,"SWIFT / NORMAL
+PP/20 PODER/60 PRECISÃO/100","STERNSCHAUER / NORMAL
 PP/20 PWR/60 ACCURACY/100",,"MÉTÉORES / NORMAL
 PP/20 PUI/60 PRÉC/100",,
-T00B_239,0f39618c4230e1ca073c764ac441482c,01D8BEB0,,,,"SCHÄDELWUMME / NORMAL
+T00B_239,0f39618c4230e1ca073c764ac441482c,01D8BEB0,,,"SKULL BASH / NORMAL
+PP/15 PODER/100 PRECISÃO/100","SCHÄDELWUMME / NORMAL
 PP/15 PWR/100 ACCURACY/100",,"COUD'KRÂNE / NORMAL
 PP/15 PUI/100 PRÉC/100",,
-T00B_240,3095ebd27e79afe7be922ea8d54fbf45,01D8BEDF,,,,"WEICHEI / NORMAL
+T00B_240,3095ebd27e79afe7be922ea8d54fbf45,01D8BEDF,,,"SOFTBOILED / NORMAL
+PP/10 PODER/-- PRECISÃO/100","WEICHEI / NORMAL
 PP/10 PWR/-- ACCURACY/100",,"E-COQUE / NORMAL
 PP/10 PUI/-- PRÉC/100",,
-T00B_241,a75dde784362b520efa2e49821f17b53,01D8BF0D,,,,"TRAUMFRESSER / PSYCHO
+T00B_241,a75dde784362b520efa2e49821f17b53,01D8BF0D,,,"DREAM EATER / PSÍQUICO
+PP/15 PODER/100 PRECISÃO/100","TRAUMFRESSER / PSYCHO
 PP/15 PWR/100 ACCURACY/100",,"DÉVORÊVE / PSY
 PP/15 PUI/100 PRÉC/100",,
-T00B_242,76b28b53bf0f17c15cf4c90c6d9c616d,01D8BF3E,,,,"HIMMELSFEGER / FLUG
+T00B_242,76b28b53bf0f17c15cf4c90c6d9c616d,01D8BF3E,,,"SKY ATTACK / VOADOR
+PP/5 PODER/140 PRECISÃO/90","HIMMELSFEGER / FLUG
 PP/5 PWR/140 ACCURACY/90",,"PIQUÉ / VOL
 PP/5 PUI/140 PRÉC/90",,
-T00B_243,b7e0ccbe02a6ebaafc0107142bcb5878,01D8BF6B,,,,"ERHOLUNG / PSYCHO
+T00B_243,b7e0ccbe02a6ebaafc0107142bcb5878,01D8BF6B,,,"REST / PSÍQUICO
+PP/10 PODER/-- PRECISÃO/100","ERHOLUNG / PSYCHO
 PP/10 PWR/-- ACCURACY/100",,"REPOS / PSY
 PP/10 PUI/-- PRÉC/100",,
-T00B_244,94c48dbc56f8a4c4ea2f15d726d9214c,01D8BF94,,,,"DONNERWELLE / ELEKTRO
+T00B_244,94c48dbc56f8a4c4ea2f15d726d9214c,01D8BF94,,,"THUNDER WAVE / ELÉTRICO
+PP/20 PODER/-- PRECISÃO/100","DONNERWELLE / ELEKTRO
 PP/20 PWR/-- ACCURACY/100",,"CAGE ÉCLAIR / ÉLECTRIK
 PP/20 PUI/-- PRÉC/100",,
-T00B_245,c5ac1a5a1780599c9bf9f6a37bdf633e,01D8BFC6,,,,"PSYWELLE / PSYCHO
+T00B_245,c5ac1a5a1780599c9bf9f6a37bdf633e,01D8BFC6,,,"PSYWAVE / PSÍQUICO
+PP/15 PODER/-- PRECISÃO/80","PSYWELLE / PSYCHO
 PP/15 PWR/-- ACCURACY/80",,"VAGUE PSY / PSY
 PP/15 PUI/-- PRÉC/80",,
-T00B_246,967b44cecfdd2020a432803e45db1a69,01D8BFF1,,,,"EXPLOSION / NORMAL
+T00B_246,967b44cecfdd2020a432803e45db1a69,01D8BFF1,,,"EXPLOSION / NORMAL
+PP/5 PODER/340 PRECISÃO/100","EXPLOSION / NORMAL
 PP/5 PWR/340 ACCURACY/100",,"EXPLOSION / NORMAL
 PP/5 PUI/340 PRÉC/100",,
-T00B_247,0bf38579d7e75f810269175629422c13,01D8C01E,,,,"STEINHAGEL / GESTEIN
+T00B_247,0bf38579d7e75f810269175629422c13,01D8C01E,,,"ROCK SLIDE / PEDRA
+PP/10 PODER/75 PRECISÃO/90","STEINHAGEL / GESTEIN
 PP/10 PWR/75 ACCURACY/90",,"ÉBOULEMENT / ROCHE
 PP/10 PUI/75 PRÉC/90",,
-T00B_248,985323d64827c96acf8a8b4cd886cd0e,01D8C049,,,,"TRIPLETTE / NORMAL
+T00B_248,985323d64827c96acf8a8b4cd886cd0e,01D8C049,,,"TRI ATTACK / NORMAL
+PP/10 PODER/80 PRECISÃO/100","TRIPLETTE / NORMAL
 PP/10 PWR/80 ACCURACY/100",,"TRIPLATTAGUE / NORMAL
 PP/10 PUI/80 PRÉC/100",,
-T00B_249,392057fa0ea1f8a85e2a5cef97b9c0af,01D8C077,,,,"DELEGATOR / NORMAL
+T00B_249,392057fa0ea1f8a85e2a5cef97b9c0af,01D8C077,,,"SUBSTITUTE / NORMAL
+PP/10 PODER/-- PRECISÃO/100","DELEGATOR / NORMAL
 PP/10 PWR/-- ACCURACY/100",,"CLONAGE / NORMAL
 PP/10 PUI/-- PRÉC/100",,
 T00C_000,1e23852820b9154316c7c06e2b7ba051,01D8C100,NORMAL,ノーマル,NORMAL,NORMAL,노말,NORMAL,NORMALE,
@@ -14251,82 +14446,91 @@ Vamos! Vamos resolver isso agora!",,"여기까지 올 줄은 몰랐어.
 Allez ! Réglons ça maintenant !",,
 T030_001,1f4da964f8eab62e96e8cfe406e44364,01D96F1F,Reglas,,Regras,,규칙,Règles,,
 T030_016,7215ee9c7d9dc229d2921a40e899ec5f,01D96F33, ,, ,, , ,,
-T031_000,210d9833a8517282bde7dd8afadfd943,01D97054,,,,,,ARÈNE D'ARGENTA,,
-T031_001,38cddd5476773f8509fa0f5f810874b6,01D9705F,,,,,,AZURIA,,
-T031_002,95008b102cda3be6fb7d52d4f26fa860,01D9706D,,,,,,CARMIN SUR MER,,
-T031_003,a884a08cd22f80d37010ab6cdb9934f7,01D9707C,,,,,,CÉLADOPOLE,,
-T031_004,cce343da714a247be7b52e9477574d27,01D97089,,,,,,PARMANIE,,
-T031_005,96da3a3ea1cdd678fad0f87f84a391a6,01D97096,,,,,,ARÈNE DE SAFRANIA,,
-T031_006,989bef84289453aefc0a60dd09ca6c26,01D970A2,,,,,,ARÈNE DE CRAMOIS'ÎLE,,
-T031_007,1e9029a7e0d851acb9facf05bfc1f638,01D970AF,,,,,,JADELLE,,
-T031_008,e71746a0a44827cc4aeaf9ace149c87a,01D970BD,,,,,,CHAMPION D'ARÈNE,,
-T031_009,37ac1bd09544a7319282d2dc7d18457f,01D970C8,,,,,,VERS LA TOUR DE GIOVANNI,,
-T031_010,23f7617f8d71d097a6990d78701cae57,01D970DC,,,,,,CONSEIL 4,,
-T031_011,92abd84e4bfcf1a679c713575bf54add,01D970E7,,,,,,RIVAL,,
-T031_012,c6cc76d5606d85d2eecc7fc3d9b514f3,01D970ED,,,,,,"Clé obtenue auprès de GIOVANNI, portes du
+T031_000,210d9833a8517282bde7dd8afadfd943,01D97054,,,GINÁSIO DA CIDADE DE PEWTER,,,ARÈNE D'ARGENTA,,
+T031_001,38cddd5476773f8509fa0f5f810874b6,01D9705F,,,CIDADE DE CERULEAN,,,AZURIA,,
+T031_002,95008b102cda3be6fb7d52d4f26fa860,01D9706D,,,CIDADE DE VERMILION,,,CARMIN SUR MER,,
+T031_003,a884a08cd22f80d37010ab6cdb9934f7,01D9707C,,,CIDADE DE CELADON,,,CÉLADOPOLE,,
+T031_004,cce343da714a247be7b52e9477574d27,01D97089,,,CIDADE DE FUCHSIA,,,PARMANIE,,
+T031_005,96da3a3ea1cdd678fad0f87f84a391a6,01D97096,,,GINÁSIO DE SAFFRON,,,ARÈNE DE SAFRANIA,,
+T031_006,989bef84289453aefc0a60dd09ca6c26,01D970A2,,,GINÁSIO DE CINNABAR,,,ARÈNE DE CRAMOIS'ÎLE,,
+T031_007,1e9029a7e0d851acb9facf05bfc1f638,01D970AF,,,CIDADE DE VIRIDIAN,,,JADELLE,,
+T031_008,e71746a0a44827cc4aeaf9ace149c87a,01D970BD,,,LÍDER DE GINÁSIO,,,CHAMPION D'ARÈNE,,
+T031_009,37ac1bd09544a7319282d2dc7d18457f,01D970C8,,,PARA A TORRE DE GIOVANNI,,,VERS LA TOUR DE GIOVANNI,,
+T031_010,23f7617f8d71d097a6990d78701cae57,01D970DC,,,ELITE DOS QUATRO,,,CONSEIL 4,,
+T031_011,92abd84e4bfcf1a679c713575bf54add,01D970E7,,,RIVAL,,,RIVAL,,
+T031_012,c6cc76d5606d85d2eecc7fc3d9b514f3,01D970ED,,,"Pegou a chave com GIOVANNI e abriu os portões
+para o castelo final.",,,"Clé obtenue auprès de GIOVANNI, portes du
 château final ouvertes.",,
-T031_013,2c70eddbef7fb1495c14dbf7b16c7e81,01D97136,,,,,,CHÂTEAU DES CHAMPIONS DE JOHTO,,
-T031_014,2c70eddbef7fb1495c14dbf7b16c7e81,01D9714E,,,,,,CHÂTEAU DES CHAMPIONS DE JOHTO,,
-T031_015,5089ed1782d0c9b91030d8d33b50809c,01D97166,,,,,,CHÂTEAU DES CHAMPIONS DE KANTO,,
-T031_016,4139ff228feb60f97b2054fddfff7698,01D9717E,,,,,,ALBERT,,
-T031_017,50b94f7f3eefba5f60485d968fbc7276,01D97186,,,,,,HECTOR,,
-T031_018,42d03b370c16753093db271ffa920eee,01D9718C,,,,,,BLANCHE,,
-T031_019,ee109f52c7a5aeb2e9514a49ae65b21a,01D97194,,,,,,MORTIMER,,
-T031_020,5b14a4f4972d89ead612994600609a75,01D9719A,,,,,,CHUCK,,
-T031_021,0ad8d59efe7ce5c820aa7350a5d708b2,01D971A0,,,,,,JASMINE,,
-T031_022,d3c85110dc73081cd788a3f64a7f3dfe,01D971A8,,,,,,TEAM ROCKET,,
-T031_023,6bd671f661ce0993068bab3bc8bb1a8c,01D971B4,,,,,,FRÉDO,,
-T031_024,627d5954e41b5f6b7a1679104feb6b77,01D971BA,,,,,,SANDRA,,
-T031_025,23f7617f8d71d097a6990d78701cae57,01D971C0,,,,,,CONSEIL 4,,
-T031_026,938bce276b64c8ccdaeb079ff7a0bd84,01D971CB,,,,,,PETER,,
-T031_027,c9304d11186116eb8ff31a13f79eee30,01D971D1,,,,,,MAJOR BOB,,
-T031_028,9b43d79cd6bbb0ceec5b233c9948d8e3,01D971DA,,,,,,MORGANE,,
-T031_029,624c7e68e3b2000d4e47cef8e3dea77f,01D971E2,,,,,,ONDINE,,
-T031_030,2ee3385315ca7a9fb81f01dda93bbb59,01D971E8,,,,,,ÉRIKA,,
-T031_031,16a4947557ea337eee9ab26182223e5b,01D971EE,,,,,,JEANNINE,,
-T031_032,78e2bdf38f6cf41f4a23266a4562cffc,01D971F5,,,,,,PIERRE,,
-T031_033,a7a0068a1a9d366daeffdd2cadb09a51,01D971FB,,,,,,AUGUSTE,,
-T031_034,1b3e1ee9bff86431dea6b181365ba65f,01D97202,,,,,,BLUE,,
-T031_035,a2d9547b5d3dd9f05984475f7c926da0,01D97207,,,,,,RED,,
-T031_036,5dd33d83e6c12d7fa86bbcc31ad91ec7,01D9720B,,,,,,TOUR 2,,
-T031_037,1f4da964f8eab62e96e8cfe406e44364,01D97213,,,,,,Règles,,
-T031_038,5089ed1782d0c9b91030d8d33b50809c,01D97219,,,,,,CHÂTEAU DES CHAMPIONS DE KANTO,,
-T031_039,ea4788705e6873b424c65e91c2846b19,01D97231,,,,,,Annuler,,
-T031_040,2c70eddbef7fb1495c14dbf7b16c7e81,01D97238,,,,,,CHÂTEAU DES CHAMPIONS DE JOHTO,,
-T031_041,2025a92df9906dd78752aefebef41fab,01D97250,,,,,,#35 CHAMPION,,
-T031_042,e63f2ecbfff2491f4f6fcd227cbba3b0,01D9725B,,,,,,"<LINE,26><DIST,1>Avant d'aller plus loin, voyons ce que
+T031_013,2c70eddbef7fb1495c14dbf7b16c7e81,01D97136,,,CASTELO DOS LÍDERES DE GINÁSIO DE JOHTO,,,CHÂTEAU DES CHAMPIONS DE JOHTO,,
+T031_014,2c70eddbef7fb1495c14dbf7b16c7e81,01D9714E,,,CASTELO DOS LÍDERES DE GINÁSIO DE JOHTO,,,CHÂTEAU DES CHAMPIONS DE JOHTO,,
+T031_015,5089ed1782d0c9b91030d8d33b50809c,01D97166,,,CASTELO DOS LÍDERES DE GINÁSIO DE KANTO,,,CHÂTEAU DES CHAMPIONS DE KANTO,,
+T031_016,4139ff228feb60f97b2054fddfff7698,01D9717E,,,FALKNER,,,ALBERT,,
+T031_017,50b94f7f3eefba5f60485d968fbc7276,01D97186,,,BUGSY,,,HECTOR,,
+T031_018,42d03b370c16753093db271ffa920eee,01D9718C,,,WHITNEY,,,BLANCHE,,
+T031_019,ee109f52c7a5aeb2e9514a49ae65b21a,01D97194,,,MORTY,,,MORTIMER,,
+T031_020,5b14a4f4972d89ead612994600609a75,01D9719A,,,CHUCK,,,CHUCK,,
+T031_021,0ad8d59efe7ce5c820aa7350a5d708b2,01D971A0,,,JASMINE,,,JASMINE,,
+T031_022,d3c85110dc73081cd788a3f64a7f3dfe,01D971A8,,,EQUIPE ROCKET,,,TEAM ROCKET,,
+T031_023,6bd671f661ce0993068bab3bc8bb1a8c,01D971B4,,,PRYCE,,,FRÉDO,,
+T031_024,627d5954e41b5f6b7a1679104feb6b77,01D971BA,,,CLAIR,,,SANDRA,,
+T031_025,23f7617f8d71d097a6990d78701cae57,01D971C0,,,ELITE DOS QUATRO,,,CONSEIL 4,,
+T031_026,938bce276b64c8ccdaeb079ff7a0bd84,01D971CB,,,LANCE,,,PETER,,
+T031_027,c9304d11186116eb8ff31a13f79eee30,01D971D1,,,LT.SURGE,,,MAJOR BOB,,
+T031_028,9b43d79cd6bbb0ceec5b233c9948d8e3,01D971DA,,,SABRINA,,,MORGANE,,
+T031_029,624c7e68e3b2000d4e47cef8e3dea77f,01D971E2,,,MISTY,,,ONDINE,,
+T031_030,2ee3385315ca7a9fb81f01dda93bbb59,01D971E8,,,ERIKA,,,ÉRIKA,,
+T031_031,16a4947557ea337eee9ab26182223e5b,01D971EE,,,JANINE,,,JEANNINE,,
+T031_032,78e2bdf38f6cf41f4a23266a4562cffc,01D971F5,,,BROCK,,,PIERRE,,
+T031_033,a7a0068a1a9d366daeffdd2cadb09a51,01D971FB,,,BLAINE,,,AUGUSTE,,
+T031_034,1b3e1ee9bff86431dea6b181365ba65f,01D97202,,,BLUE,,,BLUE,,
+T031_035,a2d9547b5d3dd9f05984475f7c926da0,01D97207,,,RED,,,RED,,
+T031_036,5dd33d83e6c12d7fa86bbcc31ad91ec7,01D9720B,,,RODADA-2,,,TOUR 2,,
+T031_037,1f4da964f8eab62e96e8cfe406e44364,01D97213,,,Regras,,,Règles,,
+T031_038,5089ed1782d0c9b91030d8d33b50809c,01D97219,,,CASTELO DOS LÍDERES DE GINÁSIO DE KANTO,,,CHÂTEAU DES CHAMPIONS DE KANTO,,
+T031_039,ea4788705e6873b424c65e91c2846b19,01D97231,,,Cancelar,,,Annuler,,
+T031_040,2c70eddbef7fb1495c14dbf7b16c7e81,01D97238,,,CASTELO DOS LÍDERES DE GINÁSIO DE JOHTO,,,CHÂTEAU DES CHAMPIONS DE JOHTO,,
+T031_041,2025a92df9906dd78752aefebef41fab,01D97250,,,#35 LÍDER,,,#35 CHAMPION,,
+T031_042,e63f2ecbfff2491f4f6fcd227cbba3b0,01D9725B,,,"<LINE,26><DIST,1>Antes de continuar, vamos ver
+como você se sai contra nós, EQUIPE ROCKET!",,,"<LINE,26><DIST,1>Avant d'aller plus loin, voyons ce que
 tu vaux contre la TEAM ROCKET !",,
-T031_043,80799e855cf89f79e03a2baa69c23495,01D972BA,,,,,,"<LINE,26><DIST,1>Tu as gravi les échelons jusqu'à moi.
+T031_043,80799e855cf89f79e03a2baa69c23495,01D972BA,,,"<LINE,26><DIST,1>Você venceu todos os desafios até chegar a mim.
+Estou impressionado. Nós, a ELITE DOS QUATRO,
+vamos enfrentar você daqui em diante.",,,"<LINE,26><DIST,1>Tu as gravi les échelons jusqu'à moi.
 Impressionnant. Le CONSEIL 4
 va t'affronter à partir d'ici.",,
-T031_044,612151a29f325d7c4f3b3cc75eff4c25,01D9732E,,,,,,"<LINE,26><DIST,1>Même le CONSEIL 4 n'a pu t'arrêter.
+T031_044,612151a29f325d7c4f3b3cc75eff4c25,01D9732E,,,"<LINE,26><DIST,1>Parece que nem a ELITE DOS QUATRO conseguiu parar você.
+Sou seu último adversário no CASTELO DE JOHTO!",,,"<LINE,26><DIST,1>Même le CONSEIL 4 n'a pu t'arrêter.
 Je suis ton dernier adversaire au CHÂTEAU DE JOHTO !",,
-T031_045,d5fe41a78c0f0ead2914efdf5c5dbde0,01D973A0,,,,,,"<LINE,26><DIST,1>Tu nous as tous les huit battus. 
+T031_045,d5fe41a78c0f0ead2914efdf5c5dbde0,01D973A0,,,"<LINE,26><DIST,1>Você derrotou todos nós oito. 
+Conquistou o direito de enfrentar o treinador final
+no CASTELO DOS LÍDERES DE GINÁSIO DE KANTO.",,,"<LINE,26><DIST,1>Tu nous as tous les huit battus. 
 Tu as le droit d'affronter le dernier
 dresseur du CHÂTEAU DES CHAMPIONS DE KANTO.",,
-T031_046,717543163baed3fd90f76fd351f82fed,01D97427,,,,,,ARÈNE DE MAUVILLE,,
-T031_047,f2d6b400905efe5c7efb0ec2f52a7944,01D97432,,,,,,ARÈNE D'ÉCORCIA,,
-T031_048,2c0aad3c6904e8ffdfad685fd1916cd3,01D9743D,,,,,,ARÈNE DE DOUBLONVILLE,,
-T031_049,64957d3ffd264d46d812c8e01081666e,01D9744B,,,,,,ARÈNE DE ROSALIA,,
-T031_050,edbc81e82422ace3b0cb12e77f7a0750,01D97458,,,,,,ARÈNE D'IRISIA,,
-T031_051,25b972f6fddf9fa48ec24f3a957ef608,01D97465,,,,,,ARÈNE D'OLIVILLE,,
-T031_052,d3c85110dc73081cd788a3f64a7f3dfe,01D97471,,,,,,TEAM ROCKET,,
-T031_053,56d375d84d1c68a04cfd59c70ec343e0,01D9747D,,,,,,ARÈNE D'ACAJOU,,
-T031_054,a1cbad5fba576bf10edde1ada5515edc,01D9748A,,,,,,ARÈNE D'ÉBÈNELLE,,
-T031_055,23f7617f8d71d097a6990d78701cae57,01D97499,,,,,,CONSEIL 4,,
-T031_056,210d9833a8517282bde7dd8afadfd943,01D974A4,,,,,,ARÈNE D'ARGENTA,,
-T031_057,d9e604509af3bceb338600a87e5c2e5e,01D974AF,,,,,,ARÈNE D'AZURIA,,
-T031_058,b2bb45728a14c11c24f97733b855c2c7,01D974BC,,,,,,ARÈNE DE CARMIN SUR MER,,
-T031_059,bb3b474f42ae4197320a699f5e670109,01D974CA,,,,,,ARÈNE DE CÉLADOPOLE,,
-T031_060,ba9fa4a6860f62b88f3855eac4673f66,01D974D6,,,,,,ARÈNE DE PARMANIE,,
-T031_061,96da3a3ea1cdd678fad0f87f84a391a6,01D974E2,,,,,,ARÈNE DE SAFRANIA,,
-T031_062,989bef84289453aefc0a60dd09ca6c26,01D974EE,,,,,,ARÈNE DE CRAMOIS'ÎLE,,
-T031_063,8f9dd226eff29c7602679094f4829f3a,01D974FB,,,,,,ARÈNE DE JADELLE,,
-T031_064,a431a3ea928774cd0f2286b3b5ca5ac5,01D97508,,,,,,MAÎTRE,,
-T031_065,0d1b08c34858921bc7c662b228acb7ba,01D97511,,,,,,???,,
-T031_066,b2bcf9d6db5eadd31dd86a2318af8abc,01D97515,,,,,,"<LINE,26><DIST,1>Je m'incline. Tu as peut-être de quoi
+T031_046,717543163baed3fd90f76fd351f82fed,01D97427,,,GINÁSIO DE VIOLET,,,ARÈNE DE MAUVILLE,,
+T031_047,f2d6b400905efe5c7efb0ec2f52a7944,01D97432,,,GINÁSIO DE AZALEA,,,ARÈNE D'ÉCORCIA,,
+T031_048,2c0aad3c6904e8ffdfad685fd1916cd3,01D9743D,,,GINÁSIO DE GOLDENROD,,,ARÈNE DE DOUBLONVILLE,,
+T031_049,64957d3ffd264d46d812c8e01081666e,01D9744B,,,GINÁSIO DE ECRUTEAK,,,ARÈNE DE ROSALIA,,
+T031_050,edbc81e82422ace3b0cb12e77f7a0750,01D97458,,,GINÁSIO DE CIANWOOD,,,ARÈNE D'IRISIA,,
+T031_051,25b972f6fddf9fa48ec24f3a957ef608,01D97465,,,GINÁSIO DE OLIVINE,,,ARÈNE D'OLIVILLE,,
+T031_052,d3c85110dc73081cd788a3f64a7f3dfe,01D97471,,,EQUIPE ROCKET,,,TEAM ROCKET,,
+T031_053,56d375d84d1c68a04cfd59c70ec343e0,01D9747D,,,GINÁSIO DE MAHOGANY,,,ARÈNE D'ACAJOU,,
+T031_054,a1cbad5fba576bf10edde1ada5515edc,01D9748A,,,GINÁSIO DE BLACKTHORN,,,ARÈNE D'ÉBÈNELLE,,
+T031_055,23f7617f8d71d097a6990d78701cae57,01D97499,,,ELITE DOS QUATRO,,,CONSEIL 4,,
+T031_056,210d9833a8517282bde7dd8afadfd943,01D974A4,,,GINÁSIO DA CIDADE DE PEWTER,,,ARÈNE D'ARGENTA,,
+T031_057,d9e604509af3bceb338600a87e5c2e5e,01D974AF,,,GINÁSIO DE CERULEAN,,,ARÈNE D'AZURIA,,
+T031_058,b2bb45728a14c11c24f97733b855c2c7,01D974BC,,,GINÁSIO DE VERMILION,,,ARÈNE DE CARMIN SUR MER,,
+T031_059,bb3b474f42ae4197320a699f5e670109,01D974CA,,,GINÁSIO DE CELADON,,,ARÈNE DE CÉLADOPOLE,,
+T031_060,ba9fa4a6860f62b88f3855eac4673f66,01D974D6,,,GINÁSIO DE FUCHSIA,,,ARÈNE DE PARMANIE,,
+T031_061,96da3a3ea1cdd678fad0f87f84a391a6,01D974E2,,,GINÁSIO DE SAFFRON,,,ARÈNE DE SAFRANIA,,
+T031_062,989bef84289453aefc0a60dd09ca6c26,01D974EE,,,GINÁSIO DE CINNABAR,,,ARÈNE DE CRAMOIS'ÎLE,,
+T031_063,8f9dd226eff29c7602679094f4829f3a,01D974FB,,,GINÁSIO DE VIRIDIAN,,,ARÈNE DE JADELLE,,
+T031_064,a431a3ea928774cd0f2286b3b5ca5ac5,01D97508,,,CAMPEÃO,,,MAÎTRE,,
+T031_065,0d1b08c34858921bc7c662b228acb7ba,01D97511,,,???,,,???,,
+T031_066,b2bcf9d6db5eadd31dd86a2318af8abc,01D97515,,,"<LINE,26><DIST,1>Admito a derrota. Talvez você consiga
+vencer os LÍDERES DE GINÁSIO DE KANTO.",,,"<LINE,26><DIST,1>Je m'incline. Tu as peut-être de quoi
 vaincre les CHAMPIONS D'ARÈNE de KANTO.",,
-T031_067,a3ec5322643278e80c9247303087c5f1,01D9757A,,,,,,"<LINE,26><DIST,1>Tu es donc le dresseur qui a conquis
+T031_067,a3ec5322643278e80c9247303087c5f1,01D9757A,,,"<LINE,26><DIST,1>Então você é o treinador que conquistou
+o CASTELO DE JOHTO. Vamos, pode me enfrentar quando quiser.",,,"<LINE,26><DIST,1>Tu es donc le dresseur qui a conquis
 le CHÂTEAU DE JOHTO. Viens quand tu veux.",,
 T032_000,14ffcc5c93ee3c4ecdd27b37ff62bd7a,01D983C8,,,,,,,,
 T032_001,21d9039ce80125769c6b776057786ed6,01D98514,,,,,,,,
