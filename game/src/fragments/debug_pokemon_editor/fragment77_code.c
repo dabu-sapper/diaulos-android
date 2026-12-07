@@ -79,7 +79,7 @@ void func_8F8000D0(void *arg0, s32 arg1) {
     // slot; dropping it moves `result` to 0x2C and scores 8.
     u8 *text;
     s32 slot;
-    s32 result;
+    void *result; // PORT: a host pointer (the %s argument), not an s32
 
     if (arg1 != 0) {
         func_8004972C(0xFF, 0xFF, 0, 0xFF);
@@ -96,7 +96,7 @@ void func_8F8000D0(void *arg0, s32 arg1) {
             func_800495F8(*(u16 *)((u8 *)arg0 + 2), *(u16 *)((u8 *)arg0 + 4), 2, (const char *)D_8F8038A0, (const char *)((u8 *)arg0 + 0x10));
             if (D_8F809FB0->unk_00 != 0) {
                 slot = D_8F809FB0->unk_00;
-                result = (s32)func_8004B7A4(slot);
+                result = func_8004B7A4(slot);
                 func_800495BC(*(u16 *)((u8 *)arg0 + 2), *(u16 *)((u8 *)arg0 + 4), (const char *)D_8F8038A4, result,
                               func_8006461C(D_8F809FB0->unk_20) == 1 ? D_8F8038AC :
                               func_8006461C(D_8F809FB0->unk_20) == 2 ? D_8F8038B0 : D_8F8038B4);
@@ -1271,7 +1271,7 @@ void func_8F8031F8(s32 id) {
     D_8F809FB8 = 0;
     Input_SetRepeatController(D_80087200);
     func_8005A134(D_8F809F98);
-    GbSave_ReadRtcTimeWithSavedOffset((u8)D_8F809F98, (s32)&D_8F809FE6, (s32)&D_8F809FE8, (s32)&D_8F809FE9, (s32)&D_8F809FEA);
+    GbSave_ReadRtcTimeWithSavedOffset((u8)D_8F809F98, &D_8F809FE6, &D_8F809FE8, &D_8F809FE9, &D_8F809FEA);
     D_8F809FE4 = 0;
     func_8F8012C0((u8)D_8F809F9C);
     for (index = 0; index < 14; index++) {
