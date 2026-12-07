@@ -64,6 +64,22 @@ def main():
         bases[name] = found - start
         print("%s 0x%X" % (name, found - start))
 
+    # the Game Boy character tables (US D_80097380, three of 0x100 bytes; the same in every version) and the pointer
+    # after them, D_80097680, which picks the one used without a Game Boy cartridge
+    tables_us = 0x80097380 - US_RES
+    tables = eu.find(us[tables_us:tables_us + 0x300])
+    assert tables > 0, "Game Boy character tables not found"
+    pointer = struct.unpack(">I", eu[tables + 0x300:tables + 0x304])[0]
+    index = (pointer - (tables + US_RES)) // 0x100
+    assert 0 <= index < 3, "D_80097680 points elsewhere"
+    print("gb_char_table 0x%X" % (0x80097380 + 0x100 * index))
+
+    # the announcer's comment candidate lists (US D_80091B90): the first lists are the same in every version
+    lists_us = 0x80091B90 - US_RES
+    found = eu.find(us[lists_us + 0x10:lists_us + 0x40], lists_us)
+    assert found > 0, "comment lists not found"
+    print("comment_lists 0x%X" % (found - 0x10))
+
 
 if __name__ == "__main__":
     main()
