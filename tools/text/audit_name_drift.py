@@ -23,6 +23,20 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tables as T
 
 NAME_TABLES = ("T006", "T008", "T00A")
+# The es column takes its names from PokeAPI's Latin American set (language id 14) on request, while the extracted
+# es ROM is Spain Spanish (id 7), so the two disagree on a few names by design (Torbellino/Remolino for Whirlwind and
+# Whirlpool). Only the columns whose ROM matches the name set can be checked this way.
+ROM_ALIAS_LANGS = ("fr", "de", "it", "jp")
+# Cells where the ROM's own word for the move or item appears as ordinary prose, or where the cell is an abbreviated
+# label on purpose. Each one was read in context; the reason is why it is not drift.
+ALLOWED = {
+    ("de", "SCHNABEL", "T005_021"): "a bird's beak in the body description, not the move PEck",
+    ("it", "BAGLIORE", "T005_125"): "a glow in the body description, not the move",
+    ("it", "BAGLIORE", "T0BB_021"): "Thunder's flash, prose",
+    ("it", "BAGLIORE", "T131_021"): "Thunder's flash, prose",
+    ("it", "AUTODISTRUZ.", "T039_243"): "abbreviated label in the lesson move list",
+    ("it", "AUTODISTRUZ.", "T039_272"): "abbreviated label in the lesson move list",
+}
 MIN_WORDS = 2
 MIN_CHARS = 5
 
@@ -62,7 +76,7 @@ def main():
             by_name.setdefault(name.upper(), rid)
 
         variants = collections.defaultdict(set)
-        for rid, name in canonical.items():
+        for rid, name in (canonical.items() if lang in ROM_ALIAS_LANGS else ()):
             theirs = rom.get(rid, "").strip()
             if theirs and theirs.upper() != name.upper() and len(theirs.split()) <= 4:
                 variants[name.upper()].add((theirs.upper(), rid))
@@ -83,8 +97,21 @@ def main():
                     if interior(alt).search(cell.upper()):
                         hits[alt].append((rid, name, name_rid, cell))
 
+        allowed = 0
+        for alt in list(hits):
+            kept = []
+            for hit in hits[alt]:
+                if (lang, alt, hit[0]) in ALLOWED:
+                    allowed += 1
+                else:
+                    kept.append(hit)
+            if kept:
+                hits[alt] = kept
+            else:
+                del hits[alt]
         total = sum(len(v) for v in hits.values())
-        print(f"\n{lang}: {len(hits)} variant names still used in {total} text cells")
+        print(f"\n{lang}: {len(hits)} variant names still used in {total} text cells"
+              + (f", {allowed} allowed" if allowed else ""))
         for alt in sorted(hits, key=lambda k: -len(hits[k])):
             cells = hits[alt]
             want = canonical[cells[0][2]]

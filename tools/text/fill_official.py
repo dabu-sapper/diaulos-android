@@ -113,8 +113,15 @@ def pick(names, lang):
 
 
 def cell(value, lang):
+    """A PokeAPI name as a cell: upper case where the column is upper case, and with the straight apostrophe.
+
+    PokeAPI writes the typographic apostrophe (U+2019) in names like FARFETCH'D and COUP D'BOULE. The ROMs' own text
+    writes the straight one, and the font coverage is what the six official ROMs print, so the curly form is not known
+    to draw. The difference is typography, not the name.
+    """
     if value is None:
         return ""
+    value = value.replace("\u2019", "'")
     return value.upper() if lang in CAPS else value
 
 

@@ -42,6 +42,17 @@ ALLOWED_RANGES = (
     (0x25A0, 0x25FF),  # geometric shapes used as bullets
     (0x2640, 0x2642),  # the female and male signs, which the species lists print
 )
+# Characters inside the allowed punctuation ranges that no official ROM prints and the font is not known to draw.
+# The ROMs write the straight apostrophe (FARFETCH'D), so a name from a modern name list can arrive with the
+# typographic one and would draw as nothing; fill_official.py folds it, and this catches a hand-written cell.
+UNPRINTED = {
+    0x2018: "LEFT SINGLE QUOTATION MARK",
+    0x2019: "RIGHT SINGLE QUOTATION MARK",
+    0x201C: "LEFT DOUBLE QUOTATION MARK",
+    0x201D: "RIGHT DOUBLE QUOTATION MARK",
+    0x2013: "EN DASH",
+    0x2014: "EM DASH",
+}
 CJK_COLUMNS = ("jp", "ko", "kanji")
 # Rows that name a language carry its own script on purpose: LANGUAGE_NATIVE_JP holds 日本語 in every column.
 SKIP_IDS = ("LANGUAGE_",)
@@ -78,7 +89,9 @@ def main():
                         continue
                     if lang in CJK_COLUMNS:
                         continue
-                    if any(low <= code <= high for _, low, high in CONFUSABLE_BLOCKS):
+                    if code in UNPRINTED:
+                        key = (lang, ch, "unprinted")
+                    elif any(low <= code <= high for _, low, high in CONFUSABLE_BLOCKS):
                         key = (lang, ch, "confusable")
                     elif any(low <= code <= high for low, high in ALLOWED_RANGES):
                         continue

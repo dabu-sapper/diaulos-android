@@ -120,8 +120,14 @@ batch agent scratch) are git-ignored.
 python3 tools/text/extract_text.py <rom.z64>               # translation/rom-text/<src>.csv: your ROM's text
 python3 tools/text/extract_text.py <rom.z64> --skeleton    # add missing id/md5/address rows to translation/<src>.csv
 python3 tools/text/merge_work.py <src> <lang> <work.csv> [--write]   # merge a batch of cells, checking tokens
+python3 tools/text/fill_official.py --pokeapi ../pokeapi   # fill the name tables from a PokeAPI clone
 python3 tools/text/check_tables.py                         # format
 python3 tools/text/check_tables.py --rom <rom.z64> ...     # also md5, address and tokens against those ROMs
+python3 tools/text/check_parity.py                         # every cell's markup matches its English source
+python3 tools/text/check_glyphs.py                         # every character is one the ROMs print
+python3 tools/text/report_drift.py <lang>                  # one English line, several translations
+python3 tools/text/audit_rom_match.py                      # cells that read like the same language's ROM
+python3 tools/text/audit_name_drift.py                     # cells that name a move or item another way
 ```
 
 `check_tables.py --rom` reports a cell that matches another official ROM's own wording for the same id as a
@@ -130,6 +136,23 @@ is a review list; `--strict` turns it into a failure.
 
 ## Status
 
-Batch 1 (tables `T00C` to `T01A`: types, stat labels, status words, battle menus, badges, cup descriptions, Transfer
-Pak and controller errors, options, stadium descriptions) is translated into all seven columns: 687 strings per
-language. The remaining 17,579 strings per column are the open work, oldest-table first.
+All 331 tables are translated into all seven columns from the English source. Of the 18,266 rows, 16,875 are prose or
+labels and are filled in every column; the 861 species, move and item name rows are filled from PokeAPI for `es`, `jp`,
+`de`, `ko`, `fr` and `it` and left empty in `pt`, which falls through to the English name. The 531 cells that stay empty
+in the six filled columns are the 502 rows of the Pokédex height and weight tables (`T002`, `T003`, whose figures are ROM
+data rather than text) and 29 ids whose English string is empty in the source ROM.
+
+The columns were produced table by table by translation batches, then reconciled against each other and against the
+dumps: `check_parity.py` reports no cell whose markup or line breaks differ from its English source, `check_glyphs.py`
+reports no character outside what the ROMs print, `report_drift.py` reports no English line translated two ways (except
+three scoreboard rows in `fr` and `it` that abbreviate a place name to fit the box on purpose), and
+`audit_name_drift.py` reports no cell that names a move or an item differently from its own column's name table.
+
+Two typographic choices came out of those checks. PokeAPI writes the typographic apostrophe (`COUP D’BOULE`), which
+none of the six ROMs prints; the straight apostrophe is used instead, and `check_glyphs.py` fails a cell that carries
+the curly one. The same check fails curly double quotes and the en and em dashes: dialogue quotes are the straight
+ones, and a dash is `―` (U+2015), the one dash all the western ROMs contain.
+
+The `es` column takes its names from PokeAPI's Latin American list, so a handful of move names read differently from the
+Castilian ROM's (`TORBELLINO` for Whirlwind where the ROM has `REMOLINO`). That is the spec's dialect rule, not drift,
+and it is why `audit_name_drift.py` does not use the Castilian ROM as a source of alternative spellings for `es`.
