@@ -255,7 +255,7 @@ void func_8820CAE4(u8 slot, u8 type) {
 
 void func_8820CB74(void) {
     u32 index;
-    F31Transfer* transfer = Util_Malloc(12);
+    F31Transfer* transfer = Util_Malloc(sizeof(F31Transfer)); // PORT: was 12 (the N64 size)
 
     transfer->other = func_8820C040(1, 1 - *(u8*)D_88234710);
     transfer->slot = 1 - *(u8*)D_88234710;
