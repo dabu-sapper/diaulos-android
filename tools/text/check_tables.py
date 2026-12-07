@@ -14,9 +14,7 @@ import argparse
 import glob
 import hashlib
 import os
-import re
 import sys
-from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tables as T
@@ -24,7 +22,7 @@ import tables as T
 
 def tokens(s):
     # A positional %2$s counts as %s, so a translation may reorder the arguments.
-    return Counter(re.sub(r"^%[0-9]+\$", "%", t) for t in T.TOKEN_RE.findall(s.replace("%%", "")))
+    return T.tokens(s)
 
 
 def main():

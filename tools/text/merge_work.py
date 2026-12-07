@@ -13,16 +13,14 @@ copies the cells into that table's `<lang>` column. Without --write it only repo
 import argparse
 import csv
 import os
-import re
 import sys
-from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tables as T
 
 
 def tokens(s):
-    return Counter(re.sub(r"^%[0-9]+\$", "%", t) for t in T.TOKEN_RE.findall(s.replace("%%", "")))
+    return T.tokens(s)
 
 
 def main():

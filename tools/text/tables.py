@@ -14,6 +14,7 @@ import io
 import os
 import re
 import struct
+from collections import Counter
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", ".."))
 TABLE_DIR = os.path.join(ROOT, "translation")
@@ -45,6 +46,18 @@ ADDR_RE = re.compile(r"^([0-9A-F]{8}( [0-9A-F]{8})*)?$")
 # What a translation must keep: the ports' text tokens and printf conversions. No space flag: "100% sure" is a
 # literal percent sign followed by text, not "% s".
 TOKEN_RE = re.compile(r"<[A-Z][A-Z0-9_]*,[0-9,]*>|%(?:[0-9]+\$)?[-+0#]*[0-9]*(?:\.[0-9]+)?[hl]*[diuxXocsfp%]")
+# Escapes the archive text carries as literal backslashes rather than as tokens: \CU (clear up), \R (right
+# align), \CR (carriage return), \B, and \n (the ROM's own newline). They are drawn characters, not line
+# breaks, so a translation must keep them exactly. The command is one letter, except \CU and \CR; the words
+# glued to it (\RContinue, \RYes) are free text. Only T03E's Game Boy Tower screens use them today.
+ESCAPE_RE = re.compile(r"\\(?:C[UR]|R|B|n)")
+
+
+def tokens(s):
+    """What a translation must keep: the ports' text tokens, printf conversions and literal backslash escapes."""
+    found = Counter(re.sub(r"^%[0-9]+\$", "%", t) for t in TOKEN_RE.findall(s.replace("%%", "")))
+    found.update(ESCAPE_RE.findall(s))
+    return found
 
 
 def targets(src):
