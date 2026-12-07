@@ -36,11 +36,12 @@
 #define MS_BTN_CDOWN 0x0004
 #define MS_BTN_CANY 0x000F
 
-// func_800226C0's sounds as the dialog plays them (func_8131058C): 1 the cursor moving, 3 backing out, 5 a window
-// coming up
+// func_800226C0's sounds: 1 the cursor moving and 3 backing out (as the dialog plays them, func_8131058C), 2 the
+// confirm the menus play on A (fragment10, fragment68). (5, the sound the dialog plays when it comes up, sounds like
+// an error beep when the screen opens.)
 #define SFX_SCROLL 1
+#define SFX_OPEN 2
 #define SFX_BACK 3
-#define SFX_OPEN 5
 
 #define TEXT_SPECIES_NAMES 0 // func_8004C874 table: entry species - 1
 #define TEXT_MOVE_NAMES 6    // entry move - 1
