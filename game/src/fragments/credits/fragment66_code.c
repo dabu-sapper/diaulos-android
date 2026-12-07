@@ -19,6 +19,16 @@
 #include "40600.h"
 #include "4CC20.h"
 #include "controller.h"
+
+/* The three render targets are adjacent words (D_82E07600 + index * 4) on the N64; on the host they are three
+ * separate 8-byte variables, so the index cannot be a byte stride. */
+static GfxImage *Fragment66_RenderTarget(s32 index) {
+    switch (index) {
+    case 0: return D_82E07600;
+    case 1: return D_82E07604;
+    default: return D_82E07608;
+    }
+}
 /* Two six-word bounds records used by the event callbacks and renderer. */
 static F66OutputBounds sFirstBounds;
 static F66OutputBounds sSecondBounds;
@@ -711,7 +721,7 @@ void func_82E02658(void) {
             main_pool_pop_state(0x6A706567);
         }
         BgStage_DrawFrame();
-        func_82E02EB0(0xA0, 0x78, (*(s32 **)((u8 *)&D_82E07600 + (D_82E06164 * 4)))[2]);
+        func_82E02EB0(0xA0, 0x78, (s32)(intptr_t)Fragment66_RenderTarget(D_82E06164)->img_p); // PORT: the image pointer is still passed as an s32 (pointer truncation, separate task)
         func_82E02F00(0xA0, 0x78, D_82E06163);
     }
     GeoRender_AdvanceFrameCounter();
