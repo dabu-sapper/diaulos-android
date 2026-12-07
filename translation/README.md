@@ -63,6 +63,20 @@ Categories, types, stat labels and prose are translated per language, since they
 names have no PokeAPI entry at all (the Gen 2 berries, the apricorns, the Gen 1 mails, the HM discs) and come from the
 language batches.
 
+Where PokeAPI and a Stadium 2 ROM disagree about a name, the official game name wins, because the ROM's tables are
+fixed width and its fonts are limited: it writes `SALAMECHE` for SALAMÈCHE, `TAUBOGA` with a padding space, `MR.MIME`
+for MR. MIME, and abbreviates moves (`SOTTOMISS.`, `ATT. D'ALA`) to fit twelve columns. `tools/text/align_names.py`
+lists each disagreement with the same language's ROM and marks whether it is cosmetic or a different word; only the
+different words need a decision, and only where the official name is wrong.
+
+## No ROM text in this repository
+
+Nothing in `translation/` comes from a ROM's own bytes. Every cell is either translated from the English source or
+read from an official name list (PokeAPI for species, moves, items, abilities), and none is copied out of another
+official ROM's text. The per-language extractions in `translation/rom-text/` are git-ignored and exist only so the
+checks can compare our tables against a dump the developer already owns: they are an oracle for QA, never a source of
+cells, and the port loads the player's own ROM for any language that has one.
+
 ## Format
 
 UTF-8, RFC 4180 quoting, one header row:
