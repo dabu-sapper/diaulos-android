@@ -32106,879 +32106,995 @@ superior y blanco en la inferior?",,"Qual POKéMON é azul em cima e branco
 embaixo?",,,"Quel POKéMON est bleu au-dessus et blanc
 en dessous ?","Quale POKéMON è blu sopra e bianco
 sotto?",
-T03A_000,5f92d8f377a0200ed5e38aae905a4498,01DC0760,CONCURSO POKéMON,,QUIZ POKéMON,,,,,
-T03A_001,6c5f749309d64aaaf3a0de0b1b0a16b5,01DC076D,Pon a prueba tus conocimientos.,,Teste sua sabedoria.,,,,,
-T03A_002,935dc43044478c6420b26347b9caa89d,01DC077F,¿Aceptas el reto de tres minutos? ¿Cuántas preguntas puedes responder?,,Aceita o desafio de três minutos? Quantas perguntas você consegue responder?,,,,,
+T03A_000,5f92d8f377a0200ed5e38aae905a4498,01DC0760,CONCURSO POKéMON,,QUIZ POKéMON,,,QUIZ POKéMON,,
+T03A_001,6c5f749309d64aaaf3a0de0b1b0a16b5,01DC076D,Pon a prueba tus conocimientos.,,Teste sua sabedoria.,,,Testez votre savoir.,,
+T03A_002,935dc43044478c6420b26347b9caa89d,01DC077F,¿Aceptas el reto de tres minutos? ¿Cuántas preguntas puedes responder?,,Aceita o desafio de três minutos? Quantas perguntas você consegue responder?,,,Relèverez-vous le défi de trois minutes ? À combien de questions pouvez-vous répondre ?,,
 T03A_003,230965507e5fef15582c921ec5a42ddb,01DC07C3,"¡Prepárate para un frenético
 reto de velocidad cara a cara!",,"Prepare-se para um quiz
-acirrado e disputado!",,,,,
-T03A_004,4016a9aa4978ca2c7724e6630b146411,01DC07F9,¡Elige un nivel para comenzar el concurso!,,Escolha um nível para começar o quiz!,,,,,
-T03A_005,5d8b470ab7297b2eddbd502ee1179ffa,01DC081B,¡Oprime el botón A para unirte al desafío!,,Aperte o Botão A para entrar na disputa!,,,,,
-T03A_006,0b1242a48c592c0f17a0fcbf6b0018c0,01DC0841,¡Vaya! No puedes jugar esto a solas.,,Ué? Você não pode jogar sozinho.,,,,,
-T03A_007,9f4bf83b93dc36309cdd45226feb1f05,01DC0864,¡Te damos la bienvenida al CONCURSO POKéMON! ¿Cuántos participantes hay hoy?,,Bem-vindos ao QUIZ POKéMON! Quantos participantes hoje?,,,,,
-T03A_008,fdc0748d471bc88d393da0fd8593d685,01DC089D,Elige un nivel de dificultad.,,Escolha um nível de dificuldade.,,,,,
-T03A_009,c4ca4238a0b923820dcc509a6f75849b,01DC08B8,1,,1,,,,,
-T03A_010,3199a9c83d03c5a0c8d4a0cca204f2a0,01DC08BA,De 2 a 4,,2 a 4,,,,,
-T03A_011,7f943921724d63dc0ac9c6febf99fa88,01DC08C1,Fácil,,Fácil,,,,,
-T03A_012,960b44c579bc2f6818d2daaf9e4c16f0,01DC08C6,Normal,,Normal,,,,,
-T03A_013,3656183169810334a96b91129dc9d881,01DC08CD,Difícil,,Difícil,,,,,
-T03A_014,6a0d9eaee314c567fd72fb97ee707a36,01DC08D2,Récord,,Recorde,,,,,
-T03A_015,0fce1013ee3282cf9fff7c7989bd362b,01DC08D9,#02 preguntas,,#02 perguntas,,,,,
-T03A_016,8b92a67847f81713a18a851cfdd927fd,01DC08E7,#03 preguntas,,#03 perguntas,,,,,
-T03A_017,e6307e7e2cf9de3d6fc42d0068190c22,01DC08F5,#04 preguntas,,#04 perguntas,,,,,
-T03A_018,98671c9c291a67738609df25ea2fc27e,01DC0903,1J,,1P,,,,,
-T03A_019,a0b1a25fe5f9c46adb3da41fc5f1975d,01DC0906,2J,,2P,,,,,
-T03A_020,4eef89181d8ba4f01aa5fd9dc046bd0b,01DC0909,3J,,3P,,,,,
-T03A_021,c084ad8fe434653b1f87480af77ca90e,01DC090C,4J,,4P,,,,,
-T03A_022,e72e5a53cfa03961d3573303a204dc76,01DC090F,El más rápido,,Resposta Rápida,,,,,
-T03A_023,db17e5e5b54d408ef1697f59a5608eb2,01DC091A,Todos responden,,Todos Respondem,,,,,
-T03A_024,6ce3bdc39e544725038e0e87b771db1e,01DC092B,Preguntas,,Perguntas,,,,,
-T03A_025,636da1d35e805b00eae0fcd8333f9234,01DC0935,Jugador,,Jogador,,,,,
-T03A_026,25302150ba2b63381c0820e86efc9a8b,01DC093C,Estilo de concurso,,Estilo do Quiz,,,,,
-T03A_027,e82d3aea59159d47e2cf0e3b0edb94fe,01DC0947,Respuestas correctas,,Respostas certas,,,,,
-T03A_028,a0db49ba470c1c9ae2128c3470339153,01DC0957,Nivel,,Nível,,,,,
-T03A_029,87557f11575c0ad78e4e28abedc13b6e,01DC095D,Terminar,,Fim,,,,,
-T03A_030,c549d0ed0c2d9b71aff5a0fc456948bd,01DC0961,Quedan #03 segundos.,,#03 segundos restantes.,,,,,
-T03A_031,bd4c79acfd393fbad11cf46c0df80ae9,01DC0973,Pregunta #02,,Pergunta #02,,,,,
-T03A_032,95765c2dfda7d084715936053f502991,01DC0980,¡Eso es todo!,,É só isso!,,,,,
-T03A_033,0a1303b1f0a5c7d57fd0b7d8e8dad356,01DC098B,Volver a jugar,,Jogar de novo,,,,,
-T03A_034,6a2574825e1bc1f9c7b06d96128194e7,01DC0996,Cambiar nivel,,Mudar nível,,,,,
-T03A_035,0d82790b0612935992bd564a17ce37d6,01DC09A3,Salir,,Sair,,,,,
-T03A_036,69f37507480a6bebcfa4651cf6ea5c08,01DC09A8,¡Muy bien! ¡Se canceló el concurso!,,Tudo bem então! O quiz foi cancelado!,,,,,
-T03A_037,74db4e79c1c6e35fb2e4df8123a89186,01DC09CF,¿De qué tipo es #64?,,#64 é de que tipo de POKéMON?,,,,,
+acirrado e disputado!",,,"Préparez-vous à un quiz de vitesse
+débridé en face à face !",,
+T03A_004,4016a9aa4978ca2c7724e6630b146411,01DC07F9,¡Elige un nivel para comenzar el concurso!,,Escolha um nível para começar o quiz!,,,Choisissez un niveau pour commencer le quiz !,,
+T03A_005,5d8b470ab7297b2eddbd502ee1179ffa,01DC081B,¡Oprime el botón A para unirte al desafío!,,Aperte o Botão A para entrar na disputa!,,,Pressez le Bouton A pour rejoindre la mêlée !,,
+T03A_006,0b1242a48c592c0f17a0fcbf6b0018c0,01DC0841,¡Vaya! No puedes jugar esto a solas.,,Ué? Você não pode jogar sozinho.,,,Oh ? Vous ne pouvez pas jouer seul à celui-ci.,,
+T03A_007,9f4bf83b93dc36309cdd45226feb1f05,01DC0864,¡Te damos la bienvenida al CONCURSO POKéMON! ¿Cuántos participantes hay hoy?,,Bem-vindos ao QUIZ POKéMON! Quantos participantes hoje?,,,Bienvenue au QUIZ POKéMON ! Combien de concurrents aujourd'hui ?,,
+T03A_008,fdc0748d471bc88d393da0fd8593d685,01DC089D,Elige un nivel de dificultad.,,Escolha um nível de dificuldade.,,,Choisissez un niveau de difficulté.,,
+T03A_009,c4ca4238a0b923820dcc509a6f75849b,01DC08B8,1,,1,,,1,,
+T03A_010,3199a9c83d03c5a0c8d4a0cca204f2a0,01DC08BA,De 2 a 4,,2 a 4,,,2 à 4,,
+T03A_011,7f943921724d63dc0ac9c6febf99fa88,01DC08C1,Fácil,,Fácil,,,Facile,,
+T03A_012,960b44c579bc2f6818d2daaf9e4c16f0,01DC08C6,Normal,,Normal,,,Normal,,
+T03A_013,3656183169810334a96b91129dc9d881,01DC08CD,Difícil,,Difícil,,,Difficile,,
+T03A_014,6a0d9eaee314c567fd72fb97ee707a36,01DC08D2,Récord,,Recorde,,,Record,,
+T03A_015,0fce1013ee3282cf9fff7c7989bd362b,01DC08D9,#02 preguntas,,#02 perguntas,,,#02 questions,,
+T03A_016,8b92a67847f81713a18a851cfdd927fd,01DC08E7,#03 preguntas,,#03 perguntas,,,#03 questions,,
+T03A_017,e6307e7e2cf9de3d6fc42d0068190c22,01DC08F5,#04 preguntas,,#04 perguntas,,,#04 questions,,
+T03A_018,98671c9c291a67738609df25ea2fc27e,01DC0903,1J,,1P,,,1J,,
+T03A_019,a0b1a25fe5f9c46adb3da41fc5f1975d,01DC0906,2J,,2P,,,2J,,
+T03A_020,4eef89181d8ba4f01aa5fd9dc046bd0b,01DC0909,3J,,3P,,,3J,,
+T03A_021,c084ad8fe434653b1f87480af77ca90e,01DC090C,4J,,4P,,,4J,,
+T03A_022,e72e5a53cfa03961d3573303a204dc76,01DC090F,El más rápido,,Resposta Rápida,,,Questions de rapidité,,
+T03A_023,db17e5e5b54d408ef1697f59a5608eb2,01DC091A,Todos responden,,Todos Respondem,,,Tout le monde répond,,
+T03A_024,6ce3bdc39e544725038e0e87b771db1e,01DC092B,Preguntas,,Perguntas,,,Questions,,
+T03A_025,636da1d35e805b00eae0fcd8333f9234,01DC0935,Jugador,,Jogador,,,Joueur,,
+T03A_026,25302150ba2b63381c0820e86efc9a8b,01DC093C,Estilo de concurso,,Estilo do Quiz,,,Style de quiz,,
+T03A_027,e82d3aea59159d47e2cf0e3b0edb94fe,01DC0947,Respuestas correctas,,Respostas certas,,,Bonnes réponses,,
+T03A_028,a0db49ba470c1c9ae2128c3470339153,01DC0957,Nivel,,Nível,,,Niveau,,
+T03A_029,87557f11575c0ad78e4e28abedc13b6e,01DC095D,Terminar,,Fim,,,Fin,,
+T03A_030,c549d0ed0c2d9b71aff5a0fc456948bd,01DC0961,Quedan #03 segundos.,,#03 segundos restantes.,,,#03 secondes restantes.,,
+T03A_031,bd4c79acfd393fbad11cf46c0df80ae9,01DC0973,Pregunta #02,,Pergunta #02,,,Question #02,,
+T03A_032,95765c2dfda7d084715936053f502991,01DC0980,¡Eso es todo!,,É só isso!,,,Ça suffit !,,
+T03A_033,0a1303b1f0a5c7d57fd0b7d8e8dad356,01DC098B,Volver a jugar,,Jogar de novo,,,Rejouer,,
+T03A_034,6a2574825e1bc1f9c7b06d96128194e7,01DC0996,Cambiar nivel,,Mudar nível,,,Changer de niveau,,
+T03A_035,0d82790b0612935992bd564a17ce37d6,01DC09A3,Salir,,Sair,,,Quitter,,
+T03A_036,69f37507480a6bebcfa4651cf6ea5c08,01DC09A8,¡Muy bien! ¡Se canceló el concurso!,,Tudo bem então! O quiz foi cancelado!,,,OK ! Le quiz est annulé !,,
+T03A_037,74db4e79c1c6e35fb2e4df8123a89186,01DC09CF,¿De qué tipo es #64?,,#64 é de que tipo de POKéMON?,,,De quel type est #64 ?,,
 T03A_038,cd815b554bb7204421eda1a8dd3552eb,01DC09ED,"¿Contra qué tipo de POKéMON son débiles los de tipo #20
 ?",,"POKéMON do tipo #20 são fracos contra
-qual dos seguintes?",,,,,
+qual dos seguintes?",,,"Les POKéMON de type #20 sont vulnérables
+à quoi parmi les suivants ?",,
 T03A_039,bb28d474ab1da95b847ea1482df12e03,01DC0A27,"¿Cuál de estos POKéMON
 es de tipo #15?",,"Qual dos seguintes é um POKéMON
-do tipo #15?",,,,,
+do tipo #15?",,,"Lequel des suivants est un POKéMON
+de type #15 ?",,
 T03A_040,5049ed5babeb74c8d2877cac6d09fcbc,01DC0A55,"¿Cuál de estos objetos se necesita para
 que #64 evolucione?",,"Qual destes itens é necessário para um
-POKéMON evoluir para #64?",,,,,
+POKéMON evoluir para #64?",,,"Lequel de ces objets est nécessaire pour faire
+évoluer un POKéMON en #64 ?",,
 T03A_041,8c363a9a4e21bea623ccdf3c92b3aef5,01DC0A98,"¿Cuál de estos POKéMON evolucionará si
 es muy leal a su entrenador cuando
 sube de nivel?",,"Qual destes POKéMON evolui se tiver
 muita lealdade ao Treinador ao subir
-de nível?",,,,,
+de nível?",,,"Lequel de ces POKéMON évoluera s'il est
+très loyal envers son dresseur en
+montant de niveau ?",,
 T03A_042,cd815b554bb7204421eda1a8dd3552eb,01DC0AF1,"¿Contra qué tipo de POKéMON son débiles los de tipo #20
 ?",,"POKéMON do tipo #20 são fracos contra
-qual dos seguintes?",,,,,
+qual dos seguintes?",,,"Les POKéMON de type #20 sont vulnérables
+à quoi parmi les suivants ?",,
 T03A_044,5049ed5babeb74c8d2877cac6d09fcbc,01DC0B2C,"¿Cuál de estos objetos se necesita para
 que #64 evolucione?",,"Qual destes itens é necessário para um
-POKéMON evoluir para #64?",,,,,
+POKéMON evoluir para #64?",,,"Lequel de ces objets est nécessaire pour faire
+évoluer un POKéMON en #64 ?",,
 T03A_045,8c363a9a4e21bea623ccdf3c92b3aef5,01DC0B6F,"¿Cuál de estos POKéMON evolucionará si
 es muy leal a su entrenador cuando
 sube de nivel?",,"Qual destes POKéMON evolui se tiver
 muita lealdade ao Treinador ao subir
-de nível?",,,,,
+de nível?",,,"Lequel de ces POKéMON évoluera s'il est
+très loyal envers son dresseur en
+montant de niveau ?",,
 T03A_046,a87d70b5bd290e11143fbc338105e389,01DC0BC8,"¿A qué LÍDER DE GIMNASIO se le conoce
 como #38?",,"Qual líder de ginásio é conhecido como
-#38?",,,,,
+#38?",,,"Quel CHAMPION D'ARÈNE est surnommé
+#38 ?",,
 T03A_047,c3bb7ef6fec808450439aed0b2bdef01,01DC0BF0,"¿Qué tipo de POKéMON usa el
 LÍDER DE GIMNASIO #47?",,"Que tipo de POKéMON o líder de ginásio
-#47 usa?",,,,,
+#47 usa?",,,"De quel type de POKéMON le
+CHAMPION D'ARÈNE #47 se sert-il ?",,
 T03A_048,4d853e72f51d26388785577fa12f0fab,01DC0C25,"¿En qué ciudad está el #15
 ?",,"O #15 fica
-em qual cidade?",,,,,
+em qual cidade?",,,"Le #15 se trouve
+dans quelle ville ?",,
 T03A_049,8b07e10fc44bac280c1d34a9eb7f75f1,01DC0C47,"¿Cuál de estas cosas se relaciona
 con «#38»?",,"Qual dos seguintes está associado
-a ""#38""?",,,,,
+a ""#38""?",,,"Lequel des suivants est associé
+à ""#38"" ?",,
 T03A_050,e2f58d6020d12cb90db72bafc8541e73,01DC0C78,"¿Entre
 #65 y dónde navega el BARCO RÁPIDO?",,"O NAVIO RÁPIDO navega entre
-#65 e onde?",,,,,
+#65 e onde?",,,"Le BATEAU EXPRESS navigue entre
+#65 et où ?",,
 T03A_051,d9c58a539b7197d28b046b3986bfac4b,01DC0CA3,"¿Entre
 #65 y dónde viaja el TREN IMÁN?",,"O TREM MAGNÉTICO viaja entre
-#65 e onde?",,,,,
-T03A_052,82fb89bb2c245eab735fc9b720a38928,01DC0CD3,¿Dónde se puede atrapar a HO-OH?,,Onde é possível capturar HO-OH?,,,,,
-T03A_053,e237250b399946e134d09c1352f187d3,01DC0CEE,¿Dónde se puede atrapar a LUGIA?,,Onde é possível capturar LUGIA?,,,,,
-T03A_054,758fb1f90860cc6b974ef38f42b282cd,01DC0D09,¿Dónde está el hábitat de UNOWN?,,Onde fica o habitat dos UNOWN?,,,,,
+#65 e onde?",,,"Le TRAIN AIMANT circule entre
+#65 et où ?",,
+T03A_052,82fb89bb2c245eab735fc9b720a38928,01DC0CD3,¿Dónde se puede atrapar a HO-OH?,,Onde é possível capturar HO-OH?,,,Où HO-OH peut-il être capturé ?,,
+T03A_053,e237250b399946e134d09c1352f187d3,01DC0CEE,¿Dónde se puede atrapar a LUGIA?,,Onde é possível capturar LUGIA?,,,Où LUGIA peut-il être capturé ?,,
+T03A_054,758fb1f90860cc6b974ef38f42b282cd,01DC0D09,¿Dónde está el hábitat de UNOWN?,,Onde fica o habitat dos UNOWN?,,,Où est l'habitat des ZARBI ?,,
 T03A_055,0fb5fc2981875d1eb4e74a72237b8233,01DC0D23,"¿Qué día aparecen CLEFAIRY en
 MONTE MOON?",,"CLEFAIRY aparece no MT. MOON em
-que dia?",,,,,
+que dia?",,,"MÉLOFÉE apparaît au MONT SÉLÉNITE
+quel jour ?",,
 T03A_056,55968ae263c6a9ab03c903f9f888781f,01DC0D4D,"¿Qué día aparecen LAPRAS en
 CUEVA UNIÓN?",,"LAPRAS aparece na UNION CAVE em
-que dia?",,,,,
+que dia?",,,"LOKHLASS apparaît dans les CAVES JUMELLES
+quel jour ?",,
 T03A_057,c65703054d29f4f80cec2d1109ffe9fd,01DC0D77,"¿Qué POKéMON aparece en los paneles deslizantes
 de las RUINAS ALFA?",,"Qual POKéMON está representado nos painéis
-deslizantes nas RUINS OF ALPH.",,,,,
-T03A_058,47ba992cd1c49d36911d156faac62a15,01DC0DB9,¿Qué POKéMON bloquea la RUTA 36?,,Qual POKéMON bloqueia a ROUTE 36?,,,,,
+deslizantes nas RUINS OF ALPH.",,,"Quel POKéMON est représenté sur des panneaux
+coulissants dans les RUINES D'ALPHA ?",,
+T03A_058,47ba992cd1c49d36911d156faac62a15,01DC0DB9,¿Qué POKéMON bloquea la RUTA 36?,,Qual POKéMON bloqueia a ROUTE 36?,,,Quel POKéMON bloque la ROUTE 36 ?,,
 T03A_059,9d2e792de796c2eacb739067a537e70e,01DC0DD8,"¿Qué BONGURI se puede usar para hacer un
 #65?",,"Qual FRUTO pode ser usado para fazer um
-#65?",,,,,
+#65?",,,"Quel NOIGRUME peut être utilisé pour faire
+un #65 ?",,
 T03A_060,47ead9df23e5bcb8f346ad25d95c5320,01DC0E02,"¿Para hacer qué Pokébola se usa #65
 ?",,"O #65 é
-usado para fazer qual BOLA?",,,,,
+usado para fazer qual BOLA?",,,"#65 est
+utilisé pour faire quelle BALL ?",,
 T03A_061,c0b69274d62b53676eb9e21c3d8799cb,01DC0E22,"«#15»
 ¿Qué objeto es?",,"""#15""
-Que item é esse?",,,,,
+Que item é esse?",,,"""#15""
+Quel est cet objet ?",,
 T03A_062,71e6864452731dbc17c912e6337bc419,01DC0E3B,"Obtienes una MT
 al derrotar a #47.
 ¿Qué movimiento contiene?",,"Você ganha um TM
 ao derrotar #47.
-Qual golpe ela contém?",,,,,
-T03A_063,b21a23d17a54eea3f572d2323e3765ff,01DC0E70,¿Dónde entrena el REY KARATE?,,Onde o KARATE KING treina?,,,,,
+Qual golpe ela contém?",,,"Vous obtenez une CT
+en battant #47.
+Quelle capacité contient-elle ?",,
+T03A_063,b21a23d17a54eea3f572d2323e3765ff,01DC0E70,¿Dónde entrena el REY KARATE?,,Onde o KARATE KING treina?,,,Où s'entraîne le ROI DU KARATÉ ?,,
 T03A_064,0abb960a17356437ea22d34c3d9c202d,01DC0E92,"¿Quién dijo
 «#15»?",,"Quem disse
-""#15""?",,,,,
-T03A_065,01bdc0644112b078d7d21204931a1013,01DC0EA2,¿Qué POKéMON es #20?,,Qual POKéMON é o #20?,,,,,
-T03A_066,039e2cfa15d5c330d7925c25588884c9,01DC0EB8,¿Cuánto mide #20?,,Qual é a altura do #20?,,,,,
-T03A_067,140e62b3bcdb8303fe888c931c8c0663,01DC0ECE,¿Cuánto pesa #20?,,Qual é o peso do #20?,,,,,
+""#15""?",,,"Qui a dit
+""#15"" ?",,
+T03A_065,01bdc0644112b078d7d21204931a1013,01DC0EA2,¿Qué POKéMON es #20?,,Qual POKéMON é o #20?,,,Quel POKéMON est #20 ?,,
+T03A_066,039e2cfa15d5c330d7925c25588884c9,01DC0EB8,¿Cuánto mide #20?,,Qual é a altura do #20?,,,Quelle est la taille de #20 ?,,
+T03A_067,140e62b3bcdb8303fe888c931c8c0663,01DC0ECE,¿Cuánto pesa #20?,,Qual é o peso do #20?,,,Quel est le poids de #20 ?,,
 T03A_068,c7e702ffd44efc5608d2eca16058a0e8,01DC0EE4,"¿En qué categoría aparece #64
 en la POKéDEX?",,"Qual categoria é atribuída ao #64
-na Pokédex?",,,,,
+na Pokédex?",,,"Sous quelle catégorie #64 est-il
+répertorié dans le POKéDEX ?",,
 T03A_069,79d57a87faca046c906dca74afbb1e87,01DC0F13,"¿Qué POKéMON se puede atrapar en el
 Concurso de captura de bichos?",,"Qual POKéMON pode ser capturado no
-Concurso de Captura de Insetos?",,,,,
+Concurso de Captura de Insetos?",,,"Quel POKéMON peut être capturé au
+Concours de Capture d'Insectes ?",,
 T03A_070,722ac48dd330b7bdc8e0b7e637ac0994,01DC0F4C,"Si quedas en el puesto #47 en el
 Concurso de captura de bichos, ¿cuál de estos
 premios ganas?",,"Se você ficar em #47º lugar no
 Concurso de Captura de Insetos, qual destes
-prêmios você ganha?",,,,,
+prêmios você ganha?",,,"Si vous terminez n° #47 au
+Concours de Capture d'Insectes, lequel de ces
+prix gagnez-vous ?",,
 T03A_071,0e2aaf6f44f68cc0a5c7bc9a48d419ea,01DC0F9E,"¿Qué POKéMON puede aprender
 #65?",,"Qual POKéMON pode aprender
-#65?",,,,,
-T03A_072,a3aa8c91ff9078baff98f0ed92a93c2c,01DC0FBB,¿Qué POKéMON puede aprender SOL MATUTINO?,,Qual POKéMON pode aprender MORNING SUN?,,,,,
-T03A_073,7751d05358908d07235a2f4138bc6f3b,01DC0FE0,¿Qué POKéMON puede aprender LLAVE VITAL?,,Qual POKéMON pode aprender VITAL THROW?,,,,,
-T03A_074,de83519d75298140f2253c4611160195,01DC1005,¿Qué POKéMON puede aprender SUPERCOLMILLO?,,Qual POKéMON pode aprender SUPER FANG?,,,,,
-T03A_075,3f155883a5e9187e3aafdfa51c78844d,01DC1029,¿Qué POKéMON puede aprender AEROCHORRO?,,Qual POKéMON pode aprender AEROBLAST?,,,,,
-T03A_076,1c8fb8c2115ddddf2a2bcd09077d7461,01DC104C,¿Qué POKéMON puede aprender AFILAR?,,Qual POKéMON pode aprender SHARPEN?,,,,,
-T03A_077,01bdc0644112b078d7d21204931a1013,01DC106D,¿Qué POKéMON es #20?,,Qual POKéMON é o #20?,,,,,
-T03A_078,fb52504283eda587eb1cf2d48c3812f8,01DC1083,¿Qué POKéMON puede aprender TENAZA?,,Qual POKéMON pode aprender CLAMP?,,,,,
-T03A_079,9cd695ef9db1e8a8048d490c71d4ff5d,01DC10A2,¿Qué POKéMON puede aprender ESPORAS?,,Qual POKéMON pode aprender SPORE?,,,,,
-T03A_080,e328b151b537c4b5edd50651d9b9b54b,01DC10C1,¿Qué POKéMON puede aprender TELARAÑA?,,Qual POKéMON pode aprender SPIDER WEB?,,,,,
-T03A_081,fca13a5ba964eea3b32d143639ad9536,01DC10E5,¿Qué POKéMON puede aprender MARTILLAZO?,,Qual POKéMON pode aprender CRABHAMMER?,,,,,
-T03A_082,3c0698d03b558ea094a298a25ee3bab7,01DC1109,¿Qué POKéMON puede aprender ATAQUE CELESTIAL?,,Qual POKéMON pode aprender SKY ATTACK?,,,,,
+#65?",,,"Quel POKéMON peut apprendre
+#65 ?",,
+T03A_072,a3aa8c91ff9078baff98f0ed92a93c2c,01DC0FBB,¿Qué POKéMON puede aprender SOL MATUTINO?,,Qual POKéMON pode aprender MORNING SUN?,,,Quel POKéMON peut apprendre AURORE ?,,
+T03A_073,7751d05358908d07235a2f4138bc6f3b,01DC0FE0,¿Qué POKéMON puede aprender LLAVE VITAL?,,Qual POKéMON pode aprender VITAL THROW?,,,Quel POKéMON peut apprendre CORPS PERDU ?,,
+T03A_074,de83519d75298140f2253c4611160195,01DC1005,¿Qué POKéMON puede aprender SUPERCOLMILLO?,,Qual POKéMON pode aprender SUPER FANG?,,,Quel POKéMON peut apprendre CROC FATAL ?,,
+T03A_075,3f155883a5e9187e3aafdfa51c78844d,01DC1029,¿Qué POKéMON puede aprender AEROCHORRO?,,Qual POKéMON pode aprender AEROBLAST?,,,Quel POKéMON peut apprendre AÉROBLAST ?,,
+T03A_076,1c8fb8c2115ddddf2a2bcd09077d7461,01DC104C,¿Qué POKéMON puede aprender AFILAR?,,Qual POKéMON pode aprender SHARPEN?,,,Quel POKéMON peut apprendre AFFÛTAGE ?,,
+T03A_077,01bdc0644112b078d7d21204931a1013,01DC106D,¿Qué POKéMON es #20?,,Qual POKéMON é o #20?,,,Quel POKéMON est #20 ?,,
+T03A_078,fb52504283eda587eb1cf2d48c3812f8,01DC1083,¿Qué POKéMON puede aprender TENAZA?,,Qual POKéMON pode aprender CLAMP?,,,Quel POKéMON peut apprendre CLAQUOIR ?,,
+T03A_079,9cd695ef9db1e8a8048d490c71d4ff5d,01DC10A2,¿Qué POKéMON puede aprender ESPORAS?,,Qual POKéMON pode aprender SPORE?,,,Quel POKéMON peut apprendre SPORE ?,,
+T03A_080,e328b151b537c4b5edd50651d9b9b54b,01DC10C1,¿Qué POKéMON puede aprender TELARAÑA?,,Qual POKéMON pode aprender SPIDER WEB?,,,Quel POKéMON peut apprendre TOILE ?,,
+T03A_081,fca13a5ba964eea3b32d143639ad9536,01DC10E5,¿Qué POKéMON puede aprender MARTILLAZO?,,Qual POKéMON pode aprender CRABHAMMER?,,,Quel POKéMON peut apprendre PINCE-MASSE ?,,
+T03A_082,3c0698d03b558ea094a298a25ee3bab7,01DC1109,¿Qué POKéMON puede aprender ATAQUE CELESTIAL?,,Qual POKéMON pode aprender SKY ATTACK?,,,Quel POKéMON peut apprendre PIQUÉ ?,,
 T03A_083,d1a6f6a3d5dd29fe8d16fef5bddbf520,01DC112D,"¿Qué POKéMON puede aprender
 VELOCIDAD EXTREMA?",,"Qual POKéMON pode aprender
-EXTREMESPEED?",,,,,
-T03A_084,cc227fd943187d623c0e867b0eb33bee,01DC1153,¿Qué POKéMON puede aprender BOCETO?,,Qual POKéMON pode aprender SKETCH?,,,,,
-T03A_085,91ab6fe0426b4fc5b0f8e1e9b5b4c6e1,01DC1173,¿Qué POKéMON puede aprender KINÉTICO?,,Qual POKéMON pode aprender KINESIS?,,,,,
-T03A_086,df14aec86ffae5555bbed6f0328a5202,01DC1194,¿Qué POKéMON puede aprender FUEGO SAGRADO?,,Qual POKéMON pode aprender SACRED FIRE?,,,,,
-T03A_087,74aa3caf42ae002bcc5c79273c44167e,01DC11B9,¿Qué POKéMON puede aprender DOBLE AGUIJÓN?,,Qual POKéMON pode aprender TWINEEDLE?,,,,,
-T03A_088,6379962514f721ebf52ced2119debd41,01DC11DC,¿Qué POKéMON puede aprender OVOCURACIÓN?,,Qual POKéMON pode aprender SOFTBOILED?,,,,,
-T03A_089,997b52f2cdc4b0950e43ac0ce969eb8e,01DC1200,¿Qué POKéMON puede aprender BOMBARDEO?,,Qual POKéMON pode aprender BARRAGE?,,,,,
-T03A_090,ad562aee968218f26a0776671d49541f,01DC1221,¿Qué POKéMON puede aprender CONVERSIÓN?,,Qual POKéMON pode aprender CONVERSION?,,,,,
+EXTREMESPEED?",,,"Quel POKéMON peut apprendre
+VIT. EXTRÊME ?",,
+T03A_084,cc227fd943187d623c0e867b0eb33bee,01DC1153,¿Qué POKéMON puede aprender BOCETO?,,Qual POKéMON pode aprender SKETCH?,,,Quel POKéMON peut apprendre GRIBOUILLE ?,,
+T03A_085,91ab6fe0426b4fc5b0f8e1e9b5b4c6e1,01DC1173,¿Qué POKéMON puede aprender KINÉTICO?,,Qual POKéMON pode aprender KINESIS?,,,Quel POKéMON peut apprendre TÉLÉKINÉSIE ?,,
+T03A_086,df14aec86ffae5555bbed6f0328a5202,01DC1194,¿Qué POKéMON puede aprender FUEGO SAGRADO?,,Qual POKéMON pode aprender SACRED FIRE?,,,Quel POKéMON peut apprendre FEU SACRÉ ?,,
+T03A_087,74aa3caf42ae002bcc5c79273c44167e,01DC11B9,¿Qué POKéMON puede aprender DOBLE AGUIJÓN?,,Qual POKéMON pode aprender TWINEEDLE?,,,Quel POKéMON peut apprendre DOUBLE-DARD ?,,
+T03A_088,6379962514f721ebf52ced2119debd41,01DC11DC,¿Qué POKéMON puede aprender OVOCURACIÓN?,,Qual POKéMON pode aprender SOFTBOILED?,,,Quel POKéMON peut apprendre E-COQUE ?,,
+T03A_089,997b52f2cdc4b0950e43ac0ce969eb8e,01DC1200,¿Qué POKéMON puede aprender BOMBARDEO?,,Qual POKéMON pode aprender BARRAGE?,,,Quel POKéMON peut apprendre PILONNAGE ?,,
+T03A_090,ad562aee968218f26a0776671d49541f,01DC1221,¿Qué POKéMON puede aprender CONVERSIÓN?,,Qual POKéMON pode aprender CONVERSION?,,,Quel POKéMON peut apprendre ADAPTATION ?,,
 T03A_091,a660cecff82c86c9e4b4d2b35c80f1ea,01DC1245,"¿Qué POKéMON puede aprender
 CONVERSIÓN2?",,"Qual POKéMON pode aprender
-CONVERSION2?",,,,,
-T03A_092,cdeb8907dbc3d41417d1618b79420ca8,01DC126A,¿Qué POKéMON puede aprender PATADA SALTO?,,Qual POKéMON pode aprender JUMP KICK?,,,,,
-T03A_093,3d50e848c9ef3f85dd3573e0fa70ea63,01DC128D,¿Qué POKéMON puede aprender TRIPLE PATADA?,,Qual POKéMON pode aprender TRIPLE KICK?,,,,,
-T03A_094,4c771f21c7422bbe0ca43f3579de0877,01DC12B2,¿Qué POKéMON puede aprender HIPERCOLMILLO?,,Qual POKéMON pode aprender HYPER FANG?,,,,,
-T03A_095,003c2cf33910f28df762639463af87b7,01DC12D6,¿Qué POKéMON puede aprender PUÑO MAREO?,,Qual POKéMON pode aprender DIZZYPUNCH?,,,,,
-T03A_096,e00e5f46c80b405602a5036cf7134947,01DC12FA,¿Qué POKéMON puede aprender TRANSFORMACIÓN?,,Qual POKéMON pode aprender TRANSFORM?,,,,,
-T03A_097,54dd57e45399105b2a1275fd5e3eb751,01DC131D,¿Qué POKéMON puede aprender HUESO VELOZ?,,Qual POKéMON pode aprender BONE RUSH?,,,,,
-T03A_098,ec8ef8246224f7d832f929723ca85f88,01DC1340,¿Qué POKéMON puede aprender MAZA DE HUESO?,,Qual POKéMON pode aprender BONE CLUB?,,,,,
-T03A_099,d90aa54da1fcfdf5c7f00c88d96c10c3,01DC1363,¿Qué POKéMON puede aprender HUESOMERANG?,,Qual POKéMON pode aprender BONEMERANG?,,,,,
-T03A_100,44f948599c9b16fe6a9835ab9be987a5,01DC1387,¿Qué POKéMON puede aprender PÚAS?,,Qual POKéMON pode aprender SPIKES?,,,,,
-T03A_101,3fb89e5836e9a4b074b9bd0217213fa7,01DC13A7,¿Qué POKéMON puede aprender LICUADO?,,Qual POKéMON pode aprender MILK DRINK?,,,,,
+CONVERSION2?",,,"Quel POKéMON peut apprendre
+ADAPTATION2 ?",,
+T03A_092,cdeb8907dbc3d41417d1618b79420ca8,01DC126A,¿Qué POKéMON puede aprender PATADA SALTO?,,Qual POKéMON pode aprender JUMP KICK?,,,Quel POKéMON peut apprendre PIED SAUTÉ ?,,
+T03A_093,3d50e848c9ef3f85dd3573e0fa70ea63,01DC128D,¿Qué POKéMON puede aprender TRIPLE PATADA?,,Qual POKéMON pode aprender TRIPLE KICK?,,,Quel POKéMON peut apprendre TRIPLE PIED ?,,
+T03A_094,4c771f21c7422bbe0ca43f3579de0877,01DC12B2,¿Qué POKéMON puede aprender HIPERCOLMILLO?,,Qual POKéMON pode aprender HYPER FANG?,,,Quel POKéMON peut apprendre CROC DE MORT ?,,
+T03A_095,003c2cf33910f28df762639463af87b7,01DC12D6,¿Qué POKéMON puede aprender PUÑO MAREO?,,Qual POKéMON pode aprender DIZZYPUNCH?,,,Quel POKéMON peut apprendre UPPERCUT ?,,
+T03A_096,e00e5f46c80b405602a5036cf7134947,01DC12FA,¿Qué POKéMON puede aprender TRANSFORMACIÓN?,,Qual POKéMON pode aprender TRANSFORM?,,,Quel POKéMON peut apprendre MORPHING ?,,
+T03A_097,54dd57e45399105b2a1275fd5e3eb751,01DC131D,¿Qué POKéMON puede aprender HUESO VELOZ?,,Qual POKéMON pode aprender BONE RUSH?,,,Quel POKéMON peut apprendre CHARGE OS ?,,
+T03A_098,ec8ef8246224f7d832f929723ca85f88,01DC1340,¿Qué POKéMON puede aprender MAZA DE HUESO?,,Qual POKéMON pode aprender BONE CLUB?,,,Quel POKéMON peut apprendre MASSE D'OS ?,,
+T03A_099,d90aa54da1fcfdf5c7f00c88d96c10c3,01DC1363,¿Qué POKéMON puede aprender HUESOMERANG?,,Qual POKéMON pode aprender BONEMERANG?,,,Quel POKéMON peut apprendre OSMERANG ?,,
+T03A_100,44f948599c9b16fe6a9835ab9be987a5,01DC1387,¿Qué POKéMON puede aprender PÚAS?,,Qual POKéMON pode aprender SPIKES?,,,Quel POKéMON peut apprendre PICOTS ?,,
+T03A_101,3fb89e5836e9a4b074b9bd0217213fa7,01DC13A7,¿Qué POKéMON puede aprender LICUADO?,,Qual POKéMON pode aprender MILK DRINK?,,,Quel POKéMON peut apprendre LAIT À BOIRE ?,,
 T03A_102,b2162cdaac5267c7e1f6c1f7332f77a4,01DC13CB,"¿Qué POKéMON puede aprender MEGACUERNO al
 subir de nivel?",,"Qual POKéMON pode aprender MEGAHORN ao
-subir de nível?",,,,,
+subir de nível?",,,"Quel POKéMON peut apprendre
+MÉGACORNE en montant de niveau ?",,
 T03A_103,d109c88e80f56b8c7465becb5e9d65f2,01DC13FC,"¿Qué POKéMON puede aprender
 #65 al subir de nivel?",,"Qual POKéMON pode aprender
-#65 ao subir de nível?",,,,,
+#65 ao subir de nível?",,,"Quel POKéMON peut apprendre
+#65 en montant de niveau ?",,
 T03A_104,6378501e3d8511687115099131f32950,01DC1428,"¿Qué POKéMON puede aprender PALIZA al
 subir de nivel?",,"Qual POKéMON pode aprender BEAT UP ao
-subir de nível?",,,,,
+subir de nível?",,,"Quel POKéMON peut apprendre BASTON
+en montant de niveau ?",,
 T03A_105,86be9a8e5663da84aebb021c83441a23,01DC1458,"¿Qué POKéMON conoce #65
 cuando está en estado salvaje?",,"Qual POKéMON sabe #65
-quando está na natureza?",,,,,
+quando está na natureza?",,,"Quel POKéMON connaît #65
+à l'état sauvage ?",,
 T03A_106,05772facdb8520b14d87dfae65374c32,01DC1482,"¿Qué POKéMON puede aprender BOMBA LODO
 al subir de nivel?",,"Quais POKéMON aprendem SLUDGE BOMB
-subindo de nível?",,,,,
+subindo de nível?",,,"Quel POKéMON peut apprendre
+BOMB-BEURK en montant de niveau ?",,
 T03A_107,5d96775750bf35f0a750af69d8b031dd,01DC14B6,"¿Qué POKéMON puede aprender SUPERPUÑO
 al subir de nivel?",,"Quais POKéMON aprendem MACH PUNCH
-subindo de nível?",,,,,
+subindo de nível?",,,"Quel POKéMON peut apprendre
+MACH PUNCH en montant de niveau ?",,
 T03A_108,7108467d49f97359f76714e7e814951a,01DC14E9,"¿Qué POKéMON conoce PODER OCULTO
 cuando está en estado salvaje?",,"Qual POKéMON selvagem sabe
-HIDDEN POWER?",,,,,
+HIDDEN POWER?",,,"Quel POKéMON connaît PUIS. CACHÉE
+à l'état sauvage ?",,
 T03A_109,4e5990f101a3ee69993cadfcfdfa4e87,01DC151C,"¿Qué POKéMON puede aprender GARRA DE METAL
 al subir de nivel?",,"Quais POKéMON aprendem METAL CLAW
-subindo de nível?",,,,,
+subindo de nível?",,,"Quel POKéMON peut apprendre
+GRIFFE ACIER en montant de niveau ?",,
 T03A_110,6f44e333c21d40e4db4f8e43766502fa,01DC154F,"¿Qué POKéMON conoce MÍMICA cuando está
 en estado salvaje?",,"Qual POKéMON sabe MIMIC quando está na
-natureza?",,,,,
+natureza?",,,"Quel POKéMON connaît COPIE
+à l'état sauvage ?",,
 T03A_111,997dec82d1e3de6602e2aaac906de44d,01DC157B,"¿Qué POKéMON puede aprender CABEZAZO
 al subir de nivel?",,"Quais POKéMON aprendem SKULL BASH
-subindo de nível?",,,,,
+subindo de nível?",,,"Quel POKéMON peut apprendre
+COUD'KRÂNE en montant de niveau ?",,
 T03A_112,fb7cca52d2c88d482fdcc7279c7ab92a,01DC15AE,"¿Qué POKéMON solo se puede atrapar
 usando #65 en un árbol?",,"Qual POKéMON só pode ser capturado
-usando #65 numa árvore?",,,,,
+usando #65 numa árvore?",,,"Quel POKéMON ne peut être capturé qu'en
+utilisant #65 sur un arbre ?",,
 T03A_113,6e8b94b5d06443fc392f5134fc91bc07,01DC15E7,"¿Qué POKéMON solo se puede atrapar en
 la versión Plata?",,"Qual POKéMON só pode ser capturado
-na versão Silver?",,,,,
+na versão Silver?",,,"Quel POKéMON ne peut être capturé que
+dans la version Argent ?",,
 T03A_114,cb1c87d07095211191e5574815450e83,01DC161F,"¿Qué POKéMON solo se puede atrapar en
 la versión Oro?",,"Qual POKéMON só pode ser capturado
-na versão Gold?",,,,,
+na versão Gold?",,,"Quel POKéMON ne peut être capturé que
+dans la version Or ?",,
 T03A_115,c7890669735d867f67705525d4ad2896,01DC1655,"¿Cuál de estos movimientos se puede
 aprender usando #67?",,"Qual dos golpes a seguir pode ser
-aprendido usando #67?",,,,,
+aprendido usando #67?",,,"Laquelle de ces capacités peut être
+apprise avec #67 ?",,
 T03A_116,e6e1997a763a3507bb3fcdda967fb1f5,01DC168C,"¿Qué te da #47
 de los HERMANOS DE LA SEMANA
 cuando lo encuentras?",,"O que #47
 DOS IRMÃOS DA SEMANA
-lhe dá?",,,,,
+lhe dá?",,,"Que vous donne
+#47 des FRÈRES
+DE LA SEMAINE ?",,
 T03A_117,1b89befb34cca1971f8dbf1ca68d3118,01DC16B9,"¿Dónde puedes encontrar a #47
 de los HERMANOS DE LA SEMANA?",,"Onde você encontra #47
-DOS IRMÃOS DA SEMANA?",,,,,
+DOS IRMÃOS DA SEMANA?",,,"Où trouver #47
+des FRÈRES DE LA SEMAINE ?",,
 T03A_118,549420439c4fc355044c8a85f65b5a14,01DC16E6,"¿Cuánto cuesta comprar
 #65?",,"Quanto custa comprar
-#65?",,,,,
+#65?",,,"Combien coûte l'achat de
+#65 ?",,
 T03A_119,034c5b3e13a1c3e9910af03416ab9427,01DC1708,"Si se alinean los símbolos #64 en una máquina
 tragamonedas, ¿cuántas monedas obtienes?",,"Se três ícones #64 se alinharem numa
-máquina caça-níqueis, quantas moedas você ganha?",,,,,
+máquina caça-níqueis, quantas moedas você ganha?",,,"Si des icônes #64 s'alignent sur une machine à sous,
+combien de jetons gagnez-vous ?",,
 T03A_120,4a9f87ddfe7fecec7ff626326d0f360a,01DC174B,"¿Cuál de estos POKéMON es el
 más grande?",,"Qual dos POKéMON a seguir é o
-maior?",,,,,
+maior?",,,"Lequel de ces POKéMON est le
+plus grand ?",,
 T03A_121,eb3a7481bb3aaf47d4d81fcb5370f06a,01DC177A,"¿Cuál de estos POKéMON es el
 más pesado?",,"Qual dos POKéMON a seguir é o
-mais pesado?",,,,,
+mais pesado?",,,"Lequel de ces POKéMON est le
+plus lourd ?",,
 T03A_122,5a09a375f38f66eec2f0db9aec000ea3,01DC17AA,"¿Cuál de estos POKéMON es el
 más pequeño?",,"Qual dos POKéMON a seguir é o
-menor?",,,,,
+menor?",,,"Lequel de ces POKéMON est le plus
+petit ?",,
 T03A_123,67176ead8a4ab59637b5ddd50e6f2bd5,01DC17DA,"¿Cuál de estos POKéMON es el
 más ligero?",,"Qual dos POKéMON a seguir é o
-mais leve?",,,,,
-T03A_124,59294ad1f09e16402b5d8553a9abfd44,01DC180A,¿Qué POKéMON mide lo mismo que #20?,,Qual POKéMON tem a mesma altura que #20?,,,,,
-T03A_125,696e45b2afd4dcf1351a2a9c11e619ec,01DC1833,¿Qué MT se puede comprar en una TIENDA?,,Qual TM dá para comprar numa LOJA?,,,,,
+mais leve?",,,"Lequel de ces POKéMON est le plus
+léger ?",,
+T03A_124,59294ad1f09e16402b5d8553a9abfd44,01DC180A,¿Qué POKéMON mide lo mismo que #20?,,Qual POKéMON tem a mesma altura que #20?,,,Quel POKéMON a la même taille que #20 ?,,
+T03A_125,696e45b2afd4dcf1351a2a9c11e619ec,01DC1833,¿Qué MT se puede comprar en una TIENDA?,,Qual TM dá para comprar numa LOJA?,,,Quelle CT peut être achetée dans une BOUTIQUE ?,,
 T03A_126,b258350eb6402e46507dfd0627f8abfb,01DC1855,"¿Qué MT se puede conseguir en un
 CASINO?",,"Qual TM pode ser obtida no
-CASSINO?",,,,,
+CASSINO?",,,"Quelle CT peut être obtenue dans
+un CASINO ?",,
 T03A_127,e74e52e6e40d054b51725dc927dfc10a,01DC1880,"¿Qué MT obtienes al derrotar a
 #64?",,"Qual TM você recebe ao derrotar
-#64?",,,,,
-T03A_128,717543163baed3fd90f76fd351f82fed,01DC18A7,GIMNASIO VIOLETA,,GINÁSIO DE VIOLET,,,,,
-T03A_129,f2d6b400905efe5c7efb0ec2f52a7944,01DC18B2,GIMNASIO AZÁLEA,,GINÁSIO DE AZALEA,,,,,
-T03A_130,2c0aad3c6904e8ffdfad685fd1916cd3,01DC18BD,GIMNASIO CAÑA DORADA,,GINÁSIO DE GOLDENROD,,,,,
-T03A_131,64957d3ffd264d46d812c8e01081666e,01DC18CB,GIMNASIO IRIS,,GINÁSIO DE ECRUTEAK,,,,,
-T03A_132,edbc81e82422ace3b0cb12e77f7a0750,01DC18D8,GIMNASIO ORQUÍDEA,,GINÁSIO DE CIANWOOD,,,,,
-T03A_133,25b972f6fddf9fa48ec24f3a957ef608,01DC18E5,GIMNASIO OLIVO,,GINÁSIO DE OLIVINE,,,,,
-T03A_134,56d375d84d1c68a04cfd59c70ec343e0,01DC18F1,GIMNASIO CAOBA,,GINÁSIO DE MAHOGANY,,,,,
-T03A_135,a1cbad5fba576bf10edde1ada5515edc,01DC18FE,GIMNASIO ESPINANEGRA,,GINÁSIO DE BLACKTHORN,,,,,
-T03A_136,b2bb45728a14c11c24f97733b855c2c7,01DC190D,GIMNASIO CARMÍN,,GINÁSIO DE VERMILION,,,,,
-T03A_137,96da3a3ea1cdd678fad0f87f84a391a6,01DC191B,GIMNASIO AZAFRÁN,,GINÁSIO DE SAFFRON,,,,,
-T03A_138,bb3b474f42ae4197320a699f5e670109,01DC1927,GIMNASIO AZULONA,,GINÁSIO DE CELADON,,,,,
-T03A_139,ba9fa4a6860f62b88f3855eac4673f66,01DC1933,GIMNASIO FUCSIA,,GINÁSIO DE FUCHSIA,,,,,
-T03A_140,d9e604509af3bceb338600a87e5c2e5e,01DC193F,GIMNASIO CELESTE,,GINÁSIO DE CERULEAN,,,,,
-T03A_141,210d9833a8517282bde7dd8afadfd943,01DC194C,GIMNASIO PLATEADA,,GINÁSIO DE PEWTER,,,,,
-T03A_142,19c0d6262540c28b148b4abc7fee03b3,01DC1957,ISLA CANELA,,CINNABAR,,,,,
-T03A_143,8cf66b3a011835c430ffda1d17d2d699,01DC1960,CIUDAD VERDE,,VIRIDIAN,,,,,
-T03A_144,06d2a86f57706f32fcab8876567b64aa,01DC1969,«El elegante maestro de los POKéMON Voladores»,,"""O Elegante Mestre dos POKéMON Voadores""",,,,,
-T03A_145,1516b1e60317dddad5ef2f64c796edf4,01DC1990,«La enciclopedia andante de los POKéMON Insecto»,,"""A Enciclopédia Ambulante dos POKéMON Inseto""",,,,,
-T03A_146,4199c45f01d96eec53d9ca0172c7e8a6,01DC19B7,«La chica increíblemente bonita»,,"""A Garota Incrivelmente Bonita""",,,,,
-T03A_147,1cb4f7692bb959918148b40a61a71d3d,01DC19D4,«La mística vidente del futuro»,,"""A Mística Vidente do Futuro""",,,,,
-T03A_148,000d8989c8d2cf213572da74b153aafa,01DC19F4,«Sus puños rugientes hablan por él»,,"""Seus Punhos Estrondosos Falam por Si""",,,,,
-T03A_149,d72cb1dbbd0990259fbcb87ef2a81f87,01DC1A17,«La chica de defensa acorazada»,,"""A Garota de Defesa de Aço""",,,,,
-T03A_150,05c38ea4856feaa3f7334e17b65aba79,01DC1A35,«El maestro de la dureza del invierno»,,"""O Professor da Dureza do Inverno""",,,,,
-T03A_151,d120f8a8f4fc804b2a1552c1a42df48e,01DC1A59,«La bendecida usuaria de POKéMON Dragón»,,"""O Abençoado Usuário de POKéMON Dragão""",,,,,
-T03A_152,b7042a2f3a240542cf5e332057deefd0,01DC1A7E,«El relámpago estadounidense»,,"""O Americano Elétrico""",,,,,
-T03A_153,b48164b00ebf930df7fd3ae330c0e332,01DC1A97,«El maestro de los POKéMON Psíquicos»,,"""O Mestre dos POKéMON Psíquicos""",,,,,
-T03A_154,8f18e01c9bf34e91d9d991f3cb49d93c,01DC1AB7,«La princesa amante de la naturaleza»,,"""A Princesa que Ama a Natureza""",,,,,
-T03A_155,0ea0f7b6387bae8e362d63ed067a914b,01DC1AD4,«El maestro ninja venenoso»,,"""O Mestre Ninja Venenoso""",,,,,
-T03A_156,2e40f250794394203b53c2eea8105ff9,01DC1AF1,«La sirena tomboy»,,"""A Sereia Moleca""",,,,,
-T03A_157,dfbf029b606bf58473d412747cf38aee,01DC1B09,«El entrenador de POKéMON sólido como una roca»,,"""O Treinador POKéMON firme como uma rocha""",,,,,
-T03A_158,4139ff228feb60f97b2054fddfff7698,01DC1B2A,FALKNER,,FALKNER,,,,,
-T03A_159,50b94f7f3eefba5f60485d968fbc7276,01DC1B32,BUGSY,,BUGSY,,,,,
-T03A_160,42d03b370c16753093db271ffa920eee,01DC1B38,WHITNEY,,WHITNEY,,,,,
-T03A_161,ee109f52c7a5aeb2e9514a49ae65b21a,01DC1B40,MORTY,,MORTY,,,,,
-T03A_162,5b14a4f4972d89ead612994600609a75,01DC1B46,CHUCK,,CHUCK,,,,,
-T03A_163,0ad8d59efe7ce5c820aa7350a5d708b2,01DC1B4C,JASMINE,,JASMINE,,,,,
-T03A_164,6bd671f661ce0993068bab3bc8bb1a8c,01DC1B54,PRYCE,,PRYCE,,,,,
-T03A_165,627d5954e41b5f6b7a1679104feb6b77,01DC1B5A,CLAIR,,CLAIR,,,,,
-T03A_166,4de076b70c15df32b72d11f4304f55eb,01DC1B60,LT. SURGE,,LT. SURGE,,,,,
-T03A_167,9b43d79cd6bbb0ceec5b233c9948d8e3,01DC1B6A,SABRINA,,SABRINA,,,,,
-T03A_168,2ee3385315ca7a9fb81f01dda93bbb59,01DC1B72,ERIKA,,ERIKA,,,,,
-T03A_169,16a4947557ea337eee9ab26182223e5b,01DC1B78,SACHIKO,,JANINE,,,,,
-T03A_170,624c7e68e3b2000d4e47cef8e3dea77f,01DC1B7F,MISTY,,MISTY,,,,,
-T03A_171,78e2bdf38f6cf41f4a23266a4562cffc,01DC1B85,BROCK,,BROCK,,,,,
-T03A_172,a7a0068a1a9d366daeffdd2cadb09a51,01DC1B8B,BLAINE,,BLAINE,,,,,
-T03A_173,1b3e1ee9bff86431dea6b181365ba65f,01DC1B92,AZUL,,BLUE,,,,,
-T03A_174,92abd84e4bfcf1a679c713575bf54add,01DC1B97,RIVAL,,RIVAL,,,,,
-T03A_175,a2d9547b5d3dd9f05984475f7c926da0,01DC1B9D,RED,,RED,,,,,
-T03A_176,c054805353e791b21fd3cd89f61cdf97,01DC1BA1,MENTO,,WILL,,,,,
-T03A_177,bbb60922f65df9e9bd5939c3093fbc32,01DC1BA6,KOGA,,KOGA,,,,,
-T03A_178,87166944679ff8a5b4c59af2e0cef56a,01DC1BAB,BRUNO,,BRUNO,,,,,
-T03A_179,1fc7247432c12bf3ee34ecca1a89b41d,01DC1BB1,KAREN,,KAREN,,,,,
-T03A_180,938bce276b64c8ccdaeb079ff7a0bd84,01DC1BB7,LANCE,,LANCE,,,,,
-T03A_181,64d72720678ea9b0cba8500e59cc1f2f,01DC1BBD,LABORATORIO POKéMON DE ELM,,LABORATÓRIO POKéMON DO PROF. ELM,,,,,
-T03A_182,0e7e76ec65b886303023dbde2850419d,01DC1BCD,CASA DEL CABALLERO GUÍA,,CASA DO SENHOR GUIA,,,,,
-T03A_183,961ed529066d887a72fdccc96ca3bc48,01DC1BE0,ACADEMIA POKéMON DE EARL,,ACADEMIA POKéMON DO EARL,,,,,
-T03A_184,7de88c4925b65389bb163dcbc8d8d963,01DC1BF7,TORRE BELLSPROUT,,TORRE BROTINHO,,,,,
-T03A_185,62026c9a8b991512474a3369deeb2550,01DC1C04,POZO SLOWPOKE,,POÇO DO SLOWPOKE,,,,,
-T03A_186,c6302b049b96ad262aa499f10a731471,01DC1C12,CASA DE KURT,,CASA DO KURT,,,,,
-T03A_187,71d6ff27029fe570b6caf0f7786ea87a,01DC1C1F,TIENDA DEPARTAMENTAL DE JOHTO,,LOJA DE DEPARTAMENTOS DE JOHTO,,,,,
-T03A_188,21a0ad66d539b00db8a0dc106bf3eab3,01DC1C33,CASINO DE JOHTO,,CASSINO DE JOHTO,,,,,
-T03A_189,25299e950d9ba5aa4a00377dd9fb54e3,01DC1C47,ESTACIÓN DEL TREN MAGNÉTICO DE JOHTO,,ESTAÇÃO DO TREM MAGNÉTICO DE JOHTO,,,,,
-T03A_190,c3d4e5ba69d889627e3eb365a2dae8fe,01DC1C64,CASA DE BILL,,CASA DO BILL,,,,,
-T03A_191,24d61210b31856f55eb802cb2c070222,01DC1C71,HERBOLARIO,,LOJA DE ERVAS,,,,,
-T03A_192,c3ad40dd09b6d7138bc39d62fca5a64e,01DC1C7D,TIENDA DE OFERTAS,,LOJA DE OFERTAS,,,,,
-T03A_193,17c07de7f6cd4b3690a16a9639f0bb70,01DC1C8A,SALÓN POKéMON,,SALÃO POKéMON,,,,,
-T03A_194,f443eb23a87102fdc4497c3791a0f0a9,01DC1C98,TORRE RADIO,,TORRE DE RÁDIO,,,,,
-T03A_195,694cfb485712fe90df29ce01661cb6a4,01DC1CA4,TIENDA DE BICICLETAS,,LOJA DE BICICLETAS,,,,,
-T03A_196,9438b4af3fe8bea39412e994fd4fce6a,01DC1CAE,EVALUADOR DE NOMBRES DE JOHTO,,AVALIADOR DE NOMES DE JOHTO,,,,,
-T03A_197,c75d7a8702ae23c246181050cb7c1af6,01DC1CC1,TEATRO DE DANZA,,TEATRO DE DANÇA,,,,,
-T03A_198,76cc4d74e5357b0f2204b4ce4473096e,01DC1CCF,TORRE QUEMADA,,TORRE QUEIMADA,,,,,
-T03A_199,59379809bb74653048aafd305b85082d,01DC1CDC,TORRE HOJALATA,,TORRE DE LATÃO,,,,,
-T03A_200,c9bc50925cd8ecc8bba075cabbaa577a,01DC1CE6,MUELLE DEL BARCO RÁPIDO DE JOHTO,,PIER DO NAVIO EXPRESSO DE JOHTO,,,,,
-T03A_201,254e263e15d4869976ac453fcbc82324,01DC1CFD,FARO,,FAROL,,,,,
-T03A_202,0f43e4bb1e4271c0c2cf953cb1ce1d22,01DC1D08,FARMACIA CON 500 AÑOS DE TRADICIÓN,,UMA FARMÁCIA COM 500 ANOS DE TRADIÇÃO,,,,,
-T03A_203,cb1b681287856e654764750ab095d151,01DC1D2F,ESTUDIO FOTOGRÁFICO,,ESTÚDIO FOTOGRÁFICO,,,,,
-T03A_204,983d6d1f0dee5416adf3f9898a3a5bf5,01DC1D3C,CASA DEL POKéMANÍACO,,CASA DO FÃ DE POKéMON,,,,,
-T03A_205,ec474000e9fbcdb450896ae1af276e2f,01DC1D4F,ESCONDITE DEL EQUIPO ROCKET,,ESCONDERIJO DA EQUIPE ROCKET,,,,,
-T03A_206,995ce47c9662a1b51c0c866dd53b3447,01DC1D63,CASA DEL QUITAMOVIMIENTOS,,CASA DO REMOVEDOR DE GOLPES,,,,,
-T03A_207,cf9dbab74ab0cd8620dcb3c0eb12ca6d,01DC1D78,GUARIDA DRAGÓN,,COVIL DO DRAGÃO,,,,,
-T03A_208,f12f1d168866b8c5bd662a2f2135f15d,01DC1D85,CLUB DE FANS POKéMON,,CLUBE DE FÃS DE POKéMON,,,,,
-T03A_209,d1e392306b5551c91b2c58bcd939ac2d,01DC1D96,CUEVA DIGLETT,,CAVERNA DOS DIGLETT,,,,,
-T03A_210,a495eae8ead60e9a0268d06dfc936d98,01DC1DA5,PUERTO DE KANTO,,PORTO DE KANTO,,,,,
-T03A_211,340cecc4ba66a2c409aa3b5e9441458b,01DC1DB2,ESTACIÓN DEL TREN MAGNÉTICO DE KANTO,,ESTAÇÃO DO TREM MAGNÉTICO DE KANTO,,,,,
-T03A_212,4422cf4946c7c325d8e701082d101b14,01DC1DCF,DOJO DE PELEA,,DOJO DE LUTAS,,,,,
-T03A_213,60cf704af45e2a37773f4eaa61c24b93,01DC1DDD,CASA DEL SR. PSÍQUICO,,CASA DO SR. PSÍQUICO,,,,,
-T03A_214,14d1389c31637092e30053c32468dbc7,01DC1DF1,EDIFICIO DE OFICINAS DE SILPH CO.,,EDIFÍCIO DE ESCRITÓRIOS DA SILPH CO.,,,,,
-T03A_215,e3d29547903afa30b684ca34ad233702,01DC1E0B,TIENDA DEPARTAMENTAL DE KANTO,,LOJA DE DEPARTAMENTOS DE KANTO,,,,,
-T03A_216,21a0ad66d539b00db8a0dc106bf3eab3,01DC1E1F,CASINO DE JOHTO,,CASSINO DE JOHTO,,,,,
-T03A_217,11322da5f05f9fb9f5ec14a95498b4b7,01DC1E33,ZONA SAFARI,,ZONA SAFÁRI,,,,,
-T03A_218,06dbe2e3ea3aaced7cd25470bfc70c16,01DC1E3F,CASA POKéMON,,CASA POKéMON,,,,,
-T03A_219,123710729e8734778d6e65434ec980f2,01DC1E4D,ESTACIÓN DE RADIO DE KANTO,,RÁDIO DE KANTO,,,,,
-T03A_220,dc3d8d2b7f63f1ec83d8cb327f6d2444,01DC1E61,CASA DE LAS ALMAS,,CASA DAS ALMAS,,,,,
-T03A_221,ebc92f1fe1d655c38bb34a466163c21c,01DC1E6C,EVALUADOR DE NOMBRES DE KANTO,,AVALIADOR DE NOMES DE KANTO,,,,,
-T03A_222,43fb0cd686603db61bd978c4273e2362,01DC1E7F,MUSEO DE CIENCIA,,MUSEU DE CIÊNCIAS,,,,,
-T03A_223,c1d7c71d12c7c3405f5ee07065e157e6,01DC1E91,CASA DEL ENTRENADOR,,CASA DO TREINADOR,,,,,
-T03A_224,e83f439e503528277109627539017853,01DC1E9F,LABORATORIO POKéMON DE OAK,,LABORATÓRIO POKéMON DO PROF. CARVALHO,,,,,
+#64?",,,"Quelle CT gagnez-vous en battant
+#64 ?",,
+T03A_128,717543163baed3fd90f76fd351f82fed,01DC18A7,GIMNASIO VIOLETA,,GINÁSIO DE VIOLET,,,MAUVILLE,,
+T03A_129,f2d6b400905efe5c7efb0ec2f52a7944,01DC18B2,GIMNASIO AZÁLEA,,GINÁSIO DE AZALEA,,,ÉCORCIA,,
+T03A_130,2c0aad3c6904e8ffdfad685fd1916cd3,01DC18BD,GIMNASIO CAÑA DORADA,,GINÁSIO DE GOLDENROD,,,DOUBLONVILLE,,
+T03A_131,64957d3ffd264d46d812c8e01081666e,01DC18CB,GIMNASIO IRIS,,GINÁSIO DE ECRUTEAK,,,ROSALIA,,
+T03A_132,edbc81e82422ace3b0cb12e77f7a0750,01DC18D8,GIMNASIO ORQUÍDEA,,GINÁSIO DE CIANWOOD,,,IRISIA,,
+T03A_133,25b972f6fddf9fa48ec24f3a957ef608,01DC18E5,GIMNASIO OLIVO,,GINÁSIO DE OLIVINE,,,OLIVILLE,,
+T03A_134,56d375d84d1c68a04cfd59c70ec343e0,01DC18F1,GIMNASIO CAOBA,,GINÁSIO DE MAHOGANY,,,ACAJOU,,
+T03A_135,a1cbad5fba576bf10edde1ada5515edc,01DC18FE,GIMNASIO ESPINANEGRA,,GINÁSIO DE BLACKTHORN,,,ÉBENELLE,,
+T03A_136,b2bb45728a14c11c24f97733b855c2c7,01DC190D,GIMNASIO CARMÍN,,GINÁSIO DE VERMILION,,,CARMIN SUR MER,,
+T03A_137,96da3a3ea1cdd678fad0f87f84a391a6,01DC191B,GIMNASIO AZAFRÁN,,GINÁSIO DE SAFFRON,,,SAFRANIA,,
+T03A_138,bb3b474f42ae4197320a699f5e670109,01DC1927,GIMNASIO AZULONA,,GINÁSIO DE CELADON,,,CÉLADOPOLE,,
+T03A_139,ba9fa4a6860f62b88f3855eac4673f66,01DC1933,GIMNASIO FUCSIA,,GINÁSIO DE FUCHSIA,,,PARMANIE,,
+T03A_140,d9e604509af3bceb338600a87e5c2e5e,01DC193F,GIMNASIO CELESTE,,GINÁSIO DE CERULEAN,,,AZURIA,,
+T03A_141,210d9833a8517282bde7dd8afadfd943,01DC194C,GIMNASIO PLATEADA,,GINÁSIO DE PEWTER,,,ARGENTA,,
+T03A_142,19c0d6262540c28b148b4abc7fee03b3,01DC1957,ISLA CANELA,,CINNABAR,,,CRAMOIS'ILE,,
+T03A_143,8cf66b3a011835c430ffda1d17d2d699,01DC1960,CIUDAD VERDE,,VIRIDIAN,,,JADIELLE,,
+T03A_144,06d2a86f57706f32fcab8876567b64aa,01DC1969,«El elegante maestro de los POKéMON Voladores»,,"""O Elegante Mestre dos POKéMON Voadores""",,,"""Le maître élégant des POKéMON volants""",,
+T03A_145,1516b1e60317dddad5ef2f64c796edf4,01DC1990,«La enciclopedia andante de los POKéMON Insecto»,,"""A Enciclopédia Ambulante dos POKéMON Inseto""",,,"""L'encyclopédie ambulante des POKéMON insecte""",,
+T03A_146,4199c45f01d96eec53d9ca0172c7e8a6,01DC19B7,«La chica increíblemente bonita»,,"""A Garota Incrivelmente Bonita""",,,"""La fille incroyablement jolie""",,
+T03A_147,1cb4f7692bb959918148b40a61a71d3d,01DC19D4,«La mística vidente del futuro»,,"""A Mística Vidente do Futuro""",,,"""Le voyant mystique de l'avenir""",,
+T03A_148,000d8989c8d2cf213572da74b153aafa,01DC19F4,«Sus puños rugientes hablan por él»,,"""Seus Punhos Estrondosos Falam por Si""",,,"""Ses poings rugissants parlent pour lui""",,
+T03A_149,d72cb1dbbd0990259fbcb87ef2a81f87,01DC1A17,«La chica de defensa acorazada»,,"""A Garota de Defesa de Aço""",,,"""La fille à la défense d'acier""",,
+T03A_150,05c38ea4856feaa3f7334e17b65aba79,01DC1A35,«El maestro de la dureza del invierno»,,"""O Professor da Dureza do Inverno""",,,"""Le professeur de la rudesse de l'hiver""",,
+T03A_151,d120f8a8f4fc804b2a1552c1a42df48e,01DC1A59,«La bendecida usuaria de POKéMON Dragón»,,"""O Abençoado Usuário de POKéMON Dragão""",,,"""L'utilisateur béni des POKéMON dragon""",,
+T03A_152,b7042a2f3a240542cf5e332057deefd0,01DC1A7E,«El relámpago estadounidense»,,"""O Americano Elétrico""",,,"""L'Américain de la foudre""",,
+T03A_153,b48164b00ebf930df7fd3ae330c0e332,01DC1A97,«El maestro de los POKéMON Psíquicos»,,"""O Mestre dos POKéMON Psíquicos""",,,"""Le maître des POKéMON psy""",,
+T03A_154,8f18e01c9bf34e91d9d991f3cb49d93c,01DC1AB7,«La princesa amante de la naturaleza»,,"""A Princesa que Ama a Natureza""",,,"""La princesse amoureuse de la nature""",,
+T03A_155,0ea0f7b6387bae8e362d63ed067a914b,01DC1AD4,«El maestro ninja venenoso»,,"""O Mestre Ninja Venenoso""",,,"""Le maître ninja empoisonneur""",,
+T03A_156,2e40f250794394203b53c2eea8105ff9,01DC1AF1,«La sirena tomboy»,,"""A Sereia Moleca""",,,"""La petite sirène garçon manqué""",,
+T03A_157,dfbf029b606bf58473d412747cf38aee,01DC1B09,«El entrenador de POKéMON sólido como una roca»,,"""O Treinador POKéMON firme como uma rocha""",,,"""Le dresseur au corps de roche""",,
+T03A_158,4139ff228feb60f97b2054fddfff7698,01DC1B2A,FALKNER,,FALKNER,,,ALBERT,,
+T03A_159,50b94f7f3eefba5f60485d968fbc7276,01DC1B32,BUGSY,,BUGSY,,,HECTOR,,
+T03A_160,42d03b370c16753093db271ffa920eee,01DC1B38,WHITNEY,,WHITNEY,,,BLANCHE,,
+T03A_161,ee109f52c7a5aeb2e9514a49ae65b21a,01DC1B40,MORTY,,MORTY,,,MORTIMER,,
+T03A_162,5b14a4f4972d89ead612994600609a75,01DC1B46,CHUCK,,CHUCK,,,CHUCK,,
+T03A_163,0ad8d59efe7ce5c820aa7350a5d708b2,01DC1B4C,JASMINE,,JASMINE,,,JASMINE,,
+T03A_164,6bd671f661ce0993068bab3bc8bb1a8c,01DC1B54,PRYCE,,PRYCE,,,FRÉDO,,
+T03A_165,627d5954e41b5f6b7a1679104feb6b77,01DC1B5A,CLAIR,,CLAIR,,,SANDRA,,
+T03A_166,4de076b70c15df32b72d11f4304f55eb,01DC1B60,LT. SURGE,,LT. SURGE,,,MAJOR BOB,,
+T03A_167,9b43d79cd6bbb0ceec5b233c9948d8e3,01DC1B6A,SABRINA,,SABRINA,,,MORGANE,,
+T03A_168,2ee3385315ca7a9fb81f01dda93bbb59,01DC1B72,ERIKA,,ERIKA,,,ERIKA,,
+T03A_169,16a4947557ea337eee9ab26182223e5b,01DC1B78,SACHIKO,,JANINE,,,JEANNINE,,
+T03A_170,624c7e68e3b2000d4e47cef8e3dea77f,01DC1B7F,MISTY,,MISTY,,,ONDINE,,
+T03A_171,78e2bdf38f6cf41f4a23266a4562cffc,01DC1B85,BROCK,,BROCK,,,PIERRE,,
+T03A_172,a7a0068a1a9d366daeffdd2cadb09a51,01DC1B8B,BLAINE,,BLAINE,,,AUGUSTE,,
+T03A_173,1b3e1ee9bff86431dea6b181365ba65f,01DC1B92,AZUL,,BLUE,,,BLUE,,
+T03A_174,92abd84e4bfcf1a679c713575bf54add,01DC1B97,RIVAL,,RIVAL,,,RIVAL,,
+T03A_175,a2d9547b5d3dd9f05984475f7c926da0,01DC1B9D,RED,,RED,,,RED,,
+T03A_176,c054805353e791b21fd3cd89f61cdf97,01DC1BA1,MENTO,,WILL,,,CLÉMENT,,
+T03A_177,bbb60922f65df9e9bd5939c3093fbc32,01DC1BA6,KOGA,,KOGA,,,KOGA,,
+T03A_178,87166944679ff8a5b4c59af2e0cef56a,01DC1BAB,BRUNO,,BRUNO,,,ALDO,,
+T03A_179,1fc7247432c12bf3ee34ecca1a89b41d,01DC1BB1,KAREN,,KAREN,,,MARION,,
+T03A_180,938bce276b64c8ccdaeb079ff7a0bd84,01DC1BB7,LANCE,,LANCE,,,PETER,,
+T03A_181,64d72720678ea9b0cba8500e59cc1f2f,01DC1BBD,LABORATORIO POKéMON DE ELM,,LABORATÓRIO POKéMON DO PROF. ELM,,,LABO POKéMON D'ORME,,
+T03A_182,0e7e76ec65b886303023dbde2850419d,01DC1BCD,CASA DEL CABALLERO GUÍA,,CASA DO SENHOR GUIA,,,MAISON DU GUIDE,,
+T03A_183,961ed529066d887a72fdccc96ca3bc48,01DC1BE0,ACADEMIA POKéMON DE EARL,,ACADEMIA POKéMON DO EARL,,,ACADÉMIE POKéMON DE THÉOPHILE,,
+T03A_184,7de88c4925b65389bb163dcbc8d8d963,01DC1BF7,TORRE BELLSPROUT,,TORRE BROTINHO,,,TOUR CHÉTIFLOR,,
+T03A_185,62026c9a8b991512474a3369deeb2550,01DC1C04,POZO SLOWPOKE,,POÇO DO SLOWPOKE,,,PUITS RAMOLOSS,,
+T03A_186,c6302b049b96ad262aa499f10a731471,01DC1C12,CASA DE KURT,,CASA DO KURT,,,MAISON DE FARGAS,,
+T03A_187,71d6ff27029fe570b6caf0f7786ea87a,01DC1C1F,TIENDA DEPARTAMENTAL DE JOHTO,,LOJA DE DEPARTAMENTOS DE JOHTO,,,CENTRE COMMERCIAL DE JOHTO,,
+T03A_188,21a0ad66d539b00db8a0dc106bf3eab3,01DC1C33,CASINO DE JOHTO,,CASSINO DE JOHTO,,,CASINO DE JOHTO,,
+T03A_189,25299e950d9ba5aa4a00377dd9fb54e3,01DC1C47,ESTACIÓN DEL TREN MAGNÉTICO DE JOHTO,,ESTAÇÃO DO TREM MAGNÉTICO DE JOHTO,,,GARE DU TRAIN AIMANT DE JOHTO,,
+T03A_190,c3d4e5ba69d889627e3eb365a2dae8fe,01DC1C64,CASA DE BILL,,CASA DO BILL,,,MAISON DE LÉO,,
+T03A_191,24d61210b31856f55eb802cb2c070222,01DC1C71,HERBOLARIO,,LOJA DE ERVAS,,,HERBORISTERIE,,
+T03A_192,c3ad40dd09b6d7138bc39d62fca5a64e,01DC1C7D,TIENDA DE OFERTAS,,LOJA DE OFERTAS,,,BAZAR,,
+T03A_193,17c07de7f6cd4b3690a16a9639f0bb70,01DC1C8A,SALÓN POKéMON,,SALÃO POKéMON,,,SALON POKéMON,,
+T03A_194,f443eb23a87102fdc4497c3791a0f0a9,01DC1C98,TORRE RADIO,,TORRE DE RÁDIO,,,TOUR RADIO,,
+T03A_195,694cfb485712fe90df29ce01661cb6a4,01DC1CA4,TIENDA DE BICICLETAS,,LOJA DE BICICLETAS,,,CYCLES À GOGO,,
+T03A_196,9438b4af3fe8bea39412e994fd4fce6a,01DC1CAE,EVALUADOR DE NOMBRES DE JOHTO,,AVALIADOR DE NOMES DE JOHTO,,,EXPERT DES NOMS DE JOHTO,,
+T03A_197,c75d7a8702ae23c246181050cb7c1af6,01DC1CC1,TEATRO DE DANZA,,TEATRO DE DANÇA,,,SALLE DE DANSE,,
+T03A_198,76cc4d74e5357b0f2204b4ce4473096e,01DC1CCF,TORRE QUEMADA,,TORRE QUEIMADA,,,TOUR CENDRÉE,,
+T03A_199,59379809bb74653048aafd305b85082d,01DC1CDC,TORRE HOJALATA,,TORRE DE LATÃO,,,TOUR FERRAILLE,,
+T03A_200,c9bc50925cd8ecc8bba075cabbaa577a,01DC1CE6,MUELLE DEL BARCO RÁPIDO DE JOHTO,,PIER DO NAVIO EXPRESSO DE JOHTO,,,PORT DU BATEAU EXPRESS DE JOHTO,,
+T03A_201,254e263e15d4869976ac453fcbc82324,01DC1CFD,FARO,,FAROL,,,PHARE,,
+T03A_202,0f43e4bb1e4271c0c2cf953cb1ce1d22,01DC1D08,FARMACIA CON 500 AÑOS DE TRADICIÓN,,UMA FARMÁCIA COM 500 ANOS DE TRADIÇÃO,,,UNE PHARMACIE VIEILLE DE 500 ANS,,
+T03A_203,cb1b681287856e654764750ab095d151,01DC1D2F,ESTUDIO FOTOGRÁFICO,,ESTÚDIO FOTOGRÁFICO,,,STUDIO PHOTO,,
+T03A_204,983d6d1f0dee5416adf3f9898a3a5bf5,01DC1D3C,CASA DEL POKéMANÍACO,,CASA DO FÃ DE POKéMON,,,MAISON DU POKéMANIAQUE,,
+T03A_205,ec474000e9fbcdb450896ae1af276e2f,01DC1D4F,ESCONDITE DEL EQUIPO ROCKET,,ESCONDERIJO DA EQUIPE ROCKET,,,PLANQUE DE LA TEAM ROCKET,,
+T03A_206,995ce47c9662a1b51c0c866dd53b3447,01DC1D63,CASA DEL QUITAMOVIMIENTOS,,CASA DO REMOVEDOR DE GOLPES,,,MAISON DE L'EFFACEUR DE CAPACITÉS,,
+T03A_207,cf9dbab74ab0cd8620dcb3c0eb12ca6d,01DC1D78,GUARIDA DRAGÓN,,COVIL DO DRAGÃO,,,ANTRE DU DRAGON,,
+T03A_208,f12f1d168866b8c5bd662a2f2135f15d,01DC1D85,CLUB DE FANS POKéMON,,CLUBE DE FÃS DE POKéMON,,,FAN CLUB POKéMON,,
+T03A_209,d1e392306b5551c91b2c58bcd939ac2d,01DC1D96,CUEVA DIGLETT,,CAVERNA DOS DIGLETT,,,CAVE TAUPIQUEUR,,
+T03A_210,a495eae8ead60e9a0268d06dfc936d98,01DC1DA5,PUERTO DE KANTO,,PORTO DE KANTO,,,PORT DE KANTO,,
+T03A_211,340cecc4ba66a2c409aa3b5e9441458b,01DC1DB2,ESTACIÓN DEL TREN MAGNÉTICO DE KANTO,,ESTAÇÃO DO TREM MAGNÉTICO DE KANTO,,,GARE DU TRAIN AIMANT DE KANTO,,
+T03A_212,4422cf4946c7c325d8e701082d101b14,01DC1DCF,DOJO DE PELEA,,DOJO DE LUTAS,,,DOJO DE COMBAT,,
+T03A_213,60cf704af45e2a37773f4eaa61c24b93,01DC1DDD,CASA DEL SR. PSÍQUICO,,CASA DO SR. PSÍQUICO,,,MAISON DE M. PSY,,
+T03A_214,14d1389c31637092e30053c32468dbc7,01DC1DF1,EDIFICIO DE OFICINAS DE SILPH CO.,,EDIFÍCIO DE ESCRITÓRIOS DA SILPH CO.,,,IMMEUBLE SYLPHE SARL,,
+T03A_215,e3d29547903afa30b684ca34ad233702,01DC1E0B,TIENDA DEPARTAMENTAL DE KANTO,,LOJA DE DEPARTAMENTOS DE KANTO,,,CENTRE COMMERCIAL DE KANTO,,
+T03A_216,21a0ad66d539b00db8a0dc106bf3eab3,01DC1E1F,CASINO DE JOHTO,,CASSINO DE JOHTO,,,CASINO DE JOHTO,,
+T03A_217,11322da5f05f9fb9f5ec14a95498b4b7,01DC1E33,ZONA SAFARI,,ZONA SAFÁRI,,,PARC SAFARI,,
+T03A_218,06dbe2e3ea3aaced7cd25470bfc70c16,01DC1E3F,CASA POKéMON,,CASA POKéMON,,,MAISON POKéMON,,
+T03A_219,123710729e8734778d6e65434ec980f2,01DC1E4D,ESTACIÓN DE RADIO DE KANTO,,RÁDIO DE KANTO,,,STATION RADIO DE KANTO,,
+T03A_220,dc3d8d2b7f63f1ec83d8cb327f6d2444,01DC1E61,CASA DE LAS ALMAS,,CASA DAS ALMAS,,,MAISON DE L'ÂME,,
+T03A_221,ebc92f1fe1d655c38bb34a466163c21c,01DC1E6C,EVALUADOR DE NOMBRES DE KANTO,,AVALIADOR DE NOMES DE KANTO,,,EXPERT DES NOMS DE KANTO,,
+T03A_222,43fb0cd686603db61bd978c4273e2362,01DC1E7F,MUSEO DE CIENCIA,,MUSEU DE CIÊNCIAS,,,MUSÉE DES SCIENCES,,
+T03A_223,c1d7c71d12c7c3405f5ee07065e157e6,01DC1E91,CASA DEL ENTRENADOR,,CASA DO TREINADOR,,,MAISON DES DRESSEURS,,
+T03A_224,e83f439e503528277109627539017853,01DC1E9F,LABORATORIO POKéMON DE OAK,,LABORATÓRIO POKéMON DO PROF. CARVALHO,,,LABO DE RECHERCHE POKéMON DE CHEN,,
 T03A_225,d88f253243c4b547a5ca9d8294712438,01DC1EB8,"El pueblo donde soplan los vientos de un nuevo
 comienzo",,"A Cidade Onde Sopram os Ventos de um Novo
-Começo",,,,,
-T03A_226,3d88abe88603ad57f1c547cbe2a98fbe,01DC1EE9,La ciudad de las flores lindas y fragantes,,A Cidade das Flores Fofas e Perfumadas,,,,,
-T03A_227,703ffde522a1729c3982b3fb3f1cf644,01DC1F0C,La ciudad de los aromas nostálgicos,,A Cidade dos Aromas Nostálgicos,,,,,
+Começo",,,"La ville où soufflent les vents d'un
+nouveau départ",,
+T03A_226,3d88abe88603ad57f1c547cbe2a98fbe,01DC1EE9,La ciudad de las flores lindas y fragantes,,A Cidade das Flores Fofas e Perfumadas,,,La ville aux jolies fleurs parfumées,,
+T03A_227,703ffde522a1729c3982b3fb3f1cf644,01DC1F0C,La ciudad de los aromas nostálgicos,,A Cidade dos Aromas Nostálgicos,,,La ville aux parfums nostalgiques,,
 T03A_228,602f802581b2ea30cde994cb34673a66,01DC1F29,"Donde las personas y los POKéMON viven
 en feliz armonía",,"Onde Pessoas e POKéMON Vivem
-em Feliz Harmonia",,,,,
-T03A_229,04b6edfd9a6eee47b79a06f4d19f0e66,01DC1F58,La ciudad festiva de encanto opulento,,A Cidade Festiva de Charme Opulento,,,,,
+em Feliz Harmonia",,,"Où les gens et les POKéMON vivent
+en joyeuse harmonie",,
+T03A_229,04b6edfd9a6eee47b79a06f4d19f0e66,01DC1F58,La ciudad festiva de encanto opulento,,A Cidade Festiva de Charme Opulento,,,La ville festive au charme opulent,,
 T03A_230,7eda52db7417596dcb626201737b9c89,01DC1F7A,"Una ciudad histórica donde el pasado
 se encuentra con el presente",,"Uma Cidade Histórica Onde o Passado
-encontra o Presente",,,,,
-T03A_231,7a6547f4fa8b8579b22bdbbba8f4c0d2,01DC1FAD,El puerto más cercano a tierras extranjeras,,O Porto Mais Próximo de Terras Estrangeiras,,,,,
-T03A_232,bd82e411dc718b01033ff02f6a6add20,01DC1FCF,Un puerto rodeado por mares agitados,,Um Porto Cercado por Mares Agitados,,,,,
-T03A_233,d9b248ad71bef7b54da0aaeea80b950b,01DC1FEF,Bienvenido al hogar de los ninjas,,Bem-vindo ao Lar dos Ninjas,,,,,
-T03A_234,29bd0366ee394e2cb13e906b1f8edd56,01DC2010,Un tranquilo refugio de montaña,,Um Refúgio Tranquilo nas Montanhas,,,,,
-T03A_235,6f8522e0610541f1ef215a22ffa66ff6,01DC2029,Lunes,,Segunda-feira,,,,,
-T03A_236,5792315f09a5d54fb7e3d066672b507f,01DC2030,Martes,,Terça-feira,,,,,
-T03A_237,796c163589f295373e171842f37265d5,01DC2038,Miércoles,,Quarta-feira,,,,,
-T03A_238,78ae6f0cd191d25147e252dc54768238,01DC2042,Jueves,,Quinta-feira,,,,,
-T03A_239,c33b138a163847cdb6caeeb7c9a126b4,01DC204B,Viernes,,Sexta-feira,,,,,
-T03A_240,8b7051187b9191cdcdae6ed5a10e5adc,01DC2052,Sábado,,Sábado,,,,,
-T03A_241,9d1a0949c39e66a0cd65240bc0ac9177,01DC205B,Domingo,,Domingo,,,,,
-T03A_242,a96d7124c206b86f0522f5a76dad9e70,01DC2062,MONICA,,MONICA,,,,,
-T03A_243,b09ddde3b14e00c871a21f58e869f432,01DC2069,TUSCANY,,TUSCANY,,,,,
-T03A_244,95440ba353d5a04524877f4a94cd6859,01DC2071,WESLEY,,WESLEY,,,,,
-T03A_245,f3e738d09f5038ec0f090d6317e85525,01DC2078,ARTHUR,,ARTHUR,,,,,
-T03A_246,20561ea03e1cad0697e35f00ae0ec791,01DC207F,FRIEDA,,FRIEDA,,,,,
-T03A_247,6cab142f45cd157b5299e1b828e668e6,01DC2086,SANTOS,,SANTOS,,,,,
-T03A_248,1c75d402fb481523acd44e9d8247bc80,01DC208D,SUNNY,,SUNNY,,,,,
+encontra o Presente",,,"Une ville historique où le passé
+rencontre le présent",,
+T03A_231,7a6547f4fa8b8579b22bdbbba8f4c0d2,01DC1FAD,El puerto más cercano a tierras extranjeras,,O Porto Mais Próximo de Terras Estrangeiras,,,Le port le plus proche des terres lointaines,,
+T03A_232,bd82e411dc718b01033ff02f6a6add20,01DC1FCF,Un puerto rodeado por mares agitados,,Um Porto Cercado por Mares Agitados,,,Un port entouré de mers agitées,,
+T03A_233,d9b248ad71bef7b54da0aaeea80b950b,01DC1FEF,Bienvenido al hogar de los ninjas,,Bem-vindo ao Lar dos Ninjas,,,Bienvenue au pays des ninjas,,
+T03A_234,29bd0366ee394e2cb13e906b1f8edd56,01DC2010,Un tranquilo refugio de montaña,,Um Refúgio Tranquilo nas Montanhas,,,Un paisible refuge à la montagne,,
+T03A_235,6f8522e0610541f1ef215a22ffa66ff6,01DC2029,Lunes,,Segunda-feira,,,Lundi,,
+T03A_236,5792315f09a5d54fb7e3d066672b507f,01DC2030,Martes,,Terça-feira,,,Mardi,,
+T03A_237,796c163589f295373e171842f37265d5,01DC2038,Miércoles,,Quarta-feira,,,Mercredi,,
+T03A_238,78ae6f0cd191d25147e252dc54768238,01DC2042,Jueves,,Quinta-feira,,,Jeudi,,
+T03A_239,c33b138a163847cdb6caeeb7c9a126b4,01DC204B,Viernes,,Sexta-feira,,,Vendredi,,
+T03A_240,8b7051187b9191cdcdae6ed5a10e5adc,01DC2052,Sábado,,Sábado,,,Samedi,,
+T03A_241,9d1a0949c39e66a0cd65240bc0ac9177,01DC205B,Domingo,,Domingo,,,Dimanche,,
+T03A_242,a96d7124c206b86f0522f5a76dad9e70,01DC2062,MONICA,,MONICA,,,LUCIE,,
+T03A_243,b09ddde3b14e00c871a21f58e869f432,01DC2069,TUSCANY,,TUSCANY,,,MARIE,,
+T03A_244,95440ba353d5a04524877f4a94cd6859,01DC2071,WESLEY,,WESLEY,,,HOMER,,
+T03A_245,f3e738d09f5038ec0f090d6317e85525,01DC2078,ARTHUR,,ARTHUR,,,JÉRÔME,,
+T03A_246,20561ea03e1cad0697e35f00ae0ec791,01DC207F,FRIEDA,,FRIEDA,,,VANESSA,,
+T03A_247,6cab142f45cd157b5299e1b828e668e6,01DC2086,SANTOS,,SANTOS,,,SAMUEL,,
+T03A_248,1c75d402fb481523acd44e9d8247bc80,01DC208D,SUNNY,,SUNNY,,,DIMITRI,,
 T03A_249,8b906f1d1dd2469170dfde6572b42fbb,01DC2093,"¡Solo puedo seguir mejorando! ¡Perder no
 es una opción!",,"Só posso continuar melhorando! Perder
-não é uma opção!",,,,,
+não é uma opção!",,,"Je ne peux que m'améliorer ! Perdre
+n'est pas une option !",,
 T03A_250,340c63ab426f3f774c39925d105b936a,01DC20CC,"Experimenta la verdadera ferocidad del
 ALTO MANDO.",,"Experimente a verdadeira ferocidade da
-ELITE DOS QUATRO.",,,,,
+ELITE DOS QUATRO.",,,"Découvrez la vraie férocité du
+CONSEIL DES 4.",,
 T03A_251,bac2d39d33e9b12a1ae4bfce0d21c941,01DC20FC,"¿Hm? No veo temor en ti. Pareces
 decidido.",,"Hm? Não vejo medo em você. Parece
-determinado.",,,,,
-T03A_252,e90452c6a5a9946b1f796f28a32d689d,01DC212B,¡Hoo ja!,,Hoo hah!,,,,,
+determinado.",,,"Hein ? Je ne vois aucune peur en vous. Vous
+semblez déterminé.",,
+T03A_252,e90452c6a5a9946b1f796f28a32d689d,01DC212B,¡Hoo ja!,,Hoo hah!,,,Hou ha !,,
 T03A_253,ef741cefd5403360d84fa311bf9761ed,01DC2134,"Al haber perdido, no tengo derecho a
 decir nada... ¡Ve a enfrentar tu siguiente desafío!",,"Tendo perdido, não tenho o direito de dizer
-nada... Vá enfrentar seu próximo desafio!",,,,,
-T03A_254,27a1b848f918ebe3f99cb55da1510429,01DC2181,Solo intenta entretenerme.,,Tente me divertir.,,,,,
+nada... Vá enfrentar seu próximo desafio!",,,"Ayant perdu, je n'ai pas le droit de dire
+quoi que ce soit... Affrontez le prochain défi !",,
+T03A_254,27a1b848f918ebe3f99cb55da1510429,01DC2181,Solo intenta entretenerme.,,Tente me divertir.,,,Essayez donc de me divertir.,,
 T03A_255,f72158fd6b6dcf3021a9c98ac09f7c2e,01DC219B,"POKéMON fuertes. POKéMON débiles. Esas son
 solo percepciones egoístas de las personas.",,"POKéMON fortes. POKéMON fracos. Essas são
-apenas percepções egoístas das pessoas.",,,,,
-T03A_256,4cbfaa3f785ee02dc5d78345086ff396,01DC21EB,¡Vivo en las sombras: soy un ninja!,,Vivo nas sombras — um ninja!,,,,,
+apenas percepções egoístas das pessoas.",,,"POKéMON forts. POKéMON faibles. Ce ne sont
+que les perceptions égoïstes des gens.",,
+T03A_256,4cbfaa3f785ee02dc5d78345086ff396,01DC21EB,¡Vivo en las sombras: soy un ninja!,,Vivo nas sombras — um ninja!,,,Je vis dans l'ombre : un ninja !,,
 T03A_257,2a6bc16e679ff98afbf05b4581ded0b5,01DC2207,"¡POKéMON no se trata solo de fuerza bruta...
 Ya lo verás!",,"POKéMON não se resume à força bruta...
-Você vai ver logo, logo!",,,,,
-T03A_258,ebeb0a101309cbd1bd29d6b3650b575a,01DC224D,Debo perfeccionar mis habilidades.,,Preciso aprimorar minhas habilidades.,,,,,
+Você vai ver logo, logo!",,,"POKéMON, ce n'est pas que de la force brute...
+Vous verrez bientôt !",,
+T03A_258,ebeb0a101309cbd1bd29d6b3650b575a,01DC224D,Debo perfeccionar mis habilidades.,,Preciso aprimorar minhas habilidades.,,,Je dois aiguiser mes talents.,,
 T03A_259,e05e088bd9c0e8771423d00085fe49c8,01DC2264,"Como entrenador, usaré todo mi poder
 contra cualquier otro entrenador.",,"Como Treinador, vou usar todo o meu poder
-contra qualquer outro Treinador!",,,,,
+contra qualquer outro Treinador!",,,"En tant que dresseur, j'utiliserai toute ma
+puissance contre tout autre dresseur !",,
 T03A_260,3c6a118dcd4dd0408f5156521f4bc600,01DC22A6,"¿Perdí? No lo creo. Debe haber
 algún error...",,"Eu perdi? Não acredito. Deve haver
-algum engano...",,,,,
+algum engano...",,,"J'ai perdu ? Je n'y crois pas. Il doit y
+avoir une erreur...",,
 T03A_261,b37ac35c2b1427bbd400c588ec93db35,01DC22E0,"¡A partir de ahora, entrenaré
 24 horas al día!",,"De agora em diante, vou treinar
-24 horas por dia!",,,,,
+24 horas por dia!",,,"Désormais, je vais m'entraîner
+24 heures sur 24 !",,
 T03A_262,f22fbb8bb2c9c50d63b934c95f6e594a,01DC2310,"...Gracias por tu ayuda en el
 FARO...",,"...Obrigado pela ajuda no
-FAROL...",,,,,
+FAROL...",,,"...Merci pour votre aide au
+PHARE...",,
 T03A_263,3c3d4d41a16783639dbd5d7331430687,01DC2340,"...Eres mejor entrenador que yo, tanto en
 habilidad como en bondad.",,"...Você é um Treinador melhor do que eu,
-tanto em habilidade quanto em gentileza.",,,,,
+tanto em habilidade quanto em gentileza.",,,"...Vous êtes un meilleur dresseur que moi,
+en talent et en gentillesse.",,
 T03A_264,d2ee132602756dd43adededd6ed87ee6,01DC2381,"Eh... No sé cómo decir esto,
 pero buena suerte...",,"Hum... Não sei como dizer isso,
-mas boa sorte...",,,,,
+mas boa sorte...",,,"Hum... Je ne sais pas comment le dire,
+mais bonne chance...",,
 T03A_265,b805c6e67ac75bcefb57e515100c89d9,01DC23B6,"He estado con los POKéMON
 desde antes de que nacieras.",,"Estou com POKéMON
-desde antes de você nascer.",,,,,
+desde antes de você nascer.",,,"Je côtoie les POKéMON depuis
+avant votre naissance.",,
 T03A_266,d6f777e44b939b414776b0835d53df8c,01DC23EB,"Con tu gran fuerza de voluntad, sé que
 superarás todos los obstáculos de la vida.",,"Com sua força de vontade, sei que você
-vai superar todos os obstáculos da vida.",,,,,
+vai superar todos os obstáculos da vida.",,,"Avec votre volonté, je sais que vous surmonterez
+tous les obstacles de la vie.",,
 T03A_267,aa0e26f44d2a8502f962cd8858320949,01DC2434,"Creí esa historia, así que entrené en secreto
 aquí toda mi vida.",,"Acreditei nessa história, então treinei
-em segredo aqui a vida toda.",,,,,
+em segredo aqui a vida toda.",,,"J'ai cru à cette histoire, alors je me suis
+entraîné ici en secret toute ma vie.",,
 T03A_268,38522977e12db556a5c5bf20c348adda,01DC2477,"Como resultado, ahora puedo ver
 lo que otros no pueden.",,"Como resultado, agora consigo ver
-o que os outros não conseguem.",,,,,
+o que os outros não conseguem.",,,"Résultat, je peux maintenant voir
+ce que les autres ne voient pas.",,
 T03A_269,0dd78dd12fe475d31a6dce47bac997ea,01DC24A6,"Podía ver un futuro en el que conocería al
 POKéMON legendario.",,"Eu conseguia ver um futuro em que encontro
-o lendário POKéMON.",,,,,
+o lendário POKéMON.",,,"Je pouvais voir un avenir où je rencontrerais le
+POKéMON légendaire.",,
 T03A_270,0843df7a2284db9adb6bddfb8abb8d25,01DC24E2,"A todos les gustaban los POKéMON, así que
 a mí también. ¡Los POKéMON son adorables!",,"Todo mundo curtia POKéMON, então eu
-também comecei! POKéMON são fofos demais!",,,,,
+também comecei! POKéMON são fofos demais!",,,"Tout le monde aimait les POKéMON, alors je m'y
+suis mis aussi ! Les POKéMON sont super mignons !",,
 T03A_271,80516fbd637adfe6e5c0bb55b69ce7ab,01DC252C,"¿Quieres combatir? Te lo advierto:
 ¡soy bueno!",,"Quer batalhar? Estou avisando:
-sou bom nisso!",,,,,
+sou bom nisso!",,,"Vous voulez vous battre ? Je vous préviens :
+je suis douée !",,
 T03A_272,f2ea2258e3784c53beb557cc26f55922,01DC255B,"¡Ah, qué bueno fue llorar! ¡Vuelve
 a visitarme! ¡Adiós!",,"Ah, foi um bom choro! Volte
-para visitar! Tchau-tchau!",,,,,
+para visitar! Tchau-tchau!",,,"Ah, ça fait du bien de pleurer ! Revenez
+me voir ! Salut !",,
 T03A_273,83a46ca4b4206bfc7dbdfa94ad63b824,01DC2598,"¡Te mostraré el verdadero poder de los
 magníficos POKéMON pájaro!",,"Vou mostrar o verdadeiro poder do
-magnífico POKéMON pássaro!",,,,,
-T03A_274,ab0dd3709546a4895c02d6167ca5148c,01DC25D6,Los queridos POKéMON pájaro de mi papá...,,O POKéMON pássaro querido do meu pai...,,,,,
+magnífico POKéMON pássaro!",,,"Je vais vous montrer la vraie puissance des
+magnifiques POKéMON oiseaux !",,
+T03A_274,ab0dd3709546a4895c02d6167ca5148c,01DC25D6,Los queridos POKéMON pájaro de mi papá...,,O POKéMON pássaro querido do meu pai...,,,Les POKéMON oiseaux chéris de mon père...,,
 T03A_275,726b986864b8f908bd48c31065cca829,01DC25F9,"¡Voy a entrenar más para convertirme en el
 mejor maestro de POKéMON de tipo Volador!",,"Vou treinar mais para me tornar o
-maior mestre de pássaros de todos!",,,,,
+maior mestre de pássaros de todos!",,,"Je vais m'entraîner plus dur pour devenir le
+plus grand maître des oiseaux !",,
 T03A_276,6eebb96abeb8fe9c56dbe19d33cc21b6,01DC263C,"Pero si la naturaleza se altera siquiera un poco,
 podemos perder en un segundo.",,"Mas, se a natureza der um mínimo sinal,
-podemos perder num instante.",,,,,
+podemos perder num instante.",,,"Mais si la nature bouge d'un rien,
+nous pouvons perdre en une seconde.",,
 T03A_277,6e7ff00c5bd44605f76e8baf01828e28,01DC2678,"Sigo siendo entrenador. Si veo a un rival
 fuerte, me dan ganas de combatir.",,"Ainda sou Treinador. Se vejo um
-oponente forte, dá vontade de batalhar.",,,,,
+oponente forte, dá vontade de batalhar.",,,"Je reste un dresseur. Si je vois un adversaire
+fort, ça me donne envie de me battre.",,
 T03A_278,c06da6f36ca7b502e7a0ba813cfe825d,01DC26C5,"Si quieres combatir conmigo, ven al
 GIMNASIO DE CIUDAD VERDE.",,"Se quiser batalhar comigo, venha ao
-GINÁSIO DE VIRIDIAN.",,,,,
+GINÁSIO DE VIRIDIAN.",,,"Si vous voulez vous battre contre moi, venez
+à l'ARÈNE DE JADIELLE.",,
 T03A_279,6999dbf0adf334d698872e39c66c4870,01DC26F9,"No tenía ganas de combatir en ISLA CANELA, pero ahora
 estoy listo para luchar contigo.",,"Não estava a fim em CINNABAR, mas agora
-estou pronto para batalhar com você.",,,,,
+estou pronto para batalhar com você.",,,"Je n'étais pas d'humeur à CRAMOIS'ILE, mais
+maintenant je suis prêt à vous affronter.",,
 T03A_280,40114fe8205e950adf09fe2504bab6cd,01DC273C,"¿Dices que conquistaste todos los
 GIMNASIOS de JOHTO? ¡Ja! Los GIMNASIOS de JOHTO
 deben ser bastante patéticos, entonces.",,"Está me dizendo que conquistou todos os
 GINÁSIOS de JOHTO? Heh! Os GINÁSIOS
-de JOHTO devem ser bem patéticos, então.",,,,,
+de JOHTO devem ser bem patéticos, então.",,,"Vous me dites que vous avez conquis toutes les
+ARÈNES de JOHTO ? Hé ! Les ARÈNES de JOHTO
+doivent être bien pitoyables alors.",,
 T03A_281,436614d92ac527296e026c52a16c1c6b,01DC27A3,"Oye, no te preocupes. Veré si eres bueno o no
 combatiendo contigo ahora mismo.",,"Ei, não se preocupe. Vou descobrir se
-você é bom ou não batalhando agora mesmo.",,,,,
+você é bom ou não batalhando agora mesmo.",,,"Hé, ne vous en faites pas. Je vais voir si vous
+êtes bon en vous affrontant tout de suite.",,
 T03A_282,c4103a0b016bf40c169faca825ec3bc9,01DC27F9,"Eres de verdad.
 Eres un buen entrenador.",,"Você é de verdade.
-É um bom Treinador.",,,,,
+É um bom Treinador.",,,"Vous êtes à la hauteur.
+Vous êtes un bon dresseur.",,
 T03A_283,83731e1fbdccb8233907685b5ec7b302,01DC2827,"Pero algún día te venceré. ¡No
 lo olvides!",,"Mas algum dia vou vencer você. Não
-se esqueça disso!",,,,,
-T03A_284,444f70d816bb36385a579ab21e3b2f69,01DC285F,Mi GIMNASIO de ISLA CANELA se incendió.,,Meu GINÁSIO em CINNABAR pegou fogo.,,,,,
+se esqueça disso!",,,"Mais je vous battrai un jour. N'oubliez
+pas ça !",,
+T03A_284,444f70d816bb36385a579ab21e3b2f69,01DC285F,Mi GIMNASIO de ISLA CANELA se incendió.,,Meu GINÁSIO em CINNABAR pegou fogo.,,,Mon ARÈNE de CRAMOIS'ILE a brûlé.,,
 T03A_285,34d094eea3d27330fadac0081efb178c,01DC287F,"Cuando reconstruya mi GIMNASIO de ISLA CANELA,
 tendremos que volver a combatir.",,"Quando eu reconstruir meu GINÁSIO em
-CINNABAR, vamos ter uma revanche.",,,,,
+CINNABAR, vamos ter uma revanche.",,,"Quand je reconstruirai mon ARÈNE de CRAMOIS'ILE,
+nous devrons refaire un match.",,
 T03A_286,3389d07e696c595c0cc3aa0e5ed736b6,01DC28BD,"Hace tres años tuve una visión de
 tu llegada.",,"Há três anos, tive uma visão da
-sua chegada.",,,,,
+sua chegada.",,,"Il y a trois ans, j'ai eu une vision de
+votre arrivée.",,
 T03A_287,db8940d67506bbd02278d331e0648b1c,01DC28ED,"Ya que lo deseas, ¡te mostraré mis
 poderes psíquicos!",,"Já que você quer, vou mostrar meus
-poderes psíquicos!",,,,,
+poderes psíquicos!",,,"Puisque vous le voulez, je vais vous montrer mes
+pouvoirs psychiques !",,
 T03A_288,3f76c02b6fac0ba0d70ef9592104296d,01DC2923,"No disfruto combatir, pero es mi deber como
 LÍDER otorgar MEDALLAS a quienes hayan
 probado ser dignos.",,"Não gosto de batalhar, mas é meu dever como
 LÍDER conceder INSÍGNIAS a quem
-provou ser digno.",,,,,
+provou ser digno.",,,"Je n'aime pas me battre, mais c'est mon devoir de
+CHAMPION de remettre des BADGES à quiconque
+a prouvé sa valeur.",,
 T03A_289,ec19e9b394c25d72b4775e50856368b5,01DC299A,"Tu poder... Supera por mucho lo que
 había previsto... Tal vez no sea posible
 predecir por completo el futuro...",,"Seu poder... Supera em muito o que eu
 previ... Talvez não seja possível prever
-por completo o que o futuro reserva...",,,,,
+por completo o que o futuro reserva...",,,"Votre puissance... Elle dépasse de loin ce que
+j'avais prévu... Peut-être est-il impossible de
+prédire entièrement l'avenir...",,
 T03A_290,1eadeaf021b2c63604762661c7d645b2,01DC2A0B,"¡Te convertirás en un
 CAMPEÓN célebre y querido!",,"Você vai se tornar um CAMPEÃO
-celebrado e querido!",,,,,
+celebrado e querido!",,,"Vous deviendrez un CHAMPION
+célèbre et aimé !",,
 T03A_291,728f7fad0a9d5c238ce6d85a9cbeec1d,01DC2A3E,"Creo que el poder del amor también es
 una especie de poder psíquico...",,"Acho que o poder do amor também é
-um tipo de poder psíquico...",,,,,
+um tipo de poder psíquico...",,,"La puissance de l'amour, je crois, est aussi
+une forme de pouvoir psychique...",,
 T03A_292,98b504ef3fb504ff5a150411d34b4f00,01DC2A7D,"Je, je... Lamento decepcionarte...
 ¡Solo bromeaba! Yo soy la verdadera.",,"Hee, hee... Desculpe decepcionar você...
-Estou só brincando! Eu sou a verdadeira.",,,,,
+Estou só brincando! Eu sou a verdadeira.",,,"Hi, hi... Je suis désolée de vous décevoir...
+Je plaisante ! C'est moi la vraie.",,
 T03A_293,4aca1d950c00174a4d9ef167aacb3acd,01DC2ACB,"Voy a esforzarme de verdad para
 mejorar mis habilidades.",,"Vou me empenhar de verdade e
-aprimorar minhas habilidades.",,,,,
+aprimorar minhas habilidades.",,,"Je vais vraiment m'appliquer et
+améliorer mes talents.",,
 T03A_294,4fee9eebe39368b83a8073529f0b3b31,01DC2B03,"Hola... Qué lindo clima,
 ¿no crees?",,"Olá... Que tempo lindo,
-não é?",,,,,
-T03A_295,810e5928b966818698a735c4c15280de,01DC2B26,"Muy bien, pero no perderé.",,"Muito bem, mas não vou perder.",,,,,
+não é?",,,"Bonjour... Beau temps,
+n'est-ce pas ?",,
+T03A_295,810e5928b966818698a735c4c15280de,01DC2B26,"Muy bien, pero no perderé.",,"Muito bem, mas não vou perder.",,,"Très bien, mais je ne perdrai pas.",,
 T03A_296,2a4fc1a1fa8975aa397f1334f8c597f0,01DC2B46,"¡Oye, pequeño!
 Debo reconocerlo.",,"Ei, garoto!
-Tenho que admitir que você é bom.",,,,,
+Tenho que admitir que você é bom.",,,"Hé, petit garçon !
+Je dois vous l'accorder.",,
 T03A_297,8babd99905e44fe69b7948869e399348,01DC2B71,"¡En cuanto a POKéMON eléctricos,
 soy el número uno!",,"Quando se trata de POKéMON elétricos,
-sou o número um!",,,,,
+sou o número um!",,,"Pour les POKéMON électriques,
+je suis le numéro un !",,
 T03A_298,b69277292ac800f19aefb8115b526bb0,01DC2BA4,"¡Oye, muchacho! ¿Sigues esforzándote?
 ¡Mis POKéMON y yo seguimos en esto!",,"Ei, garoto! Ainda firme e forte?
-Meus POKéMON e eu continuamos na ativa!",,,,,
+Meus POKéMON e eu continuamos na ativa!",,,"Hé, petit ! Toujours à en baver ?
+Mes POKéMON et moi, on continue !",,
 T03A_299,925f3896b84159d4899e1b0909e212e7,01DC2BF2,"Ven al GIMNASIO DE CIUDAD CELESTE.
 Con gusto combatiré contigo.",,"Venha ao GINÁSIO DE CERULEAN.
-Será um prazer enfrentar você.",,,,,
-T03A_300,70e4b6242a4a68ade36c38650857ec02,01DC2C26,PLANTA/VENENO,,PLANTA/VENENOSO,,,,,
-T03A_301,2775c8a29a016e61da318b172dbc6ba3,01DC2C33,FUEGO/VOLADOR,,FOGO/VOADOR,,,,,
-T03A_302,ccda32e30fed3967c19019fafc5f6c85,01DC2C3F,Insecto/Volador,,INSETO/VOADOR,,,,,
-T03A_303,930f02696cca99663aca6af4541e6f6e,01DC2C4A,INSECTO/VENENO,,INSETO/VENENOSO,,,,,
-T03A_304,b1a839fd3ef2a328e0fa7fa2e41a7309,01DC2C55,Normal/Volador,,NORMAL/VOADOR,,,,,
-T03A_305,074d0e5103fc95320a9b7d2de29c01c6,01DC2C63,Veneno/Tierra,,VENENOSO/TERRESTRE,,,,,
-T03A_306,79d8018003596253aeac0f6ac33ca0ee,01DC2C71,VENENO/VOLADOR,,VENENOSO/VOADOR,,,,,
-T03A_307,70e4b6242a4a68ade36c38650857ec02,01DC2C7F,PLANTA/VENENO,,PLANTA/VENENOSO,,,,,
-T03A_308,9391e1e4b2ad2b633191fdc332bddfbe,01DC2C8C,INSECTO/PLANTA,,INSETO/PLANTA,,,,,
-T03A_309,764e96aa308bf23dbf84522c8db1b335,01DC2C96,Agua/Pelea,,ÁGUA/LUTADOR,,,,,
-T03A_310,279f48500c9ab3328d53529ff1686be8,01DC2CA5,Agua/Veneno,,ÁGUA/VENENOSO,,,,,
-T03A_311,dc5964a0b5027db2253db1906a9acf9d,01DC2CB2,Roca/Tierra,,PEDRA/TERRESTRE,,,,,
-T03A_312,04d322718de87e15a7216f1b7ada6320,01DC2CBE,Agua/Psíquico,,ÁGUA/PSÍQUICO,,,,,
-T03A_313,927097081b8d1587e259aed09c6f566b,01DC2CCC,ELÉCTRICO/ACERO,,ELÉTRICO/AÇO,,,,,
-T03A_314,784b59d8d2dc1d35ca507edc26e991de,01DC2CDB,Agua/Hielo,,ÁGUA/GELO,,,,,
-T03A_315,267ae1a9a047c8c00722fe079e8bbb5b,01DC2CE5,Fantasma/Veneno,,FANTASMA/VENENOSO,,,,,
-T03A_316,ddda79fc3cfc47689bbd160611876d21,01DC2CF2,Planta/Psíquico,,PLANTA/PSÍQUICO,,,,,
-T03A_317,18b504fe280b2a31f829e595cccf8e7f,01DC2D00,Tierra/Roca,,TERRESTRE/PEDRA,,,,,
-T03A_318,a8c567bfc92a7db7cb7c4c29ef632ac7,01DC2D0C,Hielo/Psíquico,,GELO/PSÍQUICO,,,,,
-T03A_319,a9622c094e16a9c4c0247f1a518d4d03,01DC2D18,AGUA/VOLADOR,,ÁGUA/VOADOR,,,,,
-T03A_320,3c4062c76fc7adb8f82cba04fed28169,01DC2D25,Roca/Agua,,PEDRA/ÁGUA,,,,,
-T03A_321,66c3bd8b8bcfe5ad3337fb94910edd37,01DC2D30,Roca/Volador,,PEDRA/VOADOR,,,,,
-T03A_322,1c2ab80a71cf638c29f0bfe8cd4bd91c,01DC2D3C,Hielo/Volador,,GELO/VOADOR,,,,,
-T03A_323,c52629b20626b12ccc3790985c19450a,01DC2D47,Eléctrico/Volador,,ELÉTRICO/VOADOR,,,,,
-T03A_324,508daec16eeac90105375e21baca9ae2,01DC2D57,Roca/Siniestro,,PEDRA/SOMBRIO,,,,,
-T03A_325,1f45bd98d217410de26c08103a17dfd8,01DC2D61,Dragón/Volador,,DRAGÃO/VOADOR,,,,,
-T03A_326,c2ab4c7895f2c3dea70f82d48a22e2dd,01DC2D6F,Agua/Eléctrico,,ÁGUA/ELÉTRICO,,,,,
-T03A_327,02fb23780c4a78a1c026b39f74088706,01DC2D7E,Psíquico/Volador,,PSÍQUICO/VOADOR,,,,,
-T03A_328,5c075656a346b6648f3385e72ca2cfc5,01DC2D8D,Planta/Volador,,PLANTA/VOADOR,,,,,
-T03A_329,b4d4dc7abea7647926d5b86c6e5a96dc,01DC2D9A,Agua/Tierra,,ÁGUA/TERRESTRE,,,,,
-T03A_330,d448b26a2fe9257afebead9bde8bba63,01DC2DA7,Siniestro/Volador,,SOMBRIO/VOADOR,,,,,
-T03A_331,78aa128c32bd0bd1d9f0e0504641ae0c,01DC2DB3,Normal/Psíquico,,NORMAL/PSÍQUICO,,,,,
-T03A_332,2fdffa18b2b1ce66125edb88e8715760,01DC2DC2,Insecto/Acero,,INSETO/AÇO,,,,,
-T03A_333,d4d2f66f848b40a739211c5de2bdaa1e,01DC2DCC,Tierra/Volador,,TERRESTRE/VOADOR,,,,,
-T03A_334,ff38162d6f5c5c36e94bd03fd9e53525,01DC2DDA,ACERO/TIERRA,,AÇO/TERRESTRE,,,,,
-T03A_335,2fdffa18b2b1ce66125edb88e8715760,01DC2DE7,Insecto/Acero,,INSETO/AÇO,,,,,
-T03A_336,51dca65d4217549e93e883fbfffa25fb,01DC2DF1,Insecto/Roca,,INSETO/PEDRA,,,,,
-T03A_337,71f543f345864f636c06876d49316bd3,01DC2DFA,Insecto/Pelea,,INSETO/LUTADOR,,,,,
-T03A_338,983a790d38b6a9137ee538d2ae280ba0,01DC2E07,Siniestro/Hielo,,SOMBRIO/GELO,,,,,
-T03A_339,5b362174971a6642d78bb8ec4e76062c,01DC2E10,Fuego/Roca,,FOGO/PEDRA,,,,,
-T03A_340,7e33bd7637228372bbea68c9722c5d08,01DC2E1A,Hielo/Tierra,,GELO/TERRESTRE,,,,,
-T03A_341,a3b43126e30ac896d0227117e1e19b7a,01DC2E25,Agua/Roca,,ÁGUA/PEDRA,,,,,
-T03A_342,420e4dfe19af3202711d52c9d58798b5,01DC2E30,Acero/Volador,,AÇO/VOADOR,,,,,
-T03A_343,c82bb5f4c4c67201a02aba7c77df40f2,01DC2E3D,Siniestro/Fuego,,SOMBRIO/FOGO,,,,,
-T03A_344,ed0c3eb7d96079e94f43a863132350b5,01DC2E47,Agua/Dragón,,ÁGUA/DRAGÃO,,,,,
-T03A_345,50055425674b6526e246679f4e313f53,01DC2E54,Psíquico/Planta,,PSÍQUICO/PLANTA,,,,,
-T03A_346,228f70ffc9cf15e62948eb2435337362,01DC2E62,¥10,,¥10,,,,,
-T03A_347,b9cc9fc7c0f57240c9be1ff486561526,01DC2E66,¥50,,¥50,,,,,
-T03A_348,72c29e637e93f97e4a35f7d0e5b7267a,01DC2E6A,¥100,,¥100,,,,,
-T03A_349,60140b332ada9ed03e19b3722a4e799c,01DC2E6F,¥150,,¥150,,,,,
-T03A_350,9ba32844a4a53b76cd3efed4d6cab36d,01DC2E74,¥200,,¥200,,,,,
-T03A_351,f9b8d7ca0698ef6536e3cd79f46ad3a5,01DC2E79,¥250,,¥250,,,,,
-T03A_352,a6995570c40ba8e352a93ed37557d2e9,01DC2E7E,¥300,,¥300,,,,,
-T03A_353,61117c797cda13715e3e15e7105072ab,01DC2E83,¥350,,¥350,,,,,
-T03A_354,7fab0ccdfa6e87b556eec6435b30ee98,01DC2E88,¥450,,¥450,,,,,
-T03A_355,0e35c2aabc8c7c00244530a2f010c0be,01DC2E8D,¥500,,¥500,,,,,
-T03A_356,bc50e9905388d3002a1f9afd0dff3732,01DC2E92,¥550,,¥550,,,,,
-T03A_357,745ea7d11cf8a2fc37a689a03aca386a,01DC2E97,¥600,,¥600,,,,,
-T03A_358,ab1b598144e18ef449673647815dc647,01DC2E9C,¥650,,¥650,,,,,
-T03A_359,640b81cfbc7cf306b6ad5f92c71fc34d,01DC2EA1,¥700,,¥700,,,,,
-T03A_360,eff2f9fe1a80c6b1159b962c09dc6363,01DC2EA6,¥800,,¥800,,,,,
-T03A_361,c95cad3044479294562c358b6c61e52d,01DC2EAB,¥950,,¥950,,,,,
-T03A_362,8988d18f4b5b35395d802db768f06332,01DC2EB0,¥1000,,¥1000,,,,,
-T03A_363,3155fe67c7ab9fc5c3b50c60fed786ec,01DC2EB6,¥1200,,¥1200,,,,,
-T03A_364,e14aa04277795ec4eca5f6216cd35bfc,01DC2EBC,¥1400,,¥1400,,,,,
-T03A_365,7a9a3ecbef0358a0dae35b7c68f2d219,01DC2EC2,¥1500,,¥1500,,,,,
-T03A_366,38343f244535e2ffe33f40f42a73af90,01DC2EC8,¥2000,,¥2000,,,,,
-T03A_367,8c509e98c7347693ab090acdb823cef2,01DC2ECE,¥2100,,¥2100,,,,,
-T03A_368,99b4087d358f88dca9bf7a65c44d16e6,01DC2ED4,¥2500,,¥2500,,,,,
-T03A_369,33b021ff75c01770c9c362498db06248,01DC2EDA,¥2800,,¥2800,,,,,
-T03A_379,7b75d91d2856e9e74fe7cfbb857dcf2f,01DC2EE9,Cereza,,Cereja,,,,,
-T03A_380,8f14e45fceea167a5a36dedd4bea2543,01DC2EF0,7,,7,,,,,
-T03A_381,76665dad1bca56d000c04e1d2d209e76,01DC2EF2,6 monedas,,6 moedas,,,,,
-T03A_382,28371963f55a0416265381e93ae656c2,01DC2EFA,8 monedas,,8 moedas,,,,,
-T03A_383,fbd63c29f90e0876ce4238853ba49b6d,01DC2F02,10 monedas,,10 moedas,,,,,
-T03A_384,0e7fe75d07b9a6d6b90aef298bfb8843,01DC2F0B,15 monedas,,15 moedas,,,,,
-T03A_385,730459bf8cd1af86b734b07d35b4b17d,01DC2F14,50 monedas,,50 moedas,,,,,
-T03A_386,a772e24d7b7a0ae7d49c2d2faa3da0b0,01DC2F1D,300 monedas,,300 moedas,,,,,
-T03A_387,7abe597fb2d0252030fa51a117610869,01DC2F27,¡Prueba relámpago! ¡Comencemos!,,Quiz relâmpago! Vamos começar!,,,,,
-T03A_388,83ed817e67097422a4130b56be2552c7,01DC2F45,"¡Siguiente pregunta, n.º #02! ¡Vamos, piensa bien!",,"Próxima pergunta, nº #02! Vamos, pense bem!",,,,,
-T03A_389,aa04e37a02b7846c35d175465ace5f2f,01DC2F72,"¡Siguiente pregunta, n.º #02! ¿Qué tal? ¿Puedes hacerlo?",,"Próxima pergunta, nº #02! E aí? Você consegue?",,,,,
+Será um prazer enfrentar você.",,,"Venez à l'ARÈNE D'AZURIA.
+Je serai ravie de vous affronter.",,
+T03A_300,70e4b6242a4a68ade36c38650857ec02,01DC2C26,PLANTA/VENENO,,PLANTA/VENENOSO,,,PLANTE/POISON,,
+T03A_301,2775c8a29a016e61da318b172dbc6ba3,01DC2C33,FUEGO/VOLADOR,,FOGO/VOADOR,,,FEU/VOL,,
+T03A_302,ccda32e30fed3967c19019fafc5f6c85,01DC2C3F,Insecto/Volador,,INSETO/VOADOR,,,INSECTE/VOL,,
+T03A_303,930f02696cca99663aca6af4541e6f6e,01DC2C4A,INSECTO/VENENO,,INSETO/VENENOSO,,,INSECTE/POISON,,
+T03A_304,b1a839fd3ef2a328e0fa7fa2e41a7309,01DC2C55,Normal/Volador,,NORMAL/VOADOR,,,NORMAL/VOL,,
+T03A_305,074d0e5103fc95320a9b7d2de29c01c6,01DC2C63,Veneno/Tierra,,VENENOSO/TERRESTRE,,,POISON/SOL,,
+T03A_306,79d8018003596253aeac0f6ac33ca0ee,01DC2C71,VENENO/VOLADOR,,VENENOSO/VOADOR,,,POISON/VOL,,
+T03A_307,70e4b6242a4a68ade36c38650857ec02,01DC2C7F,PLANTA/VENENO,,PLANTA/VENENOSO,,,PLANTE/POISON,,
+T03A_308,9391e1e4b2ad2b633191fdc332bddfbe,01DC2C8C,INSECTO/PLANTA,,INSETO/PLANTA,,,INSECTE/PLANTE,,
+T03A_309,764e96aa308bf23dbf84522c8db1b335,01DC2C96,Agua/Pelea,,ÁGUA/LUTADOR,,,EAU/COMBAT,,
+T03A_310,279f48500c9ab3328d53529ff1686be8,01DC2CA5,Agua/Veneno,,ÁGUA/VENENOSO,,,EAU/POISON,,
+T03A_311,dc5964a0b5027db2253db1906a9acf9d,01DC2CB2,Roca/Tierra,,PEDRA/TERRESTRE,,,ROCHE/SOL,,
+T03A_312,04d322718de87e15a7216f1b7ada6320,01DC2CBE,Agua/Psíquico,,ÁGUA/PSÍQUICO,,,EAU/PSY,,
+T03A_313,927097081b8d1587e259aed09c6f566b,01DC2CCC,ELÉCTRICO/ACERO,,ELÉTRICO/AÇO,,,ÉLECTRIK/ACIER,,
+T03A_314,784b59d8d2dc1d35ca507edc26e991de,01DC2CDB,Agua/Hielo,,ÁGUA/GELO,,,EAU/GLACE,,
+T03A_315,267ae1a9a047c8c00722fe079e8bbb5b,01DC2CE5,Fantasma/Veneno,,FANTASMA/VENENOSO,,,SPECTRE/POISON,,
+T03A_316,ddda79fc3cfc47689bbd160611876d21,01DC2CF2,Planta/Psíquico,,PLANTA/PSÍQUICO,,,PLANTE/PSY,,
+T03A_317,18b504fe280b2a31f829e595cccf8e7f,01DC2D00,Tierra/Roca,,TERRESTRE/PEDRA,,,SOL/ROCHE,,
+T03A_318,a8c567bfc92a7db7cb7c4c29ef632ac7,01DC2D0C,Hielo/Psíquico,,GELO/PSÍQUICO,,,GLACE/PSY,,
+T03A_319,a9622c094e16a9c4c0247f1a518d4d03,01DC2D18,AGUA/VOLADOR,,ÁGUA/VOADOR,,,EAU/VOL,,
+T03A_320,3c4062c76fc7adb8f82cba04fed28169,01DC2D25,Roca/Agua,,PEDRA/ÁGUA,,,ROCHE/EAU,,
+T03A_321,66c3bd8b8bcfe5ad3337fb94910edd37,01DC2D30,Roca/Volador,,PEDRA/VOADOR,,,ROCHE/VOL,,
+T03A_322,1c2ab80a71cf638c29f0bfe8cd4bd91c,01DC2D3C,Hielo/Volador,,GELO/VOADOR,,,GLACE/VOL,,
+T03A_323,c52629b20626b12ccc3790985c19450a,01DC2D47,Eléctrico/Volador,,ELÉTRICO/VOADOR,,,ÉLECTRIK/VOL,,
+T03A_324,508daec16eeac90105375e21baca9ae2,01DC2D57,Roca/Siniestro,,PEDRA/SOMBRIO,,,ROCHE/TÉNÈBRES,,
+T03A_325,1f45bd98d217410de26c08103a17dfd8,01DC2D61,Dragón/Volador,,DRAGÃO/VOADOR,,,DRAGON/VOL,,
+T03A_326,c2ab4c7895f2c3dea70f82d48a22e2dd,01DC2D6F,Agua/Eléctrico,,ÁGUA/ELÉTRICO,,,EAU/ÉLECTRIK,,
+T03A_327,02fb23780c4a78a1c026b39f74088706,01DC2D7E,Psíquico/Volador,,PSÍQUICO/VOADOR,,,PSY/VOL,,
+T03A_328,5c075656a346b6648f3385e72ca2cfc5,01DC2D8D,Planta/Volador,,PLANTA/VOADOR,,,PLANTE/VOL,,
+T03A_329,b4d4dc7abea7647926d5b86c6e5a96dc,01DC2D9A,Agua/Tierra,,ÁGUA/TERRESTRE,,,EAU/SOL,,
+T03A_330,d448b26a2fe9257afebead9bde8bba63,01DC2DA7,Siniestro/Volador,,SOMBRIO/VOADOR,,,TÉNÈBRES/VOL,,
+T03A_331,78aa128c32bd0bd1d9f0e0504641ae0c,01DC2DB3,Normal/Psíquico,,NORMAL/PSÍQUICO,,,NORMAL/PSY,,
+T03A_332,2fdffa18b2b1ce66125edb88e8715760,01DC2DC2,Insecto/Acero,,INSETO/AÇO,,,INSECTE/ACIER,,
+T03A_333,d4d2f66f848b40a739211c5de2bdaa1e,01DC2DCC,Tierra/Volador,,TERRESTRE/VOADOR,,,SOL/VOL,,
+T03A_334,ff38162d6f5c5c36e94bd03fd9e53525,01DC2DDA,ACERO/TIERRA,,AÇO/TERRESTRE,,,ACIER/SOL,,
+T03A_335,2fdffa18b2b1ce66125edb88e8715760,01DC2DE7,Insecto/Acero,,INSETO/AÇO,,,INSECTE/ACIER,,
+T03A_336,51dca65d4217549e93e883fbfffa25fb,01DC2DF1,Insecto/Roca,,INSETO/PEDRA,,,INSECTE/ROCHE,,
+T03A_337,71f543f345864f636c06876d49316bd3,01DC2DFA,Insecto/Pelea,,INSETO/LUTADOR,,,INSECTE/COMBAT,,
+T03A_338,983a790d38b6a9137ee538d2ae280ba0,01DC2E07,Siniestro/Hielo,,SOMBRIO/GELO,,,TÉNÈBRES/GLACE,,
+T03A_339,5b362174971a6642d78bb8ec4e76062c,01DC2E10,Fuego/Roca,,FOGO/PEDRA,,,FEU/ROCHE,,
+T03A_340,7e33bd7637228372bbea68c9722c5d08,01DC2E1A,Hielo/Tierra,,GELO/TERRESTRE,,,GLACE/SOL,,
+T03A_341,a3b43126e30ac896d0227117e1e19b7a,01DC2E25,Agua/Roca,,ÁGUA/PEDRA,,,EAU/ROCHE,,
+T03A_342,420e4dfe19af3202711d52c9d58798b5,01DC2E30,Acero/Volador,,AÇO/VOADOR,,,ACIER/VOL,,
+T03A_343,c82bb5f4c4c67201a02aba7c77df40f2,01DC2E3D,Siniestro/Fuego,,SOMBRIO/FOGO,,,TÉNÈBRES/FEU,,
+T03A_344,ed0c3eb7d96079e94f43a863132350b5,01DC2E47,Agua/Dragón,,ÁGUA/DRAGÃO,,,EAU/DRAGON,,
+T03A_345,50055425674b6526e246679f4e313f53,01DC2E54,Psíquico/Planta,,PSÍQUICO/PLANTA,,,PSY/PLANTE,,
+T03A_346,228f70ffc9cf15e62948eb2435337362,01DC2E62,¥10,,¥10,,,¥10,,
+T03A_347,b9cc9fc7c0f57240c9be1ff486561526,01DC2E66,¥50,,¥50,,,¥50,,
+T03A_348,72c29e637e93f97e4a35f7d0e5b7267a,01DC2E6A,¥100,,¥100,,,¥100,,
+T03A_349,60140b332ada9ed03e19b3722a4e799c,01DC2E6F,¥150,,¥150,,,¥150,,
+T03A_350,9ba32844a4a53b76cd3efed4d6cab36d,01DC2E74,¥200,,¥200,,,¥200,,
+T03A_351,f9b8d7ca0698ef6536e3cd79f46ad3a5,01DC2E79,¥250,,¥250,,,¥250,,
+T03A_352,a6995570c40ba8e352a93ed37557d2e9,01DC2E7E,¥300,,¥300,,,¥300,,
+T03A_353,61117c797cda13715e3e15e7105072ab,01DC2E83,¥350,,¥350,,,¥350,,
+T03A_354,7fab0ccdfa6e87b556eec6435b30ee98,01DC2E88,¥450,,¥450,,,¥450,,
+T03A_355,0e35c2aabc8c7c00244530a2f010c0be,01DC2E8D,¥500,,¥500,,,¥500,,
+T03A_356,bc50e9905388d3002a1f9afd0dff3732,01DC2E92,¥550,,¥550,,,¥550,,
+T03A_357,745ea7d11cf8a2fc37a689a03aca386a,01DC2E97,¥600,,¥600,,,¥600,,
+T03A_358,ab1b598144e18ef449673647815dc647,01DC2E9C,¥650,,¥650,,,¥650,,
+T03A_359,640b81cfbc7cf306b6ad5f92c71fc34d,01DC2EA1,¥700,,¥700,,,¥700,,
+T03A_360,eff2f9fe1a80c6b1159b962c09dc6363,01DC2EA6,¥800,,¥800,,,¥800,,
+T03A_361,c95cad3044479294562c358b6c61e52d,01DC2EAB,¥950,,¥950,,,¥950,,
+T03A_362,8988d18f4b5b35395d802db768f06332,01DC2EB0,¥1000,,¥1000,,,¥1000,,
+T03A_363,3155fe67c7ab9fc5c3b50c60fed786ec,01DC2EB6,¥1200,,¥1200,,,¥1200,,
+T03A_364,e14aa04277795ec4eca5f6216cd35bfc,01DC2EBC,¥1400,,¥1400,,,¥1400,,
+T03A_365,7a9a3ecbef0358a0dae35b7c68f2d219,01DC2EC2,¥1500,,¥1500,,,¥1500,,
+T03A_366,38343f244535e2ffe33f40f42a73af90,01DC2EC8,¥2000,,¥2000,,,¥2000,,
+T03A_367,8c509e98c7347693ab090acdb823cef2,01DC2ECE,¥2100,,¥2100,,,¥2100,,
+T03A_368,99b4087d358f88dca9bf7a65c44d16e6,01DC2ED4,¥2500,,¥2500,,,¥2500,,
+T03A_369,33b021ff75c01770c9c362498db06248,01DC2EDA,¥2800,,¥2800,,,¥2800,,
+T03A_379,7b75d91d2856e9e74fe7cfbb857dcf2f,01DC2EE9,Cereza,,Cereja,,,Cerise,,
+T03A_380,8f14e45fceea167a5a36dedd4bea2543,01DC2EF0,7,,7,,,7,,
+T03A_381,76665dad1bca56d000c04e1d2d209e76,01DC2EF2,6 monedas,,6 moedas,,,6 jetons,,
+T03A_382,28371963f55a0416265381e93ae656c2,01DC2EFA,8 monedas,,8 moedas,,,8 jetons,,
+T03A_383,fbd63c29f90e0876ce4238853ba49b6d,01DC2F02,10 monedas,,10 moedas,,,10 jetons,,
+T03A_384,0e7fe75d07b9a6d6b90aef298bfb8843,01DC2F0B,15 monedas,,15 moedas,,,15 jetons,,
+T03A_385,730459bf8cd1af86b734b07d35b4b17d,01DC2F14,50 monedas,,50 moedas,,,50 jetons,,
+T03A_386,a772e24d7b7a0ae7d49c2d2faa3da0b0,01DC2F1D,300 monedas,,300 moedas,,,300 jetons,,
+T03A_387,7abe597fb2d0252030fa51a117610869,01DC2F27,¡Prueba relámpago! ¡Comencemos!,,Quiz relâmpago! Vamos começar!,,,Quiz de rapidité ! C'est parti !,,
+T03A_388,83ed817e67097422a4130b56be2552c7,01DC2F45,"¡Siguiente pregunta, n.º #02! ¡Vamos, piensa bien!",,"Próxima pergunta, nº #02! Vamos, pense bem!",,,"Ensuite, question n° #02 ! Allez, réfléchissez !",,
+T03A_389,aa04e37a02b7846c35d175465ace5f2f,01DC2F72,"¡Siguiente pregunta, n.º #02! ¿Qué tal? ¿Puedes hacerlo?",,"Próxima pergunta, nº #02! E aí? Você consegue?",,,"Ensuite, question n° #02 ! Alors ? Vous y arrivez ?",,
 T03A_390,891bfd92a85cc783589843211fbc3fe7,01DC2F9F,"¡Siguiente pregunta, n.º #02! ¡Esfuérzate de verdad en
 esta!",,"Próxima pergunta, nº #02! Tente mesmo
-nesta!",,,,,
-T03A_391,962514eea5ab4b6818290418df25cd63,01DC2FCF,"¡Siguiente, pregunta n.º #02! ¡No hay que entrar en pánico!",,"Próxima pergunta, nº #02! Não precisa entrar em pânico!",,,,,
+nesta!",,,"Ensuite, question n° #02 ! Essayez vraiment
+sur celle-ci !",,
+T03A_391,962514eea5ab4b6818290418df25cd63,01DC2FCF,"¡Siguiente, pregunta n.º #02! ¡No hay que entrar en pánico!",,"Próxima pergunta, nº #02! Não precisa entrar em pânico!",,,"Ensuite, question n° #02 ! Pas de panique !",,
 T03A_392,0e8f4854f28b239171ebc6273ac892bc,01DC2FF9,"¡Siguiente pregunta, n.º #02! ¿Vas bien?
 ¡Sigue así!",,"Próxima pergunta, nº #02! Está indo bem?
-Continue assim!",,,,,
+Continue assim!",,,"Ensuite, question n° #02 ! Ça va ?
+Continuez !",,
 T03A_393,492301dd7488c44634c2a6e9f9681a61,01DC3029,"¡Siguiente pregunta, n.º #02! ¡Aspira a ser
 profesor POKéMON!",,"Próxima pergunta, nº #02! Mire no
-título de professor POKéMON!",,,,,
+título de professor POKéMON!",,,"Ensuite, question n° #02 ! Visez la chaire de
+professeur POKéMON !",,
 T03A_394,7052183cc59a57beaab2c6a07c136589,01DC3060,"¡Siguiente pregunta, n.º #02! ¿Crees que puedes
 resolverla?",,"Próxima pergunta, nº #02! Acha que consegue
-resolver?",,,,,
+resolver?",,,"Ensuite, question n° #02 ! Vous pensez pouvoir
+la résoudre ?",,
 T03A_395,c34b4683e0e29383a3059bf31039117f,01DC3090,"¡Siguiente pregunta, n.º #02! ¡Date prisa,
 retador!",,"Próxima pergunta, nº #02! Vamos lá,
-Desafiante!",,,,,
-T03A_396,063c06140a044da5a2c65649ceb16a84,01DC30BF,"¡Siguiente pregunta, n.º #02! ¿Puedes hacerlo perfecto, As?",,"Próxima pergunta, nº #02! Você consegue mandar bem, Ace?",,,,,
-T03A_397,15506ff04fabc13242ee7146db3ea91a,01DC30EC,¡¡Alguien se proclama ganador!!,,Alguém está se proclamando vencedor!!,,,,,
+Desafiante!",,,"Ensuite, question n° #02 ! Allez, au boulot,
+candidat !",,
+T03A_396,063c06140a044da5a2c65649ceb16a84,01DC30BF,"¡Siguiente pregunta, n.º #02! ¿Puedes hacerlo perfecto, As?",,"Próxima pergunta, nº #02! Você consegue mandar bem, Ace?",,,"Ensuite, question n° #02 ! Saurez-vous cartonner, champion ?",,
+T03A_397,15506ff04fabc13242ee7146db3ea91a,01DC30EC,¡¡Alguien se proclama ganador!!,,Alguém está se proclamando vencedor!!,,,Quelqu'un se déclare vainqueur !!,,
 T03A_398,44c3b2e01bffa60757a8ec797347dc57,01DC3114,"Nadie respondió correctamente, ¡así que
 intentémoslo de nuevo!",,"Ninguém acertou, então vamos tentar
-de novo!",,,,,
+de novo!",,,"Personne n'a trouvé,
+alors réessayons !",,
 T03A_399,aff24e603534745ee06d421fda75a4eb,01DC3142,"<LINE,14>*Preguntas fáciles: #76
 *Preguntas normales: #77
 *Preguntas difíciles: #78
 ¡Ese es tu mejor récord hasta ahora!",,"<LINE,14>*Perguntas fáceis: #76
 *Perguntas regulares: #77
 *Perguntas difíceis: #78
-Essa é sua melhor marca até agora!",,,,,
-T03A_400,c4ca4238a0b923820dcc509a6f75849b,01DC31AD,1,,1,,,,,
-T03A_401,c81e728d9d4c2f636f067f89cc14862c,01DC31AF,2,,2,,,,,
-T03A_402,eccbc87e4b5ce2fe28308fd9f2a7baf3,01DC31B1,3,,3,,,,,
-T03A_403,a87ff679a2f3e71d9181a67b7542122c,01DC31B3,4,,4,,,,,
-T03A_404,e4da3b7fbbce2345d7772b0674a318d5,01DC31B5,5,,5,,,,,
-T03A_405,1679091c5a880faf6fb5e6087eb1b2dc,01DC31B7,6,,6,,,,,
-T03A_406,8f14e45fceea167a5a36dedd4bea2543,01DC31B9,7,,7,,,,,
-T03A_407,c9f0f895fb98ab9159f51fd0297e236d,01DC31BB,8,,8,,,,,
-T03A_408,45c48cce2e2d7fbdea1afc51c7c6ad26,01DC31BD,9,,9,,,,,
-T03A_409,d3d9446802a44259755d38e6d163e820,01DC31BF,10,,10,,,,,
-T03A_410,6512bd43d9caa6e02c990b0a82652dca,01DC31C2,11,,11,,,,,
-T03A_411,c20ad4d76fe97759aa27a0c99bff6710,01DC31C5,12,,12,,,,,
-T03A_412,c51ce410c124a10e0db5e4b97fc2af39,01DC31C8,13,,13,,,,,
-T03A_413,aab3238922bcc25a6f606eb525ffdc56,01DC31CB,14,,14,,,,,
-T03A_414,9bf31c7ff062936a96d3c8bd1f8f2ff3,01DC31CE,15,,15,,,,,
-T03A_415,c74d97b01eae257e44aa9d5bade97baf,01DC31D1,16,,16,,,,,
-T03A_416,70efdf2ec9b086079795c442636b55fb,01DC31D4,17,,17,,,,,
-T03A_417,6f4922f45568161a8cdf4ad2299f6d23,01DC31D7,18,,18,,,,,
-T03A_418,1f0e3dad99908345f7439f8ffabdffc4,01DC31DA,19,,19,,,,,
-T03A_419,98f13708210194c475687be6106a3b84,01DC31DD,20,,20,,,,,
-T03A_420,3c59dc048e8850243be8079a5c74d079,01DC31E0,21,,21,,,,,
-T03A_421,b6d767d2f8ed5d21a44b0e5886680cb9,01DC31E3,22,,22,,,,,
-T03A_422,37693cfc748049e45d87b8c7d8b9aacd,01DC31E6,23,,23,,,,,
-T03A_423,1ff1de774005f8da13f42943881c655f,01DC31E9,24,,24,,,,,
-T03A_424,8e296a067a37563370ded05f5a3bf3ec,01DC31EC,25,,25,,,,,
-T03A_425,4e732ced3463d06de0ca9a15b6153677,01DC31EF,26,,26,,,,,
-T03A_426,02e74f10e0327ad868d138f2b4fdd6f0,01DC31F2,27,,27,,,,,
-T03A_427,33e75ff09dd601bbe69f351039152189,01DC31F5,28,,28,,,,,
-T03A_428,6ea9ab1baa0efb9e19094440c317e21b,01DC31F8,29,,29,,,,,
-T03A_429,34173cb38f07f89ddbebc2ac9128303f,01DC31FB,30,,30,,,,,
-T03A_430,c16a5320fa475530d9583c34fd356ef5,01DC31FE,31,,31,,,,,
-T03A_431,6364d3f0f495b6ab9dcf8d3b5c6e0b01,01DC3201,32,,32,,,,,
-T03A_432,182be0c5cdcd5072bb1864cdee4d3d6e,01DC3204,33,,33,,,,,
-T03A_433,e369853df766fa44e1ed0ff613f563bd,01DC3207,34,,34,,,,,
-T03A_434,1c383cd30b7c298ab50293adfecb7b18,01DC320A,35,,35,,,,,
-T03A_435,19ca14e7ea6328a42e0eb13d585e4c22,01DC320D,36,,36,,,,,
-T03A_436,a5bfc9e07964f8dddeb95fc584cd965d,01DC3210,37,,37,,,,,
-T03A_437,a5771bce93e200c36f7cd9dfd0e5deaa,01DC3213,38,,38,,,,,
-T03A_438,d67d8ab4f4c10bf22aa353e27879133c,01DC3216,39,,39,,,,,
-T03A_439,d645920e395fedad7bbbed0eca3fe2e0,01DC3219,40,,40,,,,,
-T03A_440,3416a75f4cea9109507cacd8e2f2aefc,01DC321C,41,,41,,,,,
-T03A_441,a1d0c6e83f027327d8461063f4ac58a6,01DC321F,42,,42,,,,,
-T03A_442,17e62166fc8586dfa4d1bc0e1742c08b,01DC3222,43,,43,,,,,
-T03A_443,f7177163c833dff4b38fc8d2872f1ec6,01DC3225,44,,44,,,,,
-T03A_444,6c8349cc7260ae62e3b1396831a8398f,01DC3228,45,,45,,,,,
-T03A_445,d9d4f495e875a2e075a1a4a6e1b9770f,01DC322B,46,,46,,,,,
-T03A_446,67c6a1e7ce56d3d6fa748ab6d9af3fd7,01DC322E,47,,47,,,,,
-T03A_447,642e92efb79421734881b53e1e1b18b6,01DC3231,48,,48,,,,,
-T03A_448,f457c545a9ded88f18ecee47145a72c0,01DC3234,49,,49,,,,,
-T03A_449,c0c7c76d30bd3dcaefc96f40275bdc0a,01DC3237,50,,50,,,,,
-T03A_450,2838023a778dfaecdc212708f721b788,01DC323A,51,,51,,,,,
-T03A_451,9a1158154dfa42caddbd0694a4e9bdc8,01DC323D,52,,52,,,,,
-T03A_452,d82c8d1619ad8176d665453cfb2e55f0,01DC3240,53,,53,,,,,
-T03A_453,a684eceee76fc522773286a895bc8436,01DC3243,54,,54,,,,,
-T03A_454,b53b3a3d6ab90ce0268229151c9bde11,01DC3246,55,,55,,,,,
-T03A_455,9f61408e3afb633e50cdf1b20de6f466,01DC3249,56,,56,,,,,
-T03A_456,72b32a1f754ba1c09b3695e0cb6cde7f,01DC324C,57,,57,,,,,
-T03A_457,66f041e16a60928b05a7e228a89c3799,01DC324F,58,,58,,,,,
-T03A_458,093f65e080a295f8076b1c5722a46aa2,01DC3252,59,,59,,,,,
-T03A_459,072b030ba126b2f4b2374f342be9ed44,01DC3255,60,,60,,,,,
-T03A_460,7f39f8317fbdb1988ef4c628eba02591,01DC3258,61,,61,,,,,
-T03A_461,44f683a84163b3523afe57c2e008bc8c,01DC325B,62,,62,,,,,
-T03A_462,03afdbd66e7929b125f8597834fa83a4,01DC325E,63,,63,,,,,
-T03A_463,ea5d2f1c4608232e07d3aa3d998e5135,01DC3261,64,,64,,,,,
-T03A_464,fc490ca45c00b1249bbe3554a4fdf6fb,01DC3264,65,,65,,,,,
-T03A_465,3295c76acbf4caaed33c36b1b5fc2cb1,01DC3267,66,,66,,,,,
-T03A_466,735b90b4568125ed6c3f678819b6e058,01DC326A,67,,67,,,,,
-T03A_467,a3f390d88e4c41f2747bfa2f1b5f87db,01DC326D,68,,68,,,,,
-T03A_468,14bfa6bb14875e45bba028a21ed38046,01DC3270,69,,69,,,,,
-T03A_469,7cbbc409ec990f19c78c75bd1e06f215,01DC3273,70,,70,,,,,
-T03A_470,e2c420d928d4bf8ce0ff2ec19b371514,01DC3276,71,,71,,,,,
-T03A_471,32bb90e8976aab5298d5da10fe66f21d,01DC3279,72,,72,,,,,
-T03A_472,d2ddea18f00665ce8623e36bd4e3c7c5,01DC327C,73,,73,,,,,
-T03A_473,ad61ab143223efbc24c7d2583be69251,01DC327F,74,,74,,,,,
-T03A_474,d09bf41544a3365a46c9077ebb5e35c3,01DC3282,75,,75,,,,,
-T03A_475,fbd7939d674997cdb4692d34de8633c4,01DC3285,76,,76,,,,,
-T03A_476,28dd2c7955ce926456240b2ff0100bde,01DC3288,77,,77,,,,,
-T03A_477,35f4a8d465e6e1edc05f3d8ab658c551,01DC328B,78,,78,,,,,
-T03A_478,d1fe173d08e959397adf34b1d77e88d7,01DC328E,79,,79,,,,,
-T03A_479,f033ab37c30201f73f142449d037028d,01DC3291,80,,80,,,,,
-T03A_480,43ec517d68b6edd3015b3edc9a11367b,01DC3294,81,,81,,,,,
-T03A_481,9778d5d219c5080b9a6a17bef029331c,01DC3297,82,,82,,,,,
-T03A_482,fe9fc289c3ff0af142b6d3bead98a923,01DC329A,83,,83,,,,,
-T03A_483,68d30a9594728bc39aa24be94b319d21,01DC329D,84,,84,,,,,
-T03A_484,3ef815416f775098fe977004015c6193,01DC32A0,85,,85,,,,,
-T03A_485,93db85ed909c13838ff95ccfa94cebd9,01DC32A3,86,,86,,,,,
-T03A_486,c7e1249ffc03eb9ded908c236bd1996d,01DC32A6,87,,87,,,,,
-T03A_487,2a38a4a9316c49e5a833517c45d31070,01DC32A9,88,,88,,,,,
-T03A_488,7647966b7343c29048673252e490f736,01DC32AC,89,,89,,,,,
-T03A_489,8613985ec49eb8f757ae6439e879bb2a,01DC32AF,90,,90,,,,,
-T03A_490,54229abfcfa5649e7003b83dd4755294,01DC32B2,91,,91,,,,,
-T03A_491,92cc227532d17e56e07902b254dfad10,01DC32B5,92,,92,,,,,
-T03A_492,98dce83da57b0395e163467c9dae521b,01DC32B8,93,,93,,,,,
-T03A_493,f4b9ec30ad9f68f89b29639786cb62ef,01DC32BB,94,,94,,,,,
-T03A_494,812b4ba287f5ee0bc9d43bbf5bbe87fb,01DC32BE,95,,95,,,,,
-T03A_495,26657d5ff9020d2abefe558796b99584,01DC32C1,96,,96,,,,,
-T03A_496,e2ef524fbf3d9fe611d5a8e90fefdc9c,01DC32C4,97,,97,,,,,
-T03A_497,ed3d2c21991e3bef5e069713af9fa6ca,01DC32C7,98,,98,,,,,
-T03A_498,ac627ab1ccbdb62ec96e702f07f6425b,01DC32CA,99,,99,,,,,
-T03A_499,f899139df5e1059396431415e770c6dd,01DC32CD,100,,100,,,,,
-T03A_500,38b3eff8baf56627478ec76a704e9b52,01DC32D1,101,,101,,,,,
-T03A_501,ec8956637a99787bd197eacd77acce5e,01DC32D5,102,,102,,,,,
-T03A_502,6974ce5ac660610b44d9b9fed0ff9548,01DC32D9,103,,103,,,,,
-T03A_503,c9e1074f5b3f9fc8ea15d152add07294,01DC32DD,104,,104,,,,,
-T03A_504,65b9eea6e1cc6bb9f0cd2a47751a186f,01DC32E1,105,,105,,,,,
-T03A_505,f0935e4cd5920aa6c7c996a5ee53a70f,01DC32E5,106,,106,,,,,
-T03A_506,a97da629b098b75c294dffdc3e463904,01DC32E9,107,,107,,,,,
-T03A_507,a3c65c2974270fd093ee8a9bf8ae7d0b,01DC32ED,108,,108,,,,,
-T03A_508,2723d092b63885e0d7c260cc007e8b9d,01DC32F1,109,,109,,,,,
-T03A_509,5f93f983524def3dca464469d2cf9f3e,01DC32F5,110,,110,,,,,
-T03A_510,698d51a19d8a121ce581499d7b701668,01DC32F9,111,,111,,,,,
-T03A_511,7f6ffaa6bb0b408017b62254211691b5,01DC32FD,112,,112,,,,,
-T03A_512,73278a4a86960eeb576a8fd4c9ec6997,01DC3301,113,,113,,,,,
-T03A_513,5fd0b37cd7dbbb00f97ba6ce92bf5add,01DC3305,114,,114,,,,,
-T03A_514,2b44928ae11fb9384c4cf38708677c48,01DC3309,115,,115,,,,,
-T03A_515,c45147dee729311ef5b5c3003946c48f,01DC330D,116,,116,,,,,
-T03A_516,eb160de1de89d9058fcb0b968dbbbd68,01DC3311,117,,117,,,,,
-T03A_517,5ef059938ba799aaa845e1c2e8a762bd,01DC3315,118,,118,,,,,
-T03A_518,07e1cd7dca89a1678042477183b7ac3f,01DC3319,119,,119,,,,,
-T03A_519,da4fb5c6e93e74d3df8527599fa62642,01DC331D,120,,120,,,,,
-T03A_520,4c56ff4ce4aaf9573aa5dff913df997a,01DC3321,121,,121,,,,,
-T03A_521,a0a080f42e6f13b3a2df133f073095dd,01DC3325,122,,122,,,,,
-T03A_522,202cb962ac59075b964b07152d234b70,01DC3329,123,,123,,,,,
-T03A_523,c8ffe9a587b126f152ed3d89a146b445,01DC332D,124,,124,,,,,
-T03A_524,3def184ad8f4755ff269862ea77393dd,01DC3331,125,,125,,,,,
-T03A_525,069059b7ef840f0c74a814ec9237b6ec,01DC3335,126,,126,,,,,
-T03A_526,ec5decca5ed3d6b8079e2e7e7bacc9f2,01DC3339,127,,127,,,,,
-T03A_527,76dc611d6ebaafc66cc0879c71b5db5c,01DC333D,128,,128,,,,,
-T03A_528,d1f491a404d6854880943e5c3cd9ca25,01DC3341,129,,129,,,,,
-T03A_529,9b8619251a19057cff70779273e95aa6,01DC3345,130,,130,,,,,
-T03A_530,1afa34a7f984eeabdbb0a7d494132ee5,01DC3349,131,,131,,,,,
-T03A_531,65ded5353c5ee48d0b7d48c591b8f430,01DC334D,132,,132,,,,,
-T03A_532,9fc3d7152ba9336a670e36d0ed79bc43,01DC3351,133,,133,,,,,
-T03A_533,02522a2b2726fb0a03bb19f2d8d9524d,01DC3355,134,,134,,,,,
-T03A_534,7f1de29e6da19d22b51c68001e7e0e54,01DC3359,135,,135,,,,,
-T03A_535,42a0e188f5033bc65bf8d78622277c4e,01DC335D,136,,136,,,,,
-T03A_536,3988c7f88ebcb58c6ce932b957b6f332,01DC3361,137,,137,,,,,
-T03A_537,013d407166ec4fa56eb1e1f8cbe183b9,01DC3365,138,,138,,,,,
-T03A_538,e00da03b685a0dd18fb6a08af0923de0,01DC3369,139,,139,,,,,
-T03A_539,1385974ed5904a438616ff7bdb3f7439,01DC336D,140,,140,,,,,
-T03A_540,0f28b5d49b3020afeecd95b4009adf4c,01DC3371,141,,141,,,,,
-T03A_541,a8baa56554f96369ab93e4f3bb068c22,01DC3375,142,,142,,,,,
-T03A_542,903ce9225fca3e988c2af215d4e544d3,01DC3379,143,,143,,,,,
-T03A_543,0a09c8844ba8f0936c20bd791130d6b6,01DC337D,144,,144,,,,,
-T03A_544,2b24d495052a8ce66358eb576b8912c8,01DC3381,145,,145,,,,,
-T03A_545,a5e00132373a7031000fd987a3c9f87b,01DC3385,146,,146,,,,,
-T03A_546,8d5e957f297893487bd98fa830fa6413,01DC3389,147,,147,,,,,
-T03A_547,47d1e990583c9c67424d369f3414728e,01DC338D,148,,148,,,,,
-T03A_548,f2217062e9a397a1dca429e7d70bc6ca,01DC3391,149,,149,,,,,
-T03A_549,7ef605fc8dba5425d6965fbd4c8fbe1f,01DC3395,150,,150,,,,,
-T03A_550,a8f15eda80c50adb0e71943adc8015cf,01DC3399,151,,151,,,,,
-T03A_551,37a749d808e46495a8da1e5352d03cae,01DC339D,152,,152,,,,,
-T03A_552,b3e3e393c77e35a4a3f3cbd1e429b5dc,01DC33A1,153,,153,,,,,
-T03A_553,1d7f7abc18fcb43975065399b0d1e48e,01DC33A5,154,,154,,,,,
-T03A_554,2a79ea27c279e471f4d180b08d62b00a,01DC33A9,155,,155,,,,,
-T03A_555,1c9ac0159c94d8d0cbedc973445af2da,01DC33AD,156,,156,,,,,
-T03A_556,6c4b761a28b734fe93831e3fb400ce87,01DC33B1,157,,157,,,,,
-T03A_557,06409663226af2f3114485aa4e0a23b4,01DC33B5,158,,158,,,,,
-T03A_558,140f6969d5213fd0ece03148e62e461e,01DC33B9,159,,159,,,,,
-T03A_559,b73ce398c39f506af761d2277d853a92,01DC33BD,160,,160,,,,,
-T03A_560,bd4c9ab730f5513206b999ec0d90d1fb,01DC33C1,161,,161,,,,,
-T03A_561,82aa4b0af34c2313a562076992e50aa3,01DC33C5,162,,162,,,,,
-T03A_562,0777d5c17d4066b82ab86dff8a46af6f,01DC33C9,163,,163,,,,,
-T03A_563,fa7cdfad1a5aaf8370ebeda47a1ff1c3,01DC33CD,164,,164,,,,,
-T03A_564,9766527f2b5d3e95d4a733fcfb77bd7e,01DC33D1,165,,165,,,,,
-T03A_565,7e7757b1e12abcb736ab9a754ffb617a,01DC33D5,166,,166,,,,,
-T03A_566,5878a7ab84fb43402106c575658472fa,01DC33D9,167,,167,,,,,
-T03A_567,006f52e9102a8d3be2fe5614f42ba989,01DC33DD,168,,168,,,,,
-T03A_568,3636638817772e42b59d74cff571fbb3,01DC33E1,169,,169,,,,,
-T03A_569,149e9677a5989fd342ae44213df68868,01DC33E5,170,,170,,,,,
-T03A_570,a4a042cf4fd6bfb47701cbc8a1653ada,01DC33E9,171,,171,,,,,
-T03A_571,1ff8a7b5dc7a7d1f0ed65aaa29c04b1e,01DC33ED,172,,172,,,,,
-T03A_572,f7e6c85504ce6e82442c770f7c8606f0,01DC33F1,173,,173,,,,,
-T03A_573,bf8229696f7a3bb4700cfddef19fa23f,01DC33F5,174,,174,,,,,
-T03A_574,82161242827b703e6acf9c726942a1e4,01DC33F9,175,,175,,,,,
-T03A_575,38af86134b65d0f10fe33d30dd76442e,01DC33FD,176,,176,,,,,
-T03A_576,96da2f590cd7246bbde0051047b0d6f7,01DC3401,177,,177,,,,,
-T03A_577,8f85517967795eeef66c225f7883bdcb,01DC3405,178,,178,,,,,
-T03A_578,8f53295a73878494e9bc8dd6c3c7104f,01DC3409,179,,179,,,,,
-T03A_579,045117b0e0a11a242b9765e79cbf113f,01DC340D,180,,180,,,,,
-T03A_580,fc221309746013ac554571fbd180e1c8,01DC3411,181,,181,,,,,
-T03A_581,4c5bde74a8f110656874902f07378009,01DC3415,182,,182,,,,,
-T03A_582,cedebb6e872f539bef8c3f919874e9d7,01DC3419,183,,183,,,,,
-T03A_583,6cdd60ea0045eb7a6ec44c54d29ed402,01DC341D,184,,184,,,,,
-T03A_584,eecca5b6365d9607ee5a9d336962c534,01DC3421,185,,185,,,,,
-T03A_585,9872ed9fc22fc182d371c3e9ed316094,01DC3425,186,,186,,,,,
-T03A_586,31fefc0e570cb3860f2a6d4b38c6490d,01DC3429,187,,187,,,,,
-T03A_587,9dcb88e0137649590b755372b040afad,01DC342D,188,,188,,,,,
-T03A_588,a2557a7b2e94197ff767970b67041697,01DC3431,189,,189,,,,,
-T03A_589,cfecdb276f634854f3ef915e2e980c31,01DC3435,190,,190,,,,,
-T03A_590,0aa1883c6411f7873cb83dacb17b0afc,01DC3439,191,,191,,,,,
-T03A_591,58a2fc6ed39fd083f55d4182bf88826d,01DC343D,192,,192,,,,,
-T03A_592,bd686fd640be98efaae0091fa301e613,01DC3441,193,,193,,,,,
-T03A_593,a597e50502f5ff68e3e25b9114205d4a,01DC3445,194,,194,,,,,
-T03A_594,0336dcbab05b9d5ad24f4333c7658a0e,01DC3449,195,,195,,,,,
-T03A_595,084b6fbb10729ed4da8c3d3f5a3ae7c9,01DC344D,196,,196,,,,,
-T03A_596,85d8ce590ad8981ca2c8286f79f59954,01DC3451,197,,197,,,,,
-T03A_597,0e65972dce68dad4d52d063967f0a705,01DC3455,198,,198,,,,,
-T03A_598,84d9ee44e457ddef7f2c4f25dc8fa865,01DC3459,199,,199,,,,,
-T03A_599,3644a684f98ea8fe223c713b77189a77,01DC345D,200,,200,,,,,
-T03A_600,757b505cfd34c64c85ca5b5690ee5293,01DC3461,201,,201,,,,,
-T03A_601,854d6fae5ee42911677c739ee1734486,01DC3465,202,,202,,,,,
-T03A_602,e2c0be24560d78c5e599c2a9c9d0bbd2,01DC3469,203,,203,,,,,
-T03A_603,274ad4786c3abca69fa097b85867d9a4,01DC346D,204,,204,,,,,
-T03A_604,eae27d77ca20db309e056e3d2dcd7d69,01DC3471,205,,205,,,,,
-T03A_605,7eabe3a1649ffa2b3ff8c02ebfd5659f,01DC3475,206,,206,,,,,
-T03A_606,69adc1e107f7f7d035d7baf04342e1ca,01DC3479,207,,207,,,,,
-T03A_607,091d584fced301b442654dd8c23b3fc9,01DC347D,208,,208,,,,,
-T03A_608,b1d10e7bafa4421218a51b1e1f1b0ba2,01DC3481,209,,209,,,,,
-T03A_609,6f3ef77ac0e3619e98159e9b6febf557,01DC3485,210,,210,,,,,
-T03A_610,eb163727917cbba1eea208541a643e74,01DC3489,211,,211,,,,,
-T03A_611,1534b76d325a8f591b52d302e7181331,01DC348D,212,,212,,,,,
-T03A_612,979d472a84804b9f647bc185a877a8b5,01DC3491,213,,213,,,,,
-T03A_613,ca46c1b9512a7a8315fa3c5a946e8265,01DC3495,214,,214,,,,,
-T03A_614,3b8a614226a953a8cd9526fca6fe9ba5,01DC3499,215,,215,,,,,
-T03A_615,45fbc6d3e05ebd93369ce542e8f2322d,01DC349D,216,,216,,,,,
-T03A_616,63dc7ed1010d3c3b8269faf0ba7491d4,01DC34A1,217,,217,,,,,
-T03A_617,e96ed478dab8595a7dbda4cbcbee168f,01DC34A5,218,,218,,,,,
-T03A_618,c0e190d8267e36708f955d7ab048990d,01DC34A9,219,,219,,,,,
-T03A_619,ec8ce6abb3e952a85b8551ba726a1227,01DC34AD,220,,220,,,,,
-T03A_620,060ad92489947d410d897474079c1477,01DC34B1,221,,221,,,,,
-T03A_621,bcbe3365e6ac95ea2c0343a2395834dd,01DC34B5,222,,222,,,,,
-T03A_622,115f89503138416a242f40fb7d7f338e,01DC34B9,223,,223,,,,,
-T03A_623,13fe9d84310e77f13a6d184dbf1232f3,01DC34BD,224,,224,,,,,
-T03A_624,d1c38a09acc34845c6be3a127a5aacaf,01DC34C1,225,,225,,,,,
-T03A_625,9cfdf10e8fc047a44b08ed031e1f0ed1,01DC34C5,226,,226,,,,,
-T03A_626,705f2172834666788607efbfca35afb3,01DC34C9,227,,227,,,,,
-T03A_627,74db120f0a8e5646ef5a30154e9f6deb,01DC34CD,228,,228,,,,,
-T03A_628,57aeee35c98205091e18d1140e9f38cf,01DC34D1,229,,229,,,,,
-T03A_629,6da9003b743b65f4c0ccd295cc484e57,01DC34D5,230,,230,,,,,
-T03A_630,9b04d152845ec0a378394003c96da594,01DC34D9,231,,231,,,,,
-T03A_631,be83ab3ecd0db773eb2dc1b0a17836a1,01DC34DD,232,,232,,,,,
-T03A_632,e165421110ba03099a1c0393373c5b43,01DC34E1,233,,233,,,,,
-T03A_633,289dff07669d7a23de0ef88d2f7129e7,01DC34E5,234,,234,,,,,
-T03A_634,577ef1154f3240ad5b9b413aa7346a1e,01DC34E9,235,,235,,,,,
-T03A_635,01161aaa0b6d1345dd8fe4e481144d84,01DC34ED,236,,236,,,,,
-T03A_636,539fd53b59e3bb12d203f45a912eeaf2,01DC34F1,237,,237,,,,,
-T03A_637,ac1dd209cbcc5e5d1c6e28598e8cbbe8,01DC34F5,238,,238,,,,,
-T03A_638,555d6702c950ecb729a966504af0a635,01DC34F9,239,,239,,,,,
-T03A_639,335f5352088d7d9bf74191e006d8e24c,01DC34FD,240,,240,,,,,
-T03A_640,f340f1b1f65b6df5b5e3f94d95b11daf,01DC3501,241,,241,,,,,
-T03A_641,e4a6222cdb5b34375400904f03d8e6a5,01DC3505,242,,242,,,,,
-T03A_642,cb70ab375662576bd1ac5aaf16b3fca4,01DC3509,243,,243,,,,,
-T03A_643,9188905e74c28e489b44e954ec0b9bca,01DC350D,244,,244,,,,,
-T03A_644,0266e33d3f546cb5436a10798e657d97,01DC3511,245,,245,,,,,
-T03A_645,38db3aed920cf82ab059bfccbd02be6a,01DC3515,246,,246,,,,,
-T03A_646,3cec07e9ba5f5bb252d13f5f431e4bbb,01DC3519,247,,247,,,,,
-T03A_647,621bf66ddb7c962aa0d22ac97d69b793,01DC351D,248,,248,,,,,
-T03A_648,077e29b11be80ab57e1a2ecabb7da330,01DC3521,249,,249,,,,,
-T03A_649,6c9882bbac1c7093bd25041881277658,01DC3525,250,,250,,,,,
-T03A_650,19f3cd308f1455b3fa09a282e0d496f4,01DC3529,251,,251,,,,,
+Essa é sua melhor marca até agora!",,,"<LINE,14>*Questions faciles : #76
+*Questions normales : #77
+*Questions difficiles : #78
+Voici votre meilleur record !",,
+T03A_400,c4ca4238a0b923820dcc509a6f75849b,01DC31AD,1,,1,,,1,,
+T03A_401,c81e728d9d4c2f636f067f89cc14862c,01DC31AF,2,,2,,,2,,
+T03A_402,eccbc87e4b5ce2fe28308fd9f2a7baf3,01DC31B1,3,,3,,,3,,
+T03A_403,a87ff679a2f3e71d9181a67b7542122c,01DC31B3,4,,4,,,4,,
+T03A_404,e4da3b7fbbce2345d7772b0674a318d5,01DC31B5,5,,5,,,5,,
+T03A_405,1679091c5a880faf6fb5e6087eb1b2dc,01DC31B7,6,,6,,,6,,
+T03A_406,8f14e45fceea167a5a36dedd4bea2543,01DC31B9,7,,7,,,7,,
+T03A_407,c9f0f895fb98ab9159f51fd0297e236d,01DC31BB,8,,8,,,8,,
+T03A_408,45c48cce2e2d7fbdea1afc51c7c6ad26,01DC31BD,9,,9,,,9,,
+T03A_409,d3d9446802a44259755d38e6d163e820,01DC31BF,10,,10,,,10,,
+T03A_410,6512bd43d9caa6e02c990b0a82652dca,01DC31C2,11,,11,,,11,,
+T03A_411,c20ad4d76fe97759aa27a0c99bff6710,01DC31C5,12,,12,,,12,,
+T03A_412,c51ce410c124a10e0db5e4b97fc2af39,01DC31C8,13,,13,,,13,,
+T03A_413,aab3238922bcc25a6f606eb525ffdc56,01DC31CB,14,,14,,,14,,
+T03A_414,9bf31c7ff062936a96d3c8bd1f8f2ff3,01DC31CE,15,,15,,,15,,
+T03A_415,c74d97b01eae257e44aa9d5bade97baf,01DC31D1,16,,16,,,16,,
+T03A_416,70efdf2ec9b086079795c442636b55fb,01DC31D4,17,,17,,,17,,
+T03A_417,6f4922f45568161a8cdf4ad2299f6d23,01DC31D7,18,,18,,,18,,
+T03A_418,1f0e3dad99908345f7439f8ffabdffc4,01DC31DA,19,,19,,,19,,
+T03A_419,98f13708210194c475687be6106a3b84,01DC31DD,20,,20,,,20,,
+T03A_420,3c59dc048e8850243be8079a5c74d079,01DC31E0,21,,21,,,21,,
+T03A_421,b6d767d2f8ed5d21a44b0e5886680cb9,01DC31E3,22,,22,,,22,,
+T03A_422,37693cfc748049e45d87b8c7d8b9aacd,01DC31E6,23,,23,,,23,,
+T03A_423,1ff1de774005f8da13f42943881c655f,01DC31E9,24,,24,,,24,,
+T03A_424,8e296a067a37563370ded05f5a3bf3ec,01DC31EC,25,,25,,,25,,
+T03A_425,4e732ced3463d06de0ca9a15b6153677,01DC31EF,26,,26,,,26,,
+T03A_426,02e74f10e0327ad868d138f2b4fdd6f0,01DC31F2,27,,27,,,27,,
+T03A_427,33e75ff09dd601bbe69f351039152189,01DC31F5,28,,28,,,28,,
+T03A_428,6ea9ab1baa0efb9e19094440c317e21b,01DC31F8,29,,29,,,29,,
+T03A_429,34173cb38f07f89ddbebc2ac9128303f,01DC31FB,30,,30,,,30,,
+T03A_430,c16a5320fa475530d9583c34fd356ef5,01DC31FE,31,,31,,,31,,
+T03A_431,6364d3f0f495b6ab9dcf8d3b5c6e0b01,01DC3201,32,,32,,,32,,
+T03A_432,182be0c5cdcd5072bb1864cdee4d3d6e,01DC3204,33,,33,,,33,,
+T03A_433,e369853df766fa44e1ed0ff613f563bd,01DC3207,34,,34,,,34,,
+T03A_434,1c383cd30b7c298ab50293adfecb7b18,01DC320A,35,,35,,,35,,
+T03A_435,19ca14e7ea6328a42e0eb13d585e4c22,01DC320D,36,,36,,,36,,
+T03A_436,a5bfc9e07964f8dddeb95fc584cd965d,01DC3210,37,,37,,,37,,
+T03A_437,a5771bce93e200c36f7cd9dfd0e5deaa,01DC3213,38,,38,,,38,,
+T03A_438,d67d8ab4f4c10bf22aa353e27879133c,01DC3216,39,,39,,,39,,
+T03A_439,d645920e395fedad7bbbed0eca3fe2e0,01DC3219,40,,40,,,40,,
+T03A_440,3416a75f4cea9109507cacd8e2f2aefc,01DC321C,41,,41,,,41,,
+T03A_441,a1d0c6e83f027327d8461063f4ac58a6,01DC321F,42,,42,,,42,,
+T03A_442,17e62166fc8586dfa4d1bc0e1742c08b,01DC3222,43,,43,,,43,,
+T03A_443,f7177163c833dff4b38fc8d2872f1ec6,01DC3225,44,,44,,,44,,
+T03A_444,6c8349cc7260ae62e3b1396831a8398f,01DC3228,45,,45,,,45,,
+T03A_445,d9d4f495e875a2e075a1a4a6e1b9770f,01DC322B,46,,46,,,46,,
+T03A_446,67c6a1e7ce56d3d6fa748ab6d9af3fd7,01DC322E,47,,47,,,47,,
+T03A_447,642e92efb79421734881b53e1e1b18b6,01DC3231,48,,48,,,48,,
+T03A_448,f457c545a9ded88f18ecee47145a72c0,01DC3234,49,,49,,,49,,
+T03A_449,c0c7c76d30bd3dcaefc96f40275bdc0a,01DC3237,50,,50,,,50,,
+T03A_450,2838023a778dfaecdc212708f721b788,01DC323A,51,,51,,,51,,
+T03A_451,9a1158154dfa42caddbd0694a4e9bdc8,01DC323D,52,,52,,,52,,
+T03A_452,d82c8d1619ad8176d665453cfb2e55f0,01DC3240,53,,53,,,53,,
+T03A_453,a684eceee76fc522773286a895bc8436,01DC3243,54,,54,,,54,,
+T03A_454,b53b3a3d6ab90ce0268229151c9bde11,01DC3246,55,,55,,,55,,
+T03A_455,9f61408e3afb633e50cdf1b20de6f466,01DC3249,56,,56,,,56,,
+T03A_456,72b32a1f754ba1c09b3695e0cb6cde7f,01DC324C,57,,57,,,57,,
+T03A_457,66f041e16a60928b05a7e228a89c3799,01DC324F,58,,58,,,58,,
+T03A_458,093f65e080a295f8076b1c5722a46aa2,01DC3252,59,,59,,,59,,
+T03A_459,072b030ba126b2f4b2374f342be9ed44,01DC3255,60,,60,,,60,,
+T03A_460,7f39f8317fbdb1988ef4c628eba02591,01DC3258,61,,61,,,61,,
+T03A_461,44f683a84163b3523afe57c2e008bc8c,01DC325B,62,,62,,,62,,
+T03A_462,03afdbd66e7929b125f8597834fa83a4,01DC325E,63,,63,,,63,,
+T03A_463,ea5d2f1c4608232e07d3aa3d998e5135,01DC3261,64,,64,,,64,,
+T03A_464,fc490ca45c00b1249bbe3554a4fdf6fb,01DC3264,65,,65,,,65,,
+T03A_465,3295c76acbf4caaed33c36b1b5fc2cb1,01DC3267,66,,66,,,66,,
+T03A_466,735b90b4568125ed6c3f678819b6e058,01DC326A,67,,67,,,67,,
+T03A_467,a3f390d88e4c41f2747bfa2f1b5f87db,01DC326D,68,,68,,,68,,
+T03A_468,14bfa6bb14875e45bba028a21ed38046,01DC3270,69,,69,,,69,,
+T03A_469,7cbbc409ec990f19c78c75bd1e06f215,01DC3273,70,,70,,,70,,
+T03A_470,e2c420d928d4bf8ce0ff2ec19b371514,01DC3276,71,,71,,,71,,
+T03A_471,32bb90e8976aab5298d5da10fe66f21d,01DC3279,72,,72,,,72,,
+T03A_472,d2ddea18f00665ce8623e36bd4e3c7c5,01DC327C,73,,73,,,73,,
+T03A_473,ad61ab143223efbc24c7d2583be69251,01DC327F,74,,74,,,74,,
+T03A_474,d09bf41544a3365a46c9077ebb5e35c3,01DC3282,75,,75,,,75,,
+T03A_475,fbd7939d674997cdb4692d34de8633c4,01DC3285,76,,76,,,76,,
+T03A_476,28dd2c7955ce926456240b2ff0100bde,01DC3288,77,,77,,,77,,
+T03A_477,35f4a8d465e6e1edc05f3d8ab658c551,01DC328B,78,,78,,,78,,
+T03A_478,d1fe173d08e959397adf34b1d77e88d7,01DC328E,79,,79,,,79,,
+T03A_479,f033ab37c30201f73f142449d037028d,01DC3291,80,,80,,,80,,
+T03A_480,43ec517d68b6edd3015b3edc9a11367b,01DC3294,81,,81,,,81,,
+T03A_481,9778d5d219c5080b9a6a17bef029331c,01DC3297,82,,82,,,82,,
+T03A_482,fe9fc289c3ff0af142b6d3bead98a923,01DC329A,83,,83,,,83,,
+T03A_483,68d30a9594728bc39aa24be94b319d21,01DC329D,84,,84,,,84,,
+T03A_484,3ef815416f775098fe977004015c6193,01DC32A0,85,,85,,,85,,
+T03A_485,93db85ed909c13838ff95ccfa94cebd9,01DC32A3,86,,86,,,86,,
+T03A_486,c7e1249ffc03eb9ded908c236bd1996d,01DC32A6,87,,87,,,87,,
+T03A_487,2a38a4a9316c49e5a833517c45d31070,01DC32A9,88,,88,,,88,,
+T03A_488,7647966b7343c29048673252e490f736,01DC32AC,89,,89,,,89,,
+T03A_489,8613985ec49eb8f757ae6439e879bb2a,01DC32AF,90,,90,,,90,,
+T03A_490,54229abfcfa5649e7003b83dd4755294,01DC32B2,91,,91,,,91,,
+T03A_491,92cc227532d17e56e07902b254dfad10,01DC32B5,92,,92,,,92,,
+T03A_492,98dce83da57b0395e163467c9dae521b,01DC32B8,93,,93,,,93,,
+T03A_493,f4b9ec30ad9f68f89b29639786cb62ef,01DC32BB,94,,94,,,94,,
+T03A_494,812b4ba287f5ee0bc9d43bbf5bbe87fb,01DC32BE,95,,95,,,95,,
+T03A_495,26657d5ff9020d2abefe558796b99584,01DC32C1,96,,96,,,96,,
+T03A_496,e2ef524fbf3d9fe611d5a8e90fefdc9c,01DC32C4,97,,97,,,97,,
+T03A_497,ed3d2c21991e3bef5e069713af9fa6ca,01DC32C7,98,,98,,,98,,
+T03A_498,ac627ab1ccbdb62ec96e702f07f6425b,01DC32CA,99,,99,,,99,,
+T03A_499,f899139df5e1059396431415e770c6dd,01DC32CD,100,,100,,,100,,
+T03A_500,38b3eff8baf56627478ec76a704e9b52,01DC32D1,101,,101,,,101,,
+T03A_501,ec8956637a99787bd197eacd77acce5e,01DC32D5,102,,102,,,102,,
+T03A_502,6974ce5ac660610b44d9b9fed0ff9548,01DC32D9,103,,103,,,103,,
+T03A_503,c9e1074f5b3f9fc8ea15d152add07294,01DC32DD,104,,104,,,104,,
+T03A_504,65b9eea6e1cc6bb9f0cd2a47751a186f,01DC32E1,105,,105,,,105,,
+T03A_505,f0935e4cd5920aa6c7c996a5ee53a70f,01DC32E5,106,,106,,,106,,
+T03A_506,a97da629b098b75c294dffdc3e463904,01DC32E9,107,,107,,,107,,
+T03A_507,a3c65c2974270fd093ee8a9bf8ae7d0b,01DC32ED,108,,108,,,108,,
+T03A_508,2723d092b63885e0d7c260cc007e8b9d,01DC32F1,109,,109,,,109,,
+T03A_509,5f93f983524def3dca464469d2cf9f3e,01DC32F5,110,,110,,,110,,
+T03A_510,698d51a19d8a121ce581499d7b701668,01DC32F9,111,,111,,,111,,
+T03A_511,7f6ffaa6bb0b408017b62254211691b5,01DC32FD,112,,112,,,112,,
+T03A_512,73278a4a86960eeb576a8fd4c9ec6997,01DC3301,113,,113,,,113,,
+T03A_513,5fd0b37cd7dbbb00f97ba6ce92bf5add,01DC3305,114,,114,,,114,,
+T03A_514,2b44928ae11fb9384c4cf38708677c48,01DC3309,115,,115,,,115,,
+T03A_515,c45147dee729311ef5b5c3003946c48f,01DC330D,116,,116,,,116,,
+T03A_516,eb160de1de89d9058fcb0b968dbbbd68,01DC3311,117,,117,,,117,,
+T03A_517,5ef059938ba799aaa845e1c2e8a762bd,01DC3315,118,,118,,,118,,
+T03A_518,07e1cd7dca89a1678042477183b7ac3f,01DC3319,119,,119,,,119,,
+T03A_519,da4fb5c6e93e74d3df8527599fa62642,01DC331D,120,,120,,,120,,
+T03A_520,4c56ff4ce4aaf9573aa5dff913df997a,01DC3321,121,,121,,,121,,
+T03A_521,a0a080f42e6f13b3a2df133f073095dd,01DC3325,122,,122,,,122,,
+T03A_522,202cb962ac59075b964b07152d234b70,01DC3329,123,,123,,,123,,
+T03A_523,c8ffe9a587b126f152ed3d89a146b445,01DC332D,124,,124,,,124,,
+T03A_524,3def184ad8f4755ff269862ea77393dd,01DC3331,125,,125,,,125,,
+T03A_525,069059b7ef840f0c74a814ec9237b6ec,01DC3335,126,,126,,,126,,
+T03A_526,ec5decca5ed3d6b8079e2e7e7bacc9f2,01DC3339,127,,127,,,127,,
+T03A_527,76dc611d6ebaafc66cc0879c71b5db5c,01DC333D,128,,128,,,128,,
+T03A_528,d1f491a404d6854880943e5c3cd9ca25,01DC3341,129,,129,,,129,,
+T03A_529,9b8619251a19057cff70779273e95aa6,01DC3345,130,,130,,,130,,
+T03A_530,1afa34a7f984eeabdbb0a7d494132ee5,01DC3349,131,,131,,,131,,
+T03A_531,65ded5353c5ee48d0b7d48c591b8f430,01DC334D,132,,132,,,132,,
+T03A_532,9fc3d7152ba9336a670e36d0ed79bc43,01DC3351,133,,133,,,133,,
+T03A_533,02522a2b2726fb0a03bb19f2d8d9524d,01DC3355,134,,134,,,134,,
+T03A_534,7f1de29e6da19d22b51c68001e7e0e54,01DC3359,135,,135,,,135,,
+T03A_535,42a0e188f5033bc65bf8d78622277c4e,01DC335D,136,,136,,,136,,
+T03A_536,3988c7f88ebcb58c6ce932b957b6f332,01DC3361,137,,137,,,137,,
+T03A_537,013d407166ec4fa56eb1e1f8cbe183b9,01DC3365,138,,138,,,138,,
+T03A_538,e00da03b685a0dd18fb6a08af0923de0,01DC3369,139,,139,,,139,,
+T03A_539,1385974ed5904a438616ff7bdb3f7439,01DC336D,140,,140,,,140,,
+T03A_540,0f28b5d49b3020afeecd95b4009adf4c,01DC3371,141,,141,,,141,,
+T03A_541,a8baa56554f96369ab93e4f3bb068c22,01DC3375,142,,142,,,142,,
+T03A_542,903ce9225fca3e988c2af215d4e544d3,01DC3379,143,,143,,,143,,
+T03A_543,0a09c8844ba8f0936c20bd791130d6b6,01DC337D,144,,144,,,144,,
+T03A_544,2b24d495052a8ce66358eb576b8912c8,01DC3381,145,,145,,,145,,
+T03A_545,a5e00132373a7031000fd987a3c9f87b,01DC3385,146,,146,,,146,,
+T03A_546,8d5e957f297893487bd98fa830fa6413,01DC3389,147,,147,,,147,,
+T03A_547,47d1e990583c9c67424d369f3414728e,01DC338D,148,,148,,,148,,
+T03A_548,f2217062e9a397a1dca429e7d70bc6ca,01DC3391,149,,149,,,149,,
+T03A_549,7ef605fc8dba5425d6965fbd4c8fbe1f,01DC3395,150,,150,,,150,,
+T03A_550,a8f15eda80c50adb0e71943adc8015cf,01DC3399,151,,151,,,151,,
+T03A_551,37a749d808e46495a8da1e5352d03cae,01DC339D,152,,152,,,152,,
+T03A_552,b3e3e393c77e35a4a3f3cbd1e429b5dc,01DC33A1,153,,153,,,153,,
+T03A_553,1d7f7abc18fcb43975065399b0d1e48e,01DC33A5,154,,154,,,154,,
+T03A_554,2a79ea27c279e471f4d180b08d62b00a,01DC33A9,155,,155,,,155,,
+T03A_555,1c9ac0159c94d8d0cbedc973445af2da,01DC33AD,156,,156,,,156,,
+T03A_556,6c4b761a28b734fe93831e3fb400ce87,01DC33B1,157,,157,,,157,,
+T03A_557,06409663226af2f3114485aa4e0a23b4,01DC33B5,158,,158,,,158,,
+T03A_558,140f6969d5213fd0ece03148e62e461e,01DC33B9,159,,159,,,159,,
+T03A_559,b73ce398c39f506af761d2277d853a92,01DC33BD,160,,160,,,160,,
+T03A_560,bd4c9ab730f5513206b999ec0d90d1fb,01DC33C1,161,,161,,,161,,
+T03A_561,82aa4b0af34c2313a562076992e50aa3,01DC33C5,162,,162,,,162,,
+T03A_562,0777d5c17d4066b82ab86dff8a46af6f,01DC33C9,163,,163,,,163,,
+T03A_563,fa7cdfad1a5aaf8370ebeda47a1ff1c3,01DC33CD,164,,164,,,164,,
+T03A_564,9766527f2b5d3e95d4a733fcfb77bd7e,01DC33D1,165,,165,,,165,,
+T03A_565,7e7757b1e12abcb736ab9a754ffb617a,01DC33D5,166,,166,,,166,,
+T03A_566,5878a7ab84fb43402106c575658472fa,01DC33D9,167,,167,,,167,,
+T03A_567,006f52e9102a8d3be2fe5614f42ba989,01DC33DD,168,,168,,,168,,
+T03A_568,3636638817772e42b59d74cff571fbb3,01DC33E1,169,,169,,,169,,
+T03A_569,149e9677a5989fd342ae44213df68868,01DC33E5,170,,170,,,170,,
+T03A_570,a4a042cf4fd6bfb47701cbc8a1653ada,01DC33E9,171,,171,,,171,,
+T03A_571,1ff8a7b5dc7a7d1f0ed65aaa29c04b1e,01DC33ED,172,,172,,,172,,
+T03A_572,f7e6c85504ce6e82442c770f7c8606f0,01DC33F1,173,,173,,,173,,
+T03A_573,bf8229696f7a3bb4700cfddef19fa23f,01DC33F5,174,,174,,,174,,
+T03A_574,82161242827b703e6acf9c726942a1e4,01DC33F9,175,,175,,,175,,
+T03A_575,38af86134b65d0f10fe33d30dd76442e,01DC33FD,176,,176,,,176,,
+T03A_576,96da2f590cd7246bbde0051047b0d6f7,01DC3401,177,,177,,,177,,
+T03A_577,8f85517967795eeef66c225f7883bdcb,01DC3405,178,,178,,,178,,
+T03A_578,8f53295a73878494e9bc8dd6c3c7104f,01DC3409,179,,179,,,179,,
+T03A_579,045117b0e0a11a242b9765e79cbf113f,01DC340D,180,,180,,,180,,
+T03A_580,fc221309746013ac554571fbd180e1c8,01DC3411,181,,181,,,181,,
+T03A_581,4c5bde74a8f110656874902f07378009,01DC3415,182,,182,,,182,,
+T03A_582,cedebb6e872f539bef8c3f919874e9d7,01DC3419,183,,183,,,183,,
+T03A_583,6cdd60ea0045eb7a6ec44c54d29ed402,01DC341D,184,,184,,,184,,
+T03A_584,eecca5b6365d9607ee5a9d336962c534,01DC3421,185,,185,,,185,,
+T03A_585,9872ed9fc22fc182d371c3e9ed316094,01DC3425,186,,186,,,186,,
+T03A_586,31fefc0e570cb3860f2a6d4b38c6490d,01DC3429,187,,187,,,187,,
+T03A_587,9dcb88e0137649590b755372b040afad,01DC342D,188,,188,,,188,,
+T03A_588,a2557a7b2e94197ff767970b67041697,01DC3431,189,,189,,,189,,
+T03A_589,cfecdb276f634854f3ef915e2e980c31,01DC3435,190,,190,,,190,,
+T03A_590,0aa1883c6411f7873cb83dacb17b0afc,01DC3439,191,,191,,,191,,
+T03A_591,58a2fc6ed39fd083f55d4182bf88826d,01DC343D,192,,192,,,192,,
+T03A_592,bd686fd640be98efaae0091fa301e613,01DC3441,193,,193,,,193,,
+T03A_593,a597e50502f5ff68e3e25b9114205d4a,01DC3445,194,,194,,,194,,
+T03A_594,0336dcbab05b9d5ad24f4333c7658a0e,01DC3449,195,,195,,,195,,
+T03A_595,084b6fbb10729ed4da8c3d3f5a3ae7c9,01DC344D,196,,196,,,196,,
+T03A_596,85d8ce590ad8981ca2c8286f79f59954,01DC3451,197,,197,,,197,,
+T03A_597,0e65972dce68dad4d52d063967f0a705,01DC3455,198,,198,,,198,,
+T03A_598,84d9ee44e457ddef7f2c4f25dc8fa865,01DC3459,199,,199,,,199,,
+T03A_599,3644a684f98ea8fe223c713b77189a77,01DC345D,200,,200,,,200,,
+T03A_600,757b505cfd34c64c85ca5b5690ee5293,01DC3461,201,,201,,,201,,
+T03A_601,854d6fae5ee42911677c739ee1734486,01DC3465,202,,202,,,202,,
+T03A_602,e2c0be24560d78c5e599c2a9c9d0bbd2,01DC3469,203,,203,,,203,,
+T03A_603,274ad4786c3abca69fa097b85867d9a4,01DC346D,204,,204,,,204,,
+T03A_604,eae27d77ca20db309e056e3d2dcd7d69,01DC3471,205,,205,,,205,,
+T03A_605,7eabe3a1649ffa2b3ff8c02ebfd5659f,01DC3475,206,,206,,,206,,
+T03A_606,69adc1e107f7f7d035d7baf04342e1ca,01DC3479,207,,207,,,207,,
+T03A_607,091d584fced301b442654dd8c23b3fc9,01DC347D,208,,208,,,208,,
+T03A_608,b1d10e7bafa4421218a51b1e1f1b0ba2,01DC3481,209,,209,,,209,,
+T03A_609,6f3ef77ac0e3619e98159e9b6febf557,01DC3485,210,,210,,,210,,
+T03A_610,eb163727917cbba1eea208541a643e74,01DC3489,211,,211,,,211,,
+T03A_611,1534b76d325a8f591b52d302e7181331,01DC348D,212,,212,,,212,,
+T03A_612,979d472a84804b9f647bc185a877a8b5,01DC3491,213,,213,,,213,,
+T03A_613,ca46c1b9512a7a8315fa3c5a946e8265,01DC3495,214,,214,,,214,,
+T03A_614,3b8a614226a953a8cd9526fca6fe9ba5,01DC3499,215,,215,,,215,,
+T03A_615,45fbc6d3e05ebd93369ce542e8f2322d,01DC349D,216,,216,,,216,,
+T03A_616,63dc7ed1010d3c3b8269faf0ba7491d4,01DC34A1,217,,217,,,217,,
+T03A_617,e96ed478dab8595a7dbda4cbcbee168f,01DC34A5,218,,218,,,218,,
+T03A_618,c0e190d8267e36708f955d7ab048990d,01DC34A9,219,,219,,,219,,
+T03A_619,ec8ce6abb3e952a85b8551ba726a1227,01DC34AD,220,,220,,,220,,
+T03A_620,060ad92489947d410d897474079c1477,01DC34B1,221,,221,,,221,,
+T03A_621,bcbe3365e6ac95ea2c0343a2395834dd,01DC34B5,222,,222,,,222,,
+T03A_622,115f89503138416a242f40fb7d7f338e,01DC34B9,223,,223,,,223,,
+T03A_623,13fe9d84310e77f13a6d184dbf1232f3,01DC34BD,224,,224,,,224,,
+T03A_624,d1c38a09acc34845c6be3a127a5aacaf,01DC34C1,225,,225,,,225,,
+T03A_625,9cfdf10e8fc047a44b08ed031e1f0ed1,01DC34C5,226,,226,,,226,,
+T03A_626,705f2172834666788607efbfca35afb3,01DC34C9,227,,227,,,227,,
+T03A_627,74db120f0a8e5646ef5a30154e9f6deb,01DC34CD,228,,228,,,228,,
+T03A_628,57aeee35c98205091e18d1140e9f38cf,01DC34D1,229,,229,,,229,,
+T03A_629,6da9003b743b65f4c0ccd295cc484e57,01DC34D5,230,,230,,,230,,
+T03A_630,9b04d152845ec0a378394003c96da594,01DC34D9,231,,231,,,231,,
+T03A_631,be83ab3ecd0db773eb2dc1b0a17836a1,01DC34DD,232,,232,,,232,,
+T03A_632,e165421110ba03099a1c0393373c5b43,01DC34E1,233,,233,,,233,,
+T03A_633,289dff07669d7a23de0ef88d2f7129e7,01DC34E5,234,,234,,,234,,
+T03A_634,577ef1154f3240ad5b9b413aa7346a1e,01DC34E9,235,,235,,,235,,
+T03A_635,01161aaa0b6d1345dd8fe4e481144d84,01DC34ED,236,,236,,,236,,
+T03A_636,539fd53b59e3bb12d203f45a912eeaf2,01DC34F1,237,,237,,,237,,
+T03A_637,ac1dd209cbcc5e5d1c6e28598e8cbbe8,01DC34F5,238,,238,,,238,,
+T03A_638,555d6702c950ecb729a966504af0a635,01DC34F9,239,,239,,,239,,
+T03A_639,335f5352088d7d9bf74191e006d8e24c,01DC34FD,240,,240,,,240,,
+T03A_640,f340f1b1f65b6df5b5e3f94d95b11daf,01DC3501,241,,241,,,241,,
+T03A_641,e4a6222cdb5b34375400904f03d8e6a5,01DC3505,242,,242,,,242,,
+T03A_642,cb70ab375662576bd1ac5aaf16b3fca4,01DC3509,243,,243,,,243,,
+T03A_643,9188905e74c28e489b44e954ec0b9bca,01DC350D,244,,244,,,244,,
+T03A_644,0266e33d3f546cb5436a10798e657d97,01DC3511,245,,245,,,245,,
+T03A_645,38db3aed920cf82ab059bfccbd02be6a,01DC3515,246,,246,,,246,,
+T03A_646,3cec07e9ba5f5bb252d13f5f431e4bbb,01DC3519,247,,247,,,247,,
+T03A_647,621bf66ddb7c962aa0d22ac97d69b793,01DC351D,248,,248,,,248,,
+T03A_648,077e29b11be80ab57e1a2ecabb7da330,01DC3521,249,,249,,,249,,
+T03A_649,6c9882bbac1c7093bd25041881277658,01DC3525,250,,250,,,250,,
+T03A_650,19f3cd308f1455b3fa09a282e0d496f4,01DC3529,251,,251,,,251,,
 T03B_000,cb0a59495dfabbf78b33afa5ea3aa341,01DC3988,BIBLIOTECA,,BIBLIOTECA,,,,,
 T03B_001,ed39688849d3b9888ee5ee96b00d3be4,01DC3990,POKéMON,,POKéMON,,,,,
 T03B_002,7da93df7491be75ed94ad83e4201f241,01DC3998,MOVIMIENTOS,,GOLPES,,,,,
