@@ -721,7 +721,7 @@ void func_82E02658(void) {
             main_pool_pop_state(0x6A706567);
         }
         BgStage_DrawFrame();
-        func_82E02EB0(0xA0, 0x78, (s32)(intptr_t)Fragment66_RenderTarget(D_82E06164)->img_p); // PORT: the image pointer is still passed as an s32 (pointer truncation, separate task)
+        func_82E02EB0(0xA0, 0x78, (u8 *)Fragment66_RenderTarget(D_82E06164)->img_p);
         func_82E02F00(0xA0, 0x78, D_82E06163);
     }
     GeoRender_AdvanceFrameCounter();
@@ -850,16 +850,16 @@ void func_82E02CA4(s32 arg0) {
     func_82E02AA4(arg0);
 }
 
-void func_82E02CCC(s32 arg0, s32 arg1, s32 arg2)
+void func_82E02CCC(s32 arg0, s32 arg1, u8 *arg2)
 {
   s32 temp_t5;
   s32 var_t4;
   s32 height;
   s32 c0;
- do { c0 = arg0; height = 0xF0; for (var_t4 = arg1; var_t4 < (arg1 + height); var_t4 += 6) { temp_t5 = var_t4 + 6; { Gfx *_g = D_800D0510++; _g->words.w1 = (u32) arg2; _g->words.w0 = 0xFD10013F; } { Gfx *_g = D_800D0510++; _g->words.w1 = 0x07080200; _g->words.w0 = 0xF510A000; } arg2 += 0xF00; { Gfx *_g = D_800D0510++; _g->words.w1 = 0; _g->words.w0 = 0xE6000000; } { Gfx *_g = D_800D0510++; _g->words.w0 = 0xF4000000; _g->words.w1 = 0x074FC014; } gDPPipeSync(D_800D0510++); { Gfx *_g = D_800D0510++; _g->words.w1 = 0x80200; _g->words.w0 = 0xF510A000; } { Gfx *_g = D_800D0510++; _g->words.w0 = 0xF2000000; _g->words.w1 = 0x4FC014; } { Gfx *_g = D_800D0510++; _g->words.w0 = (((((c0 + 0x140) << 2) & 0xFFF) << 0xC) | 0xE4000000) | ((temp_t5 << 2) & 0xFFF); _g->words.w1 = (((c0 << 2) & 0xFFF) << 0xC) | ((var_t4 << 2) & 0xFFF); } { Gfx *_g = D_800D0510++; _g->words.w1 = 0; _g->words.w0 = 0xE1000000; } { Gfx *_g = D_800D0510++; _g->words.w0 = 0xF1000000; _g->words.w1 = 0x04000400; } } } while (0);
+ do { c0 = arg0; height = 0xF0; for (var_t4 = arg1; var_t4 < (arg1 + height); var_t4 += 6) { temp_t5 = var_t4 + 6; { Gfx *_g = D_800D0510++; _g->words.w1 = (uintptr_t) arg2; _g->words.w0 = 0xFD10013F; } { Gfx *_g = D_800D0510++; _g->words.w1 = 0x07080200; _g->words.w0 = 0xF510A000; } arg2 += 0xF00; { Gfx *_g = D_800D0510++; _g->words.w1 = 0; _g->words.w0 = 0xE6000000; } { Gfx *_g = D_800D0510++; _g->words.w0 = 0xF4000000; _g->words.w1 = 0x074FC014; } gDPPipeSync(D_800D0510++); { Gfx *_g = D_800D0510++; _g->words.w1 = 0x80200; _g->words.w0 = 0xF510A000; } { Gfx *_g = D_800D0510++; _g->words.w0 = 0xF2000000; _g->words.w1 = 0x4FC014; } { Gfx *_g = D_800D0510++; _g->words.w0 = (((((c0 + 0x140) << 2) & 0xFFF) << 0xC) | 0xE4000000) | ((temp_t5 << 2) & 0xFFF); _g->words.w1 = (((c0 << 2) & 0xFFF) << 0xC) | ((var_t4 << 2) & 0xFFF); } { Gfx *_g = D_800D0510++; _g->words.w1 = 0; _g->words.w0 = 0xE1000000; } { Gfx *_g = D_800D0510++; _g->words.w0 = 0xF1000000; _g->words.w1 = 0x04000400; } } } while (0);
 }
 
-void func_82E02EB0(s32 arg0, s32 arg1, s32 arg2) {
+void func_82E02EB0(s32 arg0, s32 arg1, u8 *arg2) { // PORT: arg2 is the image pointer (was s32)
     Font_EndTexturedTextRendering_fragment66();
     func_82E02CCC(arg0, arg1, arg2);
 }
