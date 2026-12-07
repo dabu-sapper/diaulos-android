@@ -87,6 +87,9 @@ ROM). `kanji.csv` is `id,md5,address,kanji,note` with the same ids as `jp.csv`.
   (`<LINE,24>`, `<DIST,1>`, `<COL1,PUSH,...>`), portraits (`<FACE,21,0>`), and the `%`-conversions. An empty cell
   falls through to the source text.
 - A cell that is a single space is a blank spacer line the ROM itself draws, not an untranslated string.
+- Prose units: the English column keeps the ROM's imperial figures (miles per hour, gallons, degrees Fahrenheit); the
+  other columns convert them to metric, which is what the European and Japanese localizations print. The Pokedex's
+  own height and weight columns (T002/T003) are not translated at all: their units are ROM data, not text.
 - `note` is context for translators. It never holds the source text.
 - Rows are sorted by table and index; a file carries only the ids its own ROM has.
 
