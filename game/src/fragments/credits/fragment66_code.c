@@ -43,7 +43,16 @@ F66RecView;
 #else
 #define F66_RECS ((F66RecView *)0)
 #endif
-#define F66_TIMERS ((F66Timer *)&D_82E07130)
+// PORT: the lifted D_82E07130 is 4 bytes, but the scene keeps its frame counter (timer 0's first word), 100 timers and
+// the end frame (N64 offset 0x4B4) there. The timers hold host pointers (24 bytes each, 12 on the N64), so the end frame
+// is its own field after them, and the block is file-local.
+static struct {
+    F66Timer timers[100];
+    s32 endFrame;
+} sF66Timers;
+#define D_82E07130 (sF66Timers.timers[0].unk0)
+#define F66_TIMERS (sF66Timers.timers)
+#define F66_END_FRAME (sF66Timers.endFrame)
 extern F66TimerTable D_82E04F84;
 
 s32 func_82E00020(s32 arg0, u8 *arg1) {
@@ -165,7 +174,7 @@ s32 func_82E007F0(s32 arg0, u8 *arg1) {
     case 0:
         D_82E075E4 = arg1[0x2B] + (arg1[0x2A] << 8);
         if (D_82E05650 == 0) {
-            *(s32 *)((u8 *)&D_82E07130 + 0x4B4) = (*(s32 *)((u8 *)&D_82E07130 + 0x4B4) * 5) / 6;
+            F66_END_FRAME = (F66_END_FRAME * 5) / 6;
         }
         *(u16 *)(arg1 + 2) &= ~1;
         break;
@@ -306,7 +315,7 @@ s32 func_82E00E5C(s32 kind, u8 *event) {
             if (D_82E06168[0xFC0 / 4] == *(s32 *)(event + 0x20)) {
                 ((s32 *)&D_82E05950)[2] = ((s32 *)&D_82E07130)[0] - D_82E06138.value + 1;
                 ((s32 *)&D_82E05950)[3] = ((s32 *)&D_82E05950)[5] + ((s32 *)&D_82E07130)[0] - D_82E06138.value + 1;
-                ((s32 *)&D_82E07130)[0x4B4 / 4] = ((s32 *)&D_82E05950)[5] + ((s32 *)&D_82E07130)[0] + 1;
+                F66_END_FRAME = ((s32 *)&D_82E05950)[5] + ((s32 *)&D_82E07130)[0] + 1;
                 D_82E06138.unused0C = ((s32 *)&D_82E05950)[5] + ((s32 *)&D_82E07130)[0] - D_82E06138.value + 1;
             }
             *(u16 *)(event + 2) &= 0xFFFE;
@@ -342,7 +351,7 @@ s32 func_82E00E5C(s32 kind, u8 *event) {
             if (D_82E06168[0xFC0 / 4] == *(s32 *)(event + 0x20)) {
                 ((s32 *)&D_82E05950)[2] = ((s32 *)&D_82E07130)[0] - D_82E06138.value + 1;
                 ((s32 *)&D_82E05950)[3] = ((s32 *)&D_82E05950)[5] + ((s32 *)&D_82E07130)[0] - D_82E06138.value + 1;
-                ((s32 *)&D_82E07130)[0x4B4 / 4] = ((s32 *)&D_82E05950)[5] + ((s32 *)&D_82E07130)[0] + 1;
+                F66_END_FRAME = ((s32 *)&D_82E05950)[5] + ((s32 *)&D_82E07130)[0] + 1;
                 D_82E06138.unused0C = ((s32 *)&D_82E05950)[5] + ((s32 *)&D_82E07130)[0] - D_82E06138.value + 1;
             }
             *(u16 *)(event + 2) &= 0xFFFE;
@@ -901,7 +910,7 @@ void func_82E030B0(void) {
 
     D_82E07130++;
     if (D_82E0543C != 11) {
-        if (D_82E07130 == *(s32 *)((u8 *)&D_82E07130 + 0x4B4)) {
+        if (D_82E07130 == F66_END_FRAME) {
             D_82E0543C = D_82E0543C % 11;
             func_82E04040(D_82E0543C);
             D_82E0543C++;
