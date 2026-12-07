@@ -14,10 +14,20 @@ import argparse
 import glob
 import hashlib
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tables as T
+
+
+# A translator's own scaffolding leaking into a cell: a row id, a wrapper tag or its own instructions. These are
+# never text the player should see, and they survive the token check because a row id adds no token the source lacks.
+LEAKS = (
+    (re.compile(r"\bT[0-9A-F]{3}_[0-9]{3}\b"), "row id"),
+    (re.compile(r"</?extracomment>"), "scaffolding tag"),
+    (re.compile(r"^(?:Assistant|Translation|Note)\s*:", re.MULTILINE), "note to self"),
+)
 
 
 def tokens(s):
@@ -92,6 +102,10 @@ def main():
                                       f"!= source {sorted(want.elements())}")
             for col in head[3:-1]:
                 cell = d[col]
+                for pattern, kind in LEAKS:
+                    hit = pattern.search(cell or "")
+                    if hit:
+                        errors.append(f"{where} [{col}]: {kind} in the text ({hit.group(0)})")
                 # (T000, T006, T008 and T00A are species, move and item names: official names are meant to match)
                 other = (dumps.get(col, {}).get(rid) if rid.startswith("T")
                          and rid[:4] not in ("T000", "T006", "T008", "T00A") else None)
