@@ -115,8 +115,8 @@ void PutBe32(std::vector<uint8_t>& v, size_t at, uint32_t x) {
 }
 
 // A translation cell (UTF-8, translation/README.md's format) as the western ROMs' text bytes: Latin-1, the font's
-// ♀ 0xBE and ♂ 0xA9, \xNN for a raw byte. The few letters past Latin-1 the columns use are spelled with ones the font
-// has (Œ as OE, the ― dash as -).
+// ♀ 0xBE and ♂ 0xA9, \xNN for a raw byte. Letters the font has no glyph for are spelled with ones it has: Œ as OE,
+// the ― dash as -, Portuguese Ã and Õ without the tilde (OPÇÕES drew as OPÇ ES).
 std::string EncodeCell(const std::string& cell) {
     std::string out;
     for (size_t i = 0; i < cell.size();) {
@@ -136,6 +136,8 @@ std::string EncodeCell(const std::string& cell) {
         i += len;
         if (cp == 0x2640) out += (char)0xBE;
         else if (cp == 0x2642) out += (char)0xA9;
+        else if (cp == 0xC3 || cp == 0xD5) out += cp == 0xC3 ? 'A' : 'O'; // (Ã Õ ã õ: no glyph in the font)
+        else if (cp == 0xE3 || cp == 0xF5) out += cp == 0xE3 ? 'a' : 'o';
         else if (cp == 0x0152) out += "OE";
         else if (cp == 0x0153) out += "oe";
         else if (cp >= 0x2010 && cp <= 0x2015) out += '-';
@@ -147,9 +149,57 @@ std::string EncodeCell(const std::string& cell) {
 
 } // namespace
 
-std::string Port::LoadTextTranslation(const char* lang) {
-    gTextArchive.clear();
-    gTextLang.clear();
+namespace {
+
+// The AI translations' cells, encoded (EncodeCell): [language][table][index], "" where the cell is empty
+constexpr const char* kAiLanguages[] = { "es", "fr", "de", "it", "pt" };
+std::vector<std::vector<std::vector<std::string>>> gCells;
+std::vector<uint32_t> gSlotSize; // each text file's room in the rebuilt archive: its largest version, so the layout
+                                 // stays the same whatever the language (the game keeps the file table it opened)
+
+int AiLanguageIndex(const std::string& lang) {
+    for (int i = 0; i < (int)std::size(kAiLanguages); i++) {
+        if (lang == kAiLanguages[i]) return i;
+    }
+    return -1;
+}
+
+const uint8_t* UsTextArchive() {
+    const uint8_t* rom = Port::RomData();
+    if (rom == nullptr || Port::RomSize() < kUsTextArchive + 16 + 16 * kTextTables ||
+        Be32(rom + kUsTextArchive + 12) != (uint32_t)kTextTables) {
+        return nullptr;
+    }
+    return rom + kUsTextArchive;
+}
+
+// Text file t of the US archive in language `lang` (-1 English): u32 count, count u32 offsets, the strings
+std::vector<uint8_t> BuildTextFile(const uint8_t* us, int t, int lang) {
+    const uint32_t off = Be32(us + 16 + 16 * t), size = Be32(us + 16 + 16 * t + 4);
+    const uint8_t* file = us + off;
+    if (size < 4) {
+        return std::vector<uint8_t>(file, file + size);
+    }
+    const uint32_t count = Be32(file);
+    std::vector<uint8_t> out(4 + 4 * (size_t)count);
+    PutBe32(out, 0, count);
+    const auto* cells = lang >= 0 ? &gCells[lang][t] : nullptr;
+    for (uint32_t i = 0; i < count; i++) {
+        PutBe32(out, 4 + 4 * i, (uint32_t)out.size());
+        const char* original = (const char*)file + Be32(file + 4 + 4 * i);
+        if (cells != nullptr && i < cells->size() && !(*cells)[i].empty() && original[0] != '\0') {
+            out.insert(out.end(), (*cells)[i].begin(), (*cells)[i].end());
+        } else {
+            out.insert(out.end(), original, original + strlen(original));
+        }
+        out.push_back(0);
+    }
+    return out;
+}
+
+// Reads translation/en.csv's AI columns once and works out the archive's layout
+std::string LoadCells(const uint8_t* us) {
+    if (!gCells.empty()) return "";
     std::string text, where;
     if (!Port::ReadAppFile("translation/en.csv", text, &where)) {
         return where + " not found";
@@ -158,67 +208,70 @@ std::string Port::LoadTextTranslation(const char* lang) {
     if (rows.empty()) {
         return "translation/en.csv is empty";
     }
-    size_t col = 0;
-    for (size_t c = 0; c < rows[0].size(); c++) {
-        if (rows[0][c] == lang) col = c;
+    std::vector<size_t> cols;
+    for (const char* lang : kAiLanguages) {
+        size_t col = 0;
+        for (size_t c = 0; c < rows[0].size(); c++) {
+            if (rows[0][c] == lang) col = c;
+        }
+        if (col == 0) return std::string("translation/en.csv has no ") + lang + " column";
+        cols.push_back(col);
     }
-    if (col == 0) {
-        return std::string("translation/en.csv has no ") + lang + " column";
-    }
-    // T<table, 3 hex>_<index, 3 decimal> -> the cell
-    std::vector<std::vector<std::string>> cells(kTextTables);
+    gCells.assign(std::size(kAiLanguages), std::vector<std::vector<std::string>>(kTextTables));
     for (size_t r = 1; r < rows.size(); r++) {
         const auto& row = rows[r];
         unsigned table = 0, index = 0;
-        if (row.size() <= col || row[col].empty() || sscanf(row[0].c_str(), "T%3x_%3u", &table, &index) != 2 ||
-            table >= (unsigned)kTextTables) {
+        if (row.empty() || sscanf(row[0].c_str(), "T%3x_%3u", &table, &index) != 2 || table >= (unsigned)kTextTables) {
             continue;
         }
-        if (cells[table].size() <= index) cells[table].resize(index + 1);
-        cells[table][index] = row[col];
+        for (size_t l = 0; l < cols.size(); l++) {
+            if (row.size() <= cols[l] || row[cols[l]].empty()) continue;
+            auto& list = gCells[l][table];
+            if (list.size() <= index) list.resize(index + 1);
+            list[index] = EncodeCell(row[cols[l]]);
+        }
     }
-    // the US archive: a 16-byte header (file count at +12), 16-byte file entries (offset from the archive, size), and
-    // each file a string table (u32 count, count u32 offsets, NUL-terminated strings)
-    const uint8_t* rom = Port::RomData();
-    if (Port::RomSize() < kUsTextArchive + 16 || Be32(rom + kUsTextArchive + 12) != (uint32_t)kTextTables) {
+    gSlotSize.assign(kTextTables, 0);
+    for (int t = 0; t < kTextTables; t++) {
+        for (int l = -1; l < (int)std::size(kAiLanguages); l++) {
+            gSlotSize[t] = std::max(gSlotSize[t], (uint32_t)((BuildTextFile(us, t, l).size() + 15) & ~(size_t)15));
+        }
+    }
+    return "";
+}
+
+} // namespace
+
+std::string Port::LoadTextTranslation(const char* lang) {
+    const uint8_t* us = UsTextArchive();
+    if (us == nullptr) {
         return "the US text archive was not found";
     }
-    const uint8_t* us = rom + kUsTextArchive;
+    const std::string code = lang != nullptr ? lang : "";
+    const int l = AiLanguageIndex(code);
+    if (l < 0 && !code.empty() && code != "en") {
+        return "no AI translation for " + code;
+    }
+    if (const std::string error = LoadCells(us); !error.empty()) {
+        return error;
+    }
+    // the archive: the US header and file table, each file in its slot (the file's size is the slot's: the zeros past
+    // the strings are never read)
     std::vector<uint8_t> out(us, us + 16 + 16 * kTextTables);
-    int replaced = 0;
     for (int t = 0; t < kTextTables; t++) {
-        const uint32_t off = Be32(us + 16 + 16 * t), size = Be32(us + 16 + 16 * t + 4);
-        const uint8_t* file = us + off;
         out.resize((out.size() + 15) & ~(size_t)15);
         const size_t start = out.size();
-        if (size < 4) {
-            out.insert(out.end(), file, file + size);
-        } else {
-            const uint32_t count = Be32(file);
-            out.resize(start + 4 + 4 * (size_t)count);
-            PutBe32(out, start, count);
-            for (uint32_t i = 0; i < count; i++) {
-                PutBe32(out, start + 4 + 4 * i, (uint32_t)(out.size() - start));
-                const char* original = (const char*)file + Be32(file + 4 + 4 * i);
-                if (i < cells[t].size() && !cells[t][i].empty() && original[0] != '\0') {
-                    const std::string bytes = EncodeCell(cells[t][i]);
-                    out.insert(out.end(), bytes.begin(), bytes.end());
-                    replaced++;
-                } else {
-                    out.insert(out.end(), original, original + strlen(original));
-                }
-                out.push_back(0);
-            }
-        }
+        const std::vector<uint8_t> file = BuildTextFile(us, t, l);
+        out.insert(out.end(), file.begin(), file.end());
+        out.resize(start + gSlotSize[t], 0);
         PutBe32(out, 16 + 16 * t, (uint32_t)start);
-        PutBe32(out, 16 + 16 * t + 4, (uint32_t)(out.size() - start));
+        PutBe32(out, 16 + 16 * t + 4, gSlotSize[t]);
     }
-    out.resize((out.size() + 15) & ~(size_t)15);
     PutBe32(out, 8, (uint32_t)out.size());
     gTextArchive = std::move(out);
-    gTextLang = lang;
-    fprintf(stderr, "[language] %s AI translation: %d strings, text archive 0x%zX bytes\n", lang, replaced,
-            gTextArchive.size());
+    gTextLang = l >= 0 ? code : "";
+    fprintf(stderr, "[language] text: %s, text archive 0x%zX bytes\n",
+            l >= 0 ? (code + " AI translation").c_str() : "English", gTextArchive.size());
     return "";
 }
 
@@ -340,14 +393,24 @@ void RemapCommentLists() {
     }
 }
 
+namespace {
+
+// The Game Boy character table for the AI translation: the European one of the nearest ROM (its accents), English
+// back on the US one (D_80097380)
+void SetTextGbCharTable() {
+    void** table = (void**)Lift_Resolve(kGbCharTablePointer);
+    void* target = Lift_Resolve(gTextLang.empty() ? 0x80097380 : gTextLang == "fr" || gTextLang == "de" ? 0x80097480
+                                                                                                       : 0x80097580);
+    if (table != nullptr && target != nullptr) {
+        *table = target;
+    }
+}
+
+} // namespace
+
 extern "C" void Port_LangRomPatchResident(void) {
     if (gLang == nullptr && !gTextLang.empty()) {
-        // the AI translation's names go through the European Game Boy character table of the nearest ROM (accents)
-        void** table = (void**)Lift_Resolve(kGbCharTablePointer);
-        void* target = Lift_Resolve(gTextLang == "fr" || gTextLang == "de" ? 0x80097480 : 0x80097580);
-        if (table != nullptr && target != nullptr) {
-            *table = target;
-        }
+        SetTextGbCharTable();
     }
     if (gLang == nullptr) {
         return;
@@ -474,4 +537,100 @@ extern "C" uint32_t Port_LangRomAudioBase(int kind, uint32_t usBase) {
         default:
             return usBase;
     }
+}
+
+// ---- the Options screen's Language row (fragment22_14B090.c) -------------------------------------------------------
+
+namespace Port {
+const char* PortString(const char* id, const char* lang); // port_text.cpp
+}
+extern "C" void CVarSetString(const char* name, const char* value);
+extern "C" void CVarSave(void);
+extern "C" void Port_TextArchiveReload(void); // 4CC20.c
+
+namespace {
+
+// The languages the row offers: the language ROM's alone (its official script; no AI translation over it), else
+// English and the AI translations
+std::vector<std::string> TextLanguageChoices() {
+    if (gLang != nullptr) return { gLang->code };
+    std::vector<std::string> choices = { "en" };
+    for (const char* lang : kAiLanguages) choices.push_back(lang);
+    return choices;
+}
+
+std::string CurrentTextLanguage() {
+    if (gLang != nullptr) return gLang->code;
+    return gTextLang.empty() ? "en" : gTextLang;
+}
+
+// UTF-8 as the game font's capital letters (Latin-1, the menus' style)
+std::string GameCaps(const std::string& utf8) {
+    std::string out;
+    for (char c : EncodeCell(utf8)) {
+        unsigned char b = (unsigned char)c;
+        if (b >= 'a' && b <= 'z') b -= 0x20;
+        else if (b >= 0xE0 && b <= 0xFE && b != 0xF7) b -= 0x20; // (not ß, ÿ has no Latin-1 capital)
+        out += (char)b;
+    }
+    return out;
+}
+
+} // namespace
+
+extern "C" int Port_TextLanguageCount(void) {
+    return (int)TextLanguageChoices().size();
+}
+
+extern "C" int Port_TextLanguageChoice(void) {
+    const auto choices = TextLanguageChoices();
+    const std::string now = CurrentTextLanguage();
+    for (size_t i = 0; i < choices.size(); i++) {
+        if (choices[i] == now) return (int)i;
+    }
+    return 0;
+}
+
+// The row's label in the current text language (OPTIONS_TEXT_LANGUAGE), in capitals
+extern "C" const char* Port_TextLanguageLabel(void) {
+    static std::string label;
+    label = GameCaps(Port::PortString("OPTIONS_TEXT_LANGUAGE", CurrentTextLanguage().c_str()));
+    return label.c_str();
+}
+
+// Choice `choice`'s name in its own language (LANGUAGE_NATIVE_*), in capitals
+extern "C" const char* Port_TextLanguageName(int choice) {
+    static std::string names[8];
+    const auto choices = TextLanguageChoices();
+    if (choice < 0 || choice >= (int)choices.size() || choice >= 8) return "";
+    std::string id = "LANGUAGE_NATIVE_";
+    for (char c : choices[choice]) id += (char)toupper((unsigned char)c);
+    names[choice] = GameCaps(Port::PortString(id.c_str(), "en"));
+    return names[choice].c_str();
+}
+
+// Switches the game's text to choice `choice` at once: the text archive is rebuilt in the same layout and the text
+// files the game has loaded are read again in place. Kept in gPort.TextLanguage (the launcher's setting too).
+extern "C" void Port_TextLanguageSet(int choice) {
+    const auto choices = TextLanguageChoices();
+    if (gLang != nullptr || choice < 0 || choice >= (int)choices.size() || choices[choice] == CurrentTextLanguage()) {
+        return;
+    }
+    const std::string code = choices[choice] == "en" ? "" : choices[choice];
+    if (const std::string error = Port::LoadTextTranslation(code.c_str()); !error.empty()) {
+        fprintf(stderr, "[language] %s: %s\n", choices[choice].c_str(), error.c_str());
+        return;
+    }
+    SetTextGbCharTable();
+    Port_TextArchiveReload();
+    CVarSetString("gPort.TextLanguage", code.c_str());
+    CVarSave();
+}
+
+// Copies text file `file` of the rebuilt archive to dst (its whole slot); 0 without one
+extern "C" int Port_TextFileReload(int file, void* dst) {
+    if (gTextArchive.empty() || file < 0 || file >= kTextTables || dst == nullptr) return 0;
+    const uint32_t off = Be32(gTextArchive.data() + 16 + 16 * file), size = Be32(gTextArchive.data() + 16 + 16 * file + 4);
+    memcpy(dst, gTextArchive.data() + off, size);
+    return 1;
 }

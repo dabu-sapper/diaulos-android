@@ -4,7 +4,7 @@
 // PLAY. The choices are remembered in diaulos.cfg.json and passed to the game the way the command line does
 // (PORT_FLASH_FILE, PORT_GB_ROM*, PORT_GB_SAVE*). Auto-play skips it next time (hold Shift while starting to see it
 // again); Debug adds the battle debug aids (Files & help). Language picks the game's text: English, an AI translation
-// of the US text (translation/en.csv, PORT_TEXT_LANGUAGE) or a European ROM beside the US one (language_rom.h,
+// of the US text (translation/en.csv, gPort.TextLanguage, also the game's Options) or a European ROM beside the US one (language_rom.h,
 // PORT_LANGUAGE_ROM). The first time a Stadium 2 ROM is in, TRANSLATION.md's language prompt offers the AI translation
 // in the system language and the game's. Not carried
 // over from Stadion yet: the save editor and the Stadium save repair (Stadium 1's save layout), cheats and Stadion's
@@ -231,7 +231,7 @@ State Load() {
     s.rom = Port::ResolveLauncherPath(CVarGetString(Key("Rom").c_str(), ""), directory);
     s.save = Port::ResolveLauncherPath(CVarGetString(Key("Save").c_str(), DefaultSave().c_str()), directory);
     s.languageRom = Port::ResolveLauncherPath(CVarGetString(Key("LanguageRom").c_str(), ""), directory);
-    s.textLanguage = CVarGetString(Key("TextLanguage").c_str(), "");
+    s.textLanguage = CVarGetString("gPort.TextLanguage", "");
     s.languagePrompted = CVarGetInteger(Key("LanguagePrompted").c_str(), 0) != 0;
     for (int i = 0; i < 4; i++) {
         s.gb[i].enabled = CVarGetInteger(GbKey(i, "Enabled").c_str(), 0) != 0;
@@ -255,7 +255,7 @@ void Store(const State& s) {
     CVarSetString(Key("Rom").c_str(), Port::StoreLauncherPath(s.rom, directory).c_str());
     CVarSetString(Key("Save").c_str(), Port::StoreLauncherPath(s.save, directory).c_str());
     CVarSetString(Key("LanguageRom").c_str(), Port::StoreLauncherPath(s.languageRom, directory).c_str());
-    CVarSetString(Key("TextLanguage").c_str(), s.textLanguage.c_str());
+    CVarSetString("gPort.TextLanguage", s.textLanguage.c_str());
     CVarSetInteger(Key("LanguagePrompted").c_str(), s.languagePrompted ? 1 : 0);
     for (int i = 0; i < 4; i++) {
         CVarSetInteger(GbKey(i, "Enabled").c_str(), s.gb[i].enabled ? 1 : 0);
@@ -3349,11 +3349,10 @@ std::string RunLauncher(const std::shared_ptr<Fast::Fast3dWindow>& window, bool&
             SetEnv(saveVars[i], GbSave(g));
         }
     }
-    // the language ROM or the AI translation (main.cpp loads them), unless the command line already named one
+    // the language ROM (main.cpp loads it), unless the command line already named one; the AI translation is the
+    // setting gPort.TextLanguage, which main.cpp reads (and the Options' Language row changes)
     if (getenv("PORT_LANGUAGE_ROM") == nullptr && !LanguageRomCode(state.languageRom).empty()) {
         SetEnv("PORT_LANGUAGE_ROM", state.languageRom);
-    } else if (getenv("PORT_TEXT_LANGUAGE") == nullptr && HasAiTranslation(state.textLanguage)) {
-        SetEnv("PORT_TEXT_LANGUAGE", state.textLanguage);
     }
     return state.rom;
 }

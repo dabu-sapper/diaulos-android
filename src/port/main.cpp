@@ -1,6 +1,7 @@
 #include "Engine.h"
 #include "rom_check.h"
 #include "language_rom.h"
+#include <libultraship/bridge/consolevariablebridge.h>
 #include "interp.h"
 #include "port_platform.h"
 #include "launcher.h"
@@ -303,12 +304,15 @@ static int RunGame(int argc, char** argv) {
             fprintf(stderr, "[language] %s %s: the game stays in English\n", langRom, error.c_str());
         }
     }
-    // The AI translation of the US ROM's text (translation/en.csv): the launcher's Language choice or
-    // PORT_TEXT_LANGUAGE=<es|pt|de|fr|it>. A language ROM comes first: it is the official script.
-    if (const char* lang = getenv("PORT_TEXT_LANGUAGE"); lang != nullptr && lang[0] != '\0' && !Port_LangRomActive()) {
-        const std::string error = Port::LoadTextTranslation(lang);
-        if (!error.empty()) {
-            fprintf(stderr, "[language] %s translation: %s; the game stays in English\n", lang, error.c_str());
+    // The US ROM's text: English or an AI translation (translation/en.csv), rebuilt into a text archive the Options'
+    // Language row can switch in game. PORT_TEXT_LANGUAGE=<es|fr|de|it|pt>, else the setting gPort.TextLanguage (the
+    // launcher's Language and the Options' row). A language ROM comes first: it is the official script.
+    if (!Port_LangRomActive()) {
+        const char* lang = getenv("PORT_TEXT_LANGUAGE");
+        const std::string chosen = lang != nullptr ? lang : CVarGetString("gPort.TextLanguage", "");
+        if (const std::string error = Port::LoadTextTranslation(chosen.c_str()); !error.empty()) {
+            fprintf(stderr, "[language] text %s: %s; English instead\n", chosen.c_str(), error.c_str());
+            Port::LoadTextTranslation("");
         }
     }
     Port::EnsureGameFonts(); // (the launcher loads them when it shows)
