@@ -18529,59 +18529,61 @@ Allez ! Réglons ça maintenant !","Non pensavo saresti arrivato fin qui.
 Forza! Risolviamola adesso!",
 T030_001,1f4da964f8eab62e96e8cfe406e44364,01D96F1F,Reglas,ルール,Regras,Regeln,규칙,Règles,Regole,
 T030_016,7215ee9c7d9dc229d2921a40e899ec5f,01D96F33, , , , , , , ,
-T031_000,210d9833a8517282bde7dd8afadfd943,01D97054,GIMNASIO PLATEADA,ニビジム,GINÁSIO DA CIDADE DE PEWTER,ARENA MARMORIA CITY,,ARÈNE D'ARGENTA,PALESTRA DI PLUMBEOPOLI,
-T031_001,38cddd5476773f8509fa0f5f810874b6,01D9705F,CIUDAD CELESTE,ハナダシティ,CIDADE DE CERULEAN,AZURIA CITY,,AZURIA,CELESTOPOLI,
-T031_002,95008b102cda3be6fb7d52d4f26fa860,01D9706D,CIUDAD CARMÍN,クチバシティ,CIDADE DE VERMILION,ORANIA CITY,,CARMIN SUR MER,ARANCIOPOLI,
-T031_003,a884a08cd22f80d37010ab6cdb9934f7,01D9707C,CIUDAD AZULONA,タマムシシティ,CIDADE DE CELADON,PRISMANIA CITY,,CÉLADOPOLE,AZZURROPOLI,
-T031_004,cce343da714a247be7b52e9477574d27,01D97089,CIUDAD FUCSIA,セキチクシティ,CIDADE DE FUCHSIA,FUCHSANIA CITY,,PARMANIE,FUCSIAPOLI,
-T031_005,96da3a3ea1cdd678fad0f87f84a391a6,01D97096,GIMNASIO AZAFRÁN,ヤマブキジム,GINÁSIO DE SAFFRON,ARENA SAFFRONIA CITY,,ARÈNE DE SAFRANIA,PALESTRA DI ZAFFERANOPOLI,
-T031_006,989bef84289453aefc0a60dd09ca6c26,01D970A2,GIMNASIO CANELA,グレンジム,GINÁSIO DE CINNABAR,ARENA ZINNOBERINSEL,,ARÈNE DE CRAMOIS'ÎLE,PALESTRA DELL'ISOLA CANNELLA,
-T031_007,1e9029a7e0d851acb9facf05bfc1f638,01D970AF,CIUDAD VERDE,トキワシティ,CIDADE DE VIRIDIAN,VERTANIA CITY,,JADELLE,SMERALDOPOLI,
-T031_008,e71746a0a44827cc4aeaf9ace149c87a,01D970BD,LÍDER DE GIMNASIO,ジムリーダー,LÍDER DE GINÁSIO,ARENALEITER,,CHAMPION D'ARÈNE,CAPOPALESTRA,
-T031_009,37ac1bd09544a7319282d2dc7d18457f,01D970C8,A LA TORRE DE GIOVANNI,サカキの とうへ,PARA A TORRE DE GIOVANNI,ZU GIOVANNIS TURM,,VERS LA TOUR DE GIOVANNI,VERSO LA TORRE DI GIOVANNI,
-T031_010,23f7617f8d71d097a6990d78701cae57,01D970DC,ALTO MANDO,四天王,ELITE DOS QUATRO,TOP VIER,,CONSEIL 4,SUPERQUATTRO,
-T031_011,92abd84e4bfcf1a679c713575bf54add,01D970E7,RIVAL,ライバル,RIVAL,RIVALE,,RIVAL,RIVALE,
+T031_000,210d9833a8517282bde7dd8afadfd943,01D97054,GIMNASIO PLATEADA,ニビジム,GINÁSIO DA CIDADE DE PEWTER,ARENA MARMORIA CITY,회색 체육관,ARÈNE D'ARGENTA,PALESTRA DI PLUMBEOPOLI,
+T031_001,38cddd5476773f8509fa0f5f810874b6,01D9705F,CIUDAD CELESTE,ハナダシティ,CIDADE DE CERULEAN,AZURIA CITY,블루시티,AZURIA,CELESTOPOLI,
+T031_002,95008b102cda3be6fb7d52d4f26fa860,01D9706D,CIUDAD CARMÍN,クチバシティ,CIDADE DE VERMILION,ORANIA CITY,갈색시티,CARMIN SUR MER,ARANCIOPOLI,
+T031_003,a884a08cd22f80d37010ab6cdb9934f7,01D9707C,CIUDAD AZULONA,タマムシシティ,CIDADE DE CELADON,PRISMANIA CITY,무지개시티,CÉLADOPOLE,AZZURROPOLI,
+T031_004,cce343da714a247be7b52e9477574d27,01D97089,CIUDAD FUCSIA,セキチクシティ,CIDADE DE FUCHSIA,FUCHSANIA CITY,연분홍시티,PARMANIE,FUCSIAPOLI,
+T031_005,96da3a3ea1cdd678fad0f87f84a391a6,01D97096,GIMNASIO AZAFRÁN,ヤマブキジム,GINÁSIO DE SAFFRON,ARENA SAFFRONIA CITY,노랑 체육관,ARÈNE DE SAFRANIA,PALESTRA DI ZAFFERANOPOLI,
+T031_006,989bef84289453aefc0a60dd09ca6c26,01D970A2,GIMNASIO CANELA,グレンジム,GINÁSIO DE CINNABAR,ARENA ZINNOBERINSEL,홍련 체육관,ARÈNE DE CRAMOIS'ÎLE,PALESTRA DELL'ISOLA CANNELLA,
+T031_007,1e9029a7e0d851acb9facf05bfc1f638,01D970AF,CIUDAD VERDE,トキワシティ,CIDADE DE VIRIDIAN,VERTANIA CITY,상록시티,JADELLE,SMERALDOPOLI,
+T031_008,e71746a0a44827cc4aeaf9ace149c87a,01D970BD,LÍDER DE GIMNASIO,ジムリーダー,LÍDER DE GINÁSIO,ARENALEITER,체육관 관장,CHAMPION D'ARÈNE,CAPOPALESTRA,
+T031_009,37ac1bd09544a7319282d2dc7d18457f,01D970C8,A LA TORRE DE GIOVANNI,サカキの とうへ,PARA A TORRE DE GIOVANNI,ZU GIOVANNIS TURM,비주기의 탑으로,VERS LA TOUR DE GIOVANNI,VERSO LA TORRE DI GIOVANNI,
+T031_010,23f7617f8d71d097a6990d78701cae57,01D970DC,ALTO MANDO,四天王,ELITE DOS QUATRO,TOP VIER,사천왕,CONSEIL 4,SUPERQUATTRO,
+T031_011,92abd84e4bfcf1a679c713575bf54add,01D970E7,RIVAL,ライバル,RIVAL,RIVALE,라이벌,RIVAL,RIVALE,
 T031_012,c6cc76d5606d85d2eecc7fc3d9b514f3,01D970ED,"Conseguiste la llave de GIOVANNI y abriste
 las puertas del castillo final.","サカキから カギを 手に 入れ、さいごの
 城への とびらを 開いた。","Pegou a chave com GIOVANNI e abriu os portões
 para o castelo final.","Du hast den Schlüssel von GIOVANNI erhalten und
-die Tore zur letzten Burg geöffnet.",,"Clé obtenue auprès de GIOVANNI, portes du
+die Tore zur letzten Burg geöffnet.","비주기에게서 열쇠를 얻어 최종 성으로 가는
+문을 열었다.","Clé obtenue auprès de GIOVANNI, portes du
 château final ouvertes.","Hai ottenuto la chiave da GIOVANNI e aperto
 i cancelli del castello finale.",
-T031_013,2c70eddbef7fb1495c14dbf7b16c7e81,01D97136,CASTILLO DEL LÍDER DE GIMNASIO DE JOHTO,ジョウト ジムリーダーの城,CASTELO DOS LÍDERES DE GINÁSIO DE JOHTO,ARENALEITER-BURG JOHTO,,CHÂTEAU DES CHAMPIONS DE JOHTO,ROCCA CAPOPALESTRA DI JOHTO,
-T031_014,2c70eddbef7fb1495c14dbf7b16c7e81,01D9714E,CASTILLO DEL LÍDER DE GIMNASIO DE JOHTO,ジョウト ジムリーダーの城,CASTELO DOS LÍDERES DE GINÁSIO DE JOHTO,ARENALEITER-BURG JOHTO,,CHÂTEAU DES CHAMPIONS DE JOHTO,ROCCA CAPOPALESTRA DI JOHTO,
-T031_015,5089ed1782d0c9b91030d8d33b50809c,01D97166,CASTILLO DEL LÍDER DE GIMNASIO DE KANTO,カントー ジムリーダーの城,CASTELO DOS LÍDERES DE GINÁSIO DE KANTO,ARENALEITER-BURG KANTO,,CHÂTEAU DES CHAMPIONS DE KANTO,ROCCA CAPOPALESTRA DI KANTO,
-T031_016,4139ff228feb60f97b2054fddfff7698,01D9717E,FALKNER,ハヤト,FALKNER,FALK,,ALBERT,VALERIO,
-T031_017,50b94f7f3eefba5f60485d968fbc7276,01D97186,BUGSY,ツクシ,BUGSY,KAI,,HECTOR,RAFFAELLO,
-T031_018,42d03b370c16753093db271ffa920eee,01D9718C,WHITNEY,アカネ,WHITNEY,BIANKA,,BLANCHE,CHIARA,
-T031_019,ee109f52c7a5aeb2e9514a49ae65b21a,01D97194,MORTY,マツバ,MORTY,JENS,,MORTIMER,ANGELO,
-T031_020,5b14a4f4972d89ead612994600609a75,01D9719A,CHUCK,シジマ,CHUCK,HARTWIG,,CHUCK,FURIO,
-T031_021,0ad8d59efe7ce5c820aa7350a5d708b2,01D971A0,JASMINE,ミカン,JASMINE,JASMIN,,JASMINE,JASMINE,
-T031_022,d3c85110dc73081cd788a3f64a7f3dfe,01D971A8,EQUIPO ROCKET,ロケット団,EQUIPE ROCKET,TEAM ROCKET,,TEAM ROCKET,TEAM ROCKET,
-T031_023,6bd671f661ce0993068bab3bc8bb1a8c,01D971B4,PRYCE,ヤナギ,PRYCE,NORBERT,,FRÉDO,ALFREDO,
-T031_024,627d5954e41b5f6b7a1679104feb6b77,01D971BA,CLAIR,イブキ,CLAIR,SANDRA,,SANDRA,SANDRA,
-T031_025,23f7617f8d71d097a6990d78701cae57,01D971C0,ALTO MANDO,四天王,ELITE DOS QUATRO,TOP VIER,,CONSEIL 4,SUPERQUATTRO,
-T031_026,938bce276b64c8ccdaeb079ff7a0bd84,01D971CB,LANCE,ワタル,LANCE,SIEGFRIED,,PETER,LANCE,
-T031_027,c9304d11186116eb8ff31a13f79eee30,01D971D1,TENIENTE SURGE,マチス,LT.SURGE,MAJOR BOB,,MAJOR BOB,LT. SURGE,
-T031_028,9b43d79cd6bbb0ceec5b233c9948d8e3,01D971DA,SABRINA,ナツメ,SABRINA,SABRINA,,MORGANE,SABRINA,
-T031_029,624c7e68e3b2000d4e47cef8e3dea77f,01D971E2,MISTY,カスミ,MISTY,MISTY,,ONDINE,MISTY,
-T031_030,2ee3385315ca7a9fb81f01dda93bbb59,01D971E8,ERIKA,エリカ,ERIKA,ERIKA,,ÉRIKA,ERIKA,
-T031_031,16a4947557ea337eee9ab26182223e5b,01D971EE,SACHIKO,アンズ,JANINE,JANINA,,JEANNINE,NINA,
-T031_032,78e2bdf38f6cf41f4a23266a4562cffc,01D971F5,BROCK,タケシ,BROCK,ROCKO,,PIERRE,BROCK,
-T031_033,a7a0068a1a9d366daeffdd2cadb09a51,01D971FB,BLAINE,カツラ,BLAINE,PYRO,,AUGUSTE,BLAINE,
-T031_034,1b3e1ee9bff86431dea6b181365ba65f,01D97202,AZUL,グリーン,BLUE,BLAU,,BLUE,BLU,
-T031_035,a2d9547b5d3dd9f05984475f7c926da0,01D97207,RED,レッド,RED,ROT,,RED,ROSSO,
-T031_036,5dd33d83e6c12d7fa86bbcc31ad91ec7,01D9720B,RONDA 2,2しゅうめ,RODADA-2,RUNDE 2,,TOUR 2,ROUND-2,
-T031_037,1f4da964f8eab62e96e8cfe406e44364,01D97213,Reglas,ルール,Regras,Regeln,,Règles,Regole,
-T031_038,5089ed1782d0c9b91030d8d33b50809c,01D97219,CASTILLO DEL LÍDER DE GIMNASIO DE KANTO,カントー ジムリーダーの城,CASTELO DOS LÍDERES DE GINÁSIO DE KANTO,ARENALEITER-BURG KANTO,,CHÂTEAU DES CHAMPIONS DE KANTO,ROCCA CAPOPALESTRA DI KANTO,
-T031_039,ea4788705e6873b424c65e91c2846b19,01D97231,Cancelar,キャンセル,Cancelar,Abbrechen,,Annuler,Annulla,
-T031_040,2c70eddbef7fb1495c14dbf7b16c7e81,01D97238,CASTILLO DEL LÍDER DE GIMNASIO DE JOHTO,ジョウト ジムリーダーの城,CASTELO DOS LÍDERES DE GINÁSIO DE JOHTO,ARENALEITER-BURG JOHTO,,CHÂTEAU DES CHAMPIONS DE JOHTO,ROCCA CAPOPALESTRA DI JOHTO,
-T031_041,2025a92df9906dd78752aefebef41fab,01D97250,LÍDER DE #35,#35 リーダー,#35 LÍDER,#35 LEITER,,#35 CHAMPION,#35 CAPOPALESTRA,
+T031_013,2c70eddbef7fb1495c14dbf7b16c7e81,01D97136,CASTILLO DEL LÍDER DE GIMNASIO DE JOHTO,ジョウト ジムリーダーの城,CASTELO DOS LÍDERES DE GINÁSIO DE JOHTO,ARENALEITER-BURG JOHTO,성도 체육관 관장의 성,CHÂTEAU DES CHAMPIONS DE JOHTO,ROCCA CAPOPALESTRA DI JOHTO,
+T031_014,2c70eddbef7fb1495c14dbf7b16c7e81,01D9714E,CASTILLO DEL LÍDER DE GIMNASIO DE JOHTO,ジョウト ジムリーダーの城,CASTELO DOS LÍDERES DE GINÁSIO DE JOHTO,ARENALEITER-BURG JOHTO,성도 체육관 관장의 성,CHÂTEAU DES CHAMPIONS DE JOHTO,ROCCA CAPOPALESTRA DI JOHTO,
+T031_015,5089ed1782d0c9b91030d8d33b50809c,01D97166,CASTILLO DEL LÍDER DE GIMNASIO DE KANTO,カントー ジムリーダーの城,CASTELO DOS LÍDERES DE GINÁSIO DE KANTO,ARENALEITER-BURG KANTO,관동 체육관 관장의 성,CHÂTEAU DES CHAMPIONS DE KANTO,ROCCA CAPOPALESTRA DI KANTO,
+T031_016,4139ff228feb60f97b2054fddfff7698,01D9717E,FALKNER,ハヤト,FALKNER,FALK,비상,ALBERT,VALERIO,
+T031_017,50b94f7f3eefba5f60485d968fbc7276,01D97186,BUGSY,ツクシ,BUGSY,KAI,호일,HECTOR,RAFFAELLO,
+T031_018,42d03b370c16753093db271ffa920eee,01D9718C,WHITNEY,アカネ,WHITNEY,BIANKA,꼭두,BLANCHE,CHIARA,
+T031_019,ee109f52c7a5aeb2e9514a49ae65b21a,01D97194,MORTY,マツバ,MORTY,JENS,유빈,MORTIMER,ANGELO,
+T031_020,5b14a4f4972d89ead612994600609a75,01D9719A,CHUCK,シジマ,CHUCK,HARTWIG,사도,CHUCK,FURIO,
+T031_021,0ad8d59efe7ce5c820aa7350a5d708b2,01D971A0,JASMINE,ミカン,JASMINE,JASMIN,규리,JASMINE,JASMINE,
+T031_022,d3c85110dc73081cd788a3f64a7f3dfe,01D971A8,EQUIPO ROCKET,ロケット団,EQUIPE ROCKET,TEAM ROCKET,로켓단,TEAM ROCKET,TEAM ROCKET,
+T031_023,6bd671f661ce0993068bab3bc8bb1a8c,01D971B4,PRYCE,ヤナギ,PRYCE,NORBERT,류옹,FRÉDO,ALFREDO,
+T031_024,627d5954e41b5f6b7a1679104feb6b77,01D971BA,CLAIR,イブキ,CLAIR,SANDRA,이향,SANDRA,SANDRA,
+T031_025,23f7617f8d71d097a6990d78701cae57,01D971C0,ALTO MANDO,四天王,ELITE DOS QUATRO,TOP VIER,사천왕,CONSEIL 4,SUPERQUATTRO,
+T031_026,938bce276b64c8ccdaeb079ff7a0bd84,01D971CB,LANCE,ワタル,LANCE,SIEGFRIED,목호,PETER,LANCE,
+T031_027,c9304d11186116eb8ff31a13f79eee30,01D971D1,TENIENTE SURGE,マチス,LT.SURGE,MAJOR BOB,마티스,MAJOR BOB,LT. SURGE,
+T031_028,9b43d79cd6bbb0ceec5b233c9948d8e3,01D971DA,SABRINA,ナツメ,SABRINA,SABRINA,초련,MORGANE,SABRINA,
+T031_029,624c7e68e3b2000d4e47cef8e3dea77f,01D971E2,MISTY,カスミ,MISTY,MISTY,이슬,ONDINE,MISTY,
+T031_030,2ee3385315ca7a9fb81f01dda93bbb59,01D971E8,ERIKA,エリカ,ERIKA,ERIKA,민화,ÉRIKA,ERIKA,
+T031_031,16a4947557ea337eee9ab26182223e5b,01D971EE,SACHIKO,アンズ,JANINE,JANINA,도희,JEANNINE,NINA,
+T031_032,78e2bdf38f6cf41f4a23266a4562cffc,01D971F5,BROCK,タケシ,BROCK,ROCKO,웅,PIERRE,BROCK,
+T031_033,a7a0068a1a9d366daeffdd2cadb09a51,01D971FB,BLAINE,カツラ,BLAINE,PYRO,강연,AUGUSTE,BLAINE,
+T031_034,1b3e1ee9bff86431dea6b181365ba65f,01D97202,AZUL,グリーン,BLUE,BLAU,그린,BLUE,BLU,
+T031_035,a2d9547b5d3dd9f05984475f7c926da0,01D97207,RED,レッド,RED,ROT,레드,RED,ROSSO,
+T031_036,5dd33d83e6c12d7fa86bbcc31ad91ec7,01D9720B,RONDA 2,2しゅうめ,RODADA-2,RUNDE 2,라운드 2,TOUR 2,ROUND-2,
+T031_037,1f4da964f8eab62e96e8cfe406e44364,01D97213,Reglas,ルール,Regras,Regeln,규칙,Règles,Regole,
+T031_038,5089ed1782d0c9b91030d8d33b50809c,01D97219,CASTILLO DEL LÍDER DE GIMNASIO DE KANTO,カントー ジムリーダーの城,CASTELO DOS LÍDERES DE GINÁSIO DE KANTO,ARENALEITER-BURG KANTO,관동 체육관 관장의 성,CHÂTEAU DES CHAMPIONS DE KANTO,ROCCA CAPOPALESTRA DI KANTO,
+T031_039,ea4788705e6873b424c65e91c2846b19,01D97231,Cancelar,キャンセル,Cancelar,Abbrechen,취소,Annuler,Annulla,
+T031_040,2c70eddbef7fb1495c14dbf7b16c7e81,01D97238,CASTILLO DEL LÍDER DE GIMNASIO DE JOHTO,ジョウト ジムリーダーの城,CASTELO DOS LÍDERES DE GINÁSIO DE JOHTO,ARENALEITER-BURG JOHTO,성도 체육관 관장의 성,CHÂTEAU DES CHAMPIONS DE JOHTO,ROCCA CAPOPALESTRA DI JOHTO,
+T031_041,2025a92df9906dd78752aefebef41fab,01D97250,LÍDER DE #35,#35 リーダー,#35 LÍDER,#35 LEITER,#35 관장,#35 CHAMPION,#35 CAPOPALESTRA,
 T031_042,e63f2ecbfff2491f4f6fcd227cbba3b0,01D9725B,"<LINE,26><DIST,1>Antes de que sigas, veamos cómo
 te va contra nosotros, ¡el EQUIPO ROCKET!","<LINE,26><DIST,1>この先へ 進む 前に、われわれ ロケット団と
 どれだけ やれるか 見せて もらおう！","<LINE,26><DIST,1>Antes de continuar, vamos ver
 como você se sai contra nós, EQUIPE ROCKET!","<LINE,26><DIST,1>Bevor du weitergehst, wollen wir sehen,
-wie du dich gegen uns schlägst, TEAM ROCKET!",,"<LINE,26><DIST,1>Avant d'aller plus loin, voyons ce que
+wie du dich gegen uns schlägst, TEAM ROCKET!","<LINE,26><DIST,1>더 가기 전에 어디 한번 보자.
+우리 로켓단을 상대로 얼마나 잘하는지!","<LINE,26><DIST,1>Avant d'aller plus loin, voyons ce que
 tu vaux contre la TEAM ROCKET !","<LINE,26><DIST,1>Prima di andare oltre, vediamo
 come te la cavi contro di noi, TEAM ROCKET!",
 T031_043,80799e855cf89f79e03a2baa69c23495,01D972BA,"<LINE,26><DIST,1>Venciste a todos para llegar hasta mí.
@@ -18592,7 +18594,9 @@ nos enfrentaremos a ti a partir de ahora.","<LINE,26><DIST,1>よくぞ ここま
 Estou impressionado. Nós, a ELITE DOS QUATRO,
 vamos enfrentar você daqui em diante.","<LINE,26><DIST,1>Du hast dich durch die Ränge gekämpft, um mich zu
 erreichen. Beeindruckend. Wir, die TOP VIER,
-treten dir von hier an entgegen.",,"<LINE,26><DIST,1>Tu as gravi les échelons jusqu'à moi.
+treten dir von hier an entgegen.","<LINE,26><DIST,1>차례로 이겨서 내게까지 왔구나.
+훌륭하다. 이제부터는
+우리 사천왕이 널 상대하겠다.","<LINE,26><DIST,1>Tu as gravi les échelons jusqu'à moi.
 Impressionnant. Le CONSEIL 4
 va t'affronter à partir d'ici.","<LINE,26><DIST,1>Hai vinto scalando i ranghi fino a me.
 Sono impressionato. Noi, il SUPERQUATTRO,
@@ -18601,7 +18605,8 @@ T031_044,612151a29f325d7c4f3b3cc75eff4c25,01D9732E,"<LINE,26><DIST,1>Parece que 
 ¡Soy tu último rival en el CASTILLO DE JOHTO!","<LINE,26><DIST,1>四天王でも 止められなかった ようだな。
 ジョウトの城 さいごの 相手は この わたしだ！","<LINE,26><DIST,1>Parece que nem a ELITE DOS QUATRO conseguiu parar você.
 Sou seu último adversário no CASTELO DE JOHTO!","<LINE,26><DIST,1>Selbst die TOP VIER konnten dich nicht aufhalten.
-Ich bin dein letzter Gegner in der JOHTO-Burg!",,"<LINE,26><DIST,1>Même le CONSEIL 4 n'a pu t'arrêter.
+Ich bin dein letzter Gegner in der JOHTO-Burg!","<LINE,26><DIST,1>사천왕조차 널 막지 못한 모양이군.
+성도 체육관 관장의 성에서 내가 네 마지막 상대다!","<LINE,26><DIST,1>Même le CONSEIL 4 n'a pu t'arrêter.
 Je suis ton dernier adversaire au CHÂTEAU DE JOHTO !","<LINE,26><DIST,1>Sembra che nemmeno il SUPERQUATTRO ti abbia fermato.
 Sono il tuo ultimo avversario nella ROCCA DI JOHTO!",
 T031_045,d5fe41a78c0f0ead2914efdf5c5dbde0,01D973A0,"<LINE,26><DIST,1>Nos venciste a los ocho.
@@ -18612,43 +18617,47 @@ entrenador del CASTILLO DEL LÍDER DE GIMNASIO DE KANTO.","<LINE,26><DIST,1>8人
 Conquistou o direito de enfrentar o treinador final
 no CASTELO DOS LÍDERES DE GINÁSIO DE KANTO.","<LINE,26><DIST,1>Du hast alle acht von uns besiegt. Du hast dir das
 Recht verdient, den letzten Trainer in der
-ARENALEITER-BURG KANTO herauszufordern.",,"<LINE,26><DIST,1>Tu nous as tous les huit battus. 
+ARENALEITER-BURG KANTO herauszufordern.","<LINE,26><DIST,1>우리 여덟 명 모두를 이겼구나.
+관동 체육관 관장의 성의 최종 트레이너에게
+도전할 자격을 얻었어.","<LINE,26><DIST,1>Tu nous as tous les huit battus. 
 Tu as le droit d'affronter le dernier
 dresseur du CHÂTEAU DES CHAMPIONS DE KANTO.","<LINE,26><DIST,1>Ci hai battuti tutti e otto. 
 Ti sei guadagnato il diritto di sfidare l'ultimo
 allenatore della ROCCA CAPOPALESTRA DI KANTO.",
-T031_046,717543163baed3fd90f76fd351f82fed,01D97427,GIMNASIO VIOLETA,キキョウジム,GINÁSIO DE VIOLET,ARENA VIOLA CITY,,ARÈNE DE MAUVILLE,PALESTRA DI VIOLAPOLI,
-T031_047,f2d6b400905efe5c7efb0ec2f52a7944,01D97432,GIMNASIO AZÁLEA,ヒワダジム,GINÁSIO DE AZALEA,ARENA AZALEA CITY,,ARÈNE D'ÉCORCIA,PALESTRA DI AZALINA,
-T031_048,2c0aad3c6904e8ffdfad685fd1916cd3,01D9743D,GIMNASIO CAÑA DORADA,コガネジム,GINÁSIO DE GOLDENROD,ARENA DUKATIA CITY,,ARÈNE DE DOUBLONVILLE,PALESTRA DI FIORDOROPOLI,
-T031_049,64957d3ffd264d46d812c8e01081666e,01D9744B,GIMNASIO IRIS,エンジュジム,GINÁSIO DE ECRUTEAK,ARENA TEAK CITY,,ARÈNE DE ROSALIA,PALESTRA DI AMARANTOPOLI,
-T031_050,edbc81e82422ace3b0cb12e77f7a0750,01D97458,GIMNASIO ORQUÍDEA,タンバジム,GINÁSIO DE CIANWOOD,ARENA ANEMONIA CITY,,ARÈNE D'IRISIA,PALESTRA DI FIORLISOPOLI,
-T031_051,25b972f6fddf9fa48ec24f3a957ef608,01D97465,GIMNASIO OLIVO,アサギジム,GINÁSIO DE OLIVINE,ARENA OLIVIANA CITY,,ARÈNE D'OLIVILLE,PALESTRA DI OLIVINOPOLI,
-T031_052,d3c85110dc73081cd788a3f64a7f3dfe,01D97471,EQUIPO ROCKET,ロケット団,EQUIPE ROCKET,TEAM ROCKET,,TEAM ROCKET,TEAM ROCKET,
-T031_053,56d375d84d1c68a04cfd59c70ec343e0,01D9747D,GIMNASIO CAOBA,チョウジジム,GINÁSIO DE MAHOGANY,ARENA MAHAGONIA CITY,,ARÈNE D'ACAJOU,PALESTRA DI MOGANIA,
-T031_054,a1cbad5fba576bf10edde1ada5515edc,01D9748A,GIMNASIO ESPINANEGRA,フスベジム,GINÁSIO DE BLACKTHORN,ARENA EBENHOLZ CITY,,ARÈNE D'ÉBÈNELLE,PALESTRA DI EBANOPOLI,
-T031_055,23f7617f8d71d097a6990d78701cae57,01D97499,ALTO MANDO,四天王,ELITE DOS QUATRO,TOP VIER,,CONSEIL 4,SUPERQUATTRO,
-T031_056,210d9833a8517282bde7dd8afadfd943,01D974A4,GIMNASIO PLATEADA,ニビジム,GINÁSIO DA CIDADE DE PEWTER,ARENA MARMORIA CITY,,ARÈNE D'ARGENTA,PALESTRA DI PLUMBEOPOLI,
-T031_057,d9e604509af3bceb338600a87e5c2e5e,01D974AF,GIMNASIO CELESTE,ハナダジム,GINÁSIO DE CERULEAN,ARENA AZURIA CITY,,ARÈNE D'AZURIA,PALESTRA DI CELESTOPOLI,
-T031_058,b2bb45728a14c11c24f97733b855c2c7,01D974BC,GIMNASIO CARMÍN,クチバジム,GINÁSIO DE VERMILION,ARENA ORANIA CITY,,ARÈNE DE CARMIN SUR MER,PALESTRA DI ARANCIOPOLI,
-T031_059,bb3b474f42ae4197320a699f5e670109,01D974CA,GIMNASIO AZULONA,タマムシジム,GINÁSIO DE CELADON,ARENA PRISMANIA CITY,,ARÈNE DE CÉLADOPOLE,PALESTRA DI AZZURROPOLI,
-T031_060,ba9fa4a6860f62b88f3855eac4673f66,01D974D6,GIMNASIO FUCSIA,セキチクジム,GINÁSIO DE FUCHSIA,ARENA FUCHSANIA CITY,,ARÈNE DE PARMANIE,PALESTRA DI FUCSIAPOLI,
-T031_061,96da3a3ea1cdd678fad0f87f84a391a6,01D974E2,GIMNASIO AZAFRÁN,ヤマブキジム,GINÁSIO DE SAFFRON,ARENA SAFFRONIA CITY,,ARÈNE DE SAFRANIA,PALESTRA DI ZAFFERANOPOLI,
-T031_062,989bef84289453aefc0a60dd09ca6c26,01D974EE,GIMNASIO CANELA,グレンジム,GINÁSIO DE CINNABAR,ARENA ZINNOBERINSEL,,ARÈNE DE CRAMOIS'ÎLE,PALESTRA DELL'ISOLA CANNELLA,
-T031_063,8f9dd226eff29c7602679094f4829f3a,01D974FB,GIMNASIO VERDE,トキワジム,GINÁSIO DE VIRIDIAN,ARENA VERTANIA CITY,,ARÈNE DE JADELLE,PALESTRA DI SMERALDOPOLI,
-T031_064,a431a3ea928774cd0f2286b3b5ca5ac5,01D97508,CAMPEÓN,チャンピオン,CAMPEÃO,CHAMPION,,MAÎTRE,CAMPIONE,
-T031_065,0d1b08c34858921bc7c662b228acb7ba,01D97511,???,???,???,???,,???,???,
+T031_046,717543163baed3fd90f76fd351f82fed,01D97427,GIMNASIO VIOLETA,キキョウジム,GINÁSIO DE VIOLET,ARENA VIOLA CITY,도라지 체육관,ARÈNE DE MAUVILLE,PALESTRA DI VIOLAPOLI,
+T031_047,f2d6b400905efe5c7efb0ec2f52a7944,01D97432,GIMNASIO AZÁLEA,ヒワダジム,GINÁSIO DE AZALEA,ARENA AZALEA CITY,고동 체육관,ARÈNE D'ÉCORCIA,PALESTRA DI AZALINA,
+T031_048,2c0aad3c6904e8ffdfad685fd1916cd3,01D9743D,GIMNASIO CAÑA DORADA,コガネジム,GINÁSIO DE GOLDENROD,ARENA DUKATIA CITY,금빛 체육관,ARÈNE DE DOUBLONVILLE,PALESTRA DI FIORDOROPOLI,
+T031_049,64957d3ffd264d46d812c8e01081666e,01D9744B,GIMNASIO IRIS,エンジュジム,GINÁSIO DE ECRUTEAK,ARENA TEAK CITY,인주 체육관,ARÈNE DE ROSALIA,PALESTRA DI AMARANTOPOLI,
+T031_050,edbc81e82422ace3b0cb12e77f7a0750,01D97458,GIMNASIO ORQUÍDEA,タンバジム,GINÁSIO DE CIANWOOD,ARENA ANEMONIA CITY,진청 체육관,ARÈNE D'IRISIA,PALESTRA DI FIORLISOPOLI,
+T031_051,25b972f6fddf9fa48ec24f3a957ef608,01D97465,GIMNASIO OLIVO,アサギジム,GINÁSIO DE OLIVINE,ARENA OLIVIANA CITY,담청 체육관,ARÈNE D'OLIVILLE,PALESTRA DI OLIVINOPOLI,
+T031_052,d3c85110dc73081cd788a3f64a7f3dfe,01D97471,EQUIPO ROCKET,ロケット団,EQUIPE ROCKET,TEAM ROCKET,로켓단,TEAM ROCKET,TEAM ROCKET,
+T031_053,56d375d84d1c68a04cfd59c70ec343e0,01D9747D,GIMNASIO CAOBA,チョウジジム,GINÁSIO DE MAHOGANY,ARENA MAHAGONIA CITY,황토 체육관,ARÈNE D'ACAJOU,PALESTRA DI MOGANIA,
+T031_054,a1cbad5fba576bf10edde1ada5515edc,01D9748A,GIMNASIO ESPINANEGRA,フスベジム,GINÁSIO DE BLACKTHORN,ARENA EBENHOLZ CITY,검은먹 체육관,ARÈNE D'ÉBÈNELLE,PALESTRA DI EBANOPOLI,
+T031_055,23f7617f8d71d097a6990d78701cae57,01D97499,ALTO MANDO,四天王,ELITE DOS QUATRO,TOP VIER,사천왕,CONSEIL 4,SUPERQUATTRO,
+T031_056,210d9833a8517282bde7dd8afadfd943,01D974A4,GIMNASIO PLATEADA,ニビジム,GINÁSIO DA CIDADE DE PEWTER,ARENA MARMORIA CITY,회색 체육관,ARÈNE D'ARGENTA,PALESTRA DI PLUMBEOPOLI,
+T031_057,d9e604509af3bceb338600a87e5c2e5e,01D974AF,GIMNASIO CELESTE,ハナダジム,GINÁSIO DE CERULEAN,ARENA AZURIA CITY,블루 체육관,ARÈNE D'AZURIA,PALESTRA DI CELESTOPOLI,
+T031_058,b2bb45728a14c11c24f97733b855c2c7,01D974BC,GIMNASIO CARMÍN,クチバジム,GINÁSIO DE VERMILION,ARENA ORANIA CITY,갈색 체육관,ARÈNE DE CARMIN SUR MER,PALESTRA DI ARANCIOPOLI,
+T031_059,bb3b474f42ae4197320a699f5e670109,01D974CA,GIMNASIO AZULONA,タマムシジム,GINÁSIO DE CELADON,ARENA PRISMANIA CITY,무지개 체육관,ARÈNE DE CÉLADOPOLE,PALESTRA DI AZZURROPOLI,
+T031_060,ba9fa4a6860f62b88f3855eac4673f66,01D974D6,GIMNASIO FUCSIA,セキチクジム,GINÁSIO DE FUCHSIA,ARENA FUCHSANIA CITY,연분홍 체육관,ARÈNE DE PARMANIE,PALESTRA DI FUCSIAPOLI,
+T031_061,96da3a3ea1cdd678fad0f87f84a391a6,01D974E2,GIMNASIO AZAFRÁN,ヤマブキジム,GINÁSIO DE SAFFRON,ARENA SAFFRONIA CITY,노랑 체육관,ARÈNE DE SAFRANIA,PALESTRA DI ZAFFERANOPOLI,
+T031_062,989bef84289453aefc0a60dd09ca6c26,01D974EE,GIMNASIO CANELA,グレンジム,GINÁSIO DE CINNABAR,ARENA ZINNOBERINSEL,홍련 체육관,ARÈNE DE CRAMOIS'ÎLE,PALESTRA DELL'ISOLA CANNELLA,
+T031_063,8f9dd226eff29c7602679094f4829f3a,01D974FB,GIMNASIO VERDE,トキワジム,GINÁSIO DE VIRIDIAN,ARENA VERTANIA CITY,상록 체육관,ARÈNE DE JADELLE,PALESTRA DI SMERALDOPOLI,
+T031_064,a431a3ea928774cd0f2286b3b5ca5ac5,01D97508,CAMPEÓN,チャンピオン,CAMPEÃO,CHAMPION,챔피언,MAÎTRE,CAMPIONE,
+T031_065,0d1b08c34858921bc7c662b228acb7ba,01D97511,???,???,???,???,???,???,???,
 T031_066,b2bcf9d6db5eadd31dd86a2318af8abc,01D97515,"<LINE,26><DIST,1>Admito mi derrota. Tal vez tengas lo necesario
 para vencer a los LÍDERES DE GIMNASIO de KANTO.","<LINE,26><DIST,1>わたしの 負けだ。カントーの ジムリーダーたちを
 倒せる 力が あるかも しれないな。","<LINE,26><DIST,1>Admito a derrota. Talvez você consiga
 vencer os LÍDERES DE GINÁSIO DE KANTO.","<LINE,26><DIST,1>Ich gebe mich geschlagen. Vielleicht hast du das Zeug,
-die ARENALEITER von KANTO zu besiegen.",,"<LINE,26><DIST,1>Je m'incline. Tu as peut-être de quoi
+die ARENALEITER von KANTO zu besiegen.","<LINE,26><DIST,1>패배를 인정한다. 관동 체육관 관장들을
+이겨 낼 자질이 있을지도 모르겠군.","<LINE,26><DIST,1>Je m'incline. Tu as peut-être de quoi
 vaincre les CHAMPIONS D'ARÈNE de KANTO.","<LINE,26><DIST,1>Mi arrendo. Forse hai quello che serve
 per battere i CAPOPALESTRA di KANTO.",
 T031_067,a3ec5322643278e80c9247303087c5f1,01D9757A,"<LINE,26><DIST,1>Así que tú conquistaste el CASTILLO DE JOHTO.
 Adelante, me enfrentaré a ti cuando quieras.","<LINE,26><DIST,1>ジョウトの城を 制した トレーナーとは
 おまえか。いつでも 相手を して やるぞ。","<LINE,26><DIST,1>Então você é o treinador que conquistou
 o CASTELO DE JOHTO. Vamos, pode me enfrentar quando quiser.","<LINE,26><DIST,1>Du bist also der Trainer, der die JOHTO-Burg
-erobert hat. Komm, ich kämpfe jederzeit gegen dich.",,"<LINE,26><DIST,1>Tu es donc le dresseur qui a conquis
+erobert hat. Komm, ich kämpfe jederzeit gegen dich.","<LINE,26><DIST,1>성도 체육관 관장의 성을 정복한 트레이너가 너구나.
+어서 와, 언제든 상대해 주지.","<LINE,26><DIST,1>Tu es donc le dresseur qui a conquis
 le CHÂTEAU DE JOHTO. Viens quand tu veux.","<LINE,26><DIST,1>Quindi sei tu che hai conquistato
 la ROCCA DI JOHTO. Vieni, ti sfido quando vuoi.",
 T032_000,14ffcc5c93ee3c4ecdd27b37ff62bd7a,01D983C8,,,"<LINE,4>
@@ -18656,912 +18665,1620 @@ T032_000,14ffcc5c93ee3c4ecdd27b37ff62bd7a,01D983C8,,,"<LINE,4>
 Use a <COL1,PUSH,160,141,255,255>Alavanca de Controle<COL1,POP> para se mover de um lado
 para o outro. <COL1,PUSH,240,200,40,255>Quem tiver mais corações vence.<COL1,POP>
 Se você bater em um MAG-
-NEMITE ou levar uma pancada forte de um oponente, seus corações vão se espalhar.",,,,,
+NEMITE ou levar uma pancada forte de um oponente, seus corações vão se espalhar.","<LINE,4>
+<LINE,15>Tippe wiederholt auf <COL1,PUSH,145,170,255,255>A-Taste<COL1,POP>, um aufzusteigen.
+Mit dem <COL1,PUSH,160,141,255,255>Control Stick<COL1,POP> bewegst du dich seitwärts.
+<COL1,PUSH,240,200,40,255>Wer die meisten Herzen hat, gewinnt.<COL1,POP>
+Deine Herzen verstreuen sich, wenn du
+ein MAGNETILO triffst oder hart getroffen wirst.",,"<LINE,4>
+<LINE,15>Appuyez plusieurs fois sur le <COL1,PUSH,145,170,255,255>Bouton A<COL1,POP> pour monter.
+Utilisez le <COL1,PUSH,160,141,255,255>Stick<COL1,POP> pour aller d'un côté
+à l'autre. <COL1,PUSH,240,200,40,255>Celui qui a le plus de cœurs gagne.<COL1,POP>
+Vos cœurs se disperseront si vous touchez un MAG-
+NÉTON ou si un adversaire vous frappe fort.",,
 T032_001,21d9039ce80125769c6b776057786ed6,01D98514,,,"<LINE,2>
 <LINE,15>Pressione o <COL1,PUSH,160,141,255,255>Controle direcional<COL1,POP> para entrar na
 grama. Solte para voltar ao centro.
 Pressione o <COL1,PUSH,145,170,255,255>Botão A<COL1,POP> para lançar a
-bola para a frente. <COL1,PUSH,240,200,40,255>Faça mais pontos para vencer.<COL1,POP>",,,,,
+bola para a frente. <COL1,PUSH,240,200,40,255>Faça mais pontos para vencer.<COL1,POP>","<LINE,2>
+<LINE,15>Drücke das <COL1,PUSH,160,141,255,255>+ Steuerkreuz<COL1,POP>, um ins
+Gras zu gehen. Loslassen bringt dich in die
+Mitte zurück. Drücke <COL1,PUSH,145,170,255,255>A<COL1,POP>, um den Ball nach vorn
+zu schießen. <COL1,PUSH,240,200,40,255>Die meisten Punkte gewinnen.<COL1,POP>",,"<LINE,2>
+<LINE,15>Appuyez sur la <COL1,PUSH,160,141,255,255>Croix +<COL1,POP> pour entrer dans
+l'herbe. Relâchez pour revenir au
+centre. Appuyez sur le <COL1,PUSH,145,170,255,255>Bouton A<COL1,POP> pour tirer la
+balle devant. <COL1,PUSH,240,200,40,255>Le plus de points gagne.<COL1,POP>",,
 T032_002,9f0ac9d1d68373700d6323a15ce9773a,01D98635,,,"<LINE,4>
 <LINE,15>Quando um eletrodo aparecer, pressione e
 mantenha o <COL1,PUSH,160,141,255,255>Controle direcional<COL1,POP> na mesma dire-
 ção. Se a luz estiver azul, toque repetidamente
 no <COL1,PUSH,145,170,255,255>Botão A<COL1,POP>. Se estiver verde, toque no
-<COL1,PUSH,90,240,80,255>Botão B<COL1,POP>. <COL1,PUSH,240,200,40,255>Quem carregar primeiro vence.<COL1,POP>",,,,,
+<COL1,PUSH,90,240,80,255>Botão B<COL1,POP>. <COL1,PUSH,240,200,40,255>Quem carregar primeiro vence.<COL1,POP>","<LINE,4>
+<LINE,15>Erscheint eine Elektrode, halte das
+<COL1,PUSH,160,141,255,255>+ Steuerkreuz<COL1,POP> in dieselbe Rich-
+tung. Ist die Lampe blau, tippe wiederholt
+die <COL1,PUSH,145,170,255,255>A-Taste<COL1,POP>. Ist die Lampe grün, tippe die 
+<COL1,PUSH,90,240,80,255>B-Taste<COL1,POP>. <COL1,PUSH,240,200,40,255>Wer zuerst voll lädt, gewinnt.<COL1,POP>",,"<LINE,4>
+<LINE,15>Quand une électrode sort, maintenez
+la <COL1,PUSH,160,141,255,255>Croix +<COL1,POP> dans la même direc-
+tion. Si la lampe est bleue, appuyez plusieurs fois
+sur le <COL1,PUSH,145,170,255,255>Bouton A<COL1,POP>. Si la lampe est verte, appuyez sur le 
+<COL1,PUSH,90,240,80,255>Bouton B<COL1,POP>. <COL1,PUSH,240,200,40,255>Le premier à charger gagne.<COL1,POP>",,
 T032_003,12fa639191c0a920f62ad4d51e045b9f,01D987A9,,,"<LINE,4>
 <LINE,15>Desça correndo, usando a <COL1,PUSH,160,141,255,255>Alavanca de Controle<COL1,POP> para
 se desviar de flores, pedras e troncos.
 Pise numa seta para ganhar velocidade.
 Você pode pular os troncos, mas vai mais devagar.
-<COL1,PUSH,240,200,40,255>Quem chegar primeiro à meta vence.<COL1,POP>",,,,,
+<COL1,PUSH,240,200,40,255>Quem chegar primeiro à meta vence.<COL1,POP>","<LINE,4>
+<LINE,15>Laufe nach unten und weiche mit dem <COL1,PUSH,160,141,255,255>Control Stick<COL1,POP>
+Blumen, Felsen und Stämmen aus. Tritt auf
+einen Pfeil, um schneller zu werden. Du kannst
+über Stämme springen, wirst aber langsamer.
+<COL1,PUSH,240,200,40,255>Wer zuerst im Ziel ist, gewinnt.<COL1,POP>",,"<LINE,4>
+<LINE,15>Descendez en utilisant le <COL1,PUSH,160,141,255,255>Stick<COL1,POP> pour
+éviter fleurs, rochers et troncs.
+Marchez sur une flèche pour accélérer. Vous pouvez
+sauter les troncs, mais vous ralentirez.
+<COL1,PUSH,240,200,40,255>Le premier au but gagne.<COL1,POP>",,
 T032_004,6031ed745de6a98eba1ff550f286de62,01D988BD,,,"<LINE,4>
 <LINE,15>Pressione o <COL1,PUSH,145,170,255,255>Botão A<COL1,POP> e conte os POKé-
 MON que visitam o estúdio. São cinco
 perguntas. Mesmo que você não acerte,
 ainda pode ganhar pontos se chegar
-perto. <COL1,PUSH,240,200,40,255>Faça a maior pontuação para vencer.<COL1,POP>",,,,,
+perto. <COL1,PUSH,240,200,40,255>Faça a maior pontuação para vencer.<COL1,POP>","<LINE,4>
+<LINE,15>Drücke die <COL1,PUSH,145,170,255,255>A-Taste<COL1,POP> und zähle die POKé-
+MON, die ins Studio kommen. Es gibt fünf
+Fragen. Selbst wenn die Antwort falsch ist,
+kannst du Punkte für eine knappe Antwort
+bekommen. <COL1,PUSH,240,200,40,255>Wer die höchste Punktzahl hat, gewinnt.<COL1,POP>",,"<LINE,4>
+<LINE,15>Appuyez sur le <COL1,PUSH,145,170,255,255>Bouton A<COL1,POP> et comptez les POKé-
+MON venus au studio. Il y a cinq
+questions. Même sans la bonne réponse,
+vous pouvez gagner des points en vous
+approchant. <COL1,PUSH,240,200,40,255>Le meilleur score gagne.<COL1,POP>",,
 T032_005,14c0aca4aa9068cebea24ed460a28636,01D989E7,,,"<LINE,2>
 <LINE,15>Quando AIPOM abrir a tampa, corra até a
 fruta com o <COL1,PUSH,145,170,255,255>Botão A<COL1,POP>. Pressione o
 <COL1,PUSH,90,240,80,255>Botão B<COL1,POP> para fingir que vai correr. A corrida
-acontece cinco vezes. <COL1,PUSH,240,200,40,255>Faça a maior pontuação para vencer.<COL1,POP>",,,,,
+acontece cinco vezes. <COL1,PUSH,240,200,40,255>Faça a maior pontuação para vencer.<COL1,POP>","<LINE,2>
+<LINE,15>Öffnet GRIFFEL den Deckel, eile mit der
+<COL1,PUSH,145,170,255,255>A-Taste<COL1,POP> zur Frucht. Drücke die
+<COL1,PUSH,90,240,80,255>B-Taste<COL1,POP>, um einen Sprung zu täuschen. Das Rennen
+läuft fünfmal. <COL1,PUSH,240,200,40,255>Höchste Punktzahl gewinnt.<COL1,POP>",,"<LINE,2>
+<LINE,15>Quand CAPUMAIN ouvre le couvercle, foncez au
+fruit avec le <COL1,PUSH,145,170,255,255>Bouton A<COL1,POP>. Appuyez sur le
+<COL1,PUSH,90,240,80,255>Bouton B<COL1,POP> pour feinter. La course a lieu
+cinq fois. <COL1,PUSH,240,200,40,255>Le meilleur score gagne.<COL1,POP>",,
 T032_006,2d872718ce18abc9ca4ef10847d565f7,01D98B01,,,"<LINE,4>
 <LINE,15>Use o <COL1,PUSH,160,141,255,255>Controle direcional<COL1,POP> para correr pela pista.
 <COL1,PUSH,240,200,40,255>Vence quem completar nove voltas primeiro.<COL1,POP>
 Pressione o <COL1,PUSH,145,170,255,255>Botão A<COL1,POP> para deixar uma nuvem de poeira.
 Você pode ganhar e guardar até três nuvens
-de poeira por volta, dependendo da sua posição.",,,,,
+de poeira por volta, dependendo da sua posição.","<LINE,4>
+<LINE,15>Laufe mit dem <COL1,PUSH,160,141,255,255>+ Steuerkreuz<COL1,POP> über die
+Bahn. <COL1,PUSH,240,200,40,255>Wer zuerst neun Runden schafft, gewinnt.<COL1,POP>
+Drücke die <COL1,PUSH,145,170,255,255>A-Taste<COL1,POP>, um eine Staubwolke zu lassen.
+Du kannst je nach Platz bis zu drei Staub-
+wolken pro Runde sammeln.",,"<LINE,4>
+<LINE,15>Utilisez la <COL1,PUSH,160,141,255,255>Croix +<COL1,POP> pour faire le tour de la
+piste. <COL1,PUSH,240,200,40,255>Le premier à finir neuf tours gagne.<COL1,POP>
+Appuyez sur le <COL1,PUSH,145,170,255,255>Bouton A<COL1,POP> pour laisser un nuage de poussière.
+Vous pouvez gagner et garder jusqu'à trois nuages
+par tour, selon votre rang.",,
 T032_007,abafdbd71a49195764692812a194727d,01D98C4F,,,"<LINE,14>Encha o saco com até cinco presentes usando
  a <COL1,PUSH,160,141,255,255>Alavanca de Controle<COL1,POP> e leve-o até o topo.
 <COL1,PUSH,240,200,40,255>Vence quem fizer mais pontos.<COL1,POP> Ganhe pontos extras
-pegando os mesmos itens em sequência.",,,,,
+pegando os mesmos itens em sequência.","<LINE,14>Fülle den Sack mit bis zu fünf Geschenken über
+den <COL1,PUSH,160,141,255,255>Control Stick<COL1,POP> und trage ihn nach oben.
+<COL1,PUSH,240,200,40,255>Höchste Punktzahl gewinnt.<COL1,POP> Extra Punkte gibt es
+für gleiche Items in Folge.",,"<LINE,14>Remplissez le sac de cinq cadeaux avec le
+<COL1,PUSH,160,141,255,255>Stick<COL1,POP> et portez-le tout en haut.
+<COL1,PUSH,240,200,40,255>Le meilleur score gagne.<COL1,POP> Gagnez des points en plus
+pour des objets identiques d'affilée.",,
 T032_008,b89d2c3a6d10ba4515fb6b521303a48d,01D98D47,,,"<LINE,4>
 <LINE,15>Pressione o <COL1,PUSH,145,170,255,255>Botão A<COL1,POP> para cortar os troncos que caem
 na linha branca. São cinco troncos ao todo.
 Acerte o momento do corte — cortar acima
 da linha branca vai custar pontos. <COL1,PUSH,240,200,40,255>Quem fizer a
-maior pontuação total vence.<COL1,POP>",,,,,
+maior pontuação total vence.<COL1,POP>","<LINE,4>
+<LINE,15>Drücke die <COL1,PUSH,145,170,255,255>A-Taste<COL1,POP>, um fallende Stämme an
+der weißen Linie zu zerschneiden. Fünf Stämme.
+Triff den richtigen Moment -- ein Schnitt über
+der weißen Linie kostet Punkte. <COL1,PUSH,240,200,40,255>Wer die
+höchste Gesamtpunktzahl hat, gewinnt.<COL1,POP>",,"<LINE,4>
+<LINE,15>Appuyez sur le <COL1,PUSH,145,170,255,255>Bouton A<COL1,POP> pour couper les troncs à
+la ligne blanche. Il y a cinq troncs en tout.
+Coupez au bon moment--couper au-dessus de la ligne
+blanche coûte des points. <COL1,PUSH,240,200,40,255>Celui qui a le
+meilleur score total gagne.<COL1,POP>",,
 T032_009,0b0d4264933b8e58a90467294c7d9bd1,01D98E66,,,"<LINE,7>
 <LINE,14>Use a <COL1,PUSH,160,141,255,255>Alavanca de Controle<COL1,POP> para acertar o oponente.
 <COL1,PUSH,240,200,40,255>Jogue seu oponente para fora do ringue
 cinco vezes para vencer.<COL1,POP> Pressione o <COL1,PUSH,145,170,255,255>Botão A<COL1,POP> para usar
 GIRO RÁPIDO. Use esse golpe para jogar
-seu oponente para fora do ringue.",,,,,
+seu oponente para fora do ringue.","<LINE,7>
+<LINE,14>Triff den Gegner mit dem <COL1,PUSH,160,141,255,255>Control Stick<COL1,POP>.
+<COL1,PUSH,240,200,40,255>Wirf deinen Gegner fünfmal aus dem Ring,
+um zu gewinnen.<COL1,POP> Drücke die <COL1,PUSH,145,170,255,255>A-Taste<COL1,POP>, um
+TURBODREHER zu nutzen. Damit wirfst du deinen
+Gegner aus dem Ring.",,"<LINE,7>
+<LINE,14>Utilisez le <COL1,PUSH,160,141,255,255>Stick<COL1,POP> pour frapper l'adver-
+saire. <COL1,PUSH,240,200,40,255>Sortez votre adversaire du ring
+cinq fois pour gagner.<COL1,POP> Appuyez sur le <COL1,PUSH,145,170,255,255>Bouton A<COL1,POP> pour
+TOUR RAPIDE. Cette capacité sort votre
+adversaire du ring.",,
 T032_010,b06b6476d7a44e9f09a62515258deb65,01D98FA9,,,"<LINE,4>
 <LINE,15>Use a <COL1,PUSH,160,141,255,255>Alavanca de Controle<COL1,POP> para se mover e rebater a
 bola. Pressione o <COL1,PUSH,145,170,255,255>Botão A<COL1,POP> para dar uma
 cortada. Marque um ponto ao mandar a bola
 para a quadra de um oponente e perca um ponto
-quando fizerem ponto contra você. <COL1,PUSH,240,200,40,255>Faça cinco pontos para vencer.<COL1,POP>",,,,,
+quando fizerem ponto contra você. <COL1,PUSH,240,200,40,255>Faça cinco pontos para vencer.<COL1,POP>","<LINE,4>
+<LINE,15>Bewege dich mit dem <COL1,PUSH,160,141,255,255>Control Stick<COL1,POP> und schlage den
+Ball zurück. Drücke die <COL1,PUSH,145,170,255,255>A-Taste<COL1,POP> für einen
+Smash. Ein Punkt, wenn der Ball im Feld des
+Gegners landet, ein Punktverlust, wenn du
+getroffen wirst. <COL1,PUSH,240,200,40,255>Fünf Punkte gewinnen.<COL1,POP>",,"<LINE,4>
+<LINE,15>Utilisez le <COL1,PUSH,160,141,255,255>Stick<COL1,POP> pour bouger et renvoyer
+la balle. Appuyez sur le <COL1,PUSH,145,170,255,255>Bouton A<COL1,POP> pour faire un
+smash. Un point si la balle tombe dans le
+camp adverse, et un point perdu si on
+marque contre vous. <COL1,PUSH,240,200,40,255>Cinq points pour gagner.<COL1,POP>",,
 T032_011,11fd9d774510e1e549a9d211002a9de7,01D990F4,,,"<LINE,4>
 <LINE,15>Pegue os ovos que caem! Use os <COL1,PUSH,160,141,255,255>L e R
 Botões<COL1,POP> para ir de um lado a outro. Desvie
 do VOLTORB, ou você perderá alguns dos seus
 ovos. Há 100 ovos ao todo. <COL1,PUSH,240,200,40,255>Vence o jogador
-que pegar mais ovos!<COL1,POP>",,,,,
-T032_012,d9aefc864b17e88a52ca02447923e3ed,01D99215,,,Iniciar jogo,,,,,
-T032_013,6bc362dbf494c61ea117fe3c71ca48a5,01D99220,,,Mover,,,,,
-T032_014,e3231daf912fd14ac76ba19fe7397d97,01D99225,,,Voar para cima,,,,,
-T032_015,6bc362dbf494c61ea117fe3c71ca48a5,01D9922C,,,Mover,,,,,
-T032_016,ebfe5e1791db03c4cd6ab95801e0977d,01D99231,,,Bater,,,,,
-T032_017,45f4ce6c3306644b1efe333f4f8d6929,01D99235,,,Mirar,,,,,
-T032_018,99a4b6174c552d969d49eb345a1bc636,01D9923B,,,Eletrizar,,,,,
-T032_019,c5301693c4e792bcd5a479ef38fb8f8d,01D9923F,,,Correr,,,,,
-T032_020,88e422acefad0293fa45035be02eed4c,01D99243,,,Fintar,,,,,
-T032_021,e93f994f01c537c4e2f7d8528c3eb5e9,01D99249,,,Contar,,,,,
-T032_022,3663598d5c5858b5a6040b1bbed4f187,01D9924F,,,Disparar,,,,,
-T032_023,45f4ce6c3306644b1efe333f4f8d6929,01D99254,,,Mirar,,,,,
-T032_024,7cf334b79a84091f27dfc019b4b79229,01D9925A,,,Poeira,,,,,
-T032_025,6bc362dbf494c61ea117fe3c71ca48a5,01D9925F,,,Mover,,,,,
-T032_026,8dee2a7e67f2117c9b6e0fe366512a22,01D99264,,,Cortar tronco,,,,,
-T032_027,6bc362dbf494c61ea117fe3c71ca48a5,01D9926C,,,Mover,,,,,
-T032_028,f5a6a925d4084ae58bd71a8a95a84ba7,01D99271,,,Giro,,,,,
-T032_029,fc0b870c700b9652a33dd1d48f2bbb71,01D99276,,,L / R,,,,,
-T032_030,ebfe5e1791db03c4cd6ab95801e0977d,01D9927C,,,Bater,,,,,
-T032_031,d20caec3b48a1eef164cb4ca81ba2587,01D99280,,,L,,,,,
-T032_032,e1e1d3d40573127e9ee0480caf1283d6,01D99282,,,R,,,,,
+que pegar mais ovos!<COL1,POP>","<LINE,4>
+<LINE,15>Fange die fallenden Eier! Bewege dich mit <COL1,PUSH,160,141,255,255>L- und R-
+Tasten<COL1,POP> seitwärts. Weiche den VOLTOBAL
+aus, sonst verlierst du einige deiner
+Eier. Es gibt insgesamt 100 Eier. <COL1,PUSH,240,200,40,255>Wer die
+meisten Eier fängt, gewinnt!<COL1,POP>",,"<LINE,4>
+<LINE,15>Attrapez les œufs qui tombent ! Utilisez les <COL1,PUSH,160,141,255,255>Boutons L et R<COL1,POP>
+pour aller d'un côté à l'autre. Évitez les
+VOLTORB, sinon vous perdrez des
+œufs. Il y a 100 œufs en tout. <COL1,PUSH,240,200,40,255>Le joueur
+qui attrape le plus d'œufs gagne !<COL1,POP>",,
+T032_012,d9aefc864b17e88a52ca02447923e3ed,01D99215,,,Iniciar jogo,Spiel starten,,Démarrer,,
+T032_013,6bc362dbf494c61ea117fe3c71ca48a5,01D99220,,,Mover,Bewegen,,Bouger,,
+T032_014,e3231daf912fd14ac76ba19fe7397d97,01D99225,,,Voar para cima,Aufsteigen,,Voler,,
+T032_015,6bc362dbf494c61ea117fe3c71ca48a5,01D9922C,,,Mover,Bewegen,,Bouger,,
+T032_016,ebfe5e1791db03c4cd6ab95801e0977d,01D99231,,,Bater,Schlagen,,Frapper,,
+T032_017,45f4ce6c3306644b1efe333f4f8d6929,01D99235,,,Mirar,Winkel,,Angle,,
+T032_018,99a4b6174c552d969d49eb345a1bc636,01D9923B,,,Eletrizar,Blitz,,Zapper,,
+T032_019,c5301693c4e792bcd5a479ef38fb8f8d,01D9923F,,,Correr,Laufen,,Courir,,
+T032_020,88e422acefad0293fa45035be02eed4c,01D99243,,,Fintar,Täuschen,,Feinte,,
+T032_021,e93f994f01c537c4e2f7d8528c3eb5e9,01D99249,,,Contar,Zählen,,Compter,,
+T032_022,3663598d5c5858b5a6040b1bbed4f187,01D9924F,,,Disparar,Sprint,,Foncer,,
+T032_023,45f4ce6c3306644b1efe333f4f8d6929,01D99254,,,Mirar,Winkel,,Angle,,
+T032_024,7cf334b79a84091f27dfc019b4b79229,01D9925A,,,Poeira,Staub,,Poussière,,
+T032_025,6bc362dbf494c61ea117fe3c71ca48a5,01D9925F,,,Mover,Bewegen,,Bouger,,
+T032_026,8dee2a7e67f2117c9b6e0fe366512a22,01D99264,,,Cortar tronco,Stamm hacken,,Couper,,
+T032_027,6bc362dbf494c61ea117fe3c71ca48a5,01D9926C,,,Mover,Bewegen,,Bouger,,
+T032_028,f5a6a925d4084ae58bd71a8a95a84ba7,01D99271,,,Giro,Drehen,,Tourner,,
+T032_029,fc0b870c700b9652a33dd1d48f2bbb71,01D99276,,,L / R,L / R,,L / R,,
+T032_030,ebfe5e1791db03c4cd6ab95801e0977d,01D9927C,,,Bater,Schlagen,,Frapper,,
+T032_031,d20caec3b48a1eef164cb4ca81ba2587,01D99280,,,L,L,,L,,
+T032_032,e1e1d3d40573127e9ee0480caf1283d6,01D99282,,,R,R,,R,,
 T032_038,ddb37aeb9ee4fba3221011d713ed2b65,01D99289,,,"<LINE,14>Há doze minijogos que você pode
 jogar com POKéMON adoráveis.
 Venha jogar os minijogos que
-quiser!",,,,,
+quiser!","<LINE,14>Es gibt zwölf Mini-Spiele, die du
+mit süßen POKéMON spielen kannst.
+Komm und spiel die Mini-Spiele
+deiner Wahl!",,"<LINE,14>Il y a douze mini-jeux à
+partager avec des POKéMON
+adorables. Venez jouer aux
+mini-jeux de votre choix !",,
 T032_039,901fa5a7b79af23e3edbb571da3e3849,01D99300,,,"<LINE,14>Vire o campeão dos minijogos!
 Veja o que acontece se deixar
 inserido o cartucho do seu jogo de
-POKéMON no Transfer Pak.",,,,,
+POKéMON no Transfer Pak.","<LINE,14>Werde der Mini-Spiel-Champion!
+Sieh, was passiert, wenn du dein
+POKéMON Game Boy Game Pak im
+Transfer Pak stecken lässt.",,"<LINE,14>Devenez le champion des mini-jeux !
+Voyez ce qui arrive si vous laissez
+votre cartouche Game Boy POKéMON
+insérée dans le Transfer Pak.",,
 T032_040,2764fa2f03b0949f7395278dffe36b4d,01D99380,,,"<LINE,14>Encare o Desafio do Quiz POKéMON
 para um jogador! Quantas respostas
 certas você consegue dar antes
-do tempo acabar?",,,,,
+do tempo acabar?","<LINE,14>Nimm an der POKéMON-Quiz-Heraus-
+forderung für einen Spieler teil! Wie
+viele richtige Antworten schaffst du,
+bevor die Zeit abläuft?",,"<LINE,14>Lancez le Quiz POKéMON en solo !
+Combien de bonnes réponses
+aurez-vous avant la fin du
+temps ?",,
 T032_041,e47214fafe9d3f84ae854c75040c1a1b,01D993F3,,,"<LINE,14>Desafio do Quiz POKéMON para
 vários jogadores! Acerte dez
 perguntas para vencer. Quem é o
-Prof. POKéMON?",,,,,
+Prof. POKéMON?","<LINE,14>POKéMON-Quiz-Herausforderung für
+mehrere Spieler! Zehn richtige
+Antworten gewinnen. Wer ist der 
+POKéMON-Professor?",,"<LINE,14>Quiz POKéMON à plusieurs !
+Dix bonnes réponses pour
+gagner. Qui est le 
+Prof. POKéMON ?",,
 T032_042,dfa8375a45d7824fa3be1662b9fce15f,01D9945C,,,"<LINE,14>
 Quem quer jogar? Pressione o
-<TEX,0> botão se quiser jogar.",,,,,
+<TEX,0> botão se quiser jogar.","<LINE,14>
+Wer möchte spielen? Drücke die
+<TEX,0>-Taste, wenn du spielen willst.",,"<LINE,14>
+Qui veut jouer ? Appuyez sur le
+<TEX,0> Bouton pour jouer.",,
 T032_043,92dcc6c8f83bfc1b86b180a82f3304b5,01D994A7,,,"<LINE,14>Se DIGLETT continuar se movendo mesmo
 quando a Alavanca de Controle estiver parada,
-pressione os botões <TEX,1><TEX,4><TEX,2> + <TEX,3>.",,,,,
+pressione os botões <TEX,1><TEX,4><TEX,2> + <TEX,3>.","<LINE,14>Bewegt sich DIGDA weiter, obwohl du
+den Control Stick nicht berührst,
+drücke die <TEX,1><TEX,4><TEX,2> + <TEX,3>-Tasten.",,"<LINE,14>Si TAUPIQUEUR bouge même quand
+le Stick est au repos,
+appuyez sur les <TEX,1><TEX,4><TEX,2> + <TEX,3> Boutons.",,
 T032_044,941bc7503bccb221968ee0e158c029bb,01D99525,,,"<LINE,14>
 Verificando se há POKéMON que
-podem jogar no minijogo...",,,,,
+podem jogar no minijogo...","<LINE,14>
+Suche nach POKéMON, die am
+Mini-Spiel teilnehmen können...",,"<LINE,14>
+Recherche des POKéMON pouvant
+jouer au mini-jeu...",,
 T032_045,5a05eb79639ce7be755a2a95b803521f,01D99566,,,"<LINE,14>
 Ninguém entrou. Quer assistir
-à partida do COM?",,,,,
+à partida do COM?","<LINE,14>
+Niemand ist beigetreten. Willst du
+den COM spielen sehen?",,"<LINE,14>
+Personne n'a rejoint. Voulez-vous
+regarder l'ORDI jouer ?",,
 T032_046,95d7e4bcc26ddbc838b56e19f80489b8,01D995A6,,,"<LINE,7>
 <LINE,14><COL1,PUSH,255,212,0,255>De dois a quatro jogadores<COL1,POP> podem
 participar. Pressione o <TEX,0> botão
-se quiser jogar.",,,,,
+se quiser jogar.","<LINE,7>
+<LINE,14><COL1,PUSH,255,212,0,255>Zwei bis vier Spieler<COL1,POP> können
+teilnehmen. Drücke die <TEX,0>-Taste,
+wenn du spielen willst.",,"<LINE,7>
+<LINE,14><COL1,PUSH,255,212,0,255>De deux à quatre joueurs<COL1,POP> peuvent
+participer. Appuyez sur le <TEX,0> Bouton
+pour jouer.",,
 T032_047,51d1a3d9e9fbd060cf1b8b3989c51d1e,01D9962C,,,"<LINE,14>
 Avance quando todos os jogadores
-tiverem entrado.",,,,,
+tiverem entrado.","<LINE,14>
+Weiter, wenn alle Spieler
+eingetreten sind.",,"<LINE,14>
+Avancez quand tous les joueurs
+sont entrés.",,
 T032_050,f9379bd7e20b3f1aa328584e1b094318,01D99666,,,"<LINE,21>
-Escolha o nível do COM.",,,,,
+Escolha o nível do COM.","<LINE,21>
+Wähle den COM-Level.",,"<LINE,21>
+Choisissez le niveau de l'ORDI.",,
 T032_051,0916be67182b3bc9b389a52a188dfbf2,01D99686,,,"<LINE,7>
 <LINE,14>Quiz para um jogador...""#83""
 O recorde é de...<TEX,7><TEX,8>perguntas!
-Vai tentar bater esse recorde?",,,,,
+Vai tentar bater esse recorde?","<LINE,7>
+<LINE,14>Quiz für einen Spieler...""#83""
+Der Rekord liegt bei...<TEX,7><TEX,8>Fragen!
+Willst du diesen Rekord brechen?",,"<LINE,7>
+<LINE,14>Quiz solo...""#83""
+Le record est de...<TEX,7><TEX,8>questions !
+Allez-vous essayer de le battre ?",,
 T032_052,9b2b7324645c8da2ad04fc369b03f8d5,01D996FF,,,"<LINE,7>
 <LINE,14>Quantas moedas você deve ganhar
 para vencer? #01 moedas devem levar cerca de
-#02 minutos.",,,,,
+#02 minutos.","<LINE,7>
+<LINE,14>Wie viele Münzen musst du gewinnen?
+Für #01 Münzen brauchst du etwa
+#02 Minuten.",,"<LINE,7>
+<LINE,14>Combien de jetons faut-il gagner
+pour vaincre ? #01 jetons devraient prendre
+environ #02 minutes.",,
 T032_053,f9379bd7e20b3f1aa328584e1b094318,01D99761,,,"<LINE,21>
-Escolha o nível do COM.",,,,,
+Escolha o nível do COM.","<LINE,21>
+Wähle den COM-Level.",,"<LINE,21>
+Choisissez le niveau de l'ORDI.",,
 T032_054,8711606797a58cd720f28707d095fcec,01D99781,,,"<LINE,21>
-Escolha o nível de dificuldade do quiz.",,,,,
-T032_055,3656183169810334a96b91129dc9d881,01D997AD,,,Difícil,,,,,
-T032_056,960b44c579bc2f6818d2daaf9e4c16f0,01D997B2,,,Normal,,,,,
-T032_057,7f943921724d63dc0ac9c6febf99fa88,01D997B9,,,Fácil,,,,,
+Escolha o nível de dificuldade do quiz.","<LINE,21>
+Wähle den Schwierigkeitsgrad des Quiz.",,"<LINE,21>
+Choisissez la difficulté du quiz.",,
+T032_055,3656183169810334a96b91129dc9d881,01D997AD,,,Difícil,Schwer,,Difficile,,
+T032_056,960b44c579bc2f6818d2daaf9e4c16f0,01D997B2,,,Normal,Normal,,Normal,,
+T032_057,7f943921724d63dc0ac9c6febf99fa88,01D997B9,,,Fácil,Leicht,,Facile,,
 T032_058,b358fcfc0037b62bd56ce89e0e469be6,01D997BE,,,"<LINE,21>
-Quem vai jogar o dado?",,,,,
+Quem vai jogar o dado?","<LINE,21>
+Wer würfelt?",,"<LINE,21>
+Qui va lancer le dé ?",,
 T032_059,414eb77bbfa2e5a45740ea1ebf9668ee,01D997E5,,,"<LINE,21>
-Quem vai ser roubado?",,,,,
+Quem vai ser roubado?","<LINE,21>
+Wem wird eine Münze geklaut?",,"<LINE,21>
+Qui va se faire piquer des jetons ?",,
 T032_061,3a752fbc8017fb63ca8c5b4b9b61a99b,01D9980E,,," <LINE,16>Ganhe muitas moedas!
 <LINE,13><TEX,5>#21, aperte o Botão <TEX,0>
  para jogar o dado.
- Isso vai determinar o próximo bônus.",,,,,
+ Isso vai determinar o próximo bônus."," <LINE,16>Sammle viele Münzen!
+<LINE,13><TEX,5>#21, drücke die <TEX,0>-Taste
+ um zu würfeln.
+ Das legt den nächsten Bonus fest.",," <LINE,16>Gagnez plein de jetons !
+<LINE,13><TEX,5>#21, appuyez sur le <TEX,0> Bouton
+ pour lancer le dé.
+ Cela déterminera le prochain bonus.",,
 T032_062,75ece23f86ca75dd45e1f6995253ec1f,01D99891,,," <LINE,16>É decisivo!
 <LINE,13><TEX,5>#21, aperte o Botão <TEX,0>
  para jogar o dado.
- Isso vai determinar o próximo bônus.",,,,,
+ Isso vai determinar o próximo bônus."," <LINE,16>Jetzt wird's kritisch!
+<LINE,13><TEX,5>#21, drücke die <TEX,0>-Taste
+ um zu würfeln.
+ Das legt den nächsten Bonus fest.",," <LINE,16>C'est critique !
+<LINE,13><TEX,5>#21, appuyez sur le <TEX,0> Bouton
+ pour lancer le dé.
+ Cela déterminera le prochain bonus.",,
 T032_063,32fd476b8ef9772cfe3883875046fe41,01D9990F,,," <LINE,16>Quase lá!
 <LINE,13><TEX,5>#21, aperte o Botão <TEX,0>
  para jogar o dado.
- Isso vai determinar o próximo bônus.",,,,,
+ Isso vai determinar o próximo bônus."," <LINE,16>Fast geschafft!
+<LINE,13><TEX,5>#21, drücke die <TEX,0>-Taste
+ um zu würfeln.
+ Das legt den nächsten Bonus fest.",," <LINE,16>Presque fini !
+<LINE,13><TEX,5>#21, appuyez sur le <TEX,0> Bouton
+ pour lancer le dé.
+ Cela déterminera le prochain bonus.",,
 T032_064,6a00eedddbc2bfa1a203a0d834b2db4e,01D9998B,,," <LINE,16>Esta é a sua chance!
 <LINE,13><TEX,5>#21, aperte o Botão <TEX,0>
  para jogar o dado.
- Isso vai determinar o próximo bônus.",,,,,
+ Isso vai determinar o próximo bônus."," <LINE,16>Jetzt hast du deine Chance!
+<LINE,13><TEX,5>#21, drücke die <TEX,0>-Taste
+ um zu würfeln.
+ Das legt den nächsten Bonus fest.",," <LINE,16>C'est votre chance !
+<LINE,13><TEX,5>#21, appuyez sur le <TEX,0> Bouton
+ pour lancer le dé.
+ Cela déterminera le prochain bonus.",,
 T032_065,cc196b45d71fff57156f040b6a96ab0f,01D99A0E,,," <LINE,16>Quem vai assumir a liderança?
 <LINE,13><TEX,5>#21, aperte o Botão <TEX,0>
  para jogar o dado.
- Isso vai determinar o próximo bônus.",,,,,
+ Isso vai determinar o próximo bônus."," <LINE,16>Wer übernimmt die Führung?
+<LINE,13><TEX,5>#21, drücke die <TEX,0>-Taste
+ um zu würfeln.
+ Das legt den nächsten Bonus fest.",," <LINE,16>Qui va prendre la tête ?
+<LINE,13><TEX,5>#21, appuyez sur le <TEX,0> Bouton
+ pour lancer le dé.
+ Cela déterminera le prochain bonus.",,
 T032_066,cf294aab9ac864d46bc14b8c6511a44b,01D99A95,,," <LINE,16>Continue bloqueando para mudar o bônus! 
 <LINE,13><TEX,5>#21, aperte o Botão <TEX,0>
  para jogar o dado.
- Isso vai determinar o próximo bônus.",,,,,
+ Isso vai determinar o próximo bônus."," <LINE,16>Blockiere weiter, um den Bonus zu ändern! 
+<LINE,13><TEX,5>#21, drücke die <TEX,0>-Taste
+ um zu würfeln.
+ Das legt den nächsten Bonus fest.",," <LINE,16>Continuez à bloquer pour changer le bonus ! 
+<LINE,13><TEX,5>#21, appuyez sur le <TEX,0> Bouton
+ pour lancer le dé.
+ Cela déterminera le prochain bonus.",,
 T032_068,2c007d54274ea940b5f134748af4c17d,01D99B29,,,"<LINE,14>
 O vencedor do próximo Minijogo
-ganha uma moeda!",,,,,
+ganha uma moeda!","<LINE,14>
+Der Gewinner des nächsten Mini-Spiels
+erhält eine Münze!",,"<LINE,14>
+Le gagnant du prochain mini-jeu
+gagne un jeton !",,
 T032_069,1fad0c00169ac0534680937fdc9258ba,01D99B64,,,"<LINE,14>
 O vencedor do próximo Minijogo
-ganha duas moedas!",,,,,
+ganha duas moedas!","<LINE,14>
+Der Gewinner des nächsten Mini-Spiels
+erhält zwei Münzen!",,"<LINE,14>
+Le gagnant du prochain mini-jeu
+gagne deux jetons !",,
 T032_070,601d180b8904add0d0fd3ab2a6c6aa9f,01D99BA0,,,"<LINE,14>
 O vencedor do próximo Minijogo
-ganha três moedas!",,,,,
+ganha três moedas!","<LINE,14>
+Der Gewinner des nächsten Mini-Spiels
+erhält drei Münzen!",,"<LINE,14>
+Le gagnant du prochain mini-jeu
+gagne trois jetons !",,
 T032_071,723f7f8990fbdbcc17026f2a97af0882,01D99BDE,,,"<LINE,14>O vencedor do próximo Minijogo
 pode roubar uma moeda do
 líder. O líder precisa evitar
-ser roubado.",,,,,
+ser roubado.","<LINE,14>Der Gewinner des nächsten Mini-Spiels
+darf dem Führenden eine Münze
+klauen. Der Führende muss das
+verhindern.",,"<LINE,14>Le gagnant du prochain mini-jeu
+pique un jeton au
+premier joueur. Le leader doit
+l'empêcher.",,
 T032_072,be0ddc72d53ad87f3297599c2ef32365,01D99C62,,,"<LINE,14>O vencedor do próximo Minijogo
 pode roubar duas moedas do
 líder. O líder precisa evitar
-ser roubado.",,,,,
+ser roubado.","<LINE,14>Der Gewinner des nächsten Mini-Spiels
+darf dem Führenden zwei Münzen
+klauen. Der Führende muss das
+verhindern.",,"<LINE,14>Le gagnant du prochain mini-jeu
+pique deux jetons au
+premier joueur. Le leader doit
+l'empêcher.",,
 T032_073,5501fb14c15306459fdac2f627d58c5a,01D99CE7,,,"<LINE,14>O vencedor do próximo Minijogo
 pode roubar três moedas do
 líder. O líder precisa evitar
-ser roubado.",,,,,
+ser roubado.","<LINE,14>Der Gewinner des nächsten Mini-Spiels
+darf dem Führenden drei Münzen
+klauen. Der Führende muss das
+verhindern.",,"<LINE,14>Le gagnant du prochain mini-jeu
+pique trois jetons au
+premier joueur. Le leader doit
+l'empêcher.",,
 T032_074,e2c3a7e6a68977eb8fee65a79cd00d2a,01D99D6E,,,"<LINE,7>
 <LINE,14>Se o líder não vencer,
 todos os outros ganham uma moeda!
-O líder precisa impedir isso!",,,,,
+O líder precisa impedir isso!","<LINE,7>
+<LINE,14>Gewinnt der Führende nicht,
+erhält jeder andere eine Münze!
+Der Führende muss das verhindern!",,"<LINE,7>
+<LINE,14>Si le leader ne gagne pas,
+chacun reçoit un jeton !
+Le leader doit l'empêcher !",,
 T032_075,9e22a02547ff8fa90f4010bfff069948,01D99DD8,,,"<LINE,7>
 <LINE,14>Se o líder não vencer,
 todos os outros ganham duas moedas!
-O líder precisa impedir isso!",,,,,
+O líder precisa impedir isso!","<LINE,7>
+<LINE,14>Gewinnt der Führende nicht,
+erhält jeder andere zwei Münzen!
+Der Führende muss das verhindern!",,"<LINE,7>
+<LINE,14>Si le leader ne gagne pas,
+chacun reçoit deux jetons !
+Le leader doit l'empêcher !",,
 T032_076,280b6482b1788eb3c2e9168d267c9ca2,01D99E43,,,"<LINE,21>
-<TEX,5>#21 ganha uma moeda!",,,,,
+<TEX,5>#21 ganha uma moeda!","<LINE,21>
+<TEX,5>#21 erhält eine Münze!",,"<LINE,21>
+<TEX,5>#21 gagne un jeton !",,
 T032_077,97622d7ae1b9a0e07d8b720f15aee579,01D99E67,,,"<LINE,21>
-<TEX,5>#21 ganha duas moedas!",,,,,
+<TEX,5>#21 ganha duas moedas!","<LINE,21>
+<TEX,5>#21 erhält zwei Münzen!",,"<LINE,21>
+<TEX,5>#21 gagne deux jetons !",,
 T032_078,2bdadafba781f1a06199a5fef2b20285,01D99E8C,,,"<LINE,21>
-<TEX,5>#21 ganha três moedas!",,,,,
+<TEX,5>#21 ganha três moedas!","<LINE,21>
+<TEX,5>#21 erhält drei Münzen!",,"<LINE,21>
+<TEX,5>#21 gagne trois jetons !",,
 T032_079,2e33f9dd53823f0ad05d156aff1e0d65,01D99EB3,,,"<LINE,14>
 <TEX,5>#21 pode roubar
- uma moeda do líder!",,,,,
+ uma moeda do líder!","<LINE,14>
+<TEX,5>#21 darf dem Führenden
+ eine Münze klauen!",,"<LINE,14>
+<TEX,5>#21 pique
+ un jeton au leader !",,
 T032_080,71ca5a23aaa59d10686b3137042d56d9,01D99EF3,,,"<LINE,14>
 <TEX,5>#21 pode roubar
- duas moedas do líder!",,,,,
+ duas moedas do líder!","<LINE,14>
+<TEX,5>#21 darf dem Führenden
+ zwei Münzen klauen!",,"<LINE,14>
+<TEX,5>#21 pique
+ deux jetons au leader !",,
 T032_081,5edf133ec8a74dba2cde31b8f7b79303,01D99F34,,,"<LINE,14>
 <TEX,5>#21 pode roubar
- três moedas do líder!",,,,,
+ três moedas do líder!","<LINE,14>
+<TEX,5>#21 darf dem Führenden
+ drei Münzen klauen!",,"<LINE,14>
+<TEX,5>#21 pique
+ trois jetons au leader !",,
 T032_082,fdeeae6a70df00e4bf63a90af045e5ec,01D99F77,,,"<LINE,21>
-<TEX,5>#21 evitou perder moedas!",,,,,
+<TEX,5>#21 evitou perder moedas!","<LINE,21>
+<TEX,5>#21 verlor keine Münzen!",,"<LINE,21>
+<TEX,5>#21 a évité de perdre des jetons !",,
 T032_083,66be5d7c7fd97082ca42104319cbb7f6,01D99FA2,,,"<LINE,14>
 Todos, menos o líder,
-ganharam uma moeda!",,,,,
+ganharam uma moeda!","<LINE,14>
+Außer dem Führenden erhält jeder
+eine Münze!",,"<LINE,14>
+Sauf le leader, chacun
+a reçu un jeton !",,
 T032_084,5f579a520b8bf4cdb5acfb95c996dda2,01D99FDA,,,"<LINE,14>
 Todos, menos o líder,
-ganham duas moedas!",,,,,
+ganham duas moedas!","<LINE,14>
+Außer dem Führenden erhält jeder
+zwei Münzen!",,"<LINE,14>
+Sauf le leader, chacun
+reçoit deux jetons !",,
 T032_085,e67036d4c5b7bdbd2a829887bce10a96,01D9A014,,," <LINE,14>
 <TEX,5>#21 impediu os outros
- de ganhar moedas!",,,,,
+ de ganhar moedas!"," <LINE,14>
+<TEX,5>#21 verhinderte, dass die anderen
+ Münzen gewinnen!",," <LINE,14>
+<TEX,5>#21 a empêché les autres
+ de gagner des jetons !",,
 T032_086,81df856bdd03a8215ff74a521aa77d6d,01D9A050,,,"<LINE,7>
-Sair?",,,,,
+Sair?","<LINE,7>
+Beenden?",,"<LINE,7>
+Quitter ?",,
 T032_087,c393c2e20321f9407cc8b129b5fdd030,01D9A05F,,,"<LINE,14>
 Parabéns, <TEX,5>#21!
-Você é o campeão!",,,,,
+Você é o campeão!","<LINE,14>
+Glückwunsch, <TEX,5>#21!
+Du bist der Champion!",,"<LINE,14>
+Félicitations, <TEX,5>#21 !
+Vous êtes le champion !",,
 T032_088,309bd41b73f21cb3817196cd2dfe1c71,01D9A09B,,,"<LINE,14><TEX,5>#21 ganha moedas
  para o Salão de Jogos POKéMON
 do Game Boy!
- Seus POKéMON também estão felizes!",,,,,
+ Seus POKéMON também estão felizes!","<LINE,14><TEX,5>#21 erhält Münzen
+ für die Spielhalle des Game Boy
+ POKéMON!
+ Deine POKéMON freuen sich auch!",,"<LINE,14><TEX,5>#21 gagne des jetons
+ pour le CASINO POKéMON
+ de la Game Boy !
+ Vos POKéMON sont ravis aussi !",,
 T032_089,019e729741b93c744754f7f3e6cb16b0,01D9A103,,," <LINE,6>
  <LINE,16>Que vitória impressionante!
 <LINE,14>Os POKéMON de <TEX,5>#21
- também estão felizes!",,,,,
+ também estão felizes!"," <LINE,6>
+ <LINE,16>Was für ein beeindruckender Sieg!
+<LINE,14>Die POKéMON von <TEX,5>#21
+ freuen sich auch!",," <LINE,6>
+ <LINE,16>Quelle victoire impressionnante !
+<LINE,14>Les POKéMON de <TEX,5>#21 sont
+ ravis aussi !",,
 T032_090,355adeb3bac9d942a6b2b320ed94f8b2,01D9A165,,," <LINE,7>
 <LINE,14><TEX,5>#21 ganha moedas
  para o Salão de Jogos POKéMON
-do Game Boy!",,,,,
+do Game Boy!"," <LINE,7>
+<LINE,14><TEX,5>#21 erhält Münzen
+ für die Spielhalle des Game Boy
+ POKéMON!",," <LINE,7>
+<LINE,14><TEX,5>#21 gagne des jetons
+ pour le CASINO POKéMON
+ de la Game Boy !",,
 T032_091,e79a2232dd5a36db5f7eff84f22a1031,01D9A1B6,,,"<LINE,14>Se você tivesse um PORTA-MOEDAS,
 teria recebido as moedas ganhas...
 Não se esqueça de pegar um PORTA-MOEDAS
-no Game Boy POKéMON.",,,,,
+no Game Boy POKéMON.","<LINE,14>Mit einem MÜNZKORB hättest du die
+gewonnenen Münzen erhalten...
+Hol dir einen MÜNZKORB vom
+Game Boy POKéMON.",,"<LINE,14>Avec un PORTE-JETONS, vous auriez
+reçu les jetons gagnés...
+Pensez à prendre un PORTE-JETONS
+dans le jeu Game Boy POKéMON.",,
 T032_092,9cda6b18f4f7c85fc5831ae4f6e60fbf,01D9A23C,,,"<LINE,21>
-Jogue de novo!",,,,,
+Jogue de novo!","<LINE,21>
+Bitte spiel wieder mit!",,"<LINE,21>
+Rejouez quand vous voulez !",,
 T032_093,1516f5cdefbfe43b50692ad1e139fd03,01D9A259,,,"<LINE,14>
 A partida terminou empatada,
-então não há bônus!",,,,,
+então não há bônus!","<LINE,14>
+Dieses Match endete unentschieden,
+also gibt es keinen Bonus!",,"<LINE,14>
+Cette partie est nulle :
+il n'y a pas de bonus !",,
 T032_094,b9867faa3d3a39fee2e8bc1bb76dcc58,01D9A293,,,"<LINE,14>
 Salvando no cartucho de <TEX,5>#21,
-o de POKéMON para Game Boy.",,,,,
-T032_096,96aa8615b9f8a7330695d231603ac9ce,01D9A2D0,,,min.,,,,,
-T032_097,96aa8615b9f8a7330695d231603ac9ce,01D9A2D5,,,min.,,,,,
+o de POKéMON para Game Boy.","<LINE,14>
+Speichern auf <TEX,5>#21s
+Game Boy POKéMON Game Pak.",,"<LINE,14>
+Sauvegarde sur la cartouche
+Game Boy POKéMON de <TEX,5>#21.",,
+T032_096,96aa8615b9f8a7330695d231603ac9ce,01D9A2D0,,,min.,Min.,,min.,,
+T032_097,96aa8615b9f8a7330695d231603ac9ce,01D9A2D5,,,min.,Min.,,min.,,
 T032_098,c724f3aa7094e9085cd59adb24905057,01D9A2DA,,,"<COL1,PUSH,0,0,0,100><LINE,14>Há doze Minijogos para jogar
 com POKéMON adoráveis. Venha
 jogar os Minijogos que você
-quiser!",,,,,
+quiser!","<COL1,PUSH,0,0,0,100><LINE,14>Es gibt zwölf Mini-Spiele, die du
+mit süßen POKéMON spielen kannst.
+Komm und spiel die Mini-Spiele
+deiner Wahl!",,"<COL1,PUSH,0,0,0,100><LINE,14>Il y a douze mini-jeux à
+partager avec des POKéMON
+adorables. Venez jouer aux
+mini-jeux de votre choix !",,
 T032_099,461df086e042cac57b6db9015433b637,01D9A366,,,"<COL1,PUSH,0,0,0,100><LINE,14>Seja o campeão dos Minijogos!
 Veja o que acontece se deixar
 o cartucho de Game Boy POKéMON
-inserido no Transfer Pak.",,,,,
+inserido no Transfer Pak.","<COL1,PUSH,0,0,0,100><LINE,14>Werde der Mini-Spiel-Champion!
+Sieh, was passiert, wenn du dein
+POKéMON Game Boy Game Pak im
+Transfer Pak stecken lässt.",,"<COL1,PUSH,0,0,0,100><LINE,14>Devenez le champion des mini-jeux !
+Voyez ce qui arrive si vous laissez
+votre cartouche Game Boy POKéMON
+insérée dans le Transfer Pak.",,
 T032_100,6e855da4f2d6049cc54abbe5c3807a51,01D9A3FB,,,"<COL1,PUSH,0,0,0,70><LINE,14>Participe do Desafio do Quiz
 POKéMON para um jogador! Quantas
 respostas certas você consegue dar
-antes que o tempo acabe?",,,,,
+antes que o tempo acabe?","<COL1,PUSH,0,0,0,70><LINE,14>Nimm an der POKéMON-Quiz-Heraus-
+forderung für einen Spieler teil! Wie
+viele richtige Antworten schaffst du,
+bevor die Zeit abläuft?",,"<COL1,PUSH,0,0,0,100><LINE,14>Lancez le Quiz POKéMON en solo !
+Combien de bonnes réponses
+aurez-vous avant la fin du
+temps ?",,
 T032_101,59460b6bc520c0881a8cfc6e73319850,01D9A482,,,"<COL1,PUSH,0,0,0,70><LINE,14>Desafio do Quiz POKéMON
 para vários jogadores! Acerte dez
 perguntas para vencer. Quem é o
-Prof. POKéMON?",,,,,
+Prof. POKéMON?","<COL1,PUSH,0,0,0,70><LINE,14>POKéMON-Quiz-Herausforderung für
+mehrere Spieler! Zehn richtige
+Antworten gewinnen. Wer ist der 
+POKéMON-Professor?",,"<COL1,PUSH,0,0,0,100><LINE,14>Quiz POKéMON à plusieurs !
+Dix bonnes réponses pour
+gagner. Qui est le 
+Prof. POKéMON ?",,
 T032_102,3fbe6eaeee7676bacd9dd1b40bc990e4,01D9A4FF,,,"<COL1,PUSH,0,0,0,100><LINE,14>
 Quem quer jogar? Aperte o
-<TEX,4><TEX,4><TEX,4><TEX,4> Botão se quiser jogar.",,,,,
+<TEX,4><TEX,4><TEX,4><TEX,4> Botão se quiser jogar.","<COL1,PUSH,0,0,0,100><LINE,14>
+Wer möchte spielen? Drücke die
+<TEX,4><TEX,4><TEX,4><TEX,4>-Taste, wenn du spielen willst.",,"<COL1,PUSH,0,0,0,100><LINE,14>
+Qui veut jouer ? Appuyez sur le
+<TEX,4><TEX,4><TEX,4><TEX,4> Bouton pour jouer.",,
 T032_103,a7854784d9601b6297e46104bd9cb5d8,01D9A574,,,"<COL1,PUSH,0,0,0,100><LINE,14>Se o DIGLETT continuar se mexendo
 mesmo quando o Controle Analógico
-estiver parado, aperte os Botões <TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4> + <TEX,4><TEX,4><TEX,4><TEX,4>.",,,,,
+estiver parado, aperte os Botões <TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4> + <TEX,4><TEX,4><TEX,4><TEX,4>.","<COL1,PUSH,0,0,0,100><LINE,14>Bewegt sich DIGDA weiter, obwohl du
+den Control Stick nicht berührst,
+drücke die <TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4> + <TEX,4><TEX,4><TEX,4><TEX,4>-Tasten.",,"<COL1,PUSH,0,0,0,100><LINE,14>Si TAUPIQUEUR bouge même quand
+le Stick est au repos,
+appuyez sur les <TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4> + <TEX,4><TEX,4><TEX,4><TEX,4> Boutons.",,
 T032_104,76d6485c7e745e6c23e42a085bc294a9,01D9A654,,,"<COL1,PUSH,0,0,0,100><LINE,14>
 Verificando se há POKéMON que
-podem jogar no Minijogo...",,,,,
+podem jogar no Minijogo...","<COL1,PUSH,0,0,0,100><LINE,14>
+Suche nach POKéMON, die am
+Mini-Spiel teilnehmen können...",,"<COL1,PUSH,0,0,0,100><LINE,14>
+Recherche des POKéMON pouvant
+jouer au mini-jeu...",,
 T032_105,5894b733f55e0d1540f7ec7c6cb94448,01D9A6AA,,,"<COL1,PUSH,0,0,0,100><LINE,14>
 Ninguém entrou. Quer assistir
-a CPU jogar?",,,,,
+a CPU jogar?","<COL1,PUSH,0,0,0,100><LINE,14>
+Niemand ist beigetreten. Willst du
+den COM spielen sehen?",,"<COL1,PUSH,0,0,0,100><LINE,14>
+Personne n'a rejoint. Voulez-vous
+regarder l'ORDI jouer ?",,
 T032_106,82856115ddaed6bd5c6f8ac42244fcb2,01D9A6FF,,,"<COL1,PUSH,0,0,0,70><LINE,7>
 <LINE,14>De dois a quatro jogadores podem
 participar. Aperte o <TEX,4><TEX,4><TEX,4><TEX,4> Botão
-se quiser jogar.",,,,,
+se quiser jogar.","<COL1,PUSH,0,0,0,70><LINE,7>
+<LINE,14>Zwei bis vier Spieler können
+teilnehmen. Drücke die <TEX,4><TEX,4><TEX,4><TEX,4>-Taste,
+wenn du spielen willst.",,"<COL1,PUSH,0,0,0,100><LINE,7>
+<LINE,14>De deux à quatre joueurs peuvent
+participer. Appuyez sur le Bouton <TEX,4><TEX,4><TEX,4><TEX,4>
+pour jouer.",,
 T032_107,a66410a3ee0c0be03d514d13bb51a152,01D9A78B,,,"<COL1,PUSH,0,0,0,70><LINE,14>
 Avance quando todos os jogadores
-tiverem entrado.",,,,,
+tiverem entrado.","<COL1,PUSH,0,0,0,70><LINE,14>
+Weiter, wenn alle Spieler
+eingetreten sind.",,"<COL1,PUSH,0,0,0,100><LINE,14>
+Avancez quand tous les joueurs
+sont entrés.",,
 T032_110,e6e751a84ca99df9c93fe1d3c04d993a,01D9A7D9,,,"<COL1,PUSH,0,0,0,100><LINE,21>
-Escolha o nível da CPU.",,,,,
+Escolha o nível da CPU.","<COL1,PUSH,0,0,0,100><LINE,21>
+Wähle den COM-Level.",,"<COL1,PUSH,0,0,0,100><LINE,21>
+Choisissez le niveau de l'ORDI.",,
 T032_111,5f88150e558b90eedd5c52a8c6d10627,01D9A80E,,,"<COL1,PUSH,0,0,0,70><LINE,7>
 <LINE,14>Quiz para um jogador...""#83""
 O recorde é de...<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>perguntas!
-Vai tentar bater esse recorde?",,,,,
+Vai tentar bater esse recorde?","<COL1,PUSH,0,0,0,70><LINE,7>
+<LINE,14>Quiz für einen Spieler...""#83""
+Der Rekord liegt bei...<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>Fragen!
+Willst du diesen Rekord brechen?",,"<COL1,PUSH,0,0,0,100><LINE,7>
+<LINE,14>Quiz solo...""#83""
+Le record est de...<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>questions !
+Allez-vous essayer de le battre ?",,
 T032_112,aa22a0090524418115655b8ebac00aff,01D9A8B7,,,"<COL1,PUSH,0,0,0,100><LINE,7>
 <LINE,14>Quantas moedas você precisa ganhar
 para vencer? #01 moedas devem levar
-cerca de #02 minutos.",,,,,
+cerca de #02 minutos.","<COL1,PUSH,0,0,0,100><LINE,7>
+<LINE,14>Wie viele Münzen musst du gewinnen?
+Für #01 Münzen brauchst du etwa
+#02 Minuten.",,"<COL1,PUSH,0,0,0,100><LINE,7>
+<LINE,14>Combien de jetons faut-il gagner
+pour vaincre ? #01 jetons devraient prendre
+environ #02 minutes.",,
 T032_113,e6e751a84ca99df9c93fe1d3c04d993a,01D9A92E,,,"<COL1,PUSH,0,0,0,100><LINE,21>
-Escolha o nível da CPU.",,,,,
+Escolha o nível da CPU.","<COL1,PUSH,0,0,0,100><LINE,21>
+Wähle den COM-Level.",,"<COL1,PUSH,0,0,0,100><LINE,21>
+Choisissez le niveau de l'ORDI.",,
 T032_114,6fac25221ec337b9fb9db83db15e29b2,01D9A963,,,"<COL1,PUSH,0,0,0,70><LINE,21>
-Escolha o nível de dificuldade do quiz.",,,,,
+Escolha o nível de dificuldade do quiz.","<COL1,PUSH,0,0,0,70><LINE,21>
+Wähle den Schwierigkeitsgrad des Quiz.",,"<COL1,PUSH,0,0,0,100><LINE,21>
+Choisissez la difficulté du quiz.",,
 T032_118,307b35bc1c5441d5ad3bf721706f34a8,01D9A9A6,,,"<COL1,PUSH,0,0,0,100><LINE,21>
-Quem vai lançar o dado?",,,,,
+Quem vai lançar o dado?","<COL1,PUSH,0,0,0,100><LINE,21>
+Wer würfelt?",,"<COL1,PUSH,0,0,0,100><LINE,21>
+Qui va lancer le dé ?",,
 T032_119,0421b47adcd63c24f61cba9e673d0eb4,01D9A9E2,,,"<COL1,PUSH,0,0,0,100><LINE,21>
-Quem vai ser roubado?",,,,,
+Quem vai ser roubado?","<COL1,PUSH,0,0,0,100><LINE,21>
+Wem wird eine Münze geklaut?",,"<COL1,PUSH,0,0,0,100><LINE,21>
+Qui va se faire piquer des jetons ?",,
 T032_121,bdd84a7e9a3a77c4a5e441e9a404b808,01D9AA20,,," <COL1,PUSH,0,0,0,100><LINE,16>Ganhe muitas moedas!
 <LINE,13><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21, aperte o <TEX,4><TEX,4><TEX,4><TEX,4> botão
  para lançar o dado.
- Isso vai determinar o próximo bônus.",,,,,
+ Isso vai determinar o próximo bônus."," <COL1,PUSH,0,0,0,100><LINE,16>Sammle viele Münzen!
+<LINE,13><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21, drücke die <TEX,4><TEX,4><TEX,4><TEX,4>-Taste
+ um zu würfeln.
+ Das legt den nächsten Bonus fest.",," <COL1,PUSH,0,0,0,100><LINE,16>Gagnez plein de jetons !
+<LINE,13><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21, appuyez sur le <TEX,4><TEX,4><TEX,4><TEX,4> Bouton
+ pour lancer le dé.
+ Cela déterminera le prochain bonus.",,
 T032_122,0f5071a75ff519a4188eea6883b10d68,01D9AAE9,,," <COL1,PUSH,0,0,0,100><LINE,16>É decisivo!
 <LINE,13><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21, aperte o <TEX,4><TEX,4><TEX,4><TEX,4> botão
  para lançar o dado.
- Isso vai determinar o próximo bônus.",,,,,
+ Isso vai determinar o próximo bônus."," <COL1,PUSH,0,0,0,100><LINE,16>Jetzt wird's kritisch!
+<LINE,13><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21, drücke die <TEX,4><TEX,4><TEX,4><TEX,4>-Taste
+ um zu würfeln.
+ Das legt den nächsten Bonus fest.",," <COL1,PUSH,0,0,0,100><LINE,16>C'est critique !
+<LINE,13><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21, appuyez sur le <TEX,4><TEX,4><TEX,4><TEX,4> Bouton
+ pour lancer le dé.
+ Cela déterminera le prochain bonus.",,
 T032_123,1158327333ea3d0cf9bfa0725015ea84,01D9ABAD,,," <COL1,PUSH,0,0,0,100><LINE,16>Quase lá!
 <LINE,13><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21, aperte o <TEX,4><TEX,4><TEX,4><TEX,4> botão
  para lançar o dado.
- Isso vai determinar o próximo bônus.",,,,,
+ Isso vai determinar o próximo bônus."," <COL1,PUSH,0,0,0,100><LINE,16>Fast geschafft!
+<LINE,13><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21, drücke die <TEX,4><TEX,4><TEX,4><TEX,4>-Taste
+ um zu würfeln.
+ Das legt den nächsten Bonus fest.",," <COL1,PUSH,0,0,0,100><LINE,16>Presque fini !
+<LINE,13><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21, appuyez sur le <TEX,4><TEX,4><TEX,4><TEX,4> Bouton
+ pour lancer le dé.
+ Cela déterminera le prochain bonus.",,
 T032_124,571ef16760bd39ed9804218d8e1d0185,01D9AC6F,,," <COL1,PUSH,0,0,0,100><LINE,16>Esta é a sua chance!
 <LINE,13><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21, aperte o <TEX,4><TEX,4><TEX,4><TEX,4> botão
  para lançar o dado.
- Isso vai determinar o próximo bônus.",,,,,
+ Isso vai determinar o próximo bônus."," <COL1,PUSH,0,0,0,100><LINE,16>Jetzt hast du deine Chance!
+<LINE,13><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21, drücke die <TEX,4><TEX,4><TEX,4><TEX,4>-Taste
+ um zu würfeln.
+ Das legt den nächsten Bonus fest.",," <COL1,PUSH,0,0,0,100><LINE,16>C'est votre chance !
+<LINE,13><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21, appuyez sur le <TEX,4><TEX,4><TEX,4><TEX,4> Bouton
+ pour lancer le dé.
+ Cela déterminera le prochain bonus.",,
 T032_125,be14d1c40153633fc69423933c372456,01D9AD38,,," <COL1,PUSH,0,0,0,100><LINE,16>Quem vai assumir a liderança?
 <LINE,13><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21, aperte o <TEX,4><TEX,4><TEX,4><TEX,4> botão
  para lançar o dado.
- Isso vai determinar o próximo bônus.",,,,,
+ Isso vai determinar o próximo bônus."," <COL1,PUSH,0,0,0,100><LINE,16>Wer übernimmt die Führung?
+<LINE,13><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21, drücke die <TEX,4><TEX,4><TEX,4><TEX,4>-Taste
+ um zu würfeln.
+ Das legt den nächsten Bonus fest.",," <COL1,PUSH,0,0,0,100><LINE,16>Qui va prendre la tête ?
+<LINE,13><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21, appuyez sur le <TEX,4><TEX,4><TEX,4><TEX,4> Bouton
+ pour lancer le dé.
+ Cela déterminera le prochain bonus.",,
 T032_126,07432cf428248bd7eb6c47fdb00dd7ae,01D9AE05,,," <COL1,PUSH,0,0,0,100><LINE,16>Continue bloqueando para mudar o bônus! 
 <LINE,13><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21, aperte o <TEX,4><TEX,4><TEX,4><TEX,4> botão
  para lançar o dado.
- Isso vai determinar o próximo bônus.",,,,,
+ Isso vai determinar o próximo bônus."," <COL1,PUSH,0,0,0,100><LINE,16>Blockiere weiter, um den Bonus zu ändern! 
+<LINE,13><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21, drücke die <TEX,4><TEX,4><TEX,4><TEX,4>-Taste
+ um zu würfeln.
+ Das legt den nächsten Bonus fest.",," <COL1,PUSH,0,0,0,100><LINE,16>Continuez à bloquer pour changer le bonus ! 
+<LINE,13><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21, appuyez sur le <TEX,4><TEX,4><TEX,4><TEX,4> Bouton
+ pour lancer le dé.
+ Cela déterminera le prochain bonus.",,
 T032_128,a9ba55a9d640a206b0d7489dfac77eac,01D9AEDF,,,"<COL1,PUSH,0,0,0,100><LINE,14>
 O vencedor do próximo minijogo
-ganha uma moeda!",,,,,
+ganha uma moeda!","<COL1,PUSH,0,0,0,100><LINE,14>
+Der Gewinner des nächsten Mini-Spiels
+erhält eine Münze!",,"<COL1,PUSH,0,0,0,100><LINE,14>
+Le gagnant du prochain mini-jeu
+gagne un jeton !",,
 T032_129,46dfca6f6f028f950dd35b61e4c0b6b9,01D9AF2F,,,"<COL1,PUSH,0,0,0,100><LINE,14>
 O vencedor do próximo minijogo
-ganha duas moedas!",,,,,
+ganha duas moedas!","<COL1,PUSH,0,0,0,100><LINE,14>
+Der Gewinner des nächsten Mini-Spiels
+erhält zwei Münzen!",,"<COL1,PUSH,0,0,0,100><LINE,14>
+Le gagnant du prochain mini-jeu
+gagne deux jetons !",,
 T032_130,3cb5bd86604b03e5937c2902496d7422,01D9AF80,,,"<COL1,PUSH,0,0,0,100><LINE,14>
 O vencedor do próximo minijogo
-ganha três moedas!",,,,,
+ganha três moedas!","<COL1,PUSH,0,0,0,100><LINE,14>
+Der Gewinner des nächsten Mini-Spiels
+erhält drei Münzen!",,"<COL1,PUSH,0,0,0,100><LINE,14>
+Le gagnant du prochain mini-jeu
+gagne trois jetons !",,
 T032_131,a6a928d1f3f32979f5868f1e680e890b,01D9AFD3,,,"<COL1,PUSH,0,0,0,100><LINE,14>O vencedor do próximo minijogo
 rouba uma moeda do líder.
 O líder precisa impedir que
-roubem suas moedas.",,,,,
+roubem suas moedas.","<COL1,PUSH,0,0,0,100><LINE,14>Der Gewinner des nächsten Mini-Spiels
+darf dem Führenden eine Münze
+klauen. Der Führende muss das
+verhindern.",,"<COL1,PUSH,0,0,0,100><LINE,14>Le gagnant du prochain mini-jeu
+pique un jeton au
+premier joueur. Le leader doit
+l'empêcher.",,
 T032_132,1bb77331ae716243b24aba1f3e80a0a0,01D9B06C,,,"<COL1,PUSH,0,0,0,100><LINE,14>O vencedor do próximo minijogo
 rouba duas moedas do líder.
 O líder precisa impedir que
-roubem suas moedas.",,,,,
+roubem suas moedas.","<COL1,PUSH,0,0,0,100><LINE,14>Der Gewinner des nächsten Mini-Spiels
+darf dem Führenden zwei Münzen
+klauen. Der Führende muss das
+verhindern.",,"<COL1,PUSH,0,0,0,100><LINE,14>Le gagnant du prochain mini-jeu
+pique deux jetons au
+premier joueur. Le leader doit
+l'empêcher.",,
 T032_133,3ded83169b4a1a1f13fa476af1b1c5a8,01D9B106,,,"<COL1,PUSH,0,0,0,100><LINE,14>O vencedor do próximo minijogo
 rouba três moedas do líder.
 O líder precisa impedir que
-roubem suas moedas.",,,,,
+roubem suas moedas.","<COL1,PUSH,0,0,0,100><LINE,14>Der Gewinner des nächsten Mini-Spiels
+darf dem Führenden drei Münzen
+klauen. Der Führende muss das
+verhindern.",,"<COL1,PUSH,0,0,0,100><LINE,14>Le gagnant du prochain mini-jeu
+pique trois jetons au
+premier joueur. Le leader doit
+l'empêcher.",,
 T032_134,57468eccb8ea5737ed24c46564371272,01D9B1A2,,,"<COL1,PUSH,0,0,0,100><LINE,7>
 <LINE,14>Se o líder não vencer,
 todos os outros ganham uma moeda!
-O líder precisa impedir isso!",,,,,
+O líder precisa impedir isso!","<COL1,PUSH,0,0,0,100><LINE,7>
+<LINE,14>Gewinnt der Führende nicht,
+erhält jeder andere eine Münze!
+Der Führende muss das verhindern!",,"<COL1,PUSH,0,0,0,100><LINE,7>
+<LINE,14>Si le leader ne gagne pas,
+chacun reçoit un jeton !
+Le leader doit l'empêcher !",,
 T032_135,75b51d787f2d692c4bad9db31c83bf02,01D9B221,,,"<COL1,PUSH,0,0,0,100><LINE,7>
 <LINE,14>Se o líder não vencer,
 todos os outros ganham duas moedas!
-O líder precisa impedir isso!",,,,,
+O líder precisa impedir isso!","<COL1,PUSH,0,0,0,100><LINE,7>
+<LINE,14>Gewinnt der Führende nicht,
+erhält jeder andere zwei Münzen!
+Der Führende muss das verhindern!",,"<COL1,PUSH,0,0,0,100><LINE,7>
+<LINE,14>Si le leader ne gagne pas,
+chacun reçoit deux jetons !
+Le leader doit l'empêcher !",,
 T032_136,f6ff3408eb9de7ee99532b3c05e17744,01D9B2A1,,,"<COL1,PUSH,0,0,0,100><LINE,21>
-<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 ganha uma moeda!",,,,,
+<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 ganha uma moeda!","<COL1,PUSH,0,0,0,100><LINE,21>
+<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 erhält eine Münze!",,"<COL1,PUSH,0,0,0,100><LINE,21>
+<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 gagne un jeton !",,
 T032_137,825e649fbbf62179e397d5562a5c484d,01D9B2F6,,,"<COL1,PUSH,0,0,0,100><LINE,21>
-<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 ganha duas moedas!",,,,,
+<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 ganha duas moedas!","<COL1,PUSH,0,0,0,100><LINE,21>
+<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 erhält zwei Münzen!",,"<COL1,PUSH,0,0,0,100><LINE,21>
+<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 gagne deux jetons !",,
 T032_138,f4d2324cc432c3a23c30648f147c6e5d,01D9B34C,,,"<COL1,PUSH,0,0,0,100><LINE,21>
-<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 ganha três moedas!",,,,,
+<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 ganha três moedas!","<COL1,PUSH,0,0,0,100><LINE,21>
+<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 erhält drei Münzen!",,"<COL1,PUSH,0,0,0,100><LINE,21>
+<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 gagne trois jetons !",,
 T032_139,75100c3b1c4b3efc41d9bb8c4632e11e,01D9B3A4,,,"<COL1,PUSH,0,0,0,100><LINE,14>
 <TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 rouba
- uma moeda do líder!",,,,,
+ uma moeda do líder!","<COL1,PUSH,0,0,0,100><LINE,14>
+<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 darf dem Führenden
+ eine Münze klauen!",,"<COL1,PUSH,0,0,0,100><LINE,14>
+<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 pique
+ un jeton au leader !",,
 T032_140,972ae40c1717d2b58daa5c71d914d5b5,01D9B415,,,"<COL1,PUSH,0,0,0,100><LINE,14>
 <TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 rouba
- duas moedas do líder!",,,,,
+ duas moedas do líder!","<COL1,PUSH,0,0,0,100><LINE,14>
+<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 darf dem Führenden
+ zwei Münzen klauen!",,"<COL1,PUSH,0,0,0,100><LINE,14>
+<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 pique
+ deux jetons au leader !",,
 T032_141,18641048f0f2508405eb7907904d62df,01D9B487,,,"<COL1,PUSH,0,0,0,100><LINE,14>
 <TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 rouba
- três moedas do líder!",,,,,
+ três moedas do líder!","<COL1,PUSH,0,0,0,100><LINE,14>
+<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 darf dem Führenden
+ drei Münzen klauen!",,"<COL1,PUSH,0,0,0,100><LINE,14>
+<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 pique
+ trois jetons au leader !",,
 T032_142,3106b1c57ea868e19885d15a554a6d64,01D9B4FB,,,"<COL1,PUSH,0,0,0,100><LINE,21>
-<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 evitou perder moedas!",,,,,
+<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 evitou perder moedas!","<COL1,PUSH,0,0,0,100><LINE,21>
+<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 verlor keine Münzen!",,"<COL1,PUSH,0,0,0,100><LINE,21>
+<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 a évité de perdre des jetons !",,
 T032_143,aaa67a67cbec94e3cb42a2ac2cc2b8ef,01D9B557,,,"<COL1,PUSH,0,0,0,100><LINE,14>
 Todos, menos o líder,
-ganharam uma moeda!",,,,,
+ganharam uma moeda!","<COL1,PUSH,0,0,0,100><LINE,14>
+Außer dem Führenden erhält jeder
+eine Münze!",,"<COL1,PUSH,0,0,0,100><LINE,14>
+Sauf le leader, chacun
+a reçu un jeton !",,
 T032_144,921a99114c81a722033efa131e51a8b8,01D9B5A4,,,"<COL1,PUSH,0,0,0,100><LINE,14>
 Todos, menos o líder,
-ganham duas moedas!",,,,,
+ganham duas moedas!","<COL1,PUSH,0,0,0,100><LINE,14>
+Außer dem Führenden erhält jeder
+zwei Münzen!",,"<COL1,PUSH,0,0,0,100><LINE,14>
+Sauf le leader, chacun
+reçoit deux jetons !",,
 T032_145,860eb244dc28ab71b2c9c85b190fc4d8,01D9B5F3,,,"<COL1,PUSH,0,0,0,100><LINE,14>
 <TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 impediu os outros
- de ganhar moedas!",,,,,
+ de ganhar moedas!","<COL1,PUSH,0,0,0,100><LINE,14>
+<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 verhinderte, dass die anderen
+ Münzen gewinnen!",,"<COL1,PUSH,0,0,0,100><LINE,14>
+<TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 a empêché les autres
+ de gagner des jetons !",,
 T032_147,9724ec187838bb04b96dba5bfd5a2e26,01D9B660,,,"<COL1,PUSH,0,0,0,100><LINE,14>
 Parabéns, <TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21!
-Você é o campeão!",,,,,
+Você é o campeão!","<COL1,PUSH,0,0,0,100><LINE,14>
+Glückwunsch, <TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21!
+Du bist der Champion!",,"<COL1,PUSH,0,0,0,100><LINE,14>
+Félicitations, <TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 !
+Vous êtes le champion !",,
 T032_148,7f4a0a61f46e3b3117d87a4f701bce68,01D9B6CD,,,"<COL1,PUSH,0,0,0,100><LINE,14><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 ganha moedas
  para o CASSINO POKéMON
  do Game Boy!
- Seus POKéMON também estão felizes!",,,,,
+ Seus POKéMON também estão felizes!","<COL1,PUSH,0,0,0,100><LINE,14><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 erhält Münzen
+ für die Spielhalle des Game Boy
+ POKéMON!
+ Deine POKéMON freuen sich auch!",,"<COL1,PUSH,0,0,0,100><LINE,14><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 gagne des jetons
+ pour le CASINO POKéMON
+ de la Game Boy !
+ Vos POKéMON sont ravis aussi !",,
 T032_149,c8fa2ad889f75efa1fcfa20f7ff8735d,01D9B766,,,"<COL1,PUSH,0,0,0,100><LINE,6>
  <LINE,16>Que vitória impressionante!
 <LINE,14><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>Os POKéMON de #21
- também estão felizes!",,,,,
+ também estão felizes!","<COL1,PUSH,0,0,0,100><LINE,6>
+ <LINE,16>Was für ein beeindruckender Sieg!
+<LINE,14>Die POKéMON von <TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21
+ freuen sich auch!",,"<COL1,PUSH,0,0,0,100><LINE,6>
+ <LINE,16>Quelle victoire impressionnante !
+<LINE,14>Les POKéMON de <TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 sont
+ ravis aussi !",,
 T032_150,8c94bd2b9abb932a137a5e615c83f2e6,01D9B7F8,,,"<COL1,PUSH,0,0,0,100><LINE,7>
 <LINE,14><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 ganha moedas
  para o CASSINO POKéMON
- do Game Boy!",,,,,
+ do Game Boy!","<COL1,PUSH,0,0,0,100><LINE,7>
+<LINE,14><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 erhält Münzen
+ für die Spielhalle des Game Boy
+ POKéMON!",,"<COL1,PUSH,0,0,0,100><LINE,7>
+<LINE,14><TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21 gagne des jetons
+ pour le CASINO POKéMON
+ de la Game Boy !",,
 T032_151,ecdd39ace3c9a2337100f64880addcde,01D9B879,,,"<COL1,PUSH,0,0,0,100><LINE,14>Se você tivesse um PORTA-MOEDAS,
 teria recebido as moedas ganhas...
 Não se esqueça de pegar um
-com o POKéMON do Game Boy.",,,,,
+com o POKéMON do Game Boy.","<COL1,PUSH,0,0,0,100><LINE,14>Mit einem MÜNZKORB hättest du die
+gewonnenen Münzen erhalten...
+Hol dir einen MÜNZKORB vom
+Game Boy POKéMON.",,"<COL1,PUSH,0,0,0,100><LINE,14>Avec un PORTE-JETONS, vous auriez
+reçu les jetons gagnés...
+Pensez à prendre un PORTE-JETONS
+dans le jeu Game Boy POKéMON.",,
 T032_152,8c0cad0d0529bd3f4f01b4980ba509e3,01D9B914,,,"<COL1,PUSH,0,0,0,100><LINE,21>
-Jogue de novo!",,,,,
+Jogue de novo!","<COL1,PUSH,0,0,0,100><LINE,21>
+Bitte spiel wieder mit!",,"<COL1,PUSH,0,0,0,100><LINE,21>
+Rejouez quand vous voulez !",,
 T032_153,1fc3644c98dcec6b137f78748ea79e71,01D9B946,,,"<COL1,PUSH,0,0,0,100><LINE,14>
 A partida terminou empatada,
-então não há bônus!",,,,,
+então não há bônus!","<COL1,PUSH,0,0,0,100><LINE,14>
+Dieses Match endete unentschieden,
+also gibt es keinen Bonus!",,"<COL1,PUSH,0,0,0,100><LINE,14>
+Cette partie est nulle :
+il n'y a pas de bonus !",,
 T032_154,b9424e0ac47b6497684fa8052929add2,01D9B995,,,"<COL1,PUSH,0,0,0,100><LINE,14>
 Salvando no cartucho de <TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21,
-o de POKéMON para Game Boy.",,,,,
-T033_000,9a90c9cf3a3fef2fb6dda915c5124181,01D9BD28,,,Número de tentativas: #03,,,,,
-T033_016,7215ee9c7d9dc229d2921a40e899ec5f,01D9BD4C,,,,,,,,
-T034_000,b2b0bf95292aa0e8ff9eef45f2572b41,01D9BDCC,,,Boas-vindas ao SERVIÇO DE TROCAS POKéMON!,,,,,
-T034_001,4159f6ee43677730f6fd08f2d31e5e99,01D9BDEE,,,EQUIPE,,,,,
-T034_002,7f5c8905c5201c6e881363e051275446,01D9BDF4,,,Cartuchos para trocar POKéMON,,,,,
-T034_003,64acad63513ba17e2292e11e32d12779,01D9BE12,,,Escolha os cartuchos para a troca.,,,,,
-T034_004,a90218782025c48e09ba0436cf30d029,01D9BE34,,,?????,,,,,
-T034_005,fddd21b9d7ce17da93c30fa5a653a1df,01D9BE3A,,,*****,,,,,
-T034_006,44e49c0fa64dd748c736ec4c3c7d9109,01D9BE40,,,Está tudo certo?,,,,,
-T034_007,93cba07454f06a4a960172bbd6e2a435,01D9BE4E,,,Sim,,,,,
-T034_008,bafd7322c6e97d25b6299b5d6fe8920b,01D9BE52,,,Não,,,,,
-T034_009,d6a2dbb60ff924e137293de1b858b89d,01D9BE55,,,Este cartucho não pode ser usado.,,,,,
-T034_010,d388ef853809492b949b19b868cfec75,01D9BE72,,,Nenhum arquivo salvo encontrado.,,,,,
+o de POKéMON para Game Boy.","<COL1,PUSH,0,0,0,100><LINE,14>
+Speichern auf <TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21s
+Game Boy POKéMON Game Pak.",,"<COL1,PUSH,0,0,0,100><LINE,14>
+Sauvegarde sur la cartouche
+Game Boy POKéMON de <TEX,4><TEX,4><TEX,4><TEX,4><TEX,4>#21.",,
+T033_000,9a90c9cf3a3fef2fb6dda915c5124181,01D9BD28,,,Número de tentativas: #03,Anzahl Versuche: #03,,Nombre d'essais : #03,,
+T033_016,7215ee9c7d9dc229d2921a40e899ec5f,01D9BD4C,,,, ,, ,,
+T034_000,b2b0bf95292aa0e8ff9eef45f2572b41,01D9BDCC,,,Boas-vindas ao SERVIÇO DE TROCAS POKéMON!,Willkommen beim POKéMON-TAUSCHDIENST!,,Bienvenue au SERVICE D'ÉCHANGE POKéMON !,,
+T034_001,4159f6ee43677730f6fd08f2d31e5e99,01D9BDEE,,,EQUIPE,TEAM,,ÉQUIPE,,
+T034_002,7f5c8905c5201c6e881363e051275446,01D9BDF4,,,Cartuchos para trocar POKéMON,Game Paks zum Tauschen von POKéMON,,Cartouches pour échanger des POKéMON,,
+T034_003,64acad63513ba17e2292e11e32d12779,01D9BE12,,,Escolha os cartuchos para a troca.,Wähle die Game Paks zum Tauschen.,,Choisissez les cartouches à échanger.,,
+T034_004,a90218782025c48e09ba0436cf30d029,01D9BE34,,,?????,?????,,?????,,
+T034_005,fddd21b9d7ce17da93c30fa5a653a1df,01D9BE3A,,,*****,*****,,*****,,
+T034_006,44e49c0fa64dd748c736ec4c3c7d9109,01D9BE40,,,Está tudo certo?,Ist das in Ordnung?,,Est-ce bon ?,,
+T034_007,93cba07454f06a4a960172bbd6e2a435,01D9BE4E,,,Sim,Ja,,Oui,,
+T034_008,bafd7322c6e97d25b6299b5d6fe8920b,01D9BE52,,,Não,Nein,,Non,,
+T034_009,d6a2dbb60ff924e137293de1b858b89d,01D9BE55,,,Este cartucho não pode ser usado.,Dieses Game Pak kann nicht verwendet werden.,,Cette cartouche ne peut pas servir.,,
+T034_010,d388ef853809492b949b19b868cfec75,01D9BE72,,,Nenhum arquivo salvo encontrado.,Keine Speicherdatei gefunden.,,Aucune sauvegarde trouvée.,,
 T034_011,328a8ed2d16ba1dbf2acc947eae9f464,01D9BE86,,,"Este cartucho não foi salvo em um
-Centro Pokémon.",,,,,
-T034_012,71ec551545026a83ddb1bd11570cec63,01D9BEB6,,,Não há Pokédex.,,,,,
-T034_013,a1952657e093a853b94cd5abbe2d4c91,01D9BECB,,,NOME/,,,,,
-T034_014,c8384bcf4ce65d35e64cea3faf298469,01D9BED1,,,TR/,,,,,
-T034_015,9b107ef0abf3b8f771524937e676e140,01D9BED5,,,ID/,,,,,
-T034_016,a90218782025c48e09ba0436cf30d029,01D9BED9,,,?????,,,,,
-T034_017,d537e36e73e3e56e5361b1f704ba3adb,01D9BEDF,,,Trocar?,,,,,
-T034_018,93cba07454f06a4a960172bbd6e2a435,01D9BEE6,,,Sim,,,,,
-T034_019,bafd7322c6e97d25b6299b5d6fe8920b,01D9BEEA,,,Não,,,,,
-T034_020,3689fb90a4a440c6a3a46736ad63a885,01D9BEED,,,Salvar e sair,,,,,
-T034_021,26030c760e6e50206710389d768204a9,01D9BEFB,,,Salvar e continuar,,,,,
-T034_022,572ffabe3de1249c5a63f0cfa85b2fa1,01D9BF0D,,,Sair sem salvar,,,,,
-T034_023,d83329f33bb49827ec4f80ef8205e114,01D9BF21,,,A troca foi concluída.,,,,,
-T034_024,575f5f86d2c7ea113c6710c1037c4465,01D9BF3B,,,Salvando...,,,,,
+Centro Pokémon.","Dieses Game Pak wurde nicht in einem
+POKéMON-CENTER gespeichert.",,"Cette cartouche n'a pas été sauvée au
+CENTRE POKéMON.",,
+T034_012,71ec551545026a83ddb1bd11570cec63,01D9BEB6,,,Não há Pokédex.,Es gibt keinen POKéDEX.,,Il n'y a pas de POKéDEX.,,
+T034_013,a1952657e093a853b94cd5abbe2d4c91,01D9BECB,,,NOME/,NAME/,,NOM/,,
+T034_014,c8384bcf4ce65d35e64cea3faf298469,01D9BED1,,,TR/,OT/,,DO/,,
+T034_015,9b107ef0abf3b8f771524937e676e140,01D9BED5,,,ID/,ID/,,N° ID/,,
+T034_016,a90218782025c48e09ba0436cf30d029,01D9BED9,,,?????,?????,,?????,,
+T034_017,d537e36e73e3e56e5361b1f704ba3adb,01D9BEDF,,,Trocar?,Tauschen?,,Échanger ?,,
+T034_018,93cba07454f06a4a960172bbd6e2a435,01D9BEE6,,,Sim,Ja,,Oui,,
+T034_019,bafd7322c6e97d25b6299b5d6fe8920b,01D9BEEA,,,Não,Nein,,Non,,
+T034_020,3689fb90a4a440c6a3a46736ad63a885,01D9BEED,,,Salvar e sair,Speichern und beenden,,Sauver et quitter,,
+T034_021,26030c760e6e50206710389d768204a9,01D9BEFB,,,Salvar e continuar,Speichern und fortfahren,,Sauver et continuer,,
+T034_022,572ffabe3de1249c5a63f0cfa85b2fa1,01D9BF0D,,,Sair sem salvar,Beenden ohne Speichern,,Quitter sans sauver,,
+T034_023,d83329f33bb49827ec4f80ef8205e114,01D9BF21,,,A troca foi concluída.,Der Tausch war erfolgreich.,,L'échange a réussi.,,
+T034_024,575f5f86d2c7ea113c6710c1037c4465,01D9BF3B,,,Salvando...,Speichern...,,Sauvegarde...,,
 T034_025,c5b73dadf637ff1ccf57bb8327df07f9,01D9BF45,,,"O cartucho do seu parceiro de troca é <TEX,0>.
 Por causa disso, você não pode trocar:
 -Novos POKéMON
 -Qualquer POKéMON com um novo golpe
 -Qualquer POKéMON com MAIL
--Um OVO",,,,,
+-Um OVO","Das Game Pak deines Tauschpartners ist <TEX,0>.
+Deshalb kannst du nicht tauschen:
+-Neue POKéMON
+-Alle POKéMON mit einer neuen Attacke
+-Alle POKéMON, die BRIEF tragen
+-Ein EI",,"La cartouche de votre partenaire est <TEX,0>.
+À cause de cela, vous ne pouvez échanger :
+-Nouveaux POKéMON
+-Tout POKéMON à capacité nouvelle
+-Tout POKéMON tenant une LETTRE
+-Un ŒUF",,
 T034_026,eb0bb7b068c363b62832e94c4974f6d4,01D9BFDD,,,"O POKéMON do seu parceiro de troca está
 com MAIL. Ele só pode ser trocado
-por um POKéMON da sua equipe.",,,,,
+por um POKéMON da sua equipe.","Das POKéMON deines Tauschpartners
+trägt BRIEF. Es kann nur mit einem
+POKéMON in deinem TEAM getauscht werden.",,"Le POKéMON de votre partenaire tient
+une LETTRE. Il ne peut être échangé
+qu'avec un POKéMON de votre équipe.",,
 T034_027,35a512eb6348ba972d85395ac74c392c,01D9C041,,,"O POKéMON do seu parceiro de troca não
 está na equipe. Ele não pode ser trocado
-pelo seu POKéMON com MAIL.",,,,,
+pelo seu POKéMON com MAIL.","Das POKéMON deines Tauschpartners ist
+nicht im TEAM. Es kann nicht mit deinem
+POKéMON getauscht werden, das BRIEF trägt.",,"Le POKéMON de votre partenaire n'est
+pas dans l'équipe. Impossible de
+l'échanger avec un POKéMON tenant une LETTRE.",,
 T034_028,6961ec44cbd27400a962b6c2cb6d2a14,01D9C0A9,,,"Você não pode trocar, pois não sobrará nenhum POKéMON utilizável
-na sua equipe.",,,,,
+na sua equipe.","Du kannst nicht tauschen, weil kein einsatzfähiges
+POKéMON in deinem TEAM wäre.",,"Échange impossible : il ne resterait pas un seul
+POKéMON utilisable dans votre équipe.",,
 T034_029,af7b19f5a5464b0a67f342273cfb9865,01D9C0F8,,,"Os dados deste POKéMON estão corrompidos.
-Ele não pode ser trocado.",,,,,
-T035_000,7c5ba892645af8d7dba520e3978c726f,01D9C614,,,Diretor,,,,,
-T035_001,a6e319f99468eec7316535e15eaa1187,01D9C61D,,,Takao Shimizu,,,,,
-T035_002,3e921f05c001b42332f3e344a8172d84,01D9C62B,,,Diretor de Arte,,,,,
-T035_003,3b82922452937cec2946e55dc30138dc,01D9C638,,,Tatsuya Hishida,,,,,
-T035_004,8471f826c93a936e68c2ca193e2960ed,01D9C648,,,Diretores de CG 3D,,,,,
-T035_005,5d7d666074c020373802a9e58ee8b37f,01D9C658,,,Shinya Takahashi,,,,,
-T035_006,663ebb5148e444288641e735d5773b1c,01D9C669,,,Tsuyoshi Watanabe,,,,,
-T035_007,517bb983e0cb859d3cfc4c684d2d3d90,01D9C67B,,,Diretor de Programação,,,,,
-T035_008,9ba273a37d8e79a14b8068040f53870b,01D9C68C,,,Tsutomu Kaneshige,,,,,
-T035_009,7c149da7275d03d5babc67f6f8ca7a5a,01D9C69E,,,Programador da Cena de Batalha,,,,,
-T035_010,0a5a4ab24a5509e2ee47189b2e716342,01D9C6B6,,,Kenji Yamamoto,,,,,
-T035_011,97474751b06cd18e63273781945fbe1e,01D9C6C5,,,Programador de Efeitos de Batalha,,,,,
-T035_012,ad3410ecc850ba4745d877cce04d3495,01D9C6DF,,,Yasuhiro Kawaguchi,,,,,
-T035_013,66c88d7189e1b8cce75486799ebbb14d,01D9C6F2,,,Programador do Sistema de Batalha,,,,,
-T035_014,7ee5fdb62f7fab560654a41420bb4fb4,01D9C70B,,,Satoru Osako,,,,,
-T035_015,23a62e825d6b27b59f8330dfe8ee9658,01D9C718,,,Programadores de 2D,,,,,
-T035_016,86851993ef73855fbfe9f82431456ee9,01D9C727,,,Yuzuru Ogawa,,,,,
-T035_017,0df135ee8b40c4facc6a16d48a2724ee,01D9C734,,,Eiichi Shirakawa,,,,,
-T035_018,7469f1d79b0b45c0849fcb26e720b5ef,01D9C745,,,Programador do Laboratório POKéMON,,,,,
-T035_019,cfbbbbc5ae5549b164e24d6a15824ee8,01D9C75D,,,Shiro Mouri,,,,,
-T035_020,159d349d1123d159e27986dccb163119,01D9C769,,,Programadores de Minijogos,,,,,
-T035_021,48cd70da6cd0a9384f0b04d7bab1de86,01D9C77F,,,Yoshikazu Yamashita,,,,,
-T035_022,af64382849b1568b4745010b26ceceb0,01D9C793,,,Naoya Morimura,,,,,
-T035_023,084d50c7d6c9de3538afbd526cf459c3,01D9C7A2,,,Jyunya Kameda,,,,,
-T035_024,8c3f8ab3daa3df11e57cf3667f74fb6d,01D9C7B0,,,Designers de CG 2D,,,,,
-T035_025,284a311333a82023177f5dc36b7af59c,01D9C7BF,,,Tokihiko Toyoda,,,,,
-T035_026,e86b93d095842a3a1cd159d016612098,01D9C7CF,,,Ren Uehara,,,,,
-T035_027,3600e78ff0930b9560a5af8313c2b03c,01D9C7DA,,,Yo Ohnishi,,,,,
-T035_029,59a821088670feb6c242e3f4595552c4,01D9C7E6,,,Yusuke Akifusa,,,,,
-T035_030,57e40fd605c9b1c18bd63a249b51f1da,01D9C7F5,,,Akiko Hirono,,,,,
-T035_031,4cfafb244419975ea42d8edc8def6eb9,01D9C802,,,Kenta Motokura,,,,,
-T035_032,7ca900b9ddfed1d8b562c7f6f7689f1d,01D9C811,,,Designers de CG 3D,,,,,
-T035_033,4323d141897e6a094f9d1204b74ede40,01D9C821,,,Makoto Miyanaga,,,,,
-T035_034,d051327301192626f89ccb37a4349ba3,01D9C831,,,Hiroshi Matsunaga,,,,,
-T035_036,b7839781d9549c66b7bca8c40e8b79cd,01D9C844,,,Emi Tomita,,,,,
-T035_037,d0441e9c9b4dc7dedd8f4142d9c67269,01D9C84F,,,Hirotake Ohtsubo,,,,,
-T035_038,801c3aa6474ce0daa8b373955f6349ed,01D9C860,,,Hidekazu Ohta,,,,,
-T035_039,c31d3e1dc3ec7198307cf4bda714e9b7,01D9C86E,,,Satomi Maekawa,,,,,
-T035_040,d02f603765e044f82eb4b5ad94fb8a94,01D9C87D,,,Yoshiyuki Oyama,,,,,
-T035_041,840ac8f10a603e2026062db1d9a2e92a,01D9C88D,,,Designers de Efeitos de Batalha,,,,,
-T035_042,4fb480374745d69bb90cf2c0552c3c5e,01D9C8A6,,,Tomoaki Kuroume,,,,,
-T035_043,910fb98398dd934d3d229ec2eba92c13,01D9C8B6,,,Keijiro Inoue,,,,,
-T035_044,b8de8fb02a137431b475fd5ea76ee6ba,01D9C8C4,,,Diretor de Dados de Batalha,,,,,
-T035_045,a07b08fcfde8bc35c62d545fb49719f2,01D9C8D9,,,Yasuyuki Ohyagi,,,,,
-T035_046,8b621d6496c9cf76c3019fb638e585b0,01D9C8E9,,,Designers de Dados de Batalha,,,,,
-T035_047,01a8c1dddaf11ebabd3f5ee50b1ad40a,01D9C8FF,,,Koji Doi,,,,,
-T035_048,aaa7380b62646df147cdba2c231f8c02,01D9C908,,,Yasuhiro Suenaga,,,,,
-T035_049,72f6776cecafa33e7c37a867776526ca,01D9C919,,,Diretor de Sequência de Batalha,,,,,
-T035_050,75fed47de11e96483d5d6a5ef64355a1,01D9C932,,,Kimiharu Hyodo,,,,,
-T035_051,76b6aa6c7c8d2200df45e2fc28a56011,01D9C941,,,Designers de Sequência de Batalha,,,,,
-T035_052,ecb478e909681749e93e1c885eb8eaf0,01D9C95B,,,Naotaka Matsumoto,,,,,
-T035_053,24184c879851bab97459bb9cd2aaa6ce,01D9C96D,,,Seiji Ochiba,,,,,
-T035_054,99fed9acf3bfe5ca48601ede0d7f0b26,01D9C97A,,,Norihide Okamura,,,,,
-T035_055,44ab2008ccdfce882850e6e29c740fe0,01D9C98B,,,Norihiko Morikawa,,,,,
-T035_056,7621960a3156bbd14d1da5303ff9ec40,01D9C99D,,,Diretor de Classe POKéMON,,,,,
-T035_057,cb4a854f5e0ddaad4f4bccae8a09f8f4,01D9C9B4,,,Hajime Takahashi,,,,,
-T035_058,de6693b053de1635069d6165cf2d83b8,01D9C9C5,,,Diretor de Minijogos,,,,,
-T035_059,47f24eae1d440ff515539c46f5764892,01D9C9D8,,,Kiyoshi Mizuki,,,,,
-T035_060,49446112a9fc15ff731a3bd6b96dabb7,01D9C9E7,,,Diretor de Som,,,,,
-T035_061,8a550fac6d7cc1c165455d4f58775497,01D9C9F6,,,Masafumi Kawamura,,,,,
-T035_062,ce53f88c361e8b1571fa3d31a8565354,01D9CA08,,,Compositor de Som,,,,,
-T035_063,0a941931b8aad8bd620d88798255f809,01D9CA17,,,Hajime Wakai,,,,,
-T035_064,4d8f276a79df18a0379dbaed0524e2af,01D9CA24,,,Programador de Som,,,,,
-T035_065,027cf044e9a7f7766f04663f46b32f85,01D9CA35,,,Mitsuhiro Hikino,,,,,
-T035_066,756b11fde65dc8154028869bdfed698d,01D9CA46,,,Programador do Sistema GB,,,,,
-T035_067,b670508f0813f7699240e21376979930,01D9CA5B,,,Tomohiro Kawase,,,,,
-T035_068,e107af61da1224356d547e56c9775675,01D9CA6B,,,Programador de Gerenciamento de Dados,,,,,
-T035_069,bcdcd2d4ecd8393f76fcac5319724c07,01D9CA86,,,Shunsaku Kitamura,,,,,
-T035_070,335793b64686863323c7f03f8ca64272,01D9CA98,,,Programador Assistente,,,,,
-T035_071,7df8d56a93bcc67e90318611ef2c7fd7,01D9CAAD,,,Masahiro Nitta,,,,,
-T035_072,d0ab364a20849dd9e9a07170823fd340,01D9CABC,,,Diretor de POKéMON 3D,,,,,
-T035_073,fef5a6d69ff476584d4272819f333ad0,01D9CAD1,,,Benimaru Ito,,,,,
-T035_074,03bc6ed8cfb2c8ec944f8acd87f84af7,01D9CADE,,,Modeladores de POKéMON,,,,,
-T035_075,36351c9e2226af83a700f55201614cb7,01D9CAEF,,,Hiroaki Takenaka,,,,,
-T035_076,4aa178b044efd2fbff51b72b8f31b7ec,01D9CB00,,,Jin Ikeda,,,,,
-T035_077,a02cf86a9d87294e1221ac5ac2121309,01D9CB0A,,,Daisuke Kageyama,,,,,
-T035_078,f2cc1b5fda8fb63dc8ec00176f830cfc,01D9CB1B,,,Junji Morii,,,,,
-T035_079,10eab14c6dbc811feea971646d288814,01D9CB27,,,Ryuichi Yamamoto,,,,,
-T035_080,03bc6ed8cfb2c8ec944f8acd87f84af7,01D9CB38,,,Modeladores de POKéMON,,,,,
-T035_081,9be372b2d11213b5de93cd88704df930,01D9CB49,,,Kazuo Yazawa,,,,,
-T035_082,8736d674bd4bbf0284c9dd454826652a,01D9CB56,,,Hiroaki Ito,,,,,
-T035_083,56826a80cd9c391c7ab443c691939582,01D9CB62,,,Shinichi Yoshikawa,,,,,
-T035_084,2a043dca45a5e03be2b98378cd9500c7,01D9CB75,,,Hikaru Jinguji,,,,,
-T035_085,8d6b408fe5b0868c9a1f3d308fa11bd1,01D9CB84,,,Kei Hoshiba,,,,,
-T035_086,03bc6ed8cfb2c8ec944f8acd87f84af7,01D9CB90,,,Modeladores de POKéMON,,,,,
-T035_087,9d7a09d49542a0c37c6304075dcf3afa,01D9CBA1,,,Toru Kurashige,,,,,
-T035_088,96be4de3339f2e7c44c8faed180f7175,01D9CBB0,,,Atsuko Ujiie,,,,,
-T035_089,4a4bfb347eff999e809f48c78cb94b2a,01D9CBBD,,,Yuichi Sawayama,,,,,
-T035_090,3fcbd227d1dbb332115f18e6a8d1953f,01D9CBCD,,,Jungo Suzuki,,,,,
-T035_091,99215d0b3f94ef9c7b287627e3e7b17c,01D9CBDA,,,Yosuke Hirata,,,,,
-T035_092,03bc6ed8cfb2c8ec944f8acd87f84af7,01D9CBE8,,,Modeladores de POKéMON,,,,,
-T035_093,c41c6e2f384f1aeb027d976561cf6e75,01D9CBF9,,,Ryuta Kusumi,,,,,
-T035_094,5ad415c9989ab36fc2a43d397aeca344,01D9CC06,,,Nachi Sugiyama,,,,,
-T035_095,7a7483ac860b17234767747e39e913b1,01D9CC15,,,Takemi Ichikawa,,,,,
-T035_096,1b60dc86af1a8dab123359d9ba57905e,01D9CC25,,,Sou Yoshimura,,,,,
-T035_097,defc97de5f10e2d31786280cb80dc603,01D9CC33,,,Masahiro Abeki,,,,,
-T035_098,03bc6ed8cfb2c8ec944f8acd87f84af7,01D9CC42,,,Modeladores de POKéMON,,,,,
-T035_099,9d5eb0df61bcd5a44455c82857172ca0,01D9CC53,,,Tomohiro Sato,,,,,
-T035_100,47e83c441bc558bb8acc55c12254cb03,01D9CC61,,,Yuji Kawarada,,,,,
-T035_101,057427e21ccbfee018bfba0806284e92,01D9CC6F,,,Junko Ariga,,,,,
-T035_102,316e5f83d9875df9f2f7caad1477fdd6,01D9CC7B,,,Yoshiyuki Tagawa,,,,,
-T035_103,844d39cc9bf05ecb26c65325200264a3,01D9CC8C,,,Voz do Pikachu,,,,,
-T035_104,d7291aa6120453772c594da3529baab7,01D9CC9A,,,Ikue Otani,,,,,
-T035_105,994936020a5fe23f01dbbab7abd14d1f,01D9CCA5,,,Locutor do Estádio,,,,,
-T035_106,7ee3f22b4547b90b5a29c803c90043af,01D9CCB7,,,Ted Lewis,,,,,
-T035_108,0ffb928bf5d2b9a8721642358810369d,01D9CCC2,,,Design Original do Jogo,,,,,
-T035_109,14585776af6cf08bf24dd0ca129546e5,01D9CCD7,,,Satoshi Tajiri,,,,,
-T035_110,47f4ffba071ddfafa042e0d411d4d51b,01D9CCE6,,,Assessoria e Trilha Sonora Original,,,,,
-T035_111,d43c2292e430b9302ff3c1542780235f,01D9CD02,,,Junichi Masuda,,,,,
-T035_112,0c11d3b56b4434f335317f2b148e339b,01D9CD11,,,Assessoria e Design Original de Personagens,,,,,
-T035_113,134054162f01d57a36211d918659d02c,01D9CD38,,,Shigeki Morimoto,,,,,
-T035_114,8537c10e267711d5e2d0fa47495dd245,01D9CD49,,,Design Original de Personagens,,,,,
-T035_115,39c2990de57eea9fdf673e5e4dca222a,01D9CD63,,,e Arte dos Personagens,,,,,
-T035_116,f7b6cfb736c1f138b1669298ab4da805,01D9CD73,,,Ken Sugimori,,,,,
-T035_117,8537c10e267711d5e2d0fa47495dd245,01D9CD80,,,Design Original de Personagens,,,,,
-T035_118,4ae28d33e18ae32b2b9db208ba60467e,01D9CD9A,,,Motofumi Fujiwara,,,,,
-T035_119,cef94a7c898919e66b5cf9deae836aa3,01D9CDAC,,,Hironobu Yoshida,,,,,
-T035_120,4b651bd249a4106b7af7830b6c52c11c,01D9CDBD,,,Satoshi Ota,,,,,
-T035_121,8537c10e267711d5e2d0fa47495dd245,01D9CDC9,,,Design Original de Personagens,,,,,
-T035_122,1c8c1e00b5cff672a5facfd19798845f,01D9CDE3,,,Atsuko Nishida,,,,,
-T035_123,36a94d48115c16a736f0545d5132cea8,01D9CDF2,,,Muneo Saito,,,,,
-T035_124,401a472a57e2b0bade416d6d9023e33a,01D9CDFE,,,Rena Yoshikawa,,,,,
-T035_125,8ac836af7d9b979587d7f0aea41bed31,01D9CE0D,,,Consultor,,,,,
-T035_126,c9f07a28ef5d0ff84027e17477c33855,01D9CE15,,,Koji Nishino,,,,,
-T035_127,35f35fe579c03a9a6a217efff2494bb4,01D9CE22,,,Coordenação,,,,,
-T035_128,73cb569fe185f355c8ce168e8e258db9,01D9CE2F,,,Hiroyuki Jinnai,,,,,
-T035_129,7bd4b73c79922cf78905cc544816edd9,01D9CE3F,,,Assistentes de Coordenação,,,,,
-T035_130,a520cfdb771300835d8e66797cef99cd,01D9CE57,,,Gakuji Nomoto,,,,,
-T035_131,16b32025cbeae492fe09a3532bc289d2,01D9CE65,,,Hiroki Enomoto,,,,,
-T035_132,bc7cf6aea611593fa9d5a76dccdefe5f,01D9CE74,,,Supervisor de Personagens,,,,,
-T035_133,48d57c9c3e75196a9150d87c15bf453e,01D9CE89,,,Yoichi Kotabe,,,,,
-T035_134,f501295747bfdfcc106717f0de530875,01D9CE97,,,Gerenciamento do Progresso,,,,,
-T035_135,e0575f48fb8afb43b7ccbb095476994c,01D9CEAB,,,Shinichi Todori,,,,,
-T035_136,57237d7a3395931b1fa0067149455331,01D9CEBB,,,Keizo Kato,,,,,
-T035_137,40d2d6f5a1dfde1a3b5ba2a70377fa0f,01D9CEC6,,,Produtores,,,,,
-T035_138,64d565bb8b424884e35466dc292eebe3,01D9CED0,,,Kenji Miki,,,,,
-T035_139,ec351da82679cf1dad158818a229c6a5,01D9CEDB,,,Tsunekazu Ishihara,,,,,
-T035_140,7a559781c9e448117d62037eb6ccfd7f,01D9CEEE,,,Satoru Iwata,,,,,
-T035_141,87e55beee44bcc48092172ba8150b767,01D9CEFB,,,Shigeru Miyamoto,,,,,
-T035_142,b78a3f8bc5b42de127497572fc5fa277,01D9CF0C,,,Produtor Executivo,,,,,
-T035_143,6db9ab6412e5d55579644695a5e4fea9,01D9CF1F,,,Hiroshi Yamauchi,,,,,
-T035_145,fec5f90e9985e1f7b8cc6752739ce9b1,01D9CF31,,,Suporte Técnico,,,,,
-T035_146,a4eaeee2ed8ca310ea94f4bda932a91b,01D9CF43,,,Yoshihito Ikebata,,,,,
-T035_154,a193d1095e33c2184081e24530e82aa1,01D9CF5C,,,POKéMON ESTÁDIO,,,,,
-T035_155,8f7f93630c366dc55aec88eb8e9640d0,01D9CF6C,,,EQUIPE,,,,,
-T035_157,ef88a1868defad161537d6f6424123f6,01D9CF73,,,Yasunari Nishida,,,,,
-T035_158,e147c757098abd079db317c0aa4292ac,01D9CF84,,,Kensuke Tanabe,,,,,
-T035_159,7d0894eb8652337a485531134dcf2ce6,01D9CF93,,,Makoto Wada,,,,,
-T035_160,ee023e896968494a221bb3a9d60e62a7,01D9CF9F,,,Shigefumi Hino,,,,,
-T035_161,758893908077799aef4c903750ecf547,01D9CFAE,,,Masanao Arimoto,,,,,
-T035_162,2f67d1b0579c3b1b128fc7d82fc277bf,01D9CFBE,,,Yasushi Matsubara,,,,,
-T035_163,37295d0754874a8c42cf0adc7d6590b3,01D9CFD0,,,Tomoaki Nakahara,,,,,
-T035_164,60c8bbd4d88c2039a8a2dc84db740447,01D9CFE1,,,Noriko Ikegawa,,,,,
-T035_165,2cbf791e1a018dbf5b19066e75c18f88,01D9CFF0,,,Ryuji Kobayashi,,,,,
-T035_166,59129c26221fdb1a28955e5060882c21,01D9D000,,,Makoto Tanaka,,,,,
-T035_167,16698bcf62612334221b11293a6bc3fa,01D9D00E,,,Hideaki Shimizu,,,,,
-T035_168,4d240a7b39b41b0a954bc7a05b1ecfbb,01D9D01E,,,Kenta Nagata,,,,,
-T035_169,a543902c62454677a1ba5c0c5f3a6ede,01D9D02B,,,Toru Minegishi,,,,,
-T035_173,1a9a2911669005d68bb771205d69cc21,01D9D03D,,,Hitoshi Kobayashi,,,,,
-T035_174,a0840966ab7fcc039edc9cb04fad8cf5,01D9D04F,,,Akira Yamazaki,,,,,
-T035_175,7d33dde5408ca3a41f2960eae969224b,01D9D05E,,,Shizu Higashiyama,,,,,
-T035_176,26538147a95e4a5130bf892f13b77a18,01D9D070,,,Takeshi Iizuka,,,,,
-T035_177,64b605a84a89e49843d905ac107b0b31,01D9D07F,,,Hajime Kuroyanagi,,,,,
-T035_178,40d8e12c00118679d0ca5d7af7afbe00,01D9D091,,,Tomoaki Imakuni,,,,,
-T035_179,21c155971c45dd7c880a6f1436234f54,01D9D0A1,,,Mitsuteru Sato,,,,,
-T035_180,486393f0fe65d84d6237895a0709acc2,01D9D0B0,,,Satomi Kokubo,,,,,
-T035_181,e23080363b0f362eda1d22dac1ecb603,01D9D0BE,,,Akira Matsumoto,,,,,
-T035_182,e18db944e098905d718d0f6e6017134b,01D9D0CE,,,Masaya Kano,,,,,
-T035_183,15567ffb97f91869828d085ff3dc688a,01D9D0DA,,,Masato Nagashima,,,,,
-T035_184,3acb3fbfe2088b8405f088c1d660cb31,01D9D0EB,,,Ken Ikuji,,,,,
-T035_185,6a9e10d5f1c60408369bf506af817479,01D9D0F5,,,Naotoshi Shike,,,,,
-T035_186,a8241564585d6eac36237ecef7000bbb,01D9D104,,,Kazumi Nishino,,,,,
-T035_187,04322ab906815c0ff8930d2964b98e0e,01D9D113,,,Hiroshi Ishikawa,,,,,
-T035_188,9ca5c964a77a3f3bda1fa605a27a89bb,01D9D124,,,Tomomi Takeda,,,,,
-T035_189,08ebed996235e462f6462c3d8f566486,01D9D132,,,Hideki Ono,,,,,
-T035_190,cfc735ecf664a2bf7dea62b105d0813c,01D9D13D,,,Shinya Ohata,,,,,
-T035_191,b14f8701a7630c62bf7bf171b3d061c5,01D9D14A,,,Shigeo Kushida,,,,,
-T035_192,c60ae4d1b664f007683c14e009619f4d,01D9D159,,,Akiko Shibata,,,,,
-T035_193,fd42f06adbbcccf7119649fc98424183,01D9D167,,,Akio Shibutani,,,,,
-T035_194,b8389a69d9395c8177fde82207ab555a,01D9D176,,,Yukio Seike,,,,,
-T035_195,636f67985f2b9ecb60f9fec931557568,01D9D182,,,Tomono Nishigori,,,,,
-T035_196,f1a32eb95a7a7b0f2b97b23e55ad9fe7,01D9D193,,,Hiroyuki Fujiwara,,,,,
-T035_197,3bbe512e833819a3122417592b7ceb72,01D9D1A5,,,Kenji Matsuura,,,,,
-T035_198,5145f53edd1c5948d9701d2f20b70b8f,01D9D1B4,,,Junpei Mizusaki,,,,,
-T035_199,d9073def8f2087f685d72a97d53b614f,01D9D1C4,,,Mari Yamasaki,,,,,
-T035_200,9e97bb85b10c979ddf432d4c6cee5dfe,01D9D1D2,,,Hideo Yamato,,,,,
-T035_201,0786258532ed028787c613a44d730391,01D9D1DF,,,Tomoyoshi Yamane,,,,,
-T035_202,e445238b1235523a746d4a7cdbc4883c,01D9D1F0,,,Shinya Sano,,,,,
-T035_203,8a866e80ce0c21f296d603c35406b580,01D9D1FC,,,Takashi Ohishi,,,,,
-T035_207,0238fd891f9dd55115c78beb7e40e0d8,01D9D20E,,,Kazuo Koshima,,,,,
-T035_208,a2393814f2c4f349f73e46ecba821e41,01D9D21C,,,Yuji Kimijima,,,,,
-T035_209,8c7536f1e2f8f58f78d10ba6a898c31a,01D9D22A,,,Kenichiro Ashida,,,,,
-T035_210,4bcfafc64d33e3da2d12e3ab5016d8f8,01D9D23B,,,Kazunori Koshiishi,,,,,
-T035_211,1e4c3ee64e21379bd12e2fc626532cae,01D9D24E,,,Koji Mitsunari,,,,,
-T035_215,99173c61f1980eaecb54a2383a45de19,01D9D260,,,Takashi Sakuma,,,,,
-T035_216,994123b2d36b718a76c0dcadfe08565b,01D9D26F,,,Koichi Koyasu,,,,,
-T035_217,1e2d47ae3d82152cd1edd673c3ed7665,01D9D27D,,,Satoshi Kikkawa,,,,,
-T035_218,763347475d3f545970437fbf287ca94b,01D9D28D,,,Shigefumi Kawase,,,,,
-T035_219,d218f54a11293c880612e81d1746e3c9,01D9D29E,,,Jun Yamazaki,,,,,
-T035_220,4a9f8cbed6ccb159d5eb60953c24b99d,01D9D2AB,,,Chiharu Ito,,,,,
-T035_223,d1a8c0d37424023fb176e7d638cfec44,01D9D2B9,,,Hirohito Yoshimoto,,,,,
-T035_224,19fea099cc9cf407351f0db1df051503,01D9D2CC,,,Yoshinori Tanimoto,,,,,
-T035_225,fab202ffa3671f1efc30453db56b1180,01D9D2DF,,,Yasuki Tawaraishi,,,,,
-T035_228,fec5f90e9985e1f7b8cc6752739ce9b1,01D9D2F3,,,Suporte Técnico,,,,,
-T035_229,175009f4524b7b194b8789f997ba27e7,01D9D305,,,Hironobu Kakui,,,,,
-T035_230,3659481ce4524c703000a1d3a74801ff,01D9D314,,,Hiroyasu Sasano,,,,,
-T035_231,d445cb085145f5759e3b7f199861edc0,01D9D324,,,Yosuke Hamada,,,,,
-T035_232,4f18962745e123800a706c245a4fd5f0,01D9D332,,,Yoshinori Kiuchi,,,,,
-T035_233,138a035939194f66fa3dc12916cfdb4a,01D9D343,,,Shingo Okamoto,,,,,
-T035_234,20dba1c4451486f3148ee98fc0a2240e,01D9D352,,,Keisuke Matsui,,,,,
-T035_235,22eafe9d85615b865af9b5725ca4f1e2,01D9D361,,,Yoshinobu Mantani,,,,,
-T035_236,8f1a6eefd15fe599264a9fd0bd017f2d,01D9D373,,,Takuya Kuribayashi,,,,,
-T035_237,a603905470e2a5b8c13e96b579ef0dba,01D9D386,,,Depuração,,,,,
-T035_238,8beeec97b2be84e07c2c6fffd2203feb,01D9D38C,,,Super Mario Club NCL,,,,,
-T035_239,73d6a1cbbd5ca76a48d599231822b237,01D9D3A1,,,Naoki Inoue,,,,,
-T035_240,1b5bed87392e676c2eb52ac0e25fe0b9,01D9D3AD,,,Tadazumi Ueno,,,,,
-T035_241,572204e436d307c3a2a478decf2f2f2a,01D9D3BB,,,Yoshifumi Ogawa,,,,,
-T035_242,06e7d3ac04cba4f7c7f9ef0d71133efd,01D9D3CB,,,Hideki Katsui,,,,,
-T035_243,e9b71d2521048051e8b2dfe71c6e7239,01D9D3D9,,,Keiji Kawabe,,,,,
-T035_244,886defa7354db3c2f793a0aed155a911,01D9D3E6,,,Kayo Komaki,,,,,
-T035_245,cdb1efbe8d91ebecbb2f6ba09ee2992e,01D9D3F2,,,Junko Komaki,,,,,
-T035_246,c82f78b980c3c21149197790469034f7,01D9D3FF,,,Tomohiko Komada,,,,,
-T035_247,fa3a201698761fd8011658fc3243ae5d,01D9D40F,,,Teruko Shigeyama,,,,,
-T035_248,f5bf3cc572b9558a1b02f53bdb2ea989,01D9D420,,,Fumiaki Shimada,,,,,
-T035_249,aa3d53f7f6344777ab37aefbc15bff2f,01D9D430,,,Takuya Sugita,,,,,
-T035_250,cfbb784fff2c113f58485f21870be358,01D9D43E,,,Naoki Takami,,,,,
-T035_251,0519c928f4ec749fb90d4e88b1389abc,01D9D44B,,,Atsushi Tada,,,,,
-T035_252,8611a14ed38b6b8388ae9461dba510ca,01D9D458,,,Yuko Tokuyama,,,,,
-T035_253,3e947e72021a839469e59a03caf32449,01D9D466,,,Keiichiro Nishimoto,,,,,
-T035_254,bd4bdba1557d91da3e7a8ff008eb3763,01D9D47A,,,Satomi Hasuike,,,,,
-T035_255,b7876231c175faad647a6aacca42b4e1,01D9D489,,,Junya Hanai,,,,,
-T035_256,1d4eea5b6fc023ea6df4fa1f7e95c8a8,01D9D495,,,Tomoharu Hizakae,,,,,
-T035_257,48b455c24212ead08e1e6dbbaa0949b4,01D9D4A6,,,Yuji Fujisaki,,,,,
-T035_258,388a19260f5e3897085c0d96addc1f23,01D9D4B4,,,Toshimune Hosoi,,,,,
-T035_259,98a187cdf43c382ebf843261d1d1cd4d,01D9D4C4,,,Yoshihiro Maruyama,,,,,
-T035_260,0a685469dc83a73e0850903303c31915,01D9D4D7,,,Hifumi Miyazaki,,,,,
-T035_261,2c2a9cb73abb7e91739e2818601e63c5,01D9D4E7,,,Agradecimentos especiais,,,,,
-T035_262,724e9a4634ebdfdcd389693bcb56ede3,01D9D4F6,,,Katsuhito Yamauchi,,,,,
-T035_263,dc6527a230391e0b2719a8af3a849e06,01D9D509,,,Kenji Saiki,,,,,
-T035_264,204f7f5c59bef00bc253ac75999e3fcd,01D9D515,,,Takanao Kondo,,,,,
-T035_265,e56d75206d12f4cf0073b79dccd64b4e,01D9D523,,,Teruki Murakawa,,,,,
-T035_266,705b38a7e093a6353bc4e3551b71f0ab,01D9D533,,,Minoru Narita,,,,,
-T035_267,accea42b5d8d652027a02ddf10feb8da,01D9D541,,,Ai Mashima,,,,,
-T035_268,3aa5694295cf1dc1b44cb9e567460589,01D9D54C,,,Atsushi Tejima,,,,,
-T035_269,6b28cce379697c3d6cedeeb380cc738f,01D9D55B,,,Daisuke Tsujimura,,,,,
-T035_270,f1eabc4e8f1769ebda69872eafab458e,01D9D56D,,,Arte,,,,,
-T035_271,6f3e8e683b49e47ad154cff5c8802de7,01D9D575,,,Makoto Kano,,,,,
-T035_272,aecdf1f06c8006c7fc66220033a3cb1b,01D9D581,,,Naruhisa Kawano,,,,,
-T035_273,4ba5f2bef393cc464e32218dcc29be4f,01D9D591,,,Wataru Yamaguchi,,,,,
-T035_274,c7a8ca107cb0127b967d5b192210008d,01D9D5A2,,,Yusuke Nakano,,,,,
-T035_275,625f36671220df82807d8a9323bb9630,01D9D5B0,,,Masanori Sato,,,,,
-T035_276,1e846981fd0567e53dbd1362ca473375,01D9D5BE,,,Michiyo Ohshio,,,,,
-T035_277,41edea6f63892606ebf46245af91b2d3,01D9D5CD,,,Masao Kamada,,,,,
-T035_278,da2742e18a0410c04400537028141ef5,01D9D5DA,,,Yoshitomo Kitamura,,,,,
-T035_279,f0aca97efd4b8f0e72cebec4e3c6009f,01D9D5ED,,,Editor do Manual,,,,,
-T035_280,5f4acf86da1682b3155fb536d46ac234,01D9D5FB,,,Naoyuki Kayama,,,,,
-T035_284,1ccf45d3e1f6af94889da0e3ec197887,01D9D60D,,,Coordenação nos EUA,,,,,
-T035_285,ddcb64a41e73ad9325e295078edcfa03,01D9D61D,,,Gail Tilden,,,,,
-T035_286,d6a407b6826f87c69d2d56539f981897,01D9D629,,,Hiro Nakamura,,,,,
-T035_287,cd26034171d45052ff1e59ebe2f07fa6,01D9D637,,,Seth McMahill,,,,,
-T035_288,d8e995a378553f8da9c98fc33a604ca5,01D9D645,,,Hiroto Alexander,,,,,
-T035_289,b6ae8543abe378276733a53eb58dfe7c,01D9D656,,,Kiyohiko Ando,,,,,
-T035_293,e0f1691bdb67d9859e5a6a8d7c26e6a1,01D9D667,,,Editor de Texto,,,,,
-T035_294,1a7cef93f20dc013ecf792d93c11f3e3,01D9D673,,,Michelle Powers,,,,,
-T035_295,23ce2f1484ad21a1804bce49972d4eac,01D9D683,,,Teresa Lillygren,,,,,
-T035_298,706ea4c27793360dd9a71d7648d9582b,01D9D696,,,Tradução do Texto,,,,,
-T035_299,f402198ae9cceed839bc4c72c89326ca,01D9D6A7,,,Nob Ogasawara,,,,,
-T035_303,bd5bf55579109736c1e667aae44e2b09,01D9D6B8,,,Testes do Produto,,,,,
-T035_304,2b3dc25af56c48e343984729ea4a7725,01D9D6C8,,,Michael Kelbaugh,,,,,
-T035_305,b092fed391037cfc08ca3a837750d3c1,01D9D6D9,,,Kyle Hudson,,,,,
-T035_306,a59ca41bb581231646df095a32e82231,01D9D6E5,,,Randy Shoemake,,,,,
-T035_307,64cd29f6817208053070e253d37fc6ed,01D9D6F4,,,Joel Simon,,,,,
-T035_308,23ce2f1484ad21a1804bce49972d4eac,01D9D6FF,,,Teresa Lillygren,,,,,
+Ele não pode ser trocado.","Die Daten dieses POKéMON sind beschädigt.
+Es kann nicht getauscht werden.",,"Les données de ce POKéMON sont altérées.
+Il ne peut pas être échangé.",,
+T035_000,7c5ba892645af8d7dba520e3978c726f,01D9C614,,,Diretor,Direktor,,Réalisateur,,
+T035_001,a6e319f99468eec7316535e15eaa1187,01D9C61D,,,Takao Shimizu,Takao Shimizu,,Takao Shimizu,,
+T035_002,3e921f05c001b42332f3e344a8172d84,01D9C62B,,,Diretor de Arte,Art Director,,Directeur artistique,,
+T035_003,3b82922452937cec2946e55dc30138dc,01D9C638,,,Tatsuya Hishida,Tatsuya Hishida,,Tatsuya Hishida,,
+T035_004,8471f826c93a936e68c2ca193e2960ed,01D9C648,,,Diretores de CG 3D,3D-CG-Regie,,Directeurs 3D-CG,,
+T035_005,5d7d666074c020373802a9e58ee8b37f,01D9C658,,,Shinya Takahashi,Shinya Takahashi,,Shinya Takahashi,,
+T035_006,663ebb5148e444288641e735d5773b1c,01D9C669,,,Tsuyoshi Watanabe,Tsuyoshi Watanabe,,Tsuyoshi Watanabe,,
+T035_007,517bb983e0cb859d3cfc4c684d2d3d90,01D9C67B,,,Diretor de Programação,Programmdirektor,,Directeur de programmation,,
+T035_008,9ba273a37d8e79a14b8068040f53870b,01D9C68C,,,Tsutomu Kaneshige,Tsutomu Kaneshige,,Tsutomu Kaneshige,,
+T035_009,7c149da7275d03d5babc67f6f8ca7a5a,01D9C69E,,,Programador da Cena de Batalha,Programmierer Kampfszenen,,Programmeur des scènes de combat,,
+T035_010,0a5a4ab24a5509e2ee47189b2e716342,01D9C6B6,,,Kenji Yamamoto,Kenji Yamamoto,,Kenji Yamamoto,,
+T035_011,97474751b06cd18e63273781945fbe1e,01D9C6C5,,,Programador de Efeitos de Batalha,Programmierer Kampfeffekte,,Programmeur des effets de combat,,
+T035_012,ad3410ecc850ba4745d877cce04d3495,01D9C6DF,,,Yasuhiro Kawaguchi,Yasuhiro Kawaguchi,,Yasuhiro Kawaguchi,,
+T035_013,66c88d7189e1b8cce75486799ebbb14d,01D9C6F2,,,Programador do Sistema de Batalha,Programmierer Kampfsystem,,Programmeur du système de combat,,
+T035_014,7ee5fdb62f7fab560654a41420bb4fb4,01D9C70B,,,Satoru Osako,Satoru Osako,,Satoru Osako,,
+T035_015,23a62e825d6b27b59f8330dfe8ee9658,01D9C718,,,Programadores de 2D,2D-Programmierer,,Programmeurs 2D,,
+T035_016,86851993ef73855fbfe9f82431456ee9,01D9C727,,,Yuzuru Ogawa,Yuzuru Ogawa,,Yuzuru Ogawa,,
+T035_017,0df135ee8b40c4facc6a16d48a2724ee,01D9C734,,,Eiichi Shirakawa,Eiichi Shirakawa,,Eiichi Shirakawa,,
+T035_018,7469f1d79b0b45c0849fcb26e720b5ef,01D9C745,,,Programador do Laboratório POKéMON,Programmierer POKéMON-Labor,,Programmeur du labo POKéMON,,
+T035_019,cfbbbbc5ae5549b164e24d6a15824ee8,01D9C75D,,,Shiro Mouri,Shiro Mouri,,Shiro Mouri,,
+T035_020,159d349d1123d159e27986dccb163119,01D9C769,,,Programadores de Minijogos,Mini-Spiel-Programmierer,,Programmeurs des mini-jeux,,
+T035_021,48cd70da6cd0a9384f0b04d7bab1de86,01D9C77F,,,Yoshikazu Yamashita,Yoshikazu Yamashita,,Yoshikazu Yamashita,,
+T035_022,af64382849b1568b4745010b26ceceb0,01D9C793,,,Naoya Morimura,Naoya Morimura,,Naoya Morimura,,
+T035_023,084d50c7d6c9de3538afbd526cf459c3,01D9C7A2,,,Jyunya Kameda,Jyunya Kameda,,Jyunya Kameda,,
+T035_024,8c3f8ab3daa3df11e57cf3667f74fb6d,01D9C7B0,,,Designers de CG 2D,2D-CG-Designer,,Graphistes 2D,,
+T035_025,284a311333a82023177f5dc36b7af59c,01D9C7BF,,,Tokihiko Toyoda,Tokihiko Toyoda,,Tokihiko Toyoda,,
+T035_026,e86b93d095842a3a1cd159d016612098,01D9C7CF,,,Ren Uehara,Ren Uehara,,Ren Uehara,,
+T035_027,3600e78ff0930b9560a5af8313c2b03c,01D9C7DA,,,Yo Ohnishi,Yo Ohnishi,,Yo Ohnishi,,
+T035_029,59a821088670feb6c242e3f4595552c4,01D9C7E6,,,Yusuke Akifusa,Yusuke Akifusa,,Yusuke Akifusa,,
+T035_030,57e40fd605c9b1c18bd63a249b51f1da,01D9C7F5,,,Akiko Hirono,Akiko Hirono,,Akiko Hirono,,
+T035_031,4cfafb244419975ea42d8edc8def6eb9,01D9C802,,,Kenta Motokura,Kenta Motokura,,Kenta Motokura,,
+T035_032,7ca900b9ddfed1d8b562c7f6f7689f1d,01D9C811,,,Designers de CG 3D,3D-CG-Designer,,Graphistes 3D-CG,,
+T035_033,4323d141897e6a094f9d1204b74ede40,01D9C821,,,Makoto Miyanaga,Makoto Miyanaga,,Makoto Miyanaga,,
+T035_034,d051327301192626f89ccb37a4349ba3,01D9C831,,,Hiroshi Matsunaga,Hiroshi Matsunaga,,Hiroshi Matsunaga,,
+T035_036,b7839781d9549c66b7bca8c40e8b79cd,01D9C844,,,Emi Tomita,Emi Tomita,,Emi Tomita,,
+T035_037,d0441e9c9b4dc7dedd8f4142d9c67269,01D9C84F,,,Hirotake Ohtsubo,Hirotake Ohtsubo,,Hirotake Ohtsubo,,
+T035_038,801c3aa6474ce0daa8b373955f6349ed,01D9C860,,,Hidekazu Ohta,Hidekazu Ohta,,Hidekazu Ohta,,
+T035_039,c31d3e1dc3ec7198307cf4bda714e9b7,01D9C86E,,,Satomi Maekawa,Satomi Maekawa,,Satomi Maekawa,,
+T035_040,d02f603765e044f82eb4b5ad94fb8a94,01D9C87D,,,Yoshiyuki Oyama,Yoshiyuki Oyama,,Yoshiyuki Oyama,,
+T035_041,840ac8f10a603e2026062db1d9a2e92a,01D9C88D,,,Designers de Efeitos de Batalha,Designer Kampfeffekte,,Graphistes des effets de combat,,
+T035_042,4fb480374745d69bb90cf2c0552c3c5e,01D9C8A6,,,Tomoaki Kuroume,Tomoaki Kuroume,,Tomoaki Kuroume,,
+T035_043,910fb98398dd934d3d229ec2eba92c13,01D9C8B6,,,Keijiro Inoue,Keijiro Inoue,,Keijiro Inoue,,
+T035_044,b8de8fb02a137431b475fd5ea76ee6ba,01D9C8C4,,,Diretor de Dados de Batalha,Leiter Kampfdaten,,Directeur des données de combat,,
+T035_045,a07b08fcfde8bc35c62d545fb49719f2,01D9C8D9,,,Yasuyuki Ohyagi,Yasuyuki Ohyagi,,Yasuyuki Ohyagi,,
+T035_046,8b621d6496c9cf76c3019fb638e585b0,01D9C8E9,,,Designers de Dados de Batalha,Designer Kampfdaten,,Graphistes des données de combat,,
+T035_047,01a8c1dddaf11ebabd3f5ee50b1ad40a,01D9C8FF,,,Koji Doi,Koji Doi,,Koji Doi,,
+T035_048,aaa7380b62646df147cdba2c231f8c02,01D9C908,,,Yasuhiro Suenaga,Yasuhiro Suenaga,,Yasuhiro Suenaga,,
+T035_049,72f6776cecafa33e7c37a867776526ca,01D9C919,,,Diretor de Sequência de Batalha,Leiter Kampfabfolge,,Directeur des séquences de combat,,
+T035_050,75fed47de11e96483d5d6a5ef64355a1,01D9C932,,,Kimiharu Hyodo,Kimiharu Hyodo,,Kimiharu Hyodo,,
+T035_051,76b6aa6c7c8d2200df45e2fc28a56011,01D9C941,,,Designers de Sequência de Batalha,Designer Kampfabfolge,,Graphistes des séquences de combat,,
+T035_052,ecb478e909681749e93e1c885eb8eaf0,01D9C95B,,,Naotaka Matsumoto,Naotaka Matsumoto,,Naotaka Matsumoto,,
+T035_053,24184c879851bab97459bb9cd2aaa6ce,01D9C96D,,,Seiji Ochiba,Seiji Ochiba,,Seiji Ochiba,,
+T035_054,99fed9acf3bfe5ca48601ede0d7f0b26,01D9C97A,,,Norihide Okamura,Norihide Okamura,,Norihide Okamura,,
+T035_055,44ab2008ccdfce882850e6e29c740fe0,01D9C98B,,,Norihiko Morikawa,Norihiko Morikawa,,Norihiko Morikawa,,
+T035_056,7621960a3156bbd14d1da5303ff9ec40,01D9C99D,,,Diretor de Classe POKéMON,Leiter POKéMON-Klassen,,Directeur du cours POKéMON,,
+T035_057,cb4a854f5e0ddaad4f4bccae8a09f8f4,01D9C9B4,,,Hajime Takahashi,Hajime Takahashi,,Hajime Takahashi,,
+T035_058,de6693b053de1635069d6165cf2d83b8,01D9C9C5,,,Diretor de Minijogos,Leiter Mini-Spiele,,Directeur des mini-jeux,,
+T035_059,47f24eae1d440ff515539c46f5764892,01D9C9D8,,,Kiyoshi Mizuki,Kiyoshi Mizuki,,Kiyoshi Mizuki,,
+T035_060,49446112a9fc15ff731a3bd6b96dabb7,01D9C9E7,,,Diretor de Som,Tonregie,,Directeur du son,,
+T035_061,8a550fac6d7cc1c165455d4f58775497,01D9C9F6,,,Masafumi Kawamura,Masafumi Kawamura,,Masafumi Kawamura,,
+T035_062,ce53f88c361e8b1571fa3d31a8565354,01D9CA08,,,Compositor de Som,Komponist,,Compositeur,,
+T035_063,0a941931b8aad8bd620d88798255f809,01D9CA17,,,Hajime Wakai,Hajime Wakai,,Hajime Wakai,,
+T035_064,4d8f276a79df18a0379dbaed0524e2af,01D9CA24,,,Programador de Som,Tonprogrammierer,,Programmeur du son,,
+T035_065,027cf044e9a7f7766f04663f46b32f85,01D9CA35,,,Mitsuhiro Hikino,Mitsuhiro Hikino,,Mitsuhiro Hikino,,
+T035_066,756b11fde65dc8154028869bdfed698d,01D9CA46,,,Programador do Sistema GB,Programmierer GB-System,,Programmeur du système GB,,
+T035_067,b670508f0813f7699240e21376979930,01D9CA5B,,,Tomohiro Kawase,Tomohiro Kawase,,Tomohiro Kawase,,
+T035_068,e107af61da1224356d547e56c9775675,01D9CA6B,,,Programador de Gerenciamento de Dados,Programmierer Datenverwaltung,,Programmeur de la gestion des données,,
+T035_069,bcdcd2d4ecd8393f76fcac5319724c07,01D9CA86,,,Shunsaku Kitamura,Shunsaku Kitamura,,Shunsaku Kitamura,,
+T035_070,335793b64686863323c7f03f8ca64272,01D9CA98,,,Programador Assistente,Assistenz Programmierer,,Programmeur assistant,,
+T035_071,7df8d56a93bcc67e90318611ef2c7fd7,01D9CAAD,,,Masahiro Nitta,Masahiro Nitta,,Masahiro Nitta,,
+T035_072,d0ab364a20849dd9e9a07170823fd340,01D9CABC,,,Diretor de POKéMON 3D,Leiter 3D-POKéMON,,Directeur des POKéMON 3D,,
+T035_073,fef5a6d69ff476584d4272819f333ad0,01D9CAD1,,,Benimaru Ito,Benimaru Ito,,Benimaru Ito,,
+T035_074,03bc6ed8cfb2c8ec944f8acd87f84af7,01D9CADE,,,Modeladores de POKéMON,POKéMON-Modellierer,,Modeleurs POKéMON,,
+T035_075,36351c9e2226af83a700f55201614cb7,01D9CAEF,,,Hiroaki Takenaka,Hiroaki Takenaka,,Hiroaki Takenaka,,
+T035_076,4aa178b044efd2fbff51b72b8f31b7ec,01D9CB00,,,Jin Ikeda,Jin Ikeda,,Jin Ikeda,,
+T035_077,a02cf86a9d87294e1221ac5ac2121309,01D9CB0A,,,Daisuke Kageyama,Daisuke Kageyama,,Daisuke Kageyama,,
+T035_078,f2cc1b5fda8fb63dc8ec00176f830cfc,01D9CB1B,,,Junji Morii,Junji Morii,,Junji Morii,,
+T035_079,10eab14c6dbc811feea971646d288814,01D9CB27,,,Ryuichi Yamamoto,Ryuichi Yamamoto,,Ryuichi Yamamoto,,
+T035_080,03bc6ed8cfb2c8ec944f8acd87f84af7,01D9CB38,,,Modeladores de POKéMON,POKéMON-Modellierer,,Modeleurs POKéMON,,
+T035_081,9be372b2d11213b5de93cd88704df930,01D9CB49,,,Kazuo Yazawa,Kazuo Yazawa,,Kazuo Yazawa,,
+T035_082,8736d674bd4bbf0284c9dd454826652a,01D9CB56,,,Hiroaki Ito,Hiroaki Ito,,Hiroaki Ito,,
+T035_083,56826a80cd9c391c7ab443c691939582,01D9CB62,,,Shinichi Yoshikawa,Shinichi Yoshikawa,,Shinichi Yoshikawa,,
+T035_084,2a043dca45a5e03be2b98378cd9500c7,01D9CB75,,,Hikaru Jinguji,Hikaru Jinguji,,Hikaru Jinguji,,
+T035_085,8d6b408fe5b0868c9a1f3d308fa11bd1,01D9CB84,,,Kei Hoshiba,Kei Hoshiba,,Kei Hoshiba,,
+T035_086,03bc6ed8cfb2c8ec944f8acd87f84af7,01D9CB90,,,Modeladores de POKéMON,POKéMON-Modellierer,,Modeleurs POKéMON,,
+T035_087,9d7a09d49542a0c37c6304075dcf3afa,01D9CBA1,,,Toru Kurashige,Toru Kurashige,,Toru Kurashige,,
+T035_088,96be4de3339f2e7c44c8faed180f7175,01D9CBB0,,,Atsuko Ujiie,Atsuko Ujiie,,Atsuko Ujiie,,
+T035_089,4a4bfb347eff999e809f48c78cb94b2a,01D9CBBD,,,Yuichi Sawayama,Yuichi Sawayama,,Yuichi Sawayama,,
+T035_090,3fcbd227d1dbb332115f18e6a8d1953f,01D9CBCD,,,Jungo Suzuki,Jungo Suzuki,,Jungo Suzuki,,
+T035_091,99215d0b3f94ef9c7b287627e3e7b17c,01D9CBDA,,,Yosuke Hirata,Yosuke Hirata,,Yosuke Hirata,,
+T035_092,03bc6ed8cfb2c8ec944f8acd87f84af7,01D9CBE8,,,Modeladores de POKéMON,POKéMON-Modellierer,,Modeleurs POKéMON,,
+T035_093,c41c6e2f384f1aeb027d976561cf6e75,01D9CBF9,,,Ryuta Kusumi,Ryuta Kusumi,,Ryuta Kusumi,,
+T035_094,5ad415c9989ab36fc2a43d397aeca344,01D9CC06,,,Nachi Sugiyama,Nachi Sugiyama,,Nachi Sugiyama,,
+T035_095,7a7483ac860b17234767747e39e913b1,01D9CC15,,,Takemi Ichikawa,Takemi Ichikawa,,Takemi Ichikawa,,
+T035_096,1b60dc86af1a8dab123359d9ba57905e,01D9CC25,,,Sou Yoshimura,Sou Yoshimura,,Sou Yoshimura,,
+T035_097,defc97de5f10e2d31786280cb80dc603,01D9CC33,,,Masahiro Abeki,Masahiro Abeki,,Masahiro Abeki,,
+T035_098,03bc6ed8cfb2c8ec944f8acd87f84af7,01D9CC42,,,Modeladores de POKéMON,POKéMON-Modellierer,,Modeleurs POKéMON,,
+T035_099,9d5eb0df61bcd5a44455c82857172ca0,01D9CC53,,,Tomohiro Sato,Tomohiro Sato,,Tomohiro Sato,,
+T035_100,47e83c441bc558bb8acc55c12254cb03,01D9CC61,,,Yuji Kawarada,Yuji Kawarada,,Yuji Kawarada,,
+T035_101,057427e21ccbfee018bfba0806284e92,01D9CC6F,,,Junko Ariga,Junko Ariga,,Junko Ariga,,
+T035_102,316e5f83d9875df9f2f7caad1477fdd6,01D9CC7B,,,Yoshiyuki Tagawa,Yoshiyuki Tagawa,,Yoshiyuki Tagawa,,
+T035_103,844d39cc9bf05ecb26c65325200264a3,01D9CC8C,,,Voz do Pikachu,PIKACHU-Stimme,,Voix de Pikachu,,
+T035_104,d7291aa6120453772c594da3529baab7,01D9CC9A,,,Ikue Otani,Ikue Otani,,Ikue Otani,,
+T035_105,994936020a5fe23f01dbbab7abd14d1f,01D9CCA5,,,Locutor do Estádio,STADION-Ansager,,Annonceur du stade,,
+T035_106,7ee3f22b4547b90b5a29c803c90043af,01D9CCB7,,,Ted Lewis,Ted Lewis,,Ted Lewis,,
+T035_108,0ffb928bf5d2b9a8721642358810369d,01D9CCC2,,,Design Original do Jogo,Original-Spieldesign,,Conception du jeu original,,
+T035_109,14585776af6cf08bf24dd0ca129546e5,01D9CCD7,,,Satoshi Tajiri,Satoshi Tajiri,,Satoshi Tajiri,,
+T035_110,47f4ffba071ddfafa042e0d411d4d51b,01D9CCE6,,,Assessoria e Trilha Sonora Original,Beratung & Originalmusik,,Conseil et musique originale,,
+T035_111,d43c2292e430b9302ff3c1542780235f,01D9CD02,,,Junichi Masuda,Junichi Masuda,,Junichi Masuda,,
+T035_112,0c11d3b56b4434f335317f2b148e339b,01D9CD11,,,Assessoria e Design Original de Personagens,Beratung & Original-Charakterdesign,,Conseil et design des personnages originaux,,
+T035_113,134054162f01d57a36211d918659d02c,01D9CD38,,,Shigeki Morimoto,Shigeki Morimoto,,Shigeki Morimoto,,
+T035_114,8537c10e267711d5e2d0fa47495dd245,01D9CD49,,,Design Original de Personagens,Original-Charakterdesign,,Design des personnages originaux,,
+T035_115,39c2990de57eea9fdf673e5e4dca222a,01D9CD63,,,e Arte dos Personagens,& Charakter-Artwork,,& illustration des personnages,,
+T035_116,f7b6cfb736c1f138b1669298ab4da805,01D9CD73,,,Ken Sugimori,Ken Sugimori,,Ken Sugimori,,
+T035_117,8537c10e267711d5e2d0fa47495dd245,01D9CD80,,,Design Original de Personagens,Original-Charakterdesign,,Design des personnages originaux,,
+T035_118,4ae28d33e18ae32b2b9db208ba60467e,01D9CD9A,,,Motofumi Fujiwara,Motofumi Fujiwara,,Motofumi Fujiwara,,
+T035_119,cef94a7c898919e66b5cf9deae836aa3,01D9CDAC,,,Hironobu Yoshida,Hironobu Yoshida,,Hironobu Yoshida,,
+T035_120,4b651bd249a4106b7af7830b6c52c11c,01D9CDBD,,,Satoshi Ota,Satoshi Ota,,Satoshi Ota,,
+T035_121,8537c10e267711d5e2d0fa47495dd245,01D9CDC9,,,Design Original de Personagens,Original-Charakterdesign,,Design des personnages originaux,,
+T035_122,1c8c1e00b5cff672a5facfd19798845f,01D9CDE3,,,Atsuko Nishida,Atsuko Nishida,,Atsuko Nishida,,
+T035_123,36a94d48115c16a736f0545d5132cea8,01D9CDF2,,,Muneo Saito,Muneo Saito,,Muneo Saito,,
+T035_124,401a472a57e2b0bade416d6d9023e33a,01D9CDFE,,,Rena Yoshikawa,Rena Yoshikawa,,Rena Yoshikawa,,
+T035_125,8ac836af7d9b979587d7f0aea41bed31,01D9CE0D,,,Consultor,Berater,,Conseiller,,
+T035_126,c9f07a28ef5d0ff84027e17477c33855,01D9CE15,,,Koji Nishino,Koji Nishino,,Koji Nishino,,
+T035_127,35f35fe579c03a9a6a217efff2494bb4,01D9CE22,,,Coordenação,Koordination,,Coordination,,
+T035_128,73cb569fe185f355c8ce168e8e258db9,01D9CE2F,,,Hiroyuki Jinnai,Hiroyuki Jinnai,,Hiroyuki Jinnai,,
+T035_129,7bd4b73c79922cf78905cc544816edd9,01D9CE3F,,,Assistentes de Coordenação,Koordinationsassistenz,,Assistants de coordination,,
+T035_130,a520cfdb771300835d8e66797cef99cd,01D9CE57,,,Gakuji Nomoto,Gakuji Nomoto,,Gakuji Nomoto,,
+T035_131,16b32025cbeae492fe09a3532bc289d2,01D9CE65,,,Hiroki Enomoto,Hiroki Enomoto,,Hiroki Enomoto,,
+T035_132,bc7cf6aea611593fa9d5a76dccdefe5f,01D9CE74,,,Supervisor de Personagens,Charakter-Aufsicht,,Superviseur des personnages,,
+T035_133,48d57c9c3e75196a9150d87c15bf453e,01D9CE89,,,Yoichi Kotabe,Yoichi Kotabe,,Yoichi Kotabe,,
+T035_134,f501295747bfdfcc106717f0de530875,01D9CE97,,,Gerenciamento do Progresso,Fortschrittskontrolle,,Gestion de l'avancement,,
+T035_135,e0575f48fb8afb43b7ccbb095476994c,01D9CEAB,,,Shinichi Todori,Shinichi Todori,,Shinichi Todori,,
+T035_136,57237d7a3395931b1fa0067149455331,01D9CEBB,,,Keizo Kato,Keizo Kato,,Keizo Kato,,
+T035_137,40d2d6f5a1dfde1a3b5ba2a70377fa0f,01D9CEC6,,,Produtores,Produzenten,,Producteurs,,
+T035_138,64d565bb8b424884e35466dc292eebe3,01D9CED0,,,Kenji Miki,Kenji Miki,,Kenji Miki,,
+T035_139,ec351da82679cf1dad158818a229c6a5,01D9CEDB,,,Tsunekazu Ishihara,Tsunekazu Ishihara,,Tsunekazu Ishihara,,
+T035_140,7a559781c9e448117d62037eb6ccfd7f,01D9CEEE,,,Satoru Iwata,Satoru Iwata,,Satoru Iwata,,
+T035_141,87e55beee44bcc48092172ba8150b767,01D9CEFB,,,Shigeru Miyamoto,Shigeru Miyamoto,,Shigeru Miyamoto,,
+T035_142,b78a3f8bc5b42de127497572fc5fa277,01D9CF0C,,,Produtor Executivo,Ausführender Produzent,,Producteur exécutif,,
+T035_143,6db9ab6412e5d55579644695a5e4fea9,01D9CF1F,,,Hiroshi Yamauchi,Hiroshi Yamauchi,,Hiroshi Yamauchi,,
+T035_145,fec5f90e9985e1f7b8cc6752739ce9b1,01D9CF31,,,Suporte Técnico,Technische Unterstützung,,Support technique,,
+T035_146,a4eaeee2ed8ca310ea94f4bda932a91b,01D9CF43,,,Yoshihito Ikebata,Yoshihito Ikebata,,Yoshihito Ikebata,,
+T035_154,a193d1095e33c2184081e24530e82aa1,01D9CF5C,,,POKéMON ESTÁDIO,POKéMON STADIUM,,POKéMON STADIUM,,
+T035_155,8f7f93630c366dc55aec88eb8e9640d0,01D9CF6C,,,EQUIPE,Mitarbeiter,,Équipe,,
+T035_157,ef88a1868defad161537d6f6424123f6,01D9CF73,,,Yasunari Nishida,Yasunari Nishida,,Yasunari Nishida,,
+T035_158,e147c757098abd079db317c0aa4292ac,01D9CF84,,,Kensuke Tanabe,Kensuke Tanabe,,Kensuke Tanabe,,
+T035_159,7d0894eb8652337a485531134dcf2ce6,01D9CF93,,,Makoto Wada,Makoto Wada,,Makoto Wada,,
+T035_160,ee023e896968494a221bb3a9d60e62a7,01D9CF9F,,,Shigefumi Hino,Shigefumi Hino,,Shigefumi Hino,,
+T035_161,758893908077799aef4c903750ecf547,01D9CFAE,,,Masanao Arimoto,Masanao Arimoto,,Masanao Arimoto,,
+T035_162,2f67d1b0579c3b1b128fc7d82fc277bf,01D9CFBE,,,Yasushi Matsubara,Yasushi Matsubara,,Yasushi Matsubara,,
+T035_163,37295d0754874a8c42cf0adc7d6590b3,01D9CFD0,,,Tomoaki Nakahara,Tomoaki Nakahara,,Tomoaki Nakahara,,
+T035_164,60c8bbd4d88c2039a8a2dc84db740447,01D9CFE1,,,Noriko Ikegawa,Noriko Ikegawa,,Noriko Ikegawa,,
+T035_165,2cbf791e1a018dbf5b19066e75c18f88,01D9CFF0,,,Ryuji Kobayashi,Ryuji Kobayashi,,Ryuji Kobayashi,,
+T035_166,59129c26221fdb1a28955e5060882c21,01D9D000,,,Makoto Tanaka,Makoto Tanaka,,Makoto Tanaka,,
+T035_167,16698bcf62612334221b11293a6bc3fa,01D9D00E,,,Hideaki Shimizu,Hideaki Shimizu,,Hideaki Shimizu,,
+T035_168,4d240a7b39b41b0a954bc7a05b1ecfbb,01D9D01E,,,Kenta Nagata,Kenta Nagata,,Kenta Nagata,,
+T035_169,a543902c62454677a1ba5c0c5f3a6ede,01D9D02B,,,Toru Minegishi,Toru Minegishi,,Toru Minegishi,,
+T035_173,1a9a2911669005d68bb771205d69cc21,01D9D03D,,,Hitoshi Kobayashi,Hitoshi Kobayashi,,Hitoshi Kobayashi,,
+T035_174,a0840966ab7fcc039edc9cb04fad8cf5,01D9D04F,,,Akira Yamazaki,Akira Yamazaki,,Akira Yamazaki,,
+T035_175,7d33dde5408ca3a41f2960eae969224b,01D9D05E,,,Shizu Higashiyama,Shizu Higashiyama,,Shizu Higashiyama,,
+T035_176,26538147a95e4a5130bf892f13b77a18,01D9D070,,,Takeshi Iizuka,Takeshi Iizuka,,Takeshi Iizuka,,
+T035_177,64b605a84a89e49843d905ac107b0b31,01D9D07F,,,Hajime Kuroyanagi,Hajime Kuroyanagi,,Hajime Kuroyanagi,,
+T035_178,40d8e12c00118679d0ca5d7af7afbe00,01D9D091,,,Tomoaki Imakuni,Tomoaki Imakuni,,Tomoaki Imakuni,,
+T035_179,21c155971c45dd7c880a6f1436234f54,01D9D0A1,,,Mitsuteru Sato,Mitsuteru Sato,,Mitsuteru Sato,,
+T035_180,486393f0fe65d84d6237895a0709acc2,01D9D0B0,,,Satomi Kokubo,Satomi Kokubo,,Satomi Kokubo,,
+T035_181,e23080363b0f362eda1d22dac1ecb603,01D9D0BE,,,Akira Matsumoto,Akira Matsumoto,,Akira Matsumoto,,
+T035_182,e18db944e098905d718d0f6e6017134b,01D9D0CE,,,Masaya Kano,Masaya Kano,,Masaya Kano,,
+T035_183,15567ffb97f91869828d085ff3dc688a,01D9D0DA,,,Masato Nagashima,Masato Nagashima,,Masato Nagashima,,
+T035_184,3acb3fbfe2088b8405f088c1d660cb31,01D9D0EB,,,Ken Ikuji,Ken Ikuji,,Ken Ikuji,,
+T035_185,6a9e10d5f1c60408369bf506af817479,01D9D0F5,,,Naotoshi Shike,Naotoshi Shike,,Naotoshi Shike,,
+T035_186,a8241564585d6eac36237ecef7000bbb,01D9D104,,,Kazumi Nishino,Kazumi Nishino,,Kazumi Nishino,,
+T035_187,04322ab906815c0ff8930d2964b98e0e,01D9D113,,,Hiroshi Ishikawa,Hiroshi Ishikawa,,Hiroshi Ishikawa,,
+T035_188,9ca5c964a77a3f3bda1fa605a27a89bb,01D9D124,,,Tomomi Takeda,Tomomi Takeda,,Tomomi Takeda,,
+T035_189,08ebed996235e462f6462c3d8f566486,01D9D132,,,Hideki Ono,Hideki Ono,,Hideki Ono,,
+T035_190,cfc735ecf664a2bf7dea62b105d0813c,01D9D13D,,,Shinya Ohata,Shinya Ohata,,Shinya Ohata,,
+T035_191,b14f8701a7630c62bf7bf171b3d061c5,01D9D14A,,,Shigeo Kushida,Shigeo Kushida,,Shigeo Kushida,,
+T035_192,c60ae4d1b664f007683c14e009619f4d,01D9D159,,,Akiko Shibata,Akiko Shibata,,Akiko Shibata,,
+T035_193,fd42f06adbbcccf7119649fc98424183,01D9D167,,,Akio Shibutani,Akio Shibutani,,Akio Shibutani,,
+T035_194,b8389a69d9395c8177fde82207ab555a,01D9D176,,,Yukio Seike,Yukio Seike,,Yukio Seike,,
+T035_195,636f67985f2b9ecb60f9fec931557568,01D9D182,,,Tomono Nishigori,Tomono Nishigori,,Tomono Nishigori,,
+T035_196,f1a32eb95a7a7b0f2b97b23e55ad9fe7,01D9D193,,,Hiroyuki Fujiwara,Hiroyuki Fujiwara,,Hiroyuki Fujiwara,,
+T035_197,3bbe512e833819a3122417592b7ceb72,01D9D1A5,,,Kenji Matsuura,Kenji Matsuura,,Kenji Matsuura,,
+T035_198,5145f53edd1c5948d9701d2f20b70b8f,01D9D1B4,,,Junpei Mizusaki,Junpei Mizusaki,,Junpei Mizusaki,,
+T035_199,d9073def8f2087f685d72a97d53b614f,01D9D1C4,,,Mari Yamasaki,Mari Yamasaki,,Mari Yamasaki,,
+T035_200,9e97bb85b10c979ddf432d4c6cee5dfe,01D9D1D2,,,Hideo Yamato,Hideo Yamato,,Hideo Yamato,,
+T035_201,0786258532ed028787c613a44d730391,01D9D1DF,,,Tomoyoshi Yamane,Tomoyoshi Yamane,,Tomoyoshi Yamane,,
+T035_202,e445238b1235523a746d4a7cdbc4883c,01D9D1F0,,,Shinya Sano,Shinya Sano,,Shinya Sano,,
+T035_203,8a866e80ce0c21f296d603c35406b580,01D9D1FC,,,Takashi Ohishi,Takashi Ohishi,,Takashi Ohishi,,
+T035_207,0238fd891f9dd55115c78beb7e40e0d8,01D9D20E,,,Kazuo Koshima,Kazuo Koshima,,Kazuo Koshima,,
+T035_208,a2393814f2c4f349f73e46ecba821e41,01D9D21C,,,Yuji Kimijima,Yuji Kimijima,,Yuji Kimijima,,
+T035_209,8c7536f1e2f8f58f78d10ba6a898c31a,01D9D22A,,,Kenichiro Ashida,Kenichiro Ashida,,Kenichiro Ashida,,
+T035_210,4bcfafc64d33e3da2d12e3ab5016d8f8,01D9D23B,,,Kazunori Koshiishi,Kazunori Koshiishi,,Kazunori Koshiishi,,
+T035_211,1e4c3ee64e21379bd12e2fc626532cae,01D9D24E,,,Koji Mitsunari,Koji Mitsunari,,Koji Mitsunari,,
+T035_215,99173c61f1980eaecb54a2383a45de19,01D9D260,,,Takashi Sakuma,Takashi Sakuma,,Takashi Sakuma,,
+T035_216,994123b2d36b718a76c0dcadfe08565b,01D9D26F,,,Koichi Koyasu,Koichi Koyasu,,Koichi Koyasu,,
+T035_217,1e2d47ae3d82152cd1edd673c3ed7665,01D9D27D,,,Satoshi Kikkawa,Satoshi Kikkawa,,Satoshi Kikkawa,,
+T035_218,763347475d3f545970437fbf287ca94b,01D9D28D,,,Shigefumi Kawase,Shigefumi Kawase,,Shigefumi Kawase,,
+T035_219,d218f54a11293c880612e81d1746e3c9,01D9D29E,,,Jun Yamazaki,Jun Yamazaki,,Jun Yamazaki,,
+T035_220,4a9f8cbed6ccb159d5eb60953c24b99d,01D9D2AB,,,Chiharu Ito,Chiharu Ito,,Chiharu Ito,,
+T035_223,d1a8c0d37424023fb176e7d638cfec44,01D9D2B9,,,Hirohito Yoshimoto,Hirohito Yoshimoto,,Hirohito Yoshimoto,,
+T035_224,19fea099cc9cf407351f0db1df051503,01D9D2CC,,,Yoshinori Tanimoto,Yoshinori Tanimoto,,Yoshinori Tanimoto,,
+T035_225,fab202ffa3671f1efc30453db56b1180,01D9D2DF,,,Yasuki Tawaraishi,Yasuki Tawaraishi,,Yasuki Tawaraishi,,
+T035_228,fec5f90e9985e1f7b8cc6752739ce9b1,01D9D2F3,,,Suporte Técnico,Technische Unterstützung,,Support technique,,
+T035_229,175009f4524b7b194b8789f997ba27e7,01D9D305,,,Hironobu Kakui,Hironobu Kakui,,Hironobu Kakui,,
+T035_230,3659481ce4524c703000a1d3a74801ff,01D9D314,,,Hiroyasu Sasano,Hiroyasu Sasano,,Hiroyasu Sasano,,
+T035_231,d445cb085145f5759e3b7f199861edc0,01D9D324,,,Yosuke Hamada,Yosuke Hamada,,Yosuke Hamada,,
+T035_232,4f18962745e123800a706c245a4fd5f0,01D9D332,,,Yoshinori Kiuchi,Yoshinori Kiuchi,,Yoshinori Kiuchi,,
+T035_233,138a035939194f66fa3dc12916cfdb4a,01D9D343,,,Shingo Okamoto,Shingo Okamoto,,Shingo Okamoto,,
+T035_234,20dba1c4451486f3148ee98fc0a2240e,01D9D352,,,Keisuke Matsui,Keisuke Matsui,,Keisuke Matsui,,
+T035_235,22eafe9d85615b865af9b5725ca4f1e2,01D9D361,,,Yoshinobu Mantani,Yoshinobu Mantani,,Yoshinobu Mantani,,
+T035_236,8f1a6eefd15fe599264a9fd0bd017f2d,01D9D373,,,Takuya Kuribayashi,Takuya Kuribayashi,,Takuya Kuribayashi,,
+T035_237,a603905470e2a5b8c13e96b579ef0dba,01D9D386,,,Depuração,Debug,,Débogage,,
+T035_238,8beeec97b2be84e07c2c6fffd2203feb,01D9D38C,,,Super Mario Club NCL,Super Mario Club NCL,,Super Mario Club NCL,,
+T035_239,73d6a1cbbd5ca76a48d599231822b237,01D9D3A1,,,Naoki Inoue,Naoki Inoue,,Naoki Inoue,,
+T035_240,1b5bed87392e676c2eb52ac0e25fe0b9,01D9D3AD,,,Tadazumi Ueno,Tadazumi Ueno,,Tadazumi Ueno,,
+T035_241,572204e436d307c3a2a478decf2f2f2a,01D9D3BB,,,Yoshifumi Ogawa,Yoshifumi Ogawa,,Yoshifumi Ogawa,,
+T035_242,06e7d3ac04cba4f7c7f9ef0d71133efd,01D9D3CB,,,Hideki Katsui,Hideki Katsui,,Hideki Katsui,,
+T035_243,e9b71d2521048051e8b2dfe71c6e7239,01D9D3D9,,,Keiji Kawabe,Keiji Kawabe,,Keiji Kawabe,,
+T035_244,886defa7354db3c2f793a0aed155a911,01D9D3E6,,,Kayo Komaki,Kayo Komaki,,Kayo Komaki,,
+T035_245,cdb1efbe8d91ebecbb2f6ba09ee2992e,01D9D3F2,,,Junko Komaki,Junko Komaki,,Junko Komaki,,
+T035_246,c82f78b980c3c21149197790469034f7,01D9D3FF,,,Tomohiko Komada,Tomohiko Komada,,Tomohiko Komada,,
+T035_247,fa3a201698761fd8011658fc3243ae5d,01D9D40F,,,Teruko Shigeyama,Teruko Shigeyama,,Teruko Shigeyama,,
+T035_248,f5bf3cc572b9558a1b02f53bdb2ea989,01D9D420,,,Fumiaki Shimada,Fumiaki Shimada,,Fumiaki Shimada,,
+T035_249,aa3d53f7f6344777ab37aefbc15bff2f,01D9D430,,,Takuya Sugita,Takuya Sugita,,Takuya Sugita,,
+T035_250,cfbb784fff2c113f58485f21870be358,01D9D43E,,,Naoki Takami,Naoki Takami,,Naoki Takami,,
+T035_251,0519c928f4ec749fb90d4e88b1389abc,01D9D44B,,,Atsushi Tada,Atsushi Tada,,Atsushi Tada,,
+T035_252,8611a14ed38b6b8388ae9461dba510ca,01D9D458,,,Yuko Tokuyama,Yuko Tokuyama,,Yuko Tokuyama,,
+T035_253,3e947e72021a839469e59a03caf32449,01D9D466,,,Keiichiro Nishimoto,Keiichiro Nishimoto,,Keiichiro Nishimoto,,
+T035_254,bd4bdba1557d91da3e7a8ff008eb3763,01D9D47A,,,Satomi Hasuike,Satomi Hasuike,,Satomi Hasuike,,
+T035_255,b7876231c175faad647a6aacca42b4e1,01D9D489,,,Junya Hanai,Junya Hanai,,Junya Hanai,,
+T035_256,1d4eea5b6fc023ea6df4fa1f7e95c8a8,01D9D495,,,Tomoharu Hizakae,Tomoharu Hizakae,,Tomoharu Hizakae,,
+T035_257,48b455c24212ead08e1e6dbbaa0949b4,01D9D4A6,,,Yuji Fujisaki,Yuji Fujisaki,,Yuji Fujisaki,,
+T035_258,388a19260f5e3897085c0d96addc1f23,01D9D4B4,,,Toshimune Hosoi,Toshimune Hosoi,,Toshimune Hosoi,,
+T035_259,98a187cdf43c382ebf843261d1d1cd4d,01D9D4C4,,,Yoshihiro Maruyama,Yoshihiro Maruyama,,Yoshihiro Maruyama,,
+T035_260,0a685469dc83a73e0850903303c31915,01D9D4D7,,,Hifumi Miyazaki,Hifumi Miyazaki,,Hifumi Miyazaki,,
+T035_261,2c2a9cb73abb7e91739e2818601e63c5,01D9D4E7,,,Agradecimentos especiais,Besonderer Dank,,Remerciements spéciaux,,
+T035_262,724e9a4634ebdfdcd389693bcb56ede3,01D9D4F6,,,Katsuhito Yamauchi,Katsuhito Yamauchi,,Katsuhito Yamauchi,,
+T035_263,dc6527a230391e0b2719a8af3a849e06,01D9D509,,,Kenji Saiki,Kenji Saiki,,Kenji Saiki,,
+T035_264,204f7f5c59bef00bc253ac75999e3fcd,01D9D515,,,Takanao Kondo,Takanao Kondo,,Takanao Kondo,,
+T035_265,e56d75206d12f4cf0073b79dccd64b4e,01D9D523,,,Teruki Murakawa,Teruki Murakawa,,Teruki Murakawa,,
+T035_266,705b38a7e093a6353bc4e3551b71f0ab,01D9D533,,,Minoru Narita,Minoru Narita,,Minoru Narita,,
+T035_267,accea42b5d8d652027a02ddf10feb8da,01D9D541,,,Ai Mashima,Ai Mashima,,Ai Mashima,,
+T035_268,3aa5694295cf1dc1b44cb9e567460589,01D9D54C,,,Atsushi Tejima,Atsushi Tejima,,Atsushi Tejima,,
+T035_269,6b28cce379697c3d6cedeeb380cc738f,01D9D55B,,,Daisuke Tsujimura,Daisuke Tsujimura,,Daisuke Tsujimura,,
+T035_270,f1eabc4e8f1769ebda69872eafab458e,01D9D56D,,,Arte,Artwork,,Illustrations,,
+T035_271,6f3e8e683b49e47ad154cff5c8802de7,01D9D575,,,Makoto Kano,Makoto Kano,,Makoto Kano,,
+T035_272,aecdf1f06c8006c7fc66220033a3cb1b,01D9D581,,,Naruhisa Kawano,Naruhisa Kawano,,Naruhisa Kawano,,
+T035_273,4ba5f2bef393cc464e32218dcc29be4f,01D9D591,,,Wataru Yamaguchi,Wataru Yamaguchi,,Wataru Yamaguchi,,
+T035_274,c7a8ca107cb0127b967d5b192210008d,01D9D5A2,,,Yusuke Nakano,Yusuke Nakano,,Yusuke Nakano,,
+T035_275,625f36671220df82807d8a9323bb9630,01D9D5B0,,,Masanori Sato,Masanori Sato,,Masanori Sato,,
+T035_276,1e846981fd0567e53dbd1362ca473375,01D9D5BE,,,Michiyo Ohshio,Michiyo Ohshio,,Michiyo Ohshio,,
+T035_277,41edea6f63892606ebf46245af91b2d3,01D9D5CD,,,Masao Kamada,Masao Kamada,,Masao Kamada,,
+T035_278,da2742e18a0410c04400537028141ef5,01D9D5DA,,,Yoshitomo Kitamura,Yoshitomo Kitamura,,Yoshitomo Kitamura,,
+T035_279,f0aca97efd4b8f0e72cebec4e3c6009f,01D9D5ED,,,Editor do Manual,Handbuch-Redaktion,,Éditeur du manuel,,
+T035_280,5f4acf86da1682b3155fb536d46ac234,01D9D5FB,,,Naoyuki Kayama,Naoyuki Kayama,,Naoyuki Kayama,,
+T035_284,1ccf45d3e1f6af94889da0e3ec197887,01D9D60D,,,Coordenação nos EUA,US-Koordination,,Coordination US,,
+T035_285,ddcb64a41e73ad9325e295078edcfa03,01D9D61D,,,Gail Tilden,Gail Tilden,,Gail Tilden,,
+T035_286,d6a407b6826f87c69d2d56539f981897,01D9D629,,,Hiro Nakamura,Hiro Nakamura,,Hiro Nakamura,,
+T035_287,cd26034171d45052ff1e59ebe2f07fa6,01D9D637,,,Seth McMahill,Seth McMahill,,Seth McMahill,,
+T035_288,d8e995a378553f8da9c98fc33a604ca5,01D9D645,,,Hiroto Alexander,Hiroto Alexander,,Hiroto Alexander,,
+T035_289,b6ae8543abe378276733a53eb58dfe7c,01D9D656,,,Kiyohiko Ando,Kiyohiko Ando,,Kiyohiko Ando,,
+T035_293,e0f1691bdb67d9859e5a6a8d7c26e6a1,01D9D667,,,Editor de Texto,Textredaktion,,Éditeur de texte,,
+T035_294,1a7cef93f20dc013ecf792d93c11f3e3,01D9D673,,,Michelle Powers,Michelle Powers,,Michelle Powers,,
+T035_295,23ce2f1484ad21a1804bce49972d4eac,01D9D683,,,Teresa Lillygren,Teresa Lillygren,,Teresa Lillygren,,
+T035_298,706ea4c27793360dd9a71d7648d9582b,01D9D696,,,Tradução do Texto,Textübersetzung,,Traduction du texte,,
+T035_299,f402198ae9cceed839bc4c72c89326ca,01D9D6A7,,,Nob Ogasawara,Nob Ogasawara,,Nob Ogasawara,,
+T035_303,bd5bf55579109736c1e667aae44e2b09,01D9D6B8,,,Testes do Produto,Produkttest,,Tests du produit,,
+T035_304,2b3dc25af56c48e343984729ea4a7725,01D9D6C8,,,Michael Kelbaugh,Michael Kelbaugh,,Michael Kelbaugh,,
+T035_305,b092fed391037cfc08ca3a837750d3c1,01D9D6D9,,,Kyle Hudson,Kyle Hudson,,Kyle Hudson,,
+T035_306,a59ca41bb581231646df095a32e82231,01D9D6E5,,,Randy Shoemake,Randy Shoemake,,Randy Shoemake,,
+T035_307,64cd29f6817208053070e253d37fc6ed,01D9D6F4,,,Joel Simon,Joel Simon,,Joel Simon,,
+T035_308,23ce2f1484ad21a1804bce49972d4eac,01D9D6FF,,,Teresa Lillygren,Teresa Lillygren,,Teresa Lillygren,,
 T036_000,2b7ec61a2152c68817024f6c21d9da78,01D9D91C,,,"<LINE,24>Gostaria de assistir a algumas AULAS?
-Você com certeza vai aprender algo útil.",,,,,
+Você com certeza vai aprender algo útil.","<LINE,24>Möchtest du bei einigen KLASSEN dabei sein?
+Du lernst dabei sicher etwas Nützliches.",,"<LINE,24>Voulez-vous suivre quelques COURS ?
+Vous y apprendrez des choses utiles.",,
 T036_001,3ebe17d499ed65a3a31282676c3bbb4d,01D9D976,,,"<LINE,24>Que tal exercitar a mente?
-Teste seus conhecimentos ou desafie alguns amigos.",,,,,
+Teste seus conhecimentos ou desafie alguns amigos.","<LINE,24>Wie wäre es mit etwas Gedächtnistraining?
+Teste dich selbst oder fordere Freunde heraus.",,"<LINE,24>Et un peu de gymnastique mentale ?
+Testez-vous ou défiez vos amis.",,
 T036_002,eb197dafbb65f1f6d018043c35ed6b8b,01D9D9CA,,,"<LINE,24>A BIBLIOTECA tem todo tipo de material de
 referência útil--de detalhes sobre POKéMON e seus
-golpes a informações sobre itens e combinações de tipos.",,,,,
+golpes a informações sobre itens e combinações de tipos.","<LINE,24>Die BIBLIOTHEK hat allerlei nützliches Material--
+von Details zu POKéMON und ihren Attacken bis
+zu Infos über Items und Typ-Wechselwirkungen.",,"<LINE,24>La BIBLIOTHÈQUE offre toutes sortes d'ouvrages--
+des détails sur les POKéMON et leurs capacités
+aux objets et aux affinités de types.",,
 T036_003,238e90225f4546338e20f7a03cd99a69,01D9DA58,,,"<LINE,24>Treine suas habilidades de batalha. Fique mais esperto
-e forte para avançar à próxima CLASSE.",,,,,
-T036_004,687ea8c84129b97fd6d16fb33c0f2d9c,01D9DAB1,,,Em qual AULA você está?,,,,,
+e forte para avançar à próxima CLASSE.","<LINE,24>Übe deine Kampffähigkeiten. Werde klüger
+und stärker, um in die nächste KLASSE zu kommen.",,"<LINE,24>Entraînez vos talents au combat. Devenez plus
+savant et plus fort pour passer au COURS suivant.",,
+T036_004,687ea8c84129b97fd6d16fb33c0f2d9c,01D9DAB1,,,Em qual AULA você está?,In welcher KLASSE bist du?,,Dans quel COURS êtes-vous ?,,
 T036_005,f7b43e4bd69b5ed533901d39e1ce6af8,01D9DAC9,,,"Teste seus conhecimentos de batalha. Fique mais
-esperto e forte para ir à próxima AULA.",,,,,
-T036_006,470e05f83b4d53349e709d6dae2abb55,01D9DB18,,,Qual AULA você gostaria de experimentar?,,,,,
-T036_007,033bd94b1168d7e4f0d644c3c95e35bf,01D9DB3B,,,TESTE,,,,,
-T036_008,889c646b529050377a36cc6ce485be2f,01D9DB40,,,INSÍGNIA,,,,,
-T036_009,c18e8f1f430ea227dbd63d0d9a2bc5fb,01D9DB46,,,AULA,,,,,
-T036_010,cb0a59495dfabbf78b33afa5ea3aa341,01D9DB4C,,,BIBLIOTECA,,,,,
-T036_011,48ac920c6430ec78a986c124c7d59ce4,01D9DB54,,,SALA DE AULA,,,,,
-T036_012,c36f5942fe42d3f3e582dccf75f38a1e,01D9DB5E,,,TESTE DE HABILIDADE,,,,,
-T036_013,9d9bff3bdddde7ffc46f9c72d522050e,01D9DB69,,,TESTE DE SABEDORIA,,,,,
-T036_014,c18e8f1f430ea227dbd63d0d9a2bc5fb,01D9DB75,,,AULA,,,,,
-T036_015,965c7235e12dd3e43d43fb881a9cb257,01D9DB7B,,,AULA POKéMON DO EARL,,,,,
-T036_016,cb0a59495dfabbf78b33afa5ea3aa341,01D9DB90,,,BIBLIOTECA,,,,,
-T036_017,e1f7ff5183a361cd3b41e3ab5e647cb5,01D9DB98,,,QUESTIONÁRIO,,,,,
-T036_018,c36f5942fe42d3f3e582dccf75f38a1e,01D9DB9D,,,TESTE DE HABILIDADE,,,,,
-T036_019,9d9bff3bdddde7ffc46f9c72d522050e,01D9DBA8,,,TESTE DE SABEDORIA,,,,,
-T036_020,226fb58f330a4caad0335a1a9a5753c0,01D9DBB4,,,AULA DO EARL,,,,,
+esperto e forte para ir à próxima AULA.","Teste dein Kampfwissen. Werde klüger
+und stärker, um in die nächste KLASSE zu kommen.",,"Testez vos connaissances. Devenez plus
+savant et plus fort pour passer au COURS suivant.",,
+T036_006,470e05f83b4d53349e709d6dae2abb55,01D9DB18,,,Qual AULA você gostaria de experimentar?,Welche KLASSE möchtest du versuchen?,,Quel COURS voulez-vous essayer ?,,
+T036_007,033bd94b1168d7e4f0d644c3c95e35bf,01D9DB3B,,,TESTE,TEST,,TEST,,
+T036_008,889c646b529050377a36cc6ce485be2f,01D9DB40,,,INSÍGNIA,ORDEN,,BADGE,,
+T036_009,c18e8f1f430ea227dbd63d0d9a2bc5fb,01D9DB46,,,AULA,KLASSE,,COURS,,
+T036_010,cb0a59495dfabbf78b33afa5ea3aa341,01D9DB4C,,,BIBLIOTECA,BIBLIOTHEK,,BIBLIOTHÈQUE,,
+T036_011,48ac920c6430ec78a986c124c7d59ce4,01D9DB54,,,SALA DE AULA,KLASSENZIMMER,,SALLE DE COURS,,
+T036_012,c36f5942fe42d3f3e582dccf75f38a1e,01D9DB5E,,,TESTE DE HABILIDADE,KÖNNEN-TEST,,TEST D'ADRESSE,,
+T036_013,9d9bff3bdddde7ffc46f9c72d522050e,01D9DB69,,,TESTE DE SABEDORIA,WISSEN-TEST,,TEST DE SAVOIR,,
+T036_014,c18e8f1f430ea227dbd63d0d9a2bc5fb,01D9DB75,,,AULA,KLASSE,,COURS,,
+T036_015,965c7235e12dd3e43d43fb881a9cb257,01D9DB7B,,,AULA POKéMON DO EARL,EARLs POKéMON-KLASSE,,LE COURS POKéMON D'ALBERT,,
+T036_016,cb0a59495dfabbf78b33afa5ea3aa341,01D9DB90,,,BIBLIOTECA,BIBLIOTHEK,,BIBLIOTHÈQUE,,
+T036_017,e1f7ff5183a361cd3b41e3ab5e647cb5,01D9DB98,,,QUESTIONÁRIO,QUIZ,,QUIZ,,
+T036_018,c36f5942fe42d3f3e582dccf75f38a1e,01D9DB9D,,,TESTE DE HABILIDADE,KÖNNEN-TEST,,TEST D'ADRESSE,,
+T036_019,9d9bff3bdddde7ffc46f9c72d522050e,01D9DBA8,,,TESTE DE SABEDORIA,WISSEN-TEST,,TEST DE SAVOIR,,
+T036_020,226fb58f330a4caad0335a1a9a5753c0,01D9DBB4,,,AULA DO EARL,EARLs KLASSE,,LE COURS D'ALBERT,,
 T036_021,2565540c41e0457c74b5ac520b423eae,01D9DBC1,,,"<COL1,PUSH,230,220,100,255>TREINADOR
-AULA<COL1,POP>",,,,,
+AULA<COL1,POP>","<COL1,PUSH,230,220,100,255>TRAINER-
+KLASSE<COL1,POP>",,"<COL1,PUSH,230,220,100,255>COURS DE
+DRESSEUR<COL1,POP>",,
 T036_022,54ead44fe0aa5fc0900489b5e7a2806a,01D9DBF4,,,"<COL1,PUSH,100,219,100,255>LÍDER DE GINÁSIO
-AULA<COL1,POP>",,,,,
+AULA<COL1,POP>","<COL1,PUSH,100,219,100,255>ARENALEITER-
+KLASSE<COL1,POP>",,"<COL1,PUSH,100,219,100,255>COURS DE
+CHAMPION<COL1,POP>",,
 T036_023,f0b65cc4987324a2e79e152380007f43,01D9DC2A,,,"<COL1,PUSH,70,160,255,255>ELITE DOS QUATRO
-AULA<COL1,POP>",,,,,
-T036_024,7215ee9c7d9dc229d2921a40e899ec5f,01D9DC5F,,,,,,,,
-T036_025,7215ee9c7d9dc229d2921a40e899ec5f,01D9DC61,,,,,,,,
-T036_026,7215ee9c7d9dc229d2921a40e899ec5f,01D9DC63,,,,,,,,
-T036_027,7215ee9c7d9dc229d2921a40e899ec5f,01D9DC65,,,,,,,,
-T036_035,7215ee9c7d9dc229d2921a40e899ec5f,01D9DC6E,,,,,,,,
+AULA<COL1,POP>","<COL1,PUSH,70,160,255,255>TOP-VIER-
+KLASSE<COL1,POP>",,"<COL1,PUSH,70,160,255,255>COURS DU
+CONSEIL 4<COL1,POP>",,
+T036_024,7215ee9c7d9dc229d2921a40e899ec5f,01D9DC5F,,,, ,, ,,
+T036_025,7215ee9c7d9dc229d2921a40e899ec5f,01D9DC61,,,, ,, ,,
+T036_026,7215ee9c7d9dc229d2921a40e899ec5f,01D9DC63,,,, ,, ,,
+T036_027,7215ee9c7d9dc229d2921a40e899ec5f,01D9DC65,,,, ,, ,,
+T036_035,7215ee9c7d9dc229d2921a40e899ec5f,01D9DC6E,,,, ,, ,,
 T036_037,f04a38dc1c382f5e8a79b79da39b090e,01D9DC71,,,"<LINE,24>Gostaria de estudar em uma SALA DE AULA? Você
 pode assistir a uma aula ou fazer um teste só para
-praticar. Pode aparecer quando quiser!",,,,,
+praticar. Pode aparecer quando quiser!","<LINE,24>Möchtest du im KLASSENZIMMER lernen? Du kannst
+eine VORLESUNG hören oder zur Übung einen Test
+machen. Komm jederzeit gern vorbei!",,"<LINE,24>Voulez-vous étudier en SALLE DE COURS ? Vous
+pouvez suivre un cours ou passer un test pour
+vous entraîner. Passez quand vous voulez !",,
 T036_038,eb197dafbb65f1f6d018043c35ed6b8b,01D9DD01,,,"<LINE,24>A BIBLIOTECA tem todo tipo de material de
 referência útil--de detalhes sobre POKéMON e seus
-golpes a informações sobre itens e combinações de tipos.",,,,,
-T036_039,7215ee9c7d9dc229d2921a40e899ec5f,01D9DD8F,,,,,,,,
-T036_040,7215ee9c7d9dc229d2921a40e899ec5f,01D9DD91,,,,,,,,
-T036_041,7215ee9c7d9dc229d2921a40e899ec5f,01D9DD93,,,,,,,,
-T036_042,5ba490763c9d04d08b13db33da51145d,01D9DD95,,,Dê o seu melhor!,,,,,
+golpes a informações sobre itens e combinações de tipos.","<LINE,24>Die BIBLIOTHEK hat allerlei nützliches Material--
+von Details zu POKéMON und ihren Attacken bis
+zu Infos über Items und Typ-Wechselwirkungen.",,"<LINE,24>La BIBLIOTHÈQUE offre toutes sortes d'ouvrages--
+des détails sur les POKéMON et leurs capacités
+aux objets et aux affinités de types.",,
+T036_039,7215ee9c7d9dc229d2921a40e899ec5f,01D9DD8F,,,, ,, ,,
+T036_040,7215ee9c7d9dc229d2921a40e899ec5f,01D9DD91,,,, ,, ,,
+T036_041,7215ee9c7d9dc229d2921a40e899ec5f,01D9DD93,,,, ,, ,,
+T036_042,5ba490763c9d04d08b13db33da51145d,01D9DD95,,,Dê o seu melhor!,Gib dein Bestes!,,Faites de votre mieux !,,
 T036_043,92e755fc7446e29fefc7133121c9e5c1,01D9DDA3,,,"<LINE,24>Você passou nos dois testes com louvor.
-Parabéns!",,,,,
+Parabéns!","<LINE,24>Du hast beide Tests mit Bravour bestanden.
+Herzlichen Glückwunsch!",,"<LINE,24>Vous avez réussi les deux tests haut la main.
+Félicitations !",,
 T036_044,4b0f286b5be39c09954cd422abd7d2ca,01D9DDE7,,,"<LINE,24>Em reconhecimento ao seu desempenho incrível,
-eu lhe dou esta MEDALHA de avanço!",,,,,
+eu lhe dou esta MEDALHA de avanço!","<LINE,24>Für deine hervorragende Leistung überreiche
+ich dir diese MEDAILLE für den Aufstieg!",,"<LINE,24>En l'honneur de votre exploit, je vous
+décerne cette MÉDAILLE de progression !",,
 T036_045,0e59f885c46a1a4624091c16b74471c4,01D9DE42,,,"<LINE,24>Agora avance para a próxima CLASSE. E
-continue mandando bem!",,,,,
+continue mandando bem!","<LINE,24>Geh nun in die nächste KLASSE. Und mach
+weiter so gute Arbeit!",,"<LINE,24>Passez maintenant au COURS suivant. Et
+continuez votre excellent travail !",,
 T036_046,82758aa51cabd7e979bebac2e0588bd9,01D9DE93,,,"<LINE,24>Desculpe, mas não tenho mais nada
- para ensinar a você.",,,,,
+ para ensinar a você.","<LINE,24>Tut mir leid, aber ich habe dir
+ nichts mehr beizubringen.",,"<LINE,24>Désolé, mais je n'ai plus
+ rien à vous apprendre.",,
 T036_047,2d35d3bd807c50b2108e321dd68f50bc,01D9DECA,,,"<LINE,24>Agora vá ao ESTÁDIO e treine para
-melhorar sua habilidade. Boa sorte!",,,,,
+melhorar sua habilidade. Boa sorte!","<LINE,24>Geh jetzt ins STADION und verbessere
+deine Fähigkeiten. Viel Glück!",,"<LINE,24>Rendez-vous au STADE pour améliorer
+votre talent. Bonne chance !",,
 T036_048,892825b6e0a3618c81cdeb7ba2b003e6,01D9DF20,,,"<LINE,24>Venha à minha SALA DE AULA! Ouça minha palestra
 ou pratique em batalha. Se passar nos testes,
-você poderá avançar para a próxima CLASSE.",,,,,
+você poderá avançar para a próxima CLASSE.","<LINE,24>Komm in mein KLASSENZIMMER! Hör meine VORLESUNG
+oder übe im Kampf. Bestehst du die Tests,
+kommst du in die nächste KLASSE.",,"<LINE,24>Venez dans ma SALLE DE COURS ! Suivez mon cours
+ou entraînez-vous au combat. Si vous réussissez
+les tests, vous passerez au COURS suivant.",,
 T036_049,afd04c26363e5c8cd99c695421d28b28,01D9DFA0,,,"<LINE,24>Assista à palestra da CLASSE DE TREINADORES e
-experimente seus novos conhecimentos em batalha!",,,,,
+experimente seus novos conhecimentos em batalha!","<LINE,24>Besuche die VORLESUNG der TRAINER-KLASSE und
+erprobe dein neues Wissen im Kampf!",,"<LINE,24>Suivez le cours DRESSEUR, puis mettez
+en pratique vos nouvelles connaissances !",,
 T036_050,e26f9bcae1cfdcf299de6f330b6bd6f1,01D9DFFC,,,"<LINE,24>Esta aula individual é perfeita para
-alunos da CLASSE DE LÍDERES DE GINÁSIO.",,,,,
+alunos da CLASSE DE LÍDERES DE GINÁSIO.","<LINE,24>Diese Einzelstunde ist ideal für
+Schüler der ARENALEITER-KLASSE.",,"<LINE,24>Cette leçon individuelle est parfaite pour
+les élèves du COURS CHAMPION D'ARÈNE.",,
 T036_051,ee5140bf109b45a970113d21b513200d,01D9E04D,,,"<LINE,24>Recomendo que todos os alunos da
-CLASSE DA ELITE DOS QUATRO assistam a esta palestra.",,,,,
-T036_052,0ea80b5b77557bbaa93e3f8d2e8115cc,01D9E0A1,,,"<LINE,24>Teste seus conhecimentos com este quiz simples.",,,,,
+CLASSE DA ELITE DOS QUATRO assistam a esta palestra.","<LINE,24>Ich empfehle allen Schülern der
+TOP-VIER-KLASSE, diese VORLESUNG zu besuchen.",,"<LINE,24>Je recommande ce cours à tous les élèves
+du COURS CONSEIL 4.",,
+T036_052,0ea80b5b77557bbaa93e3f8d2e8115cc,01D9E0A1,,,"<LINE,24>Teste seus conhecimentos com este quiz simples.","<LINE,24>Prüfe dein Wissen mit diesem einfachen Quiz.",,"<LINE,24>Testez votre savoir avec ce quiz simple.",,
 T036_053,d2c50db03f8783ea69ca9c1b30e2dc67,01D9E0D2,,,"<LINE,24>Teste seus conhecimentos com estas perguntas
-complicadas. ",,,,,
+complicadas. ","<LINE,24>Prüfe dein Wissen mit diesen anspruchsvollen
+Fragen. ",,"<LINE,24>Testez votre savoir avec ces questions
+difficiles. ",,
 T036_054,7227109c2a97cf30180ede257936fab4,01D9E10F,,,"<LINE,24>Teste seus conhecimentos com esta
-prova de nível avançado.",,,,,
+prova de nível avançado.","<LINE,24>Prüfe dein Wissen mit dieser Prüfung auf
+hohem Niveau.",,"<LINE,24>Testez votre savoir avec cet examen de
+niveau avancé.",,
 T036_055,bad30c00619a8c347902038358ba423a,01D9E148,,,"<LINE,24>Teste sua habilidade numa batalha contra
-seus colegas de classe.",,,,,
+seus colegas de classe.","<LINE,24>Prüfe dein Können in einem Kampf gegen
+deine Mitschüler.",,"<LINE,24>Testez votre talent au combat contre vos
+camarades de cours.",,
 T036_056,668be671f1486bc8584dd7bc16e26beb,01D9E186,,,"<LINE,24>Teste sua habilidade numa batalha contra alunos
-novos e mais fortes.",,,,,
+novos e mais fortes.","<LINE,24>Prüfe dein Können in einem Kampf gegen neue,
+stärkere Schüler.",,"<LINE,24>Testez votre talent au combat contre de
+nouveaux élèves plus coriaces.",,
 T036_057,dbf7de4ac818f7739352aaea730dc399,01D9E1CA,,,"<LINE,24>Teste sua habilidade numa batalha contra os
-alunos mais avançados da Academia.",,,,,
-T036_058,09ae1c6cf6f992c3e2b144d39a68c449,01D9E21D,,,Você está na CLASSE DE TREINADORES.,,,,,
-T036_059,f309e24cfbcd8794ad5207cb6bcfa349,01D9E23B,,,Você está na CLASSE DE LÍDERES DE GINÁSIO.,,,,,
-T036_060,f0e3ffccaebf85b45cfb3417b0d8d255,01D9E25C,,,Você está na CLASSE DA ELITE DOS QUATRO.,,,,,
+alunos mais avançados da Academia.","<LINE,24>Prüfe dein Können in einem Kampf gegen die
+fortgeschrittensten Schüler der Akademie.",,"<LINE,24>Testez votre talent au combat contre les
+élèves les plus avancés de l'Académie.",,
+T036_058,09ae1c6cf6f992c3e2b144d39a68c449,01D9E21D,,,Você está na CLASSE DE TREINADORES.,Du bist in der TRAINER-KLASSE.,,Vous êtes dans le COURS DRESSEUR.,,
+T036_059,f309e24cfbcd8794ad5207cb6bcfa349,01D9E23B,,,Você está na CLASSE DE LÍDERES DE GINÁSIO.,Du bist in der ARENALEITER-KLASSE.,,Vous êtes dans le COURS CHAMPION D'ARÈNE.,,
+T036_060,f0e3ffccaebf85b45cfb3417b0d8d255,01D9E25C,,,Você está na CLASSE DA ELITE DOS QUATRO.,Du bist in der TOP-VIER-KLASSE.,,Vous êtes dans le COURS CONSEIL 4.,,
 T036_061,dd3536ad52a7b146418e529a1d3d0973,01D9E27D,,,"<LINE,24>A palestra da CLASSE DE TREINADORES. Obrigado por
-prestar atenção até o fim! ",,,,,
+prestar atenção até o fim! ","<LINE,24>Die VORLESUNG der TRAINER-KLASSE. Danke, dass
+du die ganze Zeit aufgepasst hast! ",,"<LINE,24>Le cours DRESSEUR. Merci d'avoir
+écouté jusqu'au bout ! ",,
 T036_062,575207328184829ed4003dbc166d3359,01D9E2D2,,,"<LINE,24>A palestra da CLASSE DE LÍDERES DE GINÁSIO. Fico feliz
-que você sempre preste atenção. ",,,,,
+que você sempre preste atenção. ","<LINE,24>Die VORLESUNG der ARENALEITER-KLASSE. Ich freue
+mich, dass du immer aufpasst. ",,"<LINE,24>Le cours CHAMPION D'ARÈNE. Je suis content
+que vous soyez toujours attentif. ",,
 T036_063,a647dd657f8a92801e85bf6eaf8a35e6,01D9E324,,,"<LINE,24>A palestra da CLASSE DA ELITE DOS QUATRO. Muito obrigado
-por ouvir tudo.",,,,,
+por ouvir tudo.","<LINE,24>Die VORLESUNG der TOP-VIER-KLASSE. Vielen Dank,
+dass du bis zum Ende zugehört hast.",,"<LINE,24>Le cours CONSEIL 4. Merci beaucoup
+d'avoir tout écouté.",,
 T036_064,ebbfa3bc20a7ea9f16b521a0e12ddfdf,01D9E37C,,,"<LINE,24>Teste seus conhecimentos... Você já passou!
-Mas é bom revisar.",,,,,
+Mas é bom revisar.","<LINE,24>Prüfe dein Wissen... Du hast schon bestanden!
+Wiederholen ist trotzdem gut.",,"<LINE,24>Testez votre savoir... Déjà réussi !
+Mais réviser fait du bien.",,
 T036_065,854d38c196241edae56cc4bec5e25d07,01D9E3CD,,,"<LINE,24>Teste seus conhecimentos... Você já passou!
-Revise para reforçar o que sabe.",,,,,
+Revise para reforçar o que sabe.","<LINE,24>Prüfe dein Wissen... Du hast schon bestanden!
+Wiederhole, um dein Wissen zu stärken.",,"<LINE,24>Testez votre savoir... Déjà réussi !
+Révisez pour renforcer votre savoir.",,
 T036_066,658dd0e871ebe2fd424ca44bec850549,01D9E429,,,"<LINE,24>Teste seus conhecimentos... Você já passou!
-Revise para não esquecer o que aprendeu.",,,,,
+Revise para não esquecer o que aprendeu.","<LINE,24>Prüfe dein Wissen... Du hast schon bestanden!
+Wiederhole, damit du nichts vergisst.",,"<LINE,24>Testez votre savoir... Déjà réussi !
+Révisez pour ne pas oublier.",,
 T036_067,a60855f7e1d53237ee7b66ec37aa00a6,01D9E48A,,,"<LINE,24>Teste sua habilidade... Você já passou!
-JONATHAN e NANCY ficaram desapontados!",,,,,
+JONATHAN e NANCY ficaram desapontados!","<LINE,24>Prüfe dein Können... Du hast schon bestanden!
+JONATHAN und NANCY waren enttäuscht!",,"<LINE,24>Testez votre talent... Déjà réussi !
+JONATHAN et NANCY sont déçus !",,
 T036_068,6cc3d51064a9bdedfa4f872665ea8656,01D9E4E3,,,"<LINE,24>Teste sua habilidade... Você já passou!
-TAMMY e DUSTIN foram adversários fortes?",,,,,
+TAMMY e DUSTIN foram adversários fortes?","<LINE,24>Prüfe dein Können... Du hast schon bestanden!
+Waren TAMMY und DUSTIN starke Gegner?",,"<LINE,24>Testez votre talent... Déjà réussi !
+TAMMY et DUSTIN étaient-ils si forts ?",,
 T036_069,cbf206b86dddbe2d413173a2d099eb26,01D9E53E,,,"<LINE,24>Teste sua habilidade... Você já passou!
-Você é o aluno mais forte da Academia!",,,,,
-T036_070,6239401750e6261ab4dfa56989ad97be,01D9E59D,,,"<COL1,PUSH,255,160,210,255><COL2,PUSH,255,91,198,255>CLASSE<COL1,POP><COL2,POP>",,,,,
-T036_071,42186a8c68c79493e2f2b8dad1c9f18b,01D9E5EC,,,"<COL1,PUSH,255,160,210,255><COL2,PUSH,255,91,198,255>PALESTRA<COL1,POP><COL2,POP>",,,,,
-T036_072,6e8b94bffb36a5f842a52bf827f88177,01D9E63D,,,"<COL1,PUSH,255,160,210,255><COL2,PUSH,255,91,198,255>TESTE<COL1,POP><COL2,POP>",,,,,
-T036_073,eaf0343beee2ae04052b7c8013375fe2,01D9E68B,,,"<COL1,PUSH,255,160,210,255><COL2,PUSH,255,91,198,255>MEDALHA<COL1,POP><COL2,POP>",,,,,
+Você é o aluno mais forte da Academia!","<LINE,24>Prüfe dein Können... Du hast schon bestanden!
+Du bist der stärkste Schüler der Akademie!",,"<LINE,24>Testez votre talent... Déjà réussi !
+Vous êtes le meilleur élève de l'Académie !",,
+T036_070,6239401750e6261ab4dfa56989ad97be,01D9E59D,,,"<COL1,PUSH,255,160,210,255><COL2,PUSH,255,91,198,255>CLASSE<COL1,POP><COL2,POP>","<COL1,PUSH,255,160,210,255><COL2,PUSH,255,91,198,255>KLASSE<COL1,POP><COL2,POP>",,"<COL1,PUSH,255,160,210,255><COL2,PUSH,255,91,198,255>COURS<COL1,POP><COL2,POP>",,
+T036_071,42186a8c68c79493e2f2b8dad1c9f18b,01D9E5EC,,,"<COL1,PUSH,255,160,210,255><COL2,PUSH,255,91,198,255>PALESTRA<COL1,POP><COL2,POP>","<COL1,PUSH,255,160,210,255><COL2,PUSH,255,91,198,255>VORLESUNG<COL1,POP><COL2,POP>",,"<COL1,PUSH,255,160,210,255><COL2,PUSH,255,91,198,255>LEÇON<COL1,POP><COL2,POP>",,
+T036_072,6e8b94bffb36a5f842a52bf827f88177,01D9E63D,,,"<COL1,PUSH,255,160,210,255><COL2,PUSH,255,91,198,255>TESTE<COL1,POP><COL2,POP>","<COL1,PUSH,255,160,210,255><COL2,PUSH,255,91,198,255>TEST<COL1,POP><COL2,POP>",,"<COL1,PUSH,255,160,210,255><COL2,PUSH,255,91,198,255>TEST<COL1,POP><COL2,POP>",,
+T036_073,eaf0343beee2ae04052b7c8013375fe2,01D9E68B,,,"<COL1,PUSH,255,160,210,255><COL2,PUSH,255,91,198,255>MEDALHA<COL1,POP><COL2,POP>","<COL1,PUSH,255,160,210,255><COL2,PUSH,255,91,198,255>MEDAILLE<COL1,POP><COL2,POP>",,"<COL1,PUSH,255,160,210,255><COL2,PUSH,255,91,198,255>MÉDAILLE<COL1,POP><COL2,POP>",,
 T036_074,c0e47e20accb6b3719ed393a5e0171c2,01D9E6DA,,,"<LINE,24>Como você coletou todas as <TEX,1>s
-desta classe, ganhou este presente!",,,,,
+desta classe, ganhou este presente!","<LINE,24>Du hast alle <TEX,1> dieser Klasse gesammelt,
+ so hast du dieses Geschenk verdient!",,"<LINE,24>Comme vous avez tous les <TEX,1> de
+ ce cours, vous avez gagné ce cadeau !",,
 T036_075,97498fc2c2d215d3e8bd9e200f7a1a80,01D9E738,,,"<LINE,24>Entrego a você esta MEDALHA de promoção
-de CLASSE!",,,,,
-T036_076,229b4023e4183a703f4b99c88f88568c,01D9E770,,,"<LINE,24>Agora você pode estudar ainda mais numa CLASSE superior.",,,,,
-T036_077,7c86bbb3c55c4526994f85aeee3f6500,01D9E7A5,,,"<LINE,24>Como você passou em todas as classes...",,,,,
+de CLASSE!","<LINE,24>Hiermit überreiche ich dir die MEDAILLE für
+den Aufstieg in die nächste KLASSE!",,"<LINE,24>Je vous remets cette MÉDAILLE de
+progression de COURS !",,
+T036_076,229b4023e4183a703f4b99c88f88568c,01D9E770,,,"<LINE,24>Agora você pode estudar ainda mais numa CLASSE superior.","<LINE,24>Jetzt kannst du in einer höheren KLASSE weiterlernen.",,"<LINE,24>Vous pouvez maintenant étudier dans un COURS supérieur.",,
+T036_077,7c86bbb3c55c4526994f85aeee3f6500,01D9E7A5,,,"<LINE,24>Como você passou em todas as classes...","<LINE,24>Da du alle Klassen bestanden hast...",,"<LINE,24>Comme vous avez réussi tous les cours...",,
 T036_078,a9cbf79c50aff722c6c59c08ba157c2d,01D9E7D2,,,"<LINE,24>Agora você pode ler mais <TEX,0> 
-na BIBLIOTECA!!",,,,,
+na BIBLIOTECA!!","<LINE,24>Du kannst jetzt mehr <TEX,0> 
+in der BIBLIOTHEK lesen!!",,"<LINE,24>Vous pouvez lire plus de <TEX,0> 
+à la BIBLIOTHÈQUE !!",,
 T036_079,2898ab24aa1b7ab69caaa234e72fc52d,01D9E80B,,,"<LINE,24>Agora vá lá fora e continue se esforçando
-para alcançar seus objetivos! Boa sorte!",,,,,
+para alcançar seus objetivos! Boa sorte!","<LINE,24>Geh jetzt hinaus und arbeite weiter an
+deinen Zielen! Viel Glück!",,"<LINE,24>Sortez et continuez vers
+vos objectifs ! Bonne chance !",,
 T036_080,e95ec002af45018ccf7428697fcd8765,01D9E855,,,"<LINE,24>Se coletar as três <TEX,1>s da CLASSE DE TREINADORES,
-você receberá uma medalha aqui.",,,,,
+você receberá uma medalha aqui.","<LINE,24>Wenn du die drei <TEX,1> der TRAINER-KLASSE
+sammelst, erhältst du hier eine Medaille.",,"<LINE,24>Si vous réunissez les trois <TEX,1> du COURS
+DRESSEUR, vous recevrez une médaille ici.",,
 T036_081,35b747ab10cc65ecac703ae7980c1c3b,01D9E8AC,,,"<LINE,24>Se coletar as três <TEX,1>s da CLASSE DE LÍDERES DE GINÁSIO,
-você receberá uma medalha aqui.",,,,,
+você receberá uma medalha aqui.","<LINE,24>Wenn du die drei <TEX,1> der ARENALEITER-KLASSE
+sammelst, erhältst du hier eine Medaille.",,"<LINE,24>Si vous réunissez les trois <TEX,1> du COURS
+CHAMPION D'ARÈNE, une médaille vous attend ici.",,
 T036_082,d1ec0748cf0ff2aa067c9f775a2d4ed3,01D9E906,,,"<LINE,24>Se coletar as três <TEX,1>s da CLASSE DA ELITE DOS QUATRO,
-você receberá uma medalha aqui.",,,,,
+você receberá uma medalha aqui.","<LINE,24>Wenn du die drei <TEX,1> der TOP-VIER-KLASSE
+sammelst, erhältst du hier eine Medaille.",,"<LINE,24>Si vous réunissez les trois <TEX,1> du COURS
+CONSEIL 4, une médaille vous attend ici.",,
 T036_083,48586efb5f82ef32e431a80fbcbbf352,01D9E960,,,"<LINE,24>Uma MEDALHA do PICHU! É uma recompensa por todo
-seu trabalho duro!",,,,,
+seu trabalho duro!","<LINE,24>Eine PICHU-MEDAILLE! Sie ist der Lohn für
+deine harte Arbeit!",,"<LINE,24>La MÉDAILLE PICHU ! Une récompense pour tout
+votre travail !",,
 T036_084,52d91970af10062a15f1c1a0c42c0bc8,01D9E99E,,,"<LINE,24>Uma MEDALHA brilhante do PIKACHU! Leve-a como prova
-de todo o seu empenho!",,,,,
+de todo o seu empenho!","<LINE,24>Eine glänzende PIKACHU-MEDAILLE! Trage sie als
+Beweis für deine Ausdauer!",,"<LINE,24>Une MÉDAILLE PIKACHU étincelante ! Portez-la en
+preuve de vos efforts acharnés !",,
 T036_085,e1b0e946fea5fdca687eb5f78cc12136,01D9E9EC,,,"<LINE,24>A MEDALHA do RAICHU representa todo o seu esforço.
-Parabéns! Você mereceu!",,,,,
-T036_086,afde36e8b13e928b20b7ba465b497dfb,01D9EA47,,,1 -Estádio Mobile,,,,,
-T036_087,ab6eed4fca706b346f88ff1ccc59e994,01D9EA59,,,2 -Jogar com Dados de Batalha,,,,,
-T036_088,f804af39a7dd01f305d8ad237b1b13fe,01D9EA72,,,3 -Jogar com Dados de um Amigo,,,,,
-T036_089,ca71046527f8b6ec12649ca936ef9b92,01D9EA8F,,,4 -Dados das Regras,,,,,
-T036_090,00d0a7ea092ed40f0cc1f789f7d7c62a,01D9EA9D,,,5 -Organizar Dados,,,,,
-T036_091,d33c4e3cfbd91f0fa963e1b909223d5c,01D9EAAE,,,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>",,,,,
-T036_092,b19e20645a92b0ca7376606c6a6ad58d,01D9EAD8,,,"<LINE,33>",,,,,
-T036_093,d33c4e3cfbd91f0fa963e1b909223d5c,01D9EAE2,,,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>",,,,,
-T036_094,b19e20645a92b0ca7376606c6a6ad58d,01D9EB0C,,,"<LINE,33>",,,,,
-T036_095,6cb14cfb45bcfebcd5f530f0aead4b6d,01D9EB16,,,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>O que são Dados de Batalha?<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>",,,,,
+Parabéns! Você mereceu!","<LINE,24>Die RAICHU-MEDAILLE steht für deine Mühe
+und deinen Einsatz. Glückwunsch, du hast sie verdient!",,"<LINE,24>La MÉDAILLE RAICHU récompense votre peine
+et vos efforts. Bravo ! Vous l'avez méritée !",,
+T036_086,afde36e8b13e928b20b7ba465b497dfb,01D9EA47,,,1 -Estádio Mobile,1 -Mobiles Stadion,,1 -Stade mobile,,
+T036_087,ab6eed4fca706b346f88ff1ccc59e994,01D9EA59,,,2 -Jogar com Dados de Batalha,2 -Mit Kampfdaten spielen,,2 -Jouer avec des données de combat,,
+T036_088,f804af39a7dd01f305d8ad237b1b13fe,01D9EA72,,,3 -Jogar com Dados de um Amigo,3 -Mit Freundesdaten spielen,,3 -Jouer avec les données d'un ami,,
+T036_089,ca71046527f8b6ec12649ca936ef9b92,01D9EA8F,,,4 -Dados das Regras,4 -Regeldaten,,4 -Données de règles,,
+T036_090,00d0a7ea092ed40f0cc1f789f7d7c62a,01D9EA9D,,,5 -Organizar Dados,5 -Daten verwalten,,5 -Gérer les données,,
+T036_091,d33c4e3cfbd91f0fa963e1b909223d5c,01D9EAAE,,,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>","<FONT,PUSH,20><COL1,PUSH,110,150,255,255>",,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>",,
+T036_092,b19e20645a92b0ca7376606c6a6ad58d,01D9EAD8,,,"<LINE,33>","<LINE,33>",,"<LINE,33>",,
+T036_093,d33c4e3cfbd91f0fa963e1b909223d5c,01D9EAE2,,,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>","<FONT,PUSH,20><COL1,PUSH,110,150,255,255>",,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>",,
+T036_094,b19e20645a92b0ca7376606c6a6ad58d,01D9EB0C,,,"<LINE,33>","<LINE,33>",,"<LINE,33>",,
+T036_095,6cb14cfb45bcfebcd5f530f0aead4b6d,01D9EB16,,,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>O que são Dados de Batalha?<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>","<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>Was sind Kampfdaten?<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>",,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>Qu'est-ce qu'une donnée de combat ?<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>",,
 T036_096,7716df0fd7c0907746e9526c99426149,01D9EBAB,,,"<LINE,33>São informações sobre outros treinadores, como quais
 POKéMON usaram e como foram nas batalhas. Você pode
-obter esses dados na versão Crystal.",,,,,
+obter esses dados na versão Crystal.","<LINE,33>Das sind Infos über andere Trainer, etwa welche
+POKéMON sie nutzten und wie sie im Kampf abschnitten.
+Du erhältst diese Daten aus der Kristall-Edition.",,"<LINE,33>Ce sont des informations sur d'autres dresseurs : quels
+POKéMON ils ont utilisés et leurs résultats au combat. Vous pouvez
+obtenir ces données depuis la version Cristal.",,
 T036_097,6efb3babf7e0fccd19176f12cb7cc7f0,01D9EC47,,,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>O que dá para fazer com os Dados de Batalha?<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>
-O que dá para fazer com os Dados de Batalha?",,,,,
+O que dá para fazer com os Dados de Batalha?","<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>Was kann man mit Kampfdaten machen?<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>
+Was kann man mit Kampfdaten machen?",,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>Que faire avec une donnée de combat ?<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>
+Que faire avec les données de combat ?",,
 T036_098,f242a0e250a18ae970592feaee8406fa,01D9ED0D,,,"<LINE,33>Você pode conferir como os
 outros treinadores estão se saindo
-nas batalhas.",,,,,
-T036_099,c5a163592a9277f467512be7d60fbc56,01D9ED5E,,,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>Quantos arquivos diferentes de Dados de Batalha existem?",,,,,
+nas batalhas.","<LINE,33>Du kannst sehen, wie sich die
+anderen Trainer in ihren
+Kämpfen schlagen.",,"<LINE,33>Vous pouvez voir comment les
+autres dresseurs se débrouillent
+dans leurs combats.",,
+T036_099,c5a163592a9277f467512be7d60fbc56,01D9ED5E,,,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>Quantos arquivos diferentes de Dados de Batalha existem?","<FONT,PUSH,20><COL1,PUSH,110,150,255,255>Wie viele verschiedene Kampfdatendateien gibt es?",,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>Combien de fichiers de données de combat existe-t-il ?",,
 T036_100,90a4eb9b4213b2a76e712c2920062654,01D9EDB7,,,"<LINE,33>Você pode ter três arquivos de Dados de Batalha no
-cartucho Crystal e seis arquivos no cartucho N64.",,,,,
-T036_101,bc4f095488640ef4c8d8699e6ee8500f,01D9EE20,,,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>O que são os Dados de Amigo?",,,,,
-T036_102,b19e20645a92b0ca7376606c6a6ad58d,01D9EE62,,,"<LINE,33>",,,,,
-T036_103,441d21a4deb9c59bc353539ce3f908b4,01D9EE6C,,,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>O que você pode fazer com os Dados de Amigo?<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>",,,,,
-T036_104,b19e20645a92b0ca7376606c6a6ad58d,01D9EF15,,,"<LINE,33>",,,,,
+cartucho Crystal e seis arquivos no cartucho N64.","<LINE,33>Du kannst drei Kampfdatendateien auf dem
+Kristall Game Pak und sechs auf dem N64 Game Pak haben.",,"<LINE,33>Vous pouvez avoir trois fichiers de données de combat sur la
+cartouche Cristal et six fichiers sur la cartouche N64.",,
+T036_101,bc4f095488640ef4c8d8699e6ee8500f,01D9EE20,,,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>O que são os Dados de Amigo?","<FONT,PUSH,20><COL1,PUSH,110,150,255,255>Was sind Freundesdaten?",,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>Qu'est-ce qu'une donnée d'ami ?",,
+T036_102,b19e20645a92b0ca7376606c6a6ad58d,01D9EE62,,,"<LINE,33>","<LINE,33>",,"<LINE,33>",,
+T036_103,441d21a4deb9c59bc353539ce3f908b4,01D9EE6C,,,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>O que você pode fazer com os Dados de Amigo?<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>","<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>Was kannst du mit Freundesdaten machen?<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>",,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>Que faire avec les données de votre ami ?<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>",,
+T036_104,b19e20645a92b0ca7376606c6a6ad58d,01D9EF15,,,"<LINE,33>","<LINE,33>",,"<LINE,33>",,
 T036_105,d2f32f07d6c960d15b021cf487a3c54a,01D9EF1F,,,"<LINE,33>Você pode obter novas Regras de Batalha do cartucho
 Crystal. Basta escolher Seleção de Regras no menu
 Opções e salvar até oito configurações de regras no seu
-cartucho N64.",,,,,
+cartucho N64.","<LINE,33>Du erhältst neue Kampfregeln vom Kristall-
+Game Pak. Wähle im Optionen-Menü Regeln wählen und
+speichere bis zu acht Regeleinstellungen auf deinem N64-
+Game Pak.",,"<LINE,33>Vous pouvez obtenir de nouvelles règles de combat depuis la
+cartouche Cristal. Choisissez Choix des règles dans le menu
+Options, puis sauvez jusqu'à huit jeux de règles sur votre
+cartouche N64.",,
 T036_106,1065c383fc4d25e846b8919f55bd9072,01D9EFC8,,,"<LINE,33>Os Dados de Batalha, de Amigo e de Regras podem ser salvos
 ou apagados do cartucho N64.
 Esses dados não podem ser salvos de volta no cartucho
-Crystal.",,,,,
-T036_107,b19e20645a92b0ca7376606c6a6ad58d,01D9F069,,,"<LINE,33>",,,,,
-T036_108,b19e20645a92b0ca7376606c6a6ad58d,01D9F073,,,"<LINE,33>",,,,,
-T036_109,b19e20645a92b0ca7376606c6a6ad58d,01D9F07D,,,"<LINE,33>",,,,,
-T036_110,409231dc6b144fb3cf267c18aa320f9f,01D9F087,,,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>O que são os Dados de Regras?",,,,,
-T036_111,45e183049017b3d9b4fc683c7bfe0e67,01D9F0C3,,,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>Como organizo os dados?",,,,,
+Crystal.","<LINE,33>Kampfdaten, Freundesdaten und Regeldaten lassen sich auf
+dem N64 Game Pak speichern und löschen. 
+Auf das Kristall Game Pak können diese Daten nicht
+zurückgespeichert werden. ",,"<LINE,33>Les données de combat, d'ami et de règles peuvent être sauvées
+sur la cartouche N64 ou en être effacées. 
+Ces  données ne peuvent pas être renvoyées sur la cartouche
+Cristal. ",,
+T036_107,b19e20645a92b0ca7376606c6a6ad58d,01D9F069,,,"<LINE,33>","<LINE,33>",,"<LINE,33>",,
+T036_108,b19e20645a92b0ca7376606c6a6ad58d,01D9F073,,,"<LINE,33>","<LINE,33>",,"<LINE,33>",,
+T036_109,b19e20645a92b0ca7376606c6a6ad58d,01D9F07D,,,"<LINE,33>","<LINE,33>",,"<LINE,33>",,
+T036_110,409231dc6b144fb3cf267c18aa320f9f,01D9F087,,,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>O que são os Dados de Regras?","<FONT,PUSH,20><COL1,PUSH,110,150,255,255>Was sind Regeldaten?",,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>Qu'est-ce qu'une donnée de règles ?",,
+T036_111,45e183049017b3d9b4fc683c7bfe0e67,01D9F0C3,,,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>Como organizo os dados?","<FONT,PUSH,20><COL1,PUSH,110,150,255,255>Wie verwalte ich Daten?",,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>Comment gérer les données ?",,
 T036_114,1b3be0d0c31e356dd381b5f0acf53a15,01D9F106,,,"<LINE,33>Um ícone JOGAR aparecerá durante a demonstração.
 Pressione START para sair a qualquer momento. Você também pode
-desafiar esse Treinador.",,,,,
-T036_115,b19e20645a92b0ca7376606c6a6ad58d,01D9F17E,,,"<LINE,33>",,,,,
-T036_116,b83e12e76ea7e26a4cb9ec7748f490d3,01D9F188,,,6 -Outros,,,,,
-T036_117,5c3fdd13fa557220fed8e43303afe1db,01D9F192,,,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>Outros<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL2,POP><FONT,POP>",,,,,
+desafiar esse Treinador.","<LINE,33>Während der Demo erscheint ein PLAY-Symbol.
+Drücke jederzeit START zum Beenden. Du kannst
+diesen Trainer auch herausfordern.",,"<LINE,33>Une icône PLAY apparaît pendant la démo.
+Appuyez sur START pour quitter. Vous pouvez aussi
+défier ce dresseur.",,
+T036_115,b19e20645a92b0ca7376606c6a6ad58d,01D9F17E,,,"<LINE,33>","<LINE,33>",,"<LINE,33>",,
+T036_116,b83e12e76ea7e26a4cb9ec7748f490d3,01D9F188,,,6 -Outros,6 -Sonstiges,,6 -Autres,,
+T036_117,5c3fdd13fa557220fed8e43303afe1db,01D9F192,,,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>Outros<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL2,POP><FONT,POP>","<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>Sonstiges<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL2,POP><FONT,POP>",,"<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL1,POP><FONT,POP>Autres<FONT,PUSH,20><COL1,PUSH,110,150,255,255>***<COL2,POP><FONT,POP>",,
 T036_118,a16fea904fc9a3d7784a8626ebab2375,01D9F219,,,"<LINE,33>Depois de salvar os dados do Crystal no N64, você
 pode jogar sem o cartucho Crystal. Você pode assistir
 a uma partida entre os Treinadores salvos nos seus
 arquivos de Dados de Batalha ou jogar contra uma
-versão Red, Blue ou Yellow.",,,,,
-T036_119,b19e20645a92b0ca7376606c6a6ad58d,01D9F2F9,,,"<LINE,33>",,,,,
-T036_121,b19e20645a92b0ca7376606c6a6ad58d,01D9F304,,,"<LINE,33>",,,,,
-T036_122,b19e20645a92b0ca7376606c6a6ad58d,01D9F30E,,,"<LINE,33>",,,,,
-T036_123,b19e20645a92b0ca7376606c6a6ad58d,01D9F318,,,"<LINE,33>",,,,,
-T036_124,11110f0158b1a530eed2af4e82c16aa0,01D9F322,,,"<LINE,34>",,,,,
-T036_125,b19e20645a92b0ca7376606c6a6ad58d,01D9F32C,,,"<LINE,33>",,,,,
+versão Red, Blue ou Yellow.","<LINE,33>Sobald deine Kristall-Daten auf dem N64 gespeichert sind,
+kannst du ohne das Kristall Game Pak spielen. Du kannst einen
+Kampf zwischen den gespeicherten Trainern ansehen
+oder gegen die ROT-, BLAU- oder GELB-Edition
+antreten.",,"<LINE,33>Une fois vos données Cristal sauvées sur la N64, vous
+pouvez jouer sans la cartouche Cristal. Vous pouvez voir
+un match entre les dresseurs sauvés dans vos fichiers
+de combat ou jouer contre une version Rouge, Bleue ou
+Jaune.",,
+T036_119,b19e20645a92b0ca7376606c6a6ad58d,01D9F2F9,,,"<LINE,33>","<LINE,33>",,"<LINE,33>",,
+T036_121,b19e20645a92b0ca7376606c6a6ad58d,01D9F304,,,"<LINE,33>","<LINE,33>",,"<LINE,33>",,
+T036_122,b19e20645a92b0ca7376606c6a6ad58d,01D9F30E,,,"<LINE,33>","<LINE,33>",,"<LINE,33>",,
+T036_123,b19e20645a92b0ca7376606c6a6ad58d,01D9F318,,,"<LINE,33>","<LINE,33>",,"<LINE,33>",,
+T036_124,11110f0158b1a530eed2af4e82c16aa0,01D9F322,,,"<LINE,34>","<LINE,34>",,"<LINE,34>",,
+T036_125,b19e20645a92b0ca7376606c6a6ad58d,01D9F32C,,,"<LINE,33>","<LINE,33>",,"<LINE,33>",,
 T037_000,9e35871692fa7296db6f17b6b6131f53,01D9FCD0,,,#02,,,,,
 T037_001,75c4675a5364d8ead0d14d258fe51d91,01D9FCD4,,,CLASSE DE TREINADOR,,,,,
 T037_002,90a4782a61110bd661ed1b3054acd584,01D9FCE2,,,CLASSE DE LÍDER DE GINÁSIO,,,,,
