@@ -1,5 +1,6 @@
 #include "Engine.h"
 #include "rom_check.h"
+#include "language_rom.h"
 #include "interp.h"
 #include "port_platform.h"
 #include "launcher.h"
@@ -294,6 +295,14 @@ static int RunGame(int argc, char** argv) {
             return 1;
         }
     }
+    // A European ROM beside the US one: its text and announcer (language_rom.h). PORT_LANGUAGE_ROM=<path> until the
+    // launcher has a place for it.
+    if (const char* langRom = getenv("PORT_LANGUAGE_ROM"); langRom != nullptr && langRom[0] != '\0') {
+        const std::string error = Port::LoadLanguageRom(langRom);
+        if (!error.empty()) {
+            fprintf(stderr, "[language] %s %s: the game stays in English\n", langRom, error.c_str());
+        }
+    }
     Port::EnsureGameFonts(); // (the launcher loads them when it shows)
     Port_Enh_InstallOverlay(Port::GetWindow()->GetGui().get()); // the summary bars beside the picture
     if (!Port::RunShaderWarmup()) {
@@ -303,6 +312,7 @@ static int RunGame(int argc, char** argv) {
     // The resident image's data (asm-side data, src/port/data_lift.c) is in place before the game starts, as the N64's
     // boot code copies it from ROM; fragments are lifted as they load (Port_FragmentLoaded).
     Lift_LoadImage(0);
+    Port_LangRomPatchResident();
     Lift_AuditAll();
     Main();
     // The window must be driven from the process's main thread; game threads run on host threads.
