@@ -25,6 +25,7 @@
 #define CARD_LAYOUT_POOL 0x8000   // the preview scene's nodes
 #define CARD_MODEL_BUFFER 0x60000 // the model and one animation (PokeIcon_AllocLoadContext's 0x26000, host-sized)
 #define CARD_MODEL_DL_ROOM (0x8000 / 8 * (s32)sizeof(Gfx)) // a model's display list (N64 bytes, host-sized)
+#define CARD_EFFECT_WARMUP 32 // frames a held model's species effects run before they hold (PortEnh_CardModelsDraw)
 #define IDLE_ANIM 1 // the previews' idle (ModelPreview_RefreshSelection)
 #define SPECIES_PIDGEOTTO 17
 #define SPECIES_PIDGEOT 18
@@ -342,16 +343,22 @@ void PortEnh_CardModelsDraw(const hu_side sides[2], const PortEnhCardCues cues[2
             // counter and effect clock (the battle's texture animations, the wing flames, are timed by both), and the
             // model callback library's species effects draw from a guRandom state of their own (the battle's
             // effects and the random team rolls draw from the game's).
+            // A held model (not picked, frozen, fainted: speed 0) keeps its frame counter, so its species effects
+            // hold too: the library steps and spawns its particles only on a new frame (func_800707D0 sets the pool
+            // header's flag from D_80094904) and picks its texture frames from the counter (Moltres's flames). A model
+            // held from its first frame runs CARD_EFFECT_WARMUP frames first, so it holds effects to show (Gastly's
+            // gas, Weezing's smoke: their particles live up to 16 frames); its pose does not move meanwhile.
             {
                 const unsigned int random = Port_GuRandomState();
                 const u16 frame = D_80094904;
                 const s16 tick = D_80129078;
+                const s32 held = (c->speed == 0 && c->frame >= CARD_EFFECT_WARMUP);
                 Port_GuRandomSeed(c->random);
-                D_80094904 = ++c->frame;
+                D_80094904 = held ? c->frame : ++c->frame;
                 D_80129078 = c->tick;
                 Geo_RenderRootNode(c->layout);
                 c->random = Port_GuRandomState();
-                c->tick = D_80129078;
+                if (!held) c->tick = D_80129078;
                 D_80129078 = tick;
                 D_80094904 = frame;
                 Port_GuRandomSeed(random);
