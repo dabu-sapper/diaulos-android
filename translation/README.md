@@ -48,6 +48,21 @@ made from the German text, not copied from the US ROM.
 ROM (`b1271db50d6ef8f6b53cc640c3743e4f`, same text). `Pokemon Stadium 2 (Japan).n64` is a byte-swapped copy of
 Stadium 1 and is not a source at all.
 
+## Names
+
+Species, move and item names are the only cells that do not come from a translator: they are TPCI's official names, so
+`tools/text/fill_official.py` reads them from a local clone of [PokeAPI's data](https://github.com/PokeAPI/pokeapi)
+(`data/v2/csv`; never the live API) and fills the columns. Per column:
+
+- `es` reads es-419, the Latin American list, with Castilian as the fallback.
+- `jp` reads the `ja` list (kanji and katakana as printed), `ko` the Korean one.
+- `pt` stays empty. PokeAPI carries a pt-br language but no names behind it for any of these lists, and no Stadium 2
+  ROM exists in Portuguese, so Brazilian players read the English name: an empty cell falls through to it.
+
+Categories, types, stat labels and prose are translated per language, since they are words rather than names. 58 item
+names have no PokeAPI entry at all (the Gen 2 berries, the apricorns, the Gen 1 mails, the HM discs) and come from the
+language batches.
+
 ## Format
 
 UTF-8, RFC 4180 quoting, one header row:
