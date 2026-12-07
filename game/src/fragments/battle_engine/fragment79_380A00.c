@@ -431,7 +431,7 @@ void func_84112324(ActivePokemon *arg0) {
         if (arg0->displayObject.modelId == 0x6E) {
             func_84111E50(arg0, *(s8 *)(arg0->animationRecords + 0x1465));
             if (*(s8 *)(arg0->animationRecords + 0x1465) >= 0) {
-                func_84111E80(arg0, *(u16 *)(arg0->displayObject.unk_054.unk_04 + 0xA) - 1);
+                func_84111E80(arg0, arg0->displayObject.unk_054.unk_04->unk_0A - 1);
             }
         }
         if (ModelAnim_IsFinished(arg0) != 0) {
@@ -442,7 +442,7 @@ void func_84112324(ActivePokemon *arg0) {
         func_84111D64(arg0, *(u8 *)(arg0->animationRecords + 0x1464));
         func_84111E50(arg0, *(s8 *)(arg0->animationRecords + 0x1465));
         if (*(s8 *)(arg0->animationRecords + 0x1465) >= 0) {
-            func_84111E80(arg0, *(u16 *)(arg0->displayObject.unk_054.unk_04 + 0xA) - 1);
+            func_84111E80(arg0, arg0->displayObject.unk_054.unk_04->unk_0A - 1);
         }
     }
 }
@@ -3242,7 +3242,7 @@ void func_84119908(ActivePokemon *arg0) {
             if (*(s8 *)(arg0->animationRecords + 0x152D) < 0 || local.saved[5] <= 0) {
                 func_841120AC(arg0, 0x105, 0x14);
             } else {
-                func_841120AC(arg0, 0xFB, *(u16 *)(arg0->displayObject.unk_054.unk_04 + 0xA) + 0x36);
+                func_841120AC(arg0, 0xFB, arg0->displayObject.unk_054.unk_04->unk_0A + 0x36);
             }
         }
         func_84112324(arg0);
