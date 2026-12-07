@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Merges a language agent's work file into its source's table.
 
-    python3 tools/text/merge_work.py <src> <lang> <work.csv> [--write]
+    python3 tools/text/merge_work.py <src> <lang> <work.csv> [--write] [--overwrite]
+
+A cell that already holds a translation is left alone unless --overwrite is given, so a batch that repeats a range
+cannot quietly replace reviewed work.
 
 A work file is `id,<lang>`: what `translation/work/<batch>/<lang>.csv` holds. The merge checks that every id exists in
 `translation/<src>.csv`, that the cell is not empty, and that the cell keeps the source ROM string's tokens, then
@@ -28,6 +31,8 @@ def main():
     ap.add_argument("lang")
     ap.add_argument("work")
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--overwrite", action="store_true",
+                    help="replace cells that already hold a translation (default: leave them)")
     a = ap.parse_args()
 
     path = os.path.join(T.TABLE_DIR, f"{a.src}.csv")
@@ -38,7 +43,7 @@ def main():
     dump = {r["id"]: r["text"] for r in csv.DictReader(open(os.path.join(T.DUMP_DIR, f"{a.src}.csv"),
                                                              encoding="utf-8", newline=""))}
 
-    errors, filled, same = [], 0, []
+    errors, filled, same, kept = [], 0, [], 0
     work = list(csv.DictReader(open(a.work, encoding="utf-8", newline="")))
     for row in work:
         rid, cell = row["id"], row[a.lang]
@@ -47,6 +52,9 @@ def main():
             continue
         if cell == "":
             errors.append(f"{rid}: empty cell")
+            continue
+        if by_id[rid].get(a.lang, "").strip() and not a.overwrite:
+            kept += 1
             continue
         src_text = dump.get(rid, "")
         if src_text and tokens(cell) != tokens(src_text):
@@ -61,7 +69,8 @@ def main():
         print("error:", e)
     for rid in same:
         print("untranslated:", rid)
-    print(f"{len(work)} rows read, {filled} cells ready, {len(errors)} errors, {len(same)} untranslated")
+    print(f"{len(work)} rows read, {filled} cells ready, {kept} already filled and left alone, "
+          f"{len(errors)} errors, {len(same)} untranslated")
 
     if a.write and not errors:
         out = sorted(by_id.values(), key=lambda d: T.sort_key(d["id"]))
