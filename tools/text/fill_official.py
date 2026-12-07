@@ -125,6 +125,8 @@ def main():
     ap.add_argument("--pokeapi", required=True, help="path to a clone of github.com/PokeAPI/pokeapi")
     ap.add_argument("--dump", default=os.path.join(REPO, "translation", "rom-text", "en.csv"))
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--audit", action="store_true",
+                    help="compare the official names against the cells the columns already hold")
     args = ap.parse_args()
 
     csv_dir = os.path.join(args.pokeapi, "data", "v2", "csv")
@@ -209,6 +211,25 @@ def main():
         print(f"  ... {len(misses) - 40} more")
     for ident in ("T000_000", "T001_000", "T006_050", "T008_004"):
         print("  sample", ident, plan.get(ident))
+    if args.audit:
+        report = defaultdict(list)
+        for row in table_rows:
+            got = plan.get(row["id"])
+            if not got:
+                continue
+            for lang, text in got.items():
+                mine = row.get(lang, "").strip()
+                if not mine or not text:
+                    continue
+                if loose(mine) != loose(text) and len(text.split()) <= 4:
+                    report[lang].append((row["id"], text, mine))
+        for lang in LANGS:
+            cells = report[lang]
+            print(f"\n{lang}: {len(cells)} cells differ from the official name")
+            for ident, official, mine in cells[:15]:
+                print(f"  {ident} official {official!r} ours {mine!r}")
+            if len(cells) > 15:
+                print(f"  ... {len(cells) - 15} more")
     if not args.write:
         print("dry run: nothing written")
         return
