@@ -295,8 +295,8 @@ static int RunGame(int argc, char** argv) {
             return 1;
         }
     }
-    // A European ROM beside the US one: its text and announcer (language_rom.h). PORT_LANGUAGE_ROM=<path> until the
-    // launcher has a place for it.
+    // A European ROM beside the US one: its text and announcer (language_rom.h). The launcher's Language button sets
+    // PORT_LANGUAGE_ROM=<path>; the command line can set it too.
     if (const char* langRom = getenv("PORT_LANGUAGE_ROM"); langRom != nullptr && langRom[0] != '\0') {
         const std::string error = Port::LoadLanguageRom(langRom);
         if (!error.empty()) {

@@ -12,9 +12,12 @@
 #include <string>
 
 namespace Port {
-// Loads `path` as the language ROM. "" when it is one the port knows (Spanish so far), else a short reason; the
-// language ROM is then left out.
+// Loads `path` as the language ROM. "" when it is one the port knows (Spanish, French, German, Italian), else a short
+// reason; the language ROM is then left out.
 std::string LoadLanguageRom(const char* path);
+// The two-letter code (es, fr, de, it) of the language ROM at `path`, "" when it is not one the port knows (it reads
+// the whole file for its SHA-1)
+const char* IdentifyLanguageRom(const std::string& path);
 } // namespace Port
 
 extern "C" {

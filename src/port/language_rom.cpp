@@ -96,6 +96,16 @@ size_t SeqFontTableSize(const uint8_t* p, size_t limit, int count) {
 
 } // namespace
 
+const char* Port::IdentifyLanguageRom(const std::string& path) {
+    const std::string sha1 = Sha1HexFile(path);
+    for (const LanguageRomInfo& info : kLanguageRoms) {
+        if (sha1 == info.sha1) {
+            return info.code;
+        }
+    }
+    return "";
+}
+
 std::string Port::LoadLanguageRom(const char* path) {
     gLang = nullptr;
     gLangRom.clear();
