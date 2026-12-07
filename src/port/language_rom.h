@@ -18,6 +18,10 @@ std::string LoadLanguageRom(const char* path);
 // The two-letter code (es, fr, de, it) of the language ROM at `path`, "" when it is not one the port knows (it reads
 // the whole file for its SHA-1)
 const char* IdentifyLanguageRom(const std::string& path);
+// The AI translation of the US ROM's text into `lang` (es, pt, de, fr, it: the Latin-script columns of
+// translation/en.csv; its empty cells keep the English string): the text archive is rebuilt with it and the game reads
+// it at PORT_TEXT_ARCHIVE_BASE. "" when done, else why not. Only without a language ROM (an official ROM comes first).
+std::string LoadTextTranslation(const char* lang);
 } // namespace Port
 
 extern "C" {
@@ -25,6 +29,8 @@ extern "C" {
 
 // Cartridge offset the language ROM is seen at (the US ROM is 64 MiB)
 #define PORT_LANGUAGE_ROM_BASE 0x04000000u
+// Cartridge offset the AI-translated text archive is seen at (after the language ROM's 32 MiB)
+#define PORT_TEXT_ARCHIVE_BASE 0x06000000u
 
 // Whether a language ROM is loaded (and its two-letter code, "" without one)
 int Port_LangRomActive(void);

@@ -303,6 +303,14 @@ static int RunGame(int argc, char** argv) {
             fprintf(stderr, "[language] %s %s: the game stays in English\n", langRom, error.c_str());
         }
     }
+    // The AI translation of the US ROM's text (translation/en.csv): the launcher's Language choice or
+    // PORT_TEXT_LANGUAGE=<es|pt|de|fr|it>. A language ROM comes first: it is the official script.
+    if (const char* lang = getenv("PORT_TEXT_LANGUAGE"); lang != nullptr && lang[0] != '\0' && !Port_LangRomActive()) {
+        const std::string error = Port::LoadTextTranslation(lang);
+        if (!error.empty()) {
+            fprintf(stderr, "[language] %s translation: %s; the game stays in English\n", lang, error.c_str());
+        }
+    }
     Port::EnsureGameFonts(); // (the launcher loads them when it shows)
     Port_Enh_InstallOverlay(Port::GetWindow()->GetGui().get()); // the summary bars beside the picture
     if (!Port::RunShaderWarmup()) {

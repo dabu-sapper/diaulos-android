@@ -16,10 +16,8 @@
 #define PORT_TEXT_MALE 0xA9
 #define PORT_TEXT_FEMALE 0xBE
 
-namespace {
-
 // RFC 4180 rows (quoted cells may hold commas, doubled quotes and line breaks)
-std::vector<std::vector<std::string>> ParseCsvRows(const std::string& text) {
+std::vector<std::vector<std::string>> Port::ParseCsv(const std::string& text) {
     std::vector<std::vector<std::string>> rows(1);
     std::string cell;
     bool quoted = false;
@@ -53,6 +51,8 @@ std::vector<std::vector<std::string>> ParseCsvRows(const std::string& text) {
     return rows;
 }
 
+namespace {
+
 // id -> its cells (column index -> text), and the column of each language code
 struct StringTable {
     std::map<std::string, std::vector<std::string>> rows;
@@ -69,7 +69,7 @@ const StringTable& Table() {
             fprintf(stderr, "[port text] %s not found: the port's strings show their ids\n", where.c_str());
             return;
         }
-        auto rows = ParseCsvRows(text);
+        auto rows = Port::ParseCsv(text);
         if (rows.empty()) return;
         for (size_t c = 0; c < rows[0].size(); c++) {
             table.columns[rows[0][c]] = c;
