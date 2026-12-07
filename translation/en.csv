@@ -8694,7 +8694,7 @@ T006_155,50780f47f6839d47d60bc4555ee00c3f,01D81351,DESCANSO,ねむる,,ERHOLUNG,
 T006_156,6b7110fab1ab15965df80d94df152757,01D81356,AVALANCHA,いわなだれ,,STEINHAGEL,스톤샤워,ÉBOULEMENT,FRANA,
 T006_157,d6240d3239783a3efb57e5cf0d48303d,01D81361,HIPERCOLMILLO,ひっさつまえば,,HYPERZAHN,필살앞니,CROC DE MORT,IPERZANNA,
 T006_158,227a1213f72f6071fe02e3df7eae0f41,01D8136C,AFILAR,かくばる,,SCHÄRFER,각지기,AFFÛTAGE,AFFILATORE,
-T006_159,4f95b2b3043e8094e82b1df5e337ab4c,01D81374,CONVERSIÓN,テクスチャー,,UMWANDLUNG,텍스처,CONVERSION,CONVERSIONE,
+T006_159,4f95b2b3043e8094e82b1df5e337ab4c,01D81374,CONVERSIÓN,テクスチャー,,UMWANDLUNG,텍스처,ADAPTATION,CONVERSIONE,
 T006_160,942a3d9dce77856c46346852e91e7141,01D8137F,TRIATAQUE,トライアタック,,TRIPLETTE,트라이어택,TRIPLATTAQUE,TRIPLETTA,
 T006_161,8f75e2bdd0a5194a4f2136c0b2354448,01D8138A,SUPERCOLMILLO,いかりのまえば,,SUPERZAHN,분노의앞니,CROC FATAL,SUPERZANNA,
 T006_162,646da671ca01bb5d84dbb5fb2238dc8e,01D81395,CUCHILLADA,きりさく,,SCHLITZER,베어가르기,TRANCHE,LACERAZIONE,
@@ -8710,7 +8710,7 @@ T006_171,c59907dbcd60fd8925569c6bb025b821,01D813E9,RUEDA ÍGNEA,かえんぐる�
 T006_172,307918f134f29854adf66a06b88d8a13,01D813F5,RONQUIDO,いびき,,SCHNARCHER,코골기,RONFLEMENT,RUSSARE,
 T006_173,f4585aa757a34d8abb06dfb83c8243ef,01D813FB,MALDICIÓN,のろい,,FLUCH,저주,MALÉDICTION,MALEDIZIONE,
 T006_174,80bbec089f95711b03279455c6df8305,01D81401,AZOTE,じたばた,,DRESCHFLEGEL,바둥바둥,GIGOTAGE,FLAGELLO,
-T006_175,35460c2cf1b4d736b39f881e5ad61355,01D81407,CONVERSIÓN 2,テクスチャー２,,UMWANDLUNG2,텍스처2,CONVERSION 2,CONVERSIONE2,
+T006_175,35460c2cf1b4d736b39f881e5ad61355,01D81407,CONVERSIÓN 2,テクスチャー２,,UMWANDLUNG2,텍스처2,ADAPTATION 2,CONVERSIONE2,
 T006_176,f1ea9d275ebb3615dda9c44e9d53baf7,01D81414,AEROCHORRO,エアロブラスト,,LUFTSTOSS,에어로블라스트,AÉROBLAST,AEROCOLPO,
 T006_177,35e220712a5dfc2273afdd9bfc525e63,01D8141E,ESPORAGODÓN,わたほうし,,BAUMWOLLSAAT,목화포자,SPORE COTON,COTTONSPORA,
 T006_178,05dcbfc9d83aef15b46412bfa8f21be1,01D8142B,INVERSIÓN,きしかいせい,,GEGENSCHLAG,기사회생,CONTRE,CONTROPIEDE,
@@ -12875,8 +12875,8 @@ T009_111,4f0e45a831ff685faed37f33806cf6ea,01D88961,Impide la evolución. (LLEVAR
 T009_112,4623ba52ed6bb72cd3f8cbef0442b104,01D88979,Aumenta el poder de los movimientos de tipo FANTASMA. (LLEVAR),ゴーストタイプの わざが 強く なる。（持たせる）,Aumenta o poder de golpes do tipo FANTASMA. (SEGURE),Stärkt Attacken vom Typ GEIST. (TRAGEN),고스트타입 기술의 위력이 올라간다. (지니기),Renforce les capacités SPECTRE. (TENU),Potenzia le mosse SPETTRO. (TEN.),
 T009_113,204e02b0d32912fd5e618e839958dfc1,01D8899C,Restablece 20 PS a un POKéMON.,ポケモンの HPを 20 回復 する。,Restaura 20 PS de um POKéMON.,Stellt 20 KP eines POKéMON wieder her.,포켓몬의 HP를 20 회복한다.,Rend 20 PV à un POKéMON.,Recupera 20 PS di un POKéMON.,
 T009_114,42a2258934c5114468f79d75603a186b,01D889B7,La misteriosa BOLA.,不思議な ボール。,A misteriosa BOLA.,Der geheimnisvolle BALL.,수수께끼의 볼.,La BALL mystérieuse.,La misteriosa BALL.,
-T009_115,0300f426386f62304cc9531685cba0c2,01D889CC,"La tarjeta que guarda los
-puntos de las pala-\nbras clave.","キーワードの
+T009_115,0300f426386f62304cc9531685cba0c2,01D889CC,"Tarjeta que guarda los puntos
+de las palabras clave.","キーワードの
 ポイントを 記録する カード。","O cartão que registra os pontos da palavra-
 -chave.","Die Karte, die die Punkte des Schlüssel-
 worts festhält.","키워드의
@@ -12886,16 +12886,16 @@ parola chiave.",
 T009_116,90724f70a02479066e88f594d7ccb248,01D889FA,Aumenta el poder de los movimientos de tipo PLANTA. (LLEVAR),くさタイプの わざが 強く なる。（持たせる）,Aumenta o poder de golpes do tipo PLANTA. (SEGURE),Stärkt Attacken vom Typ PFLANZE. (TRAGEN),풀타입 기술의 위력이 올라간다. (지니기),Renforce les capacités PLANTE. (TENU),Potenzia le mosse ERBA. (TEN.),
 T009_117,29580d4bab3dd9328d56267891f55aef,01D88A1D,Un hueso cualquiera. Se vende barato.,何かの 骨。安く 売れる。,Um osso de algum tipo. Venda por pouco.,Ein Knochen irgendeiner Art. Billig verkaufen.,어떤 뼈. 싸게 팔린다.,Un os quelconque. Se vend mal.,Un osso qualsiasi. Si vende poco.,
 T009_118,d6da42ad8734752d439a23c699137422,01D88A3C,Puede evitar que se debilite. (LLEVAR),気絶を 防ぐ ことが ある。（持たせる）,Pode evitar que desmaie. (SEGURE),Verhindert vielleicht die Ohnmacht. (TRAGEN),기절을 막아 줄 때가 있다. (지니기),Peut éviter le K.O. (TENU),Può impedire di svenire. (TEN.),
-T009_120,be1a04c6bb953a7ce1bcb5a6de057ee4,01D88A5A,"Restablece 50 PS a
-un POKéMON.\nAmargo.","ポケモンの HPを 50 回復 する。
+T009_120,be1a04c6bb953a7ce1bcb5a6de057ee4,01D88A5A,"Restablece 50 PS a un POKéMON.
+Amargo.","ポケモンの HPを 50 回復 する。
 にがい。","Recupera 50 PS de um POKéMON.
 Amargo.","Stellt 50 KP eines POKéMON wieder her.
 Bitter.","포켓몬의 HP를 50 회복한다.
 쓴맛이 난다.","Rend 50 PV à un POKéMON.
 Amer.","Recupera 50 PS di un POKéMON.
 Amara.",
-T009_121,5c05ff1bda6d3d40be677d68d82754b7,01D88A7D,"Restablece 200 PS a
-un POKéMON.\nAmargo.","ポケモンの HPを 200 回復 する。
+T009_121,5c05ff1bda6d3d40be677d68d82754b7,01D88A7D,"Restablece 200 PS a un POKéMON.
+Amargo.","ポケモンの HPを 200 回復 する。
 にがい。","Recupera 200 PS de um POKéMON.
 Amargo.","Stellt 200 KP eines POKéMON wieder her.
 Bitter.","포켓몬의 HP를 200 회복한다.
@@ -12908,21 +12908,21 @@ T009_124,3a53eea9c319b70c4edcccd2b9a62871,01D88AE5,Aumenta el poder de los movim
 T009_125,e974cc9706761a5a6a0b05aad5403ceb,01D88B07,Da más puntos de EXP. (LLEVAR),もらえる 経験値が 増える。（持たせる）,Dá mais pontos de EXP. (SEGURE),Bringt zusätzliche EP. (TRAGEN),얻는 경험치가 늘어난다. (지니기),Donne des points EXP. en plus. (TENU),Dà Punti Exp. extra. (TEN.),
 T009_126,c5430712c4aeb07f067246e6e0514b07,01D88B27,Abre las persianas de la TORRE RADIO.,ラジオとうの シャッターを 開ける。,Abre as persianas da TORRE DE RÁDIO.,Öffnet Rollläden im RADIOTURM.,라디오타워의 셔터를 연다.,Ouvre les volets de la TOUR RADIO.,Apre le serrande della TORRE RADIO.,
 T009_127,7ed2ce08acd442bee5229e89cc1cb18d,01D88B4A,Una pieza para la CENTRAL ELÉCTRICA.,発電所の 機械の 部品。,Uma peça da USINA.,Ein Maschinenteil für das KRAFTWERK.,발전소의 기계부품.,Une pièce de la CENTRALE.,Un pezzo per la CENTRALE ELETTRICA.,
-T009_128,75ee0e911d838c75ad3460492414aff5,01D88B6E,"Quizá se use en el Centro
-Pokémon de\nCiudad Trigal.","コガネシティの
+T009_128,75ee0e911d838c75ad3460492414aff5,01D88B6E,"Quizá se use en el Centro Pokémon
+de Ciudad Caña Dorada.","コガネシティの
 ポケモンセンターで 使う らしい。","Pode ser usada no Centro Pokémon da
 Cidade de Goldenrod.","Wird vielleicht im POKéMON Center in
 DUKATIA CITY gebraucht.","금빛시티의 포켓몬센터에서
 사용할 수 있을지도 모른다.","À utiliser au Centre Pokémon de
 Doublonville.","Si usa al Centro Pokémon di
 Fiordoropoli.",
-T009_129,ed0b1d4ce1be78c4a261badf695617cb,01D88BA5,"El POKé MUÑECO que
-perdió la\nCOPIONA.","ものまねむすめが
+T009_129,ed0b1d4ce1be78c4a261badf695617cb,01D88BA5,"El POKé MUÑECO que perdió
+la COPIONA.","ものまねむすめが
 なくした ポケモンにんぎょう。","A POKé DOLL perdida pela
 COPYCAT.","Die POKé-PUPPE, die die NACHAHMERIN
 verloren hat.","흉내쟁이가 잃어버린
 삐삐인형.","La POKé POUPÉE perdue par
-COPYCAT.","La POKé BAMBOLA persa dalla
+la COPIEUSE.","La POKé BAMBOLA persa dalla
 COPIONA.",
 T009_130,a95110eab103026dc74bbffab89ad45d,01D88BC8,Arena roja y bonita. Se vende cara.,きれいな 赤い 砂。高く 売れる。,Areia vermelha bonita. Venda por um bom preço.,"Hübscher, roter Sand. Teuer verkaufen.",예쁜 붉은 모래. 비싸게 팔린다.,Du sable rouge. Se vend cher.,Bella sabbia rossa. Si vende bene.,
 T009_131,776d82e4bcf5cccaed888910eeacfb4c,01D88BE5,Un trozo de gema roja. Se vende muy caro.,赤い 宝石の かけら。とても 高く 売れる。,Um pedaço de gema vermelha. Venda por um preço muito alto.,Ein Brocken rotes Juwel. Sehr teuer verkaufen.,붉은 보석 덩어리. 매우 비싸게 팔린다.,Un bloc de gemme rouge. Très cher.,Un pezzo di gemma rossa. Vale molto.,
