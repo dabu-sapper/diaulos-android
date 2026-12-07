@@ -55,6 +55,22 @@ ITEM_OVERRIDES = {
     "HM3": "hm03",
     "HM4": "hm04",
     "HM5": "hm05",
+    # Gen 2 names PokeAPI spells differently from the ROM.
+    "PARLYZ HEAL": "paralyze-heal",
+    "SECRETPOTION": "secret-potion",
+    "BLU APRICORN": "blue-apricorn",
+    "YLW APRICORN": "yellow-apricorn",
+    "GRN APRICORN": "green-apricorn",
+    "WHT APRICORN": "white-apricorn",
+    "BLK APRICORN": "black-apricorn",
+    "PNK APRICORN": "pink-apricorn",
+    "BLACKGLASSES": "black-glasses",
+    "SLOWPOKETAIL": "slowpoke-tail",
+    "NEVERMELTICE": "never-melt-ice",
+    "RAGECANDYBAR": "rage-candy-bar",
+    "ENERGYPOWDER": "energy-powder",
+    "SQUIRTBOTTLE": "squirt-bottle",
+    "EXP. SHARE": "exp-share",
 }
 
 
@@ -82,15 +98,6 @@ def load_names(path, id_field):
     return out
 
 
-def load_genera(path):
-    out = defaultdict(dict)
-    with open(path, encoding="utf-8", newline="") as fh:
-        for row in csv.DictReader(fh):
-            if row.get("genus"):
-                out[int(row["pokemon_species_id"])][int(row["local_language_id"])] = row["genus"]
-    return out
-
-
 def load_items(path):
     """{identifier: item id} from items.csv."""
     with open(path, encoding="utf-8", newline="") as fh:
@@ -111,15 +118,6 @@ def cell(value, lang):
     return value.upper() if lang in CAPS else value
 
 
-def genus_word(genus):
-    """The ROM's category cell is the word without the 'Pokemon' part."""
-    if not genus:
-        return None
-    word = genus.replace("Pokémon", "").replace("ポケモン", "").replace("포켓몬", "")
-    word = word.replace("ポケットモンスター", "")
-    return word.strip(" -")
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pokeapi", required=True, help="path to a clone of github.com/PokeAPI/pokeapi")
@@ -133,7 +131,6 @@ def main():
     species_names = load_names(os.path.join(csv_dir, "pokemon_species_names.csv"), "pokemon_species_id")
     move_names = load_names(os.path.join(csv_dir, "move_names.csv"), "move_id")
     item_names = load_names(os.path.join(csv_dir, "item_names.csv"), "item_id")
-    genera = load_genera(os.path.join(csv_dir, "pokemon_species_names.csv"))
     item_ids = load_items(os.path.join(csv_dir, "items.csv"))
 
     with open(args.dump, encoding="utf-8", newline="") as fh:
@@ -147,14 +144,12 @@ def main():
     plan = {}
     misses = []
     drifts = []
-    for table in ("T000", "T001", "T006"):
+    for table in ("T000", "T006"):
         for position, (ident, text) in enumerate(tables.get(table, [])):
             if not text.strip() or text.strip() in {"???", "EGG", "-"}:
                 continue
             entity = position + 1
-            if table == "T001":
-                source_names, source_id = genera, entity
-            elif table == "T006":
+            if table == "T006":
                 source_names, source_id = move_names, entity
             else:
                 source_names, source_id = species_names, entity
@@ -163,7 +158,7 @@ def main():
                 continue
             got = source_names[source_id]
             english = got.get(9, "")
-            if english and table != "T001" and loose(english) != loose(text):
+            if english and loose(english) != loose(text):
                 # The index is the key; a name that differs is a rename since 2001 (Vice Grip became Vise Grip).
                 ratio = difflib.SequenceMatcher(None, loose(english), loose(text)).ratio()
                 if ratio < 0.75:
@@ -173,7 +168,7 @@ def main():
             row = {}
             for lang in LANGS:
                 value = pick(got, lang)
-                row[lang] = cell(genus_word(value) if table == "T001" else value, lang)
+                row[lang] = cell(value, lang)
             plan[ident] = row
 
     for table in ("T008", "T00A"):
@@ -209,7 +204,7 @@ def main():
         print("  miss", ident, repr(text), why)
     if len(misses) > 40:
         print(f"  ... {len(misses) - 40} more")
-    for ident in ("T000_000", "T001_000", "T006_050", "T008_004"):
+    for ident in ("T000_000", "T006_050", "T008_004"):
         print("  sample", ident, plan.get(ident))
     if args.audit:
         report = defaultdict(list)
