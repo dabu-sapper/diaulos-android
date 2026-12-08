@@ -1073,7 +1073,7 @@ extern s32 StageFade_StartFromTransparent(s32);
 extern void func_83400038(s32 arg0);
 void func_83402A24(void) {
     if (D_83404188.unk_08 == 2) {
-        if ((D_80087200->buttonsPressed & A_BUTTON) && D_834048B8 == 0xFF) {
+        if ((D_80087200->buttonsPressed & A_BUTTON) && D_83404888.unk30 == 0xFF /* PORT: was D_834048B8, 0x30 into D_83404888 */) {
             func_800226C0(2);
             func_83400038(3);
             D_83404188.state = 7;
@@ -1081,7 +1081,7 @@ void func_83402A24(void) {
             D_83404188.unk_34 = 1;
             StageFade_StartFromTransparent(20);
         }
-    } else if ((D_80087200->buttonsPressed & A_BUTTON) && D_834048B8 == 0xFF) {
+    } else if ((D_80087200->buttonsPressed & A_BUTTON) && D_83404888.unk30 == 0xFF /* PORT: was D_834048B8, 0x30 into D_83404888 */) {
         func_800226C0(2);
         func_83400038(++D_83404188.unk_08);
     }
