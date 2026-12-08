@@ -391,7 +391,7 @@ extern u8 func_80062E10(u8 arg0);
 // PORT: D_8AF351A0 is declared in a header
 
 
-void func_8AF1A2B8(void *arg0)
+void func_8AF1A2B8(Unk8AF19CB0 *arg0) // PORT: the record is a host struct (its pointers sit at +8 and +0x10, not the N64's +4 and +8)
 {
   u8 vA;
   u8 vB;
@@ -402,9 +402,9 @@ void func_8AF1A2B8(void *arg0)
   s8 *temp_a1_2;
   void *new_var;
   temp_a1 = (s8 *) (&vA);
-  vA = *((u8 *) (((u8 *) arg0) + 0));
-  vB = *((u8 *) (((u8 *) arg0) + 1));
-  temp_a1 = *((s8 **) (((u8 *) arg0) + 4));
+  vA = arg0->unk0;
+  vB = arg0->unk1;
+  temp_a1 = (s8 *) arg0->unk4;
   if (temp_a1 != NULL)
   {
     sprintf(&D_8AF355A8, temp_a1, arg0);
@@ -413,7 +413,7 @@ void func_8AF1A2B8(void *arg0)
   {
     sprintf(&D_8AF355A8, &D_8AF29DC4, arg0);
   }
-  temp_a1_2 = *((s8 **) (((u8 *) arg0) + 8));
+  temp_a1_2 = (s8 *) arg0->unk8;
   if (temp_a1_2 != NULL)
   {
     sprintf(&D_8AF356A8, temp_a1_2, arg0);
