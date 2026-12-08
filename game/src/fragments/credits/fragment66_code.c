@@ -1364,7 +1364,7 @@ void func_82E047C4(u8 *arg0) { // PORT: arg0 is the image pointer (was s32)
 
 s32 func_82E04AE4(s32 arg0, s32 arg1) {
     if ((arg0 != 0) && (arg0 == 5)) {
-        func_82E047C4((u8 *)Fragment66_RenderTarget(2)->img_p);
+        func_82E047C4((u8 *)Fragment66_RenderTarget(0)->img_p);
         GeoRender_ApplyMaterialState();
     }
     return 0;
@@ -1427,7 +1427,7 @@ void func_82E04B28(u8 *arg0) { // PORT: arg0 is the image pointer (was s32)
 
 s32 func_82E04E60(s32 arg0, s32 arg1) {
     if ((arg0 != 0) && (arg0 == 5)) {
-        func_82E04B28((u8 *)Fragment66_RenderTarget(2)->img_p);
+        func_82E04B28((u8 *)Fragment66_RenderTarget(0)->img_p);
         GeoRender_ApplyMaterialState();
     }
     return 0;
