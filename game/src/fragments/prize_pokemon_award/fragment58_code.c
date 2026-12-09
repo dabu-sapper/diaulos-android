@@ -292,7 +292,22 @@ typedef struct PrizeBlock {
     u8 pad2[0x7F8 - 0x65A];
 } PrizeBlock;
 #define PZB ((PrizeBlock *)D_83404164)
-#define OF(p, o) (*(f32 *)((u8 *)(p) + (o)))
+// PORT: the model objects are host S1_unk_D_86002F58_004_000 (a 0x30-byte graph node first), so the decomp's N64
+// offsets (0x24 position, 0x30 scale) map to typed fields.
+static f32 *PrizeF32(void *object, s32 offset) {
+    S1_unk_D_86002F58_004_000 *m = object;
+
+    switch (offset) {
+    case 0x24: return &m->unk_024.x;
+    case 0x28: return &m->unk_024.y;
+    case 0x2C: return &m->unk_024.z;
+    case 0x30: return &m->unk_030.x;
+    case 0x34: return &m->unk_030.y;
+    default:   return &m->unk_030.z; // 0x38
+    }
+}
+#define OF(p, o) (*PrizeF32((p), (o)))
+#define PM(sym) ((S1_unk_D_86002F58_004_000 *)&(sym))
 
 // Scene init: loads the message panels and the anim/model resources, then resets
 // the actor at D_83404250 (scale 4), D_83404688 and D_834043B8 (scale 1).
@@ -1104,31 +1119,31 @@ void func_83402B10(void) {
     func_8003F114(&D_83404250, 0, (s16)D_834047F0,
                   PokeIcon_GetLoadedGeometry(D_8340424C));
     func_8003F114(&D_83404688, 0, -1, D_83404800);
-    *(u8 *)(&D_83404688 + 0x1D) = 0xFF;
+    PM(D_83404688)->materialAlpha = 0xFF;
     model_scale = func_8004B888(PZB->species);
-    *(f32 *)(&D_83404688 + 0x2C) = 0.0f;
-    *(f32 *)(&D_83404688 + 0x24) = *(f32 *)(&D_83404688 + 0x2C);
-    *(f32 *)(&D_83404250 + 0x24) = *(f32 *)(&D_83404688 + 0x24);
-    *(f32 *)(&D_83404688 + 0x28) = 300.0f;
-    *(f32 *)(&D_83404250 + 0x38) = model_scale;
-    *(f32 *)(&D_83404250 + 0x34) = model_scale;
-    *(f32 *)(&D_83404250 + 0x30) = model_scale;
-    *(f32 *)(&D_83404250 + 0x2C) = *(f32 *)(&D_83404688 + 0x2C);
-    *(f32 *)(&D_83404250 + 0x28) = *(f32 *)(&D_83404688 + 0x28);
+    OF(&D_83404688, 0x2C) = 0.0f;
+    OF(&D_83404688, 0x24) = OF(&D_83404688, 0x2C);
+    OF(&D_83404250, 0x24) = OF(&D_83404688, 0x24);
+    OF(&D_83404688, 0x28) = 300.0f;
+    OF(&D_83404250, 0x38) = model_scale;
+    OF(&D_83404250, 0x34) = model_scale;
+    OF(&D_83404250, 0x30) = model_scale;
+    OF(&D_83404250, 0x2C) = OF(&D_83404688, 0x2C);
+    OF(&D_83404250, 0x28) = OF(&D_83404688, 0x28);
     if (D_834047F0 != 83) {
-        *(f32 *)(&D_83404688 + 0x28) = 150.0f;
+        OF(&D_83404688, 0x28) = 150.0f;
         // Update the effect model first, then copy its height to the primary model.
         for (model_index = 0; model_index < 2; model_index++) {
             model = model_index == 0 ? &D_83404688 : &D_83404250;
-            *(f32 *)(model + 0x28) = model_index == 0 ? -150.0f : *(f32 *)(&D_83404688 + 0x28);
+            OF(model, 0x28) = model_index == 0 ? -150.0f : OF(&D_83404688, 0x28);
         }
     }
-    *(f32 *)(&D_83404688 + 0x38) = 0.0f;
-    *(f32 *)(&D_83404688 + 0x34) = *(f32 *)(&D_83404688 + 0x38);
-    *(f32 *)(&D_83404688 + 0x30) = *(f32 *)(&D_83404688 + 0x34);
+    OF(&D_83404688, 0x38) = 0.0f;
+    OF(&D_83404688, 0x34) = OF(&D_83404688, 0x38);
+    OF(&D_83404688, 0x30) = OF(&D_83404688, 0x34);
     ModelAnim_SetResourceAnimation(D_8340424C, &D_83404250, 0);
     ModelAnim_SetEventTrack(&D_83404250, 0);
-    *(u8 *)(&D_83404250 + 2) = *(u8 *)(&D_83404250 + 2) & 0xFFBF;
+    PM(D_83404250)->unk_000.unk_02 &= 0xBF;
     D_83404188.unk_14 = PZB->entry[0x13B0];
     D_83404188.unk_18 = (s8)PZB->entry[0x13B1];
 }
@@ -1137,7 +1152,7 @@ void func_83402B10(void) {
 void *GeoRender_FindAnchorPosition(s32 *, s32, f32 *); // PORT: void * where the definition takes a pointer
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 void func_83402C80(void) {
-    Vec3f_SetComponentsDuplicate(&D_834041D4, (*(f32 *)((u8 *)(&D_83404250) + (0x24))), (*(f32 *)((u8 *)(&D_83404250) + (0x28))), (*(f32 *)((u8 *)(&D_83404250) + (0x2C))));
+    Vec3f_SetComponentsDuplicate(&D_834041D4, (OF(&D_83404250, 0x24)), (OF(&D_83404250, 0x28)), (OF(&D_83404250, 0x2C)));
     if (GeoRender_FindAnchorPosition(&D_83404250, 0x64, &D_834041D4) == 0) {
         GeoRender_FindAnchorPosition(&D_83404250, 9, &D_834041D4);
         return;
@@ -1197,30 +1212,26 @@ void func_83402DA8(void) {
     // height caches the 0x38 value the comparison reads. The increment branch
     // re-reads it after the store; the call branch re-reads it after the call;
     // the decrement branch keeps the cached value because 0x38 is unchanged.
-    if ((height = *(f32 *)((u8 *)&D_83404688 + 0x38)) < D_83403D7C) {
-        *(f32 *)((u8 *)&D_83404688 + 0x38) = height + 0.0085;
-        height = *(f32 *)((u8 *)&D_83404688 + 0x38);
-    } else if (*(u8 *)((u8 *)&D_83404688 + 0x1D) < 0x19) {
+    if ((height = OF(&D_83404688, 0x38)) < D_83403D7C) {
+        OF(&D_83404688, 0x38) = height + 0.0085;
+        height = OF(&D_83404688, 0x38);
+    } else if (PM(D_83404688)->materialAlpha < 0x19) {
         func_8003F1DC(&D_83404688);
-        height = *(f32 *)((u8 *)&D_83404688 + 0x38);
+        height = OF(&D_83404688, 0x38);
     } else {
-        *(u8 *)((u8 *)&D_83404688 + 0x1D) -= 0x14;
+        PM(D_83404688)->materialAlpha -= 0x14;
     }
 
     var_a1 = 1;
-    if (*(u8 *)((u8 *)&D_83404688 + 0x1D) < 0x3C) {
+    if (PM(D_83404688)->materialAlpha < 0x3C) {
         var_a1 = 0;
     }
 
-    *(f32 *)((u8 *)&D_83404688 + 0x34) = height;
+    OF(&D_83404688, 0x34) = height;
 
-    *(u8 *)((u8 *)&D_83404250 + 0xA0) = 0xEE;
-    *(u8 *)((u8 *)&D_83404250 + 0xA1) = 0xFF;
-    *(u8 *)((u8 *)&D_83404250 + 0xA2) = 0xFF;
-    *(u8 *)((u8 *)&D_83404250 + 0xA3) =
-        var_a1 * (*(u8 *)((u8 *)&D_83404688 + 0x1D));
+    PM(D_83404250)->unk_0A0.rgba = 0xEEFFFF00U | (u8)(var_a1 * PM(D_83404688)->materialAlpha);
 
-    *(f32 *)((u8 *)&D_83404688 + 0x30) = *(f32 *)((u8 *)&D_83404688 + 0x34);
+    OF(&D_83404688, 0x30) = OF(&D_83404688, 0x34);
 }
 /* mkdraft:func_83402DA8 end */
 
