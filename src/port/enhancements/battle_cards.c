@@ -646,6 +646,12 @@ static void Publish(void) {
                 } else {
                     sr = hu_speed_shown(sr, &hu_gb_speed_rules, ModsOf(s));
                 }
+            } else if (r[ROW_STATUS] & 0x40) {
+                // a paralysed one on the bench: Battle_InitializeActivePokemon quarters its Speed again as it comes
+                // in (stages start neutral), so that is the Speed it will have
+                hu_speed_mods m = hu_speed_mods_none();
+                m.paralysis_cuts = 1;
+                sr = hu_speed_shown(sr, &hu_gb_speed_rules, m);
             }
             v.speed[s][i] = sr;
             if (sItem[s][i] != 0) {
