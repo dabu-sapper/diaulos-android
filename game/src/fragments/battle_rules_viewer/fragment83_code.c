@@ -867,7 +867,8 @@ void func_82C02B84(void) {
     s16 d = 0; // also the slot value in the row loops
     s8 c;
 
-    if (*(s16 *)((u8 *)&D_82C04C38 + 0x1250) != *(s16 *)((u8 *)&D_82C04C38 + 0x124E)) {
+    // PORT: D_82C04C38 + 0x1250 / + 0x124E are st->unk_008 / st->unk_006 (see func_82C02950)
+    if (st->unk_008 != st->unk_006) {
         c = st->unk_000;
         if (c < 2) {
             st->unk_000 = 0;
