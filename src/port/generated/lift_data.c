@@ -76,7 +76,7 @@ extern unsigned char D_80090A50[];
 extern unsigned char D_80090A54[];
 extern unsigned char D_80090A80[];
 extern unsigned char D_80090A90[];
-LIFT_STORAGE(D_80090AAC, 280);
+LIFT_STORAGE(D_80090AAC, 268);
 extern unsigned char D_80090AC0[];
 extern unsigned char D_80090AD0[];
 extern unsigned char D_80090B5C[];
@@ -90,7 +90,6 @@ extern unsigned char D_80090B98[];
 extern unsigned char D_80090B9C[];
 extern unsigned char D_80090BA0[];
 extern unsigned char D_80090BA4[];
-extern unsigned char D_80090BB8[];
 LIFT_STORAGE(D_80090C78, 3200);
 extern unsigned char D_80090C84[];
 extern unsigned char D_80090CFC[];
@@ -349,7 +348,6 @@ extern unsigned char D_800D2710[];
 extern unsigned char D_800D2730[];
 extern unsigned char D_800D275C[];
 extern unsigned char D_800D2760[];
-LIFT_STORAGE(D_800D27C0, 16);
 LIFT_STORAGE(D_800D2AD8, 76);
 extern unsigned char D_800D2AE0[];
 extern unsigned char D_800D2AE4[];
@@ -5389,7 +5387,6 @@ enum LiftTypeId {
     LT_1e3f4fd42c, // fp
     LT_1e51a45a1f, // r:struct StorageListView@fragment31.h
     LT_1ea86681eb, // s1u
-    LT_1f14dd04ee, // r:Func31Entry@229E0.h
     LT_1f2f3464b5, // r:struct F34ConfirmMenu@fragment34.h
     LT_1fd507bb15, // aas2s[2][4]
     LT_1ffd2191f9, // r:struct unk_func_8AF0007C@fragment44.h
@@ -6050,8 +6047,7 @@ enum LiftOpStart {
     LO_1e3f4fd42c = LO_1e2b4adcfc + 10,
     LO_1e51a45a1f = LO_1e3f4fd42c + 1,
     LO_1ea86681eb = LO_1e51a45a1f + 9,
-    LO_1f14dd04ee = LO_1ea86681eb + 1,
-    LO_1f2f3464b5 = LO_1f14dd04ee + 3,
+    LO_1f2f3464b5 = LO_1ea86681eb + 1,
     LO_1fd507bb15 = LO_1f2f3464b5 + 6,
     LO_1ffd2191f9 = LO_1fd507bb15 + 1,
     LO_2021131f46 = LO_1ffd2191f9 + 3,
@@ -6711,7 +6707,6 @@ const LiftType gLiftTypes[] = {
     [LT_1e3f4fd42c] = { 4, 8, LO_1e3f4fd42c, 1 },
     [LT_1e51a45a1f] = { 48, 56, LO_1e51a45a1f, 9 },
     [LT_1ea86681eb] = { 1, 1, LO_1ea86681eb, 1 },
-    [LT_1f14dd04ee] = { 8, 16, LO_1f14dd04ee, 3 },
     [LT_1f2f3464b5] = { 48, 72, LO_1f2f3464b5, 6 },
     [LT_1fd507bb15] = { 16, 16, LO_1fd507bb15, 1 },
     [LT_1ffd2191f9] = { 40, 40, LO_1ffd2191f9, 3 },
@@ -7589,9 +7584,6 @@ const LiftOp gLiftOps[] = {
     { 0, 38, 42, 2, 1, 2, 2, -1, 0, 0, 0, 0 }, // LT_1e51a45a1f
     { 0, 40, 44, 1, 8, 1, 1, -1, 0, 0, 0, 0 }, // LT_1e51a45a1f
     { 0, 0, 0, 1, 1, 1, 1, -1, 0, 0, 0, 0 }, // LT_1ea86681eb
-    { 1, 0, 0, 4, 1, 4, 8, LT_1ea86681eb, 0, 0, 0, 0 }, // LT_1f14dd04ee
-    { 0, 4, 8, 1, 2, 1, 1, -1, 0, 0, 0, 0 }, // LT_1f14dd04ee
-    { 0, 6, 10, 2, 1, 2, 2, -1, 0, 0, 0, 0 }, // LT_1f14dd04ee
     { 1, 0, 0, 4, 6, 4, 8, LT_847c1672af, 0, 0, 0, 0 }, // LT_1f2f3464b5
     { 0, 24, 48, 4, 1, 4, 4, -1, 0, 0, 0, 0 }, // LT_1f2f3464b5
     { 0, 28, 52, 1, 1, 1, 1, -1, 0, 0, 0, 0 }, // LT_1f2f3464b5
@@ -11513,7 +11505,6 @@ const LiftSym gLiftSyms[] = {
     { 0x80090B9C, 0x4, 4, LT_1ea86681eb, 0, 0, 0x9179C, D_80090B9C }, // D_80090B9C
     { 0x80090BA0, 0x4, 2, LT_bef219855a, 0, 0, 0x917A0, D_80090BA0 }, // D_80090BA0
     { 0x80090BA4, 0x14, 20, LT_1ea86681eb, 0, 0, 0x917A4, D_80090BA4 }, // D_80090BA4
-    { 0x80090BB8, 0xC, 1, LT_ec86493ce2, 0, 0, 0x917B8, D_80090BB8 }, // D_80090BB8
     { 0x80090C78, 0xC, 1, LT_ec86493ce2, 0, 0, 0x91878, D_80090C78 }, // D_80090C78
     { 0x80090C84, 0x78, 15, LT_96b5cee756, 0, 0, 0x91884, D_80090C84 }, // D_80090C84
     { 0x80090CFC, 0x8, 1, LT_96b5cee756, 0, 0, 0x918FC, D_80090CFC }, // D_80090CFC
@@ -11772,7 +11763,6 @@ const LiftSym gLiftSyms[] = {
     { 0x800D2730, 0x2C, 1, LT_5d91dfe966, 0, 1, 0x0, D_800D2730 }, // D_800D2730
     { 0x800D275C, 0x4, 1, LT_ab2c983274, 0, 1, 0x0, D_800D275C }, // D_800D275C
     { 0x800D2760, 0x60, 1, LT_db240e4f8d, 0, 1, 0x0, D_800D2760 }, // D_800D2760
-    { 0x800D27C0, 0x8, 1, LT_1f14dd04ee, 0, 1, 0x0, D_800D27C0 }, // D_800D27C0
     { 0x800D2AD8, 0x8, 8, LT_1ea86681eb, 0, 1, 0x0, D_800D2AD8 }, // D_800D2AD8
     { 0x800D2AE0, 0x4, 1, LT_81dce5633a, 0, 1, 0x0, D_800D2AE0 }, // D_800D2AE0
     { 0x800D2AE4, 0x34, 13, LT_ab2c983274, 0, 1, 0x0, D_800D2AE4 }, // D_800D2AE4
