@@ -458,8 +458,6 @@ void func_80031880(s32 arg0, s32 arg1) ;
 
 s32 func_800318C8(void) ;
 
-typedef struct { u8 *ptr; u8 value; u8 pad; u16 limit; } Func31Entry;
-extern Func31Entry D_800D27C0[];
 // Registers 0xFF10 through 0xFF3F alternate value and write-flag bytes.
 // GbAudio_QueueRegisterWrite marks the byte following each written value.
 typedef struct {
