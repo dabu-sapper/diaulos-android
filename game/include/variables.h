@@ -2999,8 +2999,6 @@ extern s32 D_8660AA68;
 extern s32 D_8660AA8C;
 extern s32 D_8660AAC0;
 extern s32 D_8660AAE4;
-extern f32 D_8660AB18[];
-extern f32 D_8660AB30[];
 extern u8 D_86700000[];
 extern s32 D_8670AB90[0x1F0]; // PORT: sized to D_8670B350 (splat sub-labels D_8670ABB8.. are part of it)
 extern s32 D_8670B35C;
