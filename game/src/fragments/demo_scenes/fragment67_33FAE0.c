@@ -8,6 +8,7 @@
 #include "78D0.h"
 #include "audio_cue_dispatch.h"
 #include "port_endian.h"
+#include "DiaulosPort.h"
 
 // PORT: the champion scene's state block (D_82918990 in the decomp) as a host struct; see F67ChampionScene.
 F67ChampionScene gF67Champion;
@@ -316,7 +317,9 @@ void func_82903808(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     gSP2Triangles(D_800D0510++, 0, 2, 3, 0, 0, 3, 1, 0);
 }
 
+// The parade's letterbox: black bars over the top and bottom 30 lines, each with a 4-line edge.
 void func_82903BA4(void) {
+    gDPPortWideRectsBegin(D_800D0510++); // PORT: the bars span a widescreen picture's whole width (no-op at 4:3)
     gSPDisplayList(D_800D0510++, D_80094DB8);
     gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFE793C);
     gDPSetRenderMode(D_800D0510++, 0x00504240, 0);
@@ -325,6 +328,7 @@ void func_82903BA4(void) {
     gSPDisplayList(D_800D0510++, D_80094D90);
     Gfx_FillRectRgb(0, 0, 0x140, 0x1E, 0, 0, 0);
     Gfx_FillRectRgb(0, 0xD2, 0x140, 0x1E, 0, 0, 0);
+    gDPPortWideRectsEnd(D_800D0510++);
 }
 
 // PORT: func_8004C990 is declared in port_types.h
