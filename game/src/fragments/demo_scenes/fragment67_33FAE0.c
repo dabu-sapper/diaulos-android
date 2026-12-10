@@ -8,6 +8,7 @@
 #include "78D0.h"
 #include "audio_cue_dispatch.h"
 #include "port_endian.h"
+#include "DiaulosPort.h"
 
 // PORT: the champion scene's state block (D_82918990 in the decomp) as a host struct; see F67ChampionScene.
 F67ChampionScene gF67Champion;
@@ -37,31 +38,31 @@ extern void func_82902FE0(f32 *, f32 *, s16);
 // rotation and scale, and finally hand the result to Camera_ComputeEyeFromAngles.
 
 void func_82903058(F67ChampionScene *arg0, s32 arg1) {
+    // PORT: retail wrote this state as D_82919C38 + 0x50.. (the N64 block runs on into D_82919C88); on the host that
+    // landed in D_82919C38's own storage, so the camera looked at (0, 0, 0). The shot table is read through its fields.
+    F67ChampionCameraState *cam = F67_CHAMPION_CAMERA;
+    Rec28_82912DB8 *shot = &D_82912DB8[arg0->mode];
     f32 recordScale;
     f32 pos[3];
-    // FAKE: never read or written. IDO reserves the slot for recordScale anyway,
-    // so this pad only widens the frame to 0x40; without it every stack offset
-    // shifts down by 8 and the diff scores 71.
-    f32 pad28[2];
 
-    *(f32 *)((u8 *)&D_82919C38 + 0x84) = *(f32 *)((u8 *)&D_82919CE0 + 0x20);
-    *(f32 *)((u8 *)&D_82919C38 + 0x80) = *(f32 *)((u8 *)&D_82919CE0 + 0x1C);
-    *(f32 *)((u8 *)&D_82919C38 + 0x7C) = *(f32 *)((u8 *)&D_82919CE0 + 0x0C);
-    *(f32 *)((u8 *)&D_82919C38 + 0x74) = *(f32 *)((u8 *)&D_82919CE0 + 0x04);
-    *(f32 *)((u8 *)&D_82919C38 + 0x44) = 0.0f;
+    cam->unk_34 = *(f32 *)((u8 *)&D_82919CE0 + 0x20);
+    cam->unk_30 = *(f32 *)((u8 *)&D_82919CE0 + 0x1C);
+    cam->unk_2C = *(f32 *)((u8 *)&D_82919CE0 + 0x0C);
+    cam->distance = *(f32 *)((u8 *)&D_82919CE0 + 0x04);
+    F67_CHAMPION_ORBIT->zoom = 0.0f;
     func_82902FE0(pos, D_82919CF0, -0x4000);
     pos[0] = arg0->model.unk_024.x + pos[0];
     pos[2] = arg0->model.unk_024.z + pos[2];
-    Vec3f_SetComponentsDuplicate(&D_82919C94, pos[0], *(f32 *)((u8 *)&D_82919CE0 + 0x14), pos[2]);
-    Vec3f_SetComponentsDuplicate(&D_82919C88, pos[0], *(f32 *)((u8 *)&D_82919CE0 + 0x14), pos[2]);
-    Vec3f_SetComponentsDuplicate(&D_82919C38->unk_60.at, *(f32 *)((u8 *)&D_82919C38 + 0x5C), *(f32 *)((u8 *)&D_82919C38 + 0x60), *(f32 *)((u8 *)&D_82919C38 + 0x64));
-    *(s16 *)((u8 *)&D_82919C38 + 0x90) = *(s16 *)((u8 *)&D_82912DB8[arg0->mode] + 0x00);
-    *(s16 *)&D_82919CCA = arg0->model.unk_01E.y + *(s16 *)((u8 *)&D_82912DB8[arg0->mode] + 0x02) * -1;
-    *(f32 *)((u8 *)&D_82919C38 + 0x74) = *(f32 *)((u8 *)&D_82912DB8[arg0->mode] + 0x04) * *(f32 *)((u8 *)&D_82919C38 + 0x74);
-    recordScale = *(f32 *)((u8 *)&D_82912DB8[arg0->mode] + 0x10);
+    Vec3f_SetComponentsDuplicate(&cam->startAt, pos[0], *(f32 *)((u8 *)&D_82919CE0 + 0x14), pos[2]);
+    Vec3f_SetComponentsDuplicate(&cam->pivot, pos[0], *(f32 *)((u8 *)&D_82919CE0 + 0x14), pos[2]);
+    Vec3f_SetComponentsDuplicate(&D_82919C38->unk_60.at, cam->startAt.x, cam->startAt.y, cam->startAt.z);
+    cam->pitch = shot->startPitch;
+    cam->yaw = arg0->model.unk_01E.y + shot->startYawOffset * -1;
+    cam->distance = shot->startDistanceScale * cam->distance;
+    recordScale = shot->fovy;
     D_82919C38->unk_24.fovy = recordScale;
-    *(f32 *)((u8 *)&D_82919C38 + 0x88) = recordScale;
-    Camera_ComputeEyeFromAngles(&D_82919C38->unk_60.at, &D_82919C38->unk_60.eye, *(f32 *)((u8 *)&D_82919C38 + 0x74), *(s16 *)((u8 *)&D_82919C38 + 0x90), *(s16 *)((u8 *)&D_82919C38 + 0x92));
+    cam->fovyTarget = recordScale;
+    Camera_ComputeEyeFromAngles(&D_82919C38->unk_60.at, &D_82919C38->unk_60.eye, cam->distance, cam->pitch, cam->yaw);
 }
 
 extern u8 D_49B780;
@@ -316,7 +317,9 @@ void func_82903808(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     gSP2Triangles(D_800D0510++, 0, 2, 3, 0, 0, 3, 1, 0);
 }
 
+// The parade's letterbox: black bars over the top and bottom 30 lines, each with a 4-line edge.
 void func_82903BA4(void) {
+    gDPPortWideRectsBegin(D_800D0510++); // PORT: the bars span a widescreen picture's whole width (no-op at 4:3)
     gSPDisplayList(D_800D0510++, D_80094DB8);
     gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFE793C);
     gDPSetRenderMode(D_800D0510++, 0x00504240, 0);
@@ -325,6 +328,7 @@ void func_82903BA4(void) {
     gSPDisplayList(D_800D0510++, D_80094D90);
     Gfx_FillRectRgb(0, 0, 0x140, 0x1E, 0, 0, 0);
     Gfx_FillRectRgb(0, 0xD2, 0x140, 0x1E, 0, 0, 0);
+    gDPPortWideRectsEnd(D_800D0510++);
 }
 
 // PORT: func_8004C990 is declared in port_types.h
@@ -468,11 +472,13 @@ void func_829042A4(f32 *arg0, f32 arg1, f32 arg2) {
 
 /* mkdraft:func_8290430C begin */
 void func_8290430C(F67ChampionScene *arg0) {
-    (*(s16 *)((u8 *)&D_82919C38 + 0x3C)) = D_82912DB8[arg0->mode].unk_08;
-    (*(s16 *)((u8 *)&D_82919C38 + 0x3E)) = (arg0->model.unk_01E.y) + D_82912DB8[arg0->mode].unk_0A * -1;
-    (*(f32 *)((u8 *)&D_82919C38 + 0x40)) = D_82912DB8[arg0->mode].unk_0C * D_82919CE4;
-    (*(f32 *)((u8 *)&D_82919C38 + 0x4C)) = D_82912DB8[arg0->mode].unk_14;
-    (*(f32 *)((u8 *)&D_82919C38 + 0x48)) = D_82912DB8[arg0->mode].unk_18;
+    F67ChampionOrbit *orbit = F67_CHAMPION_ORBIT;
+
+    orbit->pitch = D_82912DB8[arg0->mode].pitch;
+    orbit->yaw = (arg0->model.unk_01E.y) + D_82912DB8[arg0->mode].yawOffset * -1;
+    orbit->distance = D_82912DB8[arg0->mode].distanceScale * D_82919CE4;
+    orbit->zoomTarget = D_82912DB8[arg0->mode].zoomTarget;
+    orbit->zoomStep = D_82912DB8[arg0->mode].zoomStep;
 }
 /* mkdraft:func_8290430C end */
 
@@ -495,6 +501,7 @@ void func_829043B4(F67ChampionScene *arg0) {
     s16 rotation[2];
     f32 speed[2];
     f32 padding[2]; // FAKE: unused, reserves retail's 0x68-byte frame; diff score 114 without it.
+    F67ChampionOrbit *orbit = F67_CHAMPION_ORBIT;
 
     func_8290430C(arg0);
     if (D_82919C38->unk_60.eye.y >= 6.0f) {
@@ -502,17 +509,15 @@ void func_829043B4(F67ChampionScene *arg0) {
     } else {
         speed[0] = 6.0f;
     }
-    func_829042A4(&D_82919C38->unk_24.fovy, *(f32 *)((u8 *)&D_82919C38 + 0x88), 0.02f);
-    *(f32 *)((u8 *)&D_82919C38 + 0x44) =
-        Math_StepToF(*(f32 *)((u8 *)&D_82919C38 + 0x44), *(f32 *)((u8 *)&D_82919C38 + 0x4C),
-                     *(f32 *)((u8 *)&D_82919C38 + 0x48), *(f32 *)((u8 *)&D_82919C38 + 0x48));
-    Camera_ComputeEyeFromAngles(D_82919C88, &eye, *(f32 *)((u8 *)&D_82919C38 + 0x40),
-                  *(s16 *)((u8 *)&D_82919C38 + 0x3C), *(s16 *)((u8 *)&D_82919C38 + 0x3E));
+    // PORT: the fovy target is D_82919C88's field (retail: D_82919C38 + 0x88), see func_82903058
+    func_829042A4(&D_82919C38->unk_24.fovy, F67_CHAMPION_CAMERA->fovyTarget, 0.02f);
+    orbit->zoom = Math_StepToF(orbit->zoom, orbit->zoomTarget, orbit->zoomStep, orbit->zoomStep);
+    Camera_ComputeEyeFromAngles(&F67_CHAMPION_CAMERA->pivot, &eye, orbit->distance, orbit->pitch, orbit->yaw);
     Vec3f_SetComponentsDuplicate(&position, D_82919C38->unk_60.eye.x,
                                  D_82919C38->unk_60.eye.y, D_82919C38->unk_60.eye.z);
     func_80037120(&position, &eye, distance, &rotation[0], &rotation[1]);
     Camera_ComputeEyeFromAngles(&position, &D_82919C38->unk_60.eye,
-                  *(f32 *)((u8 *)&D_82919C38 + 0x44) * distance[0] * 0.7f, rotation[0], rotation[1]);
+                  orbit->zoom * distance[0] * 0.7f, rotation[0], rotation[1]);
     if (D_82919C38->unk_60.eye.y <= 6.0f) {
         D_82919C38->unk_60.eye.y = (speed[0] - 6.0f) * 0.85f + 6.0f;
     }
