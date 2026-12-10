@@ -1363,7 +1363,7 @@ extern f32 D_8291244C;
 extern f32 D_8291245C;
 extern f32 D_8291246C;
 extern f32 D_8291247C;
-extern u8 D_8291248C;
+extern f32 D_8291248C; // PORT: f32, not u8: the name's last colour target (RGBA floats), which the lifter left big-endian as bytes
 extern Gfx D_829124A0[];
 extern Gfx D_829124D0[];
 extern void* D_82912E80;
