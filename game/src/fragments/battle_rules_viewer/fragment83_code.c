@@ -772,10 +772,13 @@ void func_82C02834(mode)
 extern void func_82C02834();
 
 void func_82C02950(void) {
-    (*(s8 *)((u8 *)(&D_82C04C38) + (0x124A))) = 0;
-    (*(s8 *)((u8 *)(&D_82C04C38) + (0x124B))) = 0;
-    (*(s16 *)((u8 *)(&D_82C04C38) + (0x1250))) = 0;
-    (*(s8 *)((u8 *)(&D_82C04C38) + (0x1249))) = 1;
+    // PORT: the N64 reached the shuffle-order state D_82C05E80 as D_82C04C38 + 0x1249.., 0x1249 bytes past the
+    // 24 bytes of storage the lift tables hold for D_82C04C38 on the host: these four stores landed in whatever
+    // followed it. D_82C05E80 is this file's own object (0x82C04C38 + 0x1248 = 0x82C05E80).
+    D_82C05E80.unk_002 = 0;
+    D_82C05E80.unk_003 = 0;
+    D_82C05E80.unk_008 = 0;
+    D_82C05E80.unk_001 = 1;
     func_82C02834(1);
 }
 
