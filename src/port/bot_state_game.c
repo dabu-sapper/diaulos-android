@@ -10,6 +10,7 @@ extern unsigned gPortLastFragmentRom;
 extern const char* gPortLastFragmentName;
 extern unsigned long long gPortLastFragmentTick;
 
+extern u8 D_87E19B7C[]; // the game picker's neighbours: per game (0-11) the games up, down, left, right of it
 extern s16 D_8AB1269A; // the Pokémon Quiz (fragment 45): the index of the right answer (0 C-up, 1 C-right, 2 C-down, 3 C-left)
 
 #define SESS ((u8*)&D_801291E0)
@@ -31,7 +32,7 @@ int Port_BotGameState(char* out, int size) {
     n += snprintf(out + n, size - n, ",\"QZ_answer\":%d", D_8AB1269A);
     if (D_87E1BA20 != NULL) {
         MinigameSelectMain* m = &D_87E1BA20->unk_8C4;
-        MinigameSelectGameMenu* g = &D_87E1BA20->unk_734;
+        MinigameSelectGameMenu* g = &m->gameMenu; // (the Champion's game picker: roulette or a player's choice)
         n += snprintf(out + n, size - n,
                       ",\"SEL_phase\":%d,\"SEL_state\":%d,\"SEL_sub\":%d,\"SEL_mode\":%d,\"SEL_next\":%d,\"SEL_outcome\":%d,"
                       "\"SEL_frames\":%u,\"SEL_game\":%d,\"SEL_player\":%d,\"SEL_die\":%d,\"SEL_diephase\":%d,"
@@ -39,6 +40,9 @@ int Port_BotGameState(char* out, int size) {
                       D_87E1BA20->phase, m->state, m->substate, m->mode, m->nextMode, m->outcome, m->frames, m->game, m->player,
                       m->dice.result, m->dice.phase, g->phase, g->selected, g->target, g->mode, g->port, g->roulettePhase,
                       g->flags);
+        n += snprintf(out + n, size - n, ",\"SEL_nav\":[");
+        for (int i = 0; i < 48; i++) n += snprintf(out + n, size - n, "%s%d", i ? "," : "", D_87E19B7C[i]);
+        n += snprintf(out + n, size - n, "]");
     }
     return n < size ? n : size - 1;
 }
