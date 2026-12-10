@@ -35,6 +35,12 @@ void Port_Enh_SetOrderQueueEnabled(int on);
 int Port_Enh_ContinueGlitchFixEnabled(void);
 void Port_Enh_SetContinueGlitchFixEnabled(int on);
 
+// Continues in the Gym Leader Castle (hippodrome-utils docs/specs/CONTINUES_IN_GLC.md): 0 Off, 1 On (the default:
+// no-faint castle wins earn continues, which a lost castle battle can use like a cup's), 2 Cup (On, and the castle
+// is played as cups of eight; until that is in, Cup plays as On). gEnhancements.GlcContinues, PORT_GLC_CONTINUES.
+int Port_Enh_GlcContinuesMode(void);
+void Port_Enh_SetGlcContinuesMode(int mode);
+
 // Harder vs Rival (game_specific/2/HARDER_VS_RIVAL): gEnhancements.HarderRival, OFF by default
 // (PORT_HARDER_RIVAL=0/1 overrides it). harder_rival.c gives the Rival six Pokémon.
 int Port_Enh_HarderRivalEnabled(void);

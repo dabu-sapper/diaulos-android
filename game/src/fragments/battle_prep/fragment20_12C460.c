@@ -1083,7 +1083,13 @@ void func_82605FE4(BattlePrepUi *arg0, BattlePrepPanel *arg1)
       break;
 
     case 0x300:
-      if (func_826058CC(type) == 0)
+      if (Port_Enh_GlcContinuesMode() != 0)
+    {
+      // PORT: Continues in the Gym Leader Castle: the cup menus, which show the continues left ("Keep battling?"
+      // after a win; Continue, Suspend, Re-enter, Cancel after a loss)
+      head->unk_00 = func_826058CC(type) == 0 ? 1 : 2;
+    }
+      else if (func_826058CC(type) == 0)
     {
       head->unk_00 = 4;
     }

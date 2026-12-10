@@ -1,5 +1,6 @@
 #include "global.h"
 #include "67F00.h"
+#include "enhancements/enhancements.h" // PORT: Continues in the Gym Leader Castle
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 
@@ -306,6 +307,7 @@ void func_8006A328(s32);
 void func_8006A2EC(void);
 void Game_SetState(s32);
 void func_80065D90(s32);
+s32 func_8006B7D8(s32 value); // PORT: (6AA80.c) the continues count
 
 void func_80067B8C(void) {
     s32 state;
@@ -364,6 +366,7 @@ void func_80067B8C(void) {
         sp72 = func_8006A424();
     } else {
         func_8006A3B8(0x300);
+        func_8006B7D8(0); // PORT: Continues in the Gym Leader Castle: a castle visit starts with none
     }
     do {
         main_pool_push_state(0x62746C70);
@@ -453,7 +456,19 @@ void func_80067B8C(void) {
         case 8:
             Audio_SetModeBlocking(0xA, 0, 0);
             if (func_8006C644() != 0) {
-                switch (Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 0x10, fragment20_ROM_START, fragment21_ROM_START, 2, context->unk_2C)) {
+                s32 result = Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 0x10, fragment20_ROM_START, fragment21_ROM_START, 2, context->unk_2C);
+                if (Port_Enh_GlcContinuesMode() != 0) {
+                    // PORT: Continues in the Gym Leader Castle: keep the count fragment20 changed (earned or spent),
+                    // as the cups' driver does (674D0.c); Continue after a loss (6) replays the same battle
+                    func_8006B7D8(*(s16 *)((u8 *)context->unk_2C + 0x8C));
+                    if (result == 6) {
+                        result = 1;
+                    }
+                }
+                switch (result) {
+                case 1: // PORT: (only from the Continues in the Gym Leader Castle menus) the same battle again
+                    state = 4;
+                    break;
                 case 2:
                     if (func_8006AC90() != 0) {
                         var_s6 = func_8006A424();
@@ -472,6 +487,7 @@ void func_80067B8C(void) {
                 case 4:
                     state = 3;
                     func_8006AC4C(0);
+                    func_8006B7D8(0); // PORT: Continues in the Gym Leader Castle: re-entering starts over, as in a cup
                     if (func_8006A424() == 0xF) {
                         sp2B0 = 0;
                         func_80067AE0(0xA, &sp2C4, &sp2C0);

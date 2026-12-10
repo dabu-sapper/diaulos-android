@@ -84,6 +84,19 @@ extern "C" void Port_Enh_SetSeededCupEnabled(int on) {
     SetSetting("gEnhancements.SeededChallengeCup", on);
 }
 
+// Continues in the Gym Leader Castle (CONTINUES_IN_GLC): gEnhancements.GlcContinues 0 Off, 1 On (the default), 2 Cup;
+// PORT_GLC_CONTINUES=0/1/2 overrides it.
+extern "C" int Port_Enh_GlcContinuesMode(void) {
+    const char* v = getenv("PORT_GLC_CONTINUES");
+    int mode = (v != nullptr && *v != '\0') ? atoi(v) : CVarGetInteger("gEnhancements.GlcContinues", 1);
+    return mode < 0 || mode > 2 ? 1 : mode;
+}
+
+extern "C" void Port_Enh_SetGlcContinuesMode(int mode) {
+    CVarSetInteger("gEnhancements.GlcContinues", mode);
+    CVarSave();
+}
+
 extern "C" int Port_Enh_TrainerMemoryEnabled(void) {
     return Setting("PORT_TRAINER_MEMORY", "gEnhancements.TrainerMemory");
 }
