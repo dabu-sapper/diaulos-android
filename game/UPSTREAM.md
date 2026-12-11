@@ -4,7 +4,7 @@ This directory is the `src/`, `include/` and `lib/ultralib/` of the Pokémon Sta
 [team-hippodrome/pokestadiumgs](https://github.com/team-hippodrome/pokestadiumgs), with the port's changes edited in
 place (marked `PORT` where they are port-only).
 
-Last synced with: `71c7527` (`master`, decomp PR #2823)
+Last synced with: `e35a843` (`master`, decomp PR #2824)
 
 Also taken ahead of the sync: decomp PR #2798 (merge `9ca4d700`, the GB Tower fragment
 `src/fragments/gb_tower_emulator/`), whose diff only adds files and applies cleanly on `78fd1791`. The Game Boy CPU,
@@ -102,3 +102,7 @@ pokemon.h, types.h) are added whole, and a function taken from the decomp brings
 since PR #35, so they are not merged. #2823 took the Diaulos names in tools/port_names.txt upstream, so those lines are
 gone. The committed map is now `71c7527`'s; keep-labels-from.map
 stays the pre-migration one, and keep_labels.py takes the newer map's name where only a label's name changed.
+
+#2824 (Dec 2026) only added function comments that came from this directory, so every hunk resolved to the port's
+side and nothing in game/ changed. It moved no symbol, so the committed map stays `71c7527`'s and the generated tables
+are unchanged.
