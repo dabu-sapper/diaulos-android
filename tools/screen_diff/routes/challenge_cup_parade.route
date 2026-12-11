@@ -1,10 +1,11 @@
-# Little Cup won, then the victory parade (fragment67's champion scene): each of the six Pokemon
-# with its name, then the stadium's CLEAR banner. 8 battles, each won with Dragon Rage (82: no Gen 2 immunity) on
-# 1%-HP COM Pokemon that only Splash. ~81k frames: port ~10 min, ares ~75 min.
-# ares reaches the parade ~140 frames later than the port and falls ~12 more behind per Pokemon (model loading), so
-# its window is centred 170 frames after each checkpoint.
+# Challenge Cup (Poke Ball class) won, then the victory parade (fragment67's champion scene): each of the six
+# Pokemon with its name, then the closing shot (the trophy comes down, CHALLENGE CUP / POKe BALL / CLEAR!). 8 battles,
+# each won with Dragon Rage (82: no Gen 2 immunity) on 1%-HP COM Pokemon that only Splash. ~82k frames: port ~10 min,
+# ares ~75 min.
+# ares reaches the parade ~140 frames later than the port and falls ~12 more behind per Pokemon (model loading), ~200
+# at the closing shot, so its window is centred 170 frames after each checkpoint.
 @ares_delay 170
-@window 60 60
+@window 80 80
 @save round1.challengecup=0  # changes nothing: gives ares a flash chip
 @rng 1234
 @moves1 82,0,0,0
@@ -113,3 +114,9 @@ sync:cmd 120 A 60 CU 1500
 100 shot:parade_10
 100 shot:parade_11
 100 shot:parade_12
+100 shot:closing_1
+100 shot:closing_2
+100 shot:closing_3
+100 shot:closing_4
+100 shot:closing_5
+100 shot:closing_6
