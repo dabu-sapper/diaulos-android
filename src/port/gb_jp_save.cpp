@@ -342,17 +342,15 @@ std::string Romanize(const uint8_t* jp, bool nihonShiki, std::vector<size_t>& en
 std::array<uint8_t, 11> JapaneseNameToInternational(const uint8_t* jp, int maxChars) {
     const size_t limit = static_cast<size_t>(std::min(maxChars, 10));
     // Hepburn when it fits. A longer name (シシシシシ, SHISHISHISHISHI) has its three-letter syllables in Nihon-shiki
-    // (SISISISISI; FU and JI stay), which leaves at most two letters per kana, so a 5-kana nickname always fits in 10. A trainer name (7 letters) can still
-    // be too long in Nihon-shiki: it is shortened to the last whole syllable that fits (シシシシシ -> SISISI).
+    // (SISISISISI; FU and JI stay). If that is still too long, it is cut to one letter less than the field and ends
+    // in "." to show it was cut (a 7-letter trainer name: シシシシシ -> SISISI.).
     std::vector<size_t> ends;
     std::string out = Romanize(jp, false, ends);
     if (out.size() > limit) {
         out = Romanize(jp, true, ends);
         if (out.size() > limit) {
-            size_t keep = 0;
-            for (size_t e : ends)
-                if (e <= limit) keep = e;
-            out.resize(keep ? keep : limit);
+            out.resize(limit - 1);
+            out += '.';
         }
     }
     std::array<uint8_t, 11> result;
