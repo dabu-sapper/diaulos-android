@@ -179,6 +179,7 @@ list(APPEND PORT_GAME_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/por
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/memory_screen.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/glc_extra_trainers.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/glc_cups.c
+     ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/glc_cup_cards.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/hue_choice.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/harder_rival.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/seeded_cup.c)

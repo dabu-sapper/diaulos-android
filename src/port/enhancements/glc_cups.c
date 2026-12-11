@@ -91,6 +91,13 @@ static const s8 kNodeCup[21] = {
     4,                              // Red
 };
 
+// Each cup fight's row count in its own node's table (LoadTable): the game steps a list card's colour by its row.
+static u8 sSourceCount[CUP_COUNT][CUP_FIGHTS];
+
+// The gym leaders of the Johto cups (their places in the cup), shown together as the cup's cards on the map. Rocket's
+// male Executive (row 3 of the Rocket table, checked on the castle list) heads the 3rd cup.
+static const s8 kLeaders[3][3] = { { 5, 6, 7 }, { 5, 6, 7 }, { 3, 6, 7 } };
+
 static s32 CupOfNode(s32 node) {
     return node >= 1 && node <= 20 ? kNodeCup[node] : -1;
 }
@@ -132,6 +139,7 @@ void* Port_GlcCup_LoadTable(void* archive, s32 file) {
         } else {
             s32 src = CASTLE_TABLE_R1(f->node) + (round2 ? CASTLE_TABLE_R2_OFFSET : 0);
             u8* srcTable = func_80004B4C(archive, src); // (the archive keeps it: not ours to free)
+            sSourceCount[cup][i] = srcTable != NULL ? srcTable[0] : 0;
             if (srcTable == NULL || f->row >= srcTable[0]) {
                 memset(row, 0, ROW_SIZE);
             } else {
@@ -238,4 +246,51 @@ s32 Port_GlcCup_SameCup(s32 gymA, s32 gymB) {
     }
     cup = CupOfGym(gymA);
     return cup >= 0 && cup == CupOfGym(gymB);
+}
+
+s32 Port_GlcCup_CupOfGym(s32 gym) {
+    return Port_GlcCup_Active() ? CupOfGym(gym) : -1;
+}
+
+s32 Port_GlcCup_EntryGym(s32 cup) {
+    return cup >= 0 && cup < CUP_COUNT ? kEntryNode[cup] + 4 : -1;
+}
+
+// Where a cup's fight comes from: its castle gym, its row there and that table's row count (1); an extra trainer
+// (glc_extra_trainers.c) has none (0, *gym = -1 - the trainer).
+s32 Port_GlcCup_FightSource(s32 cup, s32 index, s32* gym, s32* row, s32* count) {
+    const CupFight* f;
+    if (cup < 0 || cup >= CUP_COUNT || index < 0 || index >= CUP_FIGHTS) {
+        return -1;
+    }
+    f = &kCups[cup][index];
+    *row = f->node < 0 ? 0 : f->row;
+    *count = f->node < 0 ? 1 : sSourceCount[cup][index];
+    *gym = f->node < 0 ? f->node : f->node + 4;
+    return f->node >= 0;
+}
+
+// The Johto cups' three gym leaders (places in the cup); 0 for the other cups.
+s32 Port_GlcCup_Leaders(s32 cup, s32* places) {
+    s32 i;
+    if (cup < 0 || cup >= 3) {
+        return 0;
+    }
+    for (i = 0; i < 3; i++) {
+        places[i] = kLeaders[cup][i];
+    }
+    return 3;
+}
+
+// Trainer memory keeps a castle trainer under its own gym and row, whichever format met it, so what the player
+// learnt carries over between the Cup format and the castle's own. The extra trainers get rooms of their own past
+// the castle's (25 Cal, 26 Earl).
+s32 Port_GlcCup_MemoryKey(s32 gym, s32 index, s32* division, s32* trainer) {
+    s32 cup = Port_GlcCup_CupOfGym(gym), g, row, count;
+    if (cup < 0 || Port_GlcCup_FightSource(cup, index, &g, &row, &count) < 0) {
+        return 0;
+    }
+    *division = g >= 0 ? g : CASTLE_LAST_GYM + 1 + (-1 - g);
+    *trainer = row;
+    return 1;
 }

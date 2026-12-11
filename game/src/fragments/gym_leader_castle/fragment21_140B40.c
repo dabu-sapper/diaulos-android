@@ -476,6 +476,7 @@ void func_82501814(Fragment21Fade *fade) {
                 } else {
                     Fragment21_RequestClose();
                 }
+                Port_GlcCupCards_CursorMoved(); // PORT: the castle's Cup format
             }
         }
         break;
@@ -789,6 +790,7 @@ void func_82502634(s32 arg0, u16 arg1, u8 arg2, UiNode *arg3, CastleMenuEntry *a
     s32 a;
     s32 b;
 
+    Port_GlcCupCards_LoadColors(); // PORT: the castle's Cup format: each gym's card colour (glc_cup_cards.c)
     for (i = 0; i < arg5; i++) {
         p0 = &gCastleSlots[i];
         rp = &arg4[i];
@@ -981,6 +983,7 @@ void func_82502960(void) {
     if (selected->unk_2C != 0) {
         Fragment21_CreateType1RecordWithValues(1, color, selected->unk_22, entry->images[0], entry->images[1], entry->images[2], entry->images[3]);
     }
+    Port_GlcCupCards_HoverMade(); // PORT: the castle's Cup format shows a Johto cup's three leaders
     func_82507D90();
 }
 
@@ -1231,7 +1234,7 @@ void func_82503750(void) {
     Color_RGBA8 prim;
     Color_RGBA8 env;
 
-    func_82502120((u8 *)&prim, (u8 *)&env, gCastle.cursor, gCastle.entryCount, gCastle.config->unk_1A);
+    func_82502120((u8 *)&prim, (u8 *)&env, Port_GlcCup_DimEntry(gCastle.cursor), gCastle.entryCount, gCastle.config->unk_1A); // PORT: Cup format
     gSPDisplayList(D_800D0510++, D_82508760);
     gDPSetPrimColor(D_800D0510++, 0, 0xFF, prim.r, prim.g, prim.b, 0xFF);
     gDPSetEnvColor(D_800D0510++, env.r, env.g, env.b, 0xFF);
@@ -1260,6 +1263,10 @@ void func_825038A4(CastleSlot *arg0) {
     s32 var_s3 = tbl->count - 1;
     s32 var_s0;
     MsgEntry *var_v0;
+
+    if (Port_GlcCupCards_MakeRows(arg0)) { // PORT: the castle's Cup format lays its 8 cards out in two sets of 4
+        return;
+    }
 
     for (var_s0 = 0; var_s0 < var_s3; var_s0++) {
         var_v0 = &tbl->e[var_s0];
@@ -1334,6 +1341,7 @@ s32 func_82503988(void) {
         } else {
             Fragment21_RequestClose();
         }
+        Port_GlcCupCards_CursorMoved(); // PORT: the castle's Cup format
         func_800226C0(1);
     }
     if (res != 0) {

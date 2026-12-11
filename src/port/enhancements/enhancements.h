@@ -165,6 +165,20 @@ int32_t Port_GlcCup_Music(int32_t gym, int32_t battle, int32_t* bank, int32_t* t
 int32_t Port_GlcCup_Cleared(int32_t gym, int32_t round2);
 void Port_GlcCup_MapBits(int32_t round2, uint16_t* johto, uint16_t* kanto, uint16_t* elite4, uint8_t* demo);
 void Port_GlcCup_SetDemo(int32_t round2, uint8_t demo);
+int32_t Port_GlcCup_CupOfGym(int32_t gym); // -1: not in the Cup format or not a castle gym
+int32_t Port_GlcCup_EntryGym(int32_t cup);
+int32_t Port_GlcCup_FightSource(int32_t cup, int32_t index, int32_t* gym, int32_t* row, int32_t* count);
+int32_t Port_GlcCup_Leaders(int32_t cup, int32_t* places);
+int32_t Port_GlcCup_MemoryKey(int32_t gym, int32_t index, int32_t* division, int32_t* trainer);
+int32_t Port_GlcCup_DimEntry(int32_t cursor); // the map entry whose time of day the cursor's node shows
+// The castle map's cards in the Cup format (glc_cup_cards.c; fragment21 types, hence void* here).
+void Port_GlcCupCards_LoadColors(void);
+void Port_GlcCupCards_HoverMade(void);
+void Port_GlcCupCards_SlideIn(void);
+void Port_GlcCupCards_CursorMoved(void);
+int32_t Port_GlcCupCards_MakeRows(void* slot);
+int32_t Port_GlcCupCards_Unfold(void* context);
+int32_t Port_GlcCupCards_Fold(void* context);
 
 // Extra Gym Leader Castle trainers (glc_extra_trainers.c): CAL and EARL, for the Cup format of Continues in the Gym
 // Leader Castle. Port_GlcExtra_WriteRow fills a 0x98-byte battle-prep row (round2: 0 or 1); Port_GlcExtra_Stage is

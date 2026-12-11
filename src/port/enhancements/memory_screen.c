@@ -235,6 +235,7 @@ static void Enter(void) {
             const hu_tm_trainer* t;
             sKeys[i] = key;
             sKeys[i].trainer = (u8)i;
+            (void)PortEnh_TmKey(&sKeys[i], i); // (the castle's Cup format keys each fight by its own gym, glc_cups.c)
             // the met trainers' pictures only (the spec: nothing of a trainer not met yet), loaded now, not on opening
             t = hu_tm_find(tm, sKeys[i]);
             sPortrait[i] = (t != NULL && (t->flags & HU_TM_REACHED)) ? LoadPortrait(set->textGroup[i]) : -1;

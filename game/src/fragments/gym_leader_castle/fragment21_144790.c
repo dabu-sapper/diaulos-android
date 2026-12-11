@@ -8,6 +8,7 @@
 #include "audio_cue_dispatch.h"
 #include "4CC20.h"
 #include "8470.h"
+#include "enhancements/enhancements.h" // PORT: the castle's Cup format
 extern void _bzero(s16 *, s32);
 extern void _bzero(s16 *, s32);
 
@@ -809,6 +810,7 @@ void func_82507000(s16 *arg0) {
     case 0:
         func_82504C50(temp_v0, 0);
         func_82504C50(Fragment21_FindRecord(1, 1), 0);
+        Port_GlcCupCards_SlideIn(); // PORT: the castle's Cup format: a Johto cup's other two leaders
         return;
     case 2:
         *arg0 = 2;
@@ -826,6 +828,9 @@ void Fragment21_UpdateLayoutTransition(Fragment21Context *context) {
     Vec2s position;
     Fragment21Header *h = &context->header;
 
+    if (Port_GlcCupCards_Unfold(context)) { // PORT: the castle's Cup format lays its 8 cards out in two sets of 4
+        return;
+    }
     primary = Fragment21_FindRecord(1, 0);
     step = h->unk_02;
     target_value = h->unk_12;
@@ -885,6 +890,9 @@ void func_82507250(Fragment21Context *arg0) {
     Fragment21PoolNode *temp_s0;
     Fragment21Header *h = &arg0->header;
 
+    if (Port_GlcCupCards_Fold(arg0)) { // PORT: the castle's Cup format
+        return;
+    }
     temp_s0 = Fragment21_FindRecord(1, 0);
     temp_a1 = h->unk_0E;
     temp_s1 = h->secondary_record_count;
