@@ -41,6 +41,11 @@ int Port_Enh_HarderRivalEnabled(void);
 void Port_Enh_SetHarderRivalEnabled(int on);
 void Port_Enh_HarderRivalPatchTable(unsigned char* table, unsigned short mode, int round2);
 
+// Mobile Stadium (the Japanese version's sixth main menu entry, in fragment 7): gEnhancements.MobileStadium, OFF by
+// default (PORT_MOBILE_STADIUM=0/1 overrides it). On: the main menu's MOBILE STADIUM entry is enabled and runs it.
+int Port_Enh_MobileStadiumEnabled(void);
+void Port_Enh_SetMobileStadiumEnabled(int on);
+
 // Seeded Challenge Cup (game_specific/2/SEEDED_CHALLENGE_CUP): gEnhancements.SeededChallengeCup, OFF by default
 // (PORT_SEEDED_CUP=0/1 overrides it). seeded_cup.c rolls a division's teams from one seed; Z on the division screen
 // opens the seed window (drawn by seed_entry.cpp from what seeded_cup.c publishes).

@@ -2363,6 +2363,11 @@ class LauncherWindow : public Ship::GuiWindow {
                     "teams, yours and every trainer's. Without one, a division gets a random seed. Off by default.",
                     Port_Enh_SeededCupEnabled() != 0);
             if (c >= 0) Port_Enh_SetSeededCupEnabled(c == 0);
+            c = row("Mobile Stadium", "mobile-stadium",
+                    "Enables the main menu's MOBILE STADIUM entry (cut from the US version): load a Pokémon Crystal\n"
+                    "cartridge in the Transfer Pak, edit its teams, rules and profiles, and battle. Off by default.",
+                    Port_Enh_MobileStadiumEnabled() != 0);
+            if (c >= 0) Port_Enh_SetMobileStadiumEnabled(c == 0);
             return;
         }
         c = row("Order queueing", "queue",
