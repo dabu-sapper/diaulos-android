@@ -910,46 +910,6 @@ s32 func_80059DD0(s32 arg0)
     return result;
 }
 
-// PORT: Mobile Stadium's Crystal buffers (the JP build's flag 8 and 0x10 loads, absent from the US build). The JP code
-// reads the cart's Mobile data (0xE000 / 0xF000) in the JP record layout, which this build's records no longer match,
-// so the buffers start empty and stay in memory: records Mobile Stadium registers are kept until the pak is removed
-// and never written back to the cart. Layout of the Dld buffer: [0] team count, [1] rule count, rules (68 bytes) from
-// +0x10, teams (1168 bytes) from +0x180; the Ptp buffer holds the one 437-byte profile.
-#define GBSAVE_DLD_RULES 0x10
-#define GBSAVE_DLD_TEAMS 0x180
-#define GBSAVE_PTP_SIZE 0x200
-static s32 GbSave_LoadPtpBuffer(s32 port) {
-    GbSavePortView *record = &gGbSavePorts[port];
-
-    if (record->flags & 8) {
-        return 1;
-    }
-    record->unk_6C = main_pool_alloc_with_func(GBSAVE_PTP_SIZE, 0, port + 0x50545030, func_800596D0);
-    if (record->unk_6C == NULL) {
-        return 0;
-    }
-    record->flags |= 8;
-    _bzero(record->unk_6C, GBSAVE_PTP_SIZE);
-    D_80128744[port] = 0;
-    return 1;
-}
-
-static s32 GbSave_LoadDldBuffer(s32 port) {
-    GbSavePortView *record = &gGbSavePorts[port];
-
-    if (record->flags & 0x10) {
-        return 1;
-    }
-    gGbSaveDldBuffers[port] = main_pool_alloc_with_func(0x1000, 0, port + 0x444C4430, func_800596D0);
-    if (gGbSaveDldBuffers[port] == NULL) {
-        return 0;
-    }
-    record->flags |= 0x10;
-    _bzero(gGbSaveDldBuffers[port], 0x1000);
-    D_80128740[port] = 1;
-    return 1;
-}
-
 extern s8 GbSave_LoadMainSave(s32);
 extern s32 GbPak_ValidateAndRefresh(s32, u8 *, u8 *);
 extern s32 GbTower_CheckPakRemoved(s32, u8);
@@ -971,14 +931,6 @@ s32 GbSave_LoadRequestedBuffers(s32 port, u8 flags) {
         }
         if (func_80057A80(port) == 0 && (flags & 2)) {
             result &= func_80059D00(port);
-        }
-        if (func_80057A80(port) == 0 && func_80057A5C(port) != 0) {
-            if (flags & 8) {
-                result &= GbSave_LoadPtpBuffer(port);
-            }
-            if (flags & 0x10) {
-                result &= GbSave_LoadDldBuffer(port);
-            }
         }
         if (GbTower_CheckPakRemoved(port, status) == 0) {
             Game_ShutdownAndLoadFragment(port, 2);
@@ -2202,17 +2154,6 @@ s32 GbSave_IsRecordTypeAvailable(u8 port, u8 selector) {
             break;
         }
         return 0;
-    case 38:
-    case 39:
-        if (gGbSavePorts[port].flags & 0x10) {
-            break;
-        }
-        return 0;
-    case 40:
-        if (gGbSavePorts[port].flags & 8) {
-            break;
-        }
-        return 0;
     }
     return 1;
 }
@@ -2744,13 +2685,8 @@ s32 GbSave_ReadRecord(s32 selector, s32 port, s32 box, s32 slot, u8 *output) {
             func_8005C8D8(output, port, slot);
             break;
         case 38:
-            memcpy(output, gGbSaveDldBuffers[port] + GBSAVE_DLD_RULES + slot * 68, 68);
-            break;
         case 39:
-            memcpy(output, gGbSaveDldBuffers[port] + GBSAVE_DLD_TEAMS + slot * 1168, 1168);
-            break;
         case 40:
-            memcpy(output, gGbSavePorts[port].unk_6C, 437);
             break;
         }
         result = 1;
@@ -2788,13 +2724,8 @@ s32 GbSave_WriteRecord(s32 selector, s32 port, s32 box, s32 slot, u8 *input) {
             func_8005C988(input, port, slot);
             break;
         case 38:
-            memcpy(gGbSaveDldBuffers[port] + GBSAVE_DLD_RULES + slot * 68, input, 68);
-            break;
         case 39:
-            memcpy(gGbSaveDldBuffers[port] + GBSAVE_DLD_TEAMS + slot * 1168, input, 1168);
-            break;
         case 40:
-            memcpy(gGbSavePorts[port].unk_6C, input, 437);
             break;
         }
         if (slot == count) {
