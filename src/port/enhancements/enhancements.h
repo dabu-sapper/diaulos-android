@@ -151,6 +151,21 @@ int Port_TextToUtf8(const char* text, char* out, int size);
 // Adds the summary bars' and the trainer memory screen's ImGui windows to the window's Gui once (main.cpp, before the game starts).
 void Port_Enh_InstallOverlay(void* gui);
 
+// The castle's Cup format (glc_cups.c; Port_Enh_GlcContinuesMode() == 2): five cups of eight battles. Each hook
+// answers only in the Cup format and only for castle numbers; otherwise it returns its "not mine" value.
+int Port_Enh_GlcCupState(int round2);
+void Port_Enh_SetGlcCupState(int round2, int state);
+int32_t Port_GlcCup_Active(void);
+int32_t Port_GlcCup_TableId(uint16_t code, int32_t gym, int32_t round2);  // -1: not a cup
+void* Port_GlcCup_LoadTable(void* archive, int32_t file);                 // func_80004B4C for the game's own
+int32_t Port_GlcCup_EntryNode(int32_t node);
+int32_t Port_GlcCup_SameCup(int32_t gymA, int32_t gymB); // two castle gyms of one cup (the map hovers a cup)
+int32_t Port_GlcCup_Stage(int32_t stage, int32_t gym, int32_t battle);
+int32_t Port_GlcCup_Music(int32_t gym, int32_t battle, int32_t* bank, int32_t* track);
+int32_t Port_GlcCup_Cleared(int32_t gym, int32_t round2);
+void Port_GlcCup_MapBits(int32_t round2, uint16_t* johto, uint16_t* kanto, uint16_t* elite4, uint8_t* demo);
+void Port_GlcCup_SetDemo(int32_t round2, uint8_t demo);
+
 // Extra Gym Leader Castle trainers (glc_extra_trainers.c): CAL and EARL, for the Cup format of Continues in the Gym
 // Leader Castle. Port_GlcExtra_WriteRow fills a 0x98-byte battle-prep row (round2: 0 or 1); Port_GlcExtra_Stage is
 // the trainer's stage (func_8006AD10's numbering). The text and picture hooks answer only for EARL's new numbers.

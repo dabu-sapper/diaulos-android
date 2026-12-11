@@ -31,7 +31,7 @@ void func_82600020(BattlePrepContext *arg0) {
     {
         s16 n = *(s16 *)((u8 *)D_82615324 + 4);
         if (n >= 0) {
-            arg0->table = func_80004B4C(archive, n);
+            arg0->table = Port_GlcCup_LoadTable(archive, n); // PORT: (glc_cups.c) cup tables, else func_80004B4C
             // PORT: Harder vs Rival (enhancements/harder_rival.c) adds three Pokémon to the Rival's row
             Port_Enh_HarderRivalPatchTable(arg0->table, *(u16 *)((u8 *)D_82615324 + 8), *((u8 *)D_82615324 + 0xF));
             Port_GlcExtra_TestPatchTable(arg0->table, n); // PORT: extra Gym Leader Castle trainers test aid (glc_extra_trainers.c)

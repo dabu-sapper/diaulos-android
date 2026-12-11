@@ -1,0 +1,240 @@
+// Continues in the Gym Leader Castle, "Cup" format (hippodrome-utils docs/specs/CONTINUES_IN_GLC.md): the castle is
+// played as five cups of eight battles in a row, like the Stadium cups. The cups (the spec's listings):
+//   1st: Matt, Chaz, Min & Lyn, Lois, Rita, Falkner, Bugsy, Whitney            (Violet, Azalea, Goldenrod)
+//   2nd: Holly, Ty, Nick, Vince, Gloria, Morty, Chuck, Jasmine                  (Ecruteak, Cianwood, Olivine)
+//   3rd: Grunt, Grunt, Executive, Executive, Alvin, Carol, Pryce, Clair         (Rocket, Mahogany, Blackthorn)
+//   4th: Brock, Misty, Lt. Surge, Erika, Sabrina, Janine, Blaine, Blue          (the Kanto map)
+//   5th: CAL, Will, Koga, Bruno, Karen, Lance, Red, EARL                        (Elite Four, Lance, Red)
+// Each battle keeps its trainer's own stage and music; CAL fights on the FREE BATTLE stage with Free Battle's music,
+// EARL on the CLASSROOM with the Academy's (glc_extra_trainers.c).
+//
+// How the castle is bent into cups:
+// - Each map node (castle driver 67F00.c numbering: 1-9 the Johto gyms Violet..Blackthorn, 10 Elite Four, 11 Lance,
+//   12-19 the Kanto leaders Surge, Sabrina, Misty, Erika, Janine, Brock, Blaine, Blue, 20 Red; castle gym id = node
+//   + 4) belongs to one cup. The battle-prep table the game asks for a castle gym (func_8006A73C) becomes the cup's
+//   own table, built here from the game's rows: archive 0xB file 72 + 2 x cup + round (the archive has 72 files).
+//   So the map shows the cup's eight trainers on every node of the cup, and the castle driver plays the cup's eight
+//   battles in a row, with the cups' continues (Port_Enh_GlcContinuesMode, 67F00.c).
+// - The driver always enters a cup through its first node (Port_GlcCup_EntryNode), sets each battle's stage and
+//   music from the battle's own trainer, and on the last win records the cup here (Port_GlcCup_Cleared) instead of
+//   the save's castle bits (fragment20 func_826036DC is skipped in the Cup format).
+// - The map reads its progress (which nodes show, which cutscenes still play) from a view of the cup progress
+//   (Port_GlcCup_MapBits), never from or into the real save: 1st cup cleared shows the 2nd cup's nodes, and so on.
+//   The Rocket takeover plays when the 3rd cup's nodes appear, the Kanto map opens after the 3rd cup (with the
+//   Johto clear scene), and the Elite Four's intro plays when the 5th cup appears.
+#include <stdio.h>
+#include <string.h>
+
+#include "global.h"
+#include "main_pool.h"
+
+#include "enhancements/enhancements.h"
+
+#define ROW_SIZE 0x98
+#define CUP_FIGHTS 8
+#define CUP_COUNT 5
+#define CUP_FIRST_TABLE 72 // archive 0xB has 72 files
+#define CASTLE_FIRST_GYM 5
+#define CASTLE_LAST_GYM 24
+#define CASTLE_TABLE_R1(node) (12 + (node)) // func_8006A73C: gym 5 (node 1) -> 13 ... gym 24 (node 20) -> 32
+#define CASTLE_TABLE_R2_OFFSET 27           // round 2: gym 5 -> 40 ... gym 24 -> 59
+
+#define EXTRA_CAL (-1 - GLC_EXTRA_CAL)
+#define EXTRA_EARL (-1 - GLC_EXTRA_EARL)
+
+extern void* func_80004B4C(void* archive, s32 file_number);
+extern s32 func_8006AD10(u16 code, s32 kind, s32 level);
+extern void func_80067930(s32 node, s32* bank, s32* track);
+
+typedef struct CupFight {
+    s8 node; // castle map node, or EXTRA_*
+    s8 row;  // row in the node's table
+} CupFight;
+
+enum {
+    N_VIOLET = 1, N_AZALEA, N_GOLDENROD, N_ECRUTEAK, N_CIANWOOD, N_OLIVINE, N_ROCKET, N_MAHOGANY, N_BLACKTHORN,
+    N_ELITE_FOUR, N_LANCE, N_SURGE, N_SABRINA, N_MISTY, N_ERIKA, N_JANINE, N_BROCK, N_BLAINE, N_BLUE, N_RED,
+};
+
+static const CupFight kCups[CUP_COUNT][CUP_FIGHTS] = {
+    { { N_VIOLET, 0 }, { N_AZALEA, 0 }, { N_AZALEA, 1 }, { N_GOLDENROD, 0 }, { N_GOLDENROD, 1 }, { N_VIOLET, 1 },
+      { N_AZALEA, 2 }, { N_GOLDENROD, 2 } },
+    { { N_ECRUTEAK, 0 }, { N_ECRUTEAK, 1 }, { N_CIANWOOD, 0 }, { N_BLACKTHORN, 1 }, { N_BLACKTHORN, 0 },
+      { N_ECRUTEAK, 2 }, { N_CIANWOOD, 1 }, { N_OLIVINE, 0 } },
+    { { N_ROCKET, 0 }, { N_ROCKET, 1 }, { N_ROCKET, 2 }, { N_ROCKET, 3 }, { N_MAHOGANY, 0 }, { N_MAHOGANY, 1 },
+      { N_MAHOGANY, 2 }, { N_BLACKTHORN, 2 } },
+    { { N_BROCK, 0 }, { N_MISTY, 0 }, { N_SURGE, 0 }, { N_ERIKA, 0 }, { N_SABRINA, 0 }, { N_JANINE, 0 },
+      { N_BLAINE, 0 }, { N_BLUE, 0 } },
+    { { EXTRA_CAL, 0 }, { N_ELITE_FOUR, 0 }, { N_ELITE_FOUR, 1 }, { N_ELITE_FOUR, 2 }, { N_ELITE_FOUR, 3 },
+      { N_LANCE, 0 }, { N_RED, 0 }, { EXTRA_EARL, 0 } },
+};
+
+// The node the driver enters each cup through (its gym id decides the map it returns to: Johto, Elite Four, Kanto).
+static const s8 kEntryNode[CUP_COUNT] = { N_VIOLET, N_ECRUTEAK, N_ROCKET, N_BROCK, N_ELITE_FOUR };
+
+// Battle music of the extra trainers' stages: Free Battle's (69650.c) and the Academy's (66DF0.c).
+#define MUSIC_FREE_BATTLE_BANK 17
+#define MUSIC_FREE_BATTLE_TRACK 0xA
+#define MUSIC_ACADEMY_BANK 18
+#define MUSIC_ACADEMY_TRACK 0
+
+s32 Port_GlcCup_Active(void) {
+    return Port_Enh_GlcContinuesMode() == 2;
+}
+
+static s32 CupOfNode(s32 node) {
+    s32 c, i;
+    for (c = 0; c < CUP_COUNT; c++) {
+        for (i = 0; i < CUP_FIGHTS; i++) {
+            if (kCups[c][i].node == node) {
+                return c;
+            }
+        }
+    }
+    return -1;
+}
+
+static s32 CupOfGym(s32 gym) {
+    return gym >= CASTLE_FIRST_GYM && gym <= CASTLE_LAST_GYM ? CupOfNode(gym - 4) : -1;
+}
+
+s32 Port_GlcCup_TableId(u16 code, s32 gym, s32 round2) {
+    s32 cup;
+    if ((code & 0xFF00) != 0x300 || !Port_GlcCup_Active()) {
+        return -1;
+    }
+    cup = CupOfGym(gym);
+    return cup < 0 ? -1 : CUP_FIRST_TABLE + cup * 2 + (round2 != 0);
+}
+
+void* Port_GlcCup_LoadTable(void* archive, s32 file) {
+    s32 cup, round2, i;
+    u8* table;
+    if (file < CUP_FIRST_TABLE || file >= CUP_FIRST_TABLE + CUP_COUNT * 2) {
+        return func_80004B4C(archive, file);
+    }
+    cup = (file - CUP_FIRST_TABLE) / 2;
+    round2 = (file - CUP_FIRST_TABLE) & 1;
+    // a count byte (+ 3 pad), the rows, then a 0xFF row like the game's tables
+    table = main_pool_alloc(4 + (CUP_FIGHTS + 1) * ROW_SIZE, 0);
+    if (table == NULL) {
+        return NULL;
+    }
+    memset(table, 0, 4);
+    memset(table + 4 + CUP_FIGHTS * ROW_SIZE, 0xFF, ROW_SIZE);
+    table[0] = CUP_FIGHTS;
+    for (i = 0; i < CUP_FIGHTS; i++) {
+        const CupFight* f = &kCups[cup][i];
+        u8* row = table + 4 + i * ROW_SIZE;
+        if (f->node < 0) {
+            Port_GlcExtra_WriteRow(-1 - f->node, round2, row);
+        } else {
+            s32 src = CASTLE_TABLE_R1(f->node) + (round2 ? CASTLE_TABLE_R2_OFFSET : 0);
+            u8* srcTable = func_80004B4C(archive, src); // (the archive keeps it: not ours to free)
+            if (srcTable == NULL || f->row >= srcTable[0]) {
+                memset(row, 0, ROW_SIZE);
+            } else {
+                memcpy(row, srcTable + 4 + f->row * ROW_SIZE, ROW_SIZE);
+            }
+        }
+    }
+    if (Port_Enh_Log()) {
+        fprintf(stderr, "[enh] glc cup: table %d = cup %d round %d\n", file, cup + 1, round2 + 1);
+    }
+    return table;
+}
+
+s32 Port_GlcCup_EntryNode(s32 node) {
+    s32 cup = Port_GlcCup_Active() ? CupOfNode(node) : -1;
+    return cup < 0 ? node : kEntryNode[cup];
+}
+
+static const CupFight* FightAt(s32 gym, s32 battle) {
+    s32 cup = Port_GlcCup_Active() ? CupOfGym(gym) : -1;
+    if (cup < 0 || battle < 0 || battle >= CUP_FIGHTS) {
+        return NULL;
+    }
+    return &kCups[cup][battle];
+}
+
+s32 Port_GlcCup_Stage(s32 stage, s32 gym, s32 battle) {
+    const CupFight* f = FightAt(gym, battle);
+    if (f == NULL) {
+        return stage;
+    }
+    if (f->node < 0) {
+        return Port_GlcExtra_Stage(-1 - f->node);
+    }
+    return func_8006AD10(0x300, f->node + 4, f->row);
+}
+
+s32 Port_GlcCup_Music(s32 gym, s32 battle, s32* bank, s32* track) {
+    const CupFight* f = FightAt(gym, battle);
+    s32 b = 0, t = 0;
+    if (f == NULL) {
+        return 0;
+    }
+    if (f->node == EXTRA_CAL) {
+        *bank = MUSIC_FREE_BATTLE_BANK;
+        *track = MUSIC_FREE_BATTLE_TRACK;
+    } else if (f->node == EXTRA_EARL) {
+        *bank = MUSIC_ACADEMY_BANK;
+        *track = MUSIC_ACADEMY_TRACK;
+    } else {
+        // as the driver does for a gym: its bank, its first track + the battle (or battle + 1 where it has none)
+        func_80067930(f->node, &b, &t);
+        *bank = b;
+        *track = t != -1 ? t + f->row : f->row + 1;
+    }
+    return 1;
+}
+
+s32 Port_GlcCup_Cleared(s32 gym, s32 round2) {
+    s32 cup = Port_GlcCup_Active() ? CupOfGym(gym) : -1;
+    if (cup >= 0) {
+        Port_Enh_SetGlcCupState(round2, Port_Enh_GlcCupState(round2) | (1 << cup));
+        if (Port_Enh_Log()) {
+            fprintf(stderr, "[enh] glc cup: cup %d cleared (round %d)\n", cup + 1, round2 + 1);
+        }
+    }
+    return cup;
+}
+
+static s32 CupsCleared(s32 round2) {
+    s32 state = Port_Enh_GlcCupState(round2), n = 0;
+    while (n < CUP_COUNT && (state & (1 << n))) {
+        n++;
+    }
+    return n;
+}
+
+// The castle map's progress, as the save's round record would hold it, for the cups cleared so far:
+// johto (+0): Johto map slot i shows if bit i - 1 is set; bit 8 opens the Elite Four's slot.
+// kanto (+2): Red's slot shows once bits 0-7 are set. elite4 (+4): bit 1 (Lance) opens the way to Kanto.
+// demo (+0xC): the cutscenes already seen (bit 0 Rocket takeover, 1 Elite Four intro, 2 Kanto intro, 3 Kanto clear).
+void Port_GlcCup_MapBits(s32 round2, u16* johto, u16* kanto, u16* elite4, u8* demo) {
+    s32 n = CupsCleared(round2);
+    *johto = n == 0 ? 0x3 : n == 1 ? 0x1F : n < 4 ? 0xFF : 0x1FF;
+    *kanto = n >= 4 ? 0xFF : 0;
+    *elite4 = n >= 3 ? 0x2 : 0;
+    if (n >= 5) {
+        *johto = 0x1FF;
+        *kanto = 0x1FF;
+        *elite4 = 0x3;
+    }
+    *demo = (u8)(Port_Enh_GlcCupState(round2) >> 8);
+}
+
+void Port_GlcCup_SetDemo(s32 round2, u8 demo) {
+    s32 state = Port_Enh_GlcCupState(round2);
+    Port_Enh_SetGlcCupState(round2, (state & 0xFF) | (demo << 8));
+}
+
+s32 Port_GlcCup_SameCup(s32 gymA, s32 gymB) {
+    s32 cup;
+    if (!Port_GlcCup_Active()) {
+        return 0;
+    }
+    cup = CupOfGym(gymA);
+    return cup >= 0 && cup == CupOfGym(gymB);
+}

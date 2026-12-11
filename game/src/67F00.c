@@ -383,7 +383,8 @@ void func_80067B8C(void) {
             } else if (temp_v0 == 0x64) {
                 state = 0xC;
             } else {
-                func_80067AE0(temp_v0, &sp2C4, &sp2C0);
+                // PORT: the castle's Cup format (glc_cups.c) enters a cup through its first node
+                func_80067AE0(Port_GlcCup_EntryNode(temp_v0), &sp2C4, &sp2C0);
                 if (func_8006A424() != 0xF) {
                     var_s3 = 1;
                     state = 3;
@@ -423,8 +424,11 @@ void func_80067B8C(void) {
                 func_8006AC4C(*(s16 *)((u8 *)context->unk_2C + 0x88));
                 func_8006ACCC(*(s16 *)((u8 *)context->unk_2C + 0x8A));
                 // PORT: the extra Gym Leader Castle trainers' test aid (glc_extra_trainers.c) puts them on their own stage
-                func_8006AE90(Port_GlcExtra_TestStage(func_8006AD10(func_8006A3E0(), func_8006A424(), func_8006AC70()),
-                                                      func_8006A424(), func_8006AC70()));
+                // and the castle's Cup format (glc_cups.c) puts each battle on its own trainer's stage
+                func_8006AE90(Port_GlcCup_Stage(
+                    Port_GlcExtra_TestStage(func_8006AD10(func_8006A3E0(), func_8006A424(), func_8006AC70()),
+                                            func_8006A424(), func_8006AC70()),
+                    func_8006A424(), func_8006AC70()));
             }
             break;
         case 5:
@@ -443,11 +447,14 @@ void func_80067B8C(void) {
             var_s6 = -1;
             func_80026938(func_8006AEB4());
             state = 8;
-            if (sp2C0 != -1) {
+            { s32 bank, track; // PORT: the castle's Cup format (glc_cups.c): each battle's own trainer's music
+            if (Port_GlcCup_Music(func_8006A424(), func_8006AC70(), &bank, &track)) {
+                Audio_SetModeBlocking(8, bank, track);
+            } else if (sp2C0 != -1) {
                 Audio_SetModeBlocking(8, sp2C4, func_8006AC70() + sp2C0);
             } else {
                 Audio_SetModeBlocking(8, sp2C4, func_8006AC70() + 1);
-            }
+            } }
             Audio_RequestIfChanged(0x5A);
             Fragment_Load((((u32)D_81100000 & 0x0FF00000) >> 20) - 0x10, fragment27_ROM_START, fragment28_ROM_START);
             { s32 kind = func_8006AEB4(); // PORT: own variable (temp_s0_3 holds a pointer elsewhere)
@@ -472,7 +479,15 @@ void func_80067B8C(void) {
                     state = 4;
                     break;
                 case 2:
-                    if (func_8006AC90() != 0) {
+                    if (func_8006AC90() != 0 && Port_GlcCup_Active()) {
+                        // PORT: the castle's Cup format (glc_cups.c): a cup cleared. The 3rd ends Johto (its clear
+                        // scene, then the Kanto map), the 4th Kanto (its clear scene); the others go back to the map
+                        s32 cup = Port_GlcCup_Cleared(func_8006A424(), func_8006A388());
+                        var_s6 = func_8006A424();
+                        func_8006AC4C(0);
+                        func_8006B7D8(0);
+                        state = (cup == 2 || cup == 3) ? 0xC : 2;
+                    } else if (func_8006AC90() != 0) {
                         var_s6 = func_8006A424();
                         if (var_s6 == 0x18) {
                             state = 0xC;

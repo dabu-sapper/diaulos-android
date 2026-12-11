@@ -1,5 +1,5 @@
 #include "global.h"
-#include "enhancements/enhancements.h" // PORT: extra Gym Leader Castle trainers
+#include "enhancements/enhancements.h" // PORT: extra Gym Leader Castle trainers, the castle's Cup format
 #include "fragment21.h"
 #include <string.h>
 
@@ -420,6 +420,12 @@ void func_82501754(Fragment21Fade *fade) {
     if (mask != 0) {
         CASTLE_SAVE_FLAGS_SET(&gCastle, mask);
         enabled = (D_82508680->flag != 0) ? 1 : 0;
+        if (Port_GlcCup_Active()) {
+            // PORT: the castle's Cup format (glc_cups.c) keeps its cutscene flags apart from the save, which holds
+            // the castle's own progress (the map shows a view of the cup progress)
+            Port_GlcCup_SetDemo(enabled, CASTLE_SAVE_FLAGS(&gCastle));
+            return;
+        }
         func_80055F6C(&gCastle.save, enabled);
         func_80051D64(20, 0);
         func_80054E48(3);
@@ -791,7 +797,8 @@ void func_82502634(s32 arg0, u16 arg1, u8 arg2, UiNode *arg3, CastleMenuEntry *a
         p0->wiNode = func_8005049C(arg3, rp->nodeWI);
         {
             s32 tableId = func_8006AB68(0x300, rp->trainerId, D_82508680->flag);
-            p0->trainerData = func_80004B4C(gCastleScreen.archive, tableId);
+            // PORT: Port_GlcCup_LoadTable gives the castle's Cup format its cup tables (glc_cups.c), else func_80004B4C
+            p0->trainerData = Port_GlcCup_LoadTable(gCastleScreen.archive, tableId);
             Port_GlcExtra_TestPatchTable(p0->trainerData, tableId); // PORT: extra Gym Leader Castle trainers
         }
         if (p0->trainerData != NULL) {
@@ -831,6 +838,14 @@ void func_82502854(s32 arg0) {
     gCastle.nextMenu = -1;
     enabled = (D_82508680->flag != 0) ? 1 : 0;
     func_80055EF0(&gCastle.save, enabled);
+    if (Port_GlcCup_Active()) {
+        // PORT: the castle's Cup format (glc_cups.c): the map shows the cup progress, not the castle's own
+        u16 menu2;
+        u8 demo;
+        Port_GlcCup_MapBits(enabled, &gCastle.save.unk_00, &gCastle.save.unk_02, &menu2, &demo);
+        CASTLE_SAVE_MENU2_FLAGS(&gCastle) = menu2;
+        CASTLE_SAVE_FLAGS(&gCastle) = demo;
+    }
 }
 
 s16 func_825028E8(u8 *arg0)

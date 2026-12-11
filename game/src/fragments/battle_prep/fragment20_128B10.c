@@ -1430,7 +1430,9 @@ void RecordSelection_RunPhaseLoop(void) {
     if (mode_category == 0) {
         switch (mode_group) {
         case 0x300:
-            func_826036DC(state);
+            if (!Port_GlcCup_Active()) { // PORT: the castle's Cup format records cups itself (glc_cups.c, 67F00.c)
+                func_826036DC(state);
+            }
             break;
         case 0x600:
             func_826037BC(state);
