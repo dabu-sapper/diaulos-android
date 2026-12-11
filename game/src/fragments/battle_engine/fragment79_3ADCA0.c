@@ -1879,6 +1879,7 @@ void func_84143D8C(u8 *arg0) {
 }
 
 extern s32 func_80064474(u8, u16);
+extern s32 Port_LangRomJapaneseFont(void); // PORT: language_rom.cpp
 extern void func_80049628(s32, s32, s32);
 extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
 void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, u8 *arg4) { // PORT: arg4 is the name (was s32)
@@ -1888,6 +1889,12 @@ void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, u8 *arg4) { // PORT: 
     color = func_80064474((u8)arg2, arg3); // PORT: was *((u8 *)&arg2 + 3), the BE low byte
     if (arg4 != 0) {
         _bcopy(arg4, buf, 12);
+        // PORT: with the Japanese ROM's text (language_rom.h) the mark follows the name, as in the Japanese game: the
+        // US spot is where the Japanese status word (ふつう) is drawn
+        if (Port_LangRomJapaneseFont() && color != 0) {
+            func_800495F8(arg0, arg1, 1, "%.12s%s", buf, (color == 1) ? "\xA1\xE9" : "\xA1\xEA");
+            return;
+        }
         func_800495F8(arg0, arg1, 1, buf);
         if (color != 0) {
             func_80049628(arg0 + 21, arg1 + 10, (color == 1) ? 169 : (color == 2) ? 190 : 0);

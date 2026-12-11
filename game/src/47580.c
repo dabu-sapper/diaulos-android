@@ -257,6 +257,20 @@ s32 func_80046F34(u16 arg0) {
     s32 result;
     s32 index;
     result = 0;
+    // PORT: the US code draws some symbols as one Latin-1 byte (the battle HUD's gender mark, func_84143E64: 0xA9 male,
+    // 0xBE female; POKéMON's 0xE9). With a Japanese font (mode 0, a Japanese language ROM) they become their EUC-JP
+    // characters (the masks below would turn them into ASCII).
+    switch (arg0) {
+        case 0xA9:
+            arg0 = 0xA1E9; // ♂
+            break;
+        case 0xBE:
+            arg0 = 0xA1EA; // ♀
+            break;
+        case 0xE9:
+            arg0 = 'e';
+            break;
+    }
     arg0 &= 0x7F7F;
     arg0 &= 0xFFFF;
     if (arg0 >= 0x20 && arg0 < 0x80) { index = arg0 - 0x20; result = D_80126F5C[index]; }
