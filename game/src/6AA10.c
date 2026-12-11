@@ -54,13 +54,25 @@ extern u8 fragment79_ROM_START[], fragment80_ROM_START[], fragment81_ROM_START[]
 
 #define MOBILE_FRAGMENT_SLOT(vram) (((((u32)(uintptr_t)(vram)) & 0x0FF00000) >> 20) - 0x10)
 
-// JP 0x8006AA58: the two team records of the context (stride 0x1DC: name, Pokemon of 0x3C bytes from +0x10) in the
-// 0x220-byte form of the record banks (func_80053A50).
+// JP 0x8006AA58: the two team parts of the context (the 476-byte parts of a Mobile team record: Fragment7ExportTeam, name
+// in the Game Boy character set at +0, trainer ID at +0x24, 60-byte Pokemon from +0x28) in the 0x220-byte form of the
+// battle (name and trainer ID from +0, 88-byte Pokemon from +0x10, as the record banks give them). The JP loop has
+// 468-byte parts with the Pokemon at +0x20 and so cannot be taken as it is.
+extern s8 *func_80060C08(s8 *, u8 *);
+extern void func_80051830(u8 *, u8 *);
 static void Mobile_ExportTeams(u8 *dst, u8 *src) {
     s32 i;
+    s32 j;
 
     for (i = 0; i < 2; i++) {
-        func_80053A50(dst + i * 0x220, src + i * 0x1DC);
+        Fragment7ExportTeam *part = (Fragment7ExportTeam *)(src + i * 0x1DC);
+        u8 *block = dst + i * 0x220;
+
+        func_80060C08((s8 *)block, part->name);
+        *(u16 *)(block + 0xC) = part->trainer_id;
+        for (j = 0; j < 6; j++) {
+            func_80051830(block + 0x10 + j * 0x58, (u8 *)&part->entries[j]);
+        }
     }
 }
 
@@ -170,7 +182,9 @@ static s32 Mobile_RunSelection(SceneContext69650 *ctx, u8 teams[2][22], s32 a[2]
                 b[i] = 1;
             }
         }
+        // JP 0x8006A990 is this US function with the Mobile mode (0x7xx) for 0x2xx
         func_80068AB0(rules->unk_34);
+        func_8006A3B8((func_8006A3E0() & 0xFF) | 0x700);
         func_80064CB8(0);
         func_80064CD0(panel->unk_18);
         if (rules->unk_34 != 0xE) {

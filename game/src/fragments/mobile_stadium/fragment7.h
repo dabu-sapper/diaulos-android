@@ -637,6 +637,7 @@ s32 func_8300B31C(void *arg0);
 void Fragment7_InitializeProfileBank(void *bank, s32 expanded, s32 source);
 void func_8300B3A8(void *arg0, void *arg1);
 void Fragment7_RemoveProfileRecord(void *bank, s32 selected);
+void Fragment7_SeedMobileFromCart(s32 port); // fragment7_cart.c
 s32 Fragment7_IsValidProfilePokemon(Fragment7ProfilePokemon *pokemon);
 void Fragment7_ValidateProfileEntries(void *profile);
 void Fragment7_SwapProfileRecords(void *bank, s32 first, s32 second);
