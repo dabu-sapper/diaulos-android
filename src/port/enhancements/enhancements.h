@@ -151,6 +151,19 @@ int Port_TextToUtf8(const char* text, char* out, int size);
 // Adds the summary bars' and the trainer memory screen's ImGui windows to the window's Gui once (main.cpp, before the game starts).
 void Port_Enh_InstallOverlay(void* gui);
 
+// Extra Gym Leader Castle trainers (glc_extra_trainers.c): CAL and EARL, for the Cup format of Continues in the Gym
+// Leader Castle. Port_GlcExtra_WriteRow fills a 0x98-byte battle-prep row (round2: 0 or 1); Port_GlcExtra_Stage is
+// the trainer's stage (func_8006AD10's numbering). The text and picture hooks answer only for EARL's new numbers.
+// Test aid PORT_GLC_EXTRA_TRAINER=cal|earl: the trainer replaces Bird Keeper Matt (Violet Gym, first battle).
+enum { GLC_EXTRA_CAL, GLC_EXTRA_EARL, GLC_EXTRA_COUNT };
+void Port_GlcExtra_WriteRow(int32_t trainer, int32_t round2, uint8_t* row);
+int32_t Port_GlcExtra_Stage(int32_t trainer);
+void Port_GlcExtra_TestPatchTable(uint8_t* table, int32_t file);
+int32_t Port_GlcExtra_TestStage(int32_t stage, int32_t gym, int32_t battle);
+const char* Port_GlcExtra_Text(int32_t file, int32_t entry);
+int32_t Port_GlcExtra_TextCount(int32_t file);
+uint8_t* Port_GlcExtra_Picture(uint8_t* destination, int32_t id, int32_t index, int32_t* handled);
+
 // The save's path (os_devices.cpp), which the side files are named after.
 const char* Port_FlashFilePath(void);
 
