@@ -190,7 +190,7 @@ void func_829035C4(F67ChampionScene *arg0) {
     D_82919A08 = &arg0->banner;
     func_8003F018(D_82919A08);
     func_8003F114((u8 *)D_82919A08, 0, -1, sMessagePanel);
-    Vec3f_SetComponentsDuplicate(&D_82919A08->unk_024, 0.0f, *(f32 *)((u8 *)D_82911FD4 + D_82919C10 * 0x14), 0.0f);
+    Vec3f_SetComponentsDuplicate(&D_82919A08->unk_024, 0.0f, D_82911FD0[D_82919C10].startY, 0.0f);
     Vec3s_SetComponents(&D_82919A08->unk_01E, 0, -0x8000, 0);
     D_82919A08->unk_000.unk_01 &= 0xFE;
     *(s16 *)((u8 *)&D_82919A08 + 0x38) = 0;
@@ -213,12 +213,13 @@ void func_8290367C(void) {
     // PORT: decomp FAKE dropped: it reads an uninitialised local (UB; clang may compile the path into a trap)
     // PORT: decomp FAKE dropped: it reads an uninitialised local (UB; clang may compile the path into a trap)
     // PORT: decomp FAKE dropped: it reads an uninitialised local (UB; clang may compile the path into a trap)
-    color = D_829120A4;
+    // PORT: D_829120A4 is u8[4]; channel walks its bytes in N64 order (an s32 copy reverses them on the host)
+    (void)color;
     // FAKE: the four statements below share one source line on purpose. as1 orders the
     // hoisted preheader instructions by .loc line, and ugen already emits them in the
     // retail order; on separate lines as1 re-sorts them (score 125). One line keeps
     // ugen's order and scores 0.
-    row = *(s8 *)((u8 *)D_82911FE0 + D_82919C10 * 0x14); rec = (unk_D_82919A88 *)D_82919A88; channel = (u8 *)&color; for (;;) {
+    row = D_82911FD0[D_82919C10].slideDirection; rec = (unk_D_82919A88 *)D_82919A88; channel = D_829120A4; for (;;) {
         value = *channel;
         value = *channel;
         rec->unk_18 = 0;
@@ -331,17 +332,27 @@ void func_82903BA4(void) {
     gDPPortWideRectsEnd(D_800D0510++);
 }
 
+// The closing shot's text records (unk_D_82919A88, D_82919A88..): primitive colour from unk_00/02/04, environment
+// colour from unk_06/08/0A, both with alpha unk_19.
+#define F67_TEXT_PRIM_ENV(arg0)                                                                                      \
+    do {                                                                                                              \
+        unk_D_82919A88 *rec_ = (unk_D_82919A88 *)(arg0);                                                              \
+        func_829000F8((u8)rec_->unk_00, (u8)rec_->unk_02, (u8)rec_->unk_04, rec_->unk_19);                            \
+        func_829001E4((u8)rec_->unk_06, (u8)rec_->unk_08, (u8)rec_->unk_0A, rec_->unk_19);                            \
+    } while (0)
+
 // PORT: func_8004C990 is declared in port_types.h
 extern void func_829000F8(u8, u8, u8, u8);
 extern void func_829001E4(u8, u8, u8, u8);
 // PORT: func_8004D19C is declared in port_types.h
 void func_82903CDC(void *arg0) {
     if (((u8 *)arg0)[0x18] & 1) {
-        D_82919D18 = (void *)func_8004C990(0x43, ((s32 *)D_82911FA0)[((u8 *)D_82911FDD)[D_82919C10 * 0x14]]);
+        D_82919D18 = (void *)func_8004C990(0x43, ((s32 *)D_82911FA0)[D_82911FD0[D_82919C10].imageIndex1]);
         func_829000CC();
-        func_829000F8((s32)((u8 *)arg0)[1], (s32)((u8 *)arg0)[3], (s32)((u8 *)arg0)[5], (s32)((u8 *)arg0)[0x19]);
-        func_829001E4((s32)((u8 *)arg0)[7], (s32)((u8 *)arg0)[9], (s32)((u8 *)arg0)[0xB], (s32)((u8 *)arg0)[0x19]);
-        func_8004D19C((s16)(s32)*(f32 *)((u8 *)arg0 + 0xC) - ((s32)*(u16 *)D_82919D18 / 2), 0x10, D_82919D18, 0, 0);
+        // PORT: the colours are the records' s16 fields; retail read their low bytes as [1], [3].., which on the host
+        // are the high bytes (0): the text drew black
+        F67_TEXT_PRIM_ENV(arg0);
+        func_8004D19C((s16)(s32)((unk_D_82919A88 *)arg0)->unk_0C - ((s32)*(u16 *)D_82919D18 / 2), 0x10, D_82919D18, 0, 0);
     }
 }
 
@@ -352,8 +363,7 @@ extern void func_829001E4(u8, u8, u8, u8);
 void func_82903DC0(void *arg0) {
     u8 *base;
     if (((u8 *)arg0)[0x18] & 1) {
-        base = (u8 *)D_82911FDF;
-        D_82919D18 = (void *)func_8004C990(0x43, ((s32 *)D_82911FC0)[base[D_82919C10 * 0x14]]);
+        D_82919D18 = (void *)func_8004C990(0x43, ((s32 *)D_82911FC0)[D_82911FD0[D_82919C10].imageIndex3]);
         func_829000CC();
         func_829000F8(0xFF, 0xFF, 0xFF, 0xFF);
         func_829001E4(0xFF, 0, 0, 0xFF);
@@ -367,11 +377,12 @@ extern void func_829000F8(u8, u8, u8, u8);
 extern void func_829001E4(u8, u8, u8, u8);
 void func_82903E70(void *arg0) {
     if (((u8 *)arg0)[0x18] & 1) {
-        D_82919D18 = (void *)func_8004C990(0x43, ((s32 *)D_82911FB0)[((u8 *)D_82911FDE)[D_82919C10 * 0x14]]);
+        D_82919D18 = (void *)func_8004C990(0x43, ((s32 *)D_82911FB0)[D_82911FD0[D_82919C10].imageIndex2]);
         func_829000CC();
-        func_829000F8((s32)((u8 *)arg0)[1], (s32)((u8 *)arg0)[3], (s32)((u8 *)arg0)[5], (s32)((u8 *)arg0)[0x19]);
-        func_829001E4((s32)((u8 *)arg0)[7], (s32)((u8 *)arg0)[9], (s32)((u8 *)arg0)[0xB], (s32)((u8 *)arg0)[0x19]);
-        func_8004D19C((s16)(s32)*(f32 *)((u8 *)arg0 + 0xC) - ((s32)*(u16 *)D_82919D18 / 2), 0x2C, D_82919D18, 0, 0);
+        // PORT: the colours are the records' s16 fields; retail read their low bytes as [1], [3].., which on the host
+        // are the high bytes (0): the text drew black
+        F67_TEXT_PRIM_ENV(arg0);
+        func_8004D19C((s16)(s32)((unk_D_82919A88 *)arg0)->unk_0C - ((s32)*(u16 *)D_82919D18 / 2), 0x2C, D_82919D18, 0, 0);
     }
 }
 
@@ -383,13 +394,14 @@ void func_82903F54(void *arg0) {
     if (((u8 *)arg0)[0x18] & 1) {
         D_82919D18 = (void *)func_8004C990(0x43, 4);
         func_829000CC();
-        func_829000F8((s32)((u8 *)arg0)[1], (s32)((u8 *)arg0)[3], (s32)((u8 *)arg0)[5], (s32)((u8 *)arg0)[0x19]);
-        func_829001E4((s32)((u8 *)arg0)[7], (s32)((u8 *)arg0)[9], (s32)((u8 *)arg0)[0xB], (s32)((u8 *)arg0)[0x19]);
+        // PORT: the colours are the records' s16 fields; retail read their low bytes as [1], [3].., which on the host
+        // are the high bytes (0): the text drew black
+        F67_TEXT_PRIM_ENV(arg0);
         if (*(u16 *)D_82919C14 == 2) {
-            func_8004D19C((s16)(s32)*(f32 *)((u8 *)arg0 + 0xC) - ((s32)*(u16 *)D_82919D18 / 2), 0x9E, D_82919D18, 0, 0);
+            func_8004D19C((s16)(s32)((unk_D_82919A88 *)arg0)->unk_0C - ((s32)*(u16 *)D_82919D18 / 2), 0x9E, D_82919D18, 0, 0);
             return;
         }
-        func_8004D19C((s16)(s32)*(f32 *)((u8 *)arg0 + 0xC) - ((s32)*(u16 *)D_82919D18 / 2), 0xAC, D_82919D18, 0, 0);
+        func_8004D19C((s16)(s32)((unk_D_82919A88 *)arg0)->unk_0C - ((s32)*(u16 *)D_82919D18 / 2), 0xAC, D_82919D18, 0, 0);
     }
 }
 
@@ -599,7 +611,7 @@ void func_829046A8(void) {
 
 void func_82904794(void) {
     func_829033DC(&D_82919C38->unk_60.at.y,
-                  D_82919A08->unk_024.y + *(f32 *)((u8 *)D_82911FD0 + D_82919C10 * 20), 0.45f);
+                  D_82919A08->unk_024.y + D_82911FD0[D_82919C10].atYOffset, 0.45f);
     if (D_82919C38->unk_60.at.y > 450.0f) {
         D_82919C38->unk_60.at.y = 450.0f;
     }
@@ -635,11 +647,8 @@ void func_829048A0(F67ChampionScene *arg0) {
     if (1) {
         sp28 = D_829120A8;
     }
-    if (1) {
-        p = (u8 *)D_82911FD0 + D_82919C10 * 20;
-    }
-    unk10 = *(s8 *)(p + 0x10);
-    unk0C = *(u8 *)(p + 0x0C);    for (i = 0; i < 4; i++) {
+    unk10 = D_82911FD0[D_82919C10].slideDirection;
+    unk0C = D_82911FD0[D_82919C10].unk_0C;    for (i = 0; i < 4; i++) {
 
         p = &D_82919A88[i * 0x1C];
         v = sp28.unk_00[i];
@@ -1004,11 +1013,11 @@ void func_829054F8(void) {
             D_82919C10 = 9;
         }
     }
-    func_8004DDF4(*(s32 *)((u8 *)D_82911FD8 + (D_82919C10 * 0x14)));
+    func_8004DDF4(D_82911FD0[D_82919C10].panelId);
     D_82919D24 = D_82919C14->unk_04;
     temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
     sp1C = temp_v0;
-    sMessagePanel = WidgetTree_RunMessagePanelSilent(temp_v0, *(s32 *)((u8 *)D_82911FD8 + (D_82919C10 * 0x14)));
+    sMessagePanel = WidgetTree_RunMessagePanelSilent(temp_v0, D_82911FD0[D_82919C10].panelId);
     MainPool_FinalizeAllocation(sp1C);
     func_82903444();
     ModelRenderer_InitDisplayRoots();
