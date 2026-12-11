@@ -12,8 +12,8 @@ namespace {
 constexpr uint8_t kEnd = 0x50;
 constexpr uint8_t kEggSpecies = 0xFD;
 
-struct Gen2Copy { uint16_t cart, intl, length; };
-struct Gen2Name { uint16_t cart, intl; uint8_t cartLength, intlLength, maxChars; };
+struct Gen2Copy { uint16_t cart, western, length; };
+struct Gen2Name { uint16_t cart, western; uint8_t cartLength, westernLength, maxChars; };
 // One side's save layout (offsets in battery RAM).
 struct Gen2Side {
     uint16_t gameData, gameDataEnd, checksum, checkValue1, checkValue2, curBox, boxNames, party, currentBox;
@@ -26,7 +26,7 @@ struct Gen2Side {
     uint16_t backupOptions, rtcFlags, luckyNumber;
 };
 struct Gen2Pair {
-    Gen2Side cart, intl;
+    Gen2Side cart, western;
     const Gen2Copy* copies;
     size_t copyCount;
     const Gen2Name* names;
@@ -35,15 +35,15 @@ struct Gen2Pair {
 #include "gb_gen2_layouts.inc"
 
 constexpr int kBoxMonSize = 32, kPartyMonSize = 48;
-constexpr int kIntlNameLength = 11, kIntlBoxCap = 20, kIntlBoxNameLength = 9;
+constexpr int kWesternNameLength = 11, kWesternBoxCap = 20, kWesternBoxNameLength = 9;
 
-// ---- what differs between the foreign games ----
+// ---- what differs between the Japanese and Korean games ----
 // A block of the main save that the game keeps a backup copy of.
 struct BackupBlock {
     uint16_t main, backup, length;
     bool summed; // part of the backup checksum
 };
-struct Foreign {
+struct CartGame {
     const Gen2Pair* pair;
     bool korean;
     int nameLength;    // bytes of a name field (with its terminator)
@@ -60,16 +60,16 @@ struct Foreign {
     uint16_t backupChecksum, backupCheckValue1, backupCheckValue2;
 };
 
-const Foreign& ForeignOf(Gen2Foreign kind) {
+const CartGame& CartGameOf(Gen2Cart kind) {
     // Japanese: the main copy 0x2000-0x2D0F mirrored at 0x7200 (pokesilver SaveBackupData)
-    static const Foreign japanese{&kJapaneseGoldSilver, false, 6, 30, 9, &kGen2SpeciesNameJp[0][0], 5,
+    static const CartGame japanese{&kJapaneseGoldSilver, false, 6, 30, 9, &kGen2SpeciesNameJp[0][0], 5,
                                   {0x8F, 0x9D, 0x09},       // タマゴ
                                   {0x1C, 0xAC, 0x87, 0x8C}, // ボックス (pokesilver SetDefaultBoxNames, full-width digit)
                                   {{0x2000, 0x7200, 0x0D10, false}}, 0, 0, 0};
     // Korean: the blocks the Korean ROM's SaveBackupOptions/PlayerData/PokemonData copy, summed by its
     // SaveBackupChecksum into 0x7E6B (code at ROM 0x14E2F-0x14EF0); egg name 알 (ROM 0xE016), default box name 박스N
     // (ROM 0x5D8E)
-    static const Foreign korean{&kKoreanGoldSilver, true, 11, 20, 17, &kGen2SpeciesNameKr[0][0], 10,
+    static const CartGame korean{&kKoreanGoldSilver, true, 11, 20, 17, &kGen2SpeciesNameKr[0][0], 10,
                                 {0x06, 0xCB},
                                 {0x04, 0xDA, 0x06, 0x4A},
                                 {{0x2000, 0x7E30, 0x008, false},
@@ -80,33 +80,33 @@ const Foreign& ForeignOf(Gen2Foreign kind) {
                                  {0x289A, 0x7E39, 0x032, true}},
                                 0x7E6B, 0x7E38, 0x7E6D};
     // Japanese Crystal: as Japanese Gold/Silver (pokesilver-style mirror at 0x7200, its save code at ROM 0x14E27)
-    static const Foreign japaneseCrystal{&kJapaneseCrystal, false, 6, 30, 9, &kGen2SpeciesNameJp[0][0], 5,
+    static const CartGame japaneseCrystal{&kJapaneseCrystal, false, 6, 30, 9, &kGen2SpeciesNameJp[0][0], 5,
                                          {0x8F, 0x9D, 0x09}, {0x1C, 0xAC, 0x87, 0x8C},
                                          {{0x2000, 0x7200, 0x0D10, false}}, 0, 0, 0};
     switch (kind) {
-        case Gen2Foreign::KoreanGoldSilver: return korean;
-        case Gen2Foreign::JapaneseCrystal: return japaneseCrystal;
+        case Gen2Cart::KoreanGoldSilver: return korean;
+        case Gen2Cart::JapaneseCrystal: return japaneseCrystal;
         default: return japanese;
     }
 }
 
-// A cartridge name (up to 'length' bytes) as an international one of at most maxChars letters.
-std::array<uint8_t, 11> NameToIntl(const Foreign& f, const uint8_t* name, int length, int maxChars) {
-    if (f.korean) return KoreanNameToInternational(name, static_cast<size_t>(length), maxChars);
+// A cartridge name (up to 'length' bytes) as a western one of at most maxChars letters.
+std::array<uint8_t, 11> NameToWestern(const CartGame& f, const uint8_t* name, int length, int maxChars) {
+    if (f.korean) return KoreanNameToWestern(name, static_cast<size_t>(length), maxChars);
     uint8_t buffer[11];
     memset(buffer, kEnd, sizeof buffer);
     memcpy(buffer, name, std::min(length, 10));
-    return JapaneseNameToInternational(buffer, maxChars);
+    return JapaneseNameToWestern(buffer, maxChars);
 }
-// An international name in the cartridge's character set, 'length' bytes.
-std::vector<uint8_t> NameFromIntl(const Foreign& f, const uint8_t* intl, int length) {
+// A western name in the cartridge's character set, 'length' bytes.
+std::vector<uint8_t> NameFromWestern(const CartGame& f, const uint8_t* western, int length) {
     std::vector<uint8_t> out(static_cast<size_t>(length), kEnd);
     if (f.korean) {
-        const auto k = InternationalNameToKorean(intl);
+        const auto k = WesternNameToKorean(western);
         std::copy(k.begin(), k.begin() + std::min<int>(length, 11), out.begin());
         return out;
     }
-    const auto j = InternationalNameToJapanese(intl);
+    const auto j = WesternNameToJapanese(western);
     std::copy(j.begin(), j.begin() + std::min<int>(length, 6), out.begin());
     return out;
 }
@@ -135,13 +135,13 @@ void SetChecksum(uint8_t* ram, const Gen2Side& s) {
 }
 
 // ---- the cartridge's backup copy ----
-uint16_t BackupSum(const uint8_t* ram, const Foreign& f) {
+uint16_t BackupSum(const uint8_t* ram, const CartGame& f) {
     uint16_t sum = 0;
     for (const BackupBlock& b : f.backup)
         if (b.summed) sum = static_cast<uint16_t>(sum + Sum16(ram + b.backup, b.length));
     return sum;
 }
-bool BackupValid(const uint8_t* ram, const Foreign& f) {
+bool BackupValid(const uint8_t* ram, const CartGame& f) {
     if (!f.backupChecksum) { // a mirror of the main copy: its own checksum, moved with it
         Gen2Side mirror = f.pair->cart;
         const int delta = f.backup[0].backup - f.backup[0].main;
@@ -154,7 +154,7 @@ bool BackupValid(const uint8_t* ram, const Foreign& f) {
     return ram[f.backupCheckValue1] == 0x63 && ram[f.backupCheckValue2] == 0x7F &&
            ram[f.backupChecksum] == (sum & 0xFF) && ram[f.backupChecksum + 1] == (sum >> 8);
 }
-void RestoreFromBackup(uint8_t* ram, const Foreign& f) {
+void RestoreFromBackup(uint8_t* ram, const CartGame& f) {
     for (const BackupBlock& b : f.backup) memcpy(ram + b.main, ram + b.backup, b.length);
     if (f.backupChecksum) {
         ram[f.pair->cart.checkValue1] = 0x63;
@@ -162,7 +162,7 @@ void RestoreFromBackup(uint8_t* ram, const Foreign& f) {
         SetChecksum(ram, f.pair->cart);
     }
 }
-void WriteBackup(uint8_t* ram, const Foreign& f) {
+void WriteBackup(uint8_t* ram, const CartGame& f) {
     for (const BackupBlock& b : f.backup) memcpy(ram + b.backup, ram + b.main, b.length);
     if (f.backupChecksum) {
         ram[f.backupCheckValue1] = 0x63;
@@ -224,28 +224,28 @@ std::string MonKey(const Mon& m) {
 }
 std::string NameKey(const std::vector<uint8_t>& n) { return std::string(n.begin(), n.end()); }
 
-std::vector<uint8_t> IntlBytes(const std::array<uint8_t, 11>& a) { return std::vector<uint8_t>(a.begin(), a.end()); }
-std::vector<uint8_t> IntlText(const char* ascii) {
-    std::vector<uint8_t> out(kIntlNameLength, kEnd);
-    EncodeInternationalText(ascii, out.data(), kIntlNameLength - 1);
+std::vector<uint8_t> WesternBytes(const std::array<uint8_t, 11>& a) { return std::vector<uint8_t>(a.begin(), a.end()); }
+std::vector<uint8_t> WesternText(const char* ascii) {
+    std::vector<uint8_t> out(kWesternNameLength, kEnd);
+    EncodeWesternText(ascii, out.data(), kWesternNameLength - 1);
     return out;
 }
 
-Mon MonToIntl(const Foreign& f, const Mon& cart, Gen2SaveMap& map) {
+Mon MonToWestern(const CartGame& f, const Mon& cart, Gen2SaveMap& map) {
     Mon m = cart;
     const int species = Species(cart);
     if (cart.listSpecies == kEggSpecies) {
-        m.nick = IntlText("EGG");
+        m.nick = WesternText("EGG");
     } else if (species && SameName(cart.nick.data(), f.speciesName(species), f.speciesNameLength) &&
                (std::find(f.speciesName(species), f.speciesName(species) + f.speciesNameLength, kEnd) !=
                     f.speciesName(species) + f.speciesNameLength ||
                 static_cast<int>(cart.nick.size()) <= f.speciesNameLength || cart.nick[f.speciesNameLength] == kEnd)) {
-        m.nick.assign(kIntlNameLength, kEnd);
-        memcpy(m.nick.data(), kGen2SpeciesNameIntl[species - 1], 10);
+        m.nick.assign(kWesternNameLength, kEnd);
+        memcpy(m.nick.data(), kGen2SpeciesNameWestern[species - 1], 10);
     } else {
-        m.nick = IntlBytes(NameToIntl(f, cart.nick.data(), f.nameLength, 10));
+        m.nick = WesternBytes(NameToWestern(f, cart.nick.data(), f.nameLength, 10));
     }
-    m.ot = IntlBytes(NameToIntl(f, cart.ot.data(), f.nameLength, 7));
+    m.ot = WesternBytes(NameToWestern(f, cart.ot.data(), f.nameLength, 7));
     std::vector<uint8_t> names = cart.nick;
     names.insert(names.end(), cart.ot.begin(), cart.ot.end());
     map.mons.emplace(MonKey(m), names);
@@ -254,35 +254,35 @@ Mon MonToIntl(const Foreign& f, const Mon& cart, Gen2SaveMap& map) {
     return m;
 }
 
-Mon MonFromIntl(const Foreign& f, const Mon& intl, const Gen2SaveMap& map) {
-    Mon m = intl;
-    const auto known = map.mons.find(MonKey(intl));
+Mon MonFromWestern(const CartGame& f, const Mon& western, const Gen2SaveMap& map) {
+    Mon m = western;
+    const auto known = map.mons.find(MonKey(western));
     if (known != map.mons.end()) {
         m.nick.assign(known->second.begin(), known->second.begin() + f.nameLength);
         m.ot.assign(known->second.begin() + f.nameLength, known->second.end());
         return m;
     }
-    const int species = Species(intl);
-    if (auto n = map.nicks.find(NameKey(intl.nick)); n != map.nicks.end()) {
+    const int species = Species(western);
+    if (auto n = map.nicks.find(NameKey(western.nick)); n != map.nicks.end()) {
         m.nick = n->second;
-    } else if (intl.listSpecies == kEggSpecies) {
+    } else if (western.listSpecies == kEggSpecies) {
         m.nick.assign(f.nameLength, kEnd);
         std::copy(f.eggName.begin(), f.eggName.end(), m.nick.begin());
-    } else if (species && SameName(intl.nick.data(), kGen2SpeciesNameIntl[species - 1], 10)) {
+    } else if (species && SameName(western.nick.data(), kGen2SpeciesNameWestern[species - 1], 10)) {
         m.nick.assign(f.nameLength, kEnd);
         memcpy(m.nick.data(), f.speciesName(species), std::min(f.speciesNameLength, f.nameLength - 1));
     } else {
-        m.nick = NameFromIntl(f, intl.nick.data(), f.nameLength);
+        m.nick = NameFromWestern(f, western.nick.data(), f.nameLength);
         if (m.nick[0] == kEnd && species) memcpy(m.nick.data(), f.speciesName(species), std::min(f.speciesNameLength, f.nameLength - 1));
     }
-    if (auto o = map.ots.find(NameKey(intl.ot)); o != map.ots.end()) m.ot = o->second;
-    else m.ot = NameFromIntl(f, intl.ot.data(), f.nameLength);
+    if (auto o = map.ots.find(NameKey(western.ot)); o != map.ots.end()) m.ot = o->second;
+    else m.ot = NameFromWestern(f, western.ot.data(), f.nameLength);
     return m;
 }
 
 // ---- box names and mail ----
-// The games' default box name (ボックスN, 박스N; N in digits, 0xF6-0xFF) is presented as the international BOXN.
-bool DefaultBoxName(const Foreign& f, const uint8_t* name, int& number) {
+// The games' default box name (ボックスN, 박스N; N in digits, 0xF6-0xFF) is presented as the western BOXN.
+bool DefaultBoxName(const CartGame& f, const uint8_t* name, int& number) {
     const size_t n = f.defaultBoxName.size();
     if (memcmp(name, f.defaultBoxName.data(), n) != 0) return false;
     number = 0;
@@ -290,7 +290,7 @@ bool DefaultBoxName(const Foreign& f, const uint8_t* name, int& number) {
     for (; i < static_cast<size_t>(f.boxNameLength) && name[i] >= 0xF6; i++) number = number * 10 + (name[i] - 0xF6);
     return i > n && i < static_cast<size_t>(f.boxNameLength) && name[i] == kEnd && number >= 1;
 }
-void WriteDefaultBoxName(const Foreign& f, uint8_t* out, int number) {
+void WriteDefaultBoxName(const CartGame& f, uint8_t* out, int number) {
     memset(out, kEnd, f.boxNameLength);
     std::copy(f.defaultBoxName.begin(), f.defaultBoxName.end(), out);
     size_t i = f.defaultBoxName.size();
@@ -309,14 +309,14 @@ std::string KoreanMailToRomaji(const uint8_t* cart, int length) {
         if (i >= length || cart[i] == kEnd) break;
         start = i + 1;
     }
-    for (char& c : text) // ♂/♀ are not in the international mail font's lower half; keep them as letters do
+    for (char& c : text) // ♂/♀ are not in the western mail font's lower half; keep them as letters do
         if (c == '\x01' || c == '\x02') c = ' ';
     return text;
 }
 
-int MailSize(const Gen2Side& s, const Foreign* f) { return s.mailAuthorOffset + (f ? f->nameLength : kIntlNameLength) - 1 + 4; }
+int MailSize(const Gen2Side& s, const CartGame* f) { return s.mailAuthorOffset + (f ? f->nameLength : kWesternNameLength) - 1 + 4; }
 
-void MailToIntl(const Foreign& f, const uint8_t* cart, uint8_t* intl, const Gen2Pair& p) {
+void MailToWestern(const CartGame& f, const uint8_t* cart, uint8_t* western, const Gen2Pair& p) {
     // message: up to two lines of 16 letters, separated by 0x4E
     std::string text = f.korean ? KoreanMailToRomaji(cart, p.cart.mailAuthorOffset - 1)
                                 : JapaneseTextToRomaji(cart, p.cart.mailAuthorOffset);
@@ -327,71 +327,71 @@ void MailToIntl(const Foreign& f, const uint8_t* cart, uint8_t* intl, const Gen2
         line2 = line1.substr(16);
         line1.resize(16);
     }
-    memset(intl, kEnd, p.intl.mailAuthorOffset);
-    const size_t n1 = EncodeInternationalText(line1, intl, 16);
-    if (n1 < 16) intl[n1] = kEnd;
-    intl[16] = 0x4E;
-    EncodeInternationalText(line2, intl + 17, 16);
+    memset(western, kEnd, p.western.mailAuthorOffset);
+    const size_t n1 = EncodeWesternText(line1, western, 16);
+    if (n1 < 16) western[n1] = kEnd;
+    western[16] = 0x4E;
+    EncodeWesternText(line2, western + 17, 16);
     // author, author ID, species, type
-    const int cartAuthor = f.nameLength - 1, intlAuthor = kIntlNameLength - 1;
-    const auto author = NameToIntl(f, cart + p.cart.mailAuthorOffset, cartAuthor, 7);
-    memcpy(intl + p.intl.mailAuthorOffset, author.data(), intlAuthor);
-    memcpy(intl + p.intl.mailAuthorOffset + intlAuthor, cart + p.cart.mailAuthorOffset + cartAuthor, 4);
+    const int cartAuthor = f.nameLength - 1, westernAuthor = kWesternNameLength - 1;
+    const auto author = NameToWestern(f, cart + p.cart.mailAuthorOffset, cartAuthor, 7);
+    memcpy(western + p.western.mailAuthorOffset, author.data(), westernAuthor);
+    memcpy(western + p.western.mailAuthorOffset + westernAuthor, cart + p.cart.mailAuthorOffset + cartAuthor, 4);
 }
 
-void MailFromIntl(const Foreign& f, const uint8_t* intl, uint8_t* cart, const Gen2Pair& p) {
+void MailFromWestern(const CartGame& f, const uint8_t* western, uint8_t* cart, const Gen2Pair& p) {
     memset(cart, kEnd, p.cart.mailAuthorOffset);
     if (f.korean) {
         const size_t room = static_cast<size_t>(p.cart.mailAuthorOffset - 1);
-        std::vector<uint8_t> message = InternationalTextToKorean(intl, 16, room);
-        const std::vector<uint8_t> line2 = InternationalTextToKorean(intl + 17, 16, room);
+        std::vector<uint8_t> message = WesternTextToKorean(western, 16, room);
+        const std::vector<uint8_t> line2 = WesternTextToKorean(western + 17, 16, room);
         if (!line2.empty() && message.size() + 1 + line2.size() <= room) {
             message.push_back(0x4E);
             message.insert(message.end(), line2.begin(), line2.end());
         }
         std::copy(message.begin(), message.end(), cart);
     } else {
-        std::string text = InternationalTextToAscii(intl, 16);
-        const std::string line2 = InternationalTextToAscii(intl + 17, 16);
+        std::string text = WesternTextToAscii(western, 16);
+        const std::string line2 = WesternTextToAscii(western + 17, 16);
         if (!line2.empty()) text += "\n" + line2;
         const std::vector<uint8_t> kana = RomajiToJapanese(text, static_cast<size_t>(p.cart.mailAuthorOffset - 1));
         std::copy(kana.begin(), kana.end(), cart);
     }
-    const int cartAuthor = f.nameLength - 1, intlAuthor = kIntlNameLength - 1;
-    const auto author = NameFromIntl(f, intl + p.intl.mailAuthorOffset, cartAuthor);
+    const int cartAuthor = f.nameLength - 1, westernAuthor = kWesternNameLength - 1;
+    const auto author = NameFromWestern(f, western + p.western.mailAuthorOffset, cartAuthor);
     memcpy(cart + p.cart.mailAuthorOffset, author.data(), cartAuthor);
-    memcpy(cart + p.cart.mailAuthorOffset + cartAuthor, intl + p.intl.mailAuthorOffset + intlAuthor, 4);
+    memcpy(cart + p.cart.mailAuthorOffset + cartAuthor, western + p.western.mailAuthorOffset + westernAuthor, 4);
 }
 
 bool Changed(const uint8_t* view, const Gen2SaveMap& map, size_t offset, size_t length) {
     return map.presented.size() < offset + length || memcmp(view + offset, map.presented.data() + offset, length) != 0;
 }
 
-int IntlBoxListSize() { return 1 + kIntlBoxCap + 1 + kIntlBoxCap * (kBoxMonSize + 2 * kIntlNameLength); }
+int WesternBoxListSize() { return 1 + kWesternBoxCap + 1 + kWesternBoxCap * (kBoxMonSize + 2 * kWesternNameLength); }
 
 } // namespace
 
-const char* Gen2ForeignName(Gen2Foreign kind) {
+const char* Gen2CartName(Gen2Cart kind) {
     switch (kind) {
-        case Gen2Foreign::JapaneseGoldSilver: return "Japanese Gold/Silver";
-        case Gen2Foreign::KoreanGoldSilver: return "Korean Gold/Silver";
-        case Gen2Foreign::JapaneseCrystal: return "Japanese Crystal";
-        default: return "international";
+        case Gen2Cart::JapaneseGoldSilver: return "Japanese Gold/Silver";
+        case Gen2Cart::KoreanGoldSilver: return "Korean Gold/Silver";
+        case Gen2Cart::JapaneseCrystal: return "Japanese Crystal";
+        default: return "western";
     }
 }
 
-Gen2Foreign DetectForeignGen2(const uint8_t* rom, size_t size) {
-    if (size < 0x150) return Gen2Foreign::None;
+Gen2Cart DetectGen2Cart(const uint8_t* rom, size_t size) {
+    if (size < 0x150) return Gen2Cart::None;
     const char* title = reinterpret_cast<const char*>(rom + 0x134);
     const bool goldSilver = memcmp(title, "POKEMON_GLD", 11) == 0 || memcmp(title, "POKEMON_SLV", 11) == 0;
-    if (goldSilver && rom[0x142] == 'J' && rom[0x14A] == 0 && rom[0x149] == 3) return Gen2Foreign::JapaneseGoldSilver;
-    if (goldSilver && rom[0x142] == 'K' && rom[0x149] == 3) return Gen2Foreign::KoreanGoldSilver; // game code AAUK/AAXK
+    if (goldSilver && rom[0x142] == 'J' && rom[0x14A] == 0 && rom[0x149] == 3) return Gen2Cart::JapaneseGoldSilver;
+    if (goldSilver && rom[0x142] == 'K' && rom[0x149] == 3) return Gen2Cart::KoreanGoldSilver; // game code AAUK/AAXK
     if (memcmp(title, "PM_CRYSTAL", 10) == 0 && rom[0x142] == 'J' && rom[0x14A] == 0 && rom[0x149] == 5)
-        return Gen2Foreign::JapaneseCrystal; // BXTJ, 64 KB battery RAM
-    return Gen2Foreign::None;
+        return Gen2Cart::JapaneseCrystal; // BXTJ, 64 KB battery RAM
+    return Gen2Cart::None;
 }
 
-std::vector<uint8_t> OverseasGen2RomImage(const std::vector<uint8_t>& rom) {
+std::vector<uint8_t> WesternGen2RomImage(const std::vector<uint8_t>& rom) {
     std::vector<uint8_t> image = rom;
     image[0x14A] = 1;
     uint8_t header = 0;
@@ -405,8 +405,8 @@ std::vector<uint8_t> OverseasGen2RomImage(const std::vector<uint8_t>& rom) {
     return image;
 }
 
-void ForeignGen2ToInternational(Gen2Foreign kind, const uint8_t* cartRam, size_t cartSize, uint8_t* view, Gen2SaveMap& map) {
-    const Foreign& f = ForeignOf(kind);
+void Gen2CartToWestern(Gen2Cart kind, const uint8_t* cartRam, size_t cartSize, uint8_t* view, Gen2SaveMap& map) {
+    const CartGame& f = CartGameOf(kind);
     const Gen2Pair& p = *f.pair;
     map = Gen2SaveMap{};
     map.kind = kind;
@@ -422,30 +422,30 @@ void ForeignGen2ToInternational(Gen2Foreign kind, const uint8_t* cartRam, size_t
 
     for (size_t i = 0; i < p.copyCount; i++)
         if (p.copies[i].cart + p.copies[i].length <= cartSize)
-            memcpy(view + p.copies[i].intl, cart + p.copies[i].cart, p.copies[i].length);
+            memcpy(view + p.copies[i].western, cart + p.copies[i].cart, p.copies[i].length);
     for (size_t i = 0; i < p.nameCount; i++) {
         const Gen2Name& n = p.names[i];
-        const auto intl = NameToIntl(f, cart + n.cart, n.cartLength, n.maxChars);
-        memset(view + n.intl, kEnd, n.intlLength);
-        memcpy(view + n.intl, intl.data(), std::min<int>(n.intlLength, 11));
+        const auto western = NameToWestern(f, cart + n.cart, n.cartLength, n.maxChars);
+        memset(view + n.western, kEnd, n.westernLength);
+        memcpy(view + n.western, western.data(), std::min<int>(n.westernLength, 11));
     }
-    view[p.intl.checkValue1] = cart[p.cart.checkValue1];
-    view[p.intl.checkValue2] = cart[p.cart.checkValue2];
-    view[p.intl.rtcFlags] = cart[p.cart.rtcFlags];
-    memcpy(view + p.intl.luckyNumber, cart + p.cart.luckyNumber, 3);
+    view[p.western.checkValue1] = cart[p.cart.checkValue1];
+    view[p.western.checkValue2] = cart[p.cart.checkValue2];
+    view[p.western.rtcFlags] = cart[p.cart.rtcFlags];
+    memcpy(view + p.western.luckyNumber, cart + p.cart.luckyNumber, 3);
 
     // Magikarp record: millimetres (big-endian) -> feet and inches
-    if (p.cart.magikarpInMm && !p.intl.magikarpInMm) {
+    if (p.cart.magikarpInMm && !p.western.magikarpInMm) {
         const int mm = (cart[p.cart.magikarp] << 8) | cart[p.cart.magikarp + 1];
         const int inches = (mm * 10 + 127) / 254;
-        view[p.intl.magikarp] = static_cast<uint8_t>(inches / 12);
-        view[p.intl.magikarp + 1] = static_cast<uint8_t>(inches % 12);
+        view[p.western.magikarp] = static_cast<uint8_t>(inches / 12);
+        view[p.western.magikarp + 1] = static_cast<uint8_t>(inches % 12);
     }
 
     // party
     MonList party;
-    for (const auto& m : ReadList(cart + p.cart.party, 6, kPartyMonSize, f.nameLength)) party.push_back(MonToIntl(f, m, map));
-    WriteList(view + p.intl.party, 6, kPartyMonSize, kIntlNameLength, party);
+    for (const auto& m : ReadList(cart + p.cart.party, 6, kPartyMonSize, f.nameLength)) party.push_back(MonToWestern(f, m, map));
+    WriteList(view + p.western.party, 6, kPartyMonSize, kWesternNameLength, party);
 
     // boxes: the current one lives in sBox, the others in their bank slots
     const int current = cart[p.cart.curBox] < p.cart.boxCount ? cart[p.cart.curBox] : 0;
@@ -454,116 +454,116 @@ void ForeignGen2ToInternational(Gen2Foreign kind, const uint8_t* cartRam, size_t
         const uint8_t* list = b == current ? cart + p.cart.currentBox : cart + p.cart.boxes[b];
         const MonList cartBox = ReadList(list, f.boxCap, kBoxMonSize, f.nameLength);
         for (size_t i = 0; i < cartBox.size(); i++) {
-            const Mon m = MonToIntl(f, cartBox[i], map);
-            if (i < static_cast<size_t>(kIntlBoxCap)) boxes[b].push_back(m);
+            const Mon m = MonToWestern(f, cartBox[i], map);
+            if (i < static_cast<size_t>(kWesternBoxCap)) boxes[b].push_back(m);
             else boxes[p.cart.boxCount + b / 2].push_back(m); // only Japanese boxes hold more than 20
         }
-        if (b % 2 == 0 && p.cart.boxCount < p.intl.boxCount)
+        if (b % 2 == 0 && p.cart.boxCount < p.western.boxCount)
             map.overflowSplit[b / 2] = static_cast<int>(boxes[p.cart.boxCount + b / 2].size());
     }
-    view[p.intl.curBox] = static_cast<uint8_t>(current);
-    for (int k = 0; k < p.intl.boxCount; k++) WriteList(view + p.intl.boxes[k], kIntlBoxCap, kBoxMonSize, kIntlNameLength, boxes[k]);
-    WriteList(view + p.intl.currentBox, kIntlBoxCap, kBoxMonSize, kIntlNameLength, boxes[current]);
+    view[p.western.curBox] = static_cast<uint8_t>(current);
+    for (int k = 0; k < p.western.boxCount; k++) WriteList(view + p.western.boxes[k], kWesternBoxCap, kBoxMonSize, kWesternNameLength, boxes[k]);
+    WriteList(view + p.western.currentBox, kWesternBoxCap, kBoxMonSize, kWesternNameLength, boxes[current]);
 
     // box names
-    for (int k = 0; k < p.intl.boxCount; k++) {
-        uint8_t* out = view + p.intl.boxNames + k * kIntlBoxNameLength;
-        memset(out, kEnd, kIntlBoxNameLength);
+    for (int k = 0; k < p.western.boxCount; k++) {
+        uint8_t* out = view + p.western.boxNames + k * kWesternBoxNameLength;
+        memset(out, kEnd, kWesternBoxNameLength);
         char text[16];
         int number;
         if (k < p.cart.boxCount) {
             const uint8_t* name = cart + p.cart.boxNames + k * f.boxNameLength;
             if (DefaultBoxName(f, name, number)) {
                 snprintf(text, sizeof text, "BOX%d", number);
-                EncodeInternationalText(text, out, kIntlBoxNameLength - 1);
+                EncodeWesternText(text, out, kWesternBoxNameLength - 1);
             } else {
-                const auto n = NameToIntl(f, name, f.boxNameLength, kIntlBoxNameLength - 1);
-                memcpy(out, n.data(), kIntlBoxNameLength - 1);
+                const auto n = NameToWestern(f, name, f.boxNameLength, kWesternBoxNameLength - 1);
+                memcpy(out, n.data(), kWesternBoxNameLength - 1);
             }
         } else {
             const int first = 2 * (k - p.cart.boxCount) + 1;
             if (first + 1 <= p.cart.boxCount) snprintf(text, sizeof text, "BOX%d&%d", first, first + 1);
             else snprintf(text, sizeof text, "BOX%d-2", first);
-            EncodeInternationalText(text, out, kIntlBoxNameLength - 1);
+            EncodeWesternText(text, out, kWesternBoxNameLength - 1);
         }
     }
 
     // mail
     for (int i = 0; i < 32; i++) {
-        MailToIntl(f, cart + p.cart.mails[i], view + p.intl.mails[i], p);
-        const uint8_t* m = view + p.intl.mails[i];
-        map.mails.emplace(std::string(m, m + MailSize(p.intl, nullptr)),
+        MailToWestern(f, cart + p.cart.mails[i], view + p.western.mails[i], p);
+        const uint8_t* m = view + p.western.mails[i];
+        map.mails.emplace(std::string(m, m + MailSize(p.western, nullptr)),
                           std::vector<uint8_t>(cart + p.cart.mails[i], cart + p.cart.mails[i] + MailSize(p.cart, &f)));
     }
     // the mailbox and its backup: a count before their first letter
-    view[p.intl.mails[12] - 1] = cart[p.cart.mails[12] - 1];
-    view[p.intl.mails[22] - 1] = cart[p.cart.mails[22] - 1];
+    view[p.western.mails[12] - 1] = cart[p.cart.mails[12] - 1];
+    view[p.western.mails[22] - 1] = cart[p.cart.mails[22] - 1];
 
     if (ChecksumValid(cart, p.cart)) {
-        SetChecksum(view, p.intl);
+        SetChecksum(view, p.western);
     } else {
-        SetChecksum(view, p.intl);
-        view[p.intl.checksum] ^= 0xFF; // damaged on the cartridge: damaged in the view
+        SetChecksum(view, p.western);
+        view[p.western.checksum] ^= 0xFF; // damaged on the cartridge: damaged in the view
     }
     map.presented.assign(view, view + kGen2ViewSize);
 }
 
-void InternationalToForeignGen2(const uint8_t* view, uint8_t* cart, size_t cartSize, const Gen2SaveMap& map) {
-    if (map.kind == Gen2Foreign::None || cartSize < 0x8000) return;
-    const Foreign& f = ForeignOf(map.kind);
+void WesternToGen2Cart(const uint8_t* view, uint8_t* cart, size_t cartSize, const Gen2SaveMap& map) {
+    if (map.kind == Gen2Cart::None || cartSize < 0x8000) return;
+    const CartGame& f = CartGameOf(map.kind);
     const Gen2Pair& p = *f.pair;
-    const bool mainChanged = Changed(view, map, 0x2000, p.intl.checkValue2 + 1 - 0x2000);
+    const bool mainChanged = Changed(view, map, 0x2000, p.western.checkValue2 + 1 - 0x2000);
     if (mainChanged && map.usedBackup) RestoreFromBackup(cart, f); // the view showed the backup: start from it
     bool any = false;
 
     for (size_t i = 0; i < p.copyCount; i++) {
         const Gen2Copy& c = p.copies[i];
-        if (c.cart + c.length <= cartSize && Changed(view, map, c.intl, c.length)) {
-            memcpy(cart + c.cart, view + c.intl, c.length);
+        if (c.cart + c.length <= cartSize && Changed(view, map, c.western, c.length)) {
+            memcpy(cart + c.cart, view + c.western, c.length);
             any = true;
         }
     }
     for (size_t i = 0; i < p.nameCount; i++) {
         const Gen2Name& n = p.names[i];
-        if (!Changed(view, map, n.intl, n.intlLength)) continue;
-        const auto bytes = NameFromIntl(f, view + n.intl, n.cartLength);
+        if (!Changed(view, map, n.western, n.westernLength)) continue;
+        const auto bytes = NameFromWestern(f, view + n.western, n.cartLength);
         memcpy(cart + n.cart, bytes.data(), n.cartLength);
         any = true;
     }
-    if (Changed(view, map, p.intl.rtcFlags, 1)) { cart[p.cart.rtcFlags] = view[p.intl.rtcFlags]; }
-    if (Changed(view, map, p.intl.luckyNumber, 3)) { memcpy(cart + p.cart.luckyNumber, view + p.intl.luckyNumber, 3); }
-    if (p.cart.magikarpInMm && !p.intl.magikarpInMm && Changed(view, map, p.intl.magikarp, 2)) {
-        const int mm = (view[p.intl.magikarp] * 12 + view[p.intl.magikarp + 1]) * 254 / 10;
+    if (Changed(view, map, p.western.rtcFlags, 1)) { cart[p.cart.rtcFlags] = view[p.western.rtcFlags]; }
+    if (Changed(view, map, p.western.luckyNumber, 3)) { memcpy(cart + p.cart.luckyNumber, view + p.western.luckyNumber, 3); }
+    if (p.cart.magikarpInMm && !p.western.magikarpInMm && Changed(view, map, p.western.magikarp, 2)) {
+        const int mm = (view[p.western.magikarp] * 12 + view[p.western.magikarp + 1]) * 254 / 10;
         cart[p.cart.magikarp] = static_cast<uint8_t>(mm >> 8);
         cart[p.cart.magikarp + 1] = static_cast<uint8_t>(mm);
         any = true;
     }
 
     // party
-    const int partySize = 1 + 6 + 1 + 6 * (kPartyMonSize + 2 * kIntlNameLength);
-    if (Changed(view, map, p.intl.party, partySize)) {
+    const int partySize = 1 + 6 + 1 + 6 * (kPartyMonSize + 2 * kWesternNameLength);
+    if (Changed(view, map, p.western.party, partySize)) {
         MonList party;
-        for (const auto& m : ReadList(view + p.intl.party, 6, kPartyMonSize, kIntlNameLength)) party.push_back(MonFromIntl(f, m, map));
+        for (const auto& m : ReadList(view + p.western.party, 6, kPartyMonSize, kWesternNameLength)) party.push_back(MonFromWestern(f, m, map));
         WriteList(cart + p.cart.party, 6, kPartyMonSize, f.nameLength, party);
         any = true;
     }
 
     // boxes: rebuilt when any box changed (Stadium writes the bank slots; sBox is the GB game's copy of the current one)
-    bool boxesChanged = Changed(view, map, p.intl.curBox, 1);
-    for (int k = 0; k < p.intl.boxCount && !boxesChanged; k++) boxesChanged = Changed(view, map, p.intl.boxes[k], IntlBoxListSize());
-    const int intlCurrent = view[p.intl.curBox] < p.intl.boxCount ? view[p.intl.curBox] : 0;
-    if (!boxesChanged && Changed(view, map, p.intl.currentBox, IntlBoxListSize())) boxesChanged = true;
+    bool boxesChanged = Changed(view, map, p.western.curBox, 1);
+    for (int k = 0; k < p.western.boxCount && !boxesChanged; k++) boxesChanged = Changed(view, map, p.western.boxes[k], WesternBoxListSize());
+    const int westernCurrent = view[p.western.curBox] < p.western.boxCount ? view[p.western.curBox] : 0;
+    if (!boxesChanged && Changed(view, map, p.western.currentBox, WesternBoxListSize())) boxesChanged = true;
     if (boxesChanged) {
         MonList boxes[14];
-        for (int k = 0; k < p.intl.boxCount; k++) {
+        for (int k = 0; k < p.western.boxCount; k++) {
             // the current box: the bank slot if Stadium changed it, else sBox (the same Pokémon unless Stadium wrote it)
-            const bool useCurrent = k == intlCurrent && !Changed(view, map, p.intl.boxes[k], IntlBoxListSize());
-            const uint8_t* list = useCurrent ? view + p.intl.currentBox : view + p.intl.boxes[k];
-            for (const auto& m : ReadList(list, kIntlBoxCap, kBoxMonSize, kIntlNameLength)) boxes[k].push_back(MonFromIntl(f, m, map));
+            const bool useCurrent = k == westernCurrent && !Changed(view, map, p.western.boxes[k], WesternBoxListSize());
+            const uint8_t* list = useCurrent ? view + p.western.currentBox : view + p.western.boxes[k];
+            for (const auto& m : ReadList(list, kWesternBoxCap, kBoxMonSize, kWesternNameLength)) boxes[k].push_back(MonFromWestern(f, m, map));
         }
         MonList cartBoxes[14];
         for (int b = 0; b < p.cart.boxCount; b++) cartBoxes[b] = boxes[b];
-        for (int j = 0; p.cart.boxCount + j < p.intl.boxCount; j++) {
+        for (int j = 0; p.cart.boxCount + j < p.western.boxCount; j++) {
             const MonList& extra = boxes[p.cart.boxCount + j];
             MonList& a = cartBoxes[2 * j];
             const bool hasB = 2 * j + 1 < p.cart.boxCount;
@@ -577,7 +577,7 @@ void InternationalToForeignGen2(const uint8_t* view, uint8_t* cart, size_t cartS
             a.insert(a.end(), extra.begin(), extra.begin() + toA);
             b.insert(b.end(), extra.begin() + toA, extra.begin() + std::min(extra.size(), toA + roomB));
         }
-        const int current = intlCurrent < p.cart.boxCount ? intlCurrent : cart[p.cart.curBox] % p.cart.boxCount;
+        const int current = westernCurrent < p.cart.boxCount ? westernCurrent : cart[p.cart.curBox] % p.cart.boxCount;
         cart[p.cart.curBox] = static_cast<uint8_t>(current);
         for (int b = 0; b < p.cart.boxCount; b++) WriteList(cart + p.cart.boxes[b], f.boxCap, kBoxMonSize, f.nameLength, cartBoxes[b]);
         WriteList(cart + p.cart.currentBox, f.boxCap, kBoxMonSize, f.nameLength, cartBoxes[current]);
@@ -586,13 +586,13 @@ void InternationalToForeignGen2(const uint8_t* view, uint8_t* cart, size_t cartS
 
     // box names Stadium renamed
     for (int k = 0; k < p.cart.boxCount; k++) {
-        const size_t at = p.intl.boxNames + k * kIntlBoxNameLength;
-        if (!Changed(view, map, at, kIntlBoxNameLength)) continue;
+        const size_t at = p.western.boxNames + k * kWesternBoxNameLength;
+        if (!Changed(view, map, at, kWesternBoxNameLength)) continue;
         uint8_t name[11];
         memset(name, kEnd, sizeof name);
-        memcpy(name, view + at, kIntlBoxNameLength);
+        memcpy(name, view + at, kWesternBoxNameLength);
         uint8_t* out = cart + p.cart.boxNames + k * f.boxNameLength;
-        const std::string text = InternationalTextToAscii(name, kIntlBoxNameLength);
+        const std::string text = WesternTextToAscii(name, kWesternBoxNameLength);
         int number = 0;
         bool isDefault = text.size() >= 4 && text.size() <= 5 && text.compare(0, 3, "BOX") == 0;
         for (size_t i = 3; isDefault && i < text.size(); i++) {
@@ -602,32 +602,32 @@ void InternationalToForeignGen2(const uint8_t* view, uint8_t* cart, size_t cartS
         if (isDefault && number >= 1 && number <= p.cart.boxCount) {
             WriteDefaultBoxName(f, out, number);
         } else {
-            const auto bytes = NameFromIntl(f, name, f.boxNameLength);
+            const auto bytes = NameFromWestern(f, name, f.boxNameLength);
             memcpy(out, bytes.data(), f.boxNameLength);
         }
         any = true;
     }
 
     // mail Stadium wrote
-    const int intlMailSize = MailSize(p.intl, nullptr);
+    const int westernMailSize = MailSize(p.western, nullptr);
     for (int i = 0; i < 32; i++) {
-        if (!Changed(view, map, p.intl.mails[i], intlMailSize)) continue;
-        const uint8_t* m = view + p.intl.mails[i];
-        const auto known = map.mails.find(std::string(m, m + intlMailSize)); // a letter Stadium moved
+        if (!Changed(view, map, p.western.mails[i], westernMailSize)) continue;
+        const uint8_t* m = view + p.western.mails[i];
+        const auto known = map.mails.find(std::string(m, m + westernMailSize)); // a letter Stadium moved
         if (known != map.mails.end()) std::copy(known->second.begin(), known->second.end(), cart + p.cart.mails[i]);
-        else MailFromIntl(f, m, cart + p.cart.mails[i], p);
+        else MailFromWestern(f, m, cart + p.cart.mails[i], p);
     }
     for (int i : {12, 22})
-        if (Changed(view, map, p.intl.mails[i] - 1, 1)) cart[p.cart.mails[i] - 1] = view[p.intl.mails[i] - 1];
+        if (Changed(view, map, p.western.mails[i] - 1, 1)) cart[p.cart.mails[i] - 1] = view[p.western.mails[i] - 1];
 
     // checksums and the backup copy. A view whose checksum Stadium left wrong (or broke on purpose) leaves the
     // cartridge's wrong too.
     (void)any;
     if (mainChanged) {
-        cart[p.cart.checkValue1] = view[p.intl.checkValue1];
-        cart[p.cart.checkValue2] = view[p.intl.checkValue2];
+        cart[p.cart.checkValue1] = view[p.western.checkValue1];
+        cart[p.cart.checkValue2] = view[p.western.checkValue2];
         SetChecksum(cart, p.cart);
-        if (!ChecksumValid(view, p.intl)) cart[p.cart.checksum] ^= 0xFF;
+        if (!ChecksumValid(view, p.western)) cart[p.cart.checksum] ^= 0xFF;
         WriteBackup(cart, f);
     }
 }

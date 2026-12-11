@@ -1,6 +1,6 @@
 # Lab PC with one Crystal cart (copy of lab_gold_boxes.route): Boxes mode (GB boxes vs N64 boxes), the party in the GB window, then PC boxes 1, 2 and 10.
 # For a Japanese Crystal cart, set $GB_ARES_ROM_CRYSTAL / $GB_ARES_SAV_CRYSTAL_LAB to the US Crystal ROM and the
-# view the port presents (tools/gb_gen2_convert.cpp to-intl): both sides then show the same Pokémon and names.
+# view the port presents (tools/gb_gen2_convert.cpp to-western): both sides then show the same Pokémon and names.
 # Run with --port-env PORT_RENDER_EVERY=1 (menus draw over the previous frame buffer).
 @gb crystal lab
 2050

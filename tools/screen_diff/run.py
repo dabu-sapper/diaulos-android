@@ -34,9 +34,9 @@ and header lines:
                        both sides get the same save (ares through ARES_REF_FLASH)
   @gb <name> [<save>]  a Transfer Pak with the Game Boy ROM $GB_ROM_<NAME> and the save $GB_SAV_<NAME> (if set), or
                        with <save>, $GB_SAV_<NAME>_<SAVE> (e.g. `@gb green lab`: $GB_SAV_GREEN_LAB, the Lab routes' save)
-                       ares gets $GB_ARES_ROM_<NAME> and $GB_ARES_SAV_<NAME>[_<SAVE>] instead when set: a foreign
-                       cartridge the port presents as an international one (Japanese/Korean Gold/Silver/Crystal) is
-                       compared with the US game holding the save the port presents (tools/gb_gen2_convert.cpp to-intl)
+                       ares gets $GB_ARES_ROM_<NAME> and $GB_ARES_SAV_<NAME>[_<SAVE>] instead when set: a Japanese or Korean
+                       cartridge the port presents as a western one (Japanese/Korean Gold/Silver/Crystal) is
+                       compared with the US game holding the save the port presents (tools/gb_gen2_convert.cpp to-western)
   @gb2 <name> [<save>] the same for a second Transfer Pak, in controller 2 (the Lab's trade needs two paks). ares
                        gets it too (each pak holds its own cartridge with tools/ares_ref/ares-multi-transfer-pak.patch)
   @window <before> <after>  the ares frames kept around each checkpoint (default 12 before, 120 after): the port is

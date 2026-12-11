@@ -1,23 +1,23 @@
 #!/usr/bin/env python3 -I
-"""Writes src/port/gb_gen2_layouts.inc: how a foreign Gold/Silver/Crystal save maps onto the international one that
+"""Writes src/port/gb_gen2_layouts.inc: how a Japanese or Korean Gold/Silver/Crystal save maps onto the western one that
 the US Stadium 2 reads, field by field, from the games' disassemblies.
 
 Usage: tools/gb_layout/gen_gen2_layouts.py <out.inc> PAIR...
-  PAIR = <C name>:<cartridge repo>:<define>:<international repo>:<define>
+  PAIR = <C name>:<cartridge repo>:<define>:<western repo>:<define>
   e.g.  kJapaneseGoldSilver:/src/pokesilver:_GOLD:/src/pokegold:_GOLD
   The cartridge repos "korean" and "japanese-crystal" derive Korean Gold/Silver and Japanese Crystal from the
-  international one (no disassembly exists; see korean_layout() and japanese_crystal_layout()).
+  western one (no disassembly exists; see korean_layout() and japanese_crystal_layout()).
 
 Repos are pret-style disassemblies (pret/pokegold, pret/pokecrystal; Japanese Gold/Silver: Narishma-gb/pokesilver).
 Nothing in them is built or run: tools/gb_layout/rgbds_layout.py reads ram/*.asm and the constants with a small
 RGBDS evaluator, and layout.link places the SRAM sections.
 
-Every save field the international layout has is matched by its label:
+Every save field the western layout has is matched by its label:
   - same size on both sides: copied as it is (neighbouring copies are merged);
   - a name (…Name, …Nickname, …OT, …Author) of a different size: converted by name (a trainer name holds 7 letters,
     a nickname 10);
   - the structures with their own conversion (party, PC boxes, box names, mail messages, Magikarp record, the
-    daylight-saving fields only the international games have): listed as offsets for gb_gen2_save.cpp.
+    daylight-saving fields only the western games have): listed as offsets for gb_gen2_save.cpp.
 Anything else that differs stops the generator, so a layout difference is never silently copied.
 """
 import os
@@ -91,12 +91,14 @@ NAME = re.compile(r"(Name|Nickname|OT|Author)$")
 # Fields gb_gen2_save.cpp converts itself, and scratch space that only matters while the game runs.
 SPECIAL = [r"^sGameDataEnd$", r"^wParty(Count|Species|End|Mon)", r"^wBoxNames$", r"^wDST", r"^wBestMagikarpLength", r"Mail",
            r"^sMailbox\d", r"^sPlayerData\d$", r"^sCheckValue"]
-# Same structure on both sides, followed by padding of a different size: the international length is copied.
+# Same structure on both sides, followed by padding of a different size: the western length is copied.
 SAME_STRUCT = {"sMysteryGiftTrainer"}  # 1 + 6 * (species, level, 4 moves) + 1; Japanese G/S pad it with 5 bytes
 SCRATCH_AFTER = "wMagikarpRecordHoldersName"  # the rest of wPokemonData is link/battle scratch (a union)
 
 
-# Korean Gold/Silver has no disassembly. Its save is the international one with these differences, read from the
+# Korean Gold/Silver is a one-off localization of the western Gold/Silver (not of the Japanese games, and not part
+# of any shared Asian release). It has no disassembly. Its save is the
+# western one with these differences, read from the
 # Korean ROM's own save code (SavePlayerData/SaveBackup*/SaveBackupChecksum copy and sum the blocks with literal
 # addresses: player data 0x891 bytes, map data 0x32, Pokemon data 0x4DF) and from where the Korean code addresses each
 # WRAM field compared with the same code in the US ROM:
@@ -104,16 +106,16 @@ SCRATCH_AFTER = "wMagikarpRecordHoldersName"  # the rest of wPokemonData is link
 #     after wTradeFlags (ds 33 -> ds 1), 1 fewer after wHappinessStepCount, 3 fewer before wLuckyNumberShowFlag
 #     (ds 22 -> ds 19), 2 fewer after wLastSpawnMapNumber;
 #   - box names of 17 bytes (8 two-byte letters), default 박스N;
-#   - names are 11 bytes as in the international games, but in the Korean character set (two bytes per Hangul);
+#   - names are 11 bytes as in the western games, but in the Korean character set (two bytes per Hangul);
 #   - mail of 79 bytes (a 65-byte message), so everything after the mail in SRAM bank 0 sits 0x400 later;
 #   - the Magikarp record in millimetres, like the Japanese games.
 # These match every Korean offset PKHeX lists (SAV2Offsets.LoadOffsetsKorean).
 KOREAN_MAIL = 79
 
 
-def korean_layout(intl):
-    L = intl
-    rules = [  # [start, end) in international offsets -> delta, or None for bytes the Korean save doesn't have
+def korean_layout(western):
+    L = western
+    rules = [  # [start, end) in western offsets -> delta, or None for bytes the Korean save doesn't have
         (0x0BE2, 0x0C6B, 0x400),
         (0x2000, L["wDSTBackupDay"], 0),
         (L["wDSTBackupDay"], L["wGameTimeCap"], None),
@@ -133,7 +135,7 @@ def korean_layout(intl):
         (0x4000, 0x8000, 0),
     ]
     cart = {}
-    for n, o in intl.items():
+    for n, o in western.items():
         for lo, hi, d in rules:
             if lo <= o < hi:
                 if d is not None:
@@ -151,7 +153,7 @@ def korean_layout(intl):
         cart["sMailbox%d" % (k + 1)] = cart["sMailboxCount"] + 1 + k * KOREAN_MAIL
         cart["sMailbox%dBackup" % (k + 1)] = cart["sBackupMailboxCount"] + 1 + k * KOREAN_MAIL
     cart["sPartyMon1MailAuthor"] = cart["sPartyMon1Mail"] + KOREAN_MAIL - 14
-    # millimetres in two bytes where the international games keep feet and inches
+    # millimetres in two bytes where the western games keep feet and inches
     cart["wBestMagikarpLength"] = cart.pop("wBestMagikarpLengthFeet")
     cart.pop("wBestMagikarpLengthInches")
     return cart
@@ -166,8 +168,8 @@ def korean_layout(intl):
 # ROM 0x14B69-0x15123 and the Mystery Gift/RTC routines, matched against the same code in US Crystal). Its Crystal
 # data (player gender) is at 0x8000 (SRAM bank 4), where US Crystal keeps it at 0x3E3D. PKHeX's Japanese Crystal
 # offsets (SAV2Offsets.LoadOffsetsJapanese) all agree.
-def japanese_crystal_layout(intl):
-    L = intl
+def japanese_crystal_layout(western):
+    L = western
     rules = [
         (0x0BE2, L["sMysteryGiftPartnerName"] + 1, -146),
         (L["sMysteryGiftUnusedFlag"], L["sBackupMysteryGiftItemEnd"], -151),
@@ -196,7 +198,7 @@ def japanese_crystal_layout(intl):
         (0x4000, 0x8000, 0),
     ]
     cart = {}
-    for n, o in intl.items():
+    for n, o in western.items():
         for lo, hi, d in rules:
             if lo <= o < hi:
                 if d is not None:
@@ -217,7 +219,7 @@ def japanese_crystal_layout(intl):
     cart["sPartyMon1MailAuthor"] = cart["sPartyMon1Mail"] + 0x21
     for k, o in enumerate([0x4000, 0x454A, 0x4A94, 0x4FDE, 0x5528, 0x5A72, 0x6000, 0x654A, 0x6A94]):
         cart["sBox%d" % (k + 1)] = o
-    for n, o in intl.items():  # the party: converted by gb_gen2_save.cpp
+    for n, o in western.items():  # the party: converted by gb_gen2_save.cpp
         if L["wPartyCount"] < o < L["wPokedexCaught"]:
             cart.pop(n, None)
     cart["sGameDataEnd"] = L["wPokemonDataEnd"] - 160
@@ -228,23 +230,23 @@ def japanese_crystal_layout(intl):
     return cart
 
 
-# International fields followed by padding the Korean save doesn't have: the Korean (shorter) length is copied.
+# Western fields followed by padding the Korean save doesn't have: the Korean (shorter) length is copied.
 KOREAN_PADDED = {"wRTC", "wUnusedReanchorBGMapFlags", "wTradeFlags", "wHappinessStepCount", "wPhoneList", "wLastSpawnMapNumber"}
 
 
-def pair(cart_repo, cart_def, intl_repo, intl_def):
-    intl = layout(intl_repo, intl_def)
+def pair(cart_repo, cart_def, western_repo, western_def):
+    western = layout(western_repo, western_def)
     korean = cart_repo == "korean"
     derived = {"korean": korean_layout, "japanese-crystal": japanese_crystal_layout}.get(cart_repo)
-    cart = derived(intl) if derived else layout(cart_repo, cart_def)
-    cs, isp = spans(cart), spans(intl)
-    regions = [(intl["sOptions"], intl["sChecksum"]),
-               (intl["sPartyMail"], intl["sBackupMysteryGiftItemEnd"])]
-    if "sCrystalData" in intl and "sCrystalData" in cart:
-        regions.append((intl["sCrystalData"], intl["sCrystalData"] + 7))  # the player's gender and friends
-    scratch = (intl[SCRATCH_AFTER] + isp[SCRATCH_AFTER][1], intl["wPokemonDataEnd"])
+    cart = derived(western) if derived else layout(cart_repo, cart_def)
+    cs, isp = spans(cart), spans(western)
+    regions = [(western["sOptions"], western["sChecksum"]),
+               (western["sPartyMail"], western["sBackupMysteryGiftItemEnd"])]
+    if "sCrystalData" in western and "sCrystalData" in cart:
+        regions.append((western["sCrystalData"], western["sCrystalData"] + 7))  # the player's gender and friends
+    scratch = (western[SCRATCH_AFTER] + isp[SCRATCH_AFTER][1], western["wPokemonDataEnd"])
     by_offset = {}
-    for n, o in intl.items():
+    for n, o in western.items():
         by_offset.setdefault(o, []).append(n)
     copies, names, problems = [], [], []
     for lo, hi in regions:
@@ -265,7 +267,7 @@ def pair(cart_repo, cart_def, intl_repo, intl_def):
                 trainer = not n.endswith("Nickname")
                 names.append((cs[n][0], o, cs[n][1], size, 7 if trainer else 10, n))
             else:
-                problems.append("%s: international 0x%04X (%d bytes), cartridge %s" % (
+                problems.append("%s: western 0x%04X (%d bytes), cartridge %s" % (
                     n, o, size, "0x%04X (%d bytes)" % cs[n] if n in cs else "missing"))
     if problems:
         raise SystemExit("unmatched fields:\n  " + "\n  ".join(problems))
@@ -281,7 +283,7 @@ def pair(cart_repo, cart_def, intl_repo, intl_def):
         for n in sorted((n for n in sram if re.match(r"^s(PartyMon\d+Mail(Backup)?|Mailbox\d+(Backup)?)$", n)), key=lambda n: sram[n]):
             out.append((sram[n], n))
         return out
-    cm, im = mails(cart), mails(intl)
+    cm, im = mails(cart), mails(western)
     assert [n for _, n in cm] == [n for _, n in im][:len(cm)] and len(cm) == len(im), "mail lists differ"
 
     def boxes(sram):
@@ -291,7 +293,7 @@ def pair(cart_repo, cart_def, intl_repo, intl_def):
             k += 1
         return out
     special = {}
-    for side, s, sp in (("cart", cart, cs), ("intl", intl, isp)):
+    for side, s, sp in (("cart", cart, cs), ("western", western, isp)):
         special[side] = {
             "gameData": s["sGameData"], "gameDataEnd": s["sGameDataEnd"], "checksum": s["sChecksum"],
             "checkValue1": s["sCheckValue1"], "checkValue2": s["sCheckValue2"],
@@ -308,13 +310,13 @@ def pair(cart_repo, cart_def, intl_repo, intl_def):
 
 
 def emit(name, merged, names, special):
-    c, i = special["cart"], special["intl"]
+    c, i = special["cart"], special["western"]
     lines = ["static const Gen2Copy %sCopies[] = {" % name]
-    for cart, intl, size, label in merged:
-        lines.append("    {0x%04X, 0x%04X, %d}, // %s" % (cart, intl, size, label))
+    for cart, western, size, label in merged:
+        lines.append("    {0x%04X, 0x%04X, %d}, // %s" % (cart, western, size, label))
     lines += ["};", "static const Gen2Name %sNames[] = {" % name]
-    for cart, intl, cl, il, mx, label in names:
-        lines.append("    {0x%04X, 0x%04X, %d, %d, %d}, // %s" % (cart, intl, cl, il, mx, label))
+    for cart, western, cl, il, mx, label in names:
+        lines.append("    {0x%04X, 0x%04X, %d, %d, %d}, // %s" % (cart, western, cl, il, mx, label))
     lines += ["};"]
 
     def side(s):

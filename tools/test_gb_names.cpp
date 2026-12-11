@@ -12,7 +12,7 @@
 namespace {
 int gFailures = 0;
 
-std::string DecodeIntl(const std::array<uint8_t, 11>& s) {
+std::string DecodeWestern(const std::array<uint8_t, 11>& s) {
     std::string out;
     for (uint8_t c : s) {
         if (c == 0x50) break;
@@ -56,7 +56,7 @@ void Korean(const char* hangul, int maxChars, const char* want) {
 
 void Japanese(const char* what, std::vector<uint8_t> kana, int maxChars, const char* want) {
     kana.resize(6, 0x50);
-    Expect(what, DecodeIntl(Port::JapaneseNameToInternational(kana.data(), maxChars)), want);
+    Expect(what, DecodeWestern(Port::JapaneseNameToWestern(kana.data(), maxChars)), want);
 }
 } // namespace
 
@@ -81,11 +81,11 @@ int main() {
     // Korean-set bytes: 이상해씨 = 07 9C 05 C3 0A 78 06 BE (Korean Gold's species name 1)
     {
         const uint8_t name[11] = {0x07, 0x9C, 0x05, 0xC3, 0x0A, 0x78, 0x06, 0xBE, 0x50, 0x50, 0x50};
-        Expect("Korean bytes 이상해씨", DecodeIntl(Port::KoreanNameToInternational(name, 11, 10)), "ISANGHESI");
+        Expect("Korean bytes 이상해씨", DecodeWestern(Port::KoreanNameToWestern(name, 11, 10)), "ISANGHESI");
         const uint8_t latin[11] = {0x80, 0xA1, 0xA2, 0xF7, 0x50, 0x50, 0x50, 0x50, 0x50, 0x50, 0x50};
-        Expect("Korean bytes Abc1", DecodeIntl(Port::KoreanNameToInternational(latin, 11, 10)), "Abc1");
-        const auto back = Port::InternationalNameToKorean(latin);
-        Expect("international Abc1 -> Korean", DecodeIntl(back), "Abc1");
+        Expect("Korean bytes Abc1", DecodeWestern(Port::KoreanNameToWestern(latin, 11, 10)), "Abc1");
+        const auto back = Port::WesternNameToKorean(latin);
+        Expect("western Abc1 -> Korean", DecodeWestern(back), "Abc1");
     }
 
     // Japanese: Hepburn, then Nihon-shiki for shi/chi/tsu, then 9 (or 6) letters + "."

@@ -101,7 +101,7 @@ std::string JamoText(char32_t c, bool compact) {
     return "";
 }
 
-// ASCII for a character that is not Hangul ('\x01' ♂, '\x02' ♀), empty when the international set has no such letter.
+// ASCII for a character that is not Hangul ('\x01' ♂, '\x02' ♀), empty when the western set has no such letter.
 std::string OtherText(char32_t c) {
     if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == ' ' || c == '-' ||
         c == '?' || c == '!' || c == '.' || c == '/')
@@ -212,7 +212,7 @@ std::string Render(const std::u32string& text, int level) {
     return out;
 }
 
-uint8_t EncodeIntl(char c) {
+uint8_t EncodeWestern(char c) {
     if (c >= 'A' && c <= 'Z') return static_cast<uint8_t>(0x80 + (c - 'A'));
     if (c >= 'a' && c <= 'z') return static_cast<uint8_t>(0xA0 + (c - 'a'));
     if (c >= '0' && c <= '9') return static_cast<uint8_t>(0xF6 + (c - '0'));
@@ -264,25 +264,25 @@ std::string RomanizeKorean(const std::u32string& text, int maxChars) {
     return s.substr(0, limit - 1) + ".";
 }
 
-std::array<uint8_t, 11> KoreanNameToInternational(const uint8_t* kr, size_t bytes, int maxChars) {
+std::array<uint8_t, 11> KoreanNameToWestern(const uint8_t* kr, size_t bytes, int maxChars) {
     const int limit = maxChars < 10 ? maxChars : 10;
     const std::string text = RomanizeKorean(DecodeKoreanName(kr, bytes), limit);
     std::array<uint8_t, 11> result;
     result.fill(kEnd);
     int n = 0;
     for (char c : text)
-        if (uint8_t e = EncodeIntl(c); e && n < limit) result[n++] = e;
+        if (uint8_t e = EncodeWestern(c); e && n < limit) result[n++] = e;
     return result;
 }
 
-std::vector<uint8_t> InternationalTextToKorean(const uint8_t* intl, size_t length, size_t maxBytes) {
+std::vector<uint8_t> WesternTextToKorean(const uint8_t* western, size_t length, size_t maxBytes) {
     std::vector<uint8_t> out;
     auto put = [&](std::initializer_list<uint8_t> bytes) {
         if (out.size() + bytes.size() > maxBytes) return;
         out.insert(out.end(), bytes);
     };
-    for (size_t i = 0; i < length && intl[i] != kEnd; i++) {
-        const uint8_t c = intl[i];
+    for (size_t i = 0; i < length && western[i] != kEnd; i++) {
+        const uint8_t c = western[i];
         if ((c >= 0x80 && c <= 0x99) || (c >= 0xA0 && c <= 0xB9) || c >= 0xF6 || c == 0x7F || c == 0xEF || c == 0xF5 ||
             c == 0xF1 || c == 0xF3 || c == 0x4E)
             put({c});
@@ -294,14 +294,14 @@ std::vector<uint8_t> InternationalTextToKorean(const uint8_t* intl, size_t lengt
     return out;
 }
 
-std::array<uint8_t, 11> InternationalNameToKorean(const uint8_t* intl) {
+std::array<uint8_t, 11> WesternNameToKorean(const uint8_t* western) {
     std::array<uint8_t, 11> result;
     result.fill(kEnd);
     uint8_t name[11];
-    memcpy(name, intl, 11);
+    memcpy(name, western, 11);
     for (uint8_t& c : name)
         if (c == 0x4E) c = 0x7F;
-    const auto bytes = InternationalTextToKorean(name, 11, 10);
+    const auto bytes = WesternTextToKorean(name, 11, 10);
     std::copy(bytes.begin(), bytes.end(), result.begin());
     return result;
 }
