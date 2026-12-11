@@ -1053,7 +1053,7 @@ s32 func_829056A4(void *arg0, void *arg1) {
     func_8004C8C0(0x43);
     func_8004C8C0(0x93);
     func_8004C4B0(0x33);
-    Asset_LoadToSegment(((u32)&D_1000000 & 0x0F000000) >> 24, &D_446E30, &D_447D00, 0);
+    Asset_LoadToSegment(1 /* PORT: segment of D_1000000 (absolute symbol at 0x01000000) */, &D_446E30, &D_447D00, 0);
     func_829054F8();
     func_80008514(sp24);
     func_829051AC();
