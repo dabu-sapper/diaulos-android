@@ -53,12 +53,16 @@
 #define GROUP_EARL 0xFF          // text file 0x4C + 0xFF = 331 (new)
 #define EARL_PICTURE 67          // trainer picture archive: one past its 67 files (new)
 // Row byte 2 = the trainer's COM AI profile: battle prep copies the row's first 4 bytes to the battle record (+0x498,
-// func_8006AED4) and fragment79 loads profile n's 0x44 bytes from ROM D_15833A0 + (n - 1) * 0x44 (func_8414A2F0;
-// move-choice weights). Ids past the game's own read whatever follows the table, so the new trainers borrow the
-// strongest: CAL Lance's (round 1 20, round 2 166), EARL Red's (29, 175).
-#define AI_CAL_R1 20
-#define AI_CAL_R2 166
-#define AI_EARL_R1 29
+// func_8006AED4) and fragment79 loads profile n's 0x44 bytes from ROM D_15833A0 + (n - 1) * 0x44 (func_8414A2F0):
+// a flags word, then weights the move-choice scoring multiplies in (BattlePlan_* in fragment79_3BFC40.c; 128 =
+// neutral, e.g. +12 sleep, +16 paralysis, +22 Curse, +46 Baton Pass). Ids past the game's own read whatever follows
+// the table. CAL keeps his own Battle Now!/Free Battle profile (2, the one of his rows in tables 5/6 whose weights are
+// all neutral). EARL uses Red's round 2 profile (175) in both rounds: every move weight neutral. Red's round 1
+// profile (29) weighs every status and set-up effect down to 90, which would fight Earl's Spore / Spikes / Baton Pass
+// sets; the Elite Four's carry their gimmicks (Karen: paralysis, rampage, item theft; Koga: offsets 29 and 45).
+#define AI_CAL_R1 2
+#define AI_CAL_R2 2
+#define AI_EARL_R1 175
 #define AI_EARL_R2 175
 
 // Stages (func_8006AD10's numbering, which D_831038E0 maps to the Free Battle stage list): 28 FREE BATTLE, 27 CLASSROOM.
