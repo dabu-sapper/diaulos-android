@@ -365,10 +365,11 @@ std::string LanguageRomCode(const std::string& path) {
     return sCode;
 }
 
-// The AI translations the game can draw: translation/en.csv's Latin-script columns (the game's font is Latin-1;
-// Japanese and Korean need a font of their own first)
+// The AI translations of translation/en.csv: es, fr, de and it are drawn in the game's font, pt, jp and ko in the
+// Unicode glyphs (text_glyphs.h, Unifont or Pop: the game font has no Ã/Õ, kana, kanji or Hangul)
 bool HasAiTranslation(const std::string& code) {
-    return code == "es" || code == "pt" || code == "de" || code == "fr" || code == "it";
+    return code == "es" || code == "pt" || code == "de" || code == "fr" || code == "it" || code == "jp" ||
+           code == "ko";
 }
 
 // The language the game's text is in: the language ROM's (the official script comes first), else the AI
@@ -403,13 +404,13 @@ std::string SystemLanguage() {
 
 // The first-boot prompt (TRANSLATION.md, Language Selection Procedure) for the system language `locale` while the
 // game is in `game`: 0 none, 1 the official-language prompt (Spanish, French, German, Italian: an AI translation now,
-// the official script with that region's ROM), 2 the unofficial one (Portuguese), 3 Japanese, which the game can't
-// draw yet nor load a ROM of. Korean has no prompt until the game can draw Hangul.
+// the official script with that region's ROM), 2 the unofficial one (Portuguese, Korean), 3 Japanese: an AI
+// translation now, but no loading of the Japanese ROM yet (Stadion's LANGUAGE_PROMPT_OFFICIAL_UNSUPPORTED).
 enum { kPromptNone, kPromptOfficial, kPromptUnofficial, kPromptJapanese };
 int LanguagePromptKind(const std::string& locale, const std::string& game) {
     if (locale.empty() || locale == game) return kPromptNone;
     if (locale == "es" || locale == "fr" || locale == "de" || locale == "it") return kPromptOfficial;
-    if (locale == "pt") return kPromptUnofficial;
+    if (locale == "pt" || locale == "ko") return kPromptUnofficial;
     if (locale == "jp") return kPromptJapanese;
     return kPromptNone;
 }
@@ -842,8 +843,8 @@ void LoadFonts(const State&) {
     // lacks, come from hippodrome-utils' Unifont subset (fonts/unifont_subset.otf in diaulos.o2r), merged in.
     static std::string unifont;
     if (unifont.empty() && !Port::ReadAppFile("fonts/unifont_subset.otf", unifont)) unifont.clear();
-    // ♂ / ♀, and the letters past Latin-1 of the language prompt in the system language (Japanese, Korean): only the
-    // ones its strings use, so the atlas stays small
+    // ♂ / ♀, the letters past Latin-1 of the language prompt in the system language (Japanese, Korean) and of the
+    // languages' own names (the Language menu): only the ones these strings use, so the atlas stays small
     static ImVector<ImWchar> kSymbols;
     if (kSymbols.empty()) {
         ImFontGlyphRangesBuilder builder;
@@ -851,12 +852,17 @@ void LoadFonts(const State&) {
         builder.AddChar(0x2642);
         const std::string locale = SystemLanguage();
         if (!locale.empty()) {
-            for (const char* id : { "LANGUAGE_PROMPT_LANGUAGE_ROM_UNSUPPORTED", "LANGUAGE_PROMPT_OK" }) { // (Japanese)
+            for (const char* id : { "LANGUAGE_PROMPT_OFFICIAL", "LANGUAGE_PROMPT_OFFICIAL_UNSUPPORTED",
+                                    "LANGUAGE_PROMPT_UNOFFICIAL", "LANGUAGE_PROMPT_QUESTION", "LANGUAGE_PROMPT_NO",
+                                    "LANGUAGE_PROMPT_YES", "LANGUAGE_PROMPT_AFTER", "LANGUAGE_PROMPT_OK" }) {
                 builder.AddText(Port::PortString(id, locale.c_str()));
             }
             for (const char* code : { "en", "es", "jp", "pt", "de", "ko", "fr", "it" }) {
                 builder.AddText(LanguageName(code, locale).c_str());
             }
+        }
+        for (const char* id : { "LANGUAGE_NATIVE_JP", "LANGUAGE_NATIVE_KO" }) {
+            builder.AddText(Port::PortString(id, "en"));
         }
         builder.BuildRanges(&kSymbols);
     }
@@ -876,7 +882,7 @@ void LoadFonts(const State&) {
     };
     for (float scale : {0.625f, 0.75f, 1.0f, 1.25f, 1.5f, 2.0f, 2.5f, 3.0f}) {
         gFontSets.push_back(
-            {scale, {add(13, scale), add(11, scale), add(16, scale, true), add(20, scale), add(32, scale)}});
+            {scale, {add(13, scale, true), add(11, scale, true), add(16, scale, true), add(20, scale), add(32, scale)}});
     }
 }
 
@@ -2258,6 +2264,14 @@ class LauncherWindow : public Ship::GuiWindow {
             int c = onOff("skip", skip);
             if (c >= 0) CVarSetInteger("gPort.FrameSkip", c == 0 ? 1 : 0);
         }
+        ry += pitch;
+        // the glyphs of the Portuguese, Japanese and Korean translations (src/port/text_glyphs.cpp): Unifont by
+        // default, or the prototype Pop font (as Plethron's "Text font")
+        {
+            label("Text font", "Letters of the Portuguese, Japanese\nand Korean translations. Pop is a prototype.");
+            int c = Choice("textfont", { "Unifont", "Pop" }, CVarGetInteger("gPort.TextFont", 0) == 1 ? 1 : 0, cx, ry, 84);
+            if (c >= 0) CVarSetInteger("gPort.TextFont", c);
+        }
 
         // presets: lit when the settings match one (Display is not part of them). Recommended is picked for this
         // machine's graphics chip and the game window's size (graphics_advisor.h).
@@ -2589,7 +2603,7 @@ class LauncherWindow : public Ship::GuiWindow {
                 mChanged = true;
             }
             ImGui::Separator();
-            for (const char* c : { "es", "fr", "de", "it", "pt" }) {
+            for (const char* c : { "es", "fr", "de", "it", "pt", "jp", "ko" }) {
                 const bool on = s.languageRom.empty() && s.textLanguage == c;
                 if (ImGui::MenuItem((native(c) + " (AI translation)").c_str(), nullptr, on)) {
                     s.languageRom.clear();
@@ -2645,11 +2659,10 @@ class LauncherWindow : public Ship::GuiWindow {
             const std::string first = in(id, locale), second = in(id, rom);
             return first == second ? first : first + "\n" + second;
         };
-        if (mPromptStage == 1 && kind == kPromptJapanese) {
-            for (const auto& lang : { locale, rom }) paragraphs.push_back(in("LANGUAGE_PROMPT_LANGUAGE_ROM_UNSUPPORTED", lang));
-            buttons = { { both("LANGUAGE_PROMPT_OK"), 2 } };
-        } else if (mPromptStage == 1) {
-            const char* id = kind == kPromptOfficial ? "LANGUAGE_PROMPT_OFFICIAL" : "LANGUAGE_PROMPT_UNOFFICIAL";
+        if (mPromptStage == 1) {
+            const char* id = kind == kPromptOfficial    ? "LANGUAGE_PROMPT_OFFICIAL"
+                             : kind == kPromptJapanese ? "LANGUAGE_PROMPT_OFFICIAL_UNSUPPORTED"
+                                                       : "LANGUAGE_PROMPT_UNOFFICIAL";
             for (const auto& lang : { locale, rom }) {
                 paragraphs.push_back(in(id, lang) + "\n" + in("LANGUAGE_PROMPT_QUESTION", lang));
             }

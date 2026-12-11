@@ -8,6 +8,8 @@
 #include "3E40.h"
 #include "4420.h"
 #include "4CC20.h"
+#include "language_rom.h" // PORT: translated text in the Unicode glyphs
+#include "text_glyphs.h"
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
 // PORT: main_pool_try_free is declared in main_pool.h
@@ -1138,6 +1140,85 @@ s32 func_80048830(u8 *state, s32 x, s32 y, s32 character, s32 draw) {
     return x;
 }
 
+// PORT: the Portuguese, Japanese and Korean translations are drawn in the Unicode glyphs (src/port/text_glyphs.cpp:
+// Unifont, or Plethron Pop) instead of the game font, which has neither Ã/Õ nor kana, kanji or Hangul. The code point
+// for the character `character` func_80048E30 read (the cursor after it): a two-byte character past Latin-1
+// (language_rom.h Port_TextWideCodepoint, in any language: the Options' language names) moves the cursor past its
+// second byte. 0 keeps the game font: the bytes it has symbols at (0x91-0x9F, the Pokédollar 0xA5) and any text while
+// the language is one the game font draws.
+static u32 Port_TextCodepoint(s32 character, const u8 **cursor) {
+    if (character >= 0x81 && character < 0x90 && **cursor >= 0x80) {
+        u32 cp = Port_TextWideCodepoint((u8)character, **cursor);
+        (*cursor)++;
+        return (cp != 0) ? cp : '?';
+    }
+    if (!Port_TextGlyphsActive()) {
+        return 0;
+    }
+    switch (character) {
+        case 0xA9: // the font's male sign
+            return 0x2642;
+        case 0xBE: // and female sign
+            return 0x2640;
+        case 0xA1: // ¡
+        case 0xAA: // ª
+        case 0xBA: // º
+        case 0xBF: // ¿
+            return character;
+    }
+    if ((character >= 0x20 && character < 0x7F) || character >= 0xC0) {
+        return character; // ASCII and the Latin-1 letters
+    }
+    return 0;
+}
+
+// PORT: func_80048830 for code point `cp` in the Unicode glyphs, as tall as the current font's cells; the pen moves by
+// the glyph's own width (and the gap func_80048E30 takes off after every character is given back). A code point
+// neither font has: the game font's own glyph for `character` (a byte of Latin-1), else '?'.
+static s32 Port_TextDrawGlyph(u8 *state, s32 x, s32 y, u32 cp, s32 character, s32 draw) {
+    s32 index = func_80047104(((struct FontHeightState *)state)->fontStack[state[0x7B]]);
+    struct FontHeightRecord *record = &sFontRecords[index];
+    s32 height = record->height;
+    int texWidth, drawWidth, advance;
+    const unsigned char *tex = Port_Font_Glyph(cp, height, &texWidth, &drawWidth, &advance);
+
+    if (tex == NULL) {
+        if (character >= 0 && character < 0x100) {
+            return func_80048830(state, x, y, character, draw);
+        }
+        tex = Port_Font_Glyph('?', height, &texWidth, &drawWidth, &advance);
+        if (tex == NULL) {
+            return func_80048830(state, x, y, '?', draw);
+        }
+    }
+    if (x < -0x27F || x >= 0x281 || y < -0x1DF || y >= 0x1E1) {
+        draw = 0;
+    }
+    if (draw != 0 && cp != ' ') {
+        if ((state[0x7A] & 1) && !(state[0x7A] & 2)) {
+            // the two-cycle shading texture (glyph FONT_BITMAP_OFFSET of the font) at tile 1, as func_80048830
+            state[0x7A] |= 2;
+            gDPLoadMultiBlock(D_800D0510++, record->unk08 + FONT_BITMAP_OFFSET * record->unk00 * record->height,
+                              0x100, 1, G_IM_FMT_I, G_IM_SIZ_8b, record->unk00, record->height, 0,
+                              G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK,
+                              G_TX_NOLOD, G_TX_NOLOD);
+        }
+        if (*(u32 *)(state + 0x4C) != (u32)(uintptr_t)tex) {
+            *(u32 *)(state + 0x4C) = (u32)(uintptr_t)tex;
+            gDPLoadTextureBlock(D_800D0510++, tex, G_IM_FMT_IA, G_IM_SIZ_8b, texWidth, height, 0,
+                                G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK,
+                                G_TX_NOLOD, G_TX_NOLOD);
+        }
+        if (state[0x7A] & 4) {
+            GfxRect_DrawTextured(x, y, drawWidth, height, 0, 0, 0x400, 0x400, 0);
+        } else {
+            gSPTextureRectangle(D_800D0510++, x << 2, y << 2, (x + drawWidth) << 2, (y + height) << 2,
+                                G_TX_RENDERTILE, 0, 0, 0x400, 0x400);
+        }
+    }
+    return x + advance + (s8)state[0x78] + ((index > 0) ? 2 : 1);
+}
+
 s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw) {
     s32 maximum;
     s32 character;
@@ -1168,7 +1249,17 @@ s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw) {
             if (D_80126F58[0] == 0 && character >= 0x80 && *cursor != 0) {
                 character = (character << 8) | *cursor++;
             }
-            x = func_80048830(state, x, metrics.baseline - func_800472B8(((struct FontHeightState *)state)->fontStack[state[0x7B]]), character, draw);
+            {
+                // PORT: translated text in the Unicode glyphs (Port_TextCodepoint)
+                const s32 top = metrics.baseline - func_800472B8(((struct FontHeightState *)state)->fontStack[state[0x7B]]);
+                const u8 *first = cursor;
+                const u32 cp = (D_80126F58[0] != 0) ? Port_TextCodepoint(character, &cursor) : 0;
+                if (cp != 0) {
+                    x = Port_TextDrawGlyph(state, x, top, cp, (cursor == first) ? character : -1, draw);
+                } else {
+                    x = func_80048830(state, x, top, character, draw);
+                }
+            }
             if (draw == 0 && *cursor == 0) {
                 x -= (s8)state[0x78];
             }
