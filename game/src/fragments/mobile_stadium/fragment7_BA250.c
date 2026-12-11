@@ -380,7 +380,10 @@ void func_83000E40(void *arg0, void *arg1)
  s32 i;
   s32 j;
  a = (struct Group *)arg0; b = (struct State *)arg1; i = 0; do { j = 0; do { func_80051830(buffer, &a->records[j]);
-      func_8004D878(&b->slots[j], 0, buffer);
+      // PORT: an empty slot has no species name (the N64 reads address 0 for it; the host faults)
+      if (buffer[0] > 0) {
+        func_8004D878(&b->slots[j], 0, buffer);
+      }
       j++;
     } while (j < 6);
     i++;
@@ -2849,6 +2852,7 @@ void Fragment7_InitializeRecordCollections(Fragment7RecordInitializeState *state
         func_8005A134(state->controller);
         func_8005A094(state->controller);
         func_8005A074(state->controller);
+        Fragment7_SeedMobileFromCart(controller); // PORT: a cart without Mobile data starts with its own party (fragment7_cart.c)
         if (func_8005D92C(controller) == 7 && func_800606F4(controller) > 0) {
             parent->flag = 1;
         }
