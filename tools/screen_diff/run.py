@@ -34,6 +34,9 @@ and header lines:
                        both sides get the same save (ares through ARES_REF_FLASH)
   @gb <name> [<save>]  a Transfer Pak with the Game Boy ROM $GB_ROM_<NAME> and the save $GB_SAV_<NAME> (if set), or
                        with <save>, $GB_SAV_<NAME>_<SAVE> (e.g. `@gb green lab`: $GB_SAV_GREEN_LAB, the Lab routes' save)
+                       ares gets $GB_ARES_ROM_<NAME> and $GB_ARES_SAV_<NAME>[_<SAVE>] instead when set: a Japanese or Korean
+                       cartridge the port presents as a western one (Japanese/Korean Gold/Silver/Crystal) is
+                       compared with the US game holding the save the port presents (tools/gb_gen2_convert.cpp to-western)
   @gb2 <name> [<save>] the same for a second Transfer Pak, in controller 2 (the Lab's trade needs two paks). ares
                        gets it too (each pak holds its own cartridge with tools/ares_ref/ares-multi-transfer-pak.patch)
   @window <before> <after>  the ares frames kept around each checkpoint (default 12 before, 120 after): the port is
@@ -441,15 +444,15 @@ def run_ares(r, out):
         env["ARES_REF_FLASH"] = os.path.abspath(os.path.join(out, "ares.flash"))
         make_save(r["save"], env["ARES_REF_FLASH"], "n64")
     if r["gb"]:
-        env["ARES_REF_GBROM"] = os.environ["GB_ROM_" + r["gb"]]
+        env["ARES_REF_GBROM"] = os.environ.get("GB_ARES_ROM_" + r["gb"], os.environ["GB_ROM_" + r["gb"]])
         if r["gbsav"] in os.environ or r["gbsav"] != "GB_SAV_" + r["gb"]:
-            env["ARES_REF_GBSAV"] = os.environ[r["gbsav"]]
+            env["ARES_REF_GBSAV"] = os.environ.get(r["gbsav"].replace("GB_SAV_", "GB_ARES_SAV_", 1), os.environ[r["gbsav"]])
         env.setdefault("ARES_REF_GBBOARD", gb_board(env["ARES_REF_GBROM"]))
     if r["gb2"]:
         # controller 2's Transfer Pak holds its own cartridge (tools/ares_ref/ares-multi-transfer-pak.patch)
-        env["ARES_REF_GBROM2"] = os.environ["GB_ROM_" + r["gb2"]]
+        env["ARES_REF_GBROM2"] = os.environ.get("GB_ARES_ROM_" + r["gb2"], os.environ["GB_ROM_" + r["gb2"]])
         if r["gbsav2"] in os.environ or r["gbsav2"] != "GB_SAV_" + r["gb2"]:
-            env["ARES_REF_GBSAV2"] = os.environ[r["gbsav2"]]
+            env["ARES_REF_GBSAV2"] = os.environ.get(r["gbsav2"].replace("GB_SAV_", "GB_ARES_SAV_", 1), os.environ[r["gbsav2"]])
         env.setdefault("ARES_REF_GBBOARD2", gb_board(env["ARES_REF_GBROM2"]))
         env["ARES_REF_PADS"] = str(max(2, int(env.get("ARES_REF_PADS", "1"))))
     if r["syncs"]:
