@@ -488,7 +488,9 @@ void func_8220792C(void *arg0, s32 arg1) {
     temp_s0 = ((Fragment17SlideState *)arg0)->unk_20; // PORT: typed (was a raw +0x20)
     D_8220DA08 = arg0;
     func_8005487C(D_8220EC28);
-    func_82206854(arg1, 0, 0);
+    // PORT: the second argument is the scene's "show the MOBILE STADIUM plate" flag (D_8220EB90; the US build passes 0 and the plate
+    // "comi" with its US text "MOBILE STADIUM" stays hidden, so the entry had a cursor but no visible name)
+    func_82206854(arg1, Port_Enh_MobileStadiumEnabled(), 0);
     D_8220EC38 = 0;
     D_8220DA10 = func_800562B8(0);
     if ((*(u16 *)((u8 *)(D_8220EC28) + 2)) & 1) {
