@@ -261,7 +261,7 @@ void LoadCarts() {
             c.foreign = true;
             fprintf(stderr, "[gbpak] controller %d: Japanese cartridge, presented as an overseas one (%zu KB ROM image, "
                             "international save layout; PORT_GB_REGION_COMPAT=0 to turn off)\n", ch + 1, c.rom.size() / 1024);
-        } else if (RegionCompat() && c.ram.size() == Port::kGen2ViewSize &&
+        } else if (RegionCompat() && (c.ram.size() == Port::kGen2ViewSize || c.ram.size() == 2 * Port::kGen2ViewSize) &&
                    (c.gen2 = Port::DetectForeignGen2(c.rom.data(), c.rom.size())) != Port::Gen2Foreign::None) {
             c.rom = Port::OverseasGen2RomImage(c.rom);
             c.foreign = true;
@@ -308,7 +308,7 @@ uint8_t BusRead(Cart& c, uint32_t a, bool raw) {
         size_t off = ((size_t)c.ramBank * 0x2000 + (a - 0xA000)) % c.ram.size();
         if (c.foreign && !raw) {
             EnsureView(c);
-            return c.view[off];
+            return c.view[off % c.view.size()]; // the view is the overseas cartridge's 32 KB
         }
         return c.ram[off];
     }
@@ -334,7 +334,7 @@ void BusWrite(Cart& c, uint32_t a, uint8_t v, bool raw) {
         if (c.mbc == 5) {
             c.ramBank = v & 0x0F;
         } else if (c.mbc == 3) {
-            c.ramBank = v & 0x03;
+            c.ramBank = v & (c.ram.size() > 0x8000 ? 0x07 : 0x03); // 64 KB (Japanese Crystal, MBC30): 8 banks
             c.rtcSelect = v; // 0x08-0x0C select the RTC registers
         } else if (c.mbc == 1) {
             if (c.mbc1Mode) {
@@ -363,7 +363,7 @@ void BusWrite(Cart& c, uint32_t a, uint8_t v, bool raw) {
             size_t off = ((size_t)c.ramBank * 0x2000 + (a - 0xA000)) % c.ram.size();
             if (c.foreign && !raw) {
                 EnsureView(c);
-                c.view[off] = v;
+                c.view[off % c.view.size()] = v;
                 c.viewWritten = true;
                 return;
             }

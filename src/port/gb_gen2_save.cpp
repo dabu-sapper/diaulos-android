@@ -79,8 +79,13 @@ const Foreign& ForeignOf(Gen2Foreign kind) {
                                  {0x222F, 0x3DD8, 0x1A2, true},
                                  {0x289A, 0x7E39, 0x032, true}},
                                 0x7E6B, 0x7E38, 0x7E6D};
+    // Japanese Crystal: as Japanese Gold/Silver (pokesilver-style mirror at 0x7200, its save code at ROM 0x14E27)
+    static const Foreign japaneseCrystal{&kJapaneseCrystal, false, 6, 30, 9, &kGen2SpeciesNameJp[0][0], 5,
+                                         {0x8F, 0x9D, 0x09}, {0x1C, 0xAC, 0x87, 0x8C},
+                                         {{0x2000, 0x7200, 0x0D10, false}}, 0, 0, 0};
     switch (kind) {
         case Gen2Foreign::KoreanGoldSilver: return korean;
+        case Gen2Foreign::JapaneseCrystal: return japaneseCrystal;
         default: return japanese;
     }
 }
@@ -370,6 +375,7 @@ const char* Gen2ForeignName(Gen2Foreign kind) {
     switch (kind) {
         case Gen2Foreign::JapaneseGoldSilver: return "Japanese Gold/Silver";
         case Gen2Foreign::KoreanGoldSilver: return "Korean Gold/Silver";
+        case Gen2Foreign::JapaneseCrystal: return "Japanese Crystal";
         default: return "international";
     }
 }
@@ -380,6 +386,8 @@ Gen2Foreign DetectForeignGen2(const uint8_t* rom, size_t size) {
     const bool goldSilver = memcmp(title, "POKEMON_GLD", 11) == 0 || memcmp(title, "POKEMON_SLV", 11) == 0;
     if (goldSilver && rom[0x142] == 'J' && rom[0x14A] == 0 && rom[0x149] == 3) return Gen2Foreign::JapaneseGoldSilver;
     if (goldSilver && rom[0x142] == 'K' && rom[0x149] == 3) return Gen2Foreign::KoreanGoldSilver; // game code AAUK/AAXK
+    if (memcmp(title, "PM_CRYSTAL", 10) == 0 && rom[0x142] == 'J' && rom[0x14A] == 0 && rom[0x149] == 5)
+        return Gen2Foreign::JapaneseCrystal; // BXTJ, 64 KB battery RAM
     return Gen2Foreign::None;
 }
 
@@ -412,7 +420,9 @@ void ForeignGen2ToInternational(Gen2Foreign kind, const uint8_t* cartRam, size_t
     }
     const uint8_t* cart = source.data();
 
-    for (size_t i = 0; i < p.copyCount; i++) memcpy(view + p.copies[i].intl, cart + p.copies[i].cart, p.copies[i].length);
+    for (size_t i = 0; i < p.copyCount; i++)
+        if (p.copies[i].cart + p.copies[i].length <= cartSize)
+            memcpy(view + p.copies[i].intl, cart + p.copies[i].cart, p.copies[i].length);
     for (size_t i = 0; i < p.nameCount; i++) {
         const Gen2Name& n = p.names[i];
         const auto intl = NameToIntl(f, cart + n.cart, n.cartLength, n.maxChars);
@@ -508,7 +518,10 @@ void InternationalToForeignGen2(const uint8_t* view, uint8_t* cart, size_t cartS
 
     for (size_t i = 0; i < p.copyCount; i++) {
         const Gen2Copy& c = p.copies[i];
-        if (Changed(view, map, c.intl, c.length)) { memcpy(cart + c.cart, view + c.intl, c.length); any = true; }
+        if (c.cart + c.length <= cartSize && Changed(view, map, c.intl, c.length)) {
+            memcpy(cart + c.cart, view + c.intl, c.length);
+            any = true;
+        }
     }
     for (size_t i = 0; i < p.nameCount; i++) {
         const Gen2Name& n = p.names[i];

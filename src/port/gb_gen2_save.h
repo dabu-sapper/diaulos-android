@@ -1,5 +1,5 @@
 #pragma once
-// Japanese and Korean Pokémon Gold/Silver/Crystal cartridges for the US Stadium 2.
+// Japanese and Korean Pokémon Gold/Silver and Japanese Crystal cartridges for the US Stadium 2.
 //
 // The US Stadium 2 only reads the international battery-RAM layout of Gold/Silver/Crystal (11-byte names, 14 boxes of
 // 20 Pokémon), and only accepts a cartridge whose header has destination code 1. The Transfer Pak (transfer_pak.cpp)
@@ -27,7 +27,7 @@
 
 namespace Port {
 
-enum class Gen2Foreign { None, JapaneseGoldSilver, KoreanGoldSilver };
+enum class Gen2Foreign { None, JapaneseGoldSilver, KoreanGoldSilver, JapaneseCrystal };
 const char* Gen2ForeignName(Gen2Foreign kind);
 
 // Which foreign Gold/Silver/Crystal this ROM (its header at least) is, None for any other cartridge.
@@ -48,7 +48,7 @@ struct Gen2SaveMap {
     bool usedBackup = false;                               // the cartridge's main save was damaged; the view is its backup
 };
 
-// Cartridge battery RAM -> international layout (32 KB, kGen2ViewSize), with valid checksums when the cartridge's
+// Cartridge battery RAM (32 KB; Japanese Crystal 64 KB) -> international layout (32 KB, kGen2ViewSize), with valid checksums when the cartridge's
 // save is valid (main copy, else its backup).
 constexpr size_t kGen2ViewSize = 0x8000;
 void ForeignGen2ToInternational(Gen2Foreign kind, const uint8_t* cart, size_t cartSize, uint8_t* view, Gen2SaveMap& map);
