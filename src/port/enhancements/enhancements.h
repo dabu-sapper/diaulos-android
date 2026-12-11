@@ -88,6 +88,7 @@ typedef struct PortEnhBattleView {
     int32_t viewer; // the side whose own Pokémon are known (0 against the COM), -1 if none
     uint8_t modelReady[2][HU_SIDE_MAX]; // the card's 3D model is drawn into its cell of the side's picture
     uint8_t species[2][HU_SIDE_MAX];    // (the dex number shown while there is no model)
+    uint8_t gender[2][HU_SIDE_MAX];     // the game's func_80064474: 0 genderless, 1 male, 2 female
     uint8_t orderSelect; // the battle order screen's: a 2D screen kept 4:3, so the bars go beside its 4:3 frame
 } PortEnhBattleView;
 // The cards' 3D models (card_models.c) are drawn into one off-screen picture per side, a row of
