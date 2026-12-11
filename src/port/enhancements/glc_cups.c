@@ -82,16 +82,17 @@ s32 Port_GlcCup_Active(void) {
     return Port_Enh_GlcContinuesMode() == 2;
 }
 
+// Each node's cup, by the gym leader it holds (Blackthorn's first two trainers fight in the 2nd cup, but the node is
+// Clair's: the 3rd). Index = node (0 unused).
+static const s8 kNodeCup[21] = {
+    -1, 0, 0, 0, 1, 1, 1, 2, 2, 2, // Violet, Azalea, Goldenrod | Ecruteak, Cianwood, Olivine | Rocket, Mahogany, Blackthorn
+    4, 4,                           // Elite Four, Lance
+    3, 3, 3, 3, 3, 3, 3, 3,         // Surge, Sabrina, Misty, Erika, Janine, Brock, Blaine, Blue
+    4,                              // Red
+};
+
 static s32 CupOfNode(s32 node) {
-    s32 c, i;
-    for (c = 0; c < CUP_COUNT; c++) {
-        for (i = 0; i < CUP_FIGHTS; i++) {
-            if (kCups[c][i].node == node) {
-                return c;
-            }
-        }
-    }
-    return -1;
+    return node >= 1 && node <= 20 ? kNodeCup[node] : -1;
 }
 
 static s32 CupOfGym(s32 gym) {

@@ -481,9 +481,12 @@ void func_80067B8C(void) {
                 case 2:
                     if (func_8006AC90() != 0 && Port_GlcCup_Active()) {
                         // PORT: the castle's Cup format (glc_cups.c): a cup cleared. The 3rd ends Johto (its clear
-                        // scene, then the Kanto map), the 4th Kanto (its clear scene); the others go back to the map
+                        // scene, then the Kanto map), the 4th Kanto (its clear scene, then White City, as after Red); the
+                        // others go back to the map
                         s32 cup = Port_GlcCup_Cleared(func_8006A424(), func_8006A388());
-                        var_s6 = func_8006A424();
+                        // (the map's "just cleared" gym: the 5th cup's is the Elite Four's, whose return would play
+                        // Lance's "even the ELITE FOUR couldn't stop you" scene, so it reports none)
+                        var_s6 = cup == 4 ? -1 : func_8006A424();
                         func_8006AC4C(0);
                         func_8006B7D8(0);
                         state = (cup == 2 || cup == 3) ? 0xC : 2;
