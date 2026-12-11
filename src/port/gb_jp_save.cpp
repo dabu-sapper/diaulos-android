@@ -74,6 +74,7 @@ uint8_t EncodeIntl(char c) {
         case '?': return 0xE6;
         case '!': return 0xE7;
         case '.': return 0xE8;
+        case '&': return 0xE9; // Gold/Silver/Crystal only
         case '\x01': return 0xEF;
         case '\x02': return 0xF5;
         default: return 0;
@@ -287,13 +288,14 @@ Mon MonToJp(const Mon& intl, const GbJpSaveMap& map) {
 namespace {
 // Romaji of a Japanese name, in Hepburn or Nihon-shiki. 'ends' gets the length of 'out' after each whole syllable
 // (a small ッ belongs to the syllable after it), so that a name can be shortened without cutting a syllable in half.
-std::string Romanize(const uint8_t* jp, bool nihonShiki, std::vector<size_t>& ends) {
+std::string Romanize(const uint8_t* jp, size_t length, bool nihonShiki, std::vector<size_t>& ends) {
     std::string out;  // ASCII, with \x01 = ♂ and \x02 = ♀
     std::string last; // the last syllable
     bool sokuon = false;
     std::string text;
     ends.clear();
-    for (int i = 0; i < 6 && jp[i] != kEnd; i++) {
+    for (size_t i = 0; i < length && jp[i] != kEnd; i++) {
+        if (jp[i] == 0x4E) { out += '\n'; last.clear(); sokuon = false; ends.push_back(out.size()); continue; } // line break (mail)
         const Kana kind = Classify(jp[i], text);
         if (kind == Kana::Syllable && nihonShiki) ToNihonShiki(text);
         switch (kind) {
@@ -345,9 +347,9 @@ std::array<uint8_t, 11> JapaneseNameToInternational(const uint8_t* jp, int maxCh
     // (SISISISISI; FU and JI stay). If that is still too long, it is cut to one letter less than the field and ends
     // in "." to show it was cut (a 7-letter trainer name: シシシシシ -> SISISI.).
     std::vector<size_t> ends;
-    std::string out = Romanize(jp, false, ends);
+    std::string out = Romanize(jp, 6, false, ends);
     if (out.size() > limit) {
-        out = Romanize(jp, true, ends);
+        out = Romanize(jp, 6, true, ends);
         if (out.size() > limit) {
             out.resize(limit - 1);
             out += '.';
@@ -361,12 +363,17 @@ std::array<uint8_t, 11> JapaneseNameToInternational(const uint8_t* jp, int maxCh
     return result;
 }
 
-std::array<uint8_t, 6> InternationalNameToJapanese(const uint8_t* intl) {
+std::string JapaneseTextToRomaji(const uint8_t* jp, size_t length) {
+    std::vector<size_t> ends;
+    return Romanize(jp, length, false, ends);
+}
+
+std::vector<uint8_t> RomajiToJapanese(const std::string& s, size_t maxKana) {
     static const std::vector<KanaCode> table = BuildReverse();
-    std::string s = DecodeIntl(intl, 11);
     std::vector<uint8_t> out;
-    auto push = [&](uint8_t c) { if (out.size() < 5) out.push_back(c); };
-    for (size_t i = 0; i < s.size() && out.size() < 5;) {
+    auto push = [&](uint8_t c) { if (out.size() < maxKana) out.push_back(c); };
+    for (size_t i = 0; i < s.size() && out.size() < maxKana;) {
+        if (s[i] == '\n') { push(0x4E); i++; continue; }
         const char c = s[i];
         if (c == ' ') { push(0x7F); i++; continue; }
         if (c == '-') { push(0xE3); i++; continue; }
@@ -401,10 +408,34 @@ std::array<uint8_t, 6> InternationalNameToJapanese(const uint8_t* intl) {
             if (syllable == k.romaji) { push(k.first); break; }
         i++;
     }
+    return out;
+}
+
+std::array<uint8_t, 6> InternationalNameToJapanese(const uint8_t* intl) {
+    const std::vector<uint8_t> out = RomajiToJapanese(DecodeIntl(intl, 11), 5);
     std::array<uint8_t, 6> result;
     result.fill(kEnd);
     std::copy(out.begin(), out.end(), result.begin());
     return result;
+}
+
+std::string InternationalTextToAscii(const uint8_t* intl, size_t length) {
+    std::string out;
+    for (size_t i = 0; i < length && intl[i] != kEnd; i++) {
+        if (intl[i] == 0x4E) out += '\n';
+        else out += DecodeIntl(intl + i, 1);
+    }
+    return out;
+}
+
+size_t EncodeInternationalText(const std::string& text, uint8_t* out, size_t capacity) {
+    size_t n = 0;
+    for (char c : text) {
+        if (n == capacity) break;
+        if (c == '\n') out[n++] = 0x4E;
+        else if (uint8_t e = EncodeIntl(c)) out[n++] = e;
+    }
+    return n;
 }
 
 bool IsJapaneseGen1Rom(const uint8_t* rom, size_t size) {

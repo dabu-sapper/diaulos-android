@@ -1,0 +1,203 @@
+#!/usr/bin/env python3 -I
+"""Writes src/port/gb_gen2_layouts.inc: how a foreign Gold/Silver/Crystal save maps onto the international one that
+the US Stadium 2 reads, field by field, from the games' disassemblies.
+
+Usage: tools/gb_layout/gen_gen2_layouts.py <out.inc> PAIR...
+  PAIR = <C name>:<cartridge repo>:<define>:<international repo>:<define>
+  e.g.  kJapaneseGoldSilver:/src/pokesilver:_GOLD:/src/pokegold:_GOLD
+
+Repos are pret-style disassemblies (pret/pokegold, pret/pokecrystal; Japanese Gold/Silver: Narishma-gb/pokesilver).
+Nothing in them is built or run: tools/gb_layout/rgbds_layout.py reads ram/*.asm and the constants with a small
+RGBDS evaluator, and layout.link places the SRAM sections.
+
+Every save field the international layout has is matched by its label:
+  - same size on both sides: copied as it is (neighbouring copies are merged);
+  - a name (…Name, …Nickname, …OT, …Author) of a different size: converted by name (a trainer name holds 7 letters,
+    a nickname 10);
+  - the structures with their own conversion (party, PC boxes, box names, mail messages, Magikarp record, the
+    daylight-saving fields only the international games have): listed as offsets for gb_gen2_save.cpp.
+Anything else that differs stops the generator, so a layout difference is never silently copied.
+"""
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def layout(repo, define):
+    out = subprocess.run([sys.executable, "-I", os.path.join(HERE, "rgbds_layout.py"), repo, "--define", define],
+                         capture_output=True, text=True, check=True).stdout
+    secs, labels = {}, {}
+    for line in out.splitlines():
+        a = line.split("\t")
+        if a[0] == "SECTION":
+            secs[a[1]] = int(a[2], 16)
+        else:
+            labels[a[0]] = (a[1], int(a[2], 16))
+    base = {}
+    bank = addr = None
+    for raw in open(os.path.join(repo, "layout.link"), encoding="utf-8"):
+        line = raw.split(";")[0].strip()
+        m = re.match(r"^SRAM\s+\$([0-9a-fA-F]+)", line)
+        if m:
+            bank, addr = int(m.group(1), 16), 0xA000
+            continue
+        if re.match(r"^(ROM0|ROMX|VRAM|WRAM0|WRAMX|HRAM|OAM)\b", line):
+            bank = None
+            continue
+        if bank is None:
+            continue
+        m = re.match(r"^org\s+\$([0-9a-fA-F]+)", line)
+        if m:
+            addr = int(m.group(1), 16)
+            continue
+        m = re.match(r'^"([^"]+)"', line)
+        if m:
+            base[m.group(1)] = bank * 0x2000 + (addr - 0xA000)
+            addr += secs.get(m.group(1), 0)
+    sram = {n: base[s] + o for n, (s, o) in labels.items() if s in base}
+
+    def wmap(start, end, saved):
+        sec, s0 = labels[start]
+        e = labels[end][1]
+        for n, (s, o) in labels.items():
+            if s == sec and s0 <= o <= e and n.startswith("w"):
+                sram.setdefault(n, sram[saved] + o - s0)
+    wmap("wPlayerData", "wPlayerDataEnd", "sPlayerData")
+    wmap("wCurMapData", "wCurMapDataEnd", "sCurMapData")
+    wmap("wPokemonData", "wPokemonDataEnd", "sPokemonData")
+    return sram
+
+
+def spans(sram):
+    offsets = sorted(set(sram.values()))
+    nxt = {a: b for a, b in zip(offsets, offsets[1:])}
+    return {n: (o, nxt.get(o, o) - o) for n, o in sram.items()}
+
+
+def canonical(names):
+    """Of several labels at one offset, the one that names the field (not a struct start or end marker)."""
+    def rank(n):
+        bad = n.endswith("End") or n.endswith("BoxEnd") or re.search(r"(Data|Data\d)$", n) is not None
+        return (bad, len(n))
+    return sorted(names, key=rank)[0]
+
+
+NAME = re.compile(r"(Name|Nickname|OT|Author)$")
+# Fields gb_gen2_save.cpp converts itself, and scratch space that only matters while the game runs.
+SPECIAL = [r"^wParty(Count|Species|End|Mon)", r"^wBoxNames$", r"^wDST", r"^wBestMagikarpLength", r"Mail",
+           r"^sMailbox\d", r"^sPlayerData\d$", r"^sCheckValue"]
+# Same structure on both sides, followed by padding of a different size: the international length is copied.
+SAME_STRUCT = {"sMysteryGiftTrainer"}  # 1 + 6 * (species, level, 4 moves) + 1; Japanese G/S pad it with 5 bytes
+SCRATCH_AFTER = "wMagikarpRecordHoldersName"  # the rest of wPokemonData is link/battle scratch (a union)
+
+
+def pair(cart_repo, cart_def, intl_repo, intl_def):
+    cart, intl = layout(cart_repo, cart_def), layout(intl_repo, intl_def)
+    cs, isp = spans(cart), spans(intl)
+    regions = [(intl["sOptions"], intl["sChecksum"]),
+               (intl["sPartyMail"], intl["sBackupMysteryGiftItemEnd"])]
+    scratch = (intl[SCRATCH_AFTER] + isp[SCRATCH_AFTER][1], intl["wPokemonDataEnd"])
+    by_offset = {}
+    for n, o in intl.items():
+        by_offset.setdefault(o, []).append(n)
+    copies, names, problems = [], [], []
+    for lo, hi in regions:
+        for o in sorted(by_offset):
+            if not lo <= o < hi or scratch[0] <= o < scratch[1]:
+                continue
+            n = canonical([x for x in by_offset[o] if isp[x][1] > 0] or by_offset[o])
+            size = isp[n][1]
+            if size == 0 or any(re.search(p, n) for p in SPECIAL):
+                continue
+            if n in cs and (cs[n][1] == size or (n in SAME_STRUCT and cs[n][1] >= size)):
+                copies.append([cs[n][0], o, size, n])
+            elif n in cs and NAME.search(n):
+                trainer = not n.endswith("Nickname")
+                names.append((cs[n][0], o, cs[n][1], size, 7 if trainer else 10, n))
+            else:
+                problems.append("%s: international 0x%04X (%d bytes), cartridge %s" % (
+                    n, o, size, "0x%04X (%d bytes)" % cs[n] if n in cs else "missing"))
+    if problems:
+        raise SystemExit("unmatched fields:\n  " + "\n  ".join(problems))
+    merged = []
+    for c in sorted(copies, key=lambda c: c[1]):
+        if merged and merged[-1][0] + merged[-1][2] == c[0] and merged[-1][1] + merged[-1][2] == c[1]:
+            merged[-1][2] += c[2]
+        else:
+            merged.append(list(c))
+
+    def mails(sram):
+        out = []
+        for n in sorted((n for n in sram if re.match(r"^s(PartyMon\d+Mail(Backup)?|Mailbox\d+(Backup)?)$", n)), key=lambda n: sram[n]):
+            out.append((sram[n], n))
+        return out
+    cm, im = mails(cart), mails(intl)
+    assert [n for _, n in cm] == [n for _, n in im][:len(cm)] and len(cm) == len(im), "mail lists differ"
+
+    def boxes(sram):
+        out, k = [], 1
+        while "sBox%d" % k in sram:
+            out.append(sram["sBox%d" % k])
+            k += 1
+        return out
+    special = {}
+    for side, s, sp in (("cart", cart, cs), ("intl", intl, isp)):
+        special[side] = {
+            "gameData": s["sGameData"], "gameDataEnd": s["sGameDataEnd"], "checksum": s["sChecksum"],
+            "checkValue1": s["sCheckValue1"], "checkValue2": s["sCheckValue2"],
+            "curBox": s["wCurBox"], "boxNames": s["wBoxNames"], "party": s["wPartyCount"],
+            "currentBox": s["sBox"], "boxes": boxes(s),
+            "magikarp": s.get("wBestMagikarpLength", s.get("wBestMagikarpLengthFeet")),
+            "magikarpInMm": 1 if "wBestMagikarpLength" in s else 0,
+            "mailAuthorOffset": s["sPartyMon1MailAuthor"] - s["sPartyMon1Mail"],
+            "mails": [o for o, _ in (cm if side == "cart" else im)],
+            "backupOptions": s.get("sBackupOptions", 0),
+            "rtcFlags": s["sRTCStatusFlags"], "luckyNumber": s["sLuckyNumberDay"],
+        }
+    return merged, names, special
+
+
+def emit(name, merged, names, special):
+    c, i = special["cart"], special["intl"]
+    lines = ["static const Gen2Copy %sCopies[] = {" % name]
+    for cart, intl, size, label in merged:
+        lines.append("    {0x%04X, 0x%04X, %d}, // %s" % (cart, intl, size, label))
+    lines += ["};", "static const Gen2Name %sNames[] = {" % name]
+    for cart, intl, cl, il, mx, label in names:
+        lines.append("    {0x%04X, 0x%04X, %d, %d, %d}, // %s" % (cart, intl, cl, il, mx, label))
+    lines += ["};"]
+
+    def side(s):
+        boxes = ", ".join("0x%04X" % b for b in s["boxes"])
+        mails = ", ".join("0x%04X" % m for m in s["mails"])
+        return ("{0x%04X, 0x%04X, 0x%04X, 0x%04X, 0x%04X, 0x%04X, 0x%04X, 0x%04X, 0x%04X, %d, {%s}, 0x%04X, %d, %d, {%s}, 0x%04X, 0x%04X, 0x%04X}"
+                % (s["gameData"], s["gameDataEnd"], s["checksum"], s["checkValue1"], s["checkValue2"], s["curBox"],
+                   s["boxNames"], s["party"], s["currentBox"], len(s["boxes"]), boxes, s["magikarp"],
+                   s["magikarpInMm"], s["mailAuthorOffset"], mails, s["backupOptions"], s["rtcFlags"], s["luckyNumber"]))
+    lines += ["static const Gen2Pair %s = {" % name,
+              "    %s," % side(c),
+              "    %s," % side(i),
+              "    %sCopies, sizeof(%sCopies) / sizeof(%sCopies[0])," % (name, name, name),
+              "    %sNames, sizeof(%sNames) / sizeof(%sNames[0])," % (name, name, name),
+              "};", ""]
+    return lines
+
+
+def main(argv):
+    if len(argv) < 3:
+        raise SystemExit(__doc__)
+    out = ["// Generated by tools/gb_layout/gen_gen2_layouts.py from the Gold/Silver/Crystal disassemblies; see there.", ""]
+    for spec in argv[2:]:
+        name, cr, cd, ir, idf = spec.split(":")
+        merged, names, special = pair(cr, cd, ir, idf)
+        out += emit(name, merged, names, special)
+    with open(argv[1], "w", encoding="utf-8") as f:
+        f.write("\n".join(out))
+    print("wrote", argv[1])
+
+
+if __name__ == "__main__":
+    main(sys.argv)

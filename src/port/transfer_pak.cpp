@@ -1,6 +1,7 @@
 #include "file_io.h"
 #include "save_file.h"
 #include "gb_jp_save.h"
+#include "gb_gen2_save.h"
 // Transfer Pak (64GB-Pak) emulation: the libultra osGbpak* calls, served by a Game Boy cartridge held in memory.
 //
 // Configuration (environment):
@@ -11,8 +12,8 @@
 //                               US Stadium requires (on hardware it only accepts the US/English carts). Japanese
 //                               Red/Green/Blue/Yellow are presented as overseas cartridges too (gb_jp_save.h): a 1 MB ROM
 //                               image with an overseas header, and their battery RAM in the international layout,
-//                               converted back on every write. The GB Tower, which runs the Japanese game itself
-//                               (Port_GbPakRawSave), reads and writes the RAM as it is.
+//                               converted back on every write. So are Japanese Gold/Silver (gb_gen2_save.h). The GB
+//                               Tower, which runs the game itself (Port_GbPakRawSave), reads and writes the RAM as it is.
 //
 // The game reaches the cartridge through osGbpakReadWrite with Game Boy bus addresses: 0x0000-0x7FFF read ROM through
 // the cartridge's mapper and write mapper registers, 0xA000-0xBFFF read/write the battery RAM. The mapper (MBC1, MBC3
@@ -55,12 +56,15 @@ struct Cart {
     int64_t rtcEpoch = 0;
     bool rtcFixed = false;
     uint8_t rtcFlags = 0; // halt (bit 6) and day carry (bit 7), as last written
-    // Japanese cartridge: 'ram' is the cartridge's own RAM; Stadium sees 'view', the international layout of it.
-    bool japanese = false;
+    // Foreign (Japanese or Korean) cartridge: 'ram' is the cartridge's own RAM; Stadium sees 'view', the international
+    // layout of it. 'gen2' says which Gold/Silver/Crystal it is (None: Japanese Red/Green/Blue/Yellow).
+    bool foreign = false;
+    Port::Gen2Foreign gen2 = Port::Gen2Foreign::None;
     std::vector<uint8_t> view;
     bool viewValid = false;
     bool viewWritten = false;
     Port::GbJpSaveMap jpMap;
+    Port::Gen2SaveMap gen2Map;
 };
 
 int64_t RtcNow(const Cart& c) {
@@ -122,10 +126,16 @@ uint8_t Sum(const uint8_t* p, size_t n) {
     return static_cast<uint8_t>(~sum);
 }
 
-// The international view of a Japanese cartridge's RAM. Checksums the cartridge fails stay wrong in the view, so that
+// The international view of a foreign cartridge's RAM. Checksums the cartridge fails stay wrong in the view, so that
 // Stadium treats a blank or damaged save as it would on the cartridge.
 void EnsureView(Cart& c) {
     if (c.viewValid) {
+        return;
+    }
+    if (c.gen2 != Port::Gen2Foreign::None) {
+        c.view.assign(Port::kGen2ViewSize, 0);
+        Port::ForeignGen2ToInternational(c.gen2, c.ram.data(), c.ram.size(), c.view.data(), c.gen2Map);
+        c.viewValid = true;
         return;
     }
     c.view.assign(Port::kGbSaveSize, 0);
@@ -145,14 +155,18 @@ void EnsureView(Cart& c) {
     c.viewValid = true;
 }
 
-// After Stadium wrote to the view: the cartridge's RAM in the Japanese layout.
+// After Stadium wrote to the view: the cartridge's RAM in its own layout.
 void ApplyViewWrites(Cart& c) {
     if (!c.viewWritten) {
         return;
     }
     c.viewWritten = false;
     const std::vector<uint8_t> before = c.ram;
-    Port::InternationalSaveToJapanese(c.view.data(), c.ram.data(), c.jpMap);
+    if (c.gen2 != Port::Gen2Foreign::None) {
+        Port::InternationalToForeignGen2(c.view.data(), c.ram.data(), c.ram.size(), c.gen2Map);
+    } else {
+        Port::InternationalSaveToJapanese(c.view.data(), c.ram.data(), c.jpMap);
+    }
     if (c.ram != before) {
         c.ramDirty = true;
     }
@@ -244,9 +258,15 @@ void LoadCarts() {
         if (RegionCompat() && c.ram.size() == Port::kGbSaveSize && Port::IsJapaneseGen1Rom(c.rom.data(), c.rom.size())) {
             c.rom = Port::OverseasRomImage(c.rom);
             c.mbc = c.rom[0x147] == 0x13 ? 3 : c.mbc;
-            c.japanese = true;
+            c.foreign = true;
             fprintf(stderr, "[gbpak] controller %d: Japanese cartridge, presented as an overseas one (%zu KB ROM image, "
                             "international save layout; PORT_GB_REGION_COMPAT=0 to turn off)\n", ch + 1, c.rom.size() / 1024);
+        } else if (RegionCompat() && c.ram.size() == Port::kGen2ViewSize &&
+                   (c.gen2 = Port::DetectForeignGen2(c.rom.data(), c.rom.size())) != Port::Gen2Foreign::None) {
+            c.rom = Port::OverseasGen2RomImage(c.rom);
+            c.foreign = true;
+            fprintf(stderr, "[gbpak] controller %d: Japanese Gold/Silver cartridge, presented as an overseas one "
+                            "(international save layout; PORT_GB_REGION_COMPAT=0 to turn off)\n", ch + 1);
         }
         RtcInit(c);
         c.present = true;
@@ -285,7 +305,7 @@ uint8_t BusRead(Cart& c, uint32_t a, bool raw) {
             return 0xFF;
         }
         size_t off = ((size_t)c.ramBank * 0x2000 + (a - 0xA000)) % c.ram.size();
-        if (c.japanese && !raw) {
+        if (c.foreign && !raw) {
             EnsureView(c);
             return c.view[off];
         }
@@ -340,14 +360,14 @@ void BusWrite(Cart& c, uint32_t a, uint8_t v, bool raw) {
         }
         if (c.ramEnabled && !c.ram.empty()) {
             size_t off = ((size_t)c.ramBank * 0x2000 + (a - 0xA000)) % c.ram.size();
-            if (c.japanese && !raw) {
+            if (c.foreign && !raw) {
                 EnsureView(c);
                 c.view[off] = v;
                 c.viewWritten = true;
                 return;
             }
-            if (c.japanese) {
-                c.viewValid = false; // the Japanese game changed its RAM: rebuild the view on Stadium's next access
+            if (c.foreign) {
+                c.viewValid = false; // the game changed its RAM: rebuild the view on Stadium's next access
             }
             if (c.ram[off] != v) {
                 c.ram[off] = v;
@@ -426,7 +446,7 @@ s32 osGbpakReadWrite(OSPfs* pfs, u16 flag, u16 address, u8* buffer, u16 size) {
     if (c == nullptr) {
         return PFS_ERR_NOPACK;
     }
-    const bool raw = c->japanese && (gRawPfs[pfs->channel] == pfs);
+    const bool raw = c->foreign && (gRawPfs[pfs->channel] == pfs);
     for (u32 i = 0; i < size; i++) {
         if (flag == OS_READ) {
             buffer[i] = BusRead(*c, (u32)address + i, raw);
@@ -488,7 +508,7 @@ s32 osGbpakCheckConnector(OSPfs* pfs, u8* status) {
 }
 
 // The GB Tower's Transfer Pak handle (gb_tower_emulator_7F9A0.c): it loads the cartridge into the Game Boy it runs,
-// so a Japanese cartridge's RAM goes to it as it is, not in the international layout the rest of Stadium reads.
+// so a foreign cartridge's RAM goes to it as it is, not in the international layout the rest of Stadium reads.
 void Port_GbPakRawSave(void* handle) {
     std::lock_guard<std::mutex> g(gLock);
     const OSPfs* pfs = static_cast<const OSPfs*>(handle);

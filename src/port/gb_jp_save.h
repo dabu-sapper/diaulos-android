@@ -54,4 +54,13 @@ bool JapaneseSaveTrainer(const uint8_t* jp, size_t size, std::string& name, unsi
 std::array<uint8_t, 11> JapaneseNameToInternational(const uint8_t* jp, int maxChars);
 std::array<uint8_t, 6> InternationalNameToJapanese(const uint8_t* intl);
 
+// Longer text (mail): Japanese text of up to 'length' bytes in Hepburn romaji ('\n' for a line break, 0x4E), and
+// romaji back to at most maxKana kana.
+std::string JapaneseTextToRomaji(const uint8_t* jp, size_t length);
+std::vector<uint8_t> RomajiToJapanese(const std::string& romaji, size_t maxKana);
+// International-set text as ASCII (upper case, '\n' for 0x4E, '\x01' ♂, '\x02' ♀) and back; Encode returns the bytes
+// written (no terminator).
+std::string InternationalTextToAscii(const uint8_t* intl, size_t length);
+size_t EncodeInternationalText(const std::string& text, uint8_t* out, size_t capacity);
+
 } // namespace Port
