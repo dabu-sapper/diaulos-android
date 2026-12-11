@@ -36,6 +36,10 @@ struct LanguageRomInfo {
     uint32_t gbCharTable;
     // the announcer's comment candidate lists (290C0.c D_80091B90) in this ROM: ROM offset of its copy
     uint32_t commentLists;
+    // the font header and font archive (the US ROM's D_437670, D_437750, D_446E30), when the ROM's fonts replace the
+    // US ones (0: the US fonts). The Japanese fonts have the kana; their header's mode 0 makes the US code read text as
+    // EUC-JP (47580.c func_80046F34 and the two-byte branches of the draw loops, left in the US build).
+    uint32_t fontHeader = 0, fontArchive = 0, fontEnd = 0;
 };
 
 constexpr LanguageRomInfo kLanguageRoms[] = {
@@ -51,6 +55,10 @@ constexpr LanguageRomInfo kLanguageRoms[] = {
     // Pokemon Stadium 2 (Italy), NP3I
     { "it", "4926db649c76521f61ae51c13e452a2c8001354c", 0x4385C0, 0x86CA0, 0x87270, 0x87360, 0x87C00, 0x1366F60,
       0x4AE3F0, 0x510780, 0x80097580, 0x92AD0 },
+    // Pokemon Stadium 2 (Japan), NP3J: text, worded pictures and fonts only (its audio tables differ: announcer stays
+    // English). PROTOTYPE (assessment thread): no Japanese GB character table yet, the US one stays.
+    { "ja", "05682e60b13479ca1c54656e5a5b1ee6d099c1a4", 0x436470, 0, 0, 0, 0, 0, 0, 0, 0x80097380, 0, 0x4364C0,
+      0x4365F0, 0x45B640 },
 };
 
 constexpr uint32_t kGbCharTablePointer = 0x80097680; // D_80097680
@@ -311,7 +319,7 @@ std::string Port::LoadLanguageRom(const char* path) {
         if (sha1 == info.sha1) {
             gLangRom = std::move(rom);
             gLang = &info;
-            gLangAudio = true;
+            gLangAudio = info.fontTable != 0;
             fprintf(stderr, "[language] %s ROM %s: text and announcer from it\n", info.code, path);
             return "";
         }
@@ -433,6 +441,15 @@ extern "C" void Port_LangRomPatchResident(void) {
     if (gLangAudio) {
         RemapCommentLists();
     }
+}
+
+// The font header / archive / archive end cartridge address (which 0, 1, 2) in the language ROM, or usAddress
+extern "C" uint32_t Port_LangRomFont(int which, uint32_t usAddress) {
+    if (gLang == nullptr || gLang->fontHeader == 0) {
+        return usAddress;
+    }
+    const uint32_t at[] = { gLang->fontHeader, gLang->fontArchive, gLang->fontEnd };
+    return PORT_LANGUAGE_ROM_BASE + at[which];
 }
 
 extern "C" int Port_LangRomActive(void) {

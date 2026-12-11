@@ -29,6 +29,7 @@ static struct FontItemGroup *sFontItemGroups;
 // PORT: main_pool_push_state is declared in main_pool.h
 // PORT: main_pool_pop_state is declared in main_pool.h
 extern u32 D_437670;
+u32 Port_LangRomFont(s32 which, u32 usAddress); // PORT: language_rom.cpp
 
 // PORT: the font header the decomp keeps at D_80126F58: mode, extra count and bitmap offset bytes, then three u32
 // table pointers (D_80126F5C, D_80126F60, D_80126F64). The pointers are host pointers here, so they live apart.
@@ -46,7 +47,9 @@ u8 *func_80046980(void) {
     main_pool_push_state(0x414E4B50);
     D_80126F50 = NULL;
     D_80126F58[0] = 0xFF;
-    blob = func_800042C0((u8 *)&D_437670, (u8 *)&D_437750, 0, 0);
+    // PORT: a language ROM's fonts (the Japanese ROM's kana; language_rom.h)
+    blob = func_800042C0((u8 *)(uintptr_t)Port_LangRomFont(0, (u32)(uintptr_t)&D_437670),
+                         (u8 *)(uintptr_t)Port_LangRomFont(1, (u32)(uintptr_t)&D_437750), 0, 0);
     if (blob != NULL) {
         // the ROM header: u8 mode, u8 extraCount, u16 bitmap offset, then three big-endian table offsets
         _bcopy(blob, D_80126F58, 4);
@@ -486,7 +489,8 @@ void func_80047444(s32 arg0) {
 extern u32 D_446E30;
 // PORT: BinArchive_Open is declared in port_types.h
 void *func_80047524(void) {
-    return BinArchive_Open(&D_437750, &D_446E30, 1, 1);
+    return BinArchive_Open((void *)(uintptr_t)Port_LangRomFont(1, (u32)(uintptr_t)&D_437750),
+                           (void *)(uintptr_t)Port_LangRomFont(2, (u32)(uintptr_t)&D_446E30), 1, 1); // PORT
 }
 
 // PORT: func_80004B4C is declared in port_types.h
