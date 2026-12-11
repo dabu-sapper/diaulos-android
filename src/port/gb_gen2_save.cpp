@@ -1,4 +1,5 @@
 #include "gb_gen2_save.h"
+#include "gb_mon_origin.h"
 #include "gb_jp_save.h"
 #include "gb_kr_names.h"
 #include <algorithm>
@@ -249,9 +250,18 @@ Mon MonToWestern(const CartGame& f, const Mon& cart, Gen2SaveMap& map) {
     std::vector<uint8_t> names = cart.nick;
     names.insert(names.end(), cart.ot.begin(), cart.ot.end());
     map.mons.emplace(MonKey(m), names);
+    RecordGbMonOrigin("2" + MonKey(m), f.korean ? GbScript::Korean : GbScript::Japanese, cart.nick, cart.ot);
     map.nicks.emplace(NameKey(m.nick), cart.nick);
     map.ots.emplace(NameKey(m.ot), cart.ot);
     return m;
+}
+
+// The OT a Japanese cartridge gives a Pokémon from a western or Korean one: セイヨウ ("the West") or カンコク ("Korea").
+std::vector<uint8_t> JapaneseOriginOt(GbScript origin, int length) {
+    const auto kana = RomajiToJapanese(origin == GbScript::Korean ? "KANKOKU" : "SEIYOU", static_cast<size_t>(length - 1));
+    std::vector<uint8_t> out(static_cast<size_t>(length), kEnd);
+    std::copy(kana.begin(), kana.end(), out.begin());
+    return out;
 }
 
 Mon MonFromWestern(const CartGame& f, const Mon& western, const Gen2SaveMap& map) {
@@ -262,7 +272,24 @@ Mon MonFromWestern(const CartGame& f, const Mon& western, const Gen2SaveMap& map
         m.ot.assign(known->second.begin() + f.nameLength, known->second.end());
         return m;
     }
+    // A Pokémon this cartridge didn't present: the trade rules in gb_mon_origin.h.
+    const GbMonOrigin origin = FindGbMonOrigin("2" + MonKey(western));
+    const GbScript script = f.korean ? GbScript::Korean : GbScript::Japanese;
+    if (origin.script == script && static_cast<int>(origin.nick.size()) == f.nameLength &&
+        static_cast<int>(origin.ot.size()) == f.nameLength) {
+        m.nick = origin.nick;
+        m.ot = origin.ot;
+        return m;
+    }
     const int species = Species(western);
+    if (!f.korean) {
+        m.nick.assign(f.nameLength, kEnd);
+        if (western.listSpecies == kEggSpecies) std::copy(f.eggName.begin(), f.eggName.end(), m.nick.begin());
+        else if (species) memcpy(m.nick.data(), f.speciesName(species), std::min(f.speciesNameLength, f.nameLength - 1));
+        else m.nick = NameFromWestern(f, western.nick.data(), f.nameLength);
+        m.ot = JapaneseOriginOt(origin.script, f.nameLength);
+        return m;
+    }
     if (auto n = map.nicks.find(NameKey(western.nick)); n != map.nicks.end()) {
         m.nick = n->second;
     } else if (western.listSpecies == kEggSpecies) {

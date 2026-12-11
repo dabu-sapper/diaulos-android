@@ -1,7 +1,7 @@
 // Checks the Japanese and Korean Game Boy name romanization (src/port/gb_jp_save.cpp, src/port/gb_kr_names.cpp).
 // Build and run from the repository root:
 //   clang++ -std=c++17 -Isrc/port tools/test_gb_names.cpp src/port/gb_jp_save.cpp src/port/gb_kr_names.cpp \
-//       -o /tmp/test_gb_names && /tmp/test_gb_names
+//       src/port/gb_mon_origin.cpp -o /tmp/test_gb_names && /tmp/test_gb_names
 #include "gb_jp_save.h"
 #include "gb_kr_names.h"
 #include <cstdio>

@@ -35,7 +35,6 @@ std::vector<uint8_t> WesternRomImage(const std::vector<uint8_t>& rom);
 struct GbJpSaveMap {
     std::array<uint8_t, 11> player{}, rival{};             // the names as presented
     std::map<std::string, std::array<uint8_t, 12>> mons;   // Pokémon key + presented nickname/OT -> Japanese nickname+OT
-    std::map<std::string, std::array<uint8_t, 6>> nicks, ots; // presented name -> Japanese name
     int overflowSplit[4] = {};                              // Pokémon of box 9+j that came from Japanese box 2j+1
     uint8_t currentBox = 0;                                 // Japanese current box byte
 };

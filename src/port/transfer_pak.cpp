@@ -260,13 +260,13 @@ void LoadCarts() {
             c.mbc = c.rom[0x147] == 0x13 ? 3 : c.mbc;
             c.japaneseOrKorean = true;
             fprintf(stderr, "[gbpak] controller %d: Japanese cartridge, presented as a western one (%zu KB ROM image, "
-                            "western save layout; PORT_GB_REGION_COMPAT=0 to turn off)\n", ch + 1, c.rom.size() / 1024);
+                            "save in the western layout; PORT_GB_REGION_COMPAT=0 to turn off)\n", ch + 1, c.rom.size() / 1024);
         } else if (RegionCompat() && (c.ram.size() == Port::kGen2ViewSize || c.ram.size() == 2 * Port::kGen2ViewSize) &&
                    (c.gen2 = Port::DetectGen2Cart(c.rom.data(), c.rom.size())) != Port::Gen2Cart::None) {
             c.rom = Port::WesternGen2RomImage(c.rom);
             c.japaneseOrKorean = true;
             fprintf(stderr, "[gbpak] controller %d: %s cartridge, presented as a western one "
-                            "(western save layout; PORT_GB_REGION_COMPAT=0 to turn off)\n", ch + 1,
+                            "(save in the western layout; PORT_GB_REGION_COMPAT=0 to turn off)\n", ch + 1,
                     Port::Gen2CartName(c.gen2));
         }
         RtcInit(c);

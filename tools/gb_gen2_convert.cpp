@@ -8,7 +8,7 @@
 //                                                 it exists, else made from zeroes)
 // Build from the repository root:
 //   clang++ -std=c++17 -Isrc/port tools/gb_gen2_convert.cpp src/port/gb_gen2_save.cpp src/port/gb_jp_save.cpp \
-//       src/port/gb_kr_names.cpp -o /tmp/gb_gen2_convert
+//       src/port/gb_kr_names.cpp src/port/gb_mon_origin.cpp -o /tmp/gb_gen2_convert
 #include "gb_gen2_save.h"
 #include <cstdio>
 #include <cstring>

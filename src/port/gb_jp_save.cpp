@@ -1,4 +1,5 @@
 #include "gb_jp_save.h"
+#include "gb_mon_origin.h"
 #include <algorithm>
 #include <cstring>
 
@@ -246,11 +247,8 @@ Mon MonToWestern(const Mon& jp, GbJpSaveMap& map) {
     memcpy(names.data(), jp.nick, 6);
     memcpy(names.data() + 6, jp.ot, 6);
     map.mons.emplace(MonKey(m, m.nick, m.ot), names);
-    std::array<uint8_t, 6> j;
-    memcpy(j.data(), jp.nick, 6);
-    map.nicks.emplace(std::string(reinterpret_cast<const char*>(m.nick), 11), j);
-    memcpy(j.data(), jp.ot, 6);
-    map.ots.emplace(std::string(reinterpret_cast<const char*>(m.ot), 11), j);
+    RecordGbMonOrigin("1" + MonKey(m, m.nick, m.ot), GbScript::Japanese, std::vector<uint8_t>(jp.nick, jp.nick + 6),
+                      std::vector<uint8_t>(jp.ot, jp.ot + 6));
     return m;
 }
 
@@ -264,22 +262,19 @@ Mon MonToJp(const Mon& western, const GbJpSaveMap& map) {
         memcpy(m.ot, known->second.data() + 6, 6);
         return m;
     }
-    const std::string nick(reinterpret_cast<const char*>(western.nick), 11), ot(reinterpret_cast<const char*>(western.ot), 11);
+    // A Pokémon this cartridge didn't present (gb_mon_origin.h): another Japanese cartridge's keeps its names; one
+    // from a western cartridge gets the Japanese species name and the OT セイヨウ ("the West").
+    const GbMonOrigin origin = FindGbMonOrigin("1" + MonKey(western, western.nick, western.ot));
+    if (origin.script == GbScript::Japanese && origin.nick.size() == 6 && origin.ot.size() == 6) {
+        memcpy(m.nick, origin.nick.data(), 6);
+        memcpy(m.ot, origin.ot.data(), 6);
+        return m;
+    }
     const int species = SpeciesIndex(western);
-    if (auto n = map.nicks.find(nick); n != map.nicks.end()) {
-        memcpy(m.nick, n->second.data(), 6);
-    } else if (species && DecodeWestern(western.nick, 11) == DecodeWestern(kSpeciesNameWestern[species - 1], 10)) {
-        memcpy(m.nick, kSpeciesNameJp[species - 1], 5);
-    } else {
-        const auto j = WesternNameToJapanese(western.nick);
-        if (j[0] == kEnd && species) memcpy(m.nick, kSpeciesNameJp[species - 1], 5);
-        else memcpy(m.nick, j.data(), 6);
-    }
-    if (auto o = map.ots.find(ot); o != map.ots.end()) {
-        memcpy(m.ot, o->second.data(), 6);
-    } else {
-        memcpy(m.ot, WesternNameToJapanese(western.ot).data(), 6);
-    }
+    if (species) memcpy(m.nick, kSpeciesNameJp[species - 1], 5);
+    else memcpy(m.nick, WesternNameToJapanese(western.nick).data(), 6);
+    const auto ot = RomajiToJapanese("SEIYOU", 5);
+    std::copy(ot.begin(), ot.end(), m.ot);
     return m;
 }
 
