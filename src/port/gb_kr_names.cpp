@@ -1,4 +1,6 @@
 #include "gb_kr_names.h"
+#include <algorithm>
+#include <cstring>
 #include <vector>
 
 namespace Port {
@@ -273,24 +275,34 @@ std::array<uint8_t, 11> KoreanNameToInternational(const uint8_t* kr, size_t byte
     return result;
 }
 
-std::array<uint8_t, 11> InternationalNameToKorean(const uint8_t* intl) {
-    std::array<uint8_t, 11> result;
-    result.fill(kEnd);
-    size_t n = 0;
+std::vector<uint8_t> InternationalTextToKorean(const uint8_t* intl, size_t length, size_t maxBytes) {
+    std::vector<uint8_t> out;
     auto put = [&](std::initializer_list<uint8_t> bytes) {
-        if (n + bytes.size() > 10) return;
-        for (uint8_t b : bytes) result[n++] = b;
+        if (out.size() + bytes.size() > maxBytes) return;
+        out.insert(out.end(), bytes);
     };
-    for (int i = 0; i < 11 && intl[i] != kEnd; i++) {
+    for (size_t i = 0; i < length && intl[i] != kEnd; i++) {
         const uint8_t c = intl[i];
         if ((c >= 0x80 && c <= 0x99) || (c >= 0xA0 && c <= 0xB9) || c >= 0xF6 || c == 0x7F || c == 0xEF || c == 0xF5 ||
-            c == 0xF1 || c == 0xF3)
+            c == 0xF1 || c == 0xF3 || c == 0x4E)
             put({c});
         else if (c == 0xE3) put({0x0B, 0x68}); // -
         else if (c == 0xE6) put({0x0B, 0x67}); // ?
         else if (c == 0xE7) put({0x0B, 0x66}); // !
         else if (c == 0xE8 || c == 0xF2) put({0x0B, 0x6C}); // .
     }
+    return out;
+}
+
+std::array<uint8_t, 11> InternationalNameToKorean(const uint8_t* intl) {
+    std::array<uint8_t, 11> result;
+    result.fill(kEnd);
+    uint8_t name[11];
+    memcpy(name, intl, 11);
+    for (uint8_t& c : name)
+        if (c == 0x4E) c = 0x7F;
+    const auto bytes = InternationalTextToKorean(name, 11, 10);
+    std::copy(bytes.begin(), bytes.end(), result.begin());
     return result;
 }
 

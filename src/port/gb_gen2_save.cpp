@@ -38,34 +38,70 @@ constexpr int kBoxMonSize = 32, kPartyMonSize = 48;
 constexpr int kIntlNameLength = 11, kIntlBoxCap = 20, kIntlBoxNameLength = 9;
 
 // ---- what differs between the foreign games ----
+// A block of the main save that the game keeps a backup copy of.
+struct BackupBlock {
+    uint16_t main, backup, length;
+    bool summed; // part of the backup checksum
+};
 struct Foreign {
     const Gen2Pair* pair;
-    int nameLength;  // bytes of a name field (with its terminator)
-    int boxCap;      // Pokémon per box
+    bool korean;
+    int nameLength;    // bytes of a name field (with its terminator)
+    int boxCap;        // Pokémon per box
+    int boxNameLength; // bytes of a box name (with its terminator)
     const uint8_t* speciesName(int species) const { return speciesNames + (species - 1) * speciesNameLength; }
     const uint8_t* speciesNames;
     int speciesNameLength;
     std::vector<uint8_t> eggName;
+    std::vector<uint8_t> defaultBoxName; // followed by the box number in digits
+    // The backup copy: these blocks, and either its own checksum (backupChecksum, with check values 0x63/0x7F at
+    // backupCheckValue1/2) or, when backupChecksum is 0, a mirror of the whole main copy with its checksum.
+    std::vector<BackupBlock> backup;
+    uint16_t backupChecksum, backupCheckValue1, backupCheckValue2;
 };
 
 const Foreign& ForeignOf(Gen2Foreign kind) {
-    static const Foreign japanese{&kJapaneseGoldSilver, 6, 30, &kGen2SpeciesNameJp[0][0], 5, {0x8F, 0x9D, 0x09}}; // タマゴ
+    // Japanese: the main copy 0x2000-0x2D0F mirrored at 0x7200 (pokesilver SaveBackupData)
+    static const Foreign japanese{&kJapaneseGoldSilver, false, 6, 30, 9, &kGen2SpeciesNameJp[0][0], 5,
+                                  {0x8F, 0x9D, 0x09},       // タマゴ
+                                  {0x1C, 0xAC, 0x87, 0x8C}, // ボックス (pokesilver SetDefaultBoxNames, full-width digit)
+                                  {{0x2000, 0x7200, 0x0D10, false}}, 0, 0, 0};
+    // Korean: the blocks the Korean ROM's SaveBackupOptions/PlayerData/PokemonData copy, summed by its
+    // SaveBackupChecksum into 0x7E6B (code at ROM 0x14E2F-0x14EF0); egg name 알 (ROM 0xE016), default box name 박스N
+    // (ROM 0x5D8E)
+    static const Foreign korean{&kKoreanGoldSilver, true, 11, 20, 17, &kGen2SpeciesNameKr[0][0], 10,
+                                {0x06, 0xCB},
+                                {0x04, 0xDA, 0x06, 0x4A},
+                                {{0x2000, 0x7E30, 0x008, false},
+                                 {0x23D1, 0x106B, 0x4C9, true},
+                                 {0x28CC, 0x1534, 0x4DF, true},
+                                 {0x2009, 0x1A13, 0x226, true},
+                                 {0x222F, 0x3DD8, 0x1A2, true},
+                                 {0x289A, 0x7E39, 0x032, true}},
+                                0x7E6B, 0x7E38, 0x7E6D};
     switch (kind) {
+        case Gen2Foreign::KoreanGoldSilver: return korean;
         default: return japanese;
     }
 }
 
 // A cartridge name (up to 'length' bytes) as an international one of at most maxChars letters.
-std::array<uint8_t, 11> NameToIntl(const Foreign&, const uint8_t* name, int length, int maxChars) {
+std::array<uint8_t, 11> NameToIntl(const Foreign& f, const uint8_t* name, int length, int maxChars) {
+    if (f.korean) return KoreanNameToInternational(name, static_cast<size_t>(length), maxChars);
     uint8_t buffer[11];
     memset(buffer, kEnd, sizeof buffer);
     memcpy(buffer, name, std::min(length, 10));
     return JapaneseNameToInternational(buffer, maxChars);
 }
 // An international name in the cartridge's character set, 'length' bytes.
-std::vector<uint8_t> NameFromIntl(const Foreign&, const uint8_t* intl, int length) {
-    const auto j = InternationalNameToJapanese(intl);
+std::vector<uint8_t> NameFromIntl(const Foreign& f, const uint8_t* intl, int length) {
     std::vector<uint8_t> out(static_cast<size_t>(length), kEnd);
+    if (f.korean) {
+        const auto k = InternationalNameToKorean(intl);
+        std::copy(k.begin(), k.begin() + std::min<int>(length, 11), out.begin());
+        return out;
+    }
+    const auto j = InternationalNameToJapanese(intl);
     std::copy(j.begin(), j.begin() + std::min<int>(length, 6), out.begin());
     return out;
 }
@@ -91,6 +127,45 @@ void SetChecksum(uint8_t* ram, const Gen2Side& s) {
     const uint16_t sum = Sum16(ram + s.gameData, s.gameDataEnd - s.gameData);
     ram[s.checksum] = static_cast<uint8_t>(sum);
     ram[s.checksum + 1] = static_cast<uint8_t>(sum >> 8);
+}
+
+// ---- the cartridge's backup copy ----
+uint16_t BackupSum(const uint8_t* ram, const Foreign& f) {
+    uint16_t sum = 0;
+    for (const BackupBlock& b : f.backup)
+        if (b.summed) sum = static_cast<uint16_t>(sum + Sum16(ram + b.backup, b.length));
+    return sum;
+}
+bool BackupValid(const uint8_t* ram, const Foreign& f) {
+    if (!f.backupChecksum) { // a mirror of the main copy: its own checksum, moved with it
+        Gen2Side mirror = f.pair->cart;
+        const int delta = f.backup[0].backup - f.backup[0].main;
+        mirror.gameData += delta;
+        mirror.gameDataEnd += delta;
+        mirror.checksum += delta;
+        return ChecksumValid(ram, mirror);
+    }
+    const uint16_t sum = BackupSum(ram, f);
+    return ram[f.backupCheckValue1] == 0x63 && ram[f.backupCheckValue2] == 0x7F &&
+           ram[f.backupChecksum] == (sum & 0xFF) && ram[f.backupChecksum + 1] == (sum >> 8);
+}
+void RestoreFromBackup(uint8_t* ram, const Foreign& f) {
+    for (const BackupBlock& b : f.backup) memcpy(ram + b.main, ram + b.backup, b.length);
+    if (f.backupChecksum) {
+        ram[f.pair->cart.checkValue1] = 0x63;
+        ram[f.pair->cart.checkValue2] = 0x7F;
+        SetChecksum(ram, f.pair->cart);
+    }
+}
+void WriteBackup(uint8_t* ram, const Foreign& f) {
+    for (const BackupBlock& b : f.backup) memcpy(ram + b.backup, ram + b.main, b.length);
+    if (f.backupChecksum) {
+        ram[f.backupCheckValue1] = 0x63;
+        ram[f.backupCheckValue2] = 0x7F;
+        const uint16_t sum = BackupSum(ram, f);
+        ram[f.backupChecksum] = static_cast<uint8_t>(sum);
+        ram[f.backupChecksum + 1] = static_cast<uint8_t>(sum >> 8);
+    }
 }
 
 // ---- Pokémon lists ----
@@ -201,17 +276,45 @@ Mon MonFromIntl(const Foreign& f, const Mon& intl, const Gen2SaveMap& map) {
 }
 
 // ---- box names and mail ----
-// The Japanese games' default box name ボックスN (N a full-width digit) is presented as the international BOXN.
-bool DefaultJapaneseBoxName(const uint8_t* name, int& number) {
-    static const uint8_t prefix[4] = {0x1C, 0xAC, 0x87, 0x8C}; // ボ ッ ク ス
-    if (memcmp(name, prefix, 4) != 0 || name[4] < 0xF7 || name[4] > 0xFF || name[5] != kEnd) return false;
-    number = name[4] - 0xF6;
-    return true;
+// The games' default box name (ボックスN, 박스N; N in digits, 0xF6-0xFF) is presented as the international BOXN.
+bool DefaultBoxName(const Foreign& f, const uint8_t* name, int& number) {
+    const size_t n = f.defaultBoxName.size();
+    if (memcmp(name, f.defaultBoxName.data(), n) != 0) return false;
+    number = 0;
+    size_t i = n;
+    for (; i < static_cast<size_t>(f.boxNameLength) && name[i] >= 0xF6; i++) number = number * 10 + (name[i] - 0xF6);
+    return i > n && i < static_cast<size_t>(f.boxNameLength) && name[i] == kEnd && number >= 1;
 }
+void WriteDefaultBoxName(const Foreign& f, uint8_t* out, int number) {
+    memset(out, kEnd, f.boxNameLength);
+    std::copy(f.defaultBoxName.begin(), f.defaultBoxName.end(), out);
+    size_t i = f.defaultBoxName.size();
+    if (number >= 10) out[i++] = static_cast<uint8_t>(0xF6 + number / 10);
+    out[i] = static_cast<uint8_t>(0xF6 + number % 10);
+}
+
+// A Korean mail message (two lines separated by 0x4E), each line romanized to 16 letters by the name tiers.
+std::string KoreanMailToRomaji(const uint8_t* cart, int length) {
+    std::string text;
+    int start = 0;
+    for (int i = 0; i <= length; i++) {
+        if (i < length && cart[i] != 0x4E && cart[i] != kEnd) continue;
+        if (!text.empty()) text += '\n';
+        text += RomanizeKorean(DecodeKoreanName(cart + start, static_cast<size_t>(i - start)), 16);
+        if (i >= length || cart[i] == kEnd) break;
+        start = i + 1;
+    }
+    for (char& c : text) // ♂/♀ are not in the international mail font's lower half; keep them as letters do
+        if (c == '\x01' || c == '\x02') c = ' ';
+    return text;
+}
+
+int MailSize(const Gen2Side& s, const Foreign* f) { return s.mailAuthorOffset + (f ? f->nameLength : kIntlNameLength) - 1 + 4; }
 
 void MailToIntl(const Foreign& f, const uint8_t* cart, uint8_t* intl, const Gen2Pair& p) {
     // message: up to two lines of 16 letters, separated by 0x4E
-    std::string text = JapaneseTextToRomaji(cart, p.cart.mailAuthorOffset);
+    std::string text = f.korean ? KoreanMailToRomaji(cart, p.cart.mailAuthorOffset - 1)
+                                : JapaneseTextToRomaji(cart, p.cart.mailAuthorOffset);
     const size_t br = text.find('\n');
     std::string line1 = br == std::string::npos ? text : text.substr(0, br);
     std::string line2 = br == std::string::npos ? std::string() : text.substr(br + 1);
@@ -232,12 +335,23 @@ void MailToIntl(const Foreign& f, const uint8_t* cart, uint8_t* intl, const Gen2
 }
 
 void MailFromIntl(const Foreign& f, const uint8_t* intl, uint8_t* cart, const Gen2Pair& p) {
-    std::string text = InternationalTextToAscii(intl, 16);
-    const std::string line2 = InternationalTextToAscii(intl + 17, 16);
-    if (!line2.empty()) text += "\n" + line2;
-    const std::vector<uint8_t> kana = RomajiToJapanese(text, static_cast<size_t>(p.cart.mailAuthorOffset - 1));
     memset(cart, kEnd, p.cart.mailAuthorOffset);
-    std::copy(kana.begin(), kana.end(), cart);
+    if (f.korean) {
+        const size_t room = static_cast<size_t>(p.cart.mailAuthorOffset - 1);
+        std::vector<uint8_t> message = InternationalTextToKorean(intl, 16, room);
+        const std::vector<uint8_t> line2 = InternationalTextToKorean(intl + 17, 16, room);
+        if (!line2.empty() && message.size() + 1 + line2.size() <= room) {
+            message.push_back(0x4E);
+            message.insert(message.end(), line2.begin(), line2.end());
+        }
+        std::copy(message.begin(), message.end(), cart);
+    } else {
+        std::string text = InternationalTextToAscii(intl, 16);
+        const std::string line2 = InternationalTextToAscii(intl + 17, 16);
+        if (!line2.empty()) text += "\n" + line2;
+        const std::vector<uint8_t> kana = RomajiToJapanese(text, static_cast<size_t>(p.cart.mailAuthorOffset - 1));
+        std::copy(kana.begin(), kana.end(), cart);
+    }
     const int cartAuthor = f.nameLength - 1, intlAuthor = kIntlNameLength - 1;
     const auto author = NameFromIntl(f, intl + p.intl.mailAuthorOffset, cartAuthor);
     memcpy(cart + p.cart.mailAuthorOffset, author.data(), cartAuthor);
@@ -252,11 +366,20 @@ int IntlBoxListSize() { return 1 + kIntlBoxCap + 1 + kIntlBoxCap * (kBoxMonSize 
 
 } // namespace
 
+const char* Gen2ForeignName(Gen2Foreign kind) {
+    switch (kind) {
+        case Gen2Foreign::JapaneseGoldSilver: return "Japanese Gold/Silver";
+        case Gen2Foreign::KoreanGoldSilver: return "Korean Gold/Silver";
+        default: return "international";
+    }
+}
+
 Gen2Foreign DetectForeignGen2(const uint8_t* rom, size_t size) {
     if (size < 0x150) return Gen2Foreign::None;
     const char* title = reinterpret_cast<const char*>(rom + 0x134);
     const bool goldSilver = memcmp(title, "POKEMON_GLD", 11) == 0 || memcmp(title, "POKEMON_SLV", 11) == 0;
     if (goldSilver && rom[0x142] == 'J' && rom[0x14A] == 0 && rom[0x149] == 3) return Gen2Foreign::JapaneseGoldSilver;
+    if (goldSilver && rom[0x142] == 'K' && rom[0x149] == 3) return Gen2Foreign::KoreanGoldSilver; // game code AAUK/AAXK
     return Gen2Foreign::None;
 }
 
@@ -283,15 +406,9 @@ void ForeignGen2ToInternational(Gen2Foreign kind, const uint8_t* cartRam, size_t
     if (cartSize < 0x8000) return;
     // The game loads its backup copy when the main one is damaged; so does the view.
     std::vector<uint8_t> source(cartRam, cartRam + cartSize);
-    const size_t mainLength = p.cart.checkValue2 + 1 - 0x2000;
-    if (!ChecksumValid(source.data(), p.cart) && p.cart.backupOptions) {
-        Gen2Side backup = p.cart;
-        const int delta = p.cart.backupOptions - 0x2000;
-        backup.gameData += delta; backup.gameDataEnd += delta; backup.checksum += delta;
-        if (ChecksumValid(source.data(), backup)) {
-            memcpy(source.data() + 0x2000, source.data() + p.cart.backupOptions, mainLength);
-            map.usedBackup = true;
-        }
+    if (!ChecksumValid(source.data(), p.cart) && BackupValid(source.data(), f)) {
+        RestoreFromBackup(source.data(), f);
+        map.usedBackup = true;
     }
     const uint8_t* cart = source.data();
 
@@ -329,9 +446,10 @@ void ForeignGen2ToInternational(Gen2Foreign kind, const uint8_t* cartRam, size_t
         for (size_t i = 0; i < cartBox.size(); i++) {
             const Mon m = MonToIntl(f, cartBox[i], map);
             if (i < static_cast<size_t>(kIntlBoxCap)) boxes[b].push_back(m);
-            else boxes[p.cart.boxCount + b / 2].push_back(m);
+            else boxes[p.cart.boxCount + b / 2].push_back(m); // only Japanese boxes hold more than 20
         }
-        if (b % 2 == 0) map.overflowSplit[b / 2] = static_cast<int>(boxes[p.cart.boxCount + b / 2].size());
+        if (b % 2 == 0 && p.cart.boxCount < p.intl.boxCount)
+            map.overflowSplit[b / 2] = static_cast<int>(boxes[p.cart.boxCount + b / 2].size());
     }
     view[p.intl.curBox] = static_cast<uint8_t>(current);
     for (int k = 0; k < p.intl.boxCount; k++) WriteList(view + p.intl.boxes[k], kIntlBoxCap, kBoxMonSize, kIntlNameLength, boxes[k]);
@@ -344,12 +462,12 @@ void ForeignGen2ToInternational(Gen2Foreign kind, const uint8_t* cartRam, size_t
         char text[16];
         int number;
         if (k < p.cart.boxCount) {
-            const uint8_t* name = cart + p.cart.boxNames + k * kIntlBoxNameLength;
-            if (DefaultJapaneseBoxName(name, number)) {
+            const uint8_t* name = cart + p.cart.boxNames + k * f.boxNameLength;
+            if (DefaultBoxName(f, name, number)) {
                 snprintf(text, sizeof text, "BOX%d", number);
                 EncodeInternationalText(text, out, kIntlBoxNameLength - 1);
             } else {
-                const auto n = NameToIntl(f, name, kIntlBoxNameLength, kIntlBoxNameLength - 1);
+                const auto n = NameToIntl(f, name, f.boxNameLength, kIntlBoxNameLength - 1);
                 memcpy(out, n.data(), kIntlBoxNameLength - 1);
             }
         } else {
@@ -361,7 +479,15 @@ void ForeignGen2ToInternational(Gen2Foreign kind, const uint8_t* cartRam, size_t
     }
 
     // mail
-    for (int i = 0; i < 32; i++) MailToIntl(f, cart + p.cart.mails[i], view + p.intl.mails[i], p);
+    for (int i = 0; i < 32; i++) {
+        MailToIntl(f, cart + p.cart.mails[i], view + p.intl.mails[i], p);
+        const uint8_t* m = view + p.intl.mails[i];
+        map.mails.emplace(std::string(m, m + MailSize(p.intl, nullptr)),
+                          std::vector<uint8_t>(cart + p.cart.mails[i], cart + p.cart.mails[i] + MailSize(p.cart, &f)));
+    }
+    // the mailbox and its backup: a count before their first letter
+    view[p.intl.mails[12] - 1] = cart[p.cart.mails[12] - 1];
+    view[p.intl.mails[22] - 1] = cart[p.cart.mails[22] - 1];
 
     if (ChecksumValid(cart, p.cart)) {
         SetChecksum(view, p.intl);
@@ -376,11 +502,8 @@ void InternationalToForeignGen2(const uint8_t* view, uint8_t* cart, size_t cartS
     if (map.kind == Gen2Foreign::None || cartSize < 0x8000) return;
     const Foreign& f = ForeignOf(map.kind);
     const Gen2Pair& p = *f.pair;
-    const size_t mainLength = p.cart.checkValue2 + 1 - 0x2000;
     const bool mainChanged = Changed(view, map, 0x2000, p.intl.checkValue2 + 1 - 0x2000);
-    if (mainChanged && map.usedBackup) {
-        memcpy(cart + 0x2000, cart + p.cart.backupOptions, mainLength); // the view showed the backup: start from it
-    }
+    if (mainChanged && map.usedBackup) RestoreFromBackup(cart, f); // the view showed the backup: start from it
     bool any = false;
 
     for (size_t i = 0; i < p.copyCount; i++) {
@@ -455,26 +578,34 @@ void InternationalToForeignGen2(const uint8_t* view, uint8_t* cart, size_t cartS
         uint8_t name[11];
         memset(name, kEnd, sizeof name);
         memcpy(name, view + at, kIntlBoxNameLength);
-        uint8_t* out = cart + p.cart.boxNames + k * kIntlBoxNameLength;
+        uint8_t* out = cart + p.cart.boxNames + k * f.boxNameLength;
         const std::string text = InternationalTextToAscii(name, kIntlBoxNameLength);
-        if (text.size() == 4 && text.compare(0, 3, "BOX") == 0 && text[3] >= '1' && text[3] <= '9') {
-            static const uint8_t prefix[4] = {0x1C, 0xAC, 0x87, 0x8C}; // ボックス
-            memset(out, kEnd, kIntlBoxNameLength);
-            memcpy(out, prefix, 4);
-            out[4] = static_cast<uint8_t>(0xF6 + (text[3] - '0'));
+        int number = 0;
+        bool isDefault = text.size() >= 4 && text.size() <= 5 && text.compare(0, 3, "BOX") == 0;
+        for (size_t i = 3; isDefault && i < text.size(); i++) {
+            isDefault = text[i] >= '0' && text[i] <= '9';
+            number = number * 10 + (text[i] - '0');
+        }
+        if (isDefault && number >= 1 && number <= p.cart.boxCount) {
+            WriteDefaultBoxName(f, out, number);
         } else {
-            const auto bytes = NameFromIntl(f, name, kIntlBoxNameLength);
-            memcpy(out, bytes.data(), kIntlBoxNameLength);
+            const auto bytes = NameFromIntl(f, name, f.boxNameLength);
+            memcpy(out, bytes.data(), f.boxNameLength);
         }
         any = true;
     }
 
     // mail Stadium wrote
-    const int intlMailSize = p.intl.mailAuthorOffset + kIntlNameLength - 1 + 4;
+    const int intlMailSize = MailSize(p.intl, nullptr);
     for (int i = 0; i < 32; i++) {
         if (!Changed(view, map, p.intl.mails[i], intlMailSize)) continue;
-        MailFromIntl(f, view + p.intl.mails[i], cart + p.cart.mails[i], p);
+        const uint8_t* m = view + p.intl.mails[i];
+        const auto known = map.mails.find(std::string(m, m + intlMailSize)); // a letter Stadium moved
+        if (known != map.mails.end()) std::copy(known->second.begin(), known->second.end(), cart + p.cart.mails[i]);
+        else MailFromIntl(f, m, cart + p.cart.mails[i], p);
     }
+    for (int i : {12, 22})
+        if (Changed(view, map, p.intl.mails[i] - 1, 1)) cart[p.cart.mails[i] - 1] = view[p.intl.mails[i] - 1];
 
     // checksums and the backup copy. A view whose checksum Stadium left wrong (or broke on purpose) leaves the
     // cartridge's wrong too.
@@ -484,7 +615,7 @@ void InternationalToForeignGen2(const uint8_t* view, uint8_t* cart, size_t cartS
         cart[p.cart.checkValue2] = view[p.intl.checkValue2];
         SetChecksum(cart, p.cart);
         if (!ChecksumValid(view, p.intl)) cart[p.cart.checksum] ^= 0xFF;
-        if (p.cart.backupOptions) memcpy(cart + p.cart.backupOptions, cart + 0x2000, mainLength);
+        WriteBackup(cart, f);
     }
 }
 

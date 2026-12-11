@@ -5,6 +5,8 @@ the US Stadium 2 reads, field by field, from the games' disassemblies.
 Usage: tools/gb_layout/gen_gen2_layouts.py <out.inc> PAIR...
   PAIR = <C name>:<cartridge repo>:<define>:<international repo>:<define>
   e.g.  kJapaneseGoldSilver:/src/pokesilver:_GOLD:/src/pokegold:_GOLD
+  The cartridge repo "korean" derives Korean Gold/Silver from the international one (no disassembly exists; see
+  korean_layout()).
 
 Repos are pret-style disassemblies (pret/pokegold, pret/pokecrystal; Japanese Gold/Silver: Narishma-gb/pokesilver).
 Nothing in them is built or run: tools/gb_layout/rgbds_layout.py reads ram/*.asm and the constants with a small
@@ -94,8 +96,75 @@ SAME_STRUCT = {"sMysteryGiftTrainer"}  # 1 + 6 * (species, level, 4 moves) + 1; 
 SCRATCH_AFTER = "wMagikarpRecordHoldersName"  # the rest of wPokemonData is link/battle scratch (a union)
 
 
+# Korean Gold/Silver has no disassembly. Its save is the international one with these differences, read from the
+# Korean ROM's own save code (SavePlayerData/SaveBackup*/SaveBackupChecksum copy and sum the blocks with literal
+# addresses: player data 0x891 bytes, map data 0x32, Pokemon data 0x4DF) and from where the Korean code addresses each
+# WRAM field compared with the same code in the US ROM:
+#   - no daylight-saving block (wDSTBackupDay..wDST, 6 bytes), 2 fewer padding bytes before wTimeOfDayPal, 32 fewer
+#     after wTradeFlags (ds 33 -> ds 1), 1 fewer after wHappinessStepCount, 3 fewer before wLuckyNumberShowFlag
+#     (ds 22 -> ds 19), 2 fewer after wLastSpawnMapNumber;
+#   - box names of 17 bytes (8 two-byte letters), default 박스N;
+#   - names are 11 bytes as in the international games, but in the Korean character set (two bytes per Hangul);
+#   - mail of 79 bytes (a 65-byte message), so everything after the mail in SRAM bank 0 sits 0x400 later;
+#   - the Magikarp record in millimetres, like the Japanese games.
+# These match every Korean offset PKHeX lists (SAV2Offsets.LoadOffsetsKorean).
+KOREAN_MAIL = 79
+
+
+def korean_layout(intl):
+    L = intl
+    rules = [  # [start, end) in international offsets -> delta, or None for bytes the Korean save doesn't have
+        (0x0BE2, 0x0C6B, 0x400),
+        (0x2000, L["wDSTBackupDay"], 0),
+        (L["wDSTBackupDay"], L["wGameTimeCap"], None),
+        (L["wGameTimeCap"], L["wUnusedReanchorBGMapFlags"] + 1, -6),
+        (L["wUnusedReanchorBGMapFlags"] + 1, L["wTimeOfDayPal"], None),
+        (L["wTimeOfDayPal"], L["wTradeFlags"] + 1, -8),
+        (L["wTradeFlags"] + 1, L["wMooMooBerries"] - 1, None),
+        (L["wMooMooBerries"] - 1, L["wBoxNames"] + 1, -40),
+        (L["wBoxNames"] + 1, L["wBoxNames"] + 14 * 9, None),  # converted by gb_gen2_save.cpp
+        (L["wBoxNames"] + 14 * 9, L["wHappinessStepCount"] + 1, -40 + 14 * 8),
+        (L["wHappinessStepCount"] + 1, L["wParkBallsRemaining"], None),
+        (L["wParkBallsRemaining"], L["wPhoneList"] + 11 + 19, 71),
+        (L["wPhoneList"] + 11 + 19, L["wLuckyNumberShowFlag"], None),
+        (L["wLuckyNumberShowFlag"], L["wLastSpawnMapNumber"] + 1, 68),
+        (L["wLastSpawnMapNumber"] + 1, L["wWarpNumber"], None),
+        (L["wWarpNumber"], 0x4000, 66),
+        (0x4000, 0x8000, 0),
+    ]
+    cart = {}
+    for n, o in intl.items():
+        for lo, hi, d in rules:
+            if lo <= o < hi:
+                if d is not None:
+                    cart[n] = o + d
+                break
+    for n in list(cart):
+        if "Mail" in n or n.startswith("sMailbox") or n.startswith("sBackupMailbox"):
+            del cart[n]
+    for k in range(6):
+        cart["sPartyMon%dMail" % (k + 1)] = 0x600 + k * KOREAN_MAIL
+        cart["sPartyMon%dMailBackup" % (k + 1)] = 0x600 + (6 + k) * KOREAN_MAIL
+    cart["sMailboxCount"] = 0x600 + 12 * KOREAN_MAIL
+    cart["sBackupMailboxCount"] = cart["sMailboxCount"] + 1 + 10 * KOREAN_MAIL
+    for k in range(10):
+        cart["sMailbox%d" % (k + 1)] = cart["sMailboxCount"] + 1 + k * KOREAN_MAIL
+        cart["sMailbox%dBackup" % (k + 1)] = cart["sBackupMailboxCount"] + 1 + k * KOREAN_MAIL
+    cart["sPartyMon1MailAuthor"] = cart["sPartyMon1Mail"] + KOREAN_MAIL - 14
+    # millimetres in two bytes where the international games keep feet and inches
+    cart["wBestMagikarpLength"] = cart.pop("wBestMagikarpLengthFeet")
+    cart.pop("wBestMagikarpLengthInches")
+    return cart
+
+
+# International fields followed by padding the Korean save doesn't have: the Korean (shorter) length is copied.
+KOREAN_PADDED = {"wUnusedReanchorBGMapFlags", "wTradeFlags", "wHappinessStepCount", "wPhoneList", "wLastSpawnMapNumber"}
+
+
 def pair(cart_repo, cart_def, intl_repo, intl_def):
-    cart, intl = layout(cart_repo, cart_def), layout(intl_repo, intl_def)
+    intl = layout(intl_repo, intl_def)
+    korean = cart_repo == "korean"
+    cart = korean_layout(intl) if korean else layout(cart_repo, cart_def)
     cs, isp = spans(cart), spans(intl)
     regions = [(intl["sOptions"], intl["sChecksum"]),
                (intl["sPartyMail"], intl["sBackupMysteryGiftItemEnd"])]
@@ -112,8 +181,12 @@ def pair(cart_repo, cart_def, intl_repo, intl_def):
             size = isp[n][1]
             if size == 0 or any(re.search(p, n) for p in SPECIAL):
                 continue
-            if n in cs and (cs[n][1] == size or (n in SAME_STRUCT and cs[n][1] >= size)):
+            if korean and n in cs and NAME.search(n):
+                names.append((cs[n][0], o, cs[n][1], size, 10 if n.endswith("Nickname") else 7, n))
+            elif n in cs and (cs[n][1] == size or (n in SAME_STRUCT and cs[n][1] >= size)):
                 copies.append([cs[n][0], o, size, n])
+            elif korean and n in KOREAN_PADDED and n in cs and cs[n][1] < size:
+                copies.append([cs[n][0], o, cs[n][1], n])
             elif n in cs and NAME.search(n):
                 trainer = not n.endswith("Nickname")
                 names.append((cs[n][0], o, cs[n][1], size, 7 if trainer else 10, n))

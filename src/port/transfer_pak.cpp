@@ -12,7 +12,7 @@
 //                               US Stadium requires (on hardware it only accepts the US/English carts). Japanese
 //                               Red/Green/Blue/Yellow are presented as overseas cartridges too (gb_jp_save.h): a 1 MB ROM
 //                               image with an overseas header, and their battery RAM in the international layout,
-//                               converted back on every write. So are Japanese Gold/Silver (gb_gen2_save.h). The GB
+//                               converted back on every write. So are Japanese and Korean Gold/Silver (gb_gen2_save.h). The GB
 //                               Tower, which runs the game itself (Port_GbPakRawSave), reads and writes the RAM as it is.
 //
 // The game reaches the cartridge through osGbpakReadWrite with Game Boy bus addresses: 0x0000-0x7FFF read ROM through
@@ -265,8 +265,9 @@ void LoadCarts() {
                    (c.gen2 = Port::DetectForeignGen2(c.rom.data(), c.rom.size())) != Port::Gen2Foreign::None) {
             c.rom = Port::OverseasGen2RomImage(c.rom);
             c.foreign = true;
-            fprintf(stderr, "[gbpak] controller %d: Japanese Gold/Silver cartridge, presented as an overseas one "
-                            "(international save layout; PORT_GB_REGION_COMPAT=0 to turn off)\n", ch + 1);
+            fprintf(stderr, "[gbpak] controller %d: %s cartridge, presented as an overseas one "
+                            "(international save layout; PORT_GB_REGION_COMPAT=0 to turn off)\n", ch + 1,
+                    Port::Gen2ForeignName(c.gen2));
         }
         RtcInit(c);
         c.present = true;

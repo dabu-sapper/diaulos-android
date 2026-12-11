@@ -13,6 +13,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <string>
+#include <vector>
 
 namespace Port {
 
@@ -26,5 +27,8 @@ std::array<uint8_t, 11> KoreanNameToInternational(const uint8_t* kr, size_t byte
 // An international name in the Korean set: the letters, digits and symbols the Korean set has (A-Z, a-z, 0-9, space,
 // ♂/♀, - ? ! .), 0x50-terminated in 11 bytes.
 std::array<uint8_t, 11> InternationalNameToKorean(const uint8_t* intl);
+// International text (up to 'length' bytes, stops at 0x50; 0x4E line breaks are kept) in the Korean set, at most
+// maxBytes bytes, without a terminator.
+std::vector<uint8_t> InternationalTextToKorean(const uint8_t* intl, size_t length, size_t maxBytes);
 
 } // namespace Port
