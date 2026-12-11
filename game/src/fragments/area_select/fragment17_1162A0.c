@@ -2,6 +2,7 @@
 #include "fragment17.h"
 #include "port_endian.h" // PORT
 #include "229E0.h" // PORT: S1_GraphNode
+#include "enhancements/enhancements.h" // PORT
 extern void* D_8220DA08; // PORT: declaration kept from the port branch (merge)
 
 
@@ -599,7 +600,7 @@ void func_8220792C(void *arg0, s32 arg1) {
     func_8004C8C0(0x93);
     ModelRenderer_InitDisplayRoots();
     func_82207714(arg1);
-    func_8220AA54(arg1, 0);
+    func_8220AA54(arg1, Port_Enh_MobileStadiumEnabled()); // PORT: the MOBILE STADIUM entry (cut from the US version)
     node = func_8005049C(D_8220DA14, 0x6B6E5F74);
     if (node != 0) {
         func_8220AD70(0, sp80);
