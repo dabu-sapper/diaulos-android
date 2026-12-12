@@ -2,6 +2,7 @@
 #include "290C0.h"
 #include "audio_functions.h"
 #include "26CC0.h"
+#include "enhancements/enhancements.h" // PORT: Port_GlcExtra_TakeCalOpening
 #include "638E0.h"
 #include "63CF0.h"
 #include "audio_cue_dispatch.h"
@@ -1252,6 +1253,12 @@ void func_8002B1CC(void) {
     s32 sel;
 
     D_80091A14 = 1;
+    if (Port_GlcExtra_TakeCalOpening()) { // PORT: CAL in the Gym Leader Castle (glc_extra_trainers.c)
+        func_800314D4(0x3115);
+        func_80031530(6);
+        func_800314D4(0x3113);
+        return;
+    }
     if (D_80090B98 == 0x28) {
         func_800314D4(0x3117);
         return;

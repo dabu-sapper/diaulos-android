@@ -196,8 +196,10 @@ int32_t Port_GlcCupCards_Fold(void* context);
 enum { GLC_EXTRA_CAL, GLC_EXTRA_EARL, GLC_EXTRA_COUNT };
 void Port_GlcExtra_WriteRow(int32_t trainer, int32_t round2, uint8_t* row);
 int32_t Port_GlcExtra_Stage(int32_t trainer);
-// After func_80026938(stage): CAL's fight (FREE BATTLE stage) gets the cups' announcer opening line
-void Port_GlcExtra_AnnouncerIntro(int32_t stage);
+// Before each castle / Battle Debug battle: CAL's fight (FREE BATTLE stage) gets his own announcer opening;
+// func_8002B1CC takes it once (1 = play it)
+void Port_GlcExtra_AnnouncerRules(int32_t stage);
+int32_t Port_GlcExtra_TakeCalOpening(void);
 void Port_GlcExtra_TestPatchTable(uint8_t* table, int32_t file);
 int32_t Port_GlcExtra_TestStage(int32_t stage, int32_t gym, int32_t battle);
 const char* Port_GlcExtra_Text(int32_t file, int32_t entry);

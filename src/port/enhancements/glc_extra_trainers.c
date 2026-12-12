@@ -34,7 +34,6 @@
 #include "global.h"
 #include "main_pool.h"
 #include "36220.h"
-#include "229E0.h" // the announcer's stage table (D_80090AD0, D_80090B3C, D_80090B6C)
 
 #include "enhancements/enhancements.h"
 #include "language_rom.h" // Port_GameTextString
@@ -224,15 +223,22 @@ s32 Port_GlcExtra_Stage(s32 trainer) {
     return trainer == GLC_EXTRA_CAL ? STAGE_FREE_BATTLE : STAGE_CLASSROOM;
 }
 
-// The announcer's opening line follows the stage: func_80026938(stage) sets D_80090B6C from the stage's row of
-// D_80090AD0 (via D_80090B3C), and func_80023A3C(0) plays line 1 for it in the cups (stages 23-26), line 2 on the
-// FREE BATTLE stage (the rules set by the trainer). In the castle CAL's fight keeps his stage but gets the cups'
-// line, the one the PRIME CUP plays (Julius, Dec 12: the Free Battle line sounds as if the rules could be edited).
-#define STAGE_PRIME_CUP 26 // func_8006AD10: cup 3
-void Port_GlcExtra_AnnouncerIntro(s32 stage) {
-    if (stage == STAGE_FREE_BATTLE) {
-        D_80090B6C = D_80090AD0[D_80090B3C[STAGE_PRIME_CUP]].second;
-    }
+// The announcer's opening lines (func_8002B1CC, 290C0.c) follow the battle's music category (D_80090B94, set by
+// Audio_SetModeBlocking(8, category, request)): CAL's FREE BATTLE music (category 17, custom rules) opens with "This
+// free battle is about to get under way" (sound 0x310C) and "...rules that have been created by the competitors"
+// (0x3114), as if the castle's rules could be edited. Julius (Dec 12) picked "A battle involving the hopeful gems of
+// tomorrow has just started" (0x3115, the opening of category 16) then the PRIME CUP's rules line (0x3113) for him.
+// Set for each castle / Battle Debug battle; func_8002B1CC takes it once.
+static s32 sCalOpening;
+
+void Port_GlcExtra_AnnouncerRules(s32 stage) {
+    sCalOpening = stage == STAGE_FREE_BATTLE;
+}
+
+s32 Port_GlcExtra_TakeCalOpening(void) {
+    s32 cal = sCalOpening;
+    sCalOpening = 0;
+    return cal;
 }
 
 // ---- test aid ----
