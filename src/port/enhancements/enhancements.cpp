@@ -92,6 +92,46 @@ extern "C" void Port_Enh_SetSeededCupEnabled(int on) {
     SetSetting("gEnhancements.SeededChallengeCup", on);
 }
 
+// Continues in the Gym Leader Castle (CONTINUES_IN_GLC): gEnhancements.GlcContinues 0 Off, 1 On (the default), 2 Cup;
+// PORT_GLC_CONTINUES=0/1/2 overrides it.
+extern "C" int Port_Enh_GlcContinuesMode(void) {
+    const char* v = getenv("PORT_GLC_CONTINUES");
+    int mode = (v != nullptr && *v != '\0') ? atoi(v) : CVarGetInteger("gEnhancements.GlcContinues", 1);
+    return mode < 0 || mode > 2 ? 1 : mode;
+}
+
+extern "C" void Port_Enh_SetGlcContinuesMode(int mode) {
+    CVarSetInteger("gEnhancements.GlcContinues", mode);
+    CVarSave();
+}
+
+// Cup format progress of the Gym Leader Castle (glc_cups.c), per round: bits 0-4 = cups cleared, bits 8-15 = the
+// castle's cutscene-seen flags (the save's GYMLEADER-DEMO byte, kept apart from the real save in the Cup format).
+// PORT_GLC_CUP_PROGRESS=<n> (test aid) starts with the first n cups cleared and their cutscenes seen.
+static int sGlcCupTest[2] = { -1, -1 };
+extern "C" int Port_Enh_GlcCupState(int round2) {
+    const char* v = getenv("PORT_GLC_CUP_PROGRESS");
+    if (v != nullptr && *v != '\0') {
+        if (sGlcCupTest[round2 != 0] < 0) {
+            int n = atoi(v);
+            n = n < 0 ? 0 : n > 5 ? 5 : n;
+            int demo = (n >= 2 ? 1 : 0) | (n >= 4 ? 2 | 8 : 0) | (n >= 3 ? 4 : 0);
+            sGlcCupTest[round2 != 0] = ((1 << n) - 1) | (demo << 8);
+        }
+        return sGlcCupTest[round2 != 0];
+    }
+    return CVarGetInteger(round2 ? "gEnhancements.GlcCup.Round2" : "gEnhancements.GlcCup.Round1", 0);
+}
+extern "C" void Port_Enh_SetGlcCupState(int round2, int state) {
+    const char* v = getenv("PORT_GLC_CUP_PROGRESS");
+    if (v != nullptr && *v != '\0') {
+        sGlcCupTest[round2 != 0] = state; // a test run leaves the player's progress alone
+        return;
+    }
+    CVarSetInteger(round2 ? "gEnhancements.GlcCup.Round2" : "gEnhancements.GlcCup.Round1", state);
+    CVarSave();
+}
+
 extern "C" int Port_Enh_TrainerMemoryEnabled(void) {
     return Setting("PORT_TRAINER_MEMORY", "gEnhancements.TrainerMemory");
 }

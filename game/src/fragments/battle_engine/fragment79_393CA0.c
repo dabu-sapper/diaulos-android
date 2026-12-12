@@ -2,7 +2,20 @@
 #include "global.h"
 #include "fragment79.h"
 #include "6AA80.h" // PORT: unk_D_8009DF70_1C, the battle block D_841951F0 points to
+#include "enhancements/enhancements.h" // PORT: Earl's battle remarks (glc_extra_trainers.c)
 #include "color_adjustment.h"
+
+// PORT: Earl's remarks after a hit (glc_extra_trainers.c): his EXPLOSION into a ROCK / GHOST / STEEL type, or a move
+// his Pokémon is immune to. Goes into the record of the hit's message, as the game's own reactions do.
+static void PortGlcExtra_AfterHit(s32 immune) {
+    s32 attackerSpeaks = 0;
+    s32 entry = Port_GlcExtra_HitComment(((u8 *)D_841951F8[D_841951BC])[0x49B], ((u8 *)D_841951F8[D_841951BD])[0x49B],
+                                         D_841951BF, D_84195208[D_841951BD][1], D_84195208[D_841951BD][2], immune,
+                                         &attackerSpeaks);
+    if (entry >= 0) {
+        func_84135C78(attackerSpeaks ? D_841951BC : D_841951BD, -1, 60, entry);
+    }
+}
 #include "moves.h" // PORT: WING_ATTACK/HORN_ATTACK for BattleMove_AnnounceUse
 
 // Prototypes of functions defined in other files (from their definitions; tools/add_prototypes.py)
@@ -150,6 +163,7 @@ void func_841248DC(u8 arg0) {
         } else if (D_841951E5 < 0xA) {
             func_84136678(arg0, -1);
             func_84135B00(0x44);
+            PortGlcExtra_AfterHit(0); // PORT: Earl
         }
     }
 }
@@ -1611,6 +1625,7 @@ void BattleCommand_008(void) {
         func_84136678(D_841951BC, -1);
         if ((D_841951D5 & 0x7F) == 0) {
             func_84135B00(102);
+            PortGlcExtra_AfterHit(1); // PORT: Earl
         } else if (D_841951C3 == 148) {
             func_84135B00(129);
             if (D_84195208[D_841951BD][13] & 0x4) func_84135B00(182);
@@ -2672,6 +2687,7 @@ void BattleCommand_040(void) {
     if ((D_841951D5 & 0x7F) == 0 || func_84126390(D_841951BD, 3) != 0) {
         func_84136678(D_841951BD, -1);
         func_84135B00(102);
+        if ((D_841951D5 & 0x7F) == 0) PortGlcExtra_AfterHit(1); // PORT: Earl
         func_841246AC(D_841951BD, D_841951BF);
         BattleRecord_AdvanceWriteSlot();
     } else if ((D_84195200[D_841951BD][36] & 0x8) != 0) {
@@ -2720,6 +2736,7 @@ void BattleCommand_041(void) {
     if ((D_841951D5 & 0x7F) == 0) {
         func_84136678(D_841951BD, -1);
         func_84135B00(102);
+        PortGlcExtra_AfterHit(1); // PORT: Earl
         func_841246AC(D_841951BD, D_841951BF);
         BattleRecord_AdvanceWriteSlot();
     } else if ((D_84195200[D_841951BD][36] & 0x40) != 0) {
@@ -4004,6 +4021,7 @@ void BattleAnim_Table_84186004_009(void) {
         func_84134DD8(D_841951BF);
         func_84134CBC(D_841951BC, 0);
         BattleRecord_AdvanceWriteSlot();
+        Port_GlcExtra_NoteReturn(D_841951BC, 1); // PORT: BATON PASS is Earl's own choice of switch too
         Battle_ApplySwitchInState(D_841951BC);
         if ((D_84195200[D_841951BC][0x24] & 7) == 0) {
             record = D_84195208[D_841951BC];
@@ -5641,6 +5659,8 @@ void Battle_QueueHpLossFeedback(u8 side) {
 
     BattleRecord_AdvanceWriteSlot();
     func_84133304(side);
+    // PORT: Earl remarks on his next send-out only when this Pokémon leaves by his choice (not fainted)
+    Port_GlcExtra_NoteReturn(side, *(u16 *)(D_84195200[side] + 38) != 0);
     func_84136678(side, -1);
     func_8004C54C(25, func_8004B7A4(D_84195208[(unsigned int)side][0]));
     func_8004C54C(26, (D_84195200[(unsigned int)side] + 52));

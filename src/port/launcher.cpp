@@ -2401,6 +2401,18 @@ class LauncherWindow : public Ship::GuiWindow {
                 Port_Enh_TrainerMemoryEnabled() != 0);
         if (c >= 0) Port_Enh_SetTrainerMemoryEnabled(c == 0);
         {
+            // three choices (CVar gEnhancements.GlcContinues: 0 Off, 1 On, 2 Cup; CONTINUES_IN_GLC.md's text)
+            Text(lx, ry + 5, "Continues in the castle", gFonts.body);
+            c = Choice("glc-continues", { "Off", "On", "Cup" }, Port_Enh_GlcContinuesMode(), cx, ry, 56);
+            Text(tx, ry + 1,
+                 "Rewards continues for clearing Gym Leader Castle fights without a single Pokémon fainting. \"On\" keeps\n"
+                 "the current format, while \"Cup\" redesigns the castle to behave like the Stadium Cups, where players\n"
+                 "fight trainers in sets of 8 in a row. Additional trainers are added so each cup has 8 trainers.",
+                 gFonts.small, Theme::dim);
+            if (c >= 0) Port_Enh_SetGlcContinuesMode(c);
+            ry += 64;
+        }
+        {
             // three wider choices (CVar gEnhancements.HueChoice: 2 restricted, 1 unrestricted, 0 off; hue_choice.c)
             static const int kModes[3] = { 2, 1, 0 };
             const int mode = CVarGetInteger("gEnhancements.HueChoice", 2);

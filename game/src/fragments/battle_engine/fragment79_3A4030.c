@@ -1,4 +1,5 @@
 #include "enhancements/battle_cards.h" // PORT: summary cards, speed estimates, trainer memory
+#include "enhancements/enhancements.h" // PORT: Earl's battle remarks (glc_extra_trainers.c)
 #include "global.h"
 #include "fragment79.h"
 #include "enhancements/order_queue.h" // PORT: order queueing hooks
@@ -475,6 +476,11 @@ void func_84135BDC(void *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4) {
 
 extern void func_84135BDC(void *, u8, s16, u16, u16);
 void func_84135C78(u8 arg0, s16 arg1, u16 arg2, u16 arg3) {
+    // PORT: Earl (Gym Leader Castle cup format) skips moments he has no line for, and only remarks on a send-out right
+    // after he called a Pokémon back himself.
+    if (!Port_GlcExtra_CommentAllowed(arg0, ((u8 *)D_841951F8[arg0])[0x49B], arg3)) {
+        return;
+    }
     func_84135BDC(&D_84195280[D_84195280[0x4D81] * 0x280], arg0, arg1, arg2, arg3);
 }
 
@@ -570,6 +576,7 @@ s32 func_84135F94(u8 *arg0) {
 }
 
 extern void func_84135BDC(void *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4);
+extern u8 func_80062D98(u8); // 638E0.c: a move's type
 s32 func_84136014(void *arg0, u8 arg1, s16 arg2, u16 arg3, s32 arg4, s32 arg5) {
     s32 result = 0;
     u8 *ptr;
@@ -578,6 +585,14 @@ s32 func_84136014(void *arg0, u8 arg1, s16 arg2, u16 arg3, s32 arg4, s32 arg5) {
         return result;
     }
     ptr = func_84135E4C(arg1, (u8)arg4, (u8)arg5);
+    // PORT: Earl's remark on a status only counts one from a move of the Pokémon's own type (glc_extra_trainers.c);
+    // code 5 is called for the Pokémon that got the status (D_841951BF = the move).
+    if (ptr != NULL &&
+        (!Port_GlcExtra_CommentCondition(((u8 *)D_841951F8[arg1])[0x49B], (u8)arg4, (u8)arg5,
+                                         func_80062D98(D_841951BF), D_84195208[arg1][1], D_84195208[arg1][2]) ||
+         !Port_GlcExtra_CommentAllowed(arg1, ((u8 *)D_841951F8[arg1])[0x49B], ptr[3]))) {
+        ptr = NULL;
+    }
     if (ptr != NULL) {
         if (func_84135F94(ptr) != 0) {
             func_84135BDC(arg0, arg1, arg2, arg3, ptr[3]);
@@ -685,6 +700,16 @@ void func_84136564(void) {
     for (i = 0; i < 2; i++) {
         if (((u8 *)D_841951F8[i])[0x49A] != 0) {
             *(u32 *)((u8 *)D_8419A020 + i * 0x40) = 0;
+            if (Port_GlcExtra_IsEarl(((u8 *)D_841951F8[i])[0x49B])) {
+                // PORT: Earl's own reactions in place of the defaults (glc_extra_trainers.c): critical hits landed /
+                // taken (codes 3 / 4, the first time then 1 in 2), a major status (code 5, params 1-6, always).
+                s32 status;
+                func_841362E4((u8)i, 3, 3, 0, 14);
+                func_841362E4((u8)i, 4, 3, 0, 15);
+                for (status = 1; status <= 6; status++) {
+                    func_841362E4((u8)i, 5, 1, (u8)status, 16);
+                }
+            } else
             func_84136354((u8)i);
             BattleText_CollectEntriesForSide((u8)i);
         }

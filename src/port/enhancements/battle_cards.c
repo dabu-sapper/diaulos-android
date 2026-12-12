@@ -157,6 +157,14 @@ s32 PortEnh_TmKey(hu_tm_key* key, s32 trainer) {
             break;
         case MODE_FAMILY_CASTLE:
             division = ctx->unk_02;
+            // the Cup format's fights are keyed as in the castle's own (glc_cups.c), so memory carries over
+            {
+                s32 d, t;
+                if (Port_GlcCup_MemoryKey(ctx->unk_02, trainer, &d, &t)) {
+                    division = d;
+                    trainer = t;
+                }
+            }
             break;
         case MODE_FAMILY_RIVAL:
             division = 0;
