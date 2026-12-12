@@ -190,11 +190,21 @@ class MemoryScreenWindow : public Ship::GuiWindow {
                 snprintf(buf, sizeof buf, "L%u", m.level);
                 Txt(textX, ry + 15.0f, 12.0f, 0, buf, Col(0xE0, 0xE0, 0xE0, 0xFF));
             }
+            float speedW = 0.0f;
             if (m.hasSpeed) {
                 const char* label = Port_PortString("PORT_SUMMARY_SPEED");
                 if (m.speed.min == m.speed.max) snprintf(buf, sizeof buf, "%s %u", label, m.speed.min);
                 else snprintf(buf, sizeof buf, "%s %u-%u", label, m.speed.min, m.speed.max);
                 Txt(textX, ry + 28.0f, 12.0f, movesX - textX - 6.0f, buf, Col(0x90, 0xD8, 0xFF, 0xFF));
+                speedW = TextW(12.0f, buf) + 7.0f;
+            }
+            // the held item once known, after the Speed at the right end of the line (as the summary cards show it)
+            if (m.item[0] != '\0') {
+                const float right = movesX - 12.0f, room = right - textX - speedW, itemW = TextW(12.0f, m.item);
+                if (room > 0.0f) {
+                    const float w = std::min(itemW, room);
+                    Txt(right - w, ry + 28.0f, 12.0f, w, m.item, Col(0xF8, 0xD8, 0x78, 0xFF));
+                }
             }
             // the moves seen, two by two; the others as dashes
             for (int k = 0; k < HU_TM_MOVES; k++) {

@@ -127,6 +127,7 @@ typedef struct PortEnhMemoryMon {
     hu_speed_range speed;
     char moves[HU_TM_MOVES][PORT_ENH_TEXT]; // "" for an empty slot; "-" for one not seen yet
     uint8_t moveTypes[HU_TM_MOVES];         // hu_type
+    char item[PORT_ENH_TEXT];               // the held item's name once a battle message named it, "" otherwise
 } PortEnhMemoryMon;
 typedef struct PortEnhMemoryView {
     int32_t open;     // 0: only the hint shows
