@@ -1089,7 +1089,9 @@ void func_82502EBC(s32 arg0, s32 arg1) {
         list = cfg->entries;
         count = cfg->count;
         flag3C = 0;
-        if ((CASTLE_SAVE_FLAGS(&gCastle) & 1) && !(gCastle.save.unk_00 & 0x40)) {
+        if ((CASTLE_SAVE_FLAGS(&gCastle) & 1) &&
+            (Port_GlcCup_Active() ? Port_GlcCup_RocketHoldsCastle(D_82508680->flag != 0) // PORT: Cup format
+                                  : !(gCastle.save.unk_00 & 0x40))) {
             v4C = 0x45;
         } else {
             v4C = 0x3E;
@@ -1324,6 +1326,41 @@ s32 func_82503988(void) {
         r = func_82503954(rec->next[3]);
     } else {
         r = -1;
+    }
+    // PORT: the castle's Cup format (glc_cups.c) moves the cursor a whole cup at a time, like Stadion (every node of
+    // a cup shows as hovered): UP / RIGHT to the next cup on this map, DOWN / LEFT to the one before, onto its first
+    // node. With no such cup, a node of the cursor's cup that leaves the map that way (Clair's UP to the Elite Four)
+    // still does.
+    if ((b & 0xF00) && Port_GlcCup_Active()) {
+        s32 dir = (b & 0x800) ? 0 : (b & 0x400) ? 1 : (b & 0x200) ? 2 : 3;
+        s32 cup = Port_GlcCup_CupOfGym(menu->entries[prev].trainerId);
+        s32 i;
+        r = -1;
+        if (cup >= 0) {
+            s32 step = (dir == 0 || dir == 3) ? 1 : -1;
+            s32 target;
+            // the nearest cup that way with a node on this map (the Johto map's Elite Four node is the 5th cup's)
+            for (target = cup + step; r < 0 && target >= 0 && target < 5; target += step) {
+                s32 entry = Port_GlcCup_EntryGym(target);
+                for (i = 0; i < menu->count; i++) { // the cup's first node, else any of its nodes on this map
+                    if (gCastleSlots[i].visible != 0 && menu->entries[i].trainerId == entry) {
+                        r = i;
+                        break;
+                    }
+                }
+                for (i = 0; r < 0 && i < menu->count; i++) {
+                    if (gCastleSlots[i].visible != 0 && Port_GlcCup_CupOfGym(menu->entries[i].trainerId) == target) {
+                        r = i;
+                    }
+                }
+            }
+            for (i = 0; r < 0 && i < menu->count; i++) {
+                if (Port_GlcCup_SameCup(menu->entries[i].trainerId, menu->entries[prev].trainerId) &&
+                    func_82503954(menu->entries[i].next[dir]) == -2) {
+                    r = -2;
+                }
+            }
+        }
     }
     switch (r) {
         case -2:

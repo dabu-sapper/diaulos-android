@@ -236,6 +236,14 @@ void Port_GlcCup_MapBits(s32 round2, u16* johto, u16* kanto, u16* elite4, u8* de
     *demo = (u8)(Port_Enh_GlcCupState(round2) >> 8);
 }
 
+// The Johto map plays Team Rocket's takeover music while the Rocket holds the castle: in the game, from the takeover
+// scene until the Rocket's node is cleared (johto bit 6). In the Cup format the map's bits show whole cups, so bit 6 is
+// already set once the 3rd cup (Rocket Executive, Carol, Pryce, Clair) appears: the takeover lasts while that cup is
+// the one being played (two cups cleared).
+s32 Port_GlcCup_RocketHoldsCastle(s32 round2) {
+    return Port_GlcCup_Active() && CupsCleared(round2) == 2;
+}
+
 void Port_GlcCup_SetDemo(s32 round2, u8 demo) {
     s32 state = Port_Enh_GlcCupState(round2);
     Port_Enh_SetGlcCupState(round2, (state & 0xFF) | (demo << 8));

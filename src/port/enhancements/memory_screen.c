@@ -52,7 +52,7 @@
 // records from +4, in the order they are met (D_8009DF70 unk_12). A record's byte 3 is its text group: text table
 // 0x4C + group holds its lines, the first of them its picture (as the castle's trainer list reads it, fragment21).
 // Each set is read once.
-#define TRAINER_SETS 72
+#define TRAINER_SETS (72 + 10) // the archive's 72, then the castle Cup format's 5 cups x 2 rounds (glc_cups.c)
 #define TRAINER_RECORD 0x98
 #define TRAINER_TEXT_GROUP 3
 #define TEXT_TRAINER_LINES 0x4C
@@ -71,7 +71,8 @@ static const TrainerSet* ReadSet(s32 set) {
         sSets[set].count = -1;
         archive = BinArchive_Open((void*)(uintptr_t)func_800356CC(0xB), 0, 1, 0);
         if (archive != NULL) {
-            table = func_80004B4C(archive, set);
+            // (Port_GlcCup_LoadTable builds the Cup format's tables, numbers 72-81, and reads every other one)
+            table = Port_GlcCup_LoadTable(archive, set);
             if (table != NULL) {
                 if (table[0] > 0 && table[0] <= PORT_MEM_ROWS) {
                     sSets[set].count = table[0];
