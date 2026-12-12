@@ -88,7 +88,8 @@ import json, os, runpy, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 BUTTONS = {"A": 0x8000, "B": 0x4000, "Z": 0x2000, "START": 0x1000, "UP": 0x0800, "DOWN": 0x0400, "LEFT": 0x0200,
-           "RIGHT": 0x0100, "L": 0x0020, "R": 0x0010, "CU": 0x0008, "CD": 0x0004, "CL": 0x0002, "CR": 0x0001}
+           "RIGHT": 0x0100, "L": 0x0020, "R": 0x0010, "CU": 0x0008, "CD": 0x0004, "CL": 0x0002, "CR": 0x0001,
+           "LZ": 0x0040}  # LZ: the port's extra button (DiaulosPort.h PORT_BTN_LZ); ares does not get it
 
 
 def parse_route(path):
@@ -271,8 +272,9 @@ def run_port(r, out, extra_env):
     # Stadium 2 saves to the flash: a fresh (erased) one per run, or the port would read build/diaulos.flash, left by
     # earlier runs (White City showed Round 2)
     flash = os.path.join(out, "port.flash")
-    # and the enhancements' side files beside it (<flash>.hue: the hue choice), so each run starts from no choices
-    for path in (flash, flash + ".hue"):
+    # and the enhancements' side files beside it (<flash>.hue / .shiny: the hue choice and LZ's shiny), so each run
+    # starts from no choices
+    for path in (flash, flash + ".hue", flash + ".shiny"):
         if os.path.exists(path):
             os.remove(path)
     if r["flash"]:
@@ -422,7 +424,10 @@ def run_ares(r, out):
     lines = []
     # ares frame n is the port's frame n-1 (the port's replay latches frame f's pad for the frame drawn after it)
     for f, spec, hold in r["presses"]:
-        lines.append("hold %d %d %s %d\n" % (f + 1, f + hold, spec.split("@", 1)[0], pad_of(spec)))
+        # LZ is the port's own button (DiaulosPort.h PORT_BTN_LZ): the N64 has none, so ares does not get it
+        names = "+".join(b for b in spec.split("@", 1)[0].split("+") if b.upper() != "LZ")
+        if names:
+            lines.append("hold %d %d %s %d\n" % (f + 1, f + hold, names, pad_of(spec)))
     for f, label in r["shots"]:
         d = os.path.join(adir, label)
         os.makedirs(d)

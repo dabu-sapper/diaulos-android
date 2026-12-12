@@ -653,6 +653,7 @@ void func_8130EC9C(Fragment14Detail *arg0) {
     s8 temp_v0_2;
     u8 temp_v0_3;
 
+    Port_HuePickerClaimLZ(); // PORT: while the card is open LZ toggles shiny (hue choice), elsewhere it is Z
     sp34 = 0;
     temp_v1 = &D_800CE060[arg0->controller];
     sp2C = (u8 *)arg0->data;

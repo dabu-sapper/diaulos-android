@@ -4,7 +4,8 @@
 // replaces that hue wherever the game asks those two for it (the team entry card and lists, the order screen, battle,
 // the lab, the mini-games). The picker is on the Pokémon card of the team entry screen (fragment14: a rental, a Game
 // Boy Pokémon or a registered team's Pokémon before a cup, a castle or Free Battle): L / R step the hue round the
-// colour wheel by 15°, the stick turns it smoothly and Z goes back to the game's own hue.
+// colour wheel by 15°, the stick turns it smoothly and Z goes back to the game's own hue. In Stadium 2 the card's LZ
+// (the port's extra button, DiaulosPort.h PORT_BTN_LZ) also turns the Pokémon shiny, or back (Port_MonShiny).
 //
 // Restricted (the default, as the spec asks for Stadium 1 and 2) keeps the picker inside the species' own nickname
 // hue range, the two s16 in degrees of the species table D_801270B0 that func_8004B920 returns; Unrestricted allows
@@ -21,6 +22,7 @@
 #include "4C2E0.h"
 #include "47580.h"
 #include "audio_cue_dispatch.h"
+#include "641E0.h" // func_8006456C
 
 #include "DiaulosPort.h"
 #include "enhancements/hue_choice.h"
@@ -55,37 +57,53 @@ static s32 HueLog(void) {
     return PORT_GETENV_ONCE("PORT_HUE_LOG") != NULL;
 }
 
-// ---- the store, beside the save ----
+// ---- the stores, beside the save ----
 
-static hu_hue_store* sStore;
-static char sPath[1024];
+// <flash save>.hue: the hues picked. <flash save>.shiny: the Pokémon LZ turned shiny or back, in the same format and
+// under the same fingerprint, its value 1 (shiny) or 0 (not shiny); kept only while it differs from the game's own.
+typedef struct SideFile {
+    const char* ext;
+    hu_hue_store* store;
+    char path[1024];
+} SideFile;
 
-static hu_hue_store* Store(void) {
+static SideFile sHues = { "hue" };
+static SideFile sShinies = { "shiny" };
+
+static hu_hue_store* Load(SideFile* f) {
     hu_hue_io r;
-    if (sStore != NULL) {
-        return sStore;
+    if (f->store != NULL) {
+        return f->store;
     }
-    sStore = hu_hue_store_new();
-    snprintf(sPath, sizeof sPath, "%s.hue", Port_FlashFilePath());
-    r = hu_hue_load(sStore, sPath);
+    f->store = hu_hue_store_new();
+    snprintf(f->path, sizeof f->path, "%s.%s", Port_FlashFilePath(), f->ext);
+    r = hu_hue_load(f->store, f->path);
     if (r == HU_HUE_CORRUPT || r == HU_HUE_IO_ERROR) {
         // keep the damaged file as <file>.bad, so the next write does not lose what was in it
         char bad[1040];
-        snprintf(bad, sizeof bad, "%s.bad", sPath);
+        snprintf(bad, sizeof bad, "%s.bad", f->path);
         remove(bad);
-        rename(sPath, bad);
-        fprintf(stderr, "[hue] %s could not be read (%d), kept as %s\n", sPath, (int)r, bad);
+        rename(f->path, bad);
+        fprintf(stderr, "[hue] %s could not be read (%d), kept as %s\n", f->path, (int)r, bad);
     }
-    return sStore;
+    return f->store;
+}
+
+static void SaveFile(SideFile* f) {
+    if (f->store == NULL || !hu_hue_dirty(f->store)) {
+        return;
+    }
+    if (hu_hue_save(f->store, f->path) != HU_HUE_OK) {
+        fprintf(stderr, "[hue] could not write %s\n", f->path);
+    }
+}
+
+static hu_hue_store* Store(void) {
+    return Load(&sHues);
 }
 
 static void Save(void) {
-    if (sStore == NULL || !hu_hue_dirty(sStore)) {
-        return;
-    }
-    if (hu_hue_save(sStore, sPath) != HU_HUE_OK) {
-        fprintf(stderr, "[hue] could not write %s\n", sPath);
-    }
+    SaveFile(&sHues);
 }
 
 // ---- which Pokémon, and its hues ----
@@ -158,6 +176,94 @@ static s16 GameShift(const u8* mon) {
     v = func_8003F5AC((unk_func_8003F5AC_arg1*)mon);
     sBypass = 0;
     return v.unk_00;
+}
+
+// ---- shiny (LZ) ----
+
+// What the game itself says (func_8006456C, the Game Boy rule: Defense, Speed and Special DVs 10, Attack 2, 3, 6, 7,
+// 10, 11, 14 or 15).
+static s32 GameShiny(const u8* mon) {
+    return func_8006456C(MON_DVS(mon)) != 0;
+}
+
+s32 Port_ShinyOf(const u8* mon, s32 game_shiny) {
+    s16 v;
+    if (mon == NULL || !ValidSpecies(MON_SPECIES(mon)) || HueMode() == HUE_OFF) {
+        return game_shiny;
+    }
+    return hu_hue_get(Load(&sShinies), HueId(mon), &v) ? v != 0 : game_shiny;
+}
+
+s32 Port_MonShiny(const u8* mon) {
+    return mon != NULL ? Port_ShinyOf(mon, GameShiny(mon)) : 0;
+}
+
+// LZ on the card: the other way round from what it shows now. 1 (it changed).
+static s32 ShinyToggle(const u8* mon) {
+    hu_hue_store* store = Load(&sShinies);
+    hu_hue_id id = HueId(mon);
+    s32 game = GameShiny(mon);
+    s32 next = !Port_MonShiny(mon);
+    if (next == game) {
+        hu_hue_unset(store, id);
+    } else {
+        hu_hue_set(store, id, (s16)next);
+    }
+    func_800226C0(next ? SFX_SCROLL : SFX_BACK);
+    SaveFile(&sShinies);
+    if (HueLog()) {
+        fprintf(stderr, "[hue] species %d id %016llx shiny %d (game %d)\n", MON_SPECIES(mon), (unsigned long long)id,
+                next, game);
+    }
+    return 1;
+}
+
+// The battle's presentation records (fragment79, D_84195280: 30 records the engine writes ahead of what the screen
+// shows, copied one at a time to D_84199D80) carry each side's DVs, not the whole Pokémon, so what LZ chose rides
+// beside them: set where a record takes a side's DVs from its party row, copied with the record, and read where the
+// battle asks func_8006456C. 0: the game's own, else 1 + what to show (0 / 1).
+#define BATTLE_RECORDS 30
+static s8 sRecordShiny[BATTLE_RECORDS][2];
+static s8 sShownShiny[2];
+
+void Port_BattleRecordClear(s32 record) {
+    if (record >= 0 && record < BATTLE_RECORDS) {
+        sRecordShiny[record][0] = sRecordShiny[record][1] = 0;
+    }
+}
+
+void Port_BattleRecordSide(s32 record, s32 side, const u8* row) {
+    s32 game, shown;
+    s8* slot;
+    if (side != 0 && side != 1) {
+        return;
+    }
+    if (record == -1) {
+        slot = &sShownShiny[side];
+    } else if (record >= 0 && record < BATTLE_RECORDS) {
+        slot = &sRecordShiny[record][side];
+    } else {
+        return;
+    }
+    game = row != NULL && GameShiny(row);
+    shown = row != NULL ? Port_ShinyOf(row, game) : game;
+    *slot = shown != game ? (s8)(1 + shown) : 0;
+}
+
+void Port_BattleRecordShown(s32 record) {
+    if (record >= 0 && record < BATTLE_RECORDS) {
+        sShownShiny[0] = sRecordShiny[record][0];
+        sShownShiny[1] = sRecordShiny[record][1];
+    } else {
+        sShownShiny[0] = sShownShiny[1] = 0;
+    }
+}
+
+s32 Port_BattleShiny(s32 side, s32 game_shiny) {
+    if ((side == 0 || side == 1) && sShownShiny[side] != 0) {
+        return sShownShiny[side] - 1;
+    }
+    return game_shiny;
 }
 
 // ---- the picker ----
@@ -243,9 +349,18 @@ static s32 HueStick(const u8* mon, f32 stick_x) {
     return 1;
 }
 
+void Port_HuePickerClaimLZ(void) {
+    if (HueMode() != HUE_OFF) {
+        Port_LZClaim();
+    }
+}
+
 s32 Port_HuePickerInput(const u8* mon, const ControllerState* cont) {
     if (mon == NULL || cont == NULL || !ValidSpecies(MON_SPECIES(mon)) || HueMode() == HUE_OFF) {
         return 0;
+    }
+    if (Port_LZPressed((s32)(cont - D_800CE060))) {
+        return ShinyToggle(mon);
     }
     if (cont->buttonsPressed & (L_TRIG | R_TRIG | Z_TRIG)) {
         return HueButtons(mon, cont->buttonsPressed);
@@ -273,7 +388,7 @@ static void FillRect(s32 x, s32 y, s32 w, s32 h, u8 r, u8 g, u8 b, u8 a) {
 void Port_HuePickerDraw(s32 x, s32 y, s32 w, s32 h, const u8* mon) {
     char buf[16];
     s16 shift, lo = 0, hi = 0;
-    s32 chosen, restricted, tw;
+    s32 chosen, shiny_set, restricted, tw, lzw = 0;
     s32 dim_l = 0, dim_r = 0;
     s32 by = y + h - BAR_H;
     s32 species;
@@ -285,6 +400,7 @@ void Port_HuePickerDraw(s32 x, s32 y, s32 w, s32 h, const u8* mon) {
     species = MON_SPECIES(mon);
     id = HueId(mon);
     chosen = hu_hue_get(Store(), id, &shift);
+    shiny_set = hu_hue_get(Load(&sShinies), id, NULL);
     if (!chosen) {
         shift = GameShift(mon);
     }
@@ -312,6 +428,12 @@ void Port_HuePickerDraw(s32 x, s32 y, s32 w, s32 h, const u8* mon) {
         FillRect(x + w - KEY_W - 2, y, KEY_W + 2, BAR_H, 0x00, 0x00, 0x00, 0xA0);
         FillRect(x + w - KEY_W - 1, y + 1, KEY_W, BAR_H - 2, 0xFF, 0xFF, 0xFF, 0x48);
     }
+    if (shiny_set) {
+        // an LZ key in the top left corner while LZ has made it shiny (or not shiny): LZ turns it back
+        lzw = func_80049148(BAR_FONT, 1, "LZ") + 4;
+        FillRect(x, y, lzw + 2, BAR_H, 0x00, 0x00, 0x00, 0xA0);
+        FillRect(x + 1, y + 1, lzw, BAR_H - 2, 0xFF, 0xFF, 0xFF, 0x48);
+    }
     gSPDisplayList(D_800D0510++, D_80094E38); // the game's 2D state again
 
     func_800498C4();
@@ -325,6 +447,9 @@ void Port_HuePickerDraw(s32 x, s32 y, s32 w, s32 h, const u8* mon) {
     func_800495BC(x + KEY_W + 1 + (w - 2 * (KEY_W + 1) - tw) / 2, by + 1, "%s", buf); // between the keys
     if (chosen) {
         func_800495BC(x + w - KEY_W - 1 + (KEY_W - func_80049148(BAR_FONT, 1, "Z")) / 2, y + 1, "Z");
+    }
+    if (shiny_set) {
+        func_800495BC(x + 3, y + 1, "LZ");
     }
     func_800499EC();
     gSPDisplayList(D_800D0510++, D_80094F50);
