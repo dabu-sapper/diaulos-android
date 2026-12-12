@@ -1422,11 +1422,12 @@ void func_8414216C(u8 *arg0) {
             }
             m = (Sub58 *)(((u8 **)&D_841951F8)[side] + (u32)a0 * yoff + 0x18);
             if (m->hp > 0) {
-                s0 = (m->cur * D_84186BF0) / m->hp;
-                if (s0 == 0 && m->cur != 0) {
+                u16 cur = Port_OrderQueuePartyHp(arg0, a0, m->cur); // PORT: order queue window shows the HUD's HP
+                s0 = (cur * D_84186BF0) / m->hp;
+                if (s0 == 0 && cur != 0) {
                     s0++;
                 }
-                func_8413F988(m->cur, m->hp);
+                func_8413F988(cur, m->hp);
                 func_8413F858(((unk_3ADCA0 *)arg0)->unk_12 + D_84186CF0 + xoff, ((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4, D_84186BF0, s0);
             }
             xoff += 0x43;
@@ -1436,11 +1437,12 @@ void func_8414216C(u8 *arg0) {
         for (i = 0; i < ((u8 **)&D_841951F8)[side][8]; i++) {
             m = (Sub58 *)((u8 *)(((Mon58 **)&D_841951F8)[side] + i) + 0x18);
             if (m->hp > 0) {
-                s0 = (m->cur * D_84186BF0) / m->hp;
-                if (s0 == 0 && m->cur != 0) {
+                u16 cur = Port_OrderQueuePartyHp(arg0, i, m->cur); // PORT: order queue window shows the HUD's HP
+                s0 = (cur * D_84186BF0) / m->hp;
+                if (s0 == 0 && cur != 0) {
                     s0++;
                 }
-                func_8413F988(m->cur, m->hp);
+                func_8413F988(cur, m->hp);
                 func_8413F858(((unk_3ADCA0 *)arg0)->unk_12 + D_84186CF0 + xoff, ((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4 + (yoff << 0), D_84186BF0, s0);
             }
             xoff += 0x43;
@@ -1524,9 +1526,11 @@ void func_841427DC(u8 *state) {
                 value = func_8413FD04(side, state[2], i);
                 if (value == 0xFF) break;
                 pokemon = &((Party *)((u8 **)&D_841951F8)[side])->mons[(s32)value];
+                // PORT: order queue window shows the HUD's HP and status for the Pokémon out
                 func_8413F5F4(((unk_3ADCA0 *)state)->unk_12 + D_84186CF8 + column_offset,
                               ((unk_3ADCA0 *)state)->unk_14 + D_84186CFC,
-                              func_80064650(pokemon->hp, pokemon->status));
+                              func_80064650(Port_OrderQueuePartyHp(state, value, pokemon->hp),
+                                            Port_OrderQueuePartyStatus(state, value, pokemon->status)));
                 column_offset += 67;
             }
             break;
@@ -1534,9 +1538,11 @@ void func_841427DC(u8 *state) {
             // Three slots per row; the fourth member wraps to the next row.
             for (i = 0; i < ((Party *)((u8 **)&D_841951F8)[side])->count; i++) {
                 pokemon = &((Party *)((u8 **)&D_841951F8)[side])->mons[i];
+                // PORT: order queue window shows the HUD's HP and status for the Pokémon out
                 func_8413F5F4(((unk_3ADCA0 *)state)->unk_12 + D_84186CF8 + column_offset,
                               ((unk_3ADCA0 *)state)->unk_14 + D_84186CFC + row_offset,
-                              func_80064650(pokemon->hp, pokemon->status));
+                              func_80064650(Port_OrderQueuePartyHp(state, i, pokemon->hp),
+                                            Port_OrderQueuePartyStatus(state, i, pokemon->status)));
                 column_offset += 67;
                 if (i == 2) {
                     column_offset = 0;
@@ -1724,7 +1730,8 @@ void BattlePanel_DrawPartyLevelHpColumns(u8 *state) {
         func_8413F32C(((unk_3ADCA0 *)state)->unk_12 + D_84186D04 + column_offset, y, 11);
         func_8413F390(((unk_3ADCA0 *)state)->unk_12 + D_84186D04 + column_offset + 6, y, 0, pokemon->level);
         y = ((unk_3ADCA0 *)state)->unk_14 + D_84186D14;
-        func_8413F498(((unk_3ADCA0 *)state)->unk_12 + D_84186D08 + column_offset, y, 0, pokemon->hp);
+        func_8413F498(((unk_3ADCA0 *)state)->unk_12 + D_84186D08 + column_offset, y, 0,
+                      Port_OrderQueuePartyHp(state, slot, pokemon->hp)); // PORT: order queue: the HUD's HP
         func_8413F32C(((unk_3ADCA0 *)state)->unk_12 + D_84186D0C + column_offset, y, 10);
         func_8413F390(((unk_3ADCA0 *)state)->unk_12 + D_84186D10 + column_offset, y, 0, pokemon->max_hp);
         column_offset = column_offset + 67;
@@ -1753,7 +1760,8 @@ void BattlePanel_DrawPartyLevelHpGrid(u8 *state)
     func_8413F32C(((*((s16 *) (state + 18))) + D_84186D04) + x, y, 11);
     func_8413F390((((*((s16 *) (state + 18))) + D_84186D04) + x) + 6, y, 0, pokemon->level);
     y = ((*((s16 *) (state + 20))) + D_84186D14) + row;
-    func_8413F498(((*((s16 *) (state + 18))) + D_84186D08) + x, y, 0, pokemon->hp);
+    func_8413F498(((*((s16 *) (state + 18))) + D_84186D08) + x, y, 0,
+                  Port_OrderQueuePartyHp(state, party_slot, pokemon->hp)); // PORT: order queue: the HUD's HP
     func_8413F32C(((*((s16 *) (state + 18))) + D_84186D0C) + x, y, 10);
     func_8413F390(((*((s16 *) (state + 18))) + D_84186D10) + x, y, 0, pokemon->max_hp);
     x += 67;
