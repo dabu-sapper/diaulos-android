@@ -1128,7 +1128,15 @@ void func_82502EBC(s32 arg0, s32 arg1) {
             }
             idx = func_82502E20(cfg->entries, cfg->count, args->value4);
             if (arg1 == 0) {
-                if (args->value4 != -1) {
+                s32 nextCup = Port_GlcCup_NextEntryGym(args->value4);
+                if (nextCup >= 0) {
+                    // PORT: the castle's Cup format (glc_cups.c): as the game moves the cursor to the node a gym win
+                    // opens, a cleared cup moves it to the next cup's first node, so the Rocket takeover plays at once
+                    s32 at = func_82502E20(cfg->entries, cfg->count, nextCup) - 1;
+                    if (at >= 0 && gCastleSlots[at].visible != 0) {
+                        args->value1 = at;
+                    }
+                } else if (args->value4 != -1) {
                     if (func_82502E60(gCastle.menuKind, args->value1 + 1, args->value4, gCastleSlots,
                                       CASTLE_SAVE_MENU2_FLAGS(&gCastle)) != 0) {
                         args->value1 = idx;

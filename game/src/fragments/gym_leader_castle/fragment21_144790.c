@@ -937,6 +937,7 @@ void Fragment21_UpdateCloseTransition(Fragment21Context *context) {
     s32 record_count;
     s32 record_index;
     s32 primary_id;
+    s32 rows_found;
     Fragment21PoolNode *records[16];
     Fragment21PoolNode *primary;
     s32 complete;
@@ -948,8 +949,15 @@ void Fragment21_UpdateCloseTransition(Fragment21Context *context) {
     record_count = 0;
     primary = Fragment21_FindRecord(1, 0);
     complete = 1;
-    for (record_index = 0; record_index < secondary_count; record_index++) {
-        records[record_count++] = Fragment21_FindRecord(2, record_index);
+    // PORT: the rows by id, skipping missing ids. The game's ids are 0 .. count - 1, but the castle's Cup format
+    // (glc_cup_cards.c) ids its rows by place in the cup and leaves out the leaders' places, which move the leaders'
+    // own cards: the 3rd cup's (Rocket's Executive at place 3) left a gap, and the NULL row crashed on choosing it.
+    for (record_index = 0, rows_found = 0; rows_found < secondary_count && record_index < 16; record_index++) {
+        Fragment21PoolNode *row = Fragment21_FindRecord(2, record_index);
+        if (row != NULL) {
+            records[record_count++] = row;
+            rows_found++;
+        }
     }
     for (record_index = 0; record_index < 1; record_index++) {
         records[record_count++] = primary;
