@@ -258,6 +258,14 @@ s32 Port_GlcCup_EntryGym(s32 cup) {
     return cup >= 0 && cup < CUP_COUNT ? kEntryNode[cup] + 4 : -1;
 }
 
+// The gym the Johto map's cursor goes to after the cup holding this gym is cleared (the driver reports the cleared cup's
+// gym, 67F00.c): the next cup's first node, as the game moves the cursor to the node a gym win opens. Only the 1st and
+// 2nd cups lead to another Johto cup (the 3rd ends Johto); -1 otherwise.
+s32 Port_GlcCup_NextEntryGym(s32 gym) {
+    s32 cup = gym != -1 ? Port_GlcCup_CupOfGym(gym) : -1;
+    return cup == 0 || cup == 1 ? Port_GlcCup_EntryGym(cup + 1) : -1;
+}
+
 // Where a cup's fight comes from: its castle gym, its row there and that table's row count (1); an extra trainer
 // (glc_extra_trainers.c) has none (0, *gym = -1 - the trainer).
 s32 Port_GlcCup_FightSource(s32 cup, s32 index, s32* gym, s32* row, s32* count) {

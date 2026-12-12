@@ -173,6 +173,7 @@ void Port_GlcCup_MapBits(int32_t round2, uint16_t* johto, uint16_t* kanto, uint1
 void Port_GlcCup_SetDemo(int32_t round2, uint8_t demo);
 int32_t Port_GlcCup_CupOfGym(int32_t gym); // -1: not in the Cup format or not a castle gym
 int32_t Port_GlcCup_EntryGym(int32_t cup);
+int32_t Port_GlcCup_NextEntryGym(int32_t gym); // after a Johto cup is cleared: the next Johto cup's first gym (else -1)
 int32_t Port_GlcCup_FightSource(int32_t cup, int32_t index, int32_t* gym, int32_t* row, int32_t* count);
 int32_t Port_GlcCup_Leaders(int32_t cup, int32_t* places);
 int32_t Port_GlcCup_MemoryKey(int32_t gym, int32_t index, int32_t* division, int32_t* trainer);
