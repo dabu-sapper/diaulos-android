@@ -137,6 +137,7 @@ python3 tools/text/check_glyphs.py                         # every character is 
 python3 tools/text/report_drift.py <lang>                  # one English line, several translations
 python3 tools/text/audit_rom_match.py                      # cells that read like the same language's ROM
 python3 tools/text/audit_name_drift.py                     # cells that name a move or item another way
+python3 tools/text/source_batches.py prefill|export|glossary|check|import <src>   # the other sources, see below
 ```
 
 `check_tables.py --rom` reports a cell that matches another official ROM's own wording for the same id as a
@@ -165,3 +166,18 @@ ones, and a dash is `―` (U+2015), the one dash all the western ROMs contain.
 The `es` column takes its names from PokeAPI's Latin American list, so a handful of move names read differently from the
 Castilian ROM's (`TORBELLINO` for Whirlwind where the ROM has `REMOLINO`). That is the spec's dialect rule, not drift,
 and it is why `audit_name_drift.py` does not use the Castilian ROM as a source of alternative spellings for `es`.
+
+### The other sources
+
+`es.csv`, `fr.csv`, `de.csv`, `it.csv` and `jp.csv` are filled by `tools/text/source_batches.py`, one source ROM at
+a time. `prefill` writes the cells that need no translator (species, move, item names from PokeAPI, the `en` and `pt`
+columns taking the English official name in capitals; the T046/T047 half-capital species names; rows with no
+letters). `export` cuts the remaining distinct strings into batches of about 15,000 characters, `glossary` lists the
+official names each batch mentions, and one translator agent per batch writes every target column of that batch from
+the source text alone, following `tools/text/translator_guide.md`, with no access to the other sources' text or
+tables. `check` and `import` refuse a cell whose markup, placeholders or line breaks differ from its source.
+
+| File | Status |
+| --- | --- |
+| `es.csv` | all seven columns filled (Haiku agents, 28 batches); T002/T003 and empty source strings stay empty |
+| `fr.csv`, `de.csv`, `it.csv`, `jp.csv` | in progress |
