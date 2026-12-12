@@ -446,6 +446,7 @@ void func_80067B8C(void) {
         case 6:
             var_s6 = -1;
             func_80026938(func_8006AEB4());
+            Port_GlcExtra_AnnouncerIntro(func_8006AEB4()); // PORT: CAL's fight gets the cups' opening line (glc_extra_trainers.c)
             state = 8;
             { s32 bank, track; // PORT: the castle's Cup format (glc_cups.c): each battle's own trainer's music
             if (Port_GlcCup_Music(func_8006A424(), func_8006AC70(), &bank, &track)) {

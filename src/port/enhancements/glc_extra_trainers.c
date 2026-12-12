@@ -34,6 +34,7 @@
 #include "global.h"
 #include "main_pool.h"
 #include "36220.h"
+#include "229E0.h" // the announcer's stage table (D_80090AD0, D_80090B3C, D_80090B6C)
 
 #include "enhancements/enhancements.h"
 #include "language_rom.h" // Port_GameTextString
@@ -221,6 +222,17 @@ void Port_GlcExtra_WriteRow(s32 trainer, s32 round2, u8* row) {
 
 s32 Port_GlcExtra_Stage(s32 trainer) {
     return trainer == GLC_EXTRA_CAL ? STAGE_FREE_BATTLE : STAGE_CLASSROOM;
+}
+
+// The announcer's opening line follows the stage: func_80026938(stage) sets D_80090B6C from the stage's row of
+// D_80090AD0 (via D_80090B3C), and func_80023A3C(0) plays line 1 for it in the cups (stages 23-26), line 2 on the
+// FREE BATTLE stage (the rules set by the trainer). In the castle CAL's fight keeps his stage but gets the cups'
+// line, the one the PRIME CUP plays (Julius, Dec 12: the Free Battle line sounds as if the rules could be edited).
+#define STAGE_PRIME_CUP 26 // func_8006AD10: cup 3
+void Port_GlcExtra_AnnouncerIntro(s32 stage) {
+    if (stage == STAGE_FREE_BATTLE) {
+        D_80090B6C = D_80090AD0[D_80090B3C[STAGE_PRIME_CUP]].second;
+    }
 }
 
 // ---- test aid ----
