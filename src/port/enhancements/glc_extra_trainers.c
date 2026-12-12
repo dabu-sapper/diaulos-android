@@ -36,6 +36,7 @@
 #include "36220.h"
 
 #include "enhancements/enhancements.h"
+#include "language_rom.h" // Port_GameTextString
 
 #define ROW_SIZE 0x98
 #define MON_SIZE 24
@@ -297,45 +298,59 @@ s32 Port_GlcExtra_TestStage(s32 stage, s32 gym, s32 battle) {
 
 extern u8 func_8005453C(s32 academyClass); // 517E0.c: the class's medal (save record 0x13 + 0x3F + class)
 
-static const char* const sEarlLines[33] = {
-    [0] = "Hoo, ho! Not so fast! You still have one final\ntest before you clear the CASTLE!",
-    [1] = "If you made it this far, we must battle!\nFor research!",
-    [2] = "Hoo, ho! Not so fast! You still have one final\ntest before you clear the CASTLE!",
+// The lines are in translation/port.csv (PORT_EARL_*), in every language: Port_GameTextString gives the current text
+// language's. Tags the game reads (<WAZA,...>) stay here, ahead of the line.
+static const char* const sEarlLineIds[33] = {
+    [0] = "PORT_EARL_GREETING",
+    [1] = "PORT_EARL_GREETING_RESEARCH",
+    [2] = "PORT_EARL_GREETING",
     // [3] by the Academy progress (EarlFirstSendOut)
-    [4] = "#26 is ideal for this situation.",
-    [5] = "#26 is ideal for this situation.",
-    [6] = "#26 is ideal for this situation.",
-    [7] = "#26 is ideal for this situation.",
-    [8] = "No, no, this won't do! Come back, #26!",
-    [9] = "No, no, this won't do! Come back, #26!",
-    [10] = "No, no, this won't do! Come back, #26!",
-    [11] = "No, no, this won't do! Come back, #26!",
-    [14] = "A critical hit like that hardly matters in\nthe grand scheme of things!",
-    [15] = "Hmph... you weren't gambling on landing that\ncritical hit, right?",
-    [16] = "Glad you remembered that lesson, unlike\nSOME students.",
-    [21] = "<WAZA,153,1>Pay attention, student! This is called\ngaining a tempo.",
-    [22] = "<WAZA,226,3>The school board can't stop me from\ndoing this!",
-    [EARL_LINE_TEMPO_LOST] = "....and that is called losing a tempo.",
-    [EARL_LINE_IMMUNE] = "If you need a refresher on the type chart,\nyou can always come back to the ACADEMY!",
-    [25] = "You might want to brush up on battling theory\nat the ACADEMY before trying again.",
-    [26] = "See me after class!",
-    [27] = "You might want to brush up on battling theory\nat the ACADEMY before trying again.",
-    [28] = "Congratulations! You earned this!",
-    [29] = "You passed with flying colors!",
-    [30] = "Congratulations! You earned this!",
-    [20] = "A minor setback...",
-    [31] = "It's easy to play to lose, easier to play to win.\nBut playing to draw requires true skill!",
+    [4] = "PORT_EARL_SEND_OUT",
+    [5] = "PORT_EARL_SEND_OUT",
+    [6] = "PORT_EARL_SEND_OUT",
+    [7] = "PORT_EARL_SEND_OUT",
+    [8] = "PORT_EARL_CALL_BACK",
+    [9] = "PORT_EARL_CALL_BACK",
+    [10] = "PORT_EARL_CALL_BACK",
+    [11] = "PORT_EARL_CALL_BACK",
+    [14] = "PORT_EARL_CRIT_LANDED",
+    [15] = "PORT_EARL_CRIT_TAKEN",
+    [16] = "PORT_EARL_LESSON",
+    [21] = "PORT_EARL_TEMPO_GAINED",
+    [22] = "PORT_EARL_SCHOOL_BOARD",
+    [EARL_LINE_TEMPO_LOST] = "PORT_EARL_TEMPO_LOST",
+    [EARL_LINE_IMMUNE] = "PORT_EARL_TYPE_CHART",
+    [25] = "PORT_EARL_WON_THEORY",
+    [26] = "PORT_EARL_WON_SEE_ME",
+    [27] = "PORT_EARL_WON_THEORY",
+    [28] = "PORT_EARL_LOST_EARNED",
+    [29] = "PORT_EARL_LOST_FLYING_COLORS",
+    [30] = "PORT_EARL_LOST_EARNED",
+    [20] = "PORT_EARL_FAINTED",
+    [31] = "PORT_EARL_DRAW",
     // [32] the player gave up: one of two (EarlForfeit)
 };
 
+// The game's tag before a line (the move that triggers it, code 8), "" for none
+static const char* EarlLineTag(s32 entry) {
+    switch (entry) {
+    case 21:
+        return "<WAZA,153,1>"; // EXPLOSION, every time
+    case 22:
+        return "<WAZA,226,3>"; // BATON PASS: the first time, then half the time
+    default:
+        return "";
+    }
+}
+
 static const char* EarlFirstSendOut(void) {
     if (func_8005453C(2)) {
-        return "This should be easy for a star student like\nyou, right?";
+        return "PORT_EARL_FIRST_STAR_STUDENT";
     }
     if (func_8005453C(0)) {
-        return "Let's see if you're the type of dropout that\njoins SILPH CO. or the type that becomes a BIKER!";
+        return "PORT_EARL_FIRST_DROPOUT";
     }
-    return "Too cool for school? Let's see just how far\nstreet smarts will get you!";
+    return "PORT_EARL_FIRST_STREET_SMARTS";
 }
 
 // Battles started against Earl (his first send-out line is fetched once per battle): picks the forfeit line, so the
@@ -343,25 +358,30 @@ static const char* EarlFirstSendOut(void) {
 static u32 sEarlBattles;
 
 static const char* EarlForfeit(void) {
-    return (sEarlBattles & 1) ? "You're quitting after you've come this far?\nThat's unfortunate."
-                              : "There is no such thing as bad luck, just\npoor planning.";
+    return (sEarlBattles & 1) ? "PORT_EARL_FORFEIT" : "PORT_EARL_FORFEIT_LUCK";
 }
 
-// The line itself (without the face tag), "" when Earl has none.
-static const char* EarlLine(s32 entry) {
+// The id of the entry's line, NULL when Earl has none
+static const char* EarlLineId(s32 entry) {
     if (entry == 3) {
         return EarlFirstSendOut();
     }
     if (entry == 32) {
         return EarlForfeit();
     }
-    if (entry < 0 || entry >= 33 || sEarlLines[entry] == NULL) {
-        return "";
+    if (entry < 0 || entry >= 33) {
+        return NULL;
     }
-    return sEarlLines[entry];
+    return sEarlLineIds[entry];
 }
 
-static char sEarlText[33][192]; // one per entry: callers keep the pointer (battle prep draws it later)
+// The line itself (without the face tag), "" when Earl has none.
+static const char* EarlLine(s32 entry) {
+    const char* id = EarlLineId(entry);
+    return id != NULL ? Port_GameTextString(id) : "";
+}
+
+static char sEarlText[33][320]; // one per entry: callers keep the pointer (battle prep draws it later)
 
 const char* Port_GlcExtra_Text(s32 file, s32 entry) {
     if (file == 42 && entry == NAME_EARL - 1) {
@@ -374,7 +394,7 @@ const char* Port_GlcExtra_Text(s32 file, s32 entry) {
                 // Before and after the match a panel always shows: keep Red's silence there.
                 return EARL_SILENT;
             }
-            snprintf(sEarlText[entry], sizeof(sEarlText[entry]), EARL_FACE "%s", line);
+            snprintf(sEarlText[entry], sizeof(sEarlText[entry]), EARL_FACE "%s%s", EarlLineTag(entry), line);
             return sEarlText[entry];
         }
         return entry < 39 ? "" : EARL_FACE;

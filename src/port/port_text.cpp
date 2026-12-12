@@ -102,6 +102,18 @@ const char* Port::PortString(const char* id, const char* lang) {
     return t.en < cells.size() ? cells[t.en].c_str() : id;
 }
 
+// Every cell of `lang`'s column, one after another (the characters the game's text may need, language_rom.cpp)
+std::string Port::PortStringColumn(const char* lang) {
+    const StringTable& t = Table();
+    std::string all;
+    auto col = t.columns.find(lang != nullptr ? lang : "en");
+    if (col == t.columns.end()) return all;
+    for (const auto& row : t.rows) {
+        if (col->second < row.second.size()) all += row.second[col->second];
+    }
+    return all;
+}
+
 extern "C" int Port_TextToUtf8(const char* text, char* out, int size) {
     if (out == nullptr || size <= 0) return 0;
     int n = 0;
