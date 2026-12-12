@@ -38,8 +38,11 @@ struct LanguageRomInfo {
     uint32_t commentLists;
     // the name order tables (74020.c, the US ROM's D_8009F87F and the seven after it, kNameOrders) in this ROM: ROM
     // offset of its copy of the first, the others at the US distances from it (a pair found elsewhere fails the check
-    // and stays the US one: the Japanese ROM's item orders). 0: the order follows the names.
+    // and stays the US one). 0: the order follows the names.
     uint32_t nameOrders = 0;
+    // the item order's two tables (US D_8009FC77, D_8009FD73) in this ROM where they are not at the US distances (the
+    // Japanese ROM's are 0x100 apart, not 0xFC): ROM offsets of byRank and rankOf, 0 for the US distances
+    uint32_t itemOrder[2] = { 0, 0 };
     // the font header and font archive (the US ROM's D_437670, D_437750, D_446E30), when the ROM's fonts replace the
     // US ones (0: the US fonts). The Japanese fonts have the kana; their header's mode 0 makes the US code read text as
     // EUC-JP (47580.c func_80046F34 and the two-byte branches of the draw loops, left in the US build).
@@ -61,8 +64,8 @@ constexpr LanguageRomInfo kLanguageRoms[] = {
       0x4AE3F0, 0x510780, 0x80097580, 0x92AD0, 0xA07BF },
     // Pokemon Stadium 2 (Japan), NP3J ("jp": translation/port.csv's column): text, worded pictures and fonts (its audio
     // tables differ: the announcer stays English). The Game Boy character table stays the US one.
-    { "jp", "05682e60b13479ca1c54656e5a5b1ee6d099c1a4", 0x436470, 0, 0, 0, 0, 0, 0, 0, 0x80097380, 0, 0xA1C5F, 0x4364C0,
-      0x4365F0, 0x45B640 },
+    { "jp", "05682e60b13479ca1c54656e5a5b1ee6d099c1a4", 0x436470, 0, 0, 0, 0, 0, 0, 0, 0x80097380, 0, 0xA1C5F,
+      { 0xA2057, 0xA2157 }, 0x4364C0, 0x4365F0, 0x45B640 },
 };
 
 constexpr uint32_t kGbCharTablePointer = 0x80097680; // D_80097680
@@ -459,11 +462,8 @@ uint8_t* NameOrderByte(uint32_t addr) {
     return (uint8_t*)Lift_Resolve(addr);
 }
 
-// Whether the tables of `order` at bytes (laid out as the US tables from kNameOrders[0].byRank) are a name order: each
-// id's rank leads back to it
-bool NameOrderValid(const uint8_t* bytes, const NameOrder& order) {
-    const uint8_t* byRank = bytes + (order.byRank - kNameOrders[0].byRank);
-    const uint8_t* rankOf = bytes + (order.rankOf - kNameOrders[0].byRank);
+// Whether byRank and rankOf are a name order for `order`: each id's rank leads back to it
+bool NameOrderValid(const uint8_t* byRank, const uint8_t* rankOf, const NameOrder& order) {
     for (int id = 1; id <= order.count; id++) {
         if (rankOf[id] < 1 || rankOf[id] > order.count || byRank[rankOf[id]] != id) return false;
     }
@@ -625,10 +625,16 @@ void SetNameOrders() {
     if (gLang != nullptr && gLang->nameOrders != 0 && gLang->nameOrders + kNameOrderSize <= gLangRom.size()) {
         const uint8_t* rom = gLangRom.data() + gLang->nameOrders;
         for (const NameOrder& order : kNameOrders) {
-            if (NameOrderValid(rom, order)) {
-                for (uint32_t a : { order.byRank, order.rankOf }) {
-                    const uint32_t at = a - kNameOrders[0].byRank;
-                    std::copy(rom + at, rom + at + order.count + 1, bytes.begin() + at);
+            // (the ROM's copies at the US distances, or where the row puts its item order)
+            uint32_t at[2] = { order.byRank - kNameOrders[0].byRank, order.rankOf - kNameOrders[0].byRank };
+            if (order.byRank == kNameOrders[2].byRank && gLang->itemOrder[0] != 0) {
+                at[0] = gLang->itemOrder[0] - gLang->nameOrders;
+                at[1] = gLang->itemOrder[1] - gLang->nameOrders;
+            }
+            if (NameOrderValid(rom + at[0], rom + at[1], order)) {
+                for (int k = 0; k < 2; k++) {
+                    const uint32_t to = (k == 0 ? order.byRank : order.rankOf) - kNameOrders[0].byRank;
+                    std::copy(rom + at[k], rom + at[k] + order.count + 1, bytes.begin() + to);
                 }
             } else {
                 fprintf(stderr, "[language] the %s ROM's name order at 0x%X is not one: the US one stays\n",
