@@ -68,6 +68,8 @@
 #define MON_DISABLED_MOVE(st) ((st)[0x25])
 
 // Battle HUD panel kinds the window copies
+// The side's info card: the 1P/COM plate (0), the name, level and HP box (1) and the portrait (2)
+#define PANEL_PORTRAIT 2
 #define PANEL_BATTLE 4   // A BATTLE
 #define PANEL_POKEMON 5  // B POKéMON
 #define PANEL_MOVES 9    // the four moves around the C buttons
@@ -80,6 +82,8 @@
 #define BAR_MARK 0x51 // unk_26[0] of the bar's panel (unk_26[1]: 1 when its contents show)
 #define BAR_W 104
 #define BAR_H 16
+// The gap between the side's info card and the party list moved under it
+#define PARTY_GAP 4
 
 extern s32* func_80062CE0(u8 move); // a move's name (game/src/638E0.c)
 extern s32 func_80048E30(u8* state, s32 x, s32 y, const char* text, s32 draw); // prints text (game/src/47580.c)
@@ -390,6 +394,32 @@ static void AddBar(s32 s) {
     p->unk_26[1] = 1;
 }
 
+// The party list, under the side's own info card. The game opens it at the top of the screen, where the other side's
+// card is hidden during the command phase; during the turn that card is up and the list covered it. The list goes
+// under the side's card as the HUD shows it now (the live panels D_84186188: during the turn the 1P plate and the
+// portrait are hidden and the card sits higher than its command-phase place) and lines up with the card's outer
+// edge, so in a widescreen picture it keeps to the card's screen edge (BattleHud_AnchorFor anchors both by side).
+static void AddPartyList(s32 s) {
+    BattlePanel* p = AddPanel(Brought(s) < 4 ? PANEL_PARTY : PANEL_PARTY6, s, 0, 0);
+    s32 left = 0x7FFF, right = -0x7FFF, below = -0x7FFF;
+    s32 i;
+    for (i = 0; i < (s32)(sizeof(D_84186188) / sizeof(D_84186188[0])); i++) {
+        const BattlePanel* c = &D_84186188[i];
+        if (c->unk_01 == s && c->kind <= PANEL_PORTRAIT && !(c->flags & 1) && c->width > 0) {
+            left = c->x < left ? c->x : left;
+            right = c->x + c->width > right ? c->x + c->width : right;
+            below = c->y + c->height > below ? c->y + c->height : below;
+        }
+    }
+    if (below == -0x7FFF) {
+        return; // no card up: the list stays where the game puts it
+    }
+    p->x = s == 0 ? left : right - p->width;
+    p->y = below + PARTY_GAP;
+    p->unk_12 = p->x; // the rows' origin (func_84146610 / func_841466B0 copy the panel's place)
+    p->unk_14 = p->y;
+}
+
 static s32 Framed(u8 kind) {
     return kind >= PANEL_MOVE && kind <= PANEL_MEMBER;
 }
@@ -435,7 +465,7 @@ static void BuildPanels(s32 s) {
             AddPanel(PANEL_MOVES, s, 0, 0);
             break;
         case HU_OQ_SWITCH_SELECT: // the Pokémon menu's party list (BattleSelection_EnterRosterSelection), no hint
-            AddPanel(Brought(s) < 4 ? PANEL_PARTY : PANEL_PARTY6, s, 0, 0);
+            AddPartyList(s);
             break;
         case HU_OQ_MOVE_QUEUED:
         case HU_OQ_SWITCH_QUEUED:
