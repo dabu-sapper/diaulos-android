@@ -47,7 +47,8 @@
 #define TRAINER_LINE_COUNT 40
 
 #define CLASS_POKEMON_TRAINER 42 // text file 41 entry 41: POKéMON TRAINER (CAL's class in tables 5/6)
-#define CLASS_TEACHER 17         // text file 41 entry 16: TEACHER
+#define CLASS_HEADMASTER 200     // text file 41 entry 199 (new): HEADMASTER, PORT_EARL_CLASS (the game's TEACHER is
+                                 // feminine in some languages: MAESTRA on the Spanish ROM)
 #define NAME_CAL 17              // text file 42 entry 16: CAL (as tables 5/6)
 #define NAME_EARL 200            // text file 42 entry 199 (new)
 #define GROUP_CAL 0              // text file 0x4C: CAL's Free Battle lines, picture 20
@@ -159,7 +160,7 @@ static const ExtraTrainer kTrainers[GLC_EXTRA_COUNT] = {
           } },
     },
     [GLC_EXTRA_EARL] = {
-        CLASS_TEACHER, NAME_EARL, GROUP_EARL, { AI_EARL_R1, AI_EARL_R2 }, { 33280, 46080 },
+        CLASS_HEADMASTER, NAME_EARL, GROUP_EARL, { AI_EARL_R1, AI_EARL_R2 }, { 33280, 46080 },
         { {
               { SP_SMEARGLE, IT_QUICK_CLAW, { MV_SPORE, MV_AGILITY, MV_BATON_PASS, MV_SPIKES }, MAX_DV },
               { SP_SCIZOR, IT_PRZ_CURE_BERRY, { MV_HIDDEN_POWER, MV_AGILITY, MV_BATON_PASS, MV_SWORDS_DANCE }, HP_BUG },
@@ -384,6 +385,9 @@ static const char* EarlLine(s32 entry) {
 static char sEarlText[33][320]; // one per entry: callers keep the pointer (battle prep draws it later)
 
 const char* Port_GlcExtra_Text(s32 file, s32 entry) {
+    if (file == 41 && entry == CLASS_HEADMASTER - 1) {
+        return Port_GameTextString("PORT_EARL_CLASS");
+    }
     if (file == 42 && entry == NAME_EARL - 1) {
         return "EARL";
     }

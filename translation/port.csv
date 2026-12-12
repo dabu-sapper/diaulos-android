@@ -73,7 +73,7 @@ ein Kinderspiel sein, oder?","자네 같은 우등생에겐
 comme toi, non ?","Per uno studente modello come te dovrebbe
 essere facile, no?","EARL, the Academy teacher, in the Gym Leader Castle's Cup format (an enhancement): first send-out when the player has the Academy's ELITE FOUR medal. Game text: line breaks are real, a line holds about 46 letters. es is Castilian here (Julius, Dec 12)"
 PORT_EARL_FIRST_DROPOUT,"Let's see if you're the type of dropout that
-joins SILPH CO. or the type that becomes a BIKER!","¡Veamos si eres un desertor de los que entran
+joins SILPH CO. or the type that becomes a BIKER!","¡Veamos si eres de los que dejan los estudios y entran
 en SILPH S.A. o de los que acaban de MOTORISTA!","きみは シルフカンパニーに 入る 中退者か
 暴走族に なる 中退者か 見せてもらおう！","Vamos ver se você é o tipo de desistente que entra
 na SILPH CO. ou o que vira MOTOQUEIRO!","Mal sehen, ob du ein Schulabbrecher bist, der zu
@@ -187,3 +187,4 @@ Planung.","운이 나쁜 건 없어.
 계획이 나빴을 뿐이지.","La malchance n'existe pas, seulement une
 mauvaise préparation.","La sfortuna non esiste, solo una cattiva
 pianificazione.","EARL, the Academy teacher, in the Gym Leader Castle's Cup format (an enhancement): the player gave up (alternates with PORT_EARL_FORFEIT). Game text: line breaks are real, a line holds about 46 letters. es is Castilian here (Julius, Dec 12)"
+PORT_EARL_CLASS,HEADMASTER,DIRECTOR,こうちょう,DIRETOR,SCHULLEITER,교장,DIRECTEUR,PRESIDE,"EARL, the Academy teacher, in the Gym Leader Castle's Cup format (an enhancement): his trainer class, shown above his name (capitals, about 11 letters). es is Castilian here (Julius, Dec 12)"
