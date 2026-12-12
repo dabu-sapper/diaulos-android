@@ -2428,10 +2428,8 @@ class LauncherWindow : public Ship::GuiWindow {
             mEnhancementsPageTestSet = true;
             mEnhancementsPage = atoi(getenv("PORT_LAUNCHER_ENHANCEMENTS_PAGE")) != 0 ? 1 : 0;
         }
-        // two pages: the enhancements every Stadium port has (hippodrome-utils docs/specs) and this game's own
-        // (docs/specs/game_specific/2)
         {
-            const int p = Choice("enh-page", { "All games", "Stadium 2" }, mEnhancementsPage, lx, y + 56, 110);
+            const int p = Choice("enh-page", { "Quality of Life", "Gameplay" }, mEnhancementsPage, lx, y + 56, 110);
             if (p >= 0) mEnhancementsPage = p;
         }
         float ry = y + 98;
