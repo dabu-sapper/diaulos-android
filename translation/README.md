@@ -182,4 +182,5 @@ tables. `check` and `import` refuse a cell whose markup, placeholders or line br
 | `es.csv` | all seven columns filled (Haiku agents, 28 batches); T002/T003 and empty source strings stay empty |
 | `fr.csv` | all seven columns filled (27 batches) |
 | `de.csv` | all seven columns filled (30 batches) |
-| `it.csv`, `jp.csv` | in progress |
+| `it.csv` | all seven columns filled (27 batches) |
+| `jp.csv` | in progress |
