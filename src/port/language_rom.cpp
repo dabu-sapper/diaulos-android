@@ -37,8 +37,13 @@ struct LanguageRomInfo {
     // the announcer's comment candidate lists (290C0.c D_80091B90) in this ROM: ROM offset of its copy
     uint32_t commentLists;
     // the name order tables (74020.c, the US ROM's D_8009F87F and the seven after it, kNameOrders) in this ROM: ROM
-    // offset of its copy of the first, the others at the US distances from it. 0: the order follows the names.
+    // offset of its copy of the first, the others at the US distances from it (a pair found elsewhere fails the check
+    // and stays the US one: the Japanese ROM's item orders). 0: the order follows the names.
     uint32_t nameOrders = 0;
+    // the font header and font archive (the US ROM's D_437670, D_437750, D_446E30), when the ROM's fonts replace the
+    // US ones (0: the US fonts). The Japanese fonts have the kana; their header's mode 0 makes the US code read text as
+    // EUC-JP (47580.c func_80046F34 and the two-byte branches of the draw loops, left in the US build).
+    uint32_t fontHeader = 0, fontArchive = 0, fontEnd = 0;
 };
 
 constexpr LanguageRomInfo kLanguageRoms[] = {
@@ -54,6 +59,10 @@ constexpr LanguageRomInfo kLanguageRoms[] = {
     // Pokemon Stadium 2 (Italy), NP3I
     { "it", "4926db649c76521f61ae51c13e452a2c8001354c", 0x4385C0, 0x86CA0, 0x87270, 0x87360, 0x87C00, 0x1366F60,
       0x4AE3F0, 0x510780, 0x80097580, 0x92AD0, 0xA07BF },
+    // Pokemon Stadium 2 (Japan), NP3J ("jp": translation/port.csv's column): text, worded pictures and fonts (its audio
+    // tables differ: the announcer stays English). The Game Boy character table stays the US one.
+    { "jp", "05682e60b13479ca1c54656e5a5b1ee6d099c1a4", 0x436470, 0, 0, 0, 0, 0, 0, 0, 0x80097380, 0, 0xA1C5F, 0x4364C0,
+      0x4365F0, 0x45B640 },
 };
 
 constexpr uint32_t kGbCharTablePointer = 0x80097680; // D_80097680
@@ -79,6 +88,11 @@ std::vector<uint8_t> gLangRom;
 const LanguageRomInfo* gLang = nullptr;
 uint32_t gBanksSeen = 0; // sample banks read from the language ROM so far (the log line)
 bool gLangAudio = false; // the announcer too (the audio tables matched the US ones)
+
+// The game draws with a language ROM's Japanese font (EUC-JP text, 47580.c mode 0)
+bool JapaneseFont() {
+    return gLang != nullptr && gLang->fontHeader != 0;
+}
 
 uint32_t Be32(const uint8_t* p) {
     return ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) | ((uint32_t)p[2] << 8) | p[3];
@@ -324,7 +338,7 @@ std::string Port::LoadLanguageRom(const char* path) {
         if (sha1 == info.sha1) {
             gLangRom = std::move(rom);
             gLang = &info;
-            gLangAudio = true;
+            gLangAudio = info.fontTable != 0;
             fprintf(stderr, "[language] %s ROM %s: text and announcer from it\n", info.code, path);
             return "";
         }
@@ -667,6 +681,19 @@ extern "C" void Port_LangRomPatchResident(void) {
     }
 }
 
+// The font header / archive / archive end cartridge address (which 0, 1, 2) in the language ROM, or usAddress
+extern "C" uint32_t Port_LangRomFont(int which, uint32_t usAddress) {
+    if (gLang == nullptr || gLang->fontHeader == 0) {
+        return usAddress;
+    }
+    const uint32_t at[] = { gLang->fontHeader, gLang->fontArchive, gLang->fontEnd };
+    return PORT_LANGUAGE_ROM_BASE + at[which];
+}
+
+extern "C" int Port_LangRomJapaneseFont(void) {
+    return JapaneseFont();
+}
+
 extern "C" int Port_LangRomActive(void) {
     return gLang != nullptr;
 }
@@ -826,6 +853,7 @@ extern "C" int Port_TextLanguageChoice(void) {
 // The row's label in the current text language (OPTIONS_TEXT_LANGUAGE), in capitals
 extern "C" const char* Port_TextLanguageLabel(void) {
     static std::string label;
+    if (JapaneseFont()) return "\xA4\xB2\xA4\xF3\xA4\xB4"; // げんご (EUC-JP; the Japanese font has kana only)
     label = GameCaps(Port::PortString("OPTIONS_TEXT_LANGUAGE", CurrentTextLanguage().c_str()));
     return label.c_str();
 }
@@ -835,6 +863,7 @@ extern "C" const char* Port_TextLanguageName(int choice) {
     static std::string names[8];
     const auto choices = TextLanguageChoices();
     if (choice < 0 || choice >= (int)choices.size() || choice >= 8) return "";
+    if (JapaneseFont()) return "\xA4\xCB\xA4\xDB\xA4\xF3\xA4\xB4"; // にほんご (日本語 needs kanji the font lacks)
     std::string id = "LANGUAGE_NATIVE_";
     for (char c : choices[choice]) id += (char)toupper((unsigned char)c);
     names[choice] = GameCaps(Port::PortString(id.c_str(), "en"));
