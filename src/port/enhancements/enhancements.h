@@ -171,6 +171,7 @@ int32_t Port_GlcCup_Music(int32_t gym, int32_t battle, int32_t* bank, int32_t* t
 int32_t Port_GlcCup_Cleared(int32_t gym, int32_t round2);
 void Port_GlcCup_MapBits(int32_t round2, uint16_t* johto, uint16_t* kanto, uint16_t* elite4, uint8_t* demo);
 void Port_GlcCup_SetDemo(int32_t round2, uint8_t demo);
+int32_t Port_GlcCup_EliteFourOpen(int32_t round2);    // Cup format: the 4th cup cleared
 int32_t Port_GlcCup_RocketHoldsCastle(int32_t round2); // Cup format: the 3rd cup is the one being played
 int32_t Port_GlcCup_CupOfGym(int32_t gym); // -1: not in the Cup format or not a castle gym
 int32_t Port_GlcCup_EntryGym(int32_t cup);
