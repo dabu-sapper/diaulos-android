@@ -287,7 +287,8 @@ s32 Port_GlcExtra_TestStage(s32 stage, s32 gym, s32 battle) {
 // - 4-7: only right after he called a Pokémon back himself (or BATON PASS), not after a faint;
 // - 14 / 15 his critical hits landed / taken (codes 3 / 4); 16 a status from a move of the Pokémon's own type
 //   (code 5, checked in Port_GlcExtra_CommentCondition); 21 EXPLOSION, 22 BATON PASS (code 8);
-// - 23 his EXPLOSION into a ROCK, GHOST or STEEL type; 24 a move his Pokémon is immune to.
+// - 23 his EXPLOSION into a ROCK, GHOST or STEEL type; 24 a move his Pokémon is immune to;
+// - 32 (the player gave up): one of two lines, alternating by battle.
 // Entries without a line ("") make no remark at all (Port_GlcExtra_CommentAllowed).
 #define EARL_FACE "<FACE,67,0>"
 #define EARL_SILENT EARL_FACE "........."
@@ -322,8 +323,9 @@ static const char* const sEarlLines[33] = {
     [28] = "Congratulations! You earned this!",
     [29] = "You passed with flying colors!",
     [30] = "Congratulations! You earned this!",
-    [31] = "", // a draw: no line yet (shown as "........." like Red's)
-    [32] = "", // the player gave up: no line yet
+    [20] = "A minor setback...",
+    [31] = "It's easy to play to lose, easier to play to win.\nBut playing to draw requires true skill!",
+    // [32] the player gave up: one of two (EarlForfeit)
 };
 
 static const char* EarlFirstSendOut(void) {
@@ -336,10 +338,22 @@ static const char* EarlFirstSendOut(void) {
     return "Too cool for school? Let's see just how far\nstreet smarts will get you!";
 }
 
+// Battles started against Earl (his first send-out line is fetched once per battle): picks the forfeit line, so the
+// battle-prep screen's measuring and drawing of entry 32 read the same one.
+static u32 sEarlBattles;
+
+static const char* EarlForfeit(void) {
+    return (sEarlBattles & 1) ? "You're quitting after you've come this far?\nThat's unfortunate."
+                              : "There is no such thing as bad luck, just\npoor planning.";
+}
+
 // The line itself (without the face tag), "" when Earl has none.
 static const char* EarlLine(s32 entry) {
     if (entry == 3) {
         return EarlFirstSendOut();
+    }
+    if (entry == 32) {
+        return EarlForfeit();
     }
     if (entry < 0 || entry >= 33 || sEarlLines[entry] == NULL) {
         return "";
@@ -392,6 +406,9 @@ s32 Port_GlcExtra_CommentAllowed(s32 side, s32 group, s32 entry) {
         return 1;
     }
     calledBack = sCalledBack[side];
+    if (entry == 3) {
+        sEarlBattles++;
+    }
     if (entry >= 3 && entry <= 7) {
         sCalledBack[side] = 0; // a send-out uses up the call-back
         if (entry >= 4 && !calledBack) {
