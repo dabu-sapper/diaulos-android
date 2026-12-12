@@ -2439,7 +2439,6 @@ class LauncherWindow : public Ship::GuiWindow {
         if (Button("Done", x + w - 108, y + 9, 94, 26)) {
             mEnhancements = false;
             mContinueWarning = false;
-            mStatExp = false;
         }
         dl->AddRectFilled(P(x, y + 44), P(x + w, y + 45), Hex(Theme::cardBorder));
         const float lx = x + 14, cx = x + 190, tx = x + 370;
@@ -2447,21 +2446,17 @@ class LauncherWindow : public Ship::GuiWindow {
             ContinueGlitchWarning(x, y + 45, w, h - 45);
             return;
         }
-        if (getenv("PORT_LAUNCHER_OPEN_STATEXP") != nullptr && !mStatExpTestSet) { // test hook
-            mStatExpTestSet = true;
-            mStatExp = true;
-        }
-        if (mStatExp) {
-            StatExpPanel(x, y + 45, w, h - 45);
-            return;
-        }
         if (getenv("PORT_LAUNCHER_ENHANCEMENTS_PAGE") != nullptr && !mEnhancementsPageTestSet) { // test hook
             mEnhancementsPageTestSet = true;
-            mEnhancementsPage = atoi(getenv("PORT_LAUNCHER_ENHANCEMENTS_PAGE")) != 0 ? 1 : 0;
+            mEnhancementsPage = std::clamp(atoi(getenv("PORT_LAUNCHER_ENHANCEMENTS_PAGE")), 0, 2);
         }
         {
-            const int p = Choice("enh-page", { "Quality of Life", "Gameplay" }, mEnhancementsPage, lx, y + 56, 110);
+            const int p = Choice("enh-page", { "Quality of Life", "Gameplay", "Stat Exp" }, mEnhancementsPage, lx, y + 56, 110);
             if (p >= 0) mEnhancementsPage = p;
+        }
+        if (mEnhancementsPage == 2) {
+            StatExpPanel(x, y + 86, w, h - 86);
+            return;
         }
         float ry = y + 98;
         // the Gameplay page holds six rows: a closer step keeps them inside the panel (three hint lines still fit)
@@ -2475,13 +2470,6 @@ class LauncherWindow : public Ship::GuiWindow {
         };
         int c;
         if (mEnhancementsPage == 1) {
-            {
-                // Stat Exp difficulty (STATEXP_DIFFICULTY.md): its four bounds have a view of their own (StatExpPanel)
-                const float sx = lx + 2 * 114 + 40;
-                Text(sx, y + 61, "Stat Exp difficulty:", gFonts.body);
-                Text(sx + 150, y + 62, StatExpSummary(), gFonts.small, Theme::dim);
-                if (Button("Change##statexp", x + w - 108, y + 56, 94, 26)) mStatExp = true;
-            }
             c = row("Continues glitch fix", "continues",
                     "In a Stadium cup, \"Continue w/o suspending\" uses up a continue as Continue does, so a\n"
                     "lost battle can no longer be retried for free (the infinite continues glitch).",
@@ -2577,22 +2565,6 @@ class LauncherWindow : public Ship::GuiWindow {
         if (!hu_se_bound_value(&b, side, &v)) return isMin ? "no floor" : "no ceiling";
         return std::to_string(v);
     }
-    std::string StatExpSummary() {
-        std::string out;
-        for (int side : { (int)HU_SE_RENTAL, (int)HU_SE_OPPONENT }) {
-            hu_se_bounds b;
-            Port_Enh_StatExpBounds(side, &b);
-            if (!out.empty()) out += "    ";
-            out += side == HU_SE_RENTAL ? "Rentals " : "Opponents ";
-            if (!hu_se_bounds_active(&b)) {
-                out += "Vanilla";
-            } else {
-                out += std::string(hu_se_mode_name(b.min.mode)) + " - " + hu_se_mode_name(b.max.mode);
-            }
-        }
-        return out;
-    }
-
     // one bound's list (a dropdown) and, for Custom, its slider; returns true when the bound changed
     bool StatExpBoundControl(const char* id, hu_se_bound& b, hu_se_side side, bool isMin, float x, float y) {
         bool changed = false;
@@ -2668,13 +2640,11 @@ class LauncherWindow : public Ship::GuiWindow {
     void StatExpPanel(float x, float y, float w, float h) {
         const float lx = x + 14;
         float ty = y + 12;
-        if (Button("Back##statexp", lx, ty, 94, 26)) mStatExp = false;
-        Text(lx + 110, ty + 5, "STAT EXP DIFFICULTY", gFonts.body);
-        Text(lx + 290, ty + 1,
+        Text(lx, ty,
              "Holds each Pokémon's Stat Exp (0-65535 per stat, Gen 2's EVs) between a Minimum and a Maximum.\n"
              "Vanilla leaves the game's own values. Not used in Free Battle.",
              gFonts.small, Theme::dim);
-        ty += 52;
+        ty += 42;
         struct Group {
             hu_se_side side;
             const char* title;
@@ -2698,7 +2668,7 @@ class LauncherWindow : public Ship::GuiWindow {
                 hu_se_bounds_fix(&b, g.side, minChanged);
                 Port_Enh_SetStatExpBounds(g.side, &b);
             }
-            ty += 100;
+            ty += 90;
         }
         if (Button("All Vanilla##statexp", lx, ty, 120, 26)) {
             const hu_se_bounds v = hu_se_bounds_vanilla();
@@ -3718,11 +3688,9 @@ class LauncherWindow : public Ship::GuiWindow {
     bool mEnhancementsTestOpened = false;
     int mGraphicsTab = 0;                // the Graphics panel's tab: 0 Picture, 1 Font
     bool mGraphicsTabTestSet = false;
-    int mEnhancementsPage = 0;           // the Enhancements panel's page: 0 all games, 1 Stadium 2
+    int mEnhancementsPage = 0;           // the Enhancements panel's page: 0 quality of life, 1 gameplay, 2 Stat Exp
     bool mEnhancementsPageTestSet = false;
     bool mContinueWarning = false;       // the continues glitch warning replaces the panel's rows
-    bool mStatExp = false;               // the Stat Exp difficulty view replaces the panel's rows
-    bool mStatExpTestSet = false;
     bool mSoundTestOpened = false;
     bool mGraphicsTestOpened = false;
     int mPort = 0;          // whose controls it shows
