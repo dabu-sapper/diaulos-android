@@ -44,6 +44,15 @@ static s32 Port_OptionsSlot(s32 row) {
 static s32 Port_OptionsRowAt(s32 slot) {
     return slot < 2 ? slot : slot == 2 ? PORT_OPTIONS_LANGUAGE_ROW : slot - 1;
 }
+// PORT: the VOICE row (row 1, the announcer on or off) also picks the announcer's language when the player provided
+// European ROMs (language_rom.h): its values are then the languages (ENGLISH, ESPAÑOL, ...) and OFF last, instead of
+// ON and OFF. Port_VoiceRowOff is the OFF value's index.
+static s32 Port_VoiceRowLanguages(void) {
+    return Port_AnnouncerCount() > 1;
+}
+static s32 Port_VoiceRowOff(void) {
+    return Port_VoiceRowLanguages() ? Port_AnnouncerCount() : 1;
+}
 s32 func_82700DD0(s32 value) {
     OSIntMask old_mask;
 
@@ -133,6 +142,9 @@ void func_82700EFC(Fragment22RowEntry *entry, s32 unused) {
     entry->selection = 0;
     entry->option_count = option_counts.values[entry->row_index];
     entry->payload = D_8270329C[entry->row_index];
+    if (entry->row_index == 1) { // PORT: the announcer's languages and OFF
+        entry->option_count = Port_VoiceRowOff() + 1;
+    }
 }
 
 void func_82700FA4(Fragment22RowEntry *entry) {
@@ -256,12 +268,13 @@ void func_82701300(void *arg0, u8 *arg1, s32 arg2) {
                 break;
             case 1:
                 if (arg1[1] & 1) {
-                    *(s16 *)((u8 *)entry + 0x20) = 0;
+                    // PORT: on is the announcer's language (0, ON, with English alone)
+                    *(s16 *)((u8 *)entry + 0x20) = Port_VoiceRowLanguages() ? Port_AnnouncerChoice() : 0;
                     if (arg2 != 0) {
                         func_8002A7E8(one);
                     }
                 } else {
-                    *(s16 *)((u8 *)entry + 0x20) = 1;
+                    *(s16 *)((u8 *)entry + 0x20) = Port_VoiceRowOff(); // PORT: (was 1)
                     if (arg2 != 0) {
                         func_8002A7E8(0);
                     }
@@ -405,7 +418,7 @@ extern void * func_82700E70(s32 arg0, s32 arg1, void *arg2, s32 arg3);
 void func_8270174C(void *arg0) {
     s32 i; u8 *table; s32 one; s32 mask; void *entry;
     i=0; table=((u8 *)((Fragment22Menu *)arg0)->rows); one=1; mask=-2;
-    do { entry=func_82700E70(2,i,table,0x10); switch(i) { case 0: ((u8 *)((Fragment22Menu *)arg0)->settings)[0]=*(s16 *)((u8 *)entry+0x20); break; case 1: if(*(s16 *)((u8 *)entry+0x20)==0) ((u8 *)((Fragment22Menu *)arg0)->settings)[1]|=1; else ((u8 *)((Fragment22Menu *)arg0)->settings)[1]&=mask; break; } i++; } while(i!=5);
+    do { entry=func_82700E70(2,i,table,0x10); switch(i) { case 0: ((u8 *)((Fragment22Menu *)arg0)->settings)[0]=*(s16 *)((u8 *)entry+0x20); break; case 1: if(*(s16 *)((u8 *)entry+0x20)!=Port_VoiceRowOff()) /* PORT: any language is on (was == 0) */ ((u8 *)((Fragment22Menu *)arg0)->settings)[1]|=1; else ((u8 *)((Fragment22Menu *)arg0)->settings)[1]&=mask; break; } i++; } while(i!=5);
 }
 
 s32 func_82701820(s32 arg0, s32 arg1) {
@@ -502,8 +515,11 @@ void func_82701978(Fragment22Menu *menu) {
             func_800226C0(21);
             break;
         case 1:
-            if (choice->selection == 0) {
+            if (choice->selection != Port_VoiceRowOff()) { // PORT: any language is on (was == 0)
                 enabled = 1;
+                if (Port_VoiceRowLanguages()) {
+                    Port_AnnouncerSet(choice->selection); // PORT: the announcer switches at once
+                }
             } else {
                 enabled = 0;
             }
@@ -1058,13 +1074,20 @@ void func_82702A2C(void *arg0, s32 arg1) {
             0,
             func_8004C874(0x1A, ((s16 *)&sp38)[*(s16 *)((u8 *)arg0 + 2)]));
     }
-    if (panel->payload != NULL && panel->payload[panel->selection] >= 0) {
+    if (panel->row_index == 1 && Port_VoiceRowLanguages() && panel->selection != Port_VoiceRowOff()) {
+        // PORT: the VOICE row's announcer language
+        func_800496A4(0x10, 0);
+        func_800495F8(panel->position.x + 0x126, panel->position.y + 4, 2, Port_AnnouncerName(panel->selection));
+    } else if (panel->payload != NULL &&
+               panel->payload[panel->row_index == 1 && Port_VoiceRowLanguages() ? 1 : panel->selection] >= 0) {
+        // PORT: OFF of the VOICE row with languages is the game's second value (was payload[selection])
+        s32 value = panel->row_index == 1 && Port_VoiceRowLanguages() ? 1 : panel->selection;
         func_800496A4(0x10, 0);
         func_800495F8(
             *(s16 *)((u8 *)arg0 + 0x12) + 0x126,
             *(s16 *)((u8 *)arg0 + 0x14) + 4,
             2,
-            func_8004C874(0x1A, panel->payload[panel->selection]));
+            func_8004C874(0x1A, panel->payload[value]));
     }
     func_800499EC();
 }

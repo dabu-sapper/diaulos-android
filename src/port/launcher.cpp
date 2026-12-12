@@ -3120,7 +3120,9 @@ class LauncherWindow : public Ship::GuiWindow {
                                   ? "This ROM is not one the port knows: the game stays in English. Use the original "
                                     "Spanish, French, German, Italian or Japanese Stadium 2 dump (.z64)."
                                   : "ROM: the official text, signs and announcer from that country's Stadium 2 ROM "
-                                    "(the game still runs from the US ROM). AI: an AI translation of the US text.");
+                                    "(the game still runs from the US ROM). AI: an AI translation of the US text. "
+                                    "The game's Options > VOICE picks the announcer among the European ROMs next to "
+                                    "the US ROM or this one.");
         }
         if (!s.languageRom.empty() && code.empty()) {
             ImGui::GetWindowDrawList()->AddCircleFilled(P(x + 52, y + 13), 3 * mScale, Hex(Theme::red));
