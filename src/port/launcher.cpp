@@ -244,6 +244,7 @@ State Load() {
     }
     s.autoPlay = CVarGetInteger(Key("AutoPlay").c_str(), 0) != 0;
     s.debug = CVarGetInteger(Key("Debug").c_str(), 0) != 0;
+    if (!s.debug && Port::AnyCheatSet()) Port::ClearCheats(); // cheats only ever run with Debug on
     s.smooth = CVarGetInteger("gPort.Interpolate", 0) != 0;
     s.aspect = Port::AspectSetting();
     s.renderer = CVarGetInteger(Key("Renderer").c_str(), ActiveRenderer());
@@ -1349,10 +1350,9 @@ class LauncherWindow : public Ship::GuiWindow {
         const bool testOpen = getenv("PORT_LAUNCHER_OPEN_TOOLS") != nullptr && !mToolsTestOpened;
         ImGui::BeginDisabled(mCapture >= 0 || (gSaveEditor.IsOpen() && !Handheld()));
         const bool opened = Button("Files & help", DesignW() - 160, 8, 144, 30);
-        // Cheats (Debug, beside Files & help; also whenever one is set, so a cheat is never on unseen; on handhelds:
-        // Files & help > Cheats)
+        // Cheats (Debug only, beside Files & help: turning Debug off clears them; on handhelds: Files & help > Cheats)
         const bool cheatsSet = Port::AnyCheatSet();
-        if (!Handheld() && (mState->debug || cheatsSet)) {
+        if (!Handheld() && mState->debug) {
             const uint32_t on = cheatsSet ? 0x8A5A12 : Theme::button; // amber while a cheat is set
             if (ColorButton(mCheats ? "Players" : "Cheats", DesignW() - 270, 8, 100, 30, mCheats ? Theme::button : on,
                             mCheats || !cheatsSet ? Theme::buttonHover : 0xA06A1A) && mCapture < 0) {
@@ -3128,7 +3128,12 @@ class LauncherWindow : public Ship::GuiWindow {
         }
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("Import a raw 128 KiB Stadium 2 cartridge save (FlashRAM). A working copy is saved beside the launcher; the original is kept.");
         LanguageButton(s, x + 562, y + 56);
-        Check("Debug", &s.debug, x + 164, y + 88);
+        if (Check("Debug", &s.debug, x + 164, y + 88) && !s.debug) {
+            Port::ClearCheats(); // turning Debug off turns every cheat off (battle cheats and GameShark codes)
+            mCheatsLoaded = false;
+            mCheats = mSaveEditor = false;
+            mChanged = true;
+        }
         if (Button(mSound ? "Players" : "Sound", x + 234, y + 86, 96, 26)) {
             mSound = !mSound;
             mCheats = mSaveEditor = false;
