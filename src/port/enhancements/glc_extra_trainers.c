@@ -14,8 +14,8 @@
 // Free Battle rows of battle-prep tables 5/6 have him. Only his teams are new.
 // EARL is new: a name past file 42's end (entry 199; the file has 106), a text group past the text archive's end
 // (0x4C + 0xFF = 331; the archive has 331 files) and a picture past archive 0xF's end (67; it has 67 files). The hooks
-// below answer for those numbers only and leave every real one alone. Earl does not talk yet (Julius will write his
-// lines): his lines are "........." like Red's (text file 0x4C + 38), the game's own silent trainer.
+// below answer for those numbers only and leave every real one alone. His lines (Julius's) and the battle moments
+// they need are under "text" below.
 //
 // Teams (the spec): CAL's are Battle Now! Pokémon, all female; EARL's are Gen 2 OU sets. Every Pokémon is level 50
 // like the castle's. Stat Exp. and DVs are comparable to the Elite Four and Lance (battle-prep tables 22/23, round 2
@@ -264,12 +264,90 @@ s32 Port_GlcExtra_TestStage(s32 stage, s32 gym, s32 battle) {
 
 // ---- text ----
 
-// A trainer's text file has 40 entries in fixed roles: 0-2 greetings, 3-7 sending a Pokémon out (#26 = its name), 8-10
-// calling it back, 11-20 reactions in battle, 21-25 remarks, 26-32 after the match, 33-38 the six Pokémon's nicknames
-// (empty = the species name), 39 the face tag alone. EARL does not talk yet: every line is Red's "........." (text
-// file 0x4C + 38) with his own picture.
+// A trainer's text file has 40 entries in fixed roles (found in fragment20 / fragment79):
+// - 0-2 the greeting before the battle (one of the three at random, D_82615348); 39 the face tag alone (the trainers
+//   already beaten in the room);
+// - 3 the first send-out (Battle_QueueSwitchInHpMessage at the battle's start), 4-7 later send-outs by the foe's HP
+//   left (>= 70%, >= 40%, >= 10%, less); #26 = the Pokémon;
+// - 8-11 calling a Pokémon back by the share of the foe's HP it took (none, < 30%, < 70%, more), 20 calling back a
+//   fainted one, 19 the foe's last Pokémon fainting (Battle_QueueHpLossFeedback);
+// - 12-18 the engine's default reactions (func_84136354: comment code 1 its Pokémon knocked out from full HP, 2 it
+//   knocked one out, 3 it landed a critical hit (A critical hit! is message 41), 4 it took one, 5 its Pokémon got a
+//   status / 6 it inflicted one (param = the status: 1 sleep, 2-3 poison, 4 burn, 5 freeze, 6 paralysis, 7 flinch,
+//   9 confusion, ...), 7 trapping damage);
+// - 21-24 the trainer's own remarks, each led by a trigger tag (<WAZA,move,mode> = code 8, the move used; <MAHI,mode>
+//   etc. = code 6 with a status; mode 1 always, 2 once, 3 the first time then 1 in 2, 4 1 in 2), collected by
+//   BattleText_CollectEntriesForSide;
+// - 25-27 after the match when the trainer won, 28-30 when the player won (one of three at random), 31 a draw, 32 the
+//   player gave up; 33-38 the six Pokémon's nicknames (empty = the species name).
+//
+// EARL's lines are Julius's (Dec 12). Some of his moments are not the game's slots: his engine hooks
+// (fragment79, Port_GlcExtra_*Comment*) give them free entries of his own file:
+// - 3: by the save's Academy progress (record 0x13: func_8005453C(class) = the class's medal: 0 TRAINER, 2 ELITE FOUR);
+// - 4-7: only right after he called a Pokémon back himself (or BATON PASS), not after a faint;
+// - 14 / 15 his critical hits landed / taken (codes 3 / 4); 16 a status from a move of the Pokémon's own type
+//   (code 5, checked in Port_GlcExtra_CommentCondition); 21 EXPLOSION, 22 BATON PASS (code 8);
+// - 23 his EXPLOSION into a ROCK, GHOST or STEEL type; 24 a move his Pokémon is immune to.
+// Entries without a line ("") make no remark at all (Port_GlcExtra_CommentAllowed).
 #define EARL_FACE "<FACE,67,0>"
 #define EARL_SILENT EARL_FACE "........."
+#define EARL_LINE_TEMPO_LOST 23
+#define EARL_LINE_IMMUNE 24
+
+extern u8 func_8005453C(s32 academyClass); // 517E0.c: the class's medal (save record 0x13 + 0x3F + class)
+
+static const char* const sEarlLines[33] = {
+    [0] = "Hoo, ho! Not so fast! You still have one final\ntest before you clear the CASTLE!",
+    [1] = "If you made it this far, we must battle!\nFor research!",
+    [2] = "Hoo, ho! Not so fast! You still have one final\ntest before you clear the CASTLE!",
+    // [3] by the Academy progress (EarlFirstSendOut)
+    [4] = "#26 is ideal for this situation.",
+    [5] = "#26 is ideal for this situation.",
+    [6] = "#26 is ideal for this situation.",
+    [7] = "#26 is ideal for this situation.",
+    [8] = "No, no, this won't do! Come back, #26!",
+    [9] = "No, no, this won't do! Come back, #26!",
+    [10] = "No, no, this won't do! Come back, #26!",
+    [11] = "No, no, this won't do! Come back, #26!",
+    [14] = "A critical hit like that hardly matters in\nthe grand scheme of things!",
+    [15] = "Hmph... you weren't gambling on landing that\ncritical hit, right?",
+    [16] = "Glad you remembered that lesson, unlike\nSOME students.",
+    [21] = "<WAZA,153,1>Pay attention, student! This is called\ngaining a tempo.",
+    [22] = "<WAZA,226,3>The school board can't stop me from\ndoing this!",
+    [EARL_LINE_TEMPO_LOST] = "....and that is called losing a tempo.",
+    [EARL_LINE_IMMUNE] = "If you need a refresher on the type chart,\nyou can always come back to the ACADEMY!",
+    [25] = "You might want to brush up on battling theory\nat the ACADEMY before trying again.",
+    [26] = "See me after class!",
+    [27] = "You might want to brush up on battling theory\nat the ACADEMY before trying again.",
+    [28] = "Congratulations! You earned this!",
+    [29] = "You passed with flying colors!",
+    [30] = "Congratulations! You earned this!",
+    [31] = "", // a draw: no line yet (shown as "........." like Red's)
+    [32] = "", // the player gave up: no line yet
+};
+
+static const char* EarlFirstSendOut(void) {
+    if (func_8005453C(2)) {
+        return "This should be easy for a star student like\nyou, right?";
+    }
+    if (func_8005453C(0)) {
+        return "Let's see if you're the type of dropout that\njoins SILPH CO. or the type that becomes a BIKER!";
+    }
+    return "Too cool for school? Let's see just how far\nstreet smarts will get you!";
+}
+
+// The line itself (without the face tag), "" when Earl has none.
+static const char* EarlLine(s32 entry) {
+    if (entry == 3) {
+        return EarlFirstSendOut();
+    }
+    if (entry < 0 || entry >= 33 || sEarlLines[entry] == NULL) {
+        return "";
+    }
+    return sEarlLines[entry];
+}
+
+static char sEarlText[33][192]; // one per entry: callers keep the pointer (battle prep draws it later)
 
 const char* Port_GlcExtra_Text(s32 file, s32 entry) {
     if (file == 42 && entry == NAME_EARL - 1) {
@@ -277,7 +355,13 @@ const char* Port_GlcExtra_Text(s32 file, s32 entry) {
     }
     if (file == TEXT_TRAINER_LINES + GROUP_EARL && entry >= 0 && entry < TRAINER_LINE_COUNT) {
         if (entry < 33) {
-            return EARL_SILENT;
+            const char* line = EarlLine(entry);
+            if (line[0] == '\0') {
+                // Before and after the match a panel always shows: keep Red's silence there.
+                return EARL_SILENT;
+            }
+            snprintf(sEarlText[entry], sizeof(sEarlText[entry]), EARL_FACE "%s", line);
+            return sEarlText[entry];
         }
         return entry < 39 ? "" : EARL_FACE;
     }
@@ -286,6 +370,63 @@ const char* Port_GlcExtra_Text(s32 file, s32 entry) {
 
 s32 Port_GlcExtra_TextCount(s32 file) {
     return file == TEXT_TRAINER_LINES + GROUP_EARL ? TRAINER_LINE_COUNT : 0;
+}
+
+// ---- Earl's battle remarks (hooks in fragment79) ----
+
+static u8 sCalledBack[2]; // the side's last Pokémon left the field by its trainer's choice
+
+s32 Port_GlcExtra_IsEarl(s32 group) {
+    return group == GROUP_EARL;
+}
+
+void Port_GlcExtra_NoteReturn(s32 side, s32 voluntary) {
+    if (side >= 0 && side < 2) {
+        sCalledBack[side] = voluntary != 0;
+    }
+}
+
+s32 Port_GlcExtra_CommentAllowed(s32 side, s32 group, s32 entry) {
+    s32 calledBack;
+    if (group != GROUP_EARL || side < 0 || side >= 2) {
+        return 1;
+    }
+    calledBack = sCalledBack[side];
+    if (entry >= 3 && entry <= 7) {
+        sCalledBack[side] = 0; // a send-out uses up the call-back
+        if (entry >= 4 && !calledBack) {
+            return 0;
+        }
+    }
+    return EarlLine(entry)[0] != '\0';
+}
+
+s32 Port_GlcExtra_CommentCondition(s32 group, s32 code, s32 param, s32 moveType, s32 type1, s32 type2) {
+    if (group != GROUP_EARL || code != 5) {
+        return 1;
+    }
+    // Statused by a move of its own type (Body Slam paralysing Snorlax: Gen 1 did not allow it).
+    return param >= 1 && param <= 6 && moveType != 0xFF && (moveType == type1 || moveType == type2);
+}
+
+#define MOVE_EXPLOSION 153
+#define TYPE_ROCK 5
+#define TYPE_GHOST 8
+#define TYPE_STEEL 9
+
+s32 Port_GlcExtra_HitComment(s32 attackerGroup, s32 defenderGroup, s32 move, s32 type1, s32 type2, s32 immune,
+                             s32* attackerSpeaks) {
+    if (attackerGroup == GROUP_EARL && move == MOVE_EXPLOSION &&
+        (type1 == TYPE_ROCK || type1 == TYPE_GHOST || type1 == TYPE_STEEL || type2 == TYPE_ROCK ||
+         type2 == TYPE_GHOST || type2 == TYPE_STEEL)) {
+        *attackerSpeaks = 1;
+        return EARL_LINE_TEMPO_LOST;
+    }
+    if (immune && defenderGroup == GROUP_EARL) {
+        *attackerSpeaks = 0;
+        return EARL_LINE_IMMUNE;
+    }
+    return -1;
 }
 
 // ---- the picture ----

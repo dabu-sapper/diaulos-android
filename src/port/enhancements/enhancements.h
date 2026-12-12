@@ -197,6 +197,14 @@ void Port_GlcExtra_TestPatchTable(uint8_t* table, int32_t file);
 int32_t Port_GlcExtra_TestStage(int32_t stage, int32_t gym, int32_t battle);
 const char* Port_GlcExtra_Text(int32_t file, int32_t entry);
 int32_t Port_GlcExtra_TextCount(int32_t file);
+// Earl's battle remarks (fragment79 hooks; group = the side's text group, team block +0x49B).
+int32_t Port_GlcExtra_IsEarl(int32_t group);
+void Port_GlcExtra_NoteReturn(int32_t side, int32_t voluntary);
+int32_t Port_GlcExtra_CommentAllowed(int32_t side, int32_t group, int32_t entry);
+int32_t Port_GlcExtra_CommentCondition(int32_t group, int32_t code, int32_t param, int32_t moveType, int32_t type1,
+                                       int32_t type2);
+int32_t Port_GlcExtra_HitComment(int32_t attackerGroup, int32_t defenderGroup, int32_t move, int32_t type1,
+                                 int32_t type2, int32_t immune, int32_t* attackerSpeaks);
 uint8_t* Port_GlcExtra_Picture(uint8_t* destination, int32_t id, int32_t index, int32_t* handled);
 
 // The save's path (os_devices.cpp), which the side files are named after.
