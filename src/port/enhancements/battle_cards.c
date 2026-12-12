@@ -48,6 +48,7 @@
 #define ROW_SPECIES 0x00
 #define ROW_ITEM 0x01
 #define ROW_MOVES 0x02
+#define ROW_DVS 0x16 // native u16
 #define ROW_LEVEL 0x1D
 #define ROW_STATUS 0x24
 #define ROW_HP 0x26
@@ -480,23 +481,14 @@ static void ApplySpeedSeen(void) {
     }
 }
 
-// The moves that call another one: SLEEP TALK, METRONOME, MIRROR MOVE.
-#define MOVE_METRONOME 118
-#define MOVE_MIRROR_MOVE 119
-#define MOVE_SLEEP_TALK 214
-
-static s32 IsCallingMove(s32 move) {
-    return move == MOVE_METRONOME || move == MOVE_MIRROR_MOVE || move == MOVE_SLEEP_TALK;
-}
-
 // Reveals `move` on `side`'s card `c` when it is one of the card's own moves.
-static void RevealMove(int side, s32 c, int move) {
+static void RevealMove(int side, s32 c, int move, const char* why) {
     hu_card* card = &sSides[side].cards[c];
     s32 k;
     for (k = 0; k < HU_CARD_MOVES; k++) {
         if (card->moves[k] != 0 && card->moves[k] == move) {
             hu_side_move_used(&sSides[side], c, k);
-            EnhLog("move: side %d card %d slot %d move %d", side, (int)c, (int)k, move);
+            EnhLog("move: side %d card %d slot %d move %d (%s)", side, (int)c, (int)k, move, why);
             if (sHasKey && side != sViewer) {
                 hu_tm_record_move(Port_Enh_Memory(), sKey, card->species, (u16)move);
                 Port_Enh_SaveMemory(); // (a reset can end the battle at any time)
@@ -518,23 +510,26 @@ void Port_EnhMoveAnnounced(int record, int side, int move) {
     sRecordSide[record] = (u8)side;
 }
 
-// A move calling another is announced in the same message as the called one ("ABRA used SLEEP TALK!" then "ABRA's
-// TACKLE!" in one box), and the "used" presentation that follows (Port_EnhMovePresented) only knows the called move:
-// the caller is revealed when that message comes up.
+// "<user> used <move>!" comes up in the message box: the move is revealed. Not every move then goes through the "used"
+// step (Port_EnhMovePresented): SUBSTITUTE plays through set 11, and a move calling another (SLEEP TALK, METRONOME,
+// MIRROR MOVE) shares its message with the called one ("ABRA used SLEEP TALK!" then "ABRA's TACKLE!"), whose "used" step
+// only knows the called move.
 void Port_EnhRecordPresented(int record) {
     s32 side, c;
-    if (!sReady || record < 0 || record >= RECORD_COUNT || !IsCallingMove(sRecordMove[record])) return;
+    if (!sReady || record < 0 || record >= RECORD_COUNT || sRecordMove[record] == 0) return;
     side = sRecordSide[record];
     if (side > 1) return;
+    ApplySpeedSeen(); // (the turn has started on screen)
+    ApplyQuickClawSeen();
     c = CardOfRow(side, sShownRow[side]);
     if (c < 0 || (sSides[side].cards[c].flags & HU_CARD_F_TRANSFORMED)) return;
-    RevealMove(side, c, sRecordMove[record]);
+    RevealMove(side, c, sRecordMove[record], "message");
 }
 
 // "<user> used <move>!": the move is revealed (even if it then misses or fails; a Pokémon that could not act shows no
 // such line). Only a move of the card's own moveset, and not while it is transformed (its moves are copies). A move
-// another one calls comes up the same way (SLEEP TALK picks one of the card's own); the caller is revealed by
-// Port_EnhRecordPresented.
+// another one calls comes up the same way (SLEEP TALK picks one of the card's own). Port_EnhRecordPresented reveals the
+// moves this step does not see.
 void Port_EnhMovePresented(int side, int move) {
     s32 c;
     hu_card* card;
@@ -545,7 +540,7 @@ void Port_EnhMovePresented(int side, int move) {
     if (c < 0) return;
     card = &sSides[side].cards[c];
     if (!(card->flags & HU_CARD_F_TRANSFORMED)) {
-        RevealMove(side, c, move);
+        RevealMove(side, c, move, "used");
     }
     if (move == MOVE_TRANSFORM && (D_84195208[side][STATE_SUBSTATUS5] & 8) && !(card->flags & HU_CARD_F_TRANSFORMED)) {
         // the copied Speed: the viewer knows its own exactly; the other side's is its estimate
@@ -655,7 +650,10 @@ u8 PortEnh_HuType(u8 t) {
 
 #define TEXT_MOVE_NAMES 6 // func_8004C874 table: entry move - 1 (0 = POUND)
 #define ROW_NICKNAME 0x34
+#define NAME_MALE 0xA9   // the font's ♂ (text table 13 entry 29)
+#define NAME_FEMALE 0xBE // ♀ (entry 30)
 #define NICKNAME_LEN 11
+extern s32 func_80064474(u8 species, u16 dvs); // 641E0.c: 0 genderless, 1 male, 2 female
 
 // What the summary bars draw (summary_bars.cpp), each frame the HUD is up.
 static void Publish(void) {
@@ -675,6 +673,14 @@ static void Publish(void) {
             // its nickname (an unnamed Pokémon's is its species name); it stays while transformed
             memcpy(nick, r + ROW_NICKNAME, NICKNAME_LEN);
             nick[NICKNAME_LEN] = '\0';
+            // its gender as the game shows it after a name (the order screen's func_81405CC4: species and DVs); a
+            // name that ends with that same symbol (Nidoran's species names) gives it to the card's mark instead
+            v.gender[s][i] = (u8)func_80064474(r[ROW_SPECIES], Half(r + ROW_DVS));
+            if (v.gender[s][i] != 0) {
+                const u8 mark = v.gender[s][i] == 1 ? NAME_MALE : NAME_FEMALE;
+                const size_t len = strlen(nick);
+                if (len > 1 && (u8)nick[len - 1] == mark) nick[len - 1] = '\0';
+            }
             Port_TextToUtf8(nick, v.names[s][i], PORT_ENH_TEXT);
             for (k = 0; k < HU_CARD_MOVES; k++) {
                 const u16 move = c->moves[k];

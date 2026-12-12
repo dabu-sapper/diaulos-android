@@ -64,6 +64,23 @@ typedef struct Rec28_82912DB8 {
     /* 0x18 */ f32 zoomStep;
 } Rec28_82912DB8; // size = 0x1C
 
+// The cup-clear shot's row per cup and class (D_82919C10, set in func_829054F8: 0 for cup kind 0, 1 for kind 3,
+// 2..5 and 6..9 for kinds 1 and 2 by class). ROM row 0: 90.0, 800.0, 0x48, 00 00 00 00, ff.
+// PORT: one typed table; the decomp read it through D_82911FD4/FD8/FDD/FDE/FDF/FE0 at row * 0x14, and the lifter
+// typed only row 0's first words, so rows 1-9 stayed big-endian bytes (panel id, heights, image indices).
+typedef struct F67CupClearRow {
+    /* 0x00 */ f32 atYOffset;    // the camera's look-at height above the descending panel model (func_82904794)
+    /* 0x04 */ f32 startY;       // that model's starting height (func_829035C4)
+    /* 0x08 */ s32 panelId;      // func_8004DDF4 / WidgetTree_RunMessagePanelSilent (the model of the closing shot)
+    /* 0x0C */ u8 unk_0C;        // or-ed into the middle text block's flags (func_829048A0)
+    /* 0x0D */ u8 imageIndex1;   // index into D_82911FA0 (func_82903CDC, drawn at y 0x10)
+    /* 0x0E */ u8 imageIndex2;   // index into D_82911FB0 (func_82903E70, y 0x2C)
+    /* 0x0F */ u8 imageIndex3;   // index into D_82911FC0 (func_82903DC0, at 0x1A, 9)
+    /* 0x10 */ s8 slideDirection; // the third text block slides in from the right (<0) or the left (func_8290367C)
+    /* 0x11 */ u8 pad11[3];
+} F67CupClearRow; // size = 0x14
+extern F67CupClearRow D_82911FD0[10];
+
 // The champion scene's camera state at D_82919C88 (N64 layout: no pointers, and the lifted aliases D_82919C94 and
 // D_82919CCA sit at their N64 offsets in its storage). The retail code reached these fields as D_82919C38 + 0x50 and
 // up, because the N64 block at D_82919C38 runs on into D_82919C88.

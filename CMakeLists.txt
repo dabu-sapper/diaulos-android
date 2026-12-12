@@ -79,6 +79,7 @@ set(PORT_MAIN_SOURCES
   src/port/enhancements/summary_bars.cpp
   src/port/enhancements/memory_screen.cpp
   src/port/enhancements/seed_entry.cpp
+  src/port/enhancements/game_glyphs.cpp
   # the port's own strings (translation/port.csv, English only so far)
   src/port/port_text.cpp
   # data the decomp keeps in assembly: host storage for it, filled from the ROM at runtime (tools/lift/gen_lift.py,
@@ -182,7 +183,8 @@ list(APPEND PORT_GAME_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/por
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/glc_cup_cards.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/hue_choice.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/harder_rival.c
-     ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/seeded_cup.c)
+     ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/seeded_cup.c
+     ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/legal_moves.c)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/cmake/ultralib_sources.txt)
 # Game-code diagnostics: -Wall -Wextra without -Werror, minus the warnings decompiled code produces by design.
 set(PORT_GAME_WARNINGS
@@ -237,7 +239,7 @@ target_compile_options(diaulos_game PRIVATE
 # headers include <ultra64.h> themselves.
 add_library(port_os STATIC src/port/os_thread.cpp src/port/os_devices.cpp src/port/audio_out.cpp
   src/port/sound_settings.cpp src/port/audio_hle.cpp src/port/jpeg_task.cpp src/port/gfx_translate.cpp
-  src/port/transfer_pak.cpp src/port/boot_scene.cpp src/port/gb_jp_save.cpp src/port/gb_audio_out.cpp src/port/language_rom.cpp)
+  src/port/transfer_pak.cpp src/port/boot_scene.cpp src/port/gb_jp_save.cpp src/port/gb_kr_names.cpp src/port/gb_gen2_save.cpp src/port/gb_mon_origin.cpp src/port/gb_audio_out.cpp src/port/language_rom.cpp)
 target_include_directories(port_os PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/src/port
   ${CMAKE_CURRENT_SOURCE_DIR}/src/port/sdk
