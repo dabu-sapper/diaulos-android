@@ -1,6 +1,7 @@
 #include "global.h"
 #include "enhancements/enhancements.h" // PORT: extra Gym Leader Castle trainers, the castle's Cup format
 #include "fragment21.h"
+#include "4F800.h" // PORT: UiTextNode_Draw / func_800501A0 for the Cup format's labels
 #include <string.h>
 
 // PORT: the fragment's .bss state, C-owned and host-typed (see fragment21.h).
@@ -1264,11 +1265,77 @@ extern void BgStage_DrawFrame();
 extern void func_81700908();
 extern void func_8250771C();
 
+// PORT: the castle's Cup format (glc_cups.c): labels for the C buttons that switch maps (fragment21_140B40.c
+// func_82503988): on the Johto and Kanto maps "C-Up ELITE FOUR" above the game's own C-Right / C-Left label, on the
+// Elite Four's map "C-Left JOHTO ..." and "C-Right KANTO ...". Drawn like the game's own label (the 'c_bt' icon:
+// image archive 51; the 'kant' text: font 8, text file 49), with nodes of the same settings.
+#define CUP_LABEL_ICON_ARCHIVE 51
+#define CUP_LABEL_TEXT_FILE 49
+static void Castle_DrawCupLabel(s32 x, s32 y, s32 icon, s32 text) {
+    UiImageNode image;
+    UiTextNode label;
+    memset(&image, 0, sizeof(image));
+    image.node.type = UI_NODE_IMAGE;
+    image.node.status = UI_NODE_STATUS_ACTIVE | UI_NODE_STATUS_VISIBLE;
+    image.node.width = 24;
+    image.node.height = 24;
+    image.archive = CUP_LABEL_ICON_ARCHIVE;
+    image.entry = icon;
+    image.renderMode = 1;
+    memset(image.primColor, 0xFF, 4);
+    memset(image.envColor, 0xFF, 4);
+    func_800501A0(&image.node, x, y);
+    memset(&label, 0, sizeof(label));
+    label.node.type = UI_NODE_TEXT;
+    label.node.status = UI_NODE_STATUS_ACTIVE | UI_NODE_STATUS_VISIBLE;
+    label.node.width = 32;
+    label.node.height = 24;
+    label.font = 8;
+    label.spacing = 22;
+    label.align = 0x22; // left-aligned
+    memset(label.color, 0xFF, 4);
+    memset(label.color2, 0xFF, 4);
+    label.archive = CUP_LABEL_TEXT_FILE;
+    label.entry = text;
+    UiTextNode_Draw(&label.node, x + 28, y);
+}
+
+// Archive 51 icons (checked by drawing entries 0-15): 0 A, 4 C-Left, 5 C-Right, 6 C-Up, 7 Start.
+#define CUP_ICON_C_LEFT 4
+#define CUP_ICON_C_RIGHT 5
+#define CUP_ICON_C_UP 6
+// Text file 49: 25 ELITE FOUR, 38 KANTO GYM LEADER CASTLE, 40 JOHTO GYM LEADER CASTLE.
+#define CUP_TEXT_ELITE_FOUR 25
+#define CUP_TEXT_KANTO 38
+#define CUP_TEXT_JOHTO 40
+// The game's own map-switch label (the 'c_bt' icon + 'kant' text) sits at (324, 419); ours go one row above.
+#define CUP_LABEL_X 324
+#define CUP_LABEL_Y 419
+#define CUP_LABEL_ROW 26
+// On the Elite Four's map the bottom right holds the ELITE FOUR window (top edge y 330): the labels sit above it.
+#define CUP_E4_LABEL_Y 304
+
+static void Castle_DrawCupLabels(void) {
+    if (!Port_GlcCup_Active() || !Port_GlcCup_EliteFourOpen(D_82508680->flag != 0)) {
+        return;
+    }
+    if (func_8004C990(CUP_LABEL_ICON_ARCHIVE, 0) == NULL) {
+        func_8004C8C0(CUP_LABEL_ICON_ARCHIVE); // the Elite Four's UI script loads no icon file of its own
+    }
+    if (gCastle.menuKind == 2) {
+        Castle_DrawCupLabel(CUP_LABEL_X, CUP_E4_LABEL_Y - CUP_LABEL_ROW, CUP_ICON_C_LEFT, CUP_TEXT_JOHTO);
+        Castle_DrawCupLabel(CUP_LABEL_X, CUP_E4_LABEL_Y, CUP_ICON_C_RIGHT, CUP_TEXT_KANTO);
+    } else {
+        Castle_DrawCupLabel(CUP_LABEL_X, CUP_LABEL_Y - CUP_LABEL_ROW, CUP_ICON_C_UP, CUP_TEXT_ELITE_FOUR);
+    }
+}
+
 void func_82503840(void) {
     BgStage_DrawFrame();
     if (func_8250865C() == 0) {
         func_82503750();
         func_800503A4(gCastleScreen.uiTree);
+        Castle_DrawCupLabels(); // PORT: the castle's Cup format
         func_8250771C();
         func_81700908();
     }
