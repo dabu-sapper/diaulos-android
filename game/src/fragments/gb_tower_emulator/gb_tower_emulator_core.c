@@ -29,6 +29,7 @@
 #include "global.h"
 #include "gb_tower_emulator.h"
 #include "DiaulosPort.h"
+#include "cheats.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -1384,12 +1385,21 @@ void func_815099E0(GbEmuContext* emu) {
     Reset(emu);
 }
 
+// GameShark writes go through the bus: D000-DFFF is the work RAM bank the game has switched in (SVBK, Game Boy Color)
+static void CheatWrite(u16 address, u8 value) {
+    const u16 w = (u16)(address - 0xC000);
+    G.wram[w < 0x1000 ? w : (G.svbk ? G.svbk : 1) * 0x1000 + (w - 0x1000)] = value;
+}
+
 // The end of one Game Boy frame (VBlank).
 static void FrameEnd(void) {
     GbEmuContext* emu = gEmu;
     if (G.trnFrames && --G.trnFrames == 0) {
         SgbTransfer(G.trnCmd, G.trnArg);
     }
+    // PORT: the launcher's Game Boy cheats (GameShark codes into work RAM, src/port/cheats.h) for this Transfer Pak's
+    // cartridge, where a GameShark writes them: at VBlank
+    Port_GbCheatsApply(CheatWrite, emu->pakPort & 3);
     // the frame goes to the microcode unless the screen is masked (the MIPS core hands over its line buffer only while
     // the mask in effect, unk_540D, is off): the last picture stays
     if (emu->sgbMaskShown == 0) {

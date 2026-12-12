@@ -3,6 +3,7 @@
 #include "global.h"
 #include "fragment79.h"
 #include "enhancements/order_queue.h" // PORT: order queueing hooks
+#include "enhancements/cheats_battle.h" // PORT: the launcher's battle cheats
 #include "6AA80.h" // PORT: unk_D_8009DF70_1C, the battle block D_841951F0 points to
 
 // PORT: the four battle snapshot slots (the N64's D_84186160, D_84186164, D_84186168, D_8418616C, one pointer each).
@@ -384,6 +385,7 @@ void func_841358B0(void) {
     } else {
         *(unk_D_84195280 *)D_84199D80 = ((unk_D_84195280 *)D_84195280)[D_84195280[0x4D80]];
         Port_EnhRecordPresented(D_84195280[0x4D80]); // PORT: summary cards: which record D_84199D80 now holds
+        PortCheat_RecordPresented(D_84195280[0x4D80]); // PORT: cheat Status always good: the HUD drops a cured status
         func_84135808(D_84199D80);
         D_84195280[0x4D80]++;
         if (D_84195280[0x4D80] >= 30) {
@@ -2758,6 +2760,7 @@ void func_8413D37C(void) {
         Battle_UpdatePhase();
         Port_OrderQueueFrame(); // PORT: order queueing (src/port/enhancements/order_queue.c)
         Port_EnhBattleFrame(); // PORT: summary cards (src/port/enhancements/battle_cards.c)
+        PortCheat_BattleFrame(); // PORT: cheat Status always good (src/port/enhancements/cheats_battle.c)
         if (var_s7 == 0) {
             var_s7 = 1;
             func_8002B1CC();
@@ -3026,6 +3029,9 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
         Port_XcheckApplyMoves((u8 *const *)D_841951F8); // PORT: battle cross-check: PORT_XCHECK_MOVES1/2 (src/port/xcheck.c)
         func_8413D6D4(D_84195208[0], D_84195200[0]);
         func_8413D6D4(D_84195208[1], D_84195200[1]);
+        PortCheat_BattleStart();
+        PortCheat_InitStats(0); // PORT: cheats Perfect stats / Opponent minimum stats for the leads (cheats_battle.c)
+        PortCheat_InitStats(1);
         func_84138530(0, D_84195200[0]);
         func_84138530(1, D_84195200[1]);
         Battle_InitializeSideDisplayStates();

@@ -67,6 +67,12 @@ set(PORT_MAIN_SOURCES
   src/port/port_platform.c
   src/port/app_file.cpp
   src/port/save_file.cpp
+  # the launcher's save editor (Debug): Stadium 2's progress record
+  src/port/save_editor/stadium2_progress.cpp
+  # and Stadion's save editor for the Game Boy saves (Red, Blue, Yellow; Stadion's own library)
+  src/port/save_editor/stadium_save.cpp
+  src/port/save_editor/gen2_save.cpp
+  src/port/save_editor/save_editor_ui.cpp
   # the launcher shown in the game window when no ROM is given (from Stadion; Game Boy cartridge art from the GB ROM)
   src/port/launcher.cpp
   src/port/launcher_files.cpp
@@ -186,7 +192,8 @@ list(APPEND PORT_GAME_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/por
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/hue_choice.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/harder_rival.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/seeded_cup.c
-     ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/legal_moves.c)
+     ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/legal_moves.c
+     ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/cheats_battle.c)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/cmake/ultralib_sources.txt)
 # Game-code diagnostics: -Wall -Wextra without -Werror, minus the warnings decompiled code produces by design.
 set(PORT_GAME_WARNINGS
@@ -241,7 +248,8 @@ target_compile_options(diaulos_game PRIVATE
 # headers include <ultra64.h> themselves.
 add_library(port_os STATIC src/port/os_thread.cpp src/port/os_devices.cpp src/port/audio_out.cpp
   src/port/sound_settings.cpp src/port/audio_hle.cpp src/port/jpeg_task.cpp src/port/gfx_translate.cpp
-  src/port/transfer_pak.cpp src/port/boot_scene.cpp src/port/gb_jp_save.cpp src/port/gb_kr_names.cpp src/port/gb_gen2_save.cpp src/port/gb_mon_origin.cpp src/port/gb_audio_out.cpp src/port/language_rom.cpp)
+  src/port/transfer_pak.cpp src/port/boot_scene.cpp src/port/gb_jp_save.cpp src/port/gb_kr_names.cpp src/port/gb_gen2_save.cpp src/port/gb_mon_origin.cpp src/port/gb_audio_out.cpp src/port/language_rom.cpp
+  src/port/cheats.cpp)
 target_include_directories(port_os PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/src/port
   ${CMAKE_CURRENT_SOURCE_DIR}/src/port/sdk

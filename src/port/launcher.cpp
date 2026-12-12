@@ -31,6 +31,9 @@
 #include "language_rom.h"
 #include "pad_assign.h"
 #include "enhancements/enhancements.h"
+#include "cheats.h"
+#include "save_editor/stadium2_progress.h"
+#include "save_editor/save_editor_ui.h"
 
 #include <chrono>
 #include <libultraship/libultraship.h>
@@ -59,6 +62,7 @@
 #include <algorithm>
 #include <array>
 #include <map>
+#include <set>
 #include <cfloat>
 #include <cmath>
 #include <cstdio>
@@ -807,6 +811,34 @@ void OfferExport(const std::string& path) {
 #endif
 }
 
+// ---- Game Boy save editor (debug option) ----------------------------------------------------------------------------
+
+Port::SaveEditor gSaveEditor; // Stadion's editor in Game Boy mode, drawn in place of the launcher's panels while open
+
+// A cartridge whose save the editor knows: western Red/Blue/Green/Yellow/Gold/Silver/Crystal (Japanese carts, header
+// destination byte 0x14A = 0, and Korean Gold/Silver, game code ending in K, lay their saves out differently).
+bool EditableGbCart(const std::string& rom, const std::string& kind) {
+    static const std::set<std::string> kinds = { "red", "blue", "green", "yellow", "gold", "silver", "crystal" };
+    if (!kinds.count(kind)) return false;
+    std::ifstream f(fs::u8path(rom), std::ios::binary);
+    char head[0x150] = {};
+    return f.read(head, sizeof(head)) && head[0x14A] != 0 && head[0x142] != 'J' && head[0x142] != 'K';
+}
+
+// Opens the save editor on the Game Boy save of the player card gbSlot (Stadium 2's own progress is the Save editor
+// panel's job: the Stadium save codec here is Stadium 1's).
+void OpenGbSaveEditor(const State& s, int gbSlot) {
+    std::vector<Port::SaveEditorGb> gbs;
+    for (int i = 0; i < 4; i++) {
+        const GbSlot& g = s.gb[i];
+        gbs.push_back({ "Player " + std::to_string(i + 1), i == gbSlot ? GbSave(g) : "", g.rom });
+    }
+    std::string error;
+    if (!gSaveEditor.Open("", gbs, gbSlot, &error)) {
+        SDL_Log("save editor: cannot open the Game Boy save: %s", error.c_str());
+    }
+}
+
 // ---- look: Launcher.swift's Theme and fonts --------------------------------------------------------------------------
 
 ImU32 Hex(uint32_t rgb, float a = 1.0f) {
@@ -1252,8 +1284,20 @@ class LauncherWindow : public Ship::GuiWindow {
         if (getenv("PORT_LAUNCHER_OPEN_ENHANCEMENTS") != nullptr && !mEnhancementsTestOpened) { // test hook
             mEnhancementsTestOpened = mEnhancements = true;
         }
-        if (mTools) {
+        if (getenv("PORT_LAUNCHER_OPEN_CHEATS") != nullptr && !mCheatsTestOpened) { // test hook (as OPEN_TOOLS)
+            mCheatsTestOpened = mCheats = true;
+        }
+        if (getenv("PORT_LAUNCHER_OPEN_SAVE_EDITOR") != nullptr && !mSaveEditorTestOpened) { // test hook (as OPEN_TOOLS)
+            mSaveEditorTestOpened = mSaveEditor = true;
+        }
+        if (gSaveEditor.IsOpen()) {
+            EditorPanel(16, 58, DesignW() - 32, kH - 58 - 16);
+        } else if (mTools) {
             ToolsPanel(16, 58, DesignW() - 32, 366);
+        } else if (mSaveEditor) {
+            SaveEditorPanel(16, 58, DesignW() - 32, 366);
+        } else if (mCheats) {
+            CheatsPanel(16, 58, DesignW() - 32, 366);
         } else if (mControls) {
             ControlsPanel(16, 58, DesignW() - 32, 366);
         } else if (mEnhancements) {
@@ -1268,9 +1312,11 @@ class LauncherWindow : public Ship::GuiWindow {
                 PlayerCard(i, 16 + i * (cardW + 14), 58, cardW, 366);
             }
         }
-        ImGui::BeginDisabled(mCapture >= 0);
-        BottomBar(0, 440, DesignW(), 116);
-        ImGui::EndDisabled();
+        if (!gSaveEditor.IsOpen()) { // (the editor takes the whole page under the header)
+            ImGui::BeginDisabled(mCapture >= 0);
+            BottomBar(0, 440, DesignW(), 116);
+            ImGui::EndDisabled();
+        }
         ImGui::EndDisabled();
         if (prompt) {
             LanguagePrompt(s);
@@ -1301,12 +1347,40 @@ class LauncherWindow : public Ship::GuiWindow {
     bool mToolsTestOpened = false, mTools = false;
     void Tools() {
         const bool testOpen = getenv("PORT_LAUNCHER_OPEN_TOOLS") != nullptr && !mToolsTestOpened;
-        ImGui::BeginDisabled(mCapture >= 0);
+        ImGui::BeginDisabled(mCapture >= 0 || (gSaveEditor.IsOpen() && !Handheld()));
         const bool opened = Button("Files & help", DesignW() - 160, 8, 144, 30);
+        // Cheats (Debug, beside Files & help; also whenever one is set, so a cheat is never on unseen; on handhelds:
+        // Files & help > Cheats)
+        const bool cheatsSet = Port::AnyCheatSet();
+        if (!Handheld() && (mState->debug || cheatsSet)) {
+            const uint32_t on = cheatsSet ? 0x8A5A12 : Theme::button; // amber while a cheat is set
+            if (ColorButton(mCheats ? "Players" : "Cheats", DesignW() - 270, 8, 100, 30, mCheats ? Theme::button : on,
+                            mCheats || !cheatsSet ? Theme::buttonHover : 0xA06A1A) && mCapture < 0) {
+                mCheats = !mCheats;
+                mCheatsLoaded = false;
+                mGraphics = mControls = mTools = mSound = mEnhancements = mSaveEditor = false;
+            }
+            if (ImGui::IsItemHovered()) {
+                ImGui::SetTooltip(cheatsSet ? "Cheats are on (they are kept for the next start). Click to see or turn them off."
+                                            : "Battle cheats for each player and Game Boy GameShark codes (all off)");
+            }
+        }
+        // Save editor (Debug, beside Cheats; on handhelds: Files & help > Save editor)
+        if (!Handheld() && mState->debug) {
+            if (Button(mSaveEditor ? "Players" : "Save editor", DesignW() - 390, 8, 110, 30) && mCapture < 0) {
+                mSaveEditor = !mSaveEditor;
+                mSaveEditorLoaded = false;
+                mGraphics = mControls = mTools = mSound = mEnhancements = mCheats = false;
+            }
+            if (ImGui::IsItemHovered()) {
+                ImGui::SetTooltip("Stadium 2 progress in the active save: castle, cups, Rival, round, Free Battle stages");
+            }
+        }
         ImGui::EndDisabled();
         if ((opened && mCapture < 0) || testOpen) {
             mToolsTestOpened = true;
             mTools = !mTools;
+            mCheats = mSaveEditor = false;
             mCheckFresh = false; // (the setup check runs again when the page opens)
             mToolsStatus.clear();
             if (Handheld()) GoToPage(mTools ? kPageTools : kPageHome);
@@ -1429,6 +1503,15 @@ class LauncherWindow : public Ship::GuiWindow {
                 CVarSetInteger("gLauncher.DebugWeakCom", weak ? 1 : 0);
             }
             ly += bh + 4;
+            if (hh && Button(Port::AnyCheatSet() ? "Cheats (on)" : "Cheats", lx, ly, 120, bh)) { // (desktop: the header)
+                mTools = false;
+                GoToPage(kPageCheats);
+            }
+            if (hh && Button("Save editor", lx + 126, ly, 120, bh)) {
+                mTools = false;
+                GoToPage(kPageSaveEditor);
+            }
+            if (hh) ly += bh + 4;
         }
 
         // right: troubleshooting
@@ -1688,7 +1771,13 @@ class LauncherWindow : public Ship::GuiWindow {
             Pick(&g.save, false, kGbSaveFilter, 2, save);
         }
 
-        Text(x + 12, y + h - 26, "Transfer Pak · controller " + std::to_string(i + 1), gFonts.small, Theme::dim);
+        // Debug: edit the Game Boy save (western carts); the footer gets shorter
+        const bool editable = s.debug && !save.empty() && EditableGbCart(g.rom, info.kind);
+        Text(x + 12, y + h - 26, (editable ? "Controller " : "Transfer Pak · controller ") + std::to_string(i + 1),
+             gFonts.small, Theme::dim);
+        if (editable && Button("Edit save", x + w - 90, y + h - 33, 80, 26)) {
+            OpenGbSaveEditor(s, i);
+        }
         ImGui::PopID();
     }
 
@@ -2463,6 +2552,282 @@ class LauncherWindow : public Ship::GuiWindow {
         }
     }
 
+    // ---- Save editor (Debug): Stadium 2's progress record in the active save (save_editor/stadium2_progress.h), the
+    // fields the debug ROM's Back Up Editor sets. Edits are kept in the panel until Save writes them (the previous file
+    // goes to <save>.backups). Shown in place of the player cards.
+    Port::Stadium2Save::File mSaveFile;
+    Port::Stadium2Save::Progress mSaveEdit, mSaveLoaded;
+    bool mSaveEditorLoaded = false, mSaveEditorOk = false, mSaveEditorTestOpened = false;
+    std::string mSaveEditorStatus;
+    void LoadSaveEditor() {
+        std::string error;
+        mSaveEditorOk = mSaveFile.Load(mState->save, &error);
+        mSaveEditorLoaded = true;
+        if (mSaveEditorOk) {
+            mSaveEdit = mSaveLoaded = mSaveFile.Get();
+            mSaveEditorStatus = mSaveFile.HadRecord() ? "" : "No progress yet in this save: you start from a new game's.";
+        } else {
+            mSaveEditorStatus = error;
+        }
+    }
+    static bool SameProgress(const Port::Stadium2Save::Progress& a, const Port::Stadium2Save::Progress& b) {
+        if (a.round2 != b.round2 || a.stages != b.stages) return false;
+        for (int i = 0; i < 2; i++) {
+            const auto &x = a.rounds[i], &y = b.rounds[i];
+            if (x.johto != y.johto || x.kanto != y.kanto || x.elite4 != y.elite4 || x.littleCup != y.littleCup ||
+                x.pokeCup != y.pokeCup || x.challengeCup != y.challengeCup || x.primeCup != y.primeCup ||
+                x.rivalDefeated != y.rivalDefeated || x.rivalArrives != y.rivalArrives || x.castleIntros != y.castleIntros) {
+                return false;
+            }
+        }
+        return true;
+    }
+    // a hexadecimal value field; true when it changed
+    bool HexField(const char* id, uint16_t* v, float x, float y, float w) {
+        ImGui::SetCursorScreenPos(P(x, y));
+        ImGui::SetNextItemWidth(w * mScale);
+        if (gFonts.body != nullptr) ImGui::PushFont(gFonts.body);
+        ImGui::SetWindowFontScale(mScale);
+        const bool changed = ImGui::InputScalar(id, ImGuiDataType_U16, v, nullptr, nullptr, "%04X",
+                                                ImGuiInputTextFlags_CharsHexadecimal);
+        ImGui::SetWindowFontScale(1.0f);
+        if (gFonts.body != nullptr) ImGui::PopFont();
+        NavItem();
+        return changed;
+    }
+    void SaveEditorRound(int i, float x, float y, float w) {
+        using namespace Port::Stadium2Save;
+        Round& r = mSaveEdit.rounds[i];
+        Section(x, y, w, i == 0 ? "ROUND 1" : "ROUND 2");
+        float ry = y + 28;
+        const std::string n = std::to_string(i);
+        // castle rooms: the value as bits (the Back Up Editor sets them all at once)
+        struct Castle {
+            const char* label;
+            uint16_t* value;
+            uint16_t all;
+            const char* hint;
+        };
+        const Round full = ClearedRound();
+        const Castle castles[] = {
+            { "Castle: Johto", &r.johto, full.johto, "GYM LEADER-JYOTO: one bit per Johto castle room beaten (bit 8 opens the Elite Four)" },
+            { "Castle: Kanto", &r.kanto, full.kanto, "GYM LEADER-KANTO: one bit per Kanto castle room beaten" },
+            { "Elite Four", &r.elite4, full.elite4, "ELITE FOUR: one bit per Elite Four battle won" },
+        };
+        for (const Castle& c : castles) {
+            Text(x, ry + 4, c.label, gFonts.body);
+            ImGui::SetCursorScreenPos(P(x, ry));
+            ImGui::InvisibleButton((std::string(c.label) + "##tip" + n).c_str(), ImVec2(120 * mScale, 26 * mScale));
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", c.hint);
+            HexField(("##" + std::string(c.label) + n).c_str(), c.value, x + 126, ry, 70);
+            if (Button(("All##" + std::string(c.label) + n).c_str(), x + 204, ry, 46, 26)) *c.value = c.all;
+            if (Button(("None##" + std::string(c.label) + n).c_str(), x + 256, ry, 52, 26)) *c.value = 0;
+            ry += 32;
+        }
+        // cups: four bits each, as the Back Up Editor sets them
+        struct Cup {
+            const char* label;
+            uint8_t* value;
+        };
+        const Cup cups[] = { { "Little Cup", &r.littleCup }, { "Poké Cup", &r.pokeCup },
+                             { "Prime Cup", &r.primeCup }, { "Challenge Cup", &r.challengeCup } };
+        for (int c = 0; c < 4; c++) {
+            const float cx = x + (c % 2) * (w / 2), cy = ry + (c / 2) * 30;
+            Text(cx, cy + 5, cups[c].label, gFonts.small);
+            for (int b = 0; b < 4; b++) {
+                bool on = (*cups[c].value >> b) & 1;
+                if (Check(("##cup" + n + std::to_string(c) + std::to_string(b)).c_str(), &on, cx + 80 + b * 19, cy)) {
+                    *cups[c].value = (uint8_t)(on ? (*cups[c].value | (1 << b)) : (*cups[c].value & ~(1 << b)));
+                }
+                if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s: cleared bit %d (the Back Up Editor sets all four)", cups[c].label, b);
+            }
+        }
+        ry += 64;
+        bool defeated = r.rivalDefeated != 0, arrives = r.rivalArrives != 0, intros = r.castleIntros != 0;
+        if (Check(("Rival defeated##" + n).c_str(), &defeated, x, ry)) r.rivalDefeated = defeated ? 1 : 0;
+        if (Check(("Rival waiting##" + n).c_str(), &arrives, x + 136, ry)) r.rivalArrives = arrives ? 1 : 0;
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("RIVAL ARRIVES: the Rival waits in White City");
+        ry += 28;
+        if (Check(("Castle intros seen##" + n).c_str(), &intros, x, ry)) r.castleIntros = intros ? 0xFF : 0;
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("GYMLEADER-DEMO: the castle's Team Rocket and Elite Four intros are skipped");
+        ry += 34;
+        if (Button(("Clear the round##" + n).c_str(), x, ry, 130, 26)) {
+            const uint8_t defeatedNow = r.rivalDefeated;
+            r = full;
+            r.rivalDefeated = defeatedNow;
+        }
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("Every castle room and cup cleared; the Rival comes on the next White City visit");
+        if (Button(("Rival waiting##preset" + n).c_str(), x + 136, ry, 116, 26)) {
+            r = full;
+            r.rivalArrives = 1;
+            r.rivalDefeated = 0;
+        }
+        if (Button(("Reset##" + n).c_str(), x + 258, ry, 56, 26)) r = Round{};
+    }
+    void SaveEditorPanel(float x, float y, float w, float h) {
+        using namespace Port::Stadium2Save;
+        ImDrawList* dl = ImGui::GetWindowDrawList();
+        dl->AddRectFilled(P(x, y), P(x + w, y + h), Hex(Theme::card), 8 * mScale);
+        dl->AddRect(P(x, y), P(x + w, y + h), Hex(Theme::cardBorder), 8 * mScale);
+        Text(x + 14, y + 14, "SAVE EDITOR", gFonts.body, Theme::text);
+        Text(x + 130, y + 15, "Progress in " + FileName(mState->save) + " (the debug ROM's Back Up Editor fields)",
+             gFonts.small, Theme::dim);
+        if (!mSaveEditorLoaded) LoadSaveEditor();
+        const bool dirty = mSaveEditorOk && !SameProgress(mSaveEdit, mSaveLoaded);
+        ImGui::BeginDisabled(!dirty);
+        if (Button("Revert", x + w - 308, y + 9, 94, 26)) {
+            mSaveEdit = mSaveLoaded;
+            mSaveEditorStatus.clear();
+        }
+        if (Button("Save", x + w - 208, y + 9, 94, 26)) {
+            std::string error;
+            mSaveFile.Set(mSaveEdit);
+            if (mSaveFile.Save(mState->save, &error)) {
+                mSaveLoaded = mSaveEdit;
+                mSaveEditorStatus = "Saved. The previous save is kept in " + FileName(mState->save) + ".backups.";
+            } else {
+                mSaveEditorStatus = error;
+            }
+        }
+        ImGui::EndDisabled();
+        if (Button("Done", x + w - 108, y + 9, 94, 26)) {
+            mSaveEditor = false;
+            mSaveEditorLoaded = false;
+        }
+        dl->AddRectFilled(P(x, y + 44), P(x + w, y + 45), Hex(Theme::cardBorder));
+        if (!mSaveEditorOk) {
+            Paragraph(x + 14, y + 60, w - 28, mSaveEditorStatus, gFonts.body, Theme::red);
+            return;
+        }
+        const float colW = (w - 28 - 2 * 24) / 3;
+        SaveEditorRound(0, x + 14, y + 56, colW);
+        SaveEditorRound(1, x + 14 + colW + 24, y + 56, colW);
+
+        // the save as a whole: the round switch and the Free Battle stages
+        const float gx = x + 14 + 2 * (colW + 24);
+        Section(gx, y + 56, colW, "WHOLE SAVE");
+        float gy = y + 84;
+        Text(gx, gy + 4, "Round played", gFonts.body);
+        const int round = Choice("round", { "Round 1", "Round 2" }, mSaveEdit.round2 ? 1 : 0, gx + 120, gy, 84);
+        if (round >= 0) mSaveEdit.round2 = round == 1;
+        gy += 40;
+        int stages = 0;
+        for (int b = 0; b < 30; b++) stages += (mSaveEdit.stages >> b) & 1;
+        Text(gx, gy + 4, "Free Battle stages: " + std::to_string(stages) + " of 30", gFonts.body);
+        gy += 30;
+        if (Button("All stages", gx, gy, 110, 26)) mSaveEdit.stages = kAllStages;
+        if (Button("As loaded", gx + 116, gy, 100, 26)) mSaveEdit.stages = mSaveLoaded.stages;
+        gy += 44;
+        Paragraph(gx, gy, colW, "Close the game before editing: the game writes the save itself. The values are the "
+                                "game's own bits; All sets what the Back Up Editor sets.", gFonts.small, Theme::dim);
+        if (!mSaveEditorStatus.empty()) {
+            Paragraph(x + 14, y + h - 30, w - 28, mSaveEditorStatus, gFonts.small,
+                      mSaveEditorStatus.rfind("Saved", 0) == 0 ? Theme::green : Theme::dim);
+        } else if (dirty) {
+            Text(x + 14, y + h - 30, "Not saved yet.", gFonts.small, Theme::dim);
+        }
+    }
+
+    // Cheats (cheats.h, as in Stadion and Plethron): battle cheats ticked per player, GameShark codes per Transfer Pak.
+    // All off by default; kept as port settings (gCheats.*), never in the N64 save. Shown in place of the player cards.
+    void CheatsPanel(float x, float y, float w, float h) {
+        ImDrawList* dl = ImGui::GetWindowDrawList();
+        dl->AddRectFilled(P(x, y), P(x + w, y + h), Hex(Theme::card), 8 * mScale);
+        dl->AddRect(P(x, y), P(x + w, y + h), Hex(Theme::cardBorder), 8 * mScale);
+        Text(x + 14, y + 14, "CHEATS", gFonts.body, Theme::text);
+        Text(x + 90, y + 15, "All off unless ticked. Kept for the next start; never written to the N64 save.",
+             gFonts.small, Theme::dim);
+        if (!mCheatsLoaded) {
+            for (int p = 0; p < 4; p++) {
+                const char* codes = CVarGetString(Port::GbCheatKey(p).c_str(), "");
+                snprintf(mGbCodes[p].data(), mGbCodes[p].size(), "%s", codes != nullptr ? codes : "");
+            }
+            mCheatsLoaded = true;
+        }
+        bool changed = false;
+        if (Button("All off", x + w - 208, y + 9, 94, 26)) {
+            Port::ClearCheats();
+            for (auto& codes : mGbCodes) codes[0] = '\0';
+            changed = true;
+        }
+        if (Button("Done", x + w - 108, y + 9, 94, 26)) {
+            mCheats = false;
+            mCheatsLoaded = false;
+        }
+        dl->AddRectFilled(P(x, y + 44), P(x + w, y + 45), Hex(Theme::cardBorder));
+
+        // battle cheats (left): one row per cheat, a box per player
+        const float lx = x + 14, cx = x + 268;
+        Text(lx, y + 56, "Stadium 2 battles", gFonts.body);
+        for (int p = 0; p < 4; p++) {
+            Text(cx + p * 44 + 2, y + 58, std::to_string(p + 1) + "P", gFonts.small, Theme::dim);
+        }
+        float ry = y + 80;
+        for (int c = 0; c < PORT_CHEAT_COUNT; c++) {
+            const Port::CheatInfo& info = Port::Cheat(c);
+            const std::string key = std::string("gCheats.") + info.key;
+            Text(lx, ry + 4, info.label, gFonts.body);
+            ImGui::SetCursorScreenPos(P(lx, ry));
+            ImGui::InvisibleButton((key + "##tip").c_str(), ImVec2(240 * mScale, 26 * mScale));
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", info.hint);
+            int mask = CVarGetInteger(key.c_str(), 0);
+            for (int p = 0; p < 4; p++) {
+                bool on = (mask >> p) & 1;
+                const std::string id = "##" + key + std::to_string(p);
+                if (Check(id.c_str(), &on, cx + p * 44, ry)) {
+                    mask = on ? (mask | (1 << p)) : (mask & ~(1 << p));
+                    if (mask != 0) CVarSetInteger(key.c_str(), mask);
+                    else CVarClear(key.c_str());
+                    changed = true;
+                }
+                if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s for player %d", info.label, p + 1);
+            }
+            ry += 30;
+        }
+        Text(lx, ry + 6, "Players by controller port. The COM never gets them.", gFonts.small, Theme::dim);
+
+        // Game Boy cheats (right): GameShark codes per Transfer Pak
+        const float gx = x + 520, gw = w - 520 - 14;
+        dl->AddRectFilled(P(gx - 14, y + 52), P(gx - 13, y + h - 12), Hex(Theme::cardBorder));
+        Text(gx, y + 56, "Game Boy (GameShark codes)", gFonts.body);
+        float gy = y + 82;
+        for (int p = 0; p < 4; p++) {
+            std::vector<std::string> errors;
+            const auto codes = Port::ParseGbCheats(mGbCodes[p].data(), &errors);
+            Text(gx, gy + 4, "Pak " + std::to_string(p + 1), gFonts.body);
+            ImGui::SetCursorScreenPos(P(gx + 56, gy));
+            ImGui::SetNextItemWidth((gw - 56) * mScale);
+            if (gFonts.body != nullptr) ImGui::PushFont(gFonts.body);
+            ImGui::SetWindowFontScale(mScale);
+            const std::string id = "##gbcodes" + std::to_string(p);
+            if (ImGui::InputTextWithHint(id.c_str(), "01VVLLHH codes, separated by spaces", mGbCodes[p].data(), mGbCodes[p].size(),
+                                         ImGuiInputTextFlags_CharsUppercase)) {
+                if (mGbCodes[p][0] != '\0') CVarSetString(Port::GbCheatKey(p).c_str(), mGbCodes[p].data());
+                else CVarClear(Port::GbCheatKey(p).c_str());
+                changed = true;
+            }
+            ImGui::SetWindowFontScale(1.0f);
+            if (gFonts.body != nullptr) ImGui::PopFont();
+            NavItem();
+            std::string status;
+            uint32_t color = Theme::dim;
+            if (!errors.empty()) {
+                status = "Not used: " + errors[0] + (errors.size() > 1 ? " (+" + std::to_string(errors.size() - 1) + ")" : "") +
+                         ". Codes are 01VVLLHH, address C000-DFFF.";
+                color = Theme::red;
+            } else if (!codes.empty()) {
+                status = std::to_string(codes.size()) + (codes.size() == 1 ? " code" : " codes") +
+                         " for the cartridge in Transfer Pak " + std::to_string(p + 1);
+            }
+            if (!status.empty()) Text(gx + 56, gy + 30, status, gFonts.small, color);
+            gy += 52;
+        }
+        Text(gx, gy + 2, "Written to the Game Boy's work RAM every frame while the GB Tower", gFonts.small, Theme::red);
+        Text(gx, gy + 18, "runs that cartridge. If you save in the Game Boy game, what they", gFonts.small, Theme::red);
+        Text(gx, gy + 34, "changed (money, items, badges...) is kept in its cartridge save.", gFonts.small, Theme::red);
+        if (changed) CVarSave();
+    }
+
     void SoundPanel(float x, float y, float w, float h) {
         ImDrawList* dl = ImGui::GetWindowDrawList();
         dl->AddRectFilled(P(x, y), P(x + w, y + h), Hex(Theme::card), 8 * mScale);
@@ -2743,6 +3108,7 @@ class LauncherWindow : public Ship::GuiWindow {
         Check("Debug", &s.debug, x + 164, y + 88);
         if (Button(mSound ? "Players" : "Sound", x + 234, y + 86, 96, 26)) {
             mSound = !mSound;
+            mCheats = mSaveEditor = false;
             mGraphics = mControls = mTools = mEnhancements = false;
         }
         if (ImGui::IsItemHovered()) {
@@ -2750,6 +3116,7 @@ class LauncherWindow : public Ship::GuiWindow {
         }
         if (Button(mGraphics ? "Players" : "Graphics", x + 340, y + 86, 100, 26)) {
             mGraphics = !mGraphics;
+            mCheats = mSaveEditor = false;
             mControls = mTools = mSound = mEnhancements = false;
         }
         if (ImGui::IsItemHovered()) {
@@ -2757,10 +3124,12 @@ class LauncherWindow : public Ship::GuiWindow {
         }
         if (Button(mControls ? "Players" : "Controls", x + 450, y + 86, 100, 26)) {
             mControls = !mControls;
+            mCheats = mSaveEditor = false;
             mGraphics = mTools = mSound = mEnhancements = false;
         }
         if (Button(mEnhancements ? "Players" : "Enhancements", x + 560, y + 86, 124, 26)) {
             mEnhancements = !mEnhancements;
+            mCheats = mSaveEditor = false;
             mGraphics = mControls = mTools = mSound = false;
         }
         if (ImGui::IsItemHovered()) {
@@ -2842,7 +3211,7 @@ class LauncherWindow : public Ship::GuiWindow {
             ImGui::SetTooltip("Start the game directly next time (hold Shift while starting to see this launcher)");
         }
         if (ImGui::IsKeyPressed(ImGuiKey_Enter) && romError.empty() && !mControls && !mTools && !mGraphics && !mSound &&
-            !mEnhancements) {
+            !mEnhancements && !mCheats && !mSaveEditor) {
             RequestPlay(s);
         }
         (void)mQuit;
@@ -2937,12 +3306,31 @@ class LauncherWindow : public Ship::GuiWindow {
         }
     }
 
+    // the Game Boy save editor in the rectangle (design coordinates), with the launcher's scale, fonts and focus
+    void EditorPanel(float x, float y, float w, float h) {
+        Port::SaveEditorStyle style;
+        style.scale = mScale;
+        style.body = gFonts.body;
+        style.small = gFonts.small;
+        style.game = gFonts.game;
+        style.title = gFonts.title;
+        style.handheld = Handheld();
+        style.navItem = [this] { return NavItem(); };
+        style.setDefaultFocus = [this] { mDefaultFocus = (int)mNavItems.size(); };
+        style.resetFocus = [this] { mFocusReset = true; };
+        gSaveEditor.Draw(style, P(x, y), P(x + w, y + h));
+    }
+
     void GoToPage(int page) {
         mPage = page;
         mControls = page == kPageControls;
         mGraphics = page == kPageGraphics;
         mSound = page == kPageSound;
         mEnhancements = page == kPageEnhancements;
+        mCheats = page == kPageCheats;
+        mCheatsLoaded = false;
+        mSaveEditor = page == kPageSaveEditor;
+        mSaveEditorLoaded = false;
         mFocus = -1; // the page's default item
         mNavItems.clear();
     }
@@ -2956,19 +3344,37 @@ class LauncherWindow : public Ship::GuiWindow {
             mNavBack = false;
         }
         if ((mPage == kPageControls && !mControls) || (mPage == kPageGraphics && !mGraphics) ||
-            (mPage == kPageSound && !mSound) || (mPage == kPageEnhancements && !mEnhancements)) { // the panel's Done button
+            (mPage == kPageSound && !mSound) || (mPage == kPageEnhancements && !mEnhancements) ||
+            (mPage == kPageCheats && !mCheats) || (mPage == kPageSaveEditor && !mSaveEditor)) { // the panel's Done button
             GoToPage(kPageHome);
+        }
+        if (mPage == kPageGbSaveEditor) {
+            if (mNavBack) { // B: out of a picker or the Pokémon dialog first, then close (asking about unsaved edits)
+                gSaveEditor.Back();
+                mNavBack = false;
+            }
+            if (!gSaveEditor.IsOpen()) {
+                GoToPage(kPageTransferPak);
+            }
+        } else if (gSaveEditor.IsOpen()) { // opened from a Transfer Pak card
+            GoToPage(kPageGbSaveEditor);
+            mFocusReset = true;
         }
         ImDrawList* dl = ImGui::GetWindowDrawList();
         Text(24, 14, "diaulos", gFonts.title);
         const char* pageName = mPage == kPageTransferPak ? "Transfer Pak" : mPage == kPageControls ? "Controls"
                                : mPage == kPageGraphics ? "Graphics" : mPage == kPageSound ? "Sound"
-                               : mPage == kPageEnhancements ? "Enhancements"
+                               : mPage == kPageEnhancements ? "Enhancements" : mPage == kPageCheats ? "Cheats"
+                               : mPage == kPageSaveEditor ? "Save editor"
+                               : mPage == kPageGbSaveEditor ? "Game Boy save"
                                : mPage == kPageTools ? "Files & help" : "";
         Text(220, 17, pageName, gFonts.body, Theme::dim);
         dl->AddRectFilled(P(0, 50), P(DesignW(), 51), Hex(Theme::cardBorder));
 
-        if (mPage == kPageTools) {
+        if (mPage == kPageGbSaveEditor) {
+            mDefaultFocus = 0; // (the editor names its own: the current section)
+            EditorPanel(16, 62, DesignW() - 32, 438);
+        } else if (mPage == kPageTools) {
             ToolsPanel(16, 62, DesignW() - 32, 430);
             mDefaultFocus = 2; // Check again (0: the header's Files & help, 1: Done)
         } else if (mPage == kPageTransferPak) {
@@ -2979,9 +3385,12 @@ class LauncherWindow : public Ship::GuiWindow {
             if (Button("Back", 16, 444, 160, 48, gFonts.game)) {
                 GoToPage(kPageHome);
             }
-        } else if (mPage == kPageGraphics || mPage == kPageSound || mPage == kPageEnhancements) {
+        } else if (mPage == kPageGraphics || mPage == kPageSound || mPage == kPageEnhancements || mPage == kPageCheats ||
+                   mPage == kPageSaveEditor) {
             if (mPage == kPageGraphics) GraphicsPanel(16, 62, DesignW() - 32, 366);
             else if (mPage == kPageSound) SoundPanel(16, 62, DesignW() - 32, 366);
+            else if (mPage == kPageCheats) CheatsPanel(16, 62, DesignW() - 32, 366);
+            else if (mPage == kPageSaveEditor) SaveEditorPanel(16, 62, DesignW() - 32, 366);
             else EnhancementsPanel(16, 62, DesignW() - 32, 366);
             mDefaultFocus = 2; // the first setting (0: the header's Files & help, 1: Done)
             if (Button("Back", 16, 444, 160, 48, gFonts.game)) {
@@ -3088,7 +3497,8 @@ class LauncherWindow : public Ship::GuiWindow {
         ImVec2 min, max;
     };
     static constexpr int kPageHome = 0, kPageTransferPak = 1, kPageControls = 2, kPageTools = 3, kPageGraphics = 5,
-                         kPageSound = 6, kPageEnhancements = 7;
+                         kPageSound = 6, kPageEnhancements = 7, kPageCheats = 8, kPageSaveEditor = 9,
+                         kPageGbSaveEditor = 10;
     int mPage = kPageHome;
     std::vector<NavRect> mNavItems, mNavPrev; // this frame's and last frame's focus targets, in drawing order
     int mFocus = -1, mDefaultFocus = 0;
@@ -3104,6 +3514,11 @@ class LauncherWindow : public Ship::GuiWindow {
     Fast::Fast3dGui* mGui;
     std::shared_ptr<Ship::Window> mWindow;
     bool mControls = false; // the controls panel instead of the player cards
+    bool mCheats = false;   // the cheats panel instead of the player cards
+    bool mSaveEditor = false; // the save editor instead of the player cards
+    bool mCheatsTestOpened = false;
+    bool mCheatsLoaded = false; // the code fields hold the settings (read when the panel opens)
+    std::array<std::array<char, 512>, 4> mGbCodes{};
     bool mGraphics = false; // the graphics panel instead of the player cards
     Port::GpuFacts mGpu;     // the graphics chip (Recommended)
     bool mGpuKnown = false;
@@ -3336,6 +3751,7 @@ std::string RunLauncher(const std::shared_ptr<Fast::Fast3dWindow>& window, bool&
             }
         }
         window->GetGui()->RemoveGuiWindow(launcher->GetName());
+        gSaveEditor.Close(); // (unsaved edits are dropped with the window)
         Store(state);
         if (!play || restart) {
             return "";

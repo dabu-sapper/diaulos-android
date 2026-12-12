@@ -1,4 +1,5 @@
 #include "enhancements/battle_cards.h" // PORT: summary cards, speed estimates, trainer memory
+#include "enhancements/cheats_battle.h" // PORT: the launcher's battle cheats
 #include "global.h"
 #include "fragment79.h"
 #include "6AA80.h" // PORT: unk_D_8009DF70_1C, the battle block D_841951F0 points to
@@ -914,6 +915,10 @@ u16 func_84126804(u8 arg0, u16 arg1)
 {
   u8 *ptr = D_84195200[arg0];
   u16 take = arg1;
+  if (PortCheat_ShieldDamage(arg0, arg1)) // PORT: cheat Infinite HP (src/port/enhancements/cheats_battle.c)
+  {
+    return 0;
+  }
   arg0 = 0;
   if ((*((u16 *) (ptr + 0x26))) < arg1)
   {
@@ -1193,6 +1198,7 @@ void BattleTurn_CheckMoveStatus(void) {
     D_841951E7 = 0;
     D_841951E8 = 0;
     D_841951EA = 0;
+    PortCheat_CureStatus(D_841951BC); // PORT: cheat Status always good (src/port/enhancements/cheats_battle.c)
     if (D_84195208[D_841951BC][16] & 0x20) {
         D_84195208[D_841951BC][16] &= ~0x20;
         func_84136678(D_841951BC, -1);
@@ -1392,6 +1398,9 @@ void func_84127B00(void) {
         return;
     }
     if ((D_84195208[D_841951BC][D_841951C0 + 9] & 0x3F) > 0) {
+        if (PortCheat_KeepPp(D_841951BC)) { // PORT: cheat Infinite PP (src/port/enhancements/cheats_battle.c)
+            return;
+        }
         D_84195208[D_841951BC][D_841951C0 + 9]--;
         if (D_84195208[D_841951BC][0x11] & 8) {
             return;
@@ -1610,6 +1619,7 @@ extern u8 D_841951BD;
 extern u8 D_841951C3;
 void func_841284A4(void) {
     unsigned short value;
+    if (PortCheat_ForceMiss(D_841951BC, D_841951BD)) { func_84128298(); return; } // PORT: cheat Opponent never hits (cheats_battle.c)
     if ((D_841951C3 == 8 && !(D_84195200[D_841951BD][0x24] & 7)) || (D_84195208[D_841951BD][0xD] & 4) || ((D_84195208[D_841951BD][0x10] & 0x10) && (D_841951C3 == 3 || D_841951C3 == 8))) { func_84128298(); return; }
     if (func_841282C0() != 0) return;
     if (func_84128354() != 0) { func_84128298(); return; }
@@ -1617,6 +1627,7 @@ void func_841284A4(void) {
     func_84128438();
     if (func_80063660(D_841951C6) == 0x4D) { value = func_80063690(D_841951C6); if (D_841951C4 >= value) D_841951C4 -= value; else D_841951C4 = 0; }
     // PORT: the accuracy roll goes through the cross-check hook (PORT_XCHECK_HIT: every move hits; ares_ref's ARES_REF_HIT)
+    if (PortCheat_SureHit(D_841951BC)) return; // PORT: cheat Your moves never miss (cheats_battle.c)
     if (D_841951C4 != 0xFF && Port_XcheckAccuracyRoll(func_84125080()) >= D_841951C4) func_84128298();
 }
 
@@ -1713,6 +1724,9 @@ void func_84128954(void) {
         } else {
             if (((unk_D_84195200 *)D_84195200[D_841951BD])->unk_26 < D_841951C8) {
                 D_841951C8 = ((unk_D_84195200 *)D_84195200[D_841951BD])->unk_26;
+            }
+            if (PortCheat_ShieldDamage(D_841951BD, D_841951C8)) { // PORT: cheat Infinite HP (cheats_battle.c)
+                D_841951C8 = 0;
             }
             ((unk_D_84195200 *)D_84195200[D_841951BD])->unk_26 -= D_841951C8;
         }
@@ -5014,6 +5028,7 @@ void Battle_InitializeActivePokemon(u8 arg0, u8 arg1) {
     *(u16 *)(out + 0x44) = *(u16 *)(rec + 0x32);
     *(u16 *)(out + 0x48) = *(u16 *)(rec + 0x26);
     *(ColorAdjustment *)(out + 0x50) = func_8003F5AC(rec);
+    PortCheat_InitStats(arg0); // PORT: cheats Perfect stats / Opponent minimum stats (cheats_battle.c)
     if (rec[0x24] & 0x40) *(u16 *)(out + 0x40) >>= 2;
     if (rec[0x24] & 0x10) *(u16 *)(out + 0x3C) >>= 1;
     func_841567B8(arg0, 1);
@@ -5042,6 +5057,7 @@ extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
 s32 Battle_ApplyResidualStatusDamage(u8 side) {
     u16 amount;
     if (((unk_D_84195200 *)D_84195200[side])->unk_26 == 0) return 0;
+    PortCheat_CureStatus(side); // PORT: cheat Status always good (src/port/enhancements/cheats_battle.c)
     func_84124E44(side);
     if (D_84195200[side][36] & 8) {
         func_84136678(side, -1);
@@ -5926,7 +5942,7 @@ s32 func_84134018(u8 arg0) {
 }
 
 // The engine asks for a side's action; for side 0 the turn's presentation is over and the command menu comes up.
-u8 func_84134098(u8 arg0) { u8 result; u16 index; if (arg0 == 0) Port_XcheckCommandStart(); /* PORT: battle cross-check, src/port/xcheck.c */ result = 1; index = arg0 * 4; ((u8 *)D_841951F8[arg0])[0] = 0xFF; if (func_84134018(arg0)) { if (D_84195208[arg0][0xF] & 1) { D_84195208[arg0][0x18] = 0; D_84195208[arg0][0x19] = 0; D_84195208[arg0][0x1D] = 0; D_84195208[arg0][0x10] &= 0xFFBF; } } else { result = 0xC; D_84195208[arg0][0x18] = 0; D_84195208[arg0][0x19] = 0; D_84195208[arg0][0x1D] = 0; D_84195208[arg0][0x10] &= 0xFFBF; } return result; }
+u8 func_84134098(u8 arg0) { u8 result; u16 index; if (arg0 == 0) Port_XcheckCommandStart(); /* PORT: battle cross-check, src/port/xcheck.c */ PortCheat_CureStatus(arg0); /* PORT: cheat Status always good (cheats_battle.c) */ result = 1; index = arg0 * 4; ((u8 *)D_841951F8[arg0])[0] = 0xFF; if (func_84134018(arg0)) { if (D_84195208[arg0][0xF] & 1) { D_84195208[arg0][0x18] = 0; D_84195208[arg0][0x19] = 0; D_84195208[arg0][0x1D] = 0; D_84195208[arg0][0x10] &= 0xFFBF; } } else { result = 0xC; D_84195208[arg0][0x18] = 0; D_84195208[arg0][0x19] = 0; D_84195208[arg0][0x1D] = 0; D_84195208[arg0][0x10] &= 0xFFBF; } return result; }
 
 void func_84134170(u8 arg0) {
     u8 **ptr = (u8 **)&D_841951F8[arg0];
@@ -5993,6 +6009,7 @@ void func_841343FC(void) {
     s32 order = Battle_SelectTurnOrder();
 
     Port_EnhTurnOrder(order); // PORT: speed estimates (src/port/enhancements/battle_cards.c)
+    order = PortCheat_MoveOrder(order); // PORT: cheat Always your turn first (after the estimates: they read the game's order)
     switch (order) {
     case 1:
         func_84134CBC(0, 91);
