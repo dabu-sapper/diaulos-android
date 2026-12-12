@@ -2455,11 +2455,13 @@ class LauncherWindow : public Ship::GuiWindow {
             if (p >= 0) mEnhancementsPage = p;
         }
         float ry = y + 98;
+        // the Gameplay page holds six rows: a closer step keeps them inside the panel (three hint lines still fit)
+        const float step = mEnhancementsPage == 1 ? 44 : 52;
         auto row = [&](const char* name, const char* id, const char* hint, bool on) {
             Text(lx, ry + 5, name, gFonts.body);
             Text(tx, ry + 1, hint, gFonts.small, Theme::dim);
             const int c = Choice(id, { "On", "Off" }, on ? 0 : 1, cx, ry);
-            ry += 52;
+            ry += step;
             return c;
         };
         int c;
@@ -2486,7 +2488,7 @@ class LauncherWindow : public Ship::GuiWindow {
                      "fight trainers in sets of 8 in a row. Additional trainers are added so each cup has 8 trainers.",
                      gFonts.small, Theme::dim);
                 if (c >= 0) Port_Enh_SetGlcContinuesMode(c);
-                ry += 52;
+                ry += step;
             }
             c = row("Harder vs Rival", "rival",
                     "The Rival brings six Pokémon instead of three: Gengar, Celebi and Magneton join him in round 1,\n"
@@ -2504,6 +2506,11 @@ class LauncherWindow : public Ship::GuiWindow {
                     "starting from your party; the save itself is never touched. Off by default.",
                     Port_Enh_MobileStadiumEnabled() != 0);
             if (c >= 0) Port_Enh_SetMobileStadiumEnabled(c == 0);
+            c = row("Focus Band-Future Sight\ninteraction fix", "focus-band-future-sight",
+                    "When Future Sight lands, the Focus Band check uses the target's own item, as in Gold, Silver\n"
+                    "and Crystal. The original checks the item of the last move's target that turn instead.",
+                    Port_Enh_FocusBandFutureSightFixEnabled() != 0);
+            if (c >= 0) Port_Enh_SetFocusBandFutureSightFixEnabled(c == 0);
             return;
         }
         c = row("Order queueing", "queue",

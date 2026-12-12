@@ -47,6 +47,12 @@ int Port_Enh_HarderRivalEnabled(void);
 void Port_Enh_SetHarderRivalEnabled(int on);
 void Port_Enh_HarderRivalPatchTable(unsigned char* table, unsigned short mode, int round2);
 
+// Focus Band / Future Sight fix (game_specific/2/FOCUS_BAND_FUTURE_SIGHT_FIX): gEnhancements.FocusBandFutureSightFix,
+// ON by default (PORT_FOCUS_BAND_FUTURE_SIGHT_FIX=0/1 overrides it). Battle_ResolveFutureSight reloads the held-item
+// cache so the Focus Band check reads the target's own item, as in Gold/Silver/Crystal.
+int Port_Enh_FocusBandFutureSightFixEnabled(void);
+void Port_Enh_SetFocusBandFutureSightFixEnabled(int on);
+
 // Mobile Stadium (the Japanese version's sixth main menu entry, in fragment 7): gEnhancements.MobileStadium, OFF by
 // default (PORT_MOBILE_STADIUM=0/1 overrides it). On: the main menu's MOBILE STADIUM entry is enabled and runs it.
 int Port_Enh_MobileStadiumEnabled(void);
