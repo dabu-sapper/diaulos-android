@@ -31,6 +31,7 @@
 #include "language_rom.h"
 #include "pad_assign.h"
 #include "enhancements/enhancements.h"
+#include "cheats.h"
 
 #include <chrono>
 #include <libultraship/libultraship.h>
@@ -1252,8 +1253,13 @@ class LauncherWindow : public Ship::GuiWindow {
         if (getenv("PORT_LAUNCHER_OPEN_ENHANCEMENTS") != nullptr && !mEnhancementsTestOpened) { // test hook
             mEnhancementsTestOpened = mEnhancements = true;
         }
+        if (getenv("PORT_LAUNCHER_OPEN_CHEATS") != nullptr && !mCheatsTestOpened) { // test hook (as OPEN_TOOLS)
+            mCheatsTestOpened = mCheats = true;
+        }
         if (mTools) {
             ToolsPanel(16, 58, DesignW() - 32, 366);
+        } else if (mCheats) {
+            CheatsPanel(16, 58, DesignW() - 32, 366);
         } else if (mControls) {
             ControlsPanel(16, 58, DesignW() - 32, 366);
         } else if (mEnhancements) {
@@ -1303,10 +1309,27 @@ class LauncherWindow : public Ship::GuiWindow {
         const bool testOpen = getenv("PORT_LAUNCHER_OPEN_TOOLS") != nullptr && !mToolsTestOpened;
         ImGui::BeginDisabled(mCapture >= 0);
         const bool opened = Button("Files & help", DesignW() - 160, 8, 144, 30);
+        // Cheats (Debug, beside Files & help; also whenever one is set, so a cheat is never on unseen; on handhelds:
+        // Files & help > Cheats)
+        const bool cheatsSet = Port::AnyCheatSet();
+        if (!Handheld() && (mState->debug || cheatsSet)) {
+            const uint32_t on = cheatsSet ? 0x8A5A12 : Theme::button; // amber while a cheat is set
+            if (ColorButton(mCheats ? "Players" : "Cheats", DesignW() - 270, 8, 100, 30, mCheats ? Theme::button : on,
+                            mCheats || !cheatsSet ? Theme::buttonHover : 0xA06A1A) && mCapture < 0) {
+                mCheats = !mCheats;
+                mCheatsLoaded = false;
+                mGraphics = mControls = mTools = mSound = mEnhancements = false;
+            }
+            if (ImGui::IsItemHovered()) {
+                ImGui::SetTooltip(cheatsSet ? "Cheats are on (they are kept for the next start). Click to see or turn them off."
+                                            : "Battle cheats for each player and Game Boy GameShark codes (all off)");
+            }
+        }
         ImGui::EndDisabled();
         if ((opened && mCapture < 0) || testOpen) {
             mToolsTestOpened = true;
             mTools = !mTools;
+            mCheats = false;
             mCheckFresh = false; // (the setup check runs again when the page opens)
             mToolsStatus.clear();
             if (Handheld()) GoToPage(mTools ? kPageTools : kPageHome);
@@ -1429,6 +1452,11 @@ class LauncherWindow : public Ship::GuiWindow {
                 CVarSetInteger("gLauncher.DebugWeakCom", weak ? 1 : 0);
             }
             ly += bh + 4;
+            if (hh && Button(Port::AnyCheatSet() ? "Cheats (on)" : "Cheats", lx, ly, 120, bh)) { // (desktop: the header)
+                mTools = false;
+                GoToPage(kPageCheats);
+            }
+            if (hh) ly += bh + 4;
         }
 
         // right: troubleshooting
@@ -2451,6 +2479,106 @@ class LauncherWindow : public Ship::GuiWindow {
         }
     }
 
+    // Cheats (cheats.h, as in Stadion and Plethron): battle cheats ticked per player, GameShark codes per Transfer Pak.
+    // All off by default; kept as port settings (gCheats.*), never in the N64 save. Shown in place of the player cards.
+    void CheatsPanel(float x, float y, float w, float h) {
+        ImDrawList* dl = ImGui::GetWindowDrawList();
+        dl->AddRectFilled(P(x, y), P(x + w, y + h), Hex(Theme::card), 8 * mScale);
+        dl->AddRect(P(x, y), P(x + w, y + h), Hex(Theme::cardBorder), 8 * mScale);
+        Text(x + 14, y + 14, "CHEATS", gFonts.body, Theme::text);
+        Text(x + 90, y + 15, "All off unless ticked. Kept for the next start; never written to the N64 save.",
+             gFonts.small, Theme::dim);
+        if (!mCheatsLoaded) {
+            for (int p = 0; p < 4; p++) {
+                const char* codes = CVarGetString(Port::GbCheatKey(p).c_str(), "");
+                snprintf(mGbCodes[p].data(), mGbCodes[p].size(), "%s", codes != nullptr ? codes : "");
+            }
+            mCheatsLoaded = true;
+        }
+        bool changed = false;
+        if (Button("All off", x + w - 208, y + 9, 94, 26)) {
+            Port::ClearCheats();
+            for (auto& codes : mGbCodes) codes[0] = '\0';
+            changed = true;
+        }
+        if (Button("Done", x + w - 108, y + 9, 94, 26)) {
+            mCheats = false;
+            mCheatsLoaded = false;
+        }
+        dl->AddRectFilled(P(x, y + 44), P(x + w, y + 45), Hex(Theme::cardBorder));
+
+        // battle cheats (left): one row per cheat, a box per player
+        const float lx = x + 14, cx = x + 268;
+        Text(lx, y + 56, "Stadium 2 battles", gFonts.body);
+        for (int p = 0; p < 4; p++) {
+            Text(cx + p * 44 + 2, y + 58, std::to_string(p + 1) + "P", gFonts.small, Theme::dim);
+        }
+        float ry = y + 80;
+        for (int c = 0; c < PORT_CHEAT_COUNT; c++) {
+            const Port::CheatInfo& info = Port::Cheat(c);
+            const std::string key = std::string("gCheats.") + info.key;
+            Text(lx, ry + 4, info.label, gFonts.body);
+            ImGui::SetCursorScreenPos(P(lx, ry));
+            ImGui::InvisibleButton((key + "##tip").c_str(), ImVec2(240 * mScale, 26 * mScale));
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", info.hint);
+            int mask = CVarGetInteger(key.c_str(), 0);
+            for (int p = 0; p < 4; p++) {
+                bool on = (mask >> p) & 1;
+                const std::string id = "##" + key + std::to_string(p);
+                if (Check(id.c_str(), &on, cx + p * 44, ry)) {
+                    mask = on ? (mask | (1 << p)) : (mask & ~(1 << p));
+                    if (mask != 0) CVarSetInteger(key.c_str(), mask);
+                    else CVarClear(key.c_str());
+                    changed = true;
+                }
+                if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s for player %d", info.label, p + 1);
+            }
+            ry += 30;
+        }
+        Text(lx, ry + 6, "Players by controller port. The COM never gets them.", gFonts.small, Theme::dim);
+
+        // Game Boy cheats (right): GameShark codes per Transfer Pak
+        const float gx = x + 520, gw = w - 520 - 14;
+        dl->AddRectFilled(P(gx - 14, y + 52), P(gx - 13, y + h - 12), Hex(Theme::cardBorder));
+        Text(gx, y + 56, "Game Boy (GameShark codes)", gFonts.body);
+        float gy = y + 82;
+        for (int p = 0; p < 4; p++) {
+            std::vector<std::string> errors;
+            const auto codes = Port::ParseGbCheats(mGbCodes[p].data(), &errors);
+            Text(gx, gy + 4, "Pak " + std::to_string(p + 1), gFonts.body);
+            ImGui::SetCursorScreenPos(P(gx + 56, gy));
+            ImGui::SetNextItemWidth((gw - 56) * mScale);
+            if (gFonts.body != nullptr) ImGui::PushFont(gFonts.body);
+            ImGui::SetWindowFontScale(mScale);
+            const std::string id = "##gbcodes" + std::to_string(p);
+            if (ImGui::InputTextWithHint(id.c_str(), "01VVLLHH codes, separated by spaces", mGbCodes[p].data(), mGbCodes[p].size(),
+                                         ImGuiInputTextFlags_CharsUppercase)) {
+                if (mGbCodes[p][0] != '\0') CVarSetString(Port::GbCheatKey(p).c_str(), mGbCodes[p].data());
+                else CVarClear(Port::GbCheatKey(p).c_str());
+                changed = true;
+            }
+            ImGui::SetWindowFontScale(1.0f);
+            if (gFonts.body != nullptr) ImGui::PopFont();
+            NavItem();
+            std::string status;
+            uint32_t color = Theme::dim;
+            if (!errors.empty()) {
+                status = "Not used: " + errors[0] + (errors.size() > 1 ? " (+" + std::to_string(errors.size() - 1) + ")" : "") +
+                         ". Codes are 01VVLLHH, address C000-DFFF.";
+                color = Theme::red;
+            } else if (!codes.empty()) {
+                status = std::to_string(codes.size()) + (codes.size() == 1 ? " code" : " codes") +
+                         " for the cartridge in Transfer Pak " + std::to_string(p + 1);
+            }
+            if (!status.empty()) Text(gx + 56, gy + 30, status, gFonts.small, color);
+            gy += 52;
+        }
+        Text(gx, gy + 2, "Written to the Game Boy's work RAM every frame while the GB Tower", gFonts.small, Theme::red);
+        Text(gx, gy + 18, "runs that cartridge. If you save in the Game Boy game, what they", gFonts.small, Theme::red);
+        Text(gx, gy + 34, "changed (money, items, badges...) is kept in its cartridge save.", gFonts.small, Theme::red);
+        if (changed) CVarSave();
+    }
+
     void SoundPanel(float x, float y, float w, float h) {
         ImDrawList* dl = ImGui::GetWindowDrawList();
         dl->AddRectFilled(P(x, y), P(x + w, y + h), Hex(Theme::card), 8 * mScale);
@@ -2731,6 +2859,7 @@ class LauncherWindow : public Ship::GuiWindow {
         Check("Debug", &s.debug, x + 164, y + 88);
         if (Button(mSound ? "Players" : "Sound", x + 234, y + 86, 96, 26)) {
             mSound = !mSound;
+            mCheats = false;
             mGraphics = mControls = mTools = mEnhancements = false;
         }
         if (ImGui::IsItemHovered()) {
@@ -2738,6 +2867,7 @@ class LauncherWindow : public Ship::GuiWindow {
         }
         if (Button(mGraphics ? "Players" : "Graphics", x + 340, y + 86, 100, 26)) {
             mGraphics = !mGraphics;
+            mCheats = false;
             mControls = mTools = mSound = mEnhancements = false;
         }
         if (ImGui::IsItemHovered()) {
@@ -2745,10 +2875,12 @@ class LauncherWindow : public Ship::GuiWindow {
         }
         if (Button(mControls ? "Players" : "Controls", x + 450, y + 86, 100, 26)) {
             mControls = !mControls;
+            mCheats = false;
             mGraphics = mTools = mSound = mEnhancements = false;
         }
         if (Button(mEnhancements ? "Players" : "Enhancements", x + 560, y + 86, 124, 26)) {
             mEnhancements = !mEnhancements;
+            mCheats = false;
             mGraphics = mControls = mTools = mSound = false;
         }
         if (ImGui::IsItemHovered()) {
@@ -2830,7 +2962,7 @@ class LauncherWindow : public Ship::GuiWindow {
             ImGui::SetTooltip("Start the game directly next time (hold Shift while starting to see this launcher)");
         }
         if (ImGui::IsKeyPressed(ImGuiKey_Enter) && romError.empty() && !mControls && !mTools && !mGraphics && !mSound &&
-            !mEnhancements) {
+            !mEnhancements && !mCheats) {
             RequestPlay(s);
         }
         (void)mQuit;
@@ -2931,6 +3063,8 @@ class LauncherWindow : public Ship::GuiWindow {
         mGraphics = page == kPageGraphics;
         mSound = page == kPageSound;
         mEnhancements = page == kPageEnhancements;
+        mCheats = page == kPageCheats;
+        mCheatsLoaded = false;
         mFocus = -1; // the page's default item
         mNavItems.clear();
     }
@@ -2944,14 +3078,15 @@ class LauncherWindow : public Ship::GuiWindow {
             mNavBack = false;
         }
         if ((mPage == kPageControls && !mControls) || (mPage == kPageGraphics && !mGraphics) ||
-            (mPage == kPageSound && !mSound) || (mPage == kPageEnhancements && !mEnhancements)) { // the panel's Done button
+            (mPage == kPageSound && !mSound) || (mPage == kPageEnhancements && !mEnhancements) ||
+            (mPage == kPageCheats && !mCheats)) { // the panel's Done button
             GoToPage(kPageHome);
         }
         ImDrawList* dl = ImGui::GetWindowDrawList();
         Text(24, 14, "diaulos", gFonts.title);
         const char* pageName = mPage == kPageTransferPak ? "Transfer Pak" : mPage == kPageControls ? "Controls"
                                : mPage == kPageGraphics ? "Graphics" : mPage == kPageSound ? "Sound"
-                               : mPage == kPageEnhancements ? "Enhancements"
+                               : mPage == kPageEnhancements ? "Enhancements" : mPage == kPageCheats ? "Cheats"
                                : mPage == kPageTools ? "Files & help" : "";
         Text(220, 17, pageName, gFonts.body, Theme::dim);
         dl->AddRectFilled(P(0, 50), P(DesignW(), 51), Hex(Theme::cardBorder));
@@ -2967,9 +3102,10 @@ class LauncherWindow : public Ship::GuiWindow {
             if (Button("Back", 16, 444, 160, 48, gFonts.game)) {
                 GoToPage(kPageHome);
             }
-        } else if (mPage == kPageGraphics || mPage == kPageSound || mPage == kPageEnhancements) {
+        } else if (mPage == kPageGraphics || mPage == kPageSound || mPage == kPageEnhancements || mPage == kPageCheats) {
             if (mPage == kPageGraphics) GraphicsPanel(16, 62, DesignW() - 32, 366);
             else if (mPage == kPageSound) SoundPanel(16, 62, DesignW() - 32, 366);
+            else if (mPage == kPageCheats) CheatsPanel(16, 62, DesignW() - 32, 366);
             else EnhancementsPanel(16, 62, DesignW() - 32, 366);
             mDefaultFocus = 2; // the first setting (0: the header's Files & help, 1: Done)
             if (Button("Back", 16, 444, 160, 48, gFonts.game)) {
@@ -3076,7 +3212,7 @@ class LauncherWindow : public Ship::GuiWindow {
         ImVec2 min, max;
     };
     static constexpr int kPageHome = 0, kPageTransferPak = 1, kPageControls = 2, kPageTools = 3, kPageGraphics = 5,
-                         kPageSound = 6, kPageEnhancements = 7;
+                         kPageSound = 6, kPageEnhancements = 7, kPageCheats = 8;
     int mPage = kPageHome;
     std::vector<NavRect> mNavItems, mNavPrev; // this frame's and last frame's focus targets, in drawing order
     int mFocus = -1, mDefaultFocus = 0;
@@ -3092,6 +3228,10 @@ class LauncherWindow : public Ship::GuiWindow {
     Fast::Fast3dGui* mGui;
     std::shared_ptr<Ship::Window> mWindow;
     bool mControls = false; // the controls panel instead of the player cards
+    bool mCheats = false;   // the cheats panel instead of the player cards
+    bool mCheatsTestOpened = false;
+    bool mCheatsLoaded = false; // the code fields hold the settings (read when the panel opens)
+    std::array<std::array<char, 512>, 4> mGbCodes{};
     bool mGraphics = false; // the graphics panel instead of the player cards
     Port::GpuFacts mGpu;     // the graphics chip (Recommended)
     bool mGpuKnown = false;
