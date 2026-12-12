@@ -37,7 +37,8 @@ extern "C" {
 // Whether a language ROM is loaded (and its two-letter code, "" without one)
 int Port_LangRomActive(void);
 const char* Port_LangRomCode(void);
-// After the resident image is lifted (main.cpp): its few language-specific values become the language ROM's
+// After the resident image is lifted (main.cpp): its few language-specific values become the language ROM's, and the
+// name orders (74020.c) follow the text: the language ROM's, the AI translation's names in order, else the US ones
 void Port_LangRomPatchResident(void);
 // Copies n bytes at cartridge offset `off` (PORT_LANGUAGE_ROM_BASE and up) to dst; 0 when off is not in it
 int Port_LangRomRead(uint32_t off, void* dst, size_t n);
