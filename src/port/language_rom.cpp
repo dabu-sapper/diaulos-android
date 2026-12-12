@@ -42,21 +42,36 @@ struct LanguageRomInfo {
     uint32_t gbCharTable;
     // the announcer's comment candidate lists (290C0.c D_80091B90) in this ROM: ROM offset of its copy
     uint32_t commentLists;
+    // the name order tables (74020.c, the US ROM's D_8009F87F and the seven after it, kNameOrders) in this ROM: ROM
+    // offset of its copy of the first, the others at the US distances from it (a pair found elsewhere fails the check
+    // and stays the US one). 0: the order follows the names.
+    uint32_t nameOrders = 0;
+    // the item order's two tables (US D_8009FC77, D_8009FD73) in this ROM where they are not at the US distances (the
+    // Japanese ROM's are 0x100 apart, not 0xFC): ROM offsets of byRank and rankOf, 0 for the US distances
+    uint32_t itemOrder[2] = { 0, 0 };
+    // the font header and font archive (the US ROM's D_437670, D_437750, D_446E30), when the ROM's fonts replace the
+    // US ones (0: the US fonts). The Japanese fonts have the kana; their header's mode 0 makes the US code read text as
+    // EUC-JP (47580.c func_80046F34 and the two-byte branches of the draw loops, left in the US build).
+    uint32_t fontHeader = 0, fontArchive = 0, fontEnd = 0;
 };
 
 constexpr LanguageRomInfo kLanguageRoms[] = {
     // Pokemon Stadium 2 (Spain), NP3S
     { "es", "ab1cdf753bed70487923ea3129278e45d6325773", 0x4385A0, 0x86C80, 0x87250, 0x87340, 0x87BE0, 0x14376F0,
-      0x4AE3D0, 0x510760, 0x80097580, 0x92AB0 },
+      0x4AE3D0, 0x510760, 0x80097580, 0x92AB0, 0xA079F },
     // Pokemon Stadium 2 (France), NP3F
     { "fr", "d7e13535b671024a92822db01507e87bd42f68ec", 0x438290, 0x86A80, 0x87050, 0x87140, 0x879E0, 0x140F9F0,
-      0x4AE0C0, 0x510450, 0x80097480, 0x928B0 },
+      0x4AE0C0, 0x510450, 0x80097480, 0x928B0, 0xA059F },
     // Pokemon Stadium 2 (Germany), NP3D
     { "de", "6de05180d77e73dcf32d57af7c8c1529c7acda59", 0x438440, 0x86BC0, 0x87190, 0x87280, 0x87B20, 0x149F4B0,
-      0x4AE270, 0x510600, 0x80097480, 0x929F0 },
+      0x4AE270, 0x510600, 0x80097480, 0x929F0, 0xA06BF },
     // Pokemon Stadium 2 (Italy), NP3I
     { "it", "4926db649c76521f61ae51c13e452a2c8001354c", 0x4385C0, 0x86CA0, 0x87270, 0x87360, 0x87C00, 0x1366F60,
-      0x4AE3F0, 0x510780, 0x80097580, 0x92AD0 },
+      0x4AE3F0, 0x510780, 0x80097580, 0x92AD0, 0xA07BF },
+    // Pokemon Stadium 2 (Japan), NP3J ("jp": translation/port.csv's column): text, worded pictures and fonts (its audio
+    // tables differ: the announcer stays English). The Game Boy character table stays the US one.
+    { "jp", "05682e60b13479ca1c54656e5a5b1ee6d099c1a4", 0x436470, 0, 0, 0, 0, 0, 0, 0, 0x80097380, 0, 0xA1C5F,
+      { 0xA2057, 0xA2157 }, 0x4364C0, 0x4365F0, 0x45B640 },
 };
 
 constexpr uint32_t kGbCharTablePointer = 0x80097680; // D_80097680
@@ -82,6 +97,11 @@ std::vector<uint8_t> gLangRom;
 const LanguageRomInfo* gLang = nullptr;
 uint32_t gBanksSeen = 0; // sample banks read from the language ROM so far (the log line)
 bool gLangAudio = false; // the announcer too (the audio tables matched the US ones)
+
+// The game draws with a language ROM's Japanese font (EUC-JP text, 47580.c mode 0)
+bool JapaneseFont() {
+    return gLang != nullptr && gLang->fontHeader != 0;
+}
 
 uint32_t Be32(const uint8_t* p) {
     return ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) | ((uint32_t)p[2] << 8) | p[3];
@@ -212,6 +232,10 @@ namespace {
 // The codes are translation/en.csv's columns (jp is Japanese).
 constexpr const char* kAiLanguages[] = { "es", "fr", "de", "it", "pt", "jp", "ko" };
 std::vector<std::vector<std::vector<std::string>>> gCells;
+// The cells of the text files whose names the game lists in name order (kNameOrders), as written (UTF-8):
+// [language][file][index]
+std::vector<std::vector<std::vector<std::string>>> gNameCells;
+constexpr int kNameFiles[] = { 0, 6, 8 }; // Pokémon, moves, items
 std::vector<uint32_t> gSlotSize; // each text file's room in the rebuilt archive: its largest version, so the layout
                                  // stays the same whatever the language (the game keeps the file table it opened)
 
@@ -278,6 +302,7 @@ std::string LoadCells(const uint8_t* us) {
         cols.push_back(col);
     }
     gCells.assign(std::size(kAiLanguages), std::vector<std::vector<std::string>>(kTextTables));
+    gNameCells.assign(std::size(kAiLanguages), std::vector<std::vector<std::string>>(kTextTables));
     for (size_t r = 1; r < rows.size(); r++) {
         const auto& row = rows[r];
         unsigned table = 0, index = 0;
@@ -289,6 +314,11 @@ std::string LoadCells(const uint8_t* us) {
             auto& list = gCells[l][table];
             if (list.size() <= index) list.resize(index + 1);
             list[index] = row[cols[l]];
+            if (std::find(std::begin(kNameFiles), std::end(kNameFiles), (int)table) != std::end(kNameFiles)) {
+                auto& names = gNameCells[l][table];
+                if (names.size() <= index) names.resize(index + 1);
+                names[index] = row[cols[l]];
+            }
         }
     }
     gSlotSize.assign(kTextTables, 0);
@@ -401,7 +431,7 @@ std::string Port::LoadLanguageRom(const char* path) {
         if (sha1 == info.sha1) {
             gLangRom = std::move(rom);
             gLang = &info;
-            gLangAudio = true;
+            gLangAudio = info.fontTable != 0;
             fprintf(stderr, "[language] %s ROM %s: text and announcer from it\n", info.code, path);
             return "";
         }
@@ -520,9 +550,231 @@ void SetTextGbCharTable() {
     }
 }
 
+// ---- name orders (74020.c) --------------------------------------------------------------------------------------------
+// The lists the game shows in name order (the rental list's default order, the Lab PC's sort by name, the Pokédex's
+// name order, the rules panel's species grid, the Lab PC's move and item searches) read it from pairs of tables in the
+// resident data: the ids in name order (rank 1 first) and each id's rank. Each language's build has its own (the
+// Japanese game's are in kana order, the French and German ones follow their names), so they follow the text the game
+// shows: the language ROM's copies, the AI translation's names put in order here, else the US ones.
+struct NameOrder {
+    uint32_t byRank; // the ids in name order: [rank] = id
+    uint32_t rankOf; // [id] = rank
+    int count;       // ids 1..count
+    int textFile;    // the names' text file (name of id i: entry i - 1), -1 for none known
+};
+constexpr NameOrder kNameOrders[] = {
+    { 0x8009F87F, 0x8009F97F, 253, 0 },  // Pokémon (func_80073420 / func_80073450): 252 "???" last, 253 the Egg
+    { 0x8009FA7F, 0x8009FB7B, 251, 6 },  // moves (func_80073510 / func_80073540)
+    { 0x8009FC77, 0x8009FD73, 250, 8 },  // items (func_80073570 / func_800735A0)
+    { 0x8009FE6F, 0x8009FF6B, 250, -1 }, // another item order, unread by the US code (func_800735D0 / func_80073600)
+};
+constexpr uint32_t kNameOrderSize = 0x8009FF6B + 0xFC - 0x8009F87F; // the eight tables, one after another
+constexpr int kUnknownSpecies = 252;                                 // "???", the Pokémon order's last whatever the names
+std::vector<uint8_t> gUsNameOrders;                                  // the US ROM's tables, as lifted
+
+uint8_t* NameOrderByte(uint32_t addr) {
+    return (uint8_t*)Lift_Resolve(addr);
+}
+
+// Whether byRank and rankOf are a name order for `order`: each id's rank leads back to it
+bool NameOrderValid(const uint8_t* byRank, const uint8_t* rankOf, const NameOrder& order) {
+    for (int id = 1; id <= order.count; id++) {
+        if (rankOf[id] < 1 || rankOf[id] > order.count || byRank[rankOf[id]] != id) return false;
+    }
+    return true;
+}
+
+void PutNameOrder(const uint8_t* bytes, const NameOrder& order) {
+    for (int i = 0; i <= order.count; i++) {
+        *NameOrderByte(order.byRank + i) = bytes[order.byRank - kNameOrders[0].byRank + i];
+        *NameOrderByte(order.rankOf + i) = bytes[order.rankOf - kNameOrders[0].byRank + i];
+    }
+}
+
+// String `index` of file `file` of the US text archive, as code points (the font's ♀ 0xBE and ♂ 0xA9 as U+2640, U+2642)
+std::u32string UsName(int file, int index) {
+    std::u32string out;
+    const uint8_t* us = UsTextArchive();
+    if (us == nullptr) return out;
+    const uint8_t* f = us + Be32(us + 16 + 16 * file);
+    if (index < 0 || (uint32_t)index >= Be32(f)) return out;
+    for (const uint8_t* p = f + Be32(f + 4 + 4 * index); *p != 0; p++) {
+        out += *p == 0xBE ? U'♀' : *p == 0xA9 ? U'♂' : (char32_t)*p;
+    }
+    return out;
+}
+
+// A translation cell (UTF-8, \xNN for a raw byte) as code points
+std::u32string CellCodepoints(const std::string& cell) {
+    std::u32string out;
+    for (size_t i = 0; i < cell.size();) {
+        const unsigned char c = (unsigned char)cell[i];
+        if (c == '\\' && i + 3 < cell.size() && cell[i + 1] == 'x' && isxdigit((unsigned char)cell[i + 2]) &&
+            isxdigit((unsigned char)cell[i + 3])) {
+            out += (char32_t)strtol(cell.substr(i + 2, 2).c_str(), nullptr, 16);
+            i += 4;
+            continue;
+        }
+        uint32_t cp = c;
+        int len = 1;
+        if (c >= 0xF0) { cp = c & 0x07; len = 4; }
+        else if (c >= 0xE0) { cp = c & 0x0F; len = 3; }
+        else if (c >= 0xC0) { cp = c & 0x1F; len = 2; }
+        for (int k = 1; k < len && i + k < cell.size(); k++) cp = (cp << 6) | ((unsigned char)cell[i + k] & 0x3F);
+        i += len;
+        out += (char32_t)cp;
+    }
+    return out;
+}
+
+// Hiragana for a kana, its plain form (small kana full size, voiced and semi-voiced marks off) in *base and the mark
+// (0 none, 1 small, 2 voiced, 3 semi-voiced) in *mark; false for other characters
+bool KanaBase(char32_t c, char32_t* base, int* mark) {
+    if (c >= 0x30A1 && c <= 0x30F6) c -= 0x60; // katakana as hiragana
+    if (c < 0x3041 || c > 0x3096) return false;
+    static const std::u32string kSmall = U"ぁぃぅぇぉっゃゅょゎゕゖ";
+    static const std::u32string kVoiced = U"がぎぐげござじずぜぞだぢづでどばびぶべぼ";
+    static const std::u32string kSemiVoiced = U"ぱぴぷぺぽ";
+    *mark = 0;
+    if (kSmall.find(c) != std::u32string::npos) {
+        c = c == U'ゕ' ? U'か' : c == U'ゖ' ? U'け' : c + 1;
+        *mark = 1;
+    } else if (kVoiced.find(c) != std::u32string::npos) {
+        c -= 1;
+        *mark = 2;
+    } else if (kSemiVoiced.find(c) != std::u32string::npos) {
+        c -= 2;
+        *mark = 3;
+    } else if (c == U'ゔ') {
+        c = U'う';
+        *mark = 2;
+    }
+    *base = c;
+    return true;
+}
+
+// The vowel (あいうえお) a plain hiragana ends in, 0 for ん
+char32_t KanaVowel(char32_t c) {
+    static const std::u32string kRows[] = { U"あかさたなはまやらわ", U"いきしちにひみり", U"うくすつぬふむゆる",
+                                            U"えけせてねへめれ", U"おこそとのほもよろを" };
+    for (const auto& row : kRows) {
+        if (row.find(c) != std::u32string::npos) return row[0];
+    }
+    return 0;
+}
+
+// The sort key of a name: letters by their plain form first (case, accents, kana size and voicing marks off; a long
+// vowel mark ー as the vowel it lengthens; hyphens left out), then the forms themselves. This puts the official
+// Pokémon orders of the US, Spanish, French, German, Italian and Japanese ROMs back exactly from their names (moves and
+// items within a few places), so the AI translations get orders in the same style. `kana`: Japanese text, where ♂
+// comes before ♀ (the Latin orders have ♀ first).
+std::u32string NameKey(const std::u32string& name, bool kana) {
+    static const char* kLatin1 = "AAAAAAACEEEEIIIIDNOOOOO\0OUUUUYTSAAAAAAACEEEEIIIIDNOOOOO\0OUUUUYTY";
+    std::u32string primary, secondary;
+    for (char32_t c : name) {
+        char32_t base;
+        int mark;
+        if (c == '-' || (c >= 0x2010 && c <= 0x2015)) continue;
+        if (c >= 'a' && c <= 'z') c -= 0x20;
+        if (c == 0xC6 || c == 0xE6) { primary += U"AE"; secondary += U"AE"; continue; }
+        if (c == 0x152 || c == 0x153) { primary += U"OE"; secondary += U"OE"; continue; }
+        if (c == 0xDF) { primary += U"SS"; secondary += U"SS"; continue; }
+        if (c >= 0xC0 && c <= 0xFF && kLatin1[c - 0xC0] != '\0') {
+            primary += (char32_t)kLatin1[c - 0xC0];
+            secondary += c >= 0xE0 ? c - 0x20 : c;
+        } else if (KanaBase(c, &base, &mark)) {
+            primary += base;
+            secondary += (char32_t)mark;
+        } else if (c == U'ー' && !primary.empty() && KanaVowel(primary.back()) != 0) {
+            primary += KanaVowel(primary.back());
+            secondary += U'ー';
+        } else if (kana && (c == U'♀' || c == U'♂')) {
+            primary += c == U'♂' ? U'♀' : U'♂';
+            secondary += c;
+        } else {
+            primary += c;
+            secondary += c;
+        }
+    }
+    return primary + U'\0' + secondary;
+}
+
+// The tables of `order` (laid out as the US ones) from the names of AI translation `lang`: an empty cell is the US name,
+// as the game shows it; ids with no name at all and the Pokémon order's "???" come last
+void NameOrderFromNames(uint8_t* bytes, const NameOrder& order, int lang, bool kana) {
+    struct Entry {
+        int id;
+        bool last;
+        std::u32string key;
+    };
+    std::vector<Entry> entries;
+    const auto& cells = gNameCells[lang][order.textFile];
+    for (int id = 1; id <= order.count; id++) {
+        std::u32string name = (size_t)(id - 1) < cells.size() && !cells[id - 1].empty() ? CellCodepoints(cells[id - 1])
+                                                                                        : UsName(order.textFile, id - 1);
+        const bool last = name.empty() || (order.textFile == 0 && id == kUnknownSpecies);
+        entries.push_back({ id, last, NameKey(name, kana) });
+    }
+    std::stable_sort(entries.begin(), entries.end(), [](const Entry& a, const Entry& b) {
+        return a.last != b.last ? b.last : a.key < b.key;
+    });
+    uint8_t* byRank = bytes + (order.byRank - kNameOrders[0].byRank);
+    uint8_t* rankOf = bytes + (order.rankOf - kNameOrders[0].byRank);
+    for (int rank = 1; rank <= order.count; rank++) {
+        byRank[rank] = (uint8_t)entries[rank - 1].id;
+        rankOf[entries[rank - 1].id] = (uint8_t)rank;
+    }
+}
+
+// Puts the name orders of the current text in the resident data: the language ROM's, the AI translation's, else the
+// US ROM's (the first call keeps those)
+void SetNameOrders() {
+    if (gUsNameOrders.empty()) {
+        if (NameOrderByte(kNameOrders[0].byRank) == nullptr) return;
+        gUsNameOrders.resize(kNameOrderSize);
+        for (uint32_t i = 0; i < kNameOrderSize; i++) gUsNameOrders[i] = *NameOrderByte(kNameOrders[0].byRank + i);
+    }
+    std::vector<uint8_t> bytes = gUsNameOrders;
+    const char* from = "the US ROM";
+    if (gLang != nullptr && gLang->nameOrders != 0 && gLang->nameOrders + kNameOrderSize <= gLangRom.size()) {
+        const uint8_t* rom = gLangRom.data() + gLang->nameOrders;
+        for (const NameOrder& order : kNameOrders) {
+            // (the ROM's copies at the US distances, or where the row puts its item order)
+            uint32_t at[2] = { order.byRank - kNameOrders[0].byRank, order.rankOf - kNameOrders[0].byRank };
+            if (order.byRank == kNameOrders[2].byRank && gLang->itemOrder[0] != 0) {
+                at[0] = gLang->itemOrder[0] - gLang->nameOrders;
+                at[1] = gLang->itemOrder[1] - gLang->nameOrders;
+            }
+            if (NameOrderValid(rom + at[0], rom + at[1], order)) {
+                for (int k = 0; k < 2; k++) {
+                    const uint32_t to = (k == 0 ? order.byRank : order.rankOf) - kNameOrders[0].byRank;
+                    std::copy(rom + at[k], rom + at[k] + order.count + 1, bytes.begin() + to);
+                }
+            } else {
+                fprintf(stderr, "[language] the %s ROM's name order at 0x%X is not one: the US one stays\n",
+                        gLang->code, order.byRank);
+            }
+        }
+        from = "the language ROM";
+    } else if (gLang == nullptr && !gTextLang.empty()) {
+        const int lang = AiLanguageIndex(gTextLang);
+        if (lang >= 0 && lang < (int)gNameCells.size()) {
+            for (const NameOrder& order : kNameOrders) {
+                if (order.textFile >= 0) NameOrderFromNames(bytes.data(), order, lang, gTextLang == "jp");
+            }
+            from = "the AI translation's names";
+        }
+    }
+    for (const NameOrder& order : kNameOrders) {
+        PutNameOrder(bytes.data(), order);
+    }
+    fprintf(stderr, "[language] name orders from %s\n", from);
+}
+
 } // namespace
 
 extern "C" void Port_LangRomPatchResident(void) {
+    SetNameOrders();
     if (gLang == nullptr && !gTextLang.empty()) {
         SetTextGbCharTable();
     }
@@ -547,6 +799,19 @@ extern "C" void Port_LangRomPatchResident(void) {
     if (gLangAudio) {
         RemapCommentLists();
     }
+}
+
+// The font header / archive / archive end cartridge address (which 0, 1, 2) in the language ROM, or usAddress
+extern "C" uint32_t Port_LangRomFont(int which, uint32_t usAddress) {
+    if (gLang == nullptr || gLang->fontHeader == 0) {
+        return usAddress;
+    }
+    const uint32_t at[] = { gLang->fontHeader, gLang->fontArchive, gLang->fontEnd };
+    return PORT_LANGUAGE_ROM_BASE + at[which];
+}
+
+extern "C" int Port_LangRomJapaneseFont(void) {
+    return JapaneseFont();
 }
 
 extern "C" int Port_LangRomActive(void) {
@@ -705,6 +970,7 @@ extern "C" int Port_TextLanguageChoice(void) {
 // The row's label in the current text language (OPTIONS_TEXT_LANGUAGE), in capitals
 extern "C" const char* Port_TextLanguageLabel(void) {
     static std::string label;
+    if (JapaneseFont()) return "\xA4\xB2\xA4\xF3\xA4\xB4"; // げんご (EUC-JP; the Japanese font has kana only)
     label = GameCaps(Port::PortString("OPTIONS_TEXT_LANGUAGE", CurrentTextLanguage().c_str()));
     return label.c_str();
 }
@@ -714,6 +980,7 @@ extern "C" const char* Port_TextLanguageName(int choice) {
     static std::string names[8];
     const auto choices = TextLanguageChoices();
     if (choice < 0 || choice >= (int)choices.size() || choice >= 8) return "";
+    if (JapaneseFont()) return "\xA4\xCB\xA4\xDB\xA4\xF3\xA4\xB4"; // にほんご (日本語 needs kanji the font lacks)
     std::string id = "LANGUAGE_NATIVE_";
     for (char c : choices[choice]) id += (char)toupper((unsigned char)c);
     names[choice] = GameCaps(Port::PortString(id.c_str(), "en"));
@@ -733,6 +1000,7 @@ extern "C" void Port_TextLanguageSet(int choice) {
         return;
     }
     SetTextGbCharTable();
+    SetNameOrders();
     Port_TextArchiveReload();
     CVarSetString("gPort.TextLanguage", code.c_str());
     CVarSave();

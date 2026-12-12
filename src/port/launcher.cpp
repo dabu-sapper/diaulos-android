@@ -345,7 +345,7 @@ std::string CheckRom(const std::string& path) {
 
 // ---- language: the language ROM and the first-boot prompt (hippodrome-utils docs/specs/TRANSLATION.md) ------------
 
-// The language ROM's code (es, fr, de, it; language_rom.h), "" when none is chosen or the port does not know the file.
+// The language ROM's code (es, fr, de, it, jp; language_rom.h), "" when none is chosen or the port does not know the file.
 // Hashed once per file version (this runs every frame).
 std::string LanguageRomCode(const std::string& path) {
     if (path.empty()) return "";
@@ -2584,7 +2584,7 @@ class LauncherWindow : public Ship::GuiWindow {
         if (ImGui::IsItemHovered()) {
             ImGui::SetTooltip(!s.languageRom.empty() && code.empty()
                                   ? "This ROM is not one the port knows: the game stays in English. Use the original "
-                                    "Spanish, French, German or Italian Stadium 2 dump (.z64)."
+                                    "Spanish, French, German, Italian or Japanese Stadium 2 dump (.z64)."
                                   : "ROM: the official text, signs and announcer from that country's Stadium 2 ROM "
                                     "(the game still runs from the US ROM). AI: an AI translation of the US text.");
         }
