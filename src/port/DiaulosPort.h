@@ -57,6 +57,15 @@ void Port_BootSceneApply(void);
 int Port_BootSceneCommand(unsigned* command);
 int Port_BootSceneDebugPending(void);
 int Port_BootSceneDebugChoice(void);
+// The debug menu's rows the port adds after the ROM's 16 (debug_menu_extras.c): fragment68 draws them, the driver
+// (Game_State11_DebugMenu) runs choice 17 + index.
+int Port_DebugMenu_ExtraCount(void);
+const char* Port_DebugMenu_ExtraName(int index);
+void Port_DebugMenu_RunExtra(int index);
+// The debug menu's Battle Debug (debug_battle.c): whether its battle runs, and battle prep's table load
+// (fragment20_1280F0.c), which serves the extra castle trainers' rows.
+int Port_BattleDebug_Active(void);
+void* Port_BattleDebug_LoadTable(void* archive, int file);
 int Port_BootSceneMinigame(int selectState);
 // The display worker's frame buffer for the task it submits (dp_intro.c DisplayTask_Submit), so a scene's new frame
 // buffer is known before its first swap.
