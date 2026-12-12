@@ -4467,6 +4467,27 @@ s32 func_826101B4(BattlePrepContext *arg0) {
             *fp &= 0xFEFF;
             break;
         case 0x300:
+            // PORT: Continues in the Gym Leader Castle: a continue earned plays the cups' sparkle and fanfare
+            // (flag 2, panel 6), in both the On and the Cup format
+            if (Port_Enh_GlcContinuesMode() != 0) {
+                if (arg0->unk_10 != 0) {
+                    *fp |= 2;
+                } else {
+                    *fp &= 0xFFFD;
+                }
+            }
+            if (Port_GlcCup_Active() && func_826058CC(B[7]) == 0 &&
+                func_8006CBA0(*(s16 *)(B + 0x88), *(s16 *)(B + 0x8A)) == 0) {
+                // PORT: the castle's Cup format (glc_cups.c): a win before the cup's last shows the Stadium cups'
+                // board of the cup's eight trainers (state 12), as the cups' flags above; the castle's own trainer
+                // row (state 13) only holds one row of four. The last win keeps the castle's clear banner.
+                *fp |= 4;
+                *fp &= 0xFFDF;
+                *fp |= 0x40;
+                *fp &= ~0x100;
+                *fp |= 0x10;
+                break;
+            }
             *fp &= 0xFFDF;
             *fp |= 0x40;
             if (func_826058CC(B[7]) == 0) {
