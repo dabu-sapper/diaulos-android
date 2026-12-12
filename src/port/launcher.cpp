@@ -2448,11 +2448,15 @@ class LauncherWindow : public Ship::GuiWindow {
         }
         if (getenv("PORT_LAUNCHER_ENHANCEMENTS_PAGE") != nullptr && !mEnhancementsPageTestSet) { // test hook
             mEnhancementsPageTestSet = true;
-            mEnhancementsPage = atoi(getenv("PORT_LAUNCHER_ENHANCEMENTS_PAGE")) != 0 ? 1 : 0;
+            mEnhancementsPage = std::clamp(atoi(getenv("PORT_LAUNCHER_ENHANCEMENTS_PAGE")), 0, 2);
         }
         {
-            const int p = Choice("enh-page", { "Quality of Life", "Gameplay" }, mEnhancementsPage, lx, y + 56, 110);
+            const int p = Choice("enh-page", { "Quality of Life", "Gameplay", "Stat Exp" }, mEnhancementsPage, lx, y + 56, 110);
             if (p >= 0) mEnhancementsPage = p;
+        }
+        if (mEnhancementsPage == 2) {
+            StatExpPanel(x, y + 86, w, h - 86);
+            return;
         }
         float ry = y + 98;
         // the Gameplay page holds six rows: a closer step keeps them inside the panel (three hint lines still fit)
@@ -2549,6 +2553,127 @@ class LauncherWindow : public Ship::GuiWindow {
                 CVarSetInteger("gEnhancements.HueChoice", kModes[c]);
                 CVarSave();
             }
+        }
+    }
+
+    // ---- Stat Exp difficulty (hippodrome-utils docs/specs/STATEXP_DIFFICULTY.md) ----
+    // Four bounds: the rental Pokémon's Minimum and Maximum, the opponents' Minimum and Maximum. Each is a list of
+    // Vanilla, the five presets and Custom (a slider, 0-65535). A Minimum above its Maximum moves the other bound
+    // (hu_se_bounds_fix). Saved at once (gEnhancements.StatExp.*, Port_Enh_SetStatExpBounds).
+    static std::string StatExpBoundText(const hu_se_bound& b, hu_se_side side, bool isMin) {
+        uint16_t v;
+        if (!hu_se_bound_value(&b, side, &v)) return isMin ? "no floor" : "no ceiling";
+        return std::to_string(v);
+    }
+    // one bound's list (a dropdown) and, for Custom, its slider; returns true when the bound changed
+    bool StatExpBoundControl(const char* id, hu_se_bound& b, hu_se_side side, bool isMin, float x, float y) {
+        bool changed = false;
+        const float fh = ImGui::GetFontSize();
+        ImGui::SetCursorScreenPos(P(x, y));
+        ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(8 * mScale, std::max(0.0f, (26 * mScale - fh) / 2)));
+        ImGui::PushStyleColor(ImGuiCol_FrameBg, HexV(Theme::button));
+        ImGui::PushStyleColor(ImGuiCol_FrameBgHovered, HexV(Theme::buttonHover));
+        ImGui::PushStyleColor(ImGuiCol_Button, HexV(Theme::button));
+        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, HexV(Theme::buttonHover));
+        ImGui::PushStyleColor(ImGuiCol_PopupBg, HexV(Theme::card));
+        ImGui::PushStyleColor(ImGuiCol_Header, HexV(0x23406B));
+        ImGui::PushStyleColor(ImGuiCol_HeaderHovered, HexV(Theme::buttonHover));
+        ImGui::SetNextItemWidth(120 * mScale);
+        const std::string comboId = std::string("##se-") + id;
+        if (ImGui::BeginCombo(comboId.c_str(), hu_se_mode_name(b.mode), ImGuiComboFlags_HeightLargest)) {
+            ImGui::BringWindowToDisplayFront(ImGui::GetCurrentWindow());
+            ImGui::SetWindowFontScale(mScale);
+            for (int m = 0; m < HU_SE_MODE_COUNT; m++) {
+                ImGui::PushID(m);
+                if (ImGui::Selectable(hu_se_mode_name(m), m == b.mode) && m != b.mode) {
+                    b.mode = (uint8_t)m;
+                    changed = true;
+                }
+                if (m == b.mode && ImGui::IsWindowAppearing()) ImGui::SetItemDefaultFocus();
+                if (m >= HU_SE_CASUAL && m <= HU_SE_KAIZO) {
+                    const std::string v = std::to_string(hu_se_preset_value(m, side));
+                    ImGui::SameLine(ImGui::GetContentRegionMax().x - ImGui::CalcTextSize(v.c_str()).x);
+                    ImGui::TextColored(HexV(Theme::dim), "%s", v.c_str());
+                }
+                ImGui::PopID();
+            }
+            ImGui::EndCombo();
+        }
+        ImGui::PopStyleColor(7);
+        ImGui::PopStyleVar(1);
+        ImGui::SetWindowFontScale(1.0f);
+        const float sx = x + 132, sw = 300;
+        if (b.mode == HU_SE_CUSTOM) {
+            int v = b.custom;
+            const std::string sid = std::string("##se-slider-") + id;
+            if (Handheld()) { // the D-pad cannot drag a slider: - and + in steps of 1024
+                if (Button(("-" + sid).c_str(), sx, y, 34, 26)) v = std::max(0, v - 1024);
+                if (Button(("+" + sid).c_str(), sx + sw - 34, y, 34, 26)) v = std::min((int)HU_STAT_EXP_MAX, v + 1024);
+                ImGui::GetWindowDrawList()->AddRectFilled(P(sx + 40, y), P(sx + sw - 40, y + 26), Hex(Theme::button),
+                                                          5 * mScale);
+                Text(sx + sw / 2 - 20, y + 5, std::to_string(v), gFonts.body);
+            } else {
+                ImGui::SetCursorScreenPos(P(sx, y));
+                ImGui::SetNextItemWidth(sw * mScale);
+                ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(8 * mScale, std::max(0.0f, (26 * mScale - fh) / 2)));
+                ImGui::PushStyleColor(ImGuiCol_FrameBg, HexV(Theme::button));
+                ImGui::PushStyleColor(ImGuiCol_FrameBgHovered, HexV(Theme::buttonHover));
+                ImGui::PushStyleColor(ImGuiCol_FrameBgActive, HexV(Theme::buttonHover));
+                ImGui::PushStyleColor(ImGuiCol_SliderGrab, HexV(0x4A6FB8));
+                ImGui::PushStyleColor(ImGuiCol_SliderGrabActive, HexV(0x6E95E6));
+                ImGui::SetWindowFontScale(mScale);
+                ImGui::SliderInt(sid.c_str(), &v, 0, HU_STAT_EXP_MAX, "%d", ImGuiSliderFlags_AlwaysClamp);
+                ImGui::SetWindowFontScale(1.0f);
+                ImGui::PopStyleColor(5);
+                ImGui::PopStyleVar(1);
+            }
+            if (v != b.custom) {
+                b.custom = (uint16_t)v;
+                changed = true;
+            }
+        } else {
+            Text(sx, y + 5, StatExpBoundText(b, side, isMin), gFonts.small, Theme::dim);
+        }
+        return changed;
+    }
+
+    void StatExpPanel(float x, float y, float w, float h) {
+        const float lx = x + 14;
+        float ty = y + 12;
+        Text(lx, ty,
+             "Holds each Pokémon's Stat Exp (0-65535 per stat, Gen 2's EVs) between a Minimum and a Maximum.\n"
+             "Vanilla leaves the game's own values. Not used in Free Battle.",
+             gFonts.small, Theme::dim);
+        ty += 42;
+        struct Group {
+            hu_se_side side;
+            const char* title;
+            const char* hint;
+        };
+        static const Group kGroups[2] = {
+            { HU_SE_RENTAL, "Rental Pokémon", "Your rentals: higher is easier.\nYour own Game Boy Pokémon keep theirs." },
+            { HU_SE_OPPONENT, "Opponent Pokémon", "The COM trainers' Pokémon:\nhigher is harder." },
+        };
+        for (const Group& g : kGroups) {
+            hu_se_bounds b;
+            Port_Enh_StatExpBounds(g.side, &b);
+            Text(lx, ty + 5, g.title, gFonts.body);
+            Text(lx + 700, ty + 1, g.hint, gFonts.small, Theme::dim);
+            const std::string base = g.side == HU_SE_RENTAL ? "rental" : "opponent";
+            Text(lx + 160, ty + 5, "Minimum", gFonts.small, Theme::dim);
+            const bool minChanged = StatExpBoundControl((base + "-min").c_str(), b.min, g.side, true, lx + 230, ty);
+            Text(lx + 160, ty + 45, "Maximum", gFonts.small, Theme::dim);
+            const bool maxChanged = StatExpBoundControl((base + "-max").c_str(), b.max, g.side, false, lx + 230, ty + 40);
+            if (minChanged || maxChanged) {
+                hu_se_bounds_fix(&b, g.side, minChanged);
+                Port_Enh_SetStatExpBounds(g.side, &b);
+            }
+            ty += 90;
+        }
+        if (Button("All Vanilla##statexp", lx, ty, 120, 26)) {
+            const hu_se_bounds v = hu_se_bounds_vanilla();
+            Port_Enh_SetStatExpBounds(HU_SE_RENTAL, &v);
+            Port_Enh_SetStatExpBounds(HU_SE_OPPONENT, &v);
         }
     }
 
@@ -3563,7 +3688,7 @@ class LauncherWindow : public Ship::GuiWindow {
     bool mEnhancementsTestOpened = false;
     int mGraphicsTab = 0;                // the Graphics panel's tab: 0 Picture, 1 Font
     bool mGraphicsTabTestSet = false;
-    int mEnhancementsPage = 0;           // the Enhancements panel's page: 0 all games, 1 Stadium 2
+    int mEnhancementsPage = 0;           // the Enhancements panel's page: 0 quality of life, 1 gameplay, 2 Stat Exp
     bool mEnhancementsPageTestSet = false;
     bool mContinueWarning = false;       // the continues glitch warning replaces the panel's rows
     bool mSoundTestOpened = false;

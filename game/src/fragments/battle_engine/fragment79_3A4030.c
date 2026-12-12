@@ -3027,6 +3027,7 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
             }
         }
         Port_XcheckApplyMoves((u8 *const *)D_841951F8); // PORT: battle cross-check: PORT_XCHECK_MOVES1/2 (src/port/xcheck.c)
+        Port_Enh_StatExpBattleStart((u8 *const *)D_841951F8); // PORT: Stat Exp difficulty (enhancements/statexp_difficulty.c)
         func_8413D6D4(D_84195208[0], D_84195200[0]);
         func_8413D6D4(D_84195208[1], D_84195200[1]);
         PortCheat_BattleStart();

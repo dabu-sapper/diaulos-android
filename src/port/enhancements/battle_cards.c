@@ -211,6 +211,21 @@ static struct {
 static u16 sItem[2][6]; // each card's held item (the game's item id) once known, 0 otherwise
 static const u8* sTransformedInto[2][6]; // a transformed card's target (its party row), for its model
 
+// The stat exp range card `card` of side `s` is held in (Stat Exp difficulty, statexp_difficulty.c): the range its
+// party row got when the battle started; on the order screen (before the battle) the range the settings will give.
+static void SeRangeOf(s32 s, s32 card, u16* lo, u16* hi);
+
+static void SeRangeOf(s32 s, s32 card, u16* lo, u16* hi) {
+    *lo = 0;
+    *hi = HU_STAT_EXP_MAX;
+    if (s < 0 || s > 1 || card < 0 || card >= HU_SIDE_MAX) return;
+    if (!sOrderSelect) {
+        Port_Enh_StatExpRange(s, sRowOfCard[s][card], lo, hi);
+    } else if (sViewer >= 0 && s != sViewer) {
+        Port_Enh_StatExpOpponentRange(lo, hi); // the COM's, as the battle will hold it
+    }
+}
+
 static s32 CardOfRow(s32 s, s32 row) {
     return (row >= 0 && row < 6) ? sCardOfRow[s][row] : -1;
 }
@@ -258,6 +273,14 @@ static void InitSideOf(s32 s, s32 count, s32 brought) {
         hu_side_set_mon(&sSides[s], i, row[ROW_SPECIES], row[ROW_LEVEL], Half(row + ROW_HP), Half(row + ROW_MAX_HP),
                         moves, BaseSpeed(row[ROW_SPECIES]), s == sViewer ? Half(row + ROW_SPEED) : 0);
         sItem[s][i] = (s == sViewer) ? row[ROW_ITEM] : 0;
+        if (s != sViewer) {
+            u16 lo, hi;
+            SeRangeOf(s, i, &lo, &hi);
+            if (lo != 0 || hi != HU_STAT_EXP_MAX) { // the estimate starts from the held range
+                sSides[s].cards[i].speed = hu_speed_initial_se(BaseSpeed(row[ROW_SPECIES]), row[ROW_LEVEL], lo, hi);
+                sSides[s].cards[i].transform_speed = sSides[s].cards[i].speed;
+            }
+        }
     }
     if (s == sViewer && !sOrderSelect) {
         u8 mask = 0;
@@ -314,7 +337,9 @@ static void ApplyMemory(s32 h) {
         const hu_tm_mon* m = hu_tm_find_mon(t, c->species);
         hu_speed_range known;
         if (m == NULL) continue;
-        if (hu_tm_mon_speed(m, BaseSpeed(c->species), 0, HU_STAT_EXP_MAX, &known)) {
+        u16 lo, hi;
+        SeRangeOf(h, i, &lo, &hi);
+        if (hu_tm_mon_speed(m, BaseSpeed(c->species), lo, hi, &known)) {
             const u16 true_speed = Half(Row(h, sRowOfCard[h][i]) + ROW_SPEED);
             bool was_reset = false;
             c->speed = hu_speed_validate(hu_speed_intersect(c->speed, known), true_speed, c->speed, &was_reset);
@@ -454,7 +479,12 @@ void Port_EnhTurnOrder(int order) {
     sSpeedSeen.opponentSpeed = Half(mine + STATE_SPEED);
     sSpeedSeen.mods = ModsOf(h);
     sSpeedSeen.trueSpeed = Half(theirs + STATE_SPEED_RAW);
-    sSpeedSeen.fallback = hu_speed_initial(BaseSpeed(sSides[h].cards[card].species), sSides[h].cards[card].level);
+    {
+        u16 lo, hi;
+        SeRangeOf(h, card, &lo, &hi);
+        sSpeedSeen.fallback =
+            hu_speed_initial_se(BaseSpeed(sSides[h].cards[card].species), sSides[h].cards[card].level, lo, hi);
+    }
     EnhLog("turn: side %d first by Speed (%u vs stage %d)", order - 1, sSpeedSeen.opponentSpeed,
            (int)sSpeedSeen.mods.stage);
 }
@@ -471,8 +501,9 @@ static void ApplySpeedSeen(void) {
         c->transform_speed = c->speed;
         EnhLog("speed estimate: card %d now %u-%u", sSpeedSeen.card, c->speed.min, c->speed.max);
         if (sHasKey) {
-            hu_tm_record_speed_se(Port_Enh_Memory(), sKey, c->species, BaseSpeed(c->species), c->speed, 0,
-                                  HU_STAT_EXP_MAX);
+            u16 lo, hi;
+            SeRangeOf(h, sSpeedSeen.card, &lo, &hi);
+            hu_tm_record_speed_se(Port_Enh_Memory(), sKey, c->species, BaseSpeed(c->species), c->speed, lo, hi);
         }
     } else if (was_reset) {
         c->transform_speed = c->speed;
