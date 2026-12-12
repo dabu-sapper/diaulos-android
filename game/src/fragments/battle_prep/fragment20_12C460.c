@@ -1839,6 +1839,11 @@ void func_826078B4(void *arg0) {
                 entry[13] = 0;
                 break;
         }
+        // PORT: in a widescreen picture the panel slides on until it has left the picture, not only the 4:3 frame (it
+        // would stop in the margin and vanish there); the same 640 at 4:3
+        if (entry[12] != 0) {
+            entry[12] = entry[12] / 640 * (640 + 2 * BattlePrep_WideMargin());
+        }
     }
 }
 
@@ -6438,6 +6443,7 @@ s32 func_82614BD0(void) {
     BattlePrepUi *s0 = &D_8261A490;
 
     if (*(u16 *)((u8 *)s0 + 4) & 1) {
+        BattlePrep_BeginWide2D(); // PORT: panels slide on to and off a widescreen picture's edges
         func_82613A4C(s0);
         func_826139D4(s0);
         func_82613B48(s0);
@@ -6465,6 +6471,7 @@ s32 func_82614BD0(void) {
         if (D_8261A490.unk_35BC.state) {
         }
         func_826148D4(s0);
+        BattlePrep_EndWide2D();
     }
     return (D_8261A490.flags & 1) != 0;
 }
