@@ -305,7 +305,7 @@ static int RunGame(int argc, char** argv) {
         }
     }
     // The US ROM's text: English or an AI translation (translation/en.csv), rebuilt into a text archive the Options'
-    // Language row can switch in game. PORT_TEXT_LANGUAGE=<es|fr|de|it|pt>, else the setting gPort.TextLanguage (the
+    // Language row can switch in game. PORT_TEXT_LANGUAGE=<es|fr|de|it|pt|jp|ko>, else the setting gPort.TextLanguage (the
     // launcher's Language and the Options' row). A language ROM comes first: it is the official script.
     if (!Port_LangRomActive()) {
         const char* lang = getenv("PORT_TEXT_LANGUAGE");

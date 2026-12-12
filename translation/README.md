@@ -110,6 +110,15 @@ ROM). `kanji.csv` is `id,md5,address,kanji,note` with the same ids as `jp.csv`.
 The western ROMs' font draws byte 0xBE as ♀ and 0xA9 as ♂, and 0xA5 as the Pokédollar sign; the dumps and the cells
 show the characters themselves.
 
+## Drawing the translations
+
+The port rebuilds the US ROM's text archive with a column of `en.csv` (`src/port/language_rom.cpp`). `es`, `fr`, `de`
+and `it` are drawn in the game's own font, which has their letters. `pt`, `jp` and `ko` are drawn in hippodrome-utils'
+Unicode glyphs instead (`src/port/text_glyphs.cpp`, GNU Unifont or the prototype Pop font, the launcher's Text font
+setting), because the game font has no Ã/Õ, kana, kanji or Hangul. In the rebuilt archive a character past Latin-1 is
+two bytes (a lead byte 0x81-0x8F, a trail byte 0x80-0xFF), so no byte of it means anything to the game's markup or
+printf, and a five-character Japanese or Korean name fits the ten bytes the game keeps for a name.
+
 ## Tools
 
 The tools read the ROM only to check the tables against it; nothing they emit is committed except the id, md5, address
