@@ -69,6 +69,9 @@ set(PORT_MAIN_SOURCES
   src/port/save_file.cpp
   # the launcher's save editor (Debug): Stadium 2's progress record
   src/port/save_editor/stadium2_progress.cpp
+  # and Stadion's save editor for the Game Boy saves (Red, Blue, Yellow; Stadion's own library)
+  src/port/save_editor/stadium_save.cpp
+  src/port/save_editor/save_editor_ui.cpp
   # the launcher shown in the game window when no ROM is given (from Stadion; Game Boy cartridge art from the GB ROM)
   src/port/launcher.cpp
   src/port/launcher_files.cpp

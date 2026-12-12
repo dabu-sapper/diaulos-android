@@ -33,6 +33,7 @@
 #include "enhancements/enhancements.h"
 #include "cheats.h"
 #include "save_editor/stadium2_progress.h"
+#include "save_editor/save_editor_ui.h"
 
 #include <chrono>
 #include <libultraship/libultraship.h>
@@ -809,6 +810,33 @@ void OfferExport(const std::string& path) {
 #endif
 }
 
+// ---- Game Boy save editor (debug option) ----------------------------------------------------------------------------
+
+Port::SaveEditor gSaveEditor; // Stadion's editor in Game Boy mode, drawn in place of the launcher's panels while open
+
+// A Gen 1 cartridge the editor's library knows: Red/Blue/Green/Yellow, western (header byte 0x14A, destination,
+// is 0 on Japanese carts, whose saves lay out differently).
+bool Gen1WesternCart(const std::string& rom, const std::string& kind) {
+    if (kind != "red" && kind != "blue" && kind != "green" && kind != "yellow") return false;
+    std::ifstream f(fs::u8path(rom), std::ios::binary);
+    char dest = 0;
+    return f.seekg(0x14A) && f.read(&dest, 1) && dest != 0;
+}
+
+// Opens the save editor on the Game Boy save of the player card gbSlot (Stadium 2's own progress is the Save editor
+// panel's job: the Stadium save codec here is Stadium 1's).
+void OpenGbSaveEditor(const State& s, int gbSlot) {
+    std::vector<Port::SaveEditorGb> gbs;
+    for (int i = 0; i < 4; i++) {
+        const GbSlot& g = s.gb[i];
+        gbs.push_back({ "Player " + std::to_string(i + 1), i == gbSlot ? GbSave(g) : "", g.rom });
+    }
+    std::string error;
+    if (!gSaveEditor.Open("", gbs, gbSlot, &error)) {
+        SDL_Log("save editor: cannot open the Game Boy save: %s", error.c_str());
+    }
+}
+
 // ---- look: Launcher.swift's Theme and fonts --------------------------------------------------------------------------
 
 ImU32 Hex(uint32_t rgb, float a = 1.0f) {
@@ -1260,7 +1288,9 @@ class LauncherWindow : public Ship::GuiWindow {
         if (getenv("PORT_LAUNCHER_OPEN_SAVE_EDITOR") != nullptr && !mSaveEditorTestOpened) { // test hook (as OPEN_TOOLS)
             mSaveEditorTestOpened = mSaveEditor = true;
         }
-        if (mTools) {
+        if (gSaveEditor.IsOpen()) {
+            EditorPanel(16, 58, DesignW() - 32, kH - 58 - 16);
+        } else if (mTools) {
             ToolsPanel(16, 58, DesignW() - 32, 366);
         } else if (mSaveEditor) {
             SaveEditorPanel(16, 58, DesignW() - 32, 366);
@@ -1280,9 +1310,11 @@ class LauncherWindow : public Ship::GuiWindow {
                 PlayerCard(i, 16 + i * (cardW + 14), 58, cardW, 366);
             }
         }
-        ImGui::BeginDisabled(mCapture >= 0);
-        BottomBar(0, 440, DesignW(), 116);
-        ImGui::EndDisabled();
+        if (!gSaveEditor.IsOpen()) { // (the editor takes the whole page under the header)
+            ImGui::BeginDisabled(mCapture >= 0);
+            BottomBar(0, 440, DesignW(), 116);
+            ImGui::EndDisabled();
+        }
         ImGui::EndDisabled();
         if (prompt) {
             LanguagePrompt(s);
@@ -1313,7 +1345,7 @@ class LauncherWindow : public Ship::GuiWindow {
     bool mToolsTestOpened = false, mTools = false;
     void Tools() {
         const bool testOpen = getenv("PORT_LAUNCHER_OPEN_TOOLS") != nullptr && !mToolsTestOpened;
-        ImGui::BeginDisabled(mCapture >= 0);
+        ImGui::BeginDisabled(mCapture >= 0 || (gSaveEditor.IsOpen() && !Handheld()));
         const bool opened = Button("Files & help", DesignW() - 160, 8, 144, 30);
         // Cheats (Debug, beside Files & help; also whenever one is set, so a cheat is never on unseen; on handhelds:
         // Files & help > Cheats)
@@ -1737,7 +1769,13 @@ class LauncherWindow : public Ship::GuiWindow {
             Pick(&g.save, false, kGbSaveFilter, 2, save);
         }
 
-        Text(x + 12, y + h - 26, "Transfer Pak · controller " + std::to_string(i + 1), gFonts.small, Theme::dim);
+        // Debug: edit the Game Boy save (Gen 1 western carts for now, the save library's); the footer gets shorter
+        const bool editable = s.debug && !save.empty() && Gen1WesternCart(g.rom, info.kind);
+        Text(x + 12, y + h - 26, (editable ? "Controller " : "Transfer Pak · controller ") + std::to_string(i + 1),
+             gFonts.small, Theme::dim);
+        if (editable && Button("Edit save", x + w - 90, y + h - 33, 80, 26)) {
+            OpenGbSaveEditor(s, i);
+        }
         ImGui::PopID();
     }
 
@@ -3254,6 +3292,21 @@ class LauncherWindow : public Ship::GuiWindow {
         }
     }
 
+    // the Game Boy save editor in the rectangle (design coordinates), with the launcher's scale, fonts and focus
+    void EditorPanel(float x, float y, float w, float h) {
+        Port::SaveEditorStyle style;
+        style.scale = mScale;
+        style.body = gFonts.body;
+        style.small = gFonts.small;
+        style.game = gFonts.game;
+        style.title = gFonts.title;
+        style.handheld = Handheld();
+        style.navItem = [this] { return NavItem(); };
+        style.setDefaultFocus = [this] { mDefaultFocus = (int)mNavItems.size(); };
+        style.resetFocus = [this] { mFocusReset = true; };
+        gSaveEditor.Draw(style, P(x, y), P(x + w, y + h));
+    }
+
     void GoToPage(int page) {
         mPage = page;
         mControls = page == kPageControls;
@@ -3281,17 +3334,33 @@ class LauncherWindow : public Ship::GuiWindow {
             (mPage == kPageCheats && !mCheats) || (mPage == kPageSaveEditor && !mSaveEditor)) { // the panel's Done button
             GoToPage(kPageHome);
         }
+        if (mPage == kPageGbSaveEditor) {
+            if (mNavBack) { // B: out of a picker or the Pokémon dialog first, then close (asking about unsaved edits)
+                gSaveEditor.Back();
+                mNavBack = false;
+            }
+            if (!gSaveEditor.IsOpen()) {
+                GoToPage(kPageTransferPak);
+            }
+        } else if (gSaveEditor.IsOpen()) { // opened from a Transfer Pak card
+            GoToPage(kPageGbSaveEditor);
+            mFocusReset = true;
+        }
         ImDrawList* dl = ImGui::GetWindowDrawList();
         Text(24, 14, "diaulos", gFonts.title);
         const char* pageName = mPage == kPageTransferPak ? "Transfer Pak" : mPage == kPageControls ? "Controls"
                                : mPage == kPageGraphics ? "Graphics" : mPage == kPageSound ? "Sound"
                                : mPage == kPageEnhancements ? "Enhancements" : mPage == kPageCheats ? "Cheats"
                                : mPage == kPageSaveEditor ? "Save editor"
+                               : mPage == kPageGbSaveEditor ? "Game Boy save"
                                : mPage == kPageTools ? "Files & help" : "";
         Text(220, 17, pageName, gFonts.body, Theme::dim);
         dl->AddRectFilled(P(0, 50), P(DesignW(), 51), Hex(Theme::cardBorder));
 
-        if (mPage == kPageTools) {
+        if (mPage == kPageGbSaveEditor) {
+            mDefaultFocus = 0; // (the editor names its own: the current section)
+            EditorPanel(16, 62, DesignW() - 32, 438);
+        } else if (mPage == kPageTools) {
             ToolsPanel(16, 62, DesignW() - 32, 430);
             mDefaultFocus = 2; // Check again (0: the header's Files & help, 1: Done)
         } else if (mPage == kPageTransferPak) {
@@ -3414,7 +3483,8 @@ class LauncherWindow : public Ship::GuiWindow {
         ImVec2 min, max;
     };
     static constexpr int kPageHome = 0, kPageTransferPak = 1, kPageControls = 2, kPageTools = 3, kPageGraphics = 5,
-                         kPageSound = 6, kPageEnhancements = 7, kPageCheats = 8, kPageSaveEditor = 9;
+                         kPageSound = 6, kPageEnhancements = 7, kPageCheats = 8, kPageSaveEditor = 9,
+                         kPageGbSaveEditor = 10;
     int mPage = kPageHome;
     std::vector<NavRect> mNavItems, mNavPrev; // this frame's and last frame's focus targets, in drawing order
     int mFocus = -1, mDefaultFocus = 0;
@@ -3667,6 +3737,7 @@ std::string RunLauncher(const std::shared_ptr<Fast::Fast3dWindow>& window, bool&
             }
         }
         window->GetGui()->RemoveGuiWindow(launcher->GetName());
+        gSaveEditor.Close(); // (unsaved edits are dropped with the window)
         Store(state);
         if (!play || restart) {
             return "";
