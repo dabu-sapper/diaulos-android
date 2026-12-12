@@ -10,8 +10,10 @@
 #include "save_editor_ui.h"
 #include "stadium_save.h"
 #include "gamedata.h"
+#include "gen2_save.h"
 // Diaulos: from Stadion (src/port/save_editor), unchanged but for the Game Boy-only mode (Open with no Stadium save
-// path): Stadium 2's own save has its own editor (stadium2_progress.h), so only the Game Boy pages are shown.
+// path): Stadium 2's own save has its own editor (stadium2_progress.h), so only the Game Boy pages are shown. Gold,
+// Silver and Crystal saves (gen2_save.h) use the same pages; gGen picks the tables.
 
 #include <SDL3/SDL.h>
 #include <imgui_internal.h>
@@ -31,6 +33,49 @@ namespace gd = stadium_save::gamedata;
 
 namespace {
 
+// the generation of the Game Boy save on the page (or in the Pokémon dialog): 1 Red/Blue/Green/Yellow, 2 Gold/Silver/
+// Crystal. The species, move, item and type tables below follow it.
+int gGen = 1;
+int SpeciesMax() {
+    return gGen == 2 ? 251 : 151;
+}
+const char* SpName(int d) {
+    if (gGen == 2) return gen2::SpeciesName(d);
+    return d > 0 && d <= 151 ? gd::SPECIES[d] : "";
+}
+int MoveMax() {
+    return gGen == 2 ? 251 : 165;
+}
+const char* MvName(int m) {
+    if (gGen == 2) return gen2::MoveName(m);
+    return m > 0 && m <= 165 ? gd::MOVES[m] : "";
+}
+int MvLookup(const json& v) {
+    if (gGen == 2) return gen2::MoveLookup(v);
+    try {
+        return pokemon::MoveLookup(v);
+    } catch (...) {
+        return 0;
+    }
+}
+const char* MvType(int m) {
+    return gGen == 2 ? gen2::MoveType(m) : pokemon::TypeName(gd::MOVE_DATA[m].type);
+}
+int MvPower(int m) {
+    return gGen == 2 ? gen2::MovePower(m) : gd::MOVE_DATA[m].power;
+}
+int MvPp(int m, int up = 0) {
+    return gGen == 2 ? gen2::MaxPp(m, up) : pokemon::MaxPp(m, up);
+}
+void SpTypes(int d, const char** t1, const char** t2) {
+    if (gGen == 2) return gen2::Types(d, t1, t2);
+    *t1 = pokemon::TypeName(gd::BASE[d].type1);
+    *t2 = pokemon::TypeName(gd::BASE[d].type2);
+}
+json MakeMon(const json& request) {
+    return gGen == 2 ? gen2::MakeMonRequest(request) : MakeMonRequest(request);
+}
+
 // Launcher.swift's colours (as launcher.cpp's Theme)
 constexpr uint32_t kCard = 0x1A1F27, kBorder = 0x2A313C, kText = 0xE6E9EE, kDim = 0x8B95A3, kGreen = 0x2EA043,
                    kRed = 0xE5484D, kButton = 0x2A313C, kButtonHover = 0x353D4A, kSelected = 0x23406B, kWarn = 0xD29922,
@@ -48,7 +93,8 @@ uint32_t TypeColor(const char* t) {
         { "Normal", 0x9A9A6E }, { "Fighting", 0xC03028 }, { "Flying", 0x8F7AE0 }, { "Poison", 0xA040A0 },
         { "Ground", 0xD6B45A }, { "Rock", 0xB8A038 },     { "Bug", 0x98A820 },    { "Ghost", 0x705898 },
         { "Fire", 0xF08030 },   { "Water", 0x6890F0 },    { "Grass", 0x5CB041 },  { "Electric", 0xE8B800 },
-        { "Psychic", 0xF85888 }, { "Ice", 0x6CC8C8 },     { "Dragon", 0x7038F8 },
+        { "Psychic", 0xF85888 }, { "Ice", 0x6CC8C8 },     { "Dragon", 0x7038F8 }, { "Dark", 0x705848 },
+        { "Steel", 0xB8B8D0 },
     };
     if (t == nullptr) return 0x666666;
     auto it = colors.find(t);
@@ -121,6 +167,7 @@ int I(const json& v) {
 int SpeciesDex(const json& mon) {
     if (mon.is_object() && mon.contains("species")) {
         try {
+            if (gGen == 2) return gen2::SpeciesLookup(mon["species"]);
             int d = pokemon::SpeciesLookup(mon["species"]);
             return d > 0 && d <= 151 ? d : 0;
         } catch (...) {
@@ -169,6 +216,14 @@ struct SaveEditor::Impl {
     struct Gb {
         std::string label, title, kind, path, rom, name;
         json base, cur;
+        int gen = 1; // 2: Gold / Silver / Crystal
+        json Read(const Bytes& b) const {
+            return gen == 2 ? gen2::Save(b, kind == "crystal").ToDict() : gb::GBSave(b).ToDict();
+        }
+        Bytes Apply(const Bytes& b) const {
+            if (gen == 2) return gen2::Save(b, kind == "crystal").Apply(base, cur).data;
+            return gb::ApplyEdit(b, base, cur);
+        }
     };
     struct MonCtx {
         std::string title;
@@ -190,6 +245,9 @@ struct SaveEditor::Impl {
         int otId = 0;
         int dvs[4] = { 15, 15, 15, 15 };
         int se[5] = {};
+        int gen = 1;
+        int item = 0, happiness = 70, pokerus = 0, caught = 0; // Gold/Silver/Crystal
+        bool egg = false;
         json preview;
         std::vector<std::string> warnings;
         std::string error;
@@ -241,7 +299,7 @@ struct SaveEditor::Impl {
         }
         cur = base;
         for (Gb& g : gbs) {
-            g.base = gb::GBSave(ReadFile(g.path)).ToDict();
+            g.base = g.Read(ReadFile(g.path));
             g.cur = g.base;
         }
         Changed();
@@ -271,10 +329,10 @@ struct SaveEditor::Impl {
             for (const Gb& g : gbs) {
                 if (g.cur == g.base) continue;
                 Bytes gdisk = ReadFile(g.path);
-                if (gb::GBSave(gdisk).ToDict() != g.base) {
+                if (g.Read(gdisk) != g.base) {
                     throw Error(g.name + " changed on disk since it was opened. Discard to load it again.");
                 }
-                Bytes gdata = gb::ApplyEdit(gdisk, g.base, g.cur);
+                Bytes gdata = g.Apply(gdisk);
                 if (gdata != gdisk) writes.push_back({ g.path, gdata });
             }
             std::string names;
@@ -532,37 +590,48 @@ struct SaveEditor::Impl {
     static std::vector<std::pair<int, std::string>> SpeciesItems(bool withNone = false) {
         std::vector<std::pair<int, std::string>> v;
         if (withNone) v.push_back({ 0, "None" });
-        for (int d = 1; d <= 151; d++) v.push_back({ d, "#" + Pad(d, 3) + " " + Show(gd::SPECIES[d]) });
+        for (int d = 1; d <= SpeciesMax(); d++) v.push_back({ d, "#" + Pad(d, 3) + " " + Show(SpName(d)) });
         return v;
     }
     static std::vector<std::pair<int, std::string>> MoveItems() {
         std::vector<std::pair<int, std::string>> v{ { 0, "- no move -" } };
         std::vector<std::pair<int, std::string>> moves;
-        for (int m = 1; m <= 165; m++) {
-            const char* t = pokemon::TypeName(gd::MOVE_DATA[m].type);
-            std::string s = gd::MOVES[m];
-            s += std::string("   ") + (t ? t : "") + (gd::MOVE_DATA[m].power ? " " + std::to_string(gd::MOVE_DATA[m].power) : "") +
-                 "  " + std::to_string(gd::MOVE_DATA[m].pp) + " PP";
+        for (int m = 1; m <= MoveMax(); m++) {
+            const char* t = MvType(m);
+            std::string s = MvName(m);
+            s += std::string("   ") + (t ? t : "") + (MvPower(m) ? " " + std::to_string(MvPower(m)) : "") +
+                 "  " + std::to_string(MvPp(m)) + " PP";
             moves.push_back({ m, s });
         }
         std::sort(moves.begin(), moves.end(), [](auto& a, auto& b) { return a.second < b.second; });
         v.insert(v.end(), moves.begin(), moves.end());
         return v;
     }
-    static std::vector<std::pair<int, std::string>> ItemItems() {
+    // pocket (Gold/Silver/Crystal): only the items of that bag pocket; -1: any item a Pokémon can hold
+    static std::vector<std::pair<int, std::string>> ItemItems(int pocket = -1) {
         std::vector<std::pair<int, std::string>> v;
+        if (gGen == 2) {
+            for (int i = 1; i < 256; i++) {
+                const int p = gen2::ItemPocket(i);
+                if (p >= 0 && (pocket >= 0 ? p == pocket : p < 2)) v.push_back({ i, gen2::ItemName(i) });
+            }
+            return v;
+        }
         for (int i = 1; i < gd::kItemCount; i++)
             if (gd::ITEMS[i][0]) v.push_back({ i, gd::ITEMS[i] });
         return v;
     }
     static std::string ItemName(int id) {
+        if (gGen == 2) return gen2::ItemName(id)[0] ? gen2::ItemName(id) : "Unknown item " + std::to_string(id);
         return id >= 0 && id < gd::kItemCount && gd::ITEMS[id][0] ? gd::ITEMS[id] : "Unknown item " + std::to_string(id);
     }
 
     void Ball(ImDrawList* dl, ImVec2 c, float r, const json& mon) {
         int d = SpeciesDex(mon);
-        uint32_t c1 = d ? TypeColor(pokemon::TypeName(gd::BASE[d].type1)) : 0x555555;
-        uint32_t c2 = d ? TypeColor(pokemon::TypeName(gd::BASE[d].type2)) : 0x555555;
+        const char *t1 = nullptr, *t2 = nullptr;
+        if (d) SpTypes(d, &t1, &t2);
+        uint32_t c1 = d ? TypeColor(t1) : 0x555555;
+        uint32_t c2 = d ? TypeColor(t2) : 0x555555;
         dl->PathArcTo(c, r, IM_PI, 2 * IM_PI);
         dl->PathFillConvex(Col(c1));
         dl->PathArcTo(c, r, 0, IM_PI);
@@ -644,21 +713,25 @@ struct SaveEditor::Impl {
 
     void OpenMon(MonCtx ctx) {
         MonDlg d;
+        d.gen = gGen;
         const json& m = ctx.mon;
         if (!m.is_null()) {
             int dex = SpeciesDex(m);
-            d.species = dex ? gd::SPECIES[dex] : "";
+            d.species = dex ? SpName(dex) : "";
+            if (gGen == 2) {
+                d.item = I(m.value("item", json(0)));
+                d.happiness = I(m.value("happiness", json(70)));
+                d.pokerus = I(m.value("pokerus", json(0)));
+                d.caught = I(m.value("caught", json(0)));
+                d.egg = m.value("egg", false);
+            }
             d.nickname = m["nickname"];
             d.level = I(m["level"]);
             for (int i = 0; i < 4; i++) {
                 const json& mv = m["moves"][i];
                 if (mv.is_null()) continue;
-                int id = 0;
-                try {
-                    id = pokemon::MoveLookup(mv["move"]);
-                } catch (...) {
-                }
-                d.moves[i] = id > 0 && id <= 165 ? gd::MOVES[id] : "";
+                int id = MvLookup(mv["move"]);
+                d.moves[i] = MvName(id);
                 d.ppUps[i] = I(mv["pp_up"]);
             }
             d.otName = m["ot_name"];
@@ -686,9 +759,17 @@ struct SaveEditor::Impl {
         json dvs = { { "atk", d.dvs[0] }, { "def", d.dvs[1] }, { "spd", d.dvs[2] }, { "spc", d.dvs[3] } };
         json se = json::object();
         for (int i = 0; i < 5; i++) se[pokemon::STAT_KEYS[i]] = d.se[i];
-        return json{ { "species", d.species }, { "level", d.level },
-                     { "nickname", TextOf(d.nickname).empty() ? json(nullptr) : d.nickname }, { "moves", moves },
-                     { "ot_name", d.otName }, { "ot_id", d.otId }, { "dvs", dvs }, { "stat_exp", se } };
+        json r{ { "species", d.species }, { "level", d.level },
+                { "nickname", TextOf(d.nickname).empty() ? json(nullptr) : d.nickname }, { "moves", moves },
+                { "ot_name", d.otName }, { "ot_id", d.otId }, { "dvs", dvs }, { "stat_exp", se } };
+        if (d.gen == 2) {
+            r["item"] = d.item;
+            r["happiness"] = d.happiness;
+            r["pokerus"] = d.pokerus;
+            r["caught"] = d.caught;
+            r["egg"] = d.egg;
+        }
+        return r;
     }
 
     void RefreshPreview() {
@@ -698,7 +779,7 @@ struct SaveEditor::Impl {
             return;
         }
         try {
-            json r = MakeMonRequest(MonRequest());
+            json r = MakeMon(MonRequest());
             d.preview = r["mon"];
             d.warnings.clear();
             for (const json& w : r["warnings"]) d.warnings.push_back(w.get<std::string>());
@@ -710,7 +791,7 @@ struct SaveEditor::Impl {
 
     void SetSpecies(int dex) {
         MonDlg& d = *dlg;
-        std::string old = d.species, name = gd::SPECIES[dex];
+        std::string old = d.species, name = SpName(dex);
         if (TextOf(d.nickname).empty() || TextOf(d.nickname) == old) d.nickname = name;
         d.species = name;
         bool any = false;
@@ -721,18 +802,24 @@ struct SaveEditor::Impl {
 
     void StartingMoves(int dex) {
         MonDlg& d = *dlg;
+        int ms[4];
+        if (d.gen == 2) {
+            gen2::StartingMoves(dex, d.level, ms);
+        } else {
+            for (int i = 0; i < 4; i++) ms[i] = gd::BASE[dex].moves[i];
+        }
         for (int i = 0; i < 4; i++) {
-            int m = gd::BASE[dex].moves[i];
-            d.moves[i] = m ? gd::MOVES[m] : "";
+            d.moves[i] = MvName(ms[i]);
             d.ppUps[i] = 0;
         }
     }
 
     void DrawMonDialog() {
         MonDlg& d = *dlg;
+        gGen = d.gen;
         int dex = 0;
-        for (int i = 1; i <= 151; i++)
-            if (d.species == gd::SPECIES[i]) dex = i;
+        for (int i = 1; i <= SpeciesMax(); i++)
+            if (d.species == SpName(i)) dex = i;
         // header: ball, name, species · level, types
         ImDrawList* dl = ImGui::GetWindowDrawList();
         ImVec2 p = ImGui::GetCursorScreenPos();
@@ -743,8 +830,8 @@ struct SaveEditor::Impl {
                                 : (d.ctx.mon.is_null() ? "New Pokémon" : MonName(d.ctx.mon));
         Heading(title);
         if (dex) {
-            const char* t1 = pokemon::TypeName(gd::BASE[dex].type1);
-            const char* t2 = pokemon::TypeName(gd::BASE[dex].type2);
+            const char *t1, *t2;
+            SpTypes(dex, &t1, &t2);
             std::string types = std::string(t1 ? t1 : "") + (t2 && t2 != t1 ? std::string(" / ") + t2 : "");
             Hint("#" + Pad(dex, 3) + " " + Show(d.species) + " · Lv " + std::to_string(d.level) + " · " + types + "   (" +
                  d.ctx.title + ")");
@@ -779,6 +866,20 @@ struct SaveEditor::Impl {
             if (auto v = NameField("##ot", d.otName)) d.otName = *v, changed = true;
             Label("Trainer ID");
             if (auto v = IntField("otid", d.otId, 0, 65535, 80)) d.otId = (int)*v, changed = true;
+            if (d.gen == 2) {
+                Label("Held item");
+                const int item = d.item;
+                PickButton("item", item ? ItemName(item) : "- none -", 240, [this, item] {
+                    auto items = ItemItems();
+                    items.insert(items.begin(), { 0, "- none -" });
+                    OpenPicker("Held item", items, item, [this](int v) {
+                        dlg->item = v;
+                        RefreshPreview();
+                    });
+                });
+                Label(d.egg ? "Egg cycles left" : "Friendship");
+                if (auto v = IntField("happy", d.happiness, 0, 255, 50, 10)) d.happiness = (int)*v, changed = true;
+            }
             ImGui::Spacing();
             Hint("Names use the Game Boy alphabet: up to 10 capital letters, digits and a few symbols. Experience, HP and "
                  "PP are filled in to match the level, as for a freshly caught Pokémon.");
@@ -786,18 +887,18 @@ struct SaveEditor::Impl {
             for (int i = 0; i < 4; i++) {
                 ImGui::PushID(i);
                 int id = 0;
-                for (int m = 1; m <= 165; m++)
-                    if (d.moves[i] == gd::MOVES[m]) id = m;
-                PickButton("move", id ? gd::MOVES[id] : "- no move -", 190, [this, i, id] {
+                for (int m = 1; m <= MoveMax(); m++)
+                    if (d.moves[i] == MvName(m)) id = m;
+                PickButton("move", id ? MvName(id) : "- no move -", 190, [this, i, id] {
                     OpenPicker("Move " + std::to_string(i + 1), MoveItems(), id, [this, i](int v) {
-                        dlg->moves[i] = v ? gd::MOVES[v] : "";
+                        dlg->moves[i] = MvName(v);
                         if (!v) dlg->ppUps[i] = 0;
                         RefreshPreview();
                     });
                 });
                 ImGui::SameLine();
                 if (id) {
-                    const char* tn = pokemon::TypeName(gd::MOVE_DATA[id].type);
+                    const char* tn = MvType(id);
                     ImGui::PushStyleColor(ImGuiCol_Text, ColV(TypeColor(tn)));
                     ImGui::AlignTextToFramePadding();
                     ImGui::Text("%-8s", tn ? tn : "");
@@ -805,7 +906,7 @@ struct SaveEditor::Impl {
                     ImGui::SameLine(S(330));
                     std::vector<std::string> ups;
                     for (int u = 0; u < 4; u++) {
-                        int pp = pokemon::MaxPp(id, u);
+                        int pp = MvPp(id, u);
                         ups.push_back(std::to_string(pp) + " PP" + (u ? " (+" + std::to_string(u) + ")" : ""));
                     }
                     int c = Seg("ppup", ups, d.ppUps[i], 86);
@@ -831,14 +932,14 @@ struct SaveEditor::Impl {
                 ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, S(80));
                 ImGui::TableSetupColumn("DV (0-15)", ImGuiTableColumnFlags_WidthFixed, S(st->handheld ? 170 : 130));
                 ImGui::TableSetupColumn("Stat Exp (0-65535)", ImGuiTableColumnFlags_WidthFixed, S(st->handheld ? 200 : 160));
-                ImGui::TableSetupColumn("Stat", ImGuiTableColumnFlags_WidthFixed, S(60));
+                ImGui::TableSetupColumn("Stat", ImGuiTableColumnFlags_WidthFixed, S(d.gen == 2 ? 90 : 60));
                 ImGui::TableHeadersRow();
                 for (int k = 0; k < 5; k++) {
                     ImGui::PushID(k);
                     ImGui::TableNextRow();
                     ImGui::TableNextColumn();
                     ImGui::AlignTextToFramePadding();
-                    ImGui::TextUnformatted(kStatNames[k]);
+                    ImGui::TextUnformatted(d.gen == 2 && k == 4 ? "Sp. Atk/Def" : kStatNames[k]);
                     ImGui::TableNextColumn();
                     if (k == 0) {
                         ImGui::AlignTextToFramePadding();
@@ -852,7 +953,8 @@ struct SaveEditor::Impl {
                     if (auto v = IntField("se", d.se[k], 0, 65535, 70, 256)) d.se[k] = (int)*v, changed = true;
                     ImGui::TableNextColumn();
                     ImGui::AlignTextToFramePadding();
-                    if (stats) ImGui::Text("%d", I((*stats)[pokemon::STAT_KEYS[k]]));
+                    if (stats && d.gen == 2 && k == 4) ImGui::Text("%d / %d", I((*stats)["sat"]), I((*stats)["sdf"]));
+                    else if (stats) ImGui::Text("%d", I((*stats)[pokemon::STAT_KEYS[k]]));
                     else ImGui::TextUnformatted("-");
                     ImGui::PopID();
                 }
@@ -869,7 +971,7 @@ struct SaveEditor::Impl {
                 changed = true;
             }
             ImGui::SameLine();
-            Hint("DVs are Gen 1 \"individual values\"; Stat Exp is the training from battles.");
+            Hint("DVs are the Game Boy games' \"individual values\"; Stat Exp is the training from battles.");
         }
         if (changed) RefreshPreview();
         ImGui::Spacing();
@@ -896,7 +998,7 @@ struct SaveEditor::Impl {
         ImGui::BeginDisabled(!dex || !d.error.empty());
         if (ColorBtn(d.ctx.mon.is_null() ? "Add" : "Done", kGreen, 90)) {
             try {
-                json mon = MakeMonRequest(MonRequest())["mon"];
+                json mon = MakeMon(MonRequest())["mon"];
                 auto fn = d.ctx.onDone;
                 dlg.reset();
                 ResetFocus();
@@ -1492,14 +1594,14 @@ struct SaveEditor::Impl {
 
     // item rows: item (picker), quantity, remove
     void ItemRows(const char* id, const json& entries, int cap, const std::function<void(const std::function<void(json&)>&)>& mutate,
-                  const char* emptyText) {
+                  const char* emptyText, int pocket = -1) {
         ImGui::PushID(id);
         if (entries.empty()) Hint(emptyText);
         for (int i = 0; i < (int)entries.size(); i++) {
             ImGui::PushID(i);
             int item = I(entries[i]["item"]);
-            PickButton("item", ItemName(item), 200, [this, i, item, mutate] {
-                OpenPicker("Item", ItemItems(), item, [i, mutate](int v) {
+            PickButton("item", ItemName(item), 200, [this, i, item, mutate, pocket] {
+                OpenPicker("Item", ItemItems(pocket), item, [i, mutate](int v) {
                     mutate([&](json& l) { l[i] = json{ { "item", v }, { "quantity", l[i]["quantity"] } }; });
                 });
             });
@@ -1517,7 +1619,10 @@ struct SaveEditor::Impl {
             ImGui::PopID();
         }
         ImGui::BeginDisabled((int)entries.size() >= cap);
-        if (Btn("+ Add item")) mutate([](json& l) { l.push_back(json{ { "item", 40 }, { "quantity", 1 } }); });
+        if (Btn("+ Add item")) {
+            const int first = pocket >= 0 && !ItemItems(pocket).empty() ? ItemItems(pocket)[0].first : 40;
+            mutate([first](json& l) { l.push_back(json{ { "item", first }, { "quantity", 1 } }); });
+        }
         ImGui::EndDisabled();
         ImGui::SameLine();
         Hint(std::to_string(entries.size()) + " of " + std::to_string(cap));
@@ -1770,6 +1875,11 @@ struct SaveEditor::Impl {
 
     void PageGb(int gi) {
         Gb& g = gbs[gi];
+        gGen = g.gen;
+        if (g.gen == 2) {
+            PageGb2(gi);
+            return;
+        }
         json& c = g.cur;
         json& t = c["trainer"];
         Heading(g.label + " · " + g.title);
@@ -1905,6 +2015,206 @@ struct SaveEditor::Impl {
                 ImGui::PopID();
             }
         }
+    }
+
+    // Gold / Silver / Crystal: the same tabs, with 16 badges, 14 boxes, the bag's pockets and 251 Pokémon
+    void PageGb2(int gi) {
+        Gb& g = gbs[gi];
+        json& c = g.cur;
+        json& t = c["trainer"];
+        Heading(g.label + " · " + g.title);
+        Hint(Show(TextOf(t["name"])) + " (ID " + Pad(I(t["id"]), 5) + ") · " + g.name);
+        if (!c["valid"].get<bool>()) {
+            Hint("The Game Boy game will report this save as corrupted: its checksum does not match. Saving here rewrites "
+                 "the checksum.", kWarn);
+        }
+        ImGui::Spacing();
+        int boxed = 0;
+        for (const json& b : c["boxes"]) boxed += (int)b.size();
+        const std::vector<std::string> tabs = { "Trainer", "Party (" + std::to_string(c["party"].size()) + ")",
+                                                "PC boxes (" + std::to_string(boxed) + ")", "Items",
+                                                "Pokédex (" + std::to_string(c["pokedex"]["owned"].size()) + ")" };
+        if (int k = Seg("tabs", tabs, gbTab); k >= 0 && k != gbTab) gbTab = k, ResetFocus();
+        ImGui::Separator();
+        ImGui::Spacing();
+        auto mut = [this](const std::function<void()>& fn) {
+            fn();
+            Changed();
+        };
+        auto list = [this, gi](const char* key) {
+            return [this, gi, key](const std::function<void(json&)>& fn) {
+                fn(gbs[gi].cur[key]);
+                Changed();
+            };
+        };
+        MonCtx ctx;
+        ctx.title = g.label;
+        ctx.otName = TextOf(t["name"]);
+        ctx.otId = I(t["id"]);
+        ctx.level = 5;
+        if (gbTab == 0) {
+            Label("Player name", 160);
+            if (auto v = NameField("##name", t["name"], 8)) mut([&] { t["name"] = *v; });
+            Label("Rival name", 160);
+            if (auto v = NameField("##rival", t["rival"], 8)) mut([&] { t["rival"] = *v; });
+            Label("Trainer ID", 160);
+            if (auto v = IntField("id", I(t["id"]), 0, 65535, 70)) mut([&] { t["id"] = *v; });
+            Label("Money", 160);
+            if (auto v = IntField("money", I(t["money"]), 0, 999999, 80, 1000)) mut([&] { t["money"] = *v; });
+            Label("Play time", 160);
+            const json& pt = t["playtime"];
+            ImGui::Text("%d:%s:%s", I(pt["hours"]), Pad(I(pt["minutes"]), 2).c_str(), Pad(I(pt["seconds"]), 2).c_str());
+            Hint("Changing the trainer ID makes the game treat your own Pokémon as traded ones (they obey only with the right badges).");
+            ImGui::Spacing();
+            for (int region = 0; region < 2; region++) {
+                ImGui::PushID(region);
+                Heading(region == 0 ? "Johto badges" : "Kanto badges");
+                for (int i = 0; i < 8; i++) {
+                    const int bit = region * 8 + i;
+                    ImGui::PushID(i);
+                    if (i) SameLineWrap(S(130));
+                    bool on = I(t["badges"]) & (1 << bit);
+                    std::string label = std::string(gen2::BADGE_NAMES[bit]) + " Badge";
+                    if (Check(label.c_str(), &on)) mut([&] { t["badges"] = on ? I(t["badges"]) | (1 << bit) : I(t["badges"]) & ~(1 << bit); });
+                    ImGui::PopID();
+                }
+                ImGui::PopID();
+            }
+            if (Btn("All badges")) mut([&] { t["badges"] = 0xFFFF; });
+            ImGui::SameLine();
+            if (Btn("No badges")) mut([&] { t["badges"] = 0; });
+        } else if (gbTab == 1) {
+            BoxCells("party", c["party"], 6, ctx, false, list("party"));
+            Hint("Up to 6 Pokémon; the party always keeps at least one. Stats are recalculated for a Pokémon you change.");
+        } else if (gbTab == 2) {
+            BoxNav("box", 14, &gbBox, [&](int i) {
+                return "Box " + std::to_string(i + 1) + "  (" + std::to_string(c["boxes"][i].size()) + "/20)" +
+                       (i == I(c["current_box"]) ? "  · current" : "");
+            });
+            const int n = gbBox;
+            if (!c["boxes"][n].empty()) {
+                ImGui::SameLine();
+                if (DangerBtn("Empty this box")) {
+                    Ask("Empty PC box " + std::to_string(n + 1) + "?", "Empty", [this, gi, n] {
+                        gbs[gi].cur["boxes"][n] = json::array();
+                        Changed();
+                    });
+                }
+            }
+            ImGui::Spacing();
+            BoxCells("box", c["boxes"][n], 20, ctx, true, [this, gi, n](const std::function<void(json&)>& fn) {
+                fn(gbs[gi].cur["boxes"][n]);
+                Changed();
+            });
+        } else if (gbTab == 3) {
+            Heading("Items pocket");
+            ItemRows("bag", c["bag"], 20, list("bag"), "The pocket is empty.", 0);
+            ImGui::Spacing();
+            Heading("Ball pocket");
+            ItemRows("balls", c["balls"], 12, list("balls"), "No Poké Balls.", 1);
+            ImGui::Spacing();
+            Heading("Key items");
+            KeyItemRows(c["key_items"], list("key_items"));
+            ImGui::Spacing();
+            Heading("TM / HM pocket");
+            if (Btn("All TMs and HMs")) mut([&] {
+                    for (int i = 0; i < 57; i++) c["tmhm"][i] = i < 50 ? std::max(1, I(c["tmhm"][i])) : 1;
+                });
+            ImGui::SameLine();
+            if (Btn("None")) mut([&] {
+                    for (int i = 0; i < 57; i++) c["tmhm"][i] = 0;
+                });
+            const float w = st->handheld ? 250 : 215;
+            for (int i = 0; i < 57; i++) {
+                ImGui::PushID(1000 + i);
+                GridNext(i, w);
+                ImGui::BeginGroup();
+                ImGui::AlignTextToFramePadding();
+                std::string label = gen2::TmHmLabel(i);
+                if (label.size() > 18) label = label.substr(0, 18);
+                ImGui::TextUnformatted(label.c_str());
+                ImGui::SameLine(S(w - (i < 50 ? 62 : 30)));
+                if (i < 50) {
+                    if (auto v = IntField("q", I(c["tmhm"][i]), 0, 99, 40)) mut([&] { c["tmhm"][i] = *v; });
+                } else {
+                    bool on = I(c["tmhm"][i]) != 0;
+                    if (Check("##hm", &on)) mut([&] { c["tmhm"][i] = on ? 1 : 0; });
+                }
+                ImGui::EndGroup();
+                ImGui::PopID();
+            }
+            ImGui::Spacing();
+            Heading("PC items");
+            ItemRows("pc", c["pc_items"], 50, list("pc_items"), "No items stored in the PC.");
+        } else {
+            std::set<int> owned, seen;
+            for (const json& x : c["pokedex"]["owned"]) owned.insert(I(x));
+            for (const json& x : c["pokedex"]["seen"]) seen.insert(I(x));
+            Hint(std::to_string(owned.size()) + " caught · " + std::to_string(seen.size()) +
+                 " seen · pick a Pokémon to change it (not seen -> seen -> caught)");
+            if (Btn("Mark all caught")) {
+                json all = json::array();
+                for (int d = 1; d <= 251; d++) all.push_back(d);
+                mut([&] {
+                    c["pokedex"]["owned"] = all;
+                    c["pokedex"]["seen"] = all;
+                });
+            }
+            ImGui::SameLine();
+            if (DangerBtn("Clear Pokédex")) {
+                Ask("Clear the whole Pokédex?", "Clear", [this, gi] {
+                    gbs[gi].cur["pokedex"]["owned"] = json::array();
+                    gbs[gi].cur["pokedex"]["seen"] = json::array();
+                    Changed();
+                });
+            }
+            ImGui::Spacing();
+            const float w = st->handheld ? 150 : 128;
+            for (int d = 1; d <= 251; d++) {
+                ImGui::PushID(d);
+                GridNext(d - 1, w);
+                std::string label = Pad(d, 3) + " " + Show(gen2::SpeciesName(d));
+                uint32_t col = owned.count(d) ? 0x1F4D2C : seen.count(d) ? 0x3D3A1E : kButton;
+                if (ColorBtn(label.c_str(), col, w)) {
+                    if (owned.count(d)) owned.erase(d), seen.erase(d);
+                    else if (seen.count(d)) owned.insert(d);
+                    else seen.insert(d);
+                    mut([&] {
+                        c["pokedex"]["owned"] = json(std::vector<int>(owned.begin(), owned.end()));
+                        c["pokedex"]["seen"] = json(std::vector<int>(seen.begin(), seen.end()));
+                    });
+                }
+                ImGui::PopID();
+            }
+        }
+    }
+
+    // the key item pocket: items without a count
+    void KeyItemRows(const json& entries, const std::function<void(const std::function<void(json&)>&)>& mutate) {
+        ImGui::PushID("key");
+        if (entries.empty()) Hint("No key items.");
+        for (int i = 0; i < (int)entries.size(); i++) {
+            ImGui::PushID(i);
+            int item = I(entries[i]["item"]);
+            PickButton("item", ItemName(item), 200, [this, i, item, mutate] {
+                OpenPicker("Key item", ItemItems(2), item, [i, mutate](int v) {
+                    mutate([&](json& l) { l[i] = json{ { "item", v }, { "quantity", 1 } }; });
+                });
+            });
+            ImGui::SameLine();
+            if (Btn("x", st->handheld ? 38 : 24)) {
+                mutate([i](json& l) { l.erase((size_t)i); });
+                ImGui::PopID();
+                break;
+            }
+            ImGui::PopID();
+        }
+        ImGui::BeginDisabled((int)entries.size() >= 25);
+        if (Btn("+ Add key item")) mutate([](json& l) { l.push_back(json{ { "item", 7 }, { "quantity", 1 } }); });
+        ImGui::EndDisabled();
+        ImGui::SameLine();
+        Hint(std::to_string(entries.size()) + " of 25");
+        ImGui::PopID();
     }
 
     // ---- frame ----
@@ -2100,9 +2410,13 @@ bool SaveEditor::Open(const std::string& save, const std::vector<SaveEditorGb>& 
             json info = gb::GameInfo(g.rom, g.save);
             e.title = info["title"].get<std::string>();
             e.kind = info["kind"].get<std::string>();
-            if (save.empty() && e.kind.empty()) continue; // (Diaulos: only Red / Blue / Green / Yellow)
+            if (e.kind.empty() && !(e.kind = gen2::CartKind(g.rom)).empty()) { // Diaulos: Gold / Silver / Crystal
+                e.gen = 2;
+                e.title = e.kind == "gold" ? "Pokémon Gold" : e.kind == "silver" ? "Pokémon Silver" : "Pokémon Crystal";
+            }
+            if (save.empty() && e.kind.empty()) continue; // (Diaulos: only the western Pokémon games)
             try {
-                gb::GBSave(ReadFile(g.save)); // a Game Boy save that is not one (wrong size) is left out
+                e.Read(ReadFile(g.save)); // a Game Boy save that is not one (wrong size) is left out
             } catch (const std::exception&) {
                 continue;
             }

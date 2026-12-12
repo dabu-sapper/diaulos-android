@@ -62,6 +62,7 @@
 #include <algorithm>
 #include <array>
 #include <map>
+#include <set>
 #include <cfloat>
 #include <cmath>
 #include <cstdio>
@@ -814,13 +815,14 @@ void OfferExport(const std::string& path) {
 
 Port::SaveEditor gSaveEditor; // Stadion's editor in Game Boy mode, drawn in place of the launcher's panels while open
 
-// A Gen 1 cartridge the editor's library knows: Red/Blue/Green/Yellow, western (header byte 0x14A, destination,
-// is 0 on Japanese carts, whose saves lay out differently).
-bool Gen1WesternCart(const std::string& rom, const std::string& kind) {
-    if (kind != "red" && kind != "blue" && kind != "green" && kind != "yellow") return false;
+// A cartridge whose save the editor knows: western Red/Blue/Green/Yellow/Gold/Silver/Crystal (Japanese carts, header
+// destination byte 0x14A = 0, and Korean Gold/Silver, game code ending in K, lay their saves out differently).
+bool EditableGbCart(const std::string& rom, const std::string& kind) {
+    static const std::set<std::string> kinds = { "red", "blue", "green", "yellow", "gold", "silver", "crystal" };
+    if (!kinds.count(kind)) return false;
     std::ifstream f(fs::u8path(rom), std::ios::binary);
-    char dest = 0;
-    return f.seekg(0x14A) && f.read(&dest, 1) && dest != 0;
+    char head[0x150] = {};
+    return f.read(head, sizeof(head)) && head[0x14A] != 0 && head[0x142] != 'J' && head[0x142] != 'K';
 }
 
 // Opens the save editor on the Game Boy save of the player card gbSlot (Stadium 2's own progress is the Save editor
@@ -1769,8 +1771,8 @@ class LauncherWindow : public Ship::GuiWindow {
             Pick(&g.save, false, kGbSaveFilter, 2, save);
         }
 
-        // Debug: edit the Game Boy save (Gen 1 western carts for now, the save library's); the footer gets shorter
-        const bool editable = s.debug && !save.empty() && Gen1WesternCart(g.rom, info.kind);
+        // Debug: edit the Game Boy save (western carts); the footer gets shorter
+        const bool editable = s.debug && !save.empty() && EditableGbCart(g.rom, info.kind);
         Text(x + 12, y + h - 26, (editable ? "Controller " : "Transfer Pak · controller ") + std::to_string(i + 1),
              gFonts.small, Theme::dim);
         if (editable && Button("Edit save", x + w - 90, y + h - 33, 80, 26)) {
