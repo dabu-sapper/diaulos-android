@@ -32,6 +32,14 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 #endif
 
 // 'y_00'-style node of each entry: bobs next to the cursor entry while input is open.
+// PORT: the castle's Cup format (glc_cups.c) points a hand at every gym of the cursor's cup, as Stadion does; the
+// Elite Four room keeps one (its four rooms and Lance are one cup).
+static s32 Castle_CupHand(s32 index) {
+    return gCastle.config != &D_825086CC && gCastleSlots[index].visible != 0 &&
+           Port_GlcCup_SameCup(gCastle.config->entries[index].trainerId,
+                               gCastle.config->entries[gCastle.cursor].trainerId);
+}
+
 s32 func_82500BC0(s32 arg0, UiNode *arg1) {
     s32 index;
     CastleSlot *slot;
@@ -47,7 +55,7 @@ s32 func_82500BC0(s32 arg0, UiNode *arg1) {
             break;
         case 1:
             if (gCastle.unk_16 != 0) {
-                if (index != gCastle.cursor) {
+                if (index != gCastle.cursor && !Castle_CupHand(index)) {
                     arg1->status &= 0xFFFD;
                     arg0 = D_825087BC;
                 } else {
@@ -1399,8 +1407,25 @@ s32 func_82503988(void) {
         D_82508680->value4 = -1;
         func_800226C0(0x10E);
     } else {
+        s32 jump = -1;
         b = D_80087200->buttonsPressed;
-        if (b & 0x8000) {
+        // PORT: the castle's Cup format (glc_cups.c): the Elite Four come after the Kanto cup, so C-Up on the Johto or
+        // Kanto map goes to the Elite Four once they are open, and C-Left / C-Right there go back to Johto / Kanto.
+        if (Port_GlcCup_Active() && Port_GlcCup_EliteFourOpen(D_82508680->flag != 0)) {
+            if (gCastle.menuKind != 2 && (b & 0x0008)) {
+                jump = 2;
+            } else if (gCastle.menuKind == 2 && (b & 0x0002)) {
+                jump = 1;
+            } else if (gCastle.menuKind == 2 && (b & 0x0001)) {
+                jump = 3;
+            }
+        }
+        if (jump >= 0) {
+            ret = -3;
+            gCastle.nextMenu = jump;
+            func_82507BFC();
+            func_800226C0(0x10E);
+        } else if (b & 0x8000) {
             ret = gCastle.cursor + 1;
         } else if (rec->unk_2E != 0 && (b & 0x4000)) {
             if (menu->unk_0A == 1) {

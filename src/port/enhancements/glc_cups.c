@@ -240,6 +240,11 @@ void Port_GlcCup_MapBits(s32 round2, u16* johto, u16* kanto, u16* elite4, u8* de
 // scene until the Rocket's node is cleared (johto bit 6). In the Cup format the map's bits show whole cups, so bit 6 is
 // already set once the 3rd cup (Rocket Executive, Carol, Pryce, Clair) appears: the takeover lasts while that cup is
 // the one being played (two cups cleared).
+// The Elite Four's map is open once the Kanto cup (the 4th) is cleared.
+s32 Port_GlcCup_EliteFourOpen(s32 round2) {
+    return Port_GlcCup_Active() && CupsCleared(round2) >= 4;
+}
+
 s32 Port_GlcCup_RocketHoldsCastle(s32 round2) {
     return Port_GlcCup_Active() && CupsCleared(round2) == 2;
 }
