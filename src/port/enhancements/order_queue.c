@@ -433,8 +433,10 @@ static void AddBar(s32 s) {
     p->unk_26[1] = 1;
 }
 
-// The party list, under the side's own info card. The game opens it at the top of the screen, where the other side's
-// card is hidden during the command phase; during the turn that card is up and the list covered it. The list goes
+// The party list, under the side's own info card at 4:3. The game opens it at the top of the screen, where the other
+// side's card is hidden during the command phase; during the turn that card is up and, at 4:3, the list covered it.
+// In a widescreen picture the two sides' panels are anchored to opposite screen edges, so there is room: the list
+// keeps the game's place beside the card (Julius, 2026-12-12). At 4:3 the list goes
 // under the side's card as the HUD shows it now (the live panels D_84186188: during the turn the 1P plate and the
 // portrait are hidden and the card sits higher than its command-phase place) and lines up with the card's outer
 // edge, so in a widescreen picture it keeps to the card's screen edge (BattleHud_AnchorFor anchors both by side).
@@ -442,6 +444,9 @@ static void AddPartyList(s32 s) {
     BattlePanel* p = AddPanel(Brought(s) < 4 ? PANEL_PARTY : PANEL_PARTY6, s, 0, 0);
     s32 left = 0x7FFF, right = -0x7FFF, below = -0x7FFF;
     s32 i;
+    if (Port_WideMarginN64Exact() > 0.0f) {
+        return;
+    }
     for (i = 0; i < (s32)(sizeof(D_84186188) / sizeof(D_84186188[0])); i++) {
         const BattlePanel* c = &D_84186188[i];
         if (c->unk_01 == s && c->kind <= PANEL_PORTRAIT && !(c->flags & 1) && c->width > 0) {
