@@ -13,7 +13,7 @@ A 400 shot:white_city
 RIGHT 60 UP 60 LEFT 60 LEFT 60
 A 600 shot:castle_enter
 600 shot:castle_wait
-UP 200
+CU 600 shot:e4_map
 A 600
 600 shot:e4_list
 A 400 shot:entry_choose

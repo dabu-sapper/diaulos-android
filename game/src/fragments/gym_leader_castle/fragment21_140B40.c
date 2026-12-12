@@ -285,6 +285,11 @@ s32 func_82501490(s32 mode, s32 kind, CastleMenuEntry *config, u8 flags, s32 cou
         goto finished;
 
     case 1:
+        // PORT: the castle's Cup format (glc_cups.c) hides the Elite Four's node, so their intro plays at once
+        if (Port_GlcCup_Active() && Port_GlcCup_EliteFourIntroDue(D_82508680->flag != 0, flags)) {
+            result = 0x101;
+            goto finished;
+        }
         switch (config->trainerId) {
         case 0xB:
             if (flags & 1) {
@@ -748,6 +753,10 @@ s32 func_82502404(s16 *arg0, s16 *arg1, s32 arg2, u16 arg3, u8 arg4, s32 arg5, s
             }
             enabled = result;
             break;
+    }
+    if (Port_GlcCup_HidesNode(arg2, arg6)) {
+        result = 0; // PORT: the castle's Cup format (glc_cups.c): no Elite Four node on Johto's map, no Red on Kanto's
+        enabled = 0;
     }
     *arg0 = result;
     *arg1 = enabled;

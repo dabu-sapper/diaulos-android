@@ -480,16 +480,18 @@ void func_80067B8C(void) {
                     break;
                 case 2:
                     if (func_8006AC90() != 0 && Port_GlcCup_Active()) {
-                        // PORT: the castle's Cup format (glc_cups.c): a cup cleared. The 3rd ends Johto (its clear
-                        // scene, then the Kanto map), the 4th Kanto (its clear scene, then White City, as after Red); the
-                        // others go back to the map
+                        // PORT: the castle's Cup format (glc_cups.c): a cup cleared. The 3rd ends Johto, the 4th
+                        // Kanto, the 5th the castle: each plays its clear scene (state 12); the others go back to the map
                         s32 cup = Port_GlcCup_Cleared(func_8006A424(), func_8006A388());
                         // (the map's "just cleared" gym: the 5th cup's is the Elite Four's, whose return would play
                         // Lance's "even the ELITE FOUR couldn't stop you" scene, so it reports none)
                         var_s6 = cup == 4 ? -1 : func_8006A424();
                         func_8006AC4C(0);
                         func_8006B7D8(0);
-                        state = (cup == 2 || cup == 3) ? 0xC : 2;
+                        if (cup == 4) {
+                            Port_GlcCup_MarkCastleBeaten(func_8006A388()); // the Rival's unlock (func_800560F0)
+                        }
+                        state = cup >= 2 ? 0xC : 2;
                     } else if (func_8006AC90() != 0) {
                         var_s6 = func_8006A424();
                         if (var_s6 == 0x18) {
@@ -527,8 +529,26 @@ void func_80067B8C(void) {
                 }
             }
             break;
-        case 12:
-            switch (func_80067300((u8 *)context->unk_24)) {
+        case 12: {
+            // PORT: the castle's Cup format (glc_cups.c): after the Kanto cup (the 4th) the player stays in the castle,
+            // on the Johto map, where the Elite Four's intro plays; the 5th cup's banner names no region (the whole
+            // castle beaten), then the player leaves for White City as after Red
+            s32 cupClear = Port_GlcCup_CupOfGym(func_8006A424());
+            s32 clearResult;
+            Port_GlcCup_SetFinalClearBanner(cupClear == 4);
+            clearResult = func_80067300((u8 *)context->unk_24);
+            Port_GlcCup_SetFinalClearBanner(0);
+            if (cupClear == 3) {
+                state = 2;
+                var_s5 = 1;
+                sp2B8 = -1;
+                break;
+            }
+            if (cupClear == 4) {
+                state = 0;
+                break;
+            }
+            switch (clearResult) {
             case 0:
                 state = 0xD;
                 break;
@@ -541,6 +561,7 @@ void func_80067B8C(void) {
                 break;
             }
             break;
+        }
         case 13:
             func_800675F8(context);
             state = 2;

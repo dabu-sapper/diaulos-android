@@ -23,7 +23,9 @@
 //   This is intentional design (Julius, Dec 11): Cup progress and the castle progress that Off and On use (the save)
 //   are kept apart, so gyms unlocked in one never unlock in the other.
 //   The Rocket takeover plays when the 3rd cup's nodes appear, the Kanto map opens after the 3rd cup (with the
-//   Johto clear scene), and the Elite Four's intro plays when the 5th cup appears.
+//   Johto clear scene), and after the Kanto cup the player stays in the castle, where the Elite Four's intro plays on
+//   the Johto map. Beating the 5th cup sets one save bit, Red's clear (Port_GlcCup_MarkCastleBeaten), which the Rival
+//   needs.
 #include <stdio.h>
 #include <string.h>
 
@@ -48,6 +50,11 @@
 extern void* func_80004B4C(void* archive, s32 file_number);
 extern s32 func_8006AD10(u16 code, s32 kind, s32 level);
 extern void func_80067930(s32 node, s32* bank, s32* track);
+extern void func_80055EF0(void* record, s32 round2); // the save's castle record of a round (517E0.c)
+extern void func_80055F6C(void* record, s32 round2);
+extern s32 func_80055948(s32 bank); // loads a save bank (517E0.c)
+extern void func_80051D64(s32 record, s32 arg1);
+extern s32 func_80054E48(s32 bank);
 
 typedef struct CupFight {
     s8 node; // castle map node, or EXTRA_*
@@ -213,6 +220,36 @@ s32 Port_GlcCup_Cleared(s32 gym, s32 round2) {
     return cup;
 }
 
+static s32 CupsCleared(s32 round2);
+
+// The clear scene (fragment1) after a cup: the 5th cup has beaten the whole castle, so its banner names no region.
+static s32 sFinalClear;
+s32 Port_GlcCup_FinalClearBanner(void) {
+    return sFinalClear;
+}
+void Port_GlcCup_SetFinalClearBanner(s32 on) {
+    sFinalClear = on;
+}
+
+// The whole castle beaten in the Cup format (the 5th cup): the save's record gets Red's clear bit (Kanto +2, bit 8), as
+// fragment20 func_826036DC sets it after Red, since that bit (with the four Stadium cups) unlocks the Rival's battle
+// (func_800560F0). Only that bit: the rest of the castle's progress in the save stays the Off / On formats' own.
+void Port_GlcCup_MarkCastleBeaten(s32 round2) {
+    u8 rec[0x18];
+    // the castle driver runs between scenes, with the save's bank 3 unloaded: load it for this write, as the battle
+    // setup does (6AA80.c func_80069F20), then commit and flush it as the castle map does (func_82501754)
+    main_pool_push_state(0x676C6373); // 'glcs'
+    func_80055948(3);
+    func_80055EF0(rec, round2);
+    if (!(*(u16*)(rec + 2) & 0x100)) {
+        *(u16*)(rec + 2) |= 0x100;
+        func_80055F6C(rec, round2);
+        func_80051D64(20, 0);
+        func_80054E48(3);
+    }
+    main_pool_pop_state(0x676C6373);
+}
+
 static s32 CupsCleared(s32 round2) {
     s32 state = Port_Enh_GlcCupState(round2), n = 0;
     while (n < CUP_COUNT && (state & (1 << n))) {
@@ -225,17 +262,27 @@ static s32 CupsCleared(s32 round2) {
 // johto (+0): Johto map slot i shows if bit i - 1 is set; bit 8 opens the Elite Four's slot.
 // kanto (+2): Red's slot shows once bits 0-7 are set. elite4 (+4): bit 1 (Lance) opens the way to Kanto.
 // demo (+0xC): the cutscenes already seen (bit 0 Rocket takeover, 1 Elite Four intro, 2 Kanto intro, 3 Kanto clear).
+// The Cup format never shows the Elite Four's node on the Johto map nor Red's on the Kanto map (C-Up goes to the Elite
+// Four, and Red is fought in their cup: Port_GlcCup_HidesNode), and never plays the Kanto clear scene, which sends the
+// player to Red.
 void Port_GlcCup_MapBits(s32 round2, u16* johto, u16* kanto, u16* elite4, u8* demo) {
     s32 n = CupsCleared(round2);
-    *johto = n == 0 ? 0x3 : n == 1 ? 0x1F : n < 4 ? 0xFF : 0x1FF;
+    *johto = n == 0 ? 0x3 : n == 1 ? 0x1F : 0xFF;
     *kanto = n >= 4 ? 0xFF : 0;
-    *elite4 = n >= 3 ? 0x2 : 0;
-    if (n >= 5) {
-        *johto = 0x1FF;
-        *kanto = 0x1FF;
-        *elite4 = 0x3;
-    }
-    *demo = (u8)(Port_Enh_GlcCupState(round2) >> 8);
+    *elite4 = n >= 5 ? 0x3 : n >= 3 ? 0x2 : 0;
+    *demo = (u8)(Port_Enh_GlcCupState(round2) >> 8) | 0x8;
+}
+
+// The map nodes the Cup format hides (fragment21 func_82502404): the Elite Four's on the Johto map (14) and Red's on
+// the Kanto map (24).
+s32 Port_GlcCup_HidesNode(s32 menuKind, s32 gym) {
+    return Port_GlcCup_Active() && ((menuKind == 1 && gym == 0xE) || (menuKind == 3 && gym == 0x18));
+}
+
+// The Elite Four's intro (the Johto map's scene 0x101, which the game plays when the cursor reaches their node) plays
+// as soon as the Johto map opens after the Kanto cup, since that node stays hidden.
+s32 Port_GlcCup_EliteFourIntroDue(s32 round2, u8 demo) {
+    return Port_GlcCup_EliteFourOpen(round2) && !(demo & 0x2);
 }
 
 // The Johto map plays Team Rocket's takeover music while the Rocket holds the castle: in the game, from the takeover
