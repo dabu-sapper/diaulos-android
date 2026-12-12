@@ -341,10 +341,10 @@ static const char* const sEarlLineIds[33] = {
     [EARL_LINE_IMMUNE] = "PORT_EARL_TYPE_CHART",
     [25] = "PORT_EARL_WON_THEORY",
     [26] = "PORT_EARL_WON_SEE_ME",
-    [27] = "PORT_EARL_WON_THEORY",
+    [27] = "PORT_EARL_WON_SLOPPY",
     [28] = "PORT_EARL_LOST_EARNED",
     [29] = "PORT_EARL_LOST_FLYING_COLORS",
-    [30] = "PORT_EARL_LOST_EARNED",
+    [30] = "PORT_EARL_LOST_TEACH",
     [20] = "PORT_EARL_FAINTED",
     [31] = "PORT_EARL_DRAW",
     // [32] the player gave up: one of two (EarlForfeit)
