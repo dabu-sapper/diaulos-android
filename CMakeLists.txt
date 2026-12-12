@@ -194,6 +194,7 @@ list(APPEND PORT_GAME_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/por
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/glc_cup_cards.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/hue_choice.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/harder_rival.c
+     ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/statexp_difficulty.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/seeded_cup.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/legal_moves.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/cheats_battle.c)

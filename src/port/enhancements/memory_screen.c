@@ -293,8 +293,12 @@ static void Publish(void) {
             Utf8(func_8004C874(TEXT_SPECIES_NAMES, sp - 1), out->name, sizeof out->name);
         }
         out->level = m->level;
-        // (the opponents' stat experience is not known: the whole range)
-        out->hasSpeed = hu_tm_mon_speed(m, base, 0, HU_STAT_EXP_MAX, &out->speed) ? 1 : 0;
+        // (the opponents' stat experience is not known: the whole range the settings hold it in)
+        {
+            u16 lo, hi;
+            Port_Enh_StatExpOpponentRange(&lo, &hi); // Stat Exp difficulty: as the battle will hold them
+            out->hasSpeed = hu_tm_mon_speed(m, base, lo, hi, &out->speed) ? 1 : 0;
+        }
         for (k = 0; k < HU_TM_MOVES; k++) {
             const u16 move = m->moves[k];
             out->moveTypes[k] = HU_TYPE_UNKNOWN;

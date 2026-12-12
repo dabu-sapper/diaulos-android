@@ -10,6 +10,7 @@
 
 #include <stdint.h>
 
+#include <hippodrome/statexp_difficulty.h>
 #include <hippodrome/summary_card.h>
 #include <hippodrome/trainer_memory.h>
 
@@ -76,6 +77,20 @@ void Port_Enh_SeedCupLeft(void);
 uint32_t Port_Enh_SeedCupCount(uint32_t count, uint32_t round, int trainer);
 void Port_Enh_SeedCupPublish(void);
 void Port_Enh_SeedCupRolled(const unsigned char* team);
+
+// Stat Exp difficulty (STATEXP_DIFFICULTY): a Minimum and a Maximum for rental Pokémon and for the opponents'
+// (hu_se_side), each Vanilla (the default), a preset or Custom. CVars gEnhancements.StatExp.<Rental|Opponent>.<Min|Max>
+// (the mode) and .<Min|Max>Custom (the Custom value). PORT_STATEXP=<rental min>,<rental max>,<opponent min>,<opponent
+// max> overrides them for tests: each a mode number (0 Vanilla ... 5 Kaizo) or c<value> for Custom.
+// statexp_difficulty.c applies them when a battle starts (not in Free Battle).
+void Port_Enh_StatExpBounds(int side, hu_se_bounds* out);
+void Port_Enh_SetStatExpBounds(int side, const hu_se_bounds* bounds);
+void Port_Enh_StatExpBattleStart(unsigned char* const teams[2]); // Battle_InitState, before the leads' state is copied
+// The stat exp range party row `row` of battle side `side` was held in this battle (0..65535 when none; returns 0).
+int Port_Enh_StatExpRange(int side, int row, unsigned short* se_min, unsigned short* se_max);
+// The range the next battle will hold the COM's Pokémon in (the Opponent bounds; 0..65535 when Vanilla or in Free
+// Battle): for speed estimates shown before the battle (the order screen, the trainer memory screen).
+void Port_Enh_StatExpOpponentRange(unsigned short* se_min, unsigned short* se_max);
 
 // Trainer memory (TRAINER_MEMORY): gEnhancements.TrainerMemory (PORT_TRAINER_MEMORY=0/1 overrides it). The memory is
 // <save>.memory beside the save (read on first use), written when it changed. Battles keep it up to date even while
