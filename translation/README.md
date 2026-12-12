@@ -177,10 +177,14 @@ official names each batch mentions, and one translator agent per batch writes ev
 the source text alone, following `tools/text/translator_guide.md`, with no access to the other sources' text or
 tables. `check` and `import` refuse a cell whose markup, placeholders or line breaks differ from its source.
 
+In every file T002/T003 (Pokédex heights and weights) and the ids whose source string is empty stay empty, as in
+`en.csv`. `check_glyphs.py` reports only `<TEX,１>` in `jp.csv` T03B_167, markup the JP ROM writes with a full-width
+digit and that the cells keep as the source has it.
+
 | File | Status |
 | --- | --- |
-| `es.csv` | all seven columns filled (Haiku agents, 28 batches); T002/T003 and empty source strings stay empty |
+| `es.csv` | all seven columns filled (Haiku agents, 28 batches) |
 | `fr.csv` | all seven columns filled (27 batches) |
 | `de.csv` | all seven columns filled (30 batches) |
 | `it.csv` | all seven columns filled (27 batches) |
-| `jp.csv` | in progress |
+| `jp.csv` | all seven columns filled (32 batches); the JP ROM's full-width digits and punctuation in rows with no letters become ASCII in the Latin columns |

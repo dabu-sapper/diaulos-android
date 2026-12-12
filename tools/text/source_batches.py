@@ -71,6 +71,25 @@ def has_letters(text):
     return any(unicodedata.category(c).startswith("L") for c in bare)
 
 
+JP_PUNCT = {"\u3000": " ", "\u3001": ",", "\u3002": ".", "\u30fb": ".", "\u300c": '"', "\u300d": '"', "\uff5e": "~", "\u301c": "~", "\u2212": "-"}
+
+
+def latin_punct(text):
+    """A row with no letters, as a Latin-script column writes it: the JP ROM's full-width digits, spaces and
+    punctuation become their ASCII forms (・・・ -> ...). Markup is left exactly as the source writes it."""
+    def conv(part):
+        out = []
+        for c in part:
+            if c in JP_PUNCT:
+                out.append(JP_PUNCT[c])
+            elif "\uff01" <= c <= "\uff5e":
+                out.append(chr(ord(c) - 0xFEE0))
+            else:
+                out.append(c)
+        return "".join(out)
+    return "".join(p if p.startswith("<") else conv(p) for p in re.split(r"(<[^<>]*>)", text))
+
+
 def official_names(pokeapi):
     """{position key ('T000', n): {lang: name}} for species and moves, and {english item name: {lang: name}}."""
     csv_dir = os.path.join(pokeapi, "data", "v2", "csv")
@@ -180,7 +199,7 @@ def prefill(args):
             continue
         cells = plan.get(rid)
         if cells is None and s and (s.strip() == "" or not has_letters(s)):
-            cells = {l: s for l in targets}
+            cells = {l: (s if l in ("jp", "ko") else latin_punct(s)) for l in targets}
         if not cells:
             continue
         for lang, v in cells.items():
@@ -256,7 +275,10 @@ def check_cell(src_text, cell, lang):
     if bad:
         errs.append(f"forbidden characters {bad!r} (use ' \" or ―)")
     if lang not in ("jp", "ko"):
-        cjk = [c for c in cell if ord(c) > 0x2FFF]
+        # Markup copied from the source keeps its own characters (the JP ROM writes <TEX,１> with a full-width 1).
+        tags = "".join(re.findall(r"<[^<>]*>", src_text))
+        cjk = [c for c in re.sub(r"<[^<>]*>", lambda m: "" if m.group(0) in tags else m.group(0), cell)
+               if ord(c) > 0x2FFF]
         if cjk:
             errs.append(f"non-Latin characters {''.join(cjk[:5])!r} in a Latin column")
     return errs
