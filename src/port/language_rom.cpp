@@ -16,6 +16,7 @@
 
 namespace Port {
 const char* PortString(const char* id, const char* lang); // port_text.cpp
+std::string PortStringColumn(const char* lang);           // port_text.cpp
 }
 
 namespace {
@@ -343,6 +344,11 @@ void BuildWideTable(int lang) {
     }
     if (lang < 0) return;
     std::set<uint32_t> chars;
+    {
+        // the port's own strings the game's text shows (Port_GameTextString: Earl's lines)
+        const std::string cells = Port::PortStringColumn(kAiLanguages[lang]);
+        for (size_t i = 0; i < cells.size();) chars.insert(NextCodepoint(cells, i));
+    }
     for (const auto& table : gCells[lang]) {
         for (const std::string& cell : table) {
             for (size_t i = 0; i < cell.size();) chars.insert(NextCodepoint(cell, i));
@@ -1012,6 +1018,17 @@ extern "C" int Port_TextFileReload(int file, void* dst) {
     const uint32_t off = Be32(gTextArchive.data() + 16 + 16 * file), size = Be32(gTextArchive.data() + 16 + 16 * file + 4);
     memcpy(dst, gTextArchive.data() + off, size);
     return 1;
+}
+
+// A port.csv string as game text in the current text language (its English cell where the language's is empty, and
+// on the Japanese ROM, whose font is kana-only EUC-JP). The pointer stays valid until the next call for the same id.
+extern "C" const char* Port_GameTextString(const char* id) {
+    static std::map<std::string, std::string> texts;
+    if (id == nullptr) return "";
+    const std::string lang = JapaneseFont() ? "en" : CurrentTextLanguage();
+    std::string& text = texts[id];
+    text = EncodeCell(Port::PortString(id, lang.c_str()), gLang == nullptr && IsGlyphLanguage(lang));
+    return text.c_str();
 }
 
 // ---- text drawn in the Unicode glyphs (47580.c, text_glyphs.cpp) -----------------------------------------------------

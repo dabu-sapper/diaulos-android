@@ -61,6 +61,8 @@ const char* Port_TextLanguageName(int choice);
 void Port_TextLanguageSet(int choice);
 // Copies text file `file` of the rebuilt text archive to dst (4CC20.c Port_TextArchiveReload); 0 without one
 int Port_TextFileReload(int file, void* dst);
+// A port.csv string (translation/port.csv) as game text in the current text language
+const char* Port_GameTextString(const char* id);
 
 // Whether the game's text is drawn in the Unicode glyphs (text_glyphs.h) rather than the game font: the Portuguese,
 // Japanese and Korean AI translations. A character past Latin-1 is two bytes in the rebuilt text (lead 0x81-0x8F,
