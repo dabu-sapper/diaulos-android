@@ -98,9 +98,22 @@ static s32 CursorCup(void) {
     return Port_GlcCup_CupOfGym(gCastle.config->entries[gCastle.cursor].trainerId);
 }
 
+// The extra trainers have no gym of their own, so their cards get colours picked for them (Julius, Dec 12):
+// Cal #528A6D, Earl #E3E39A. Alpha follows the Elite Four's card.
+static const u8 kExtraColor[GLC_EXTRA_COUNT][3] = {
+    [GLC_EXTRA_CAL] = { 0x52, 0x8A, 0x6D },
+    [GLC_EXTRA_EARL] = { 0xE3, 0xE3, 0x9A },
+};
+
 static s32 GymColor(s32 gym, u8* out) {
     if (gym < 0) {
-        gym = ELITE_FOUR_GYM;
+        s32 extra = -1 - gym;
+        if (extra >= GLC_EXTRA_COUNT) {
+            return 0;
+        }
+        memcpy(out, kExtraColor[extra], 3);
+        out[3] = sGymColorKnown[ELITE_FOUR_GYM] ? sGymColor[ELITE_FOUR_GYM][3] : 0xFF;
+        return 1;
     }
     if (gym >= 32 || !sGymColorKnown[gym]) {
         return 0;
