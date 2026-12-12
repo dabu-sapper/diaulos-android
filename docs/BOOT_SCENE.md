@@ -27,7 +27,7 @@ Every jump logs on stderr, with the frame (VI retrace) it happened at:
 |---|---|---|
 | `state:<n>` | Sets top-level state `n` (1-19 except 12 and 17) | `Game_SetState(n)`, then `Game_Thread` (`65820.c`) runs the state's handler |
 | `scene:<case>[:<arg>]` | The command the title screen returns: `2 \| case << 8 \| arg << 16`, taken by the command loop | `func_80065A18` -> `func_80065220(case, arg)` (`65E20.c`) |
-| `debug:<n>` | The debug menu's choice `n` (1-16) | `Game_State11_DebugMenu` (`65820.c`), the driver that runs the chosen tool |
+| `debug:<n>` | The debug menu's choice `n` (1-16, 17 on: the port's own rows) | `Game_State11_DebugMenu` (`65820.c`), the driver that runs the chosen tool |
 | `minigame:<id>` | Mini-Game `id` (0-11) instead of the Mini-Game select screen | `func_800727D4(0)` (`72C30.c`) |
 | `credits` | The ending: the cup states' `func_800697B8` (demo scene, then the credits) | `func_800697B8` (`69F70.c`) |
 
@@ -127,6 +127,7 @@ the menu shows.
 | 14 | none (Room of Legend) | |
 | 15 | Clock editor | 41 |
 | 16 | Item editor (pak) | 42 |
+| 17 | Battle Debug (the port's row: a battle against any castle trainer, Cal or Earl) | `src/port/debug_battle.c` |
 
 Verified: 1-3, 5-13, 15 loaded their fragment.
 
