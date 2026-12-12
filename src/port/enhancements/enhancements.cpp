@@ -77,6 +77,14 @@ extern "C" void Port_Enh_SetHarderRivalEnabled(int on) {
     SetSetting("gEnhancements.HarderRival", on);
 }
 
+extern "C" int Port_Enh_FocusBandFutureSightFixEnabled(void) {
+    return Setting("PORT_FOCUS_BAND_FUTURE_SIGHT_FIX", "gEnhancements.FocusBandFutureSightFix"); // on by default
+}
+
+extern "C" void Port_Enh_SetFocusBandFutureSightFixEnabled(int on) {
+    SetSetting("gEnhancements.FocusBandFutureSightFix", on);
+}
+
 extern "C" int Port_Enh_MobileStadiumEnabled(void) {
     return Setting("PORT_MOBILE_STADIUM", "gEnhancements.MobileStadium", 0); // off by default (the spec)
 }

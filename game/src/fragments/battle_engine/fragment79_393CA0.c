@@ -5263,6 +5263,18 @@ void Battle_ResolveFutureSight(void) {
                 other = 1 - side;
                 D_841951BD = other;
                 if (*(u16 *)(D_84195200[D_841951BD] + 38) > 0) {
+                    // PORT: Focus Band / Future Sight fix (hippodrome-utils game_specific/2/FOCUS_BAND_FUTURE_SIGHT_FIX):
+                    // the original keeps the held-item cache of the turn's last move, so the Focus Band check reads
+                    // that move's defender's item. Reload it from the active rows for this hit, as
+                    // Battle_RunSideCommandSequence does, and put the old cache back afterwards.
+                    s32 fixItems = Port_Enh_FocusBandFutureSightFixEnabled();
+                    u8 savedAtkItem = D_841951C5;
+                    u8 savedDefItem = D_841951C6;
+                    if (fixItems) {
+                        D_841951C5 = D_84195200[D_841951BC][1];
+                        D_841951C6 = D_84195200[D_841951BD][1];
+                        func_8004C54C(42, func_800635E0(D_841951C6));
+                    }
                     saved = ((u8 *)D_841951F8[side])[1];
                     ((u8 *)D_841951F8[side])[1] = 248;
                     func_8004C54C(28, (D_84195200[D_841951BD] + 52));
@@ -5281,6 +5293,11 @@ void Battle_ResolveFutureSight(void) {
                     func_84135B8C(2, 129);
                     D_841951C8 = 0;
                     ((u8 *)D_841951F8[side])[1] = saved;
+                    if (fixItems) { // PORT: Focus Band / Future Sight fix, see above
+                        D_841951C5 = savedAtkItem;
+                        D_841951C6 = savedDefItem;
+                        func_8004C54C(42, func_800635E0(savedDefItem));
+                    }
                 }
             }
         }
