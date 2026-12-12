@@ -223,6 +223,24 @@ s32 Port_GlcExtra_Stage(s32 trainer) {
     return trainer == GLC_EXTRA_CAL ? STAGE_FREE_BATTLE : STAGE_CLASSROOM;
 }
 
+// The announcer's opening lines (func_8002B1CC, 290C0.c) follow the battle's music category (D_80090B94, set by
+// Audio_SetModeBlocking(8, category, request)): CAL's FREE BATTLE music (category 17, custom rules) opens with "This
+// free battle is about to get under way" (sound 0x310C) and "...rules that have been created by the competitors"
+// (0x3114), as if the castle's rules could be edited. Julius (Dec 12) picked "A battle involving the hopeful gems of
+// tomorrow has just started" (0x3115, the opening of category 16) then the PRIME CUP's rules line (0x3113) for him.
+// Set for each castle / Battle Debug battle; func_8002B1CC takes it once.
+static s32 sCalOpening;
+
+void Port_GlcExtra_AnnouncerRules(s32 stage) {
+    sCalOpening = stage == STAGE_FREE_BATTLE;
+}
+
+s32 Port_GlcExtra_TakeCalOpening(void) {
+    s32 cal = sCalOpening;
+    sCalOpening = 0;
+    return cal;
+}
+
 // ---- test aid ----
 
 static s32 sTest = -2;

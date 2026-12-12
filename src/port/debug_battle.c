@@ -613,6 +613,7 @@ static void Play(const Entry* e) {
             state = 8;
             StartMusic(e, func_8006AC70(), bank, track);
             Audio_RequestIfChanged(0x5A);
+            Port_GlcExtra_AnnouncerRules(kind); // CAL: the Prime Cup's rules line, as in the castle driver (67F00.c)
             Fragment_Load((((u32)D_81100000 & 0x0FF00000) >> 20) - 0x10, fragment27_ROM_START, fragment28_ROM_START);
             if (kind >= 0) {
                 Fragment_LoadAndCall((((u32)D_84100000 & 0x0FF00000) >> 20) - 0x10, fragment79_ROM_START,

@@ -456,6 +456,7 @@ void func_80067B8C(void) {
                 Audio_SetModeBlocking(8, sp2C4, func_8006AC70() + 1);
             } }
             Audio_RequestIfChanged(0x5A);
+            Port_GlcExtra_AnnouncerRules(func_8006AEB4()); // PORT: CAL's fight: the Prime Cup's rules line (glc_extra_trainers.c)
             Fragment_Load((((u32)D_81100000 & 0x0FF00000) >> 20) - 0x10, fragment27_ROM_START, fragment28_ROM_START);
             { s32 kind = func_8006AEB4(); // PORT: own variable (temp_s0_3 holds a pointer elsewhere)
             if (kind >= 0) {
