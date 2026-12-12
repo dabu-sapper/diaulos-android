@@ -47,6 +47,7 @@
 #define TEXT_MOVE_NAMES 6    // entry move - 1
 #define SPECIES_MAX 251
 #define MOVE_MAX 251
+#define ITEM_MAX 255
 
 // The trainer sets (func_8006A73C's numbers) are files of ROM archive 0xB: a count byte, then the trainers' 0x98-byte
 // records from +4, in the order they are met (D_8009DF70 unk_12). A record's byte 3 is its text group: text table
@@ -298,6 +299,10 @@ static void Publish(void) {
             u16 lo, hi;
             Port_Enh_StatExpOpponentRange(&lo, &hi); // Stat Exp difficulty: as the battle will hold them
             out->hasSpeed = hu_tm_mon_speed(m, base, lo, hi, &out->speed) ? 1 : 0;
+        }
+        // the held item, once a battle message named it (TRAINER_MEMORY.md; battle_cards.c records it)
+        if (m->item >= 1 && m->item <= ITEM_MAX) {
+            Utf8(func_800635E0((u8)m->item), out->item, sizeof out->item);
         }
         for (k = 0; k < HU_TM_MOVES; k++) {
             const u16 move = m->moves[k];

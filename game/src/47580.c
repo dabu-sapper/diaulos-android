@@ -3,6 +3,7 @@
 #include "47580.h"
 #include "3280.h"
 #include "44E70.h"
+#include "7A50.h"
 #include "C180.h"
 #include "35D40.h"
 #include "3E40.h"
@@ -1140,7 +1141,7 @@ s32 func_80048830(u8 *state, s32 x, s32 y, s32 character, s32 draw) {
         if (state[0x7A] & 4) {
             GfxRect_DrawTextured(x, y, record->unk00 - 1, record->height, tile << 5, 0, 0x400, 0x400, 0);
         } else {
-            gSPTextureRectangle(
+            gSPPortTextureRectangle( // PORT: wide while gPortWide2DMargin is set (7A50.h)
                 D_800D0510++,
                 x << 2,
                 y << 2,
@@ -1230,7 +1231,8 @@ static s32 Port_TextDrawGlyph(u8 *state, s32 x, s32 y, u32 cp, s32 character, s3
         if (state[0x7A] & 4) {
             GfxRect_DrawTextured(x, y, drawWidth, height, 0, 0, 0x400, 0x400, 0);
         } else {
-            gSPTextureRectangle(D_800D0510++, x << 2, y << 2, (x + drawWidth) << 2, (y + height) << 2,
+            // PORT: wide while gPortWide2DMargin is set (7A50.h)
+            gSPPortTextureRectangle(D_800D0510++, x << 2, y << 2, (x + drawWidth) << 2, (y + height) << 2,
                                 G_TX_RENDERTILE, 0, 0, 0x400, 0x400);
         }
     }
