@@ -10,7 +10,13 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <map>
+#include <set>
 #include <vector>
+
+namespace Port {
+const char* PortString(const char* id, const char* lang); // port_text.cpp
+}
 
 namespace {
 
@@ -134,10 +140,63 @@ void PutBe32(std::vector<uint8_t>& v, size_t at, uint32_t x) {
     v[at + 3] = (uint8_t)x;
 }
 
+// Languages whose text is drawn in the Unicode glyphs (text_glyphs.cpp: Unifont or Pop) instead of the game font:
+// Portuguese (the font lacks Ã and Õ), Japanese and Korean (no kana, kanji or Hangul in the US font)
+bool IsGlyphLanguage(const std::string& code) {
+    return code == "pt" || code == "jp" || code == "ko";
+}
+
+// Characters past Latin-1 in the rebuilt text: two bytes each, a lead byte kWideLead.. (bytes the US font maps to no
+// glyph and its text never uses) and a trail byte 0x80-0xFF, so no byte of one is ASCII ('<', '>', '%', '\n' and
+// the space keep their meaning to the game's markup, printf and line code) and a name of five such characters fits
+// the ten bytes the game keeps for a name. The code is the character's index in gWide: first every language's name
+// and the Options' Language label (drawn whatever the language), then the current language's characters.
+constexpr uint8_t kWideLead = 0x81;
+constexpr int kWideMax = (0x90 - kWideLead) * 0x80;
+std::vector<uint32_t> gWide;
+std::map<uint32_t, int> gWideIndex;
+
+std::string Utf8(uint32_t cp) {
+    std::string out;
+    if (cp < 0x80) out += (char)cp;
+    else if (cp < 0x800) { out += (char)(0xC0 | (cp >> 6)); out += (char)(0x80 | (cp & 0x3F)); }
+    else if (cp < 0x10000) {
+        out += (char)(0xE0 | (cp >> 12)); out += (char)(0x80 | ((cp >> 6) & 0x3F)); out += (char)(0x80 | (cp & 0x3F));
+    } else {
+        out += (char)(0xF0 | (cp >> 18)); out += (char)(0x80 | ((cp >> 12) & 0x3F));
+        out += (char)(0x80 | ((cp >> 6) & 0x3F)); out += (char)(0x80 | (cp & 0x3F));
+    }
+    return out;
+}
+
+uint32_t NextCodepoint(const std::string& s, size_t& i) {
+    const unsigned char c = (unsigned char)s[i];
+    uint32_t cp = c;
+    int len = 1;
+    if (c >= 0xF0) { cp = c & 0x07; len = 4; }
+    else if (c >= 0xE0) { cp = c & 0x0F; len = 3; }
+    else if (c >= 0xC0) { cp = c & 0x1F; len = 2; }
+    for (int k = 1; k < len && i + k < s.size(); k++) cp = (cp << 6) | ((unsigned char)s[i + k] & 0x3F);
+    i += len;
+    return cp;
+}
+
+void AddWide(const std::string& utf8) {
+    for (size_t i = 0; i < utf8.size();) {
+        const uint32_t cp = NextCodepoint(utf8, i);
+        if (cp > 0xFF && cp != 0x2640 && cp != 0x2642 && !gWideIndex.count(cp) && (int)gWide.size() < kWideMax) {
+            gWideIndex[cp] = (int)gWide.size();
+            gWide.push_back(cp);
+        }
+    }
+}
+
 // A translation cell (UTF-8, translation/README.md's format) as the western ROMs' text bytes: Latin-1, the font's
-// ♀ 0xBE and ♂ 0xA9, \xNN for a raw byte. Letters the font has no glyph for are spelled with ones it has: Œ as OE,
-// the ― dash as -, Portuguese Ã and Õ without the tilde (OPÇÕES drew as OPÇ ES).
-std::string EncodeCell(const std::string& cell) {
+// ♀ 0xBE and ♂ 0xA9, \xNN for a raw byte, and two bytes (gWide) for a character past Latin-1 the Unicode glyphs draw.
+// For the languages the game font draws, letters it has no glyph for are spelled with ones it has: Œ as OE, the ―
+// dash as -, Portuguese Ã and Õ without the tilde. `measure`: every character past Latin-1 counts as two bytes (the
+// longest it can be), for the archive's layout.
+std::string EncodeCell(const std::string& cell, bool glyphs, bool measure = false) {
     std::string out;
     for (size_t i = 0; i < cell.size();) {
         const unsigned char c = (unsigned char)cell[i];
@@ -147,22 +206,20 @@ std::string EncodeCell(const std::string& cell) {
             i += 4;
             continue;
         }
-        uint32_t cp = c;
-        int len = 1;
-        if (c >= 0xF0) { cp = c & 0x07; len = 4; }
-        else if (c >= 0xE0) { cp = c & 0x0F; len = 3; }
-        else if (c >= 0xC0) { cp = c & 0x1F; len = 2; }
-        for (int k = 1; k < len && i + k < cell.size(); k++) cp = (cp << 6) | ((unsigned char)cell[i + k] & 0x3F);
-        i += len;
+        const uint32_t cp = NextCodepoint(cell, i);
         if (cp == 0x2640) out += (char)0xBE;
         else if (cp == 0x2642) out += (char)0xA9;
+        else if (cp < 0x100 && (glyphs || (cp != 0xC3 && cp != 0xD5 && cp != 0xE3 && cp != 0xF5))) out += (char)cp;
         else if (cp == 0xC3 || cp == 0xD5) out += cp == 0xC3 ? 'A' : 'O'; // (Ã Õ ã õ: no glyph in the font)
         else if (cp == 0xE3 || cp == 0xF5) out += cp == 0xE3 ? 'a' : 'o';
-        else if (cp == 0x0152) out += "OE";
-        else if (cp == 0x0153) out += "oe";
-        else if (cp >= 0x2010 && cp <= 0x2015) out += '-';
-        else if (cp < 0x100) out += (char)cp;
-        else out += '?';
+        else if (!glyphs && cp == 0x0152) out += "OE";
+        else if (!glyphs && cp == 0x0153) out += "oe";
+        else if (!glyphs && cp >= 0x2010 && cp <= 0x2015) out += '-';
+        else if (measure) out += "\x81\x80";
+        else if (auto it = gWideIndex.find(cp); it != gWideIndex.end()) {
+            out += (char)(kWideLead + it->second / 0x80);
+            out += (char)(0x80 + it->second % 0x80);
+        } else out += '?';
     }
     return out;
 }
@@ -171,8 +228,9 @@ std::string EncodeCell(const std::string& cell) {
 
 namespace {
 
-// The AI translations' cells, encoded (EncodeCell): [language][table][index], "" where the cell is empty
-constexpr const char* kAiLanguages[] = { "es", "fr", "de", "it", "pt" };
+// The AI translations' cells (UTF-8, encoded by BuildTextFile): [language][table][index], "" where the cell is empty.
+// The codes are translation/en.csv's columns (jp is Japanese).
+constexpr const char* kAiLanguages[] = { "es", "fr", "de", "it", "pt", "jp", "ko" };
 std::vector<std::vector<std::vector<std::string>>> gCells;
 // The cells of the text files whose names the game lists in name order (kNameOrders), as written (UTF-8):
 // [language][file][index]
@@ -197,8 +255,9 @@ const uint8_t* UsTextArchive() {
     return rom + kUsTextArchive;
 }
 
-// Text file t of the US archive in language `lang` (-1 English): u32 count, count u32 offsets, the strings
-std::vector<uint8_t> BuildTextFile(const uint8_t* us, int t, int lang) {
+// Text file t of the US archive in language `lang` (-1 English): u32 count, count u32 offsets, the strings. `measure`:
+// at its longest, whatever gWide holds (EncodeCell)
+std::vector<uint8_t> BuildTextFile(const uint8_t* us, int t, int lang, bool measure = false) {
     const uint32_t off = Be32(us + 16 + 16 * t), size = Be32(us + 16 + 16 * t + 4);
     const uint8_t* file = us + off;
     if (size < 4) {
@@ -212,7 +271,8 @@ std::vector<uint8_t> BuildTextFile(const uint8_t* us, int t, int lang) {
         PutBe32(out, 4 + 4 * i, (uint32_t)out.size());
         const char* original = (const char*)file + Be32(file + 4 + 4 * i);
         if (cells != nullptr && i < cells->size() && !(*cells)[i].empty() && original[0] != '\0') {
-            out.insert(out.end(), (*cells)[i].begin(), (*cells)[i].end());
+            const std::string text = EncodeCell((*cells)[i], IsGlyphLanguage(kAiLanguages[lang]), measure);
+            out.insert(out.end(), text.begin(), text.end());
         } else {
             out.insert(out.end(), original, original + strlen(original));
         }
@@ -253,7 +313,7 @@ std::string LoadCells(const uint8_t* us) {
             if (row.size() <= cols[l] || row[cols[l]].empty()) continue;
             auto& list = gCells[l][table];
             if (list.size() <= index) list.resize(index + 1);
-            list[index] = EncodeCell(row[cols[l]]);
+            list[index] = row[cols[l]];
             if (std::find(std::begin(kNameFiles), std::end(kNameFiles), (int)table) != std::end(kNameFiles)) {
                 auto& names = gNameCells[l][table];
                 if (names.size() <= index) names.resize(index + 1);
@@ -264,10 +324,39 @@ std::string LoadCells(const uint8_t* us) {
     gSlotSize.assign(kTextTables, 0);
     for (int t = 0; t < kTextTables; t++) {
         for (int l = -1; l < (int)std::size(kAiLanguages); l++) {
-            gSlotSize[t] = std::max(gSlotSize[t], (uint32_t)((BuildTextFile(us, t, l).size() + 15) & ~(size_t)15));
+            gSlotSize[t] = std::max(gSlotSize[t], (uint32_t)((BuildTextFile(us, t, l, true).size() + 15) & ~(size_t)15));
         }
     }
     return "";
+}
+
+// gWide for language `lang` (-1 English): every language's name and the Language row's label in every language (the
+// Options' Language row shows them whatever the text is in), then the language's own characters in code point order
+void BuildWideTable(int lang) {
+    gWide.clear();
+    gWideIndex.clear();
+    for (const char* code : { "en", "es", "fr", "de", "it", "pt", "jp", "ko" }) {
+        std::string id = "LANGUAGE_NATIVE_";
+        for (const char* c = code; *c != '\0'; c++) id += (char)toupper((unsigned char)*c);
+        AddWide(Port::PortString(id.c_str(), "en"));
+        AddWide(Port::PortString("OPTIONS_TEXT_LANGUAGE", code));
+    }
+    if (lang < 0) return;
+    std::set<uint32_t> chars;
+    for (const auto& table : gCells[lang]) {
+        for (const std::string& cell : table) {
+            for (size_t i = 0; i < cell.size();) chars.insert(NextCodepoint(cell, i));
+        }
+    }
+    std::string all;
+    for (uint32_t cp : chars) {
+        if (cp > 0xFF) all += Utf8(cp);
+    }
+    AddWide(all);
+    if ((int)gWide.size() >= kWideMax) {
+        fprintf(stderr, "[language] %s: more than %d characters past Latin-1, the rest draw as ?\n", kAiLanguages[lang],
+                kWideMax);
+    }
 }
 
 } // namespace
@@ -285,6 +374,7 @@ std::string Port::LoadTextTranslation(const char* lang) {
     if (const std::string error = LoadCells(us); !error.empty()) {
         return error;
     }
+    BuildWideTable(l);
     // the archive: the US header and file table, each file in its slot (the file's size is the slot's: the zeros past
     // the strings are never read)
     std::vector<uint8_t> out(us, us + 16 + 16 * kTextTables);
@@ -427,10 +517,34 @@ namespace {
 
 // The Game Boy character table for the AI translation: the European one of the nearest ROM (its accents), English
 // back on the US one (D_80097380)
+// The Game Boy character table for the languages drawn in the Unicode glyphs: the Spanish and Italian one (Latin-1
+// accents), with the bytes 0x81-0xFF it lacks given Game Boy codes 0x01-0x4D and 0x60-0x6F, which it leaves unused
+// (0x80, its filler, is there already). A name the game keeps in Game Boy characters (a Pokémon's in battle) then
+// comes back with the same bytes: every gWide code and every Latin-1 letter (Portuguese Ç and Ã).
+uint8_t gGlyphGbCharTable[0x100];
+
+void* GlyphGbCharTable() {
+    const uint8_t* base = (const uint8_t*)Lift_Resolve(0x80097580);
+    if (base == nullptr) return nullptr;
+    memcpy(gGlyphGbCharTable, base, sizeof(gGlyphGbCharTable));
+    bool present[0x100] = {};
+    for (int i = 0; i < 0x100; i++) present[gGlyphGbCharTable[i]] = true;
+    std::vector<int> unused;
+    for (int i = 0x01; i < 0x70; i++) {
+        if ((i <= 0x4D || i >= 0x60) && gGlyphGbCharTable[i] == 0x80) unused.push_back(i);
+    }
+    size_t next = 0;
+    for (int b = 0x81; b <= 0xFF && next < unused.size(); b++) {
+        if (!present[b]) gGlyphGbCharTable[unused[next++]] = (uint8_t)b;
+    }
+    return gGlyphGbCharTable;
+}
+
 void SetTextGbCharTable() {
     void** table = (void**)Lift_Resolve(kGbCharTablePointer);
-    void* target = Lift_Resolve(gTextLang.empty() ? 0x80097380 : gTextLang == "fr" || gTextLang == "de" ? 0x80097480
-                                                                                                       : 0x80097580);
+    void* target = IsGlyphLanguage(gTextLang) ? GlyphGbCharTable()
+                   : Lift_Resolve(gTextLang.empty() ? 0x80097380 : gTextLang == "fr" || gTextLang == "de" ? 0x80097480
+                                                                                                         : 0x80097580);
     if (table != nullptr && target != nullptr) {
         *table = target;
     }
@@ -806,9 +920,6 @@ extern "C" uint32_t Port_LangRomAudioBase(int kind, uint32_t usBase) {
 
 // ---- the Options screen's Language row (fragment22_14B090.c) -------------------------------------------------------
 
-namespace Port {
-const char* PortString(const char* id, const char* lang); // port_text.cpp
-}
 extern "C" void CVarSetString(const char* name, const char* value);
 extern "C" void CVarSave(void);
 extern "C" void Port_TextArchiveReload(void); // 4CC20.c
@@ -829,16 +940,16 @@ std::string CurrentTextLanguage() {
     return gTextLang.empty() ? "en" : gTextLang;
 }
 
-// UTF-8 as the game font's capital letters (Latin-1, the menus' style)
+// UTF-8 as game text in capitals (Latin-1 in the menus' style; characters past it as gWide codes)
 std::string GameCaps(const std::string& utf8) {
-    std::string out;
-    for (char c : EncodeCell(utf8)) {
-        unsigned char b = (unsigned char)c;
-        if (b >= 'a' && b <= 'z') b -= 0x20;
-        else if (b >= 0xE0 && b <= 0xFE && b != 0xF7) b -= 0x20; // (not ß, ÿ has no Latin-1 capital)
-        out += (char)b;
+    std::string caps;
+    for (size_t i = 0; i < utf8.size();) {
+        uint32_t cp = NextCodepoint(utf8, i);
+        if (cp >= 'a' && cp <= 'z') cp -= 0x20;
+        else if (cp >= 0xE0 && cp <= 0xFE && cp != 0xF7) cp -= 0x20; // (not ß, ÿ has no Latin-1 capital)
+        caps += Utf8(cp);
     }
-    return out;
+    return EncodeCell(caps, IsGlyphLanguage(gTextLang));
 }
 
 } // namespace
@@ -901,4 +1012,16 @@ extern "C" int Port_TextFileReload(int file, void* dst) {
     const uint32_t off = Be32(gTextArchive.data() + 16 + 16 * file), size = Be32(gTextArchive.data() + 16 + 16 * file + 4);
     memcpy(dst, gTextArchive.data() + off, size);
     return 1;
+}
+
+// ---- text drawn in the Unicode glyphs (47580.c, text_glyphs.cpp) -----------------------------------------------------
+
+extern "C" int Port_TextGlyphsActive(void) {
+    return gLang == nullptr && IsGlyphLanguage(gTextLang);
+}
+
+extern "C" uint32_t Port_TextWideCodepoint(uint8_t lead, uint8_t trail) {
+    if (lead < kWideLead || lead >= 0x90 || trail < 0x80) return 0;
+    const size_t index = (size_t)(lead - kWideLead) * 0x80 + (trail - 0x80);
+    return index < gWide.size() ? gWide[index] : 0;
 }

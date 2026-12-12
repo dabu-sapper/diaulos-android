@@ -18,8 +18,8 @@ std::string LoadLanguageRom(const char* path);
 // The two-letter code (es, fr, de, it) of the language ROM at `path`, "" when it is not one the port knows (it reads
 // the whole file for its SHA-1)
 const char* IdentifyLanguageRom(const std::string& path);
-// The US ROM's text in `lang`: "" or "en" English, es, fr, de, it, pt an AI translation (the Latin-script columns of
-// translation/en.csv; its empty cells keep the English string). The text archive is rebuilt with it, every file in a
+// The US ROM's text in `lang`: "" or "en" English, es, fr, de, it, pt, jp, ko an AI translation (translation/en.csv's
+// columns; its empty cells keep the English string; pt, jp and ko are drawn in the Unicode glyphs). The text archive is rebuilt with it, every file in a
 // slot as large as its largest language (so the layout never changes and the Options can switch it in game), and the
 // game reads it at PORT_TEXT_ARCHIVE_BASE. "" when done, else why not. Only without a language ROM (an official ROM
 // comes first).
@@ -61,6 +61,13 @@ const char* Port_TextLanguageName(int choice);
 void Port_TextLanguageSet(int choice);
 // Copies text file `file` of the rebuilt text archive to dst (4CC20.c Port_TextArchiveReload); 0 without one
 int Port_TextFileReload(int file, void* dst);
+
+// Whether the game's text is drawn in the Unicode glyphs (text_glyphs.h) rather than the game font: the Portuguese,
+// Japanese and Korean AI translations. A character past Latin-1 is two bytes in the rebuilt text (lead 0x81-0x8F,
+// trail 0x80-0xFF, in any language: the language names of the Options' Language row); Port_TextWideCodepoint gives
+// its code point, 0 when the bytes are not one.
+int Port_TextGlyphsActive(void);
+uint32_t Port_TextWideCodepoint(uint8_t lead, uint8_t trail);
 
 #ifdef __cplusplus
 }
