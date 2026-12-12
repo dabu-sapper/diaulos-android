@@ -6,11 +6,14 @@
 //   - GNU Unifont 16-pixel bitmaps (unifont_subset.hex): the default, and the fallback for any character Pop lacks.
 //   - Plethron Pop (pop_subset.ttf), the prototype rounded font, picked by the launcher's "Text font" setting
 //     (gPort.TextFont 1; PORT_TEXT_FONT=pop|unifont).
-// Text under 16 pixels (the game's 10 and 12 pixel fonts, which have no outline) is drawn plain white and one source
-// pixel bolder, as Plethron's default "Small text" (the game's small letters have two-pixel strokes).
+// Text under 16 pixels (the game's 10 and 12 pixel fonts: the battle message box, the HUD names) is drawn plain white
+// with a dark one-pixel edge all round, as the game's own small letters are: plain white alone was
+// hard to read on the translucent boxes (Julius, 2026-12-11), an outline at that size ate the letters' fill and the
+// bold style filled an m into a block.
 #include "text_glyphs.h"
 #include "app_file.h"
 
+#include <algorithm>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -80,6 +83,42 @@ bool UsePop() {
     return choice == 1 && GetPopFont().font != nullptr;
 }
 
+// Adds the small text's dark edge to a plain glyph, as the game's small letters have: a dark opaque texel on every
+// side of each inked one that is not inked itself (IA8: intensity in the high nibble, alpha in the low one). Two
+// columns wider, the letter one column to the right; the edge above the first row and under the last is cut.
+bool AddShadow(hu_glyph* g) {
+    const int w = g->draw_width + 2, texW = (w + 7) & ~7, h = g->height;
+    unsigned char* tex = (unsigned char*)calloc((size_t)texW * h, 1);
+    if (tex == nullptr) return false;
+    auto at = [&](int x, int y) -> int { // the source texel under output texel (x, y)
+        x -= 1;
+        return (x < 0 || y < 0 || y >= h || x >= g->draw_width) ? 0 : g->tex[y * g->tex_width + x];
+    };
+    for (int y = 0; y < h; y++) {
+        for (int x = 0; x < w; x++) {
+            const int texel = at(x, y);
+            int edge = 0;
+            for (int dy = -1; dy <= 1; dy++) {
+                for (int dx = -1; dx <= 1; dx++) edge = std::max(edge, at(x + dx, y + dy) & 0xF);
+            }
+            edge = edge >= 3 ? 0xF : 0; // solid black, as the game's (a faint corner of a letter casts none)
+            const int a = texel & 0xF;
+            if (a != 0) {
+                // the letter over its edge: its intensity scaled by its coverage, fully opaque where the edge is
+                const int under = std::max(a, edge);
+                tex[y * texW + x] = (unsigned char)((((texel >> 4) * a) / under) << 4 | under);
+            } else {
+                tex[y * texW + x] = (unsigned char)edge; // black
+            }
+        }
+    }
+    free(g->tex);
+    g->tex = tex;
+    g->tex_width = texW;
+    g->draw_width = w;
+    return true;
+}
+
 template <typename BuildFn> const Glyph* CachedGlyph(GlyphCache& cache, uint32_t cp, int height, BuildFn build) {
     auto& slot = cache[{ cp, height }];
     if (!slot) {
@@ -100,13 +139,14 @@ extern "C" const unsigned char* Port_Font_Glyph(uint32_t cp, int height, int* te
     if (height <= 0 || height > HU_GLYPH_MAX_HEIGHT) {
         return nullptr;
     }
-    const hu_glyph_style style = hu_glyph_style_for(height, HU_GLYPH_BOLD);
+    const hu_glyph_style style = hu_glyph_style_for(height, HU_GLYPH_PLAIN);
     const Glyph* g = nullptr;
     if (UsePop()) {
         PopFont& font = GetPopFont();
         if (hu_pop_has(font.font, cp)) {
-            g = CachedGlyph(font.glyphs, cp, height,
-                            [&](hu_glyph* out) { return hu_pop_glyph(font.font, cp, height, style, out); });
+            g = CachedGlyph(font.glyphs, cp, height, [&](hu_glyph* out) {
+                return hu_pop_glyph(font.font, cp, height, style, out) && (style != HU_GLYPH_PLAIN || AddShadow(out));
+            });
         }
     }
     if (g == nullptr) {
@@ -114,8 +154,9 @@ extern "C" const unsigned char* Port_Font_Glyph(uint32_t cp, int height, int* te
         if (!hu_unifont_has(font.font, cp)) {
             return nullptr;
         }
-        g = CachedGlyph(font.glyphs, cp, height,
-                        [&](hu_glyph* out) { return hu_unifont_glyph(font.font, cp, height, style, out); });
+        g = CachedGlyph(font.glyphs, cp, height, [&](hu_glyph* out) {
+            return hu_unifont_glyph(font.font, cp, height, style, out) && (style != HU_GLYPH_PLAIN || AddShadow(out));
+        });
         if (g == nullptr) {
             return nullptr;
         }
