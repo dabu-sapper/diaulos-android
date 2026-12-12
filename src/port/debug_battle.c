@@ -610,6 +610,7 @@ static void Play(const Entry* e) {
         case 6: { // the battle
             s32 kind = func_8006AEB4();
             func_80026938(kind);
+            Port_GlcExtra_AnnouncerIntro(kind); // CAL gets the cups' opening line, as in the castle driver (67F00.c)
             state = 8;
             StartMusic(e, func_8006AC70(), bank, track);
             Audio_RequestIfChanged(0x5A);
