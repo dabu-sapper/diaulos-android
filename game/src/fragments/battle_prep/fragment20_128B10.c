@@ -1438,7 +1438,9 @@ void RecordSelection_RunPhaseLoop(void) {
             }
             break;
         case 0x600:
-            func_826037BC(state);
+            if (!Port_BattleDebug_Active()) { // PORT: the debug menu's Battle Debug leaves the save alone (debug_battle.c)
+                func_826037BC(state);
+            }
             break;
         }
     }

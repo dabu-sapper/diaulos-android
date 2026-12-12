@@ -1512,6 +1512,9 @@ class LauncherWindow : public Ship::GuiWindow {
                 GoToPage(kPageSaveEditor);
             }
             if (hh) ly += bh + 4;
+            // (Port_DebugMenuEnabled: with Debug checked, the main menu's Options opens the game's debug menu)
+            Text(lx, ly + 4, "Main menu > Options opens the debug menu (Battle Debug: its last row)", gFonts.small, Theme::dim);
+            ly += bh + 4;
         }
 
         // right: troubleshooting

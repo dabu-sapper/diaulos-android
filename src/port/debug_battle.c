@@ -1,21 +1,25 @@
-// Battle Debug: a row the port adds to the debug menu (debug_menu_extras.c). It lists every Gym Leader Castle trainer
-// (round 1 or 2) and the extra castle trainers (CAL, EARL; glc_extra_trainers.c), and plays a battle against the one
-// picked with all of the trainer's own data: team, COM AI profile, lines and picture (the row's text group), stage and
-// music. The player picks a team on the castle's team entry screen as usual (rentals, Game Pak, registered teams).
+// Battle Debug: a row the port adds to the debug menu (debug_menu_extras.c). It lists every trainer of the game's
+// battle-prep tables, round 1 or 2: the Gym Leader Castle, the extra castle trainers (CAL, EARL; glc_extra_trainers.c),
+// the Academy's classroom battles, the Rival, and the Stadium cups (Little, Poké in its four classes, Prime, Challenge
+// in its four classes). It plays a battle against the one picked with all of the trainer's own data: team, COM AI
+// profile, lines and picture (the row's text group), rules, stage and music. Where the mode lets the player pick a
+// team (the castle, the Rival, the Little/Poké/Prime cups) the team entry screen comes first; the Academy's battles
+// bring both teams and the Challenge Cup rolls random ones, as in the game.
 //
-// The battle is a Gym Leader Castle battle (mode 0x300) set up the way the castle driver (func_80067B8C, 67F00.c) sets
-// one up after its map: the gym's node gives the room, the battle-prep table (func_8006A73C) and the music
-// (func_80067930); the row picks the trainer. It runs the castle driver's states 3-8 (team entry, battle prep,
-// order select, battle, after the battle) and comes back here instead of to the map. While it runs
-// (Port_BattleDebug_Active):
-// - the castle's Cup format is off (Port_GlcCup_Active), so the trainer is the castle's own and not the cup's;
-// - battle prep keeps the castle progress in the save as it is (fragment20_128B10.c skips func_826036DC);
+// Each battle is set up the way its mode's driver sets one up: the castle (func_80067B8C, 67F00.c: the gym's node
+// gives the music, func_80067930), the cups (func_80066D24, 674D0.c), the Academy (66DF0.c) and the Rival
+// (69F70.c). The mode code and room pick the battle-prep table (func_8006A73C), rules (func_8006A600) and stage
+// (func_8006AD10); the row picks the trainer. The drivers' states run here: team entry, battle prep, order select,
+// battle, after the battle; then back here instead of to the mode's menu. While it runs (Port_BattleDebug_Active):
+// - the castle's Cup format is off (Port_GlcCup_Active), so a castle trainer is the castle's own and not the cup's;
+// - battle prep keeps the castle and Rival progress in the save as it is (fragment20_128B10.c skips func_826036DC
+//   and func_826037BC); the cups' clear (the parade, state 9 of their driver) is not run;
 // - an extra trainer's row is served as a one-row battle-prep table of its own (Port_BattleDebug_LoadTable), and the
 //   battle uses the trainer's own stage and music, as in the Cup format. The room is the Elite Four's (the 5th cup's
 //   entry, where the Cup format plays CAL and EARL).
 // Continues in the Gym Leader Castle work as in the castle: with them on, Continue after a loss replays the battle.
 //
-// Controls: Up/Down pick (Left/Right a page), L or R the round, A battle, B back to the debug menu.
+// Controls: Up/Down pick (Left/Right a page, C-Up/C-Down the previous/next mode), L or R the round, A battle, B back.
 // Test route: PORT_BOOT_SCENE=debug:17 opens it (tools/screen_diff/routes/battle_debug_earl.route).
 #include <stdio.h>
 #include <string.h>
@@ -40,14 +44,30 @@
 // The extra trainers' one-row table: a battle-prep table number past the archive's 72 files and the Cup format's ten
 // (glc_cups.c, 72-81).
 #define DEBUG_TABLE 0x7E
-#define MAX_ENTRIES 128
+#define MAX_ENTRIES 256
 #define VISIBLE_ROWS 12
 
 // Stage names (text file 0x2C, the Free Battle stage list) for the list's group column: 38-46 the Johto gyms in node
 // order (VIOLET GYM ... BLACKTHORN CITY), 47-50 ELITE FOUR / WILL ... KAREN, 51 CHAMPION, 52-59 the Kanto leaders in
 // node order (VERMILION CITY ... VIRIDIAN CITY), 60 SILVER CAVE; 32 FREE BATTLE (CAL's stage), 37 CLASSROOM (EARL's).
 #define STAGE_TEXT_FREE_BATTLE 32
+#define STAGE_TEXT_POKE_CUP 33
+#define STAGE_TEXT_CHALLENGE_CUP 34
+#define STAGE_TEXT_LITTLE_CUP 35
+#define STAGE_TEXT_PRIME_CUP 36
 #define STAGE_TEXT_CLASSROOM 37
+#define STAGE_TEXT_VS_RIVAL 61
+#define BALL_TEXT_FIRST 9 // text file 0x2C 9-12: POKé BALL, GREAT BALL, ULTRA BALL, MASTER BALL (cup classes 1-4)
+
+// Mode codes (D_8009DF70->unk_00): the family in the high byte, the cup in the low one.
+#define MODE_LITTLE_CUP 0x000
+#define MODE_POKE_CUP 0x001
+#define MODE_CHALLENGE_CUP 0x002
+#define MODE_PRIME_CUP 0x003
+#define MODE_CASTLE 0x300
+#define MODE_ACADEMY 0x400
+#define MODE_RIVAL 0x600
+#define ACADEMY_FIRST_ROOM 25 // 66DF0.c: the class (0-2) + 25
 #define STAGE_TEXT_VIOLET 38
 #define STAGE_TEXT_ELITE_FOUR 47
 #define STAGE_TEXT_CHAMPION 51
@@ -61,8 +81,20 @@
 
 extern u8 fragment15_ROM_START[];
 extern u8 fragment27_ROM_START[];
+extern u8 fragment82_ROM_START[];
 
 extern SceneContext67B8C* func_8006A160(s32 arg0, void* arg1, void* arg2);
+extern s32 func_8006A73C(u16 code, s32 room, s32 round2);
+extern s32 func_8006A600(u16 code, s32 room, s32 round2);
+extern s32 func_8006A51C(s32 rules);
+extern s32 func_8006B0B8(void);
+extern s32 func_8006AFB4(s32 table);
+extern NodeA1FC* func_8006A1FC(void* arg0);
+// The drivers' scene configs (16 bytes: the controllers of the four slots): the castle's, the cups' (674D0.c), the
+// Academy's (66DF0.c: its 16 bytes run into D_8009DEDC) and the Rival's (69F70.c).
+extern s32 D_8009DED0[3];
+extern u8 D_8009DEF8[];
+extern u8 D_8009DF50[];
 extern void func_80067930(s32 node, s32* bank, s32* track);
 extern s32 func_8006AD10(u16 code, s32 kind, s32 level);
 extern s32 func_8006A2F8(u16 value);
@@ -108,8 +140,9 @@ extern void func_800498C4(void);
 extern void func_800499EC(void);
 
 typedef struct Entry {
-    s8 gym;   // castle gym (room 5-24)
-    s8 row;   // row in the gym's battle-prep table
+    u16 code; // mode (MODE_*)
+    s8 gym;   // room: castle gym 5-24, cup class 1-4, Academy 25-27
+    s8 row;   // row in the room's battle-prep table
     s8 extra; // GLC_EXTRA_* or -1
     u8 klass; // row byte 0: class + 1
     u8 name;  // row byte 1: name + 1
@@ -130,12 +163,13 @@ s32 Port_BattleDebug_Active(void) {
 
 // ---- the list ----
 
-static void AddEntry(s32 gym, s32 row, s32 extra, const u8* data, s32 count) {
+static void AddEntry(u16 code, s32 gym, s32 row, s32 extra, const u8* data, s32 count) {
     Entry* e;
     if (sEntryCount >= MAX_ENTRIES || data == NULL) {
         return;
     }
     e = &sEntries[sEntryCount++];
+    e->code = code;
     e->gym = gym;
     e->row = row;
     e->extra = extra;
@@ -144,34 +178,88 @@ static void AddEntry(s32 gym, s32 row, s32 extra, const u8* data, s32 count) {
     e->count = count;
 }
 
+static void AddTable(void* archive, u16 code, s32 room, s32 file) {
+    // (the archive keeps what func_80004B4C returns: not ours to free)
+    u8* table = archive != NULL && file >= 0 ? func_80004B4C(archive, file) : NULL;
+    s32 i;
+    if (table == NULL) {
+        return;
+    }
+    if (func_8006AFB4(file) == 1) {
+        // the Academy's tables hold pairs: the student's team, then the opponent; battle prep's battle n is pair n
+        // (fragment20_1280F0.c rowIndices)
+        for (i = 0; i < table[0] / 2; i++) {
+            AddEntry(code, room, i, -1, table + 4 + (i * 2 + 1) * ROW_SIZE, table[0] / 2);
+        }
+        return;
+    }
+    for (i = 0; i < table[0] && table[4 + i * ROW_SIZE] != 0xFF; i++) {
+        AddEntry(code, room, i, -1, table + 4 + i * ROW_SIZE, table[0]);
+    }
+}
+
 static void BuildList(void) {
     void* archive = BinArchive_Open((void*)(uintptr_t)(u32)func_800356CC(0xB), 0, 1, 0);
     s32 gym, i;
     u8 row[ROW_SIZE];
 
     sEntryCount = 0;
+    // the castle (its tables directly: func_8006A73C gives the Cup format's while that is on)
     for (gym = CASTLE_FIRST_GYM; gym <= CASTLE_LAST_GYM; gym++) {
-        // (the archive keeps what func_80004B4C returns: not ours to free)
-        u8* table = archive != NULL
-                        ? func_80004B4C(archive, CASTLE_TABLE_R1(gym) + (sRound2 ? CASTLE_TABLE_R2_OFFSET : 0))
-                        : NULL;
-        if (table == NULL) {
-            continue;
-        }
-        for (i = 0; i < table[0]; i++) {
-            AddEntry(gym, i, -1, table + 4 + i * ROW_SIZE, table[0]);
-        }
+        AddTable(archive, MODE_CASTLE, gym, CASTLE_TABLE_R1(gym) + (sRound2 ? CASTLE_TABLE_R2_OFFSET : 0));
     }
     for (i = 0; i < GLC_EXTRA_COUNT; i++) {
         Port_GlcExtra_WriteRow(i, sRound2, row);
-        AddEntry(CASTLE_ELITE_FOUR, 0, i, row, 1);
+        AddEntry(MODE_CASTLE, CASTLE_ELITE_FOUR, 0, i, row, 1);
+    }
+    for (i = 0; i < 3; i++) {
+        AddTable(archive, MODE_ACADEMY, ACADEMY_FIRST_ROOM + i, func_8006A73C(MODE_ACADEMY, ACADEMY_FIRST_ROOM + i, sRound2));
+    }
+    AddTable(archive, MODE_RIVAL, 0, func_8006A73C(MODE_RIVAL, 0, sRound2));
+    AddTable(archive, MODE_LITTLE_CUP, 1, func_8006A73C(MODE_LITTLE_CUP, 1, sRound2));
+    for (i = 1; i <= 4; i++) {
+        AddTable(archive, MODE_POKE_CUP, i, func_8006A73C(MODE_POKE_CUP, i, sRound2));
+    }
+    AddTable(archive, MODE_PRIME_CUP, 1, func_8006A73C(MODE_PRIME_CUP, 1, sRound2));
+    for (i = 1; i <= 4; i++) {
+        AddTable(archive, MODE_CHALLENGE_CUP, i, func_8006A73C(MODE_CHALLENGE_CUP, i, sRound2));
     }
     if (sCursor >= sEntryCount) {
         sCursor = sEntryCount > 0 ? sEntryCount - 1 : 0;
     }
 }
 
+// The C-Up/C-Down jumps: the castle, the extra trainers, the Academy, the Rival and each cup.
+static s32 SectionOf(const Entry* e) {
+    if (e->extra >= 0) {
+        return 1;
+    }
+    return e->code == MODE_CASTLE ? 0 : e->code + 2;
+}
+
+// Cup classes: the ball's name beside the cup's.
+static s32 BallTextOf(const Entry* e) {
+    if (e->code == MODE_POKE_CUP || e->code == MODE_CHALLENGE_CUP) {
+        return BALL_TEXT_FIRST + e->gym - 1;
+    }
+    return -1;
+}
+
 static s32 StageTextOf(const Entry* e) {
+    switch (e->code) {
+    case MODE_LITTLE_CUP:
+        return STAGE_TEXT_LITTLE_CUP;
+    case MODE_POKE_CUP:
+        return STAGE_TEXT_POKE_CUP;
+    case MODE_PRIME_CUP:
+        return STAGE_TEXT_PRIME_CUP;
+    case MODE_CHALLENGE_CUP:
+        return STAGE_TEXT_CHALLENGE_CUP;
+    case MODE_ACADEMY:
+        return STAGE_TEXT_CLASSROOM;
+    case MODE_RIVAL:
+        return STAGE_TEXT_VS_RIVAL;
+    }
     if (e->extra >= 0) {
         return e->extra == GLC_EXTRA_CAL ? STAGE_TEXT_FREE_BATTLE : STAGE_TEXT_CLASSROOM;
     }
@@ -228,7 +316,10 @@ static void Draw(void) {
             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
         }
         func_80049064(40, y, 0, Text(TEXT_STAGES, StageTextOf(e)));
-        func_80049064(330, y, 0, Text(TEXT_CLASSES, e->klass - 1));
+        if (BallTextOf(e) >= 0) {
+            func_80049064(200, y, 0, Text(TEXT_STAGES, BallTextOf(e)));
+        }
+        func_80049064(340, y, 0, Text(TEXT_CLASSES, e->klass - 1));
         func_80049064(610, y, 2, Text(TEXT_NAMES, e->name - 1));
     }
     func_8004972C(0xC0, 0xC0, 0xC0, 0xFF);
@@ -268,6 +359,27 @@ static s32 Update(s32 state, s32* picked) {
             }
             if (pad->buttonsRepeat & R_JPAD) {
                 sCursor = sCursor + VISIBLE_ROWS < sEntryCount ? sCursor + VISIBLE_ROWS : sEntryCount - 1;
+            }
+            if (pad->buttonsRepeat & D_CBUTTONS) { // the next mode's first trainer (or the first row)
+                s32 section = SectionOf(&sEntries[sCursor]);
+                while (sCursor < sEntryCount && SectionOf(&sEntries[sCursor]) == section) {
+                    sCursor++;
+                }
+                if (sCursor >= sEntryCount) {
+                    sCursor = 0;
+                }
+            }
+            if (pad->buttonsRepeat & U_CBUTTONS) { // this mode's first trainer, or the previous mode's
+                s32 section;
+                if (sCursor > 0 && SectionOf(&sEntries[sCursor - 1]) != SectionOf(&sEntries[sCursor])) {
+                    sCursor--;
+                } else if (sCursor == 0) {
+                    sCursor = sEntryCount - 1;
+                }
+                section = SectionOf(&sEntries[sCursor]);
+                while (sCursor > 0 && SectionOf(&sEntries[sCursor - 1]) == section) {
+                    sCursor--;
+                }
             }
         }
         if (previous != sCursor) {
@@ -364,11 +476,21 @@ static s32 StageOf(const Entry* e, s32 battle) {
     if (e->extra >= 0) {
         return Port_GlcExtra_Stage(e->extra);
     }
-    return func_8006AD10(0x300, e->gym, battle);
+    return func_8006AD10(e->code, e->gym, battle);
+}
+
+// Whether the player picks a team (the Academy's battles bring both teams; the Challenge Cup rolls random ones): the
+// cups' driver skips its team entry for the Challenge Cup and battle prep fills the teams (func_8006B0B8 after it).
+static s32 HasTeamEntry(const Entry* e) {
+    return e->code != MODE_ACADEMY && e->code != MODE_CHALLENGE_CUP;
 }
 
 static void StartMusic(const Entry* e, s32 battle, s32 bank, s32 track) {
-    if (e->extra == GLC_EXTRA_CAL) {
+    if (e->code == MODE_ACADEMY) { // 66DF0.c
+        Audio_SetModeBlocking(8, MUSIC_ACADEMY_BANK, MUSIC_ACADEMY_TRACK);
+    } else if (e->code != MODE_CASTLE) { // the cups (674D0.c) and the Rival (69F70.c): by the rules
+        Audio_SetModeBlocking(8, func_8006A51C(func_8006A48C()), battle + 1);
+    } else if (e->extra == GLC_EXTRA_CAL) {
         Audio_SetModeBlocking(8, MUSIC_FREE_BATTLE_BANK, MUSIC_FREE_BATTLE_TRACK);
     } else if (e->extra >= 0) {
         Audio_SetModeBlocking(8, MUSIC_ACADEMY_BANK, MUSIC_ACADEMY_TRACK);
@@ -379,39 +501,63 @@ static void StartMusic(const Entry* e, s32 battle, s32 bank, s32 track) {
     }
 }
 
-// The castle driver's states 3-8 (67F00.c) for one trainer; 0 ends.
+// The drivers' states 3-8 (team entry, battle prep, order select, battle, after the battle) for one trainer; 0 ends.
 static void Play(const Entry* e) {
     SceneConfig67B8C config = *(SceneConfig67B8C*)&D_8009DF10;
     SceneContext67B8C* context;
     u8 save[0x28];
     u8 teams[0x210];
-    s32 state = 3;
+    u8 academy[36];
+    s32 state;
     s32 bank = 0, track = -1;
     void* arg;
 
     main_pool_push_state(0x62747063);
     sActive = 1;
-    context = func_8006A160(1, save, teams);
-    func_8006A444(6);
+    if (e->code == MODE_ACADEMY) {
+        NodeA1FC* lesson;
+        config = *(SceneConfig67B8C*)D_8009DED0;
+        context = func_8006A160(0, NULL, NULL);
+        // the Academy's menu (fragment 44) hands its class and battle over in this block
+        memset(academy, 0, sizeof academy);
+        lesson = func_8006A1FC(academy);
+        if (lesson != NULL) {
+            lesson->unk_00 = e->gym - ACADEMY_FIRST_ROOM;
+            lesson->unk_01 = e->row;
+        }
+        func_8006ACCC(1);
+    } else {
+        if (e->code == MODE_RIVAL) {
+            config = *(SceneConfig67B8C*)D_8009DF50;
+        } else if (e->code != MODE_CASTLE) {
+            config = *(SceneConfig67B8C*)D_8009DEF8;
+        }
+        context = func_8006A160(1, save, teams);
+    }
     func_8006AC28(0);
     func_8006ABD8(&config);
-    func_8006A3B8(0x300);
+    func_8006A3B8(e->code);
     func_8006B7D8(0);
     if (sRound2) {
         func_8006A2F8(1);
     } else {
         func_8006A328(1);
     }
-    // the room, its battle-prep table and its music, as func_80067AE0 does for a map node (gym = node + 4)
+    // the room, its rules and its battle-prep table, as the mode's driver sets them
     func_8006A400(e->gym);
-    func_8006AB8C(0x300, e->gym, sRound2);
-    func_80067930(e->gym - 4, &bank, &track);
+    func_8006A444(func_8006A600(e->code, e->gym, sRound2));
+    func_8006AB8C(e->code, e->gym, sRound2);
+    if (e->code == MODE_CASTLE) {
+        func_80067930(e->gym - 4, &bank, &track); // the castle's music: the gym's node (gym = node + 4)
+    }
     if (e->extra >= 0) {
         context->unk_10 = DEBUG_TABLE;
     }
     func_8006AC4C(e->extra >= 0 ? 0 : e->row);
-    fprintf(stderr, "[battle-debug] gym %d row %d extra %d round %d table %d\n", e->gym, e->row, e->extra,
-            sRound2 + 1, context->unk_10);
+    func_8006AE90(StageOf(e, func_8006AC70()));
+    fprintf(stderr, "[battle-debug] mode 0x%X room %d row %d extra %d round %d table %d\n", e->code, e->gym, e->row,
+            e->extra, sRound2 + 1, context->unk_10);
+    state = HasTeamEntry(e) ? 3 : 4;
 
     do {
         main_pool_push_state(0x62746C70);
@@ -431,14 +577,23 @@ static void Play(const Entry* e) {
             }
             break;
         case 4: // battle prep (the trainer's greeting)
+            if ((e->code & 0xFF00) == 0) {
+                // the cups' driver maps the COM team picker (fragment 81) first: the Challenge Cup's random teams
+                Fragment_Load((((u32)D_84300000 & 0x0FF00000) >> 20) - 0x10, fragment81_ROM_START, fragment82_ROM_START);
+            }
             Audio_SetModeBlocking(9, 0, 0);
             state = 5;
             if (func_8006C58C() != 0) {
                 Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 0x10, fragment20_ROM_START,
                                      fragment21_ROM_START, 1, (uintptr_t)context->unk_2C);
-                func_8006AC4C(*(s16*)((u8*)context->unk_2C + 0x88));
-                func_8006ACCC(*(s16*)((u8*)context->unk_2C + 0x8A));
-                func_8006AE90(StageOf(e, func_8006AC70()));
+                if (e->code != MODE_ACADEMY) { // (the Academy's driver keeps its own battle and stage)
+                    func_8006AC4C(*(s16*)((u8*)context->unk_2C + 0x88));
+                    func_8006ACCC(*(s16*)((u8*)context->unk_2C + 0x8A));
+                    func_8006AE90(StageOf(e, func_8006AC70()));
+                }
+                if (!HasTeamEntry(e)) {
+                    func_8006B0B8(); // the teams battle prep made (the Academy's, the Challenge Cup's)
+                }
             }
             break;
         case 5: // order select
@@ -449,7 +604,7 @@ static void Play(const Entry* e) {
                 state = Fragment_LoadAndCall((((u32)D_81400000 & 0x0FF00000) >> 20) - 0x10, fragment12_ROM_START,
                                              fragment13_ROM_START, 0, (uintptr_t)arg) == 1
                             ? 6
-                            : 3;
+                            : (HasTeamEntry(e) ? 3 : 0);
             }
             break;
         case 6: { // the battle
@@ -476,7 +631,7 @@ static void Play(const Entry* e) {
                     func_8006B7D8(*(s16*)((u8*)context->unk_2C + 0x8C));
                 }
                 fprintf(stderr, "[battle-debug] after the battle: %d\n", result);
-                if (result == 1 || result == 6) { // Continue (Continues in the Gym Leader Castle): the same battle
+                if (result == 1 || result == 6) { // Continue (the cups', or the castle's with its Continues): again
                     state = 4;
                 }
             }
