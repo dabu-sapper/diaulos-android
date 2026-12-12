@@ -341,11 +341,12 @@ u32 port_rom_read_u32(u32 off) {
 }
 
 // The debug menu replaces the options menu (65820.c Game_State11_DebugMenu) when the ROM carries jrra's debug menu
-// patch (its `j 0x8007A8A4` at ROM 0x65A44, the start of Game_State11_Options) or the "Debug menu" enhancement
-// (gEnhancements.DebugMenu) is on.
+// patch (its `j 0x8007A8A4` at ROM 0x65A44, the start of Game_State11_Options), the launcher's Debug box is checked
+// (gLauncher.Debug) or the "Debug menu" enhancement (gEnhancements.DebugMenu) is on.
 extern "C" int32_t CVarGetInteger(const char* name, int32_t defaultValue);
 extern "C" s32 Port_DebugMenuEnabled(void) {
-    return port_rom_read_u32(0x65A44) == 0x0801EA29 || CVarGetInteger("gEnhancements.DebugMenu", 0) != 0;
+    return port_rom_read_u32(0x65A44) == 0x0801EA29 || CVarGetInteger("gLauncher.Debug", 0) != 0 ||
+           CVarGetInteger("gEnhancements.DebugMenu", 0) != 0;
 }
 
 // osVirtualToPhysical: libultraship's (libultra/os_vm.cpp, the same identity mapping); a second copy here is a

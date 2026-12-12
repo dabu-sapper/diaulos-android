@@ -31,6 +31,7 @@
 #include "main_pool.h"
 
 #include "enhancements/enhancements.h"
+#include "DiaulosPort.h"
 
 #define ROW_SIZE 0x98
 #define CUP_FIGHTS 8
@@ -81,7 +82,8 @@ static const s8 kEntryNode[CUP_COUNT] = { N_VIOLET, N_ECRUTEAK, N_ROCKET, N_BROC
 #define MUSIC_ACADEMY_TRACK 0
 
 s32 Port_GlcCup_Active(void) {
-    return Port_Enh_GlcContinuesMode() == 2;
+    // (the debug menu's Battle Debug plays the castle's own trainers: debug_battle.c)
+    return Port_Enh_GlcContinuesMode() == 2 && !Port_BattleDebug_Active();
 }
 
 // Each node's cup, by the gym leader it holds (Blackthorn's first two trainers fight in the 2nd cup, but the node is

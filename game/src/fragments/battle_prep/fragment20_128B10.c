@@ -1,6 +1,7 @@
 #include "global.h"
 #include "fragment20.h"
 #include "enhancements/enhancements.h" // PORT: Continues in the Gym Leader Castle
+#include "DiaulosPort.h" // PORT: Battle Debug
 extern void GfxImage_FillRectangle(Gfx**, s32, s32, s32, s32, u16);
 typedef struct SceneLoadContext SceneLoadContext; // (229E0.h, included further down)
 extern SceneLoadContext* PokeIcon_AllocLoadContext(u32 flags);
@@ -1430,12 +1431,16 @@ void RecordSelection_RunPhaseLoop(void) {
     if (mode_category == 0) {
         switch (mode_group) {
         case 0x300:
-            if (!Port_GlcCup_Active()) { // PORT: the castle's Cup format records cups itself (glc_cups.c, 67F00.c)
+            // PORT: the castle's Cup format records cups itself (glc_cups.c, 67F00.c); the debug menu's Battle Debug
+            // leaves the save's castle progress alone (debug_battle.c)
+            if (!Port_GlcCup_Active() && !Port_BattleDebug_Active()) {
                 func_826036DC(state);
             }
             break;
         case 0x600:
-            func_826037BC(state);
+            if (!Port_BattleDebug_Active()) { // PORT: the debug menu's Battle Debug leaves the save alone (debug_battle.c)
+                func_826037BC(state);
+            }
             break;
         }
     }
