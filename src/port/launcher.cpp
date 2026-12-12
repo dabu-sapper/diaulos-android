@@ -2251,6 +2251,23 @@ class LauncherWindow : public Ship::GuiWindow {
         Text(x + 110, y + 15, "Changes apply at once and are kept for the next start.", gFonts.small, Theme::dim);
         if (Button("Done", x + w - 108, y + 9, 94, 26)) {
             mGraphics = false;
+            mGraphicsTab = 0;
+        }
+        // tabs left of Done: the picture settings and their presets, or the text font (it had no room above the presets)
+        if (getenv("PORT_LAUNCHER_GRAPHICS_TAB") != nullptr && !mGraphicsTabTestSet) { // test hook
+            mGraphicsTabTestSet = true;
+            mGraphicsTab = atoi(getenv("PORT_LAUNCHER_GRAPHICS_TAB")) != 0 ? 1 : 0;
+        }
+        {
+            const uint32_t lit = 0x23406B;
+            const char* tabs[] = { "Picture", "Font" };
+            for (int i = 0; i < 2; i++) {
+                const bool on = mGraphicsTab == i;
+                if (ColorButton(tabs[i], x + w - 108 - (2 - i) * 90, y + 9, 84, 26, on ? lit : Theme::button,
+                                on ? lit : Theme::buttonHover)) {
+                    mGraphicsTab = i;
+                }
+            }
         }
         dl->AddRectFilled(P(x, y + 44), P(x + w, y + 45), Hex(Theme::cardBorder));
 
@@ -2260,6 +2277,15 @@ class LauncherWindow : public Ship::GuiWindow {
             Text(lx, ry + 5, name, gFonts.body);
             Text(tx, ry + 1, hint, gFonts.small, Theme::dim);
         };
+        if (mGraphicsTab == 1) {
+            // the glyphs of the Portuguese, Japanese and Korean translations (src/port/text_glyphs.cpp): Unifont by
+            // default, or the prototype Pop font (as Plethron's "Text font")
+            label("Text font", "Letters of the Portuguese, Japanese\nand Korean translations. Pop is a prototype.");
+            int c = Choice("textfont", { "Unifont", "Pop" }, CVarGetInteger("gPort.TextFont", 0) == 1 ? 1 : 0, cx, ry, 84);
+            if (c >= 0) CVarSetInteger("gPort.TextFont", c);
+            CVarSave();
+            return;
+        }
         auto onOff = [&](const char* id, bool on) { return Choice(id, { "On", "Off" }, on ? 0 : 1, cx, ry); };
 
         // Display: windowed or (borderless) fullscreen; the launcher keeps its own window, the game gets this on Play.
@@ -2353,14 +2379,7 @@ class LauncherWindow : public Ship::GuiWindow {
             int c = onOff("skip", skip);
             if (c >= 0) CVarSetInteger("gPort.FrameSkip", c == 0 ? 1 : 0);
         }
-        ry += pitch;
-        // the glyphs of the Portuguese, Japanese and Korean translations (src/port/text_glyphs.cpp): Unifont by
-        // default, or the prototype Pop font (as Plethron's "Text font")
-        {
-            label("Text font", "Letters of the Portuguese, Japanese\nand Korean translations. Pop is a prototype.");
-            int c = Choice("textfont", { "Unifont", "Pop" }, CVarGetInteger("gPort.TextFont", 0) == 1 ? 1 : 0, cx, ry, 84);
-            if (c >= 0) CVarSetInteger("gPort.TextFont", c);
-        }
+
 
         // presets: lit when the settings match one (Display is not part of them). Recommended is picked for this
         // machine's graphics chip and the game window's size (graphics_advisor.h).
@@ -2454,6 +2473,18 @@ class LauncherWindow : public Ship::GuiWindow {
                     mContinueWarning = true;
                 }
             }
+            {
+                // three choices (CVar gEnhancements.GlcContinues: 0 Off, 1 On, 2 Cup; CONTINUES_IN_GLC.md's text)
+                Text(lx, ry + 5, "Continues in castle", gFonts.body);
+                c = Choice("glc-continues", { "Off", "On", "Cup" }, Port_Enh_GlcContinuesMode(), cx, ry, 50);
+                Text(tx, ry + 1,
+                     "Rewards continues for clearing Gym Leader Castle fights without a single Pokémon fainting. \"On\" keeps\n"
+                     "the current format, while \"Cup\" redesigns the castle to behave like the Stadium Cups, where players\n"
+                     "fight trainers in sets of 8 in a row. Additional trainers are added so each cup has 8 trainers.",
+                     gFonts.small, Theme::dim);
+                if (c >= 0) Port_Enh_SetGlcContinuesMode(c);
+                ry += 52;
+            }
             c = row("Harder vs Rival", "rival",
                     "The Rival brings six Pokémon instead of three: Gengar, Celebi and Magneton join him in round 1,\n"
                     "Mew, Snorlax and Tyranitar in round 2. Off by default.",
@@ -2465,9 +2496,9 @@ class LauncherWindow : public Ship::GuiWindow {
                     Port_Enh_SeededCupEnabled() != 0);
             if (c >= 0) Port_Enh_SetSeededCupEnabled(c == 0);
             c = row("Mobile Stadium", "mobile-stadium",
-                    "Enables the main menu's MOBILE STADIUM entry (cut from the US version) for a Pokémon Crystal cartridge in\n"
-                    "the Transfer Pak: edit teams, rules and a profile and battle with them. A US cartridge has no Mobile data, so\n"
-                    "it is kept in <save>.mobile next to the save (the save is never touched), starting from your party. Off by default.",
+                    "Restores the main menu's MOBILE STADIUM (cut from the US release) for a Pokémon Crystal cart:\n"
+                    "edit teams, rules and a profile and battle with them. Its data is kept in <save>.mobile,\n"
+                    "starting from your party; the save itself is never touched. Off by default.",
                     Port_Enh_MobileStadiumEnabled() != 0);
             if (c >= 0) Port_Enh_SetMobileStadiumEnabled(c == 0);
             return;
@@ -2488,18 +2519,6 @@ class LauncherWindow : public Ship::GuiWindow {
                 Port_Enh_TrainerMemoryEnabled() != 0);
         if (c >= 0) Port_Enh_SetTrainerMemoryEnabled(c == 0);
         {
-            // three choices (CVar gEnhancements.GlcContinues: 0 Off, 1 On, 2 Cup; CONTINUES_IN_GLC.md's text)
-            Text(lx, ry + 5, "Continues in the castle", gFonts.body);
-            c = Choice("glc-continues", { "Off", "On", "Cup" }, Port_Enh_GlcContinuesMode(), cx, ry, 56);
-            Text(tx, ry + 1,
-                 "Rewards continues for clearing Gym Leader Castle fights without a single Pokémon fainting. \"On\" keeps\n"
-                 "the current format, while \"Cup\" redesigns the castle to behave like the Stadium Cups, where players\n"
-                 "fight trainers in sets of 8 in a row. Additional trainers are added so each cup has 8 trainers.",
-                 gFonts.small, Theme::dim);
-            if (c >= 0) Port_Enh_SetGlcContinuesMode(c);
-            ry += 64;
-        }
-        {
             // three wider choices (CVar gEnhancements.HueChoice: 2 restricted, 1 unrestricted, 0 off; hue_choice.c)
             static const int kModes[3] = { 2, 1, 0 };
             const int mode = CVarGetInteger("gEnhancements.HueChoice", 2);
@@ -2509,9 +2528,12 @@ class LauncherWindow : public Ship::GuiWindow {
             }
             Text(lx, ry + 5, "Hue choice", gFonts.body);
             c = Choice("hue", { "Restricted", "Unrestricted", "Off" }, chosen, cx, ry, 96);
-            Text(lx, ry + 33,
-                 "Pick each Pokémon's colour on its card in the team entry screens: L / R (15° steps) or the stick (smooth),\n"
-                 "Z for the game's own. Restricted: only the hues a nickname can give that species. Kept in a file beside the save.",
+            // the hint beside the three wider choices (they reach past tx)
+            Text(cx + 3 * 96 + 24, ry + 1,
+                 "Pick each Pokémon's colour on its card in the team entry screens:\n"
+                 "L / R (15° steps) or the stick (smooth), Z for the game's own.\n"
+                 "Restricted: only the hues a nickname can give that species.\n"
+                 "Kept in a file beside the save.",
                  gFonts.small, Theme::dim);
             if (c >= 0) {
                 CVarSetInteger("gEnhancements.HueChoice", kModes[c]);
@@ -3524,6 +3546,8 @@ class LauncherWindow : public Ship::GuiWindow {
     bool mSound = false;    // the sound panel instead of the player cards
     bool mEnhancements = false; // the enhancements panel instead of the player cards
     bool mEnhancementsTestOpened = false;
+    int mGraphicsTab = 0;                // the Graphics panel's tab: 0 Picture, 1 Font
+    bool mGraphicsTabTestSet = false;
     int mEnhancementsPage = 0;           // the Enhancements panel's page: 0 all games, 1 Stadium 2
     bool mEnhancementsPageTestSet = false;
     bool mContinueWarning = false;       // the continues glitch warning replaces the panel's rows
