@@ -1,5 +1,5 @@
-# Options: the Subtitles row (port), fourth under SOUND, VOICE and LANGUAGE. A cycles AUTO (non-native only, the default)
-# -> ON -> OFF -> AUTO; then the DELETE SAVED DATA dialog, which opens below the seven rows.
+# Options: the Subtitles row (port), fourth under SOUND, VOICE and LANGUAGE. A cycles ON (the default) -> OFF -> ON;
+# then the DELETE SAVED DATA dialog, which opens below the seven rows.
 2050
 50 START
 350
@@ -8,9 +8,8 @@
 LEFT 60 UP 60
 A 600 shot:options
 DOWN 60 DOWN 60 DOWN 60 shot:cursor_subtitles
-A 300 shot:subtitles_on
 A 300 shot:subtitles_off
-A 300 shot:subtitles_non_native
+A 300 shot:subtitles_on
 DOWN 60 DOWN 60 shot:cursor_delete
 A 400 shot:delete_prompt
 B 400 shot:delete_cancel

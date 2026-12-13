@@ -1284,27 +1284,26 @@ extern "C" void Port_AnnouncerSet(int choice) {
 
 // ---- the announcer's subtitles (hippodrome-utils docs/specs/SUBTITLES.md; drawn by enhancements/subtitles.c) --------
 
-// gPort.Subtitles: 0 off, 1 only when the announcer speaks another language than the text's (the default), 2 always
+// gPort.Subtitles: 0 off, else on (the default). Every announcer line has a subtitle when on, in whatever language
+// the announcer speaks (no "non-native only" value, as SUBTITLES.md has: every dub has the same lines)
 extern "C" int CVarGetInteger(const char* name, int defaultValue);
 extern "C" void CVarSetInteger(const char* name, int value);
 
-extern "C" int Port_SubtitlesMode(void) {
-    const int mode = CVarGetInteger("gPort.Subtitles", 1);
-    return mode < 0 || mode > 2 ? 1 : mode;
+extern "C" int Port_SubtitlesOn(void) {
+    return CVarGetInteger("gPort.Subtitles", 1) != 0;
 }
 
-extern "C" void Port_SubtitlesSetMode(int mode) {
-    CVarSetInteger("gPort.Subtitles", mode);
+extern "C" void Port_SubtitlesSetOn(int on) {
+    CVarSetInteger("gPort.Subtitles", on ? 1 : 0);
     CVarSave();
 }
 
 // Line `id`'s subtitle (UTF-8) in the text's language, nullptr for none: the row SUBTITLE_ANNOUNCER_<code>_<id> when
 // that announcer says something else than the English one, else SUBTITLE_ANNOUNCER_<id> (id: four hex digits, the
-// sound id the game queues: 0x3xxx sound font 5's line xxx, 0x2xxx font 6's). nullptr too when the mode hides it.
+// sound id the game queues: 0x3xxx sound font 5's line xxx, 0x2xxx font 6's). nullptr too when subtitles are off.
 extern "C" const char* Port_SubtitleText(uint32_t id) {
-    const int mode = Port_SubtitlesMode();
+    if (!Port_SubtitlesOn()) return nullptr;
     const std::string text = CurrentTextLanguage();
-    if (mode == 0 || (mode == 1 && text == gAnnouncerCode)) return nullptr;
     char row[48];
     if (gAnnouncerCode != "en") {
         snprintf(row, sizeof row, "SUBTITLE_ANNOUNCER_%s_%04X", gAnnouncerCode.c_str(), (unsigned)id);
@@ -1315,15 +1314,9 @@ extern "C" const char* Port_SubtitleText(uint32_t id) {
     return Port::FindPortString(row, text.c_str());
 }
 
-// The Options' Subtitles row: its label and the non-native value as game text in capitals
+// The Options' Subtitles row's label as game text in capitals
 extern "C" const char* Port_SubtitlesLabel(void) {
     static std::string label;
     label = GameCaps(Port::PortString("OPTIONS_TEXT_SUBTITLES", JapaneseFont() ? "en" : CurrentTextLanguage().c_str()));
     return label.c_str();
-}
-
-extern "C" const char* Port_SubtitlesNonNativeName(void) {
-    static std::string name;
-    name = GameCaps(Port::PortString("OPTIONS_SUBTITLES_NON_NATIVE", JapaneseFont() ? "en" : CurrentTextLanguage().c_str()));
-    return name.c_str();
 }
