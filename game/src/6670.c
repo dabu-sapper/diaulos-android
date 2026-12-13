@@ -101,9 +101,9 @@ void func_80005F0C(void) {
     s32 port_axes; // PORT: the axes the analog to digital enhancement folds into the D-pad (DiaulosPort.h)
 
     var_s1 = D_800CE060;
-    port_axes = Port_StickDpadAxes();
     osRecvMesg(&D_800CE100, NULL, 1);
     osContGetReadData(D_800CE130);
+    port_axes = Port_StickDpadAxes(); // PORT: after the read, which counts the claims down
     Cont_NoBlockEepromQueue();
     var_s2 = 0;
     do {
