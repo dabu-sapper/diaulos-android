@@ -2466,10 +2466,33 @@ class LauncherWindow : public Ship::GuiWindow {
         };
         int c;
         if (mEnhancementsPage == 3) { // Aesthetics: how the Pokémon look
-            c = row("GSC shiny colours", "gsc-shiny",
-                    "Shiny Pokémon take the colours of their Gold, Silver and Crystal shiny palettes instead of\n"
-                    "Stadium 2's hue turn (a red Scyther). Needs a Gold, Silver or Crystal cart in a Transfer Pak\n"
-                    "slot: the palettes are read from it. Off by default.",
+            {
+                // three wider choices (CVar gEnhancements.HueChoice: 2 restricted, 1 unrestricted, 0 off; hue_choice.c)
+                static const int kModes[3] = { 2, 1, 0 };
+                const int mode = CVarGetInteger("gEnhancements.HueChoice", 2);
+                int chosen = 2;
+                for (int i = 0; i < 3; i++) {
+                    if (kModes[i] == mode) chosen = i;
+                }
+                Text(lx, ry + 5, "Hue choice", gFonts.body);
+                c = Choice("hue", { "Restricted", "Unrestricted", "Off" }, chosen, cx, ry, 96);
+                // the hint beside the three wider choices (they reach past tx)
+                Text(cx + 3 * 96 + 24, ry + 1,
+                     "Pick each Pokémon's colour on its card in the team entry screens:\n"
+                     "L / R (15° steps), the stick (smooth) or the D-pad (1°), Z for the game's own.\n"
+                     "Restricted: only the hues a nickname can give that species.\n"
+                     "Kept in a file beside the save.",
+                     gFonts.small, Theme::dim);
+                if (c >= 0) {
+                    CVarSetInteger("gEnhancements.HueChoice", kModes[c]);
+                    CVarSave();
+                }
+                ry += 72; // its hint has four lines
+            }
+            c = row("GSC shiny colours\n(experimental)", "gsc-shiny",
+                    "EXPERIMENTAL: shinies are recoloured from their Gold, Silver and Crystal shiny palettes\n"
+                    "instead of Stadium 2's hue turn (a red Scyther). Some look wrong: a GB palette has two colours.\n"
+                    "Needs a Gold, Silver or Crystal cart in a Transfer Pak slot. Off by default.",
                     Port_Enh_GscShinyEnabled() != 0);
             if (c >= 0) Port_Enh_SetGscShinyEnabled(c == 0);
             return;
@@ -2542,28 +2565,6 @@ class LauncherWindow : public Ship::GuiWindow {
                 "itself (mini-games, My Room's cursor) and on the hue choice card.",
                 Port_Enh_AnalogToDigitalEnabled() != 0);
         if (c >= 0) Port_Enh_SetAnalogToDigitalEnabled(c == 0);
-        {
-            // three wider choices (CVar gEnhancements.HueChoice: 2 restricted, 1 unrestricted, 0 off; hue_choice.c)
-            static const int kModes[3] = { 2, 1, 0 };
-            const int mode = CVarGetInteger("gEnhancements.HueChoice", 2);
-            int chosen = 2;
-            for (int i = 0; i < 3; i++) {
-                if (kModes[i] == mode) chosen = i;
-            }
-            Text(lx, ry + 5, "Hue choice", gFonts.body);
-            c = Choice("hue", { "Restricted", "Unrestricted", "Off" }, chosen, cx, ry, 96);
-            // the hint beside the three wider choices (they reach past tx)
-            Text(cx + 3 * 96 + 24, ry + 1,
-                 "Pick each Pokémon's colour on its card in the team entry screens:\n"
-                 "L / R (15° steps), the stick (smooth) or the D-pad (1°), Z for the game's own.\n"
-                 "Restricted: only the hues a nickname can give that species.\n"
-                 "Kept in a file beside the save.",
-                 gFonts.small, Theme::dim);
-            if (c >= 0) {
-                CVarSetInteger("gEnhancements.HueChoice", kModes[c]);
-                CVarSave();
-            }
-        }
     }
 
     // ---- Stat Exp difficulty (hippodrome-utils docs/specs/STATEXP_DIFFICULTY.md) ----
