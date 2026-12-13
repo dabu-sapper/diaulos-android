@@ -2444,10 +2444,10 @@ class LauncherWindow : public Ship::GuiWindow {
         }
         if (getenv("PORT_LAUNCHER_ENHANCEMENTS_PAGE") != nullptr && !mEnhancementsPageTestSet) { // test hook
             mEnhancementsPageTestSet = true;
-            mEnhancementsPage = std::clamp(atoi(getenv("PORT_LAUNCHER_ENHANCEMENTS_PAGE")), 0, 2);
+            mEnhancementsPage = std::clamp(atoi(getenv("PORT_LAUNCHER_ENHANCEMENTS_PAGE")), 0, 3);
         }
         {
-            const int p = Choice("enh-page", { "Quality of Life", "Gameplay", "Stat Exp" }, mEnhancementsPage, lx, y + 56, 110);
+            const int p = Choice("enh-page", { "Quality of Life", "Gameplay", "Stat Exp", "Aesthetics" }, mEnhancementsPage, lx, y + 56, 110);
             if (p >= 0) mEnhancementsPage = p;
         }
         if (mEnhancementsPage == 2) {
@@ -2465,6 +2465,15 @@ class LauncherWindow : public Ship::GuiWindow {
             return c;
         };
         int c;
+        if (mEnhancementsPage == 3) { // Aesthetics: how the Pokémon look
+            c = row("GSC shiny colours", "gsc-shiny",
+                    "Shiny Pokémon take the colours of their Gold, Silver and Crystal shiny palettes instead of\n"
+                    "Stadium 2's hue turn (a red Scyther). Needs a Gold, Silver or Crystal cart in a Transfer Pak\n"
+                    "slot: the palettes are read from it. Off by default.",
+                    Port_Enh_GscShinyEnabled() != 0);
+            if (c >= 0) Port_Enh_SetGscShinyEnabled(c == 0);
+            return;
+        }
         if (mEnhancementsPage == 1) {
             c = row("Continues glitch fix", "continues",
                     "In a Stadium cup, \"Continue w/o suspending\" uses up a continue as Continue does, so a\n"
@@ -2511,12 +2520,6 @@ class LauncherWindow : public Ship::GuiWindow {
                     "and Crystal. The original checks the item of the last move's target that turn instead.",
                     Port_Enh_FocusBandFutureSightFixEnabled() != 0);
             if (c >= 0) Port_Enh_SetFocusBandFutureSightFixEnabled(c == 0);
-            c = row("GSC shiny colours", "gsc-shiny",
-                    "Shiny Pokémon take the colours of their Gold, Silver and Crystal shiny palettes instead of\n"
-                    "Stadium 2's hue turn (a red Scyther). Needs a Gold, Silver or Crystal cart in a Transfer Pak\n"
-                    "slot: the palettes are read from it. Off by default.",
-                    Port_Enh_GscShinyEnabled() != 0);
-            if (c >= 0) Port_Enh_SetGscShinyEnabled(c == 0);
             return;
         }
         c = row("Order queueing", "queue",
@@ -3712,7 +3715,7 @@ class LauncherWindow : public Ship::GuiWindow {
     bool mEnhancementsTestOpened = false;
     int mGraphicsTab = 0;                // the Graphics panel's tab: 0 Picture, 1 Font
     bool mGraphicsTabTestSet = false;
-    int mEnhancementsPage = 0;           // the Enhancements panel's page: 0 quality of life, 1 gameplay, 2 Stat Exp
+    int mEnhancementsPage = 0;           // the Enhancements panel's page: 0 quality of life, 1 gameplay, 2 Stat Exp, 3 aesthetics
     bool mEnhancementsPageTestSet = false;
     bool mContinueWarning = false;       // the continues glitch warning replaces the panel's rows
     bool mSoundTestOpened = false;
