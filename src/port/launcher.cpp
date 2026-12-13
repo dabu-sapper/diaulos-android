@@ -3111,6 +3111,7 @@ class LauncherWindow : public Ship::GuiWindow {
         }
         label += "##language";
         if (Button(label.c_str(), x + 58, y, 150, 26)) {
+            mRomsBeside = Port::FindLanguageRomsBeside(s.rom); // (looked for when the menu opens, not every frame)
             ImGui::OpenPopup("##language-menu");
         }
         if (ImGui::IsItemHovered()) {
@@ -3118,7 +3119,8 @@ class LauncherWindow : public Ship::GuiWindow {
                                   ? "This ROM is not one the port knows: the game stays in English. Use the original "
                                     "Spanish, French, German, Italian or Japanese Stadium 2 dump (.z64)."
                                   : "ROM: the official text, signs and announcer from that country's Stadium 2 ROM "
-                                    "(the game still runs from the US ROM). AI: an AI translation of the US text. "
+                                    "(the game still runs from the US ROM; the menu lists those next to the US ROM). AI: an AI "
+                                    "translation of the US text. "
                                     "The game's Options > VOICE picks the announcer among the Stadium 2 ROMs next to "
                                     "the US ROM or this one.");
         }
@@ -3146,15 +3148,30 @@ class LauncherWindow : public Ship::GuiWindow {
                 }
             }
             ImGui::Separator();
-            const std::string romItem = code.empty() ? std::string("Load a language ROM...")
-                                                     : native(code) + " (ROM): change...";
-            if (ImGui::MenuItem(romItem.c_str(), nullptr, !code.empty())) {
+            // the language ROMs in the US ROM's folder, then any other file (the same choices the VOICE row offers)
+            bool listed = false;
+            for (const auto& [c, path] : mRomsBeside) {
+                const bool on = !code.empty() && fs::u8path(s.languageRom) == fs::u8path(path);
+                listed = listed || on;
+                if (ImGui::MenuItem((native(c) + " (ROM)##" + path).c_str(), nullptr, on)) {
+                    s.languageRom = path;
+                    mChanged = true;
+                }
+                if (ImGui::IsItemHovered()) {
+                    ImGui::SetTooltip("%s", path.c_str());
+                }
+            }
+            const std::string romItem = code.empty() || listed ? std::string("Load a language ROM...")
+                                                               : native(code) + " (ROM): change...";
+            if (ImGui::MenuItem(romItem.c_str(), nullptr, !code.empty() && !listed)) {
                 Pick(&s.languageRom, false, kRomFilter, 2);
             }
             ImGui::SetWindowFontScale(1.0f);
             ImGui::EndPopup();
         }
     }
+
+    std::vector<std::pair<std::string, std::string>> mRomsBeside; // the language ROMs beside the US ROM (code, path)
 
     // The first-boot language prompt (TRANSLATION.md, Language Selection Procedure), in the system language and the
     // game's: once the Stadium 2 ROM is loaded, when the system language differs from the game's and the port has
