@@ -22,6 +22,7 @@
 #include "app_file.h"
 #include "launcher_files.h"
 #include "gb_cart_art.h"
+#include "enhancements/gsc_shiny.h"
 #include "launcher_reliability.h"
 #include "graphics_advisor.h"
 #include "port_platform.h"
@@ -2510,6 +2511,12 @@ class LauncherWindow : public Ship::GuiWindow {
                     "and Crystal. The original checks the item of the last move's target that turn instead.",
                     Port_Enh_FocusBandFutureSightFixEnabled() != 0);
             if (c >= 0) Port_Enh_SetFocusBandFutureSightFixEnabled(c == 0);
+            c = row("GSC shiny colours", "gsc-shiny",
+                    "Shiny Pokémon take the colours of their Gold, Silver and Crystal shiny palettes instead of\n"
+                    "Stadium 2's hue turn (a red Scyther). Needs a Gold, Silver or Crystal cart in a Transfer Pak\n"
+                    "slot: the palettes are read from it. Off by default.",
+                    Port_Enh_GscShinyEnabled() != 0);
+            if (c >= 0) Port_Enh_SetGscShinyEnabled(c == 0);
             return;
         }
         c = row("Order queueing", "queue",

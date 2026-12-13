@@ -83,6 +83,7 @@ set(PORT_MAIN_SOURCES
   # the hippodrome-utils enhancements' settings and side files (the game-side parts are with the game code below)
   src/port/enhancements/enhancements.cpp
   src/port/enhancements/summary_bars.cpp
+  src/port/enhancements/gsc_shiny.cpp
   src/port/enhancements/memory_screen.cpp
   src/port/enhancements/seed_entry.cpp
   src/port/enhancements/game_glyphs.cpp
