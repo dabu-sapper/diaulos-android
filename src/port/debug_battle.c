@@ -31,6 +31,7 @@
 #include "229E0.h"
 
 #include "enhancements/enhancements.h"
+#include "DiaulosPort.h"
 
 #define ROW_SIZE 0x98
 #define TEXT_CLASSES 0x29      // trainer classes (row byte 0 - 1)
@@ -156,9 +157,14 @@ static s32 sTop;
 static s32 sRound2;
 static s32 sActive;
 static Entry sPlaying;
+static s32 sMoveDebug; // the battle is Move Debug's (debug_move.c)
 
 s32 Port_BattleDebug_Active(void) {
     return sActive;
+}
+
+s32 Port_MoveDebug_Active(void) {
+    return sActive && sMoveDebug;
 }
 
 // ---- the list ----
@@ -457,6 +463,23 @@ static s32 Pick(void) {
 // the Cup format's loader, which leaves the game's files alone).
 void* Port_BattleDebug_LoadTable(void* archive, s32 file) {
     u8* table;
+    if (sActive && sMoveDebug) {
+        // Move Debug: the classroom's first pair (the student's row, then the opponent's), both teams rewritten
+        u8* game = Port_GlcCup_LoadTable(archive, file);
+        if (game == NULL || game[0] < 2) {
+            return game;
+        }
+        table = main_pool_alloc(4 + 3 * ROW_SIZE, 0);
+        if (table == NULL) {
+            return game;
+        }
+        memcpy(table, game, 4 + 2 * ROW_SIZE);
+        memset(table + 4 + 2 * ROW_SIZE, 0xFF, ROW_SIZE);
+        table[0] = 2;
+        Port_MoveDebug_WriteTeam(table + 4);
+        Port_MoveDebug_WriteTeam(table + 4 + ROW_SIZE);
+        return table;
+    }
     if (!sActive || file != DEBUG_TABLE || sPlaying.extra < 0) {
         return Port_GlcCup_LoadTable(archive, file);
     }
@@ -624,7 +647,7 @@ static void Play(const Entry* e) {
         case 8: // after the battle
             Audio_SetModeBlocking(0xA, 0, 0);
             state = 0;
-            if (func_8006C644() != 0) {
+            if (!sMoveDebug && func_8006C644() != 0) { // (Move Debug goes straight back to its picker)
                 s32 result = Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 0x10,
                                                   fragment20_ROM_START, fragment21_ROM_START, 2,
                                                   (uintptr_t)context->unk_2C);
@@ -644,6 +667,24 @@ static void Play(const Entry* e) {
     sActive = 0;
     main_pool_pop_state(0x62747063);
     Audio_SetModeBlocking(2, 0, 0); // the debug menu's (Game_Thread state 11)
+}
+
+// Move Debug (debug_move.c): the Academy's first classroom battle, whose two teams battle prep's table load rewrites
+// (Port_MoveDebug_WriteTeam); no team entry, no screen after the battle.
+void Port_BattleDebug_PlayMoveDebug(void) {
+    Entry e;
+    s32 round2 = sRound2;
+
+    memset(&e, 0, sizeof e);
+    e.code = MODE_ACADEMY;
+    e.gym = ACADEMY_FIRST_ROOM;
+    e.row = 0;
+    e.extra = -1;
+    sRound2 = 0;
+    sMoveDebug = 1;
+    Play(&e);
+    sMoveDebug = 0;
+    sRound2 = round2;
 }
 
 void Port_BattleDebug_Run(void) {

@@ -2828,6 +2828,9 @@ void func_8413D37C(void) {
             func_8413584C(0x14U);
             D_8419A0A2 = 1;
         }
+        if ((D_8419A0A3 == 0) && (D_84195278 != 7) && Port_MoveDebug_WantsExit()) { // PORT: the debug menu's Move Debug: L + R end its battle (src/port/debug_move.c)
+            func_8413584C(0x14U);
+        }
     } while (D_84186150 != 0);
     Port_EnhBattleEnd(); // PORT: summary cards (src/port/enhancements/battle_cards.c)
     func_84134944();

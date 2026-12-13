@@ -25,5 +25,9 @@ void PortCheat_BattleFrame(void);
 void PortCheat_BattleStart(void);
 // Perfect stats / Opponent minimum stats: the battle stats of the Pokémon coming in on the side.
 void PortCheat_InitStats(int32_t side);
+// The debug menu's Move Debug (debug_move.c): its battle runs (the cheats above then work for both sides); L + R
+// held together end it.
+int Port_MoveDebug_Active(void);
+int Port_MoveDebug_WantsExit(void);
 
 #endif

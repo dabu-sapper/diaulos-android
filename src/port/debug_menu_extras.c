@@ -4,6 +4,7 @@
 #include "DiaulosPort.h"
 
 extern void Port_BattleDebug_Run(void); // debug_battle.c
+extern void Port_MoveDebug_Run(void);   // debug_move.c
 
 typedef struct DebugMenuExtra {
     const char* name;
@@ -12,6 +13,7 @@ typedef struct DebugMenuExtra {
 
 static const DebugMenuExtra sExtras[] = {
     { "Battle Debug", Port_BattleDebug_Run },
+    { "Move Debug", Port_MoveDebug_Run },
 };
 
 #define EXTRA_COUNT ((int)(sizeof(sExtras) / sizeof(sExtras[0])))
