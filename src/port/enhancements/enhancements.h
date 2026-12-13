@@ -253,6 +253,8 @@ namespace Port {
 // A port string (translation/port.csv) in the language of column `lang` (en, es, jp, pt, de, ko, fr, it), the English
 // cell when that one is empty, the id when the table has no such row. Kept for the whole run.
 const char* PortString(const char* id, const char* lang);
+// The same, nullptr when the table has no such row or its cells are empty
+const char* FindPortString(const char* id, const char* lang);
 std::string PortStringColumn(const char* lang); // every cell of a port.csv column (port_text.cpp)
 } // namespace Port
 #endif

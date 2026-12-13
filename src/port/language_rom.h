@@ -24,6 +24,9 @@ const char* IdentifyLanguageRom(const std::string& path);
 // game reads it at PORT_TEXT_ARCHIVE_BASE. "" when done, else why not. Only without a language ROM (an official ROM
 // comes first).
 std::string LoadTextTranslation(const char* lang);
+// Finds the announcers the player provided (the language ROM, European ROMs beside it or the US ROM `usRom`) and
+// loads the chosen one (gPort.Announcer; PORT_ANNOUNCER=<en|es|de|fr|it>). After LoadLanguageRom.
+void LoadAnnouncer(const std::string& usRom);
 } // namespace Port
 
 extern "C" {
@@ -45,12 +48,20 @@ int Port_LangRomRead(uint32_t off, void* dst, size_t n);
 // The 19-word ROM table (36220.c, host order): the text archive and the archives of pictures with words on them are
 // pointed at the language ROM's
 void Port_LangRomPatchRomTable(int32_t* table, int count);
-// Before the audio tables are swapped to host order (14640.c): the sequence, sound font and sample bank tables and
-// the sequence-to-font table, still big-endian, become the language ROM's
-void Port_LangRomPatchAudioTables(uint8_t* seqTable, uint8_t* fontTable, uint8_t* sampleTable, uint8_t* seqFontTable);
-// The cartridge address the sequence (0), sound font (1) and sample bank (2) tables count from: the US one given, or
-// the language ROM's
-uint32_t Port_LangRomAudioBase(int kind, uint32_t usBase);
+// The announcer (the voice sample banks and sound fonts 5, 6, 8, and the comment lists) can come from any European
+// ROM the player provided, apart from the text. Before the audio tables are swapped to host order (14640.c): the
+// announcer's entries in the big-endian font and sample bank tables point at the chosen announcer
+void Port_LangRomPatchAudioTables(uint8_t* fontTable, uint8_t* sampleTable);
+// On the audio thread (14640.c): 1 when the announcer was switched, with the cartridge addresses and sizes of its
+// fonts and banks 5, 6, 8 (the loaded fonts are then read again)
+int Port_AnnouncerTakeSwitch(uint32_t* font, uint32_t* fontSize, uint32_t* bank, uint32_t* bankSize);
+// The Options' VOICE row (fragment22_14B090.c): the announcer languages provided (1: English alone), the current
+// one, a choice's name as game text in capitals, the switch; and the current one's code (en, es, de, fr, it)
+int Port_AnnouncerCount(void);
+int Port_AnnouncerChoice(void);
+const char* Port_AnnouncerName(int choice);
+void Port_AnnouncerSet(int choice);
+const char* Port_AnnouncerCode(void);
 
 // The Options screen's Language row (fragment22_14B090.c): the choices (the language ROM's language alone, else
 // English and the AI translations), the current one, the label and names as game text in capitals, and the switch

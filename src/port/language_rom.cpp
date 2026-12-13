@@ -7,15 +7,19 @@
 #include "Engine.h"
 
 #include <algorithm>
+#include <atomic>
+#include <filesystem>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <map>
+#include <mutex>
 #include <set>
 #include <vector>
 
 namespace Port {
 const char* PortString(const char* id, const char* lang); // port_text.cpp
+const char* FindPortString(const char* id, const char* lang);
 std::string PortStringColumn(const char* lang);           // port_text.cpp
 }
 
@@ -69,9 +73,11 @@ constexpr LanguageRomInfo kLanguageRoms[] = {
     // Pokemon Stadium 2 (Italy), NP3I
     { "it", "4926db649c76521f61ae51c13e452a2c8001354c", 0x4385C0, 0x86CA0, 0x87270, 0x87360, 0x87C00, 0x1366F60,
       0x4AE3F0, 0x510780, 0x80097580, 0x92AD0, 0xA07BF },
-    // Pokemon Stadium 2 (Japan), NP3J ("jp": translation/port.csv's column): text, worded pictures and fonts (its audio
-    // tables differ: the announcer stays English). The Game Boy character table stays the US one.
-    { "jp", "05682e60b13479ca1c54656e5a5b1ee6d099c1a4", 0x436470, 0, 0, 0, 0, 0, 0, 0, 0x80097380, 0, 0xA1C5F,
+    // Pokemon Stadium 2 (Japan), NP3J ("jp": translation/port.csv's column): text, worded pictures and fonts, and the
+    // announcer (its font and bank tables give fonts 5, 6, 8 the US offsets and sizes; its comment lists are the US
+    // ones but for one extra line; the sequence tables are not used). The Game Boy character table stays the US one.
+    { "jp", "05682e60b13479ca1c54656e5a5b1ee6d099c1a4", 0x436470, 0x88240, 0x88810, 0, 0, 0, 0x4C1C80, 0x5240A0,
+      0x80097380, 0x94070, 0xA1C5F,
       { 0xA2057, 0xA2157 }, 0x4364C0, 0x4365F0, 0x45B640 },
 };
 
@@ -96,8 +102,6 @@ std::string gTextLang;
 
 std::vector<uint8_t> gLangRom;
 const LanguageRomInfo* gLang = nullptr;
-uint32_t gBanksSeen = 0; // sample banks read from the language ROM so far (the log line)
-bool gLangAudio = false; // the announcer too (the audio tables matched the US ones)
 
 // The game draws with a language ROM's Japanese font (EUC-JP text, 47580.c mode 0)
 bool JapaneseFont() {
@@ -437,8 +441,7 @@ std::string Port::LoadLanguageRom(const char* path) {
         if (sha1 == info.sha1) {
             gLangRom = std::move(rom);
             gLang = &info;
-            gLangAudio = info.fontTable != 0;
-            fprintf(stderr, "[language] %s ROM %s: text and announcer from it\n", info.code, path);
+            fprintf(stderr, "[language] %s ROM %s: text from it\n", info.code, path);
             return "";
         }
     }
@@ -471,12 +474,7 @@ std::vector<CommentList> ParseCommentLists(const uint8_t* block, uint32_t size) 
 // of the language ROM's list for the same comment: the one sharing the most sound ids with it. The Spanish, French
 // and Italian blocks have the US layout (a list or two is a line longer or shorter); the German one is ordered
 // differently and drops one comment, whose US list is emptied (count 0: no line, as in the German game).
-void RemapCommentLists() {
-    uint8_t* us = (uint8_t*)Lift_Resolve(kCommentLists);
-    if (us == nullptr || gLang->commentLists + kCommentListsSize > gLangRom.size()) {
-        return;
-    }
-    const uint8_t* lang = gLangRom.data() + gLang->commentLists;
+void RemapCommentLists(uint8_t* us, const uint8_t* lang, const char* code) {
     const std::vector<CommentList> usLists = ParseCommentLists(us, kCommentListsSize);
     const std::vector<CommentList> langLists = ParseCommentLists(lang, kCommentListsSize);
     int emptied = 0, cut = 0;
@@ -515,7 +513,7 @@ void RemapCommentLists() {
     }
     if (emptied != 0 || cut != 0) {
         fprintf(stderr, "[language] announcer comments: %d US lists have no %s line, %d lists shortened\n", emptied,
-                gLang->code, cut);
+                code, cut);
     }
 }
 
@@ -779,7 +777,13 @@ void SetNameOrders() {
 
 } // namespace
 
+namespace {
+void AnnouncerAfterLift(); // the announcer's comment lists (below)
+int AnnouncerRead(uint32_t off, void* dst, size_t n);
+} // namespace
+
 extern "C" void Port_LangRomPatchResident(void) {
+    AnnouncerAfterLift();
     SetNameOrders();
     if (gLang == nullptr && !gTextLang.empty()) {
         SetTextGbCharTable();
@@ -791,19 +795,6 @@ extern "C" void Port_LangRomPatchResident(void) {
     void* target = Lift_Resolve(gLang->gbCharTable);
     if (table != nullptr && target != nullptr) {
         *table = target;
-    }
-    // the audio tables must have as many entries as the US ones (checked again when the sound driver starts)
-    for (const auto& t : { std::pair<uint32_t, uint32_t>{ 0x80086420, gLang->seqTable },
-                           { 0x80085D60, gLang->fontTable }, { 0x80086330, gLang->sampleTable } }) {
-        const uint8_t* usTable = (const uint8_t*)Lift_Resolve(t.first);
-        if (usTable == nullptr || Be16(usTable) != Be16(gLangRom.data() + t.second)) {
-            fprintf(stderr, "[language] the %s ROM's audio tables differ from the US ones: announcer stays English\n",
-                    gLang->code);
-            gLangAudio = false;
-        }
-    }
-    if (gLangAudio) {
-        RemapCommentLists();
     }
 }
 
@@ -829,6 +820,9 @@ extern "C" const char* Port_LangRomCode(void) {
 }
 
 extern "C" int Port_LangRomRead(uint32_t off, void* dst, size_t n) {
+    if (AnnouncerRead(off, dst, n)) {
+        return 1;
+    }
     if (!gTextArchive.empty() && off >= PORT_TEXT_ARCHIVE_BASE && off - PORT_TEXT_ARCHIVE_BASE < gTextArchive.size()) {
         const size_t at = off - PORT_TEXT_ARCHIVE_BASE;
         memcpy(dst, gTextArchive.data() + at, std::min(n, gTextArchive.size() - at));
@@ -842,19 +836,6 @@ extern "C" int Port_LangRomRead(uint32_t off, void* dst, size_t n) {
         return 0;
     }
     memcpy(dst, gLangRom.data() + at, std::min(n, gLangRom.size() - at));
-    // the log names each sample bank the first time the sound driver reads from it (the announcer's are 5, 6 and 8)
-    if (gLangAudio && at >= gLang->sampleBase) {
-        const uint8_t* table = gLangRom.data() + gLang->sampleTable;
-        const int banks = std::min<int>((int16_t)Be16(table), 32);
-        for (int i = 0; i < banks; i++) {
-            const uint32_t start = gLang->sampleBase + Be32(table + 16 + i * 16);
-            const uint32_t size = Be32(table + 16 + i * 16 + 4);
-            if (at >= start && at < start + size && !(gBanksSeen & (1u << i))) {
-                gBanksSeen |= 1u << i;
-                fprintf(stderr, "[language] sample bank %d read from the %s ROM\n", i, gLang->code);
-            }
-        }
-    }
     return 1;
 }
 
@@ -869,58 +850,6 @@ extern "C" void Port_LangRomPatchRomTable(int32_t* table, int count) {
         if (entry < count) {
             table[entry] = (int32_t)(PORT_LANGUAGE_ROM_BASE + Be32(gLangRom.data() + gLang->romTable + entry * 4));
         }
-    }
-}
-
-extern "C" void Port_LangRomPatchAudioTables(uint8_t* seqTable, uint8_t* fontTable, uint8_t* sampleTable,
-                                             uint8_t* seqFontTable) {
-    if (gLang == nullptr || !gLangAudio) {
-        return;
-    }
-    const uint8_t* rom = gLangRom.data();
-    struct {
-        const char* name;
-        uint8_t* us;
-        uint32_t lang;
-    } tables[] = { { "sequence", seqTable, gLang->seqTable },
-                   { "sound font", fontTable, gLang->fontTable },
-                   { "sample bank", sampleTable, gLang->sampleTable } };
-    // The US code picks sequences, fonts and banks by number, so the language ROM's tables must have as many entries
-    for (const auto& t : tables) {
-        if (Be16(rom + t.lang) != Be16(t.us)) {
-            fprintf(stderr, "[language] the %s ROM's %s table has %d entries, the US one %d: announcer stays English\n",
-                    gLang->code, t.name, Be16(rom + t.lang), Be16(t.us));
-            gLangAudio = false; // the text stays the language ROM's
-            return;
-        }
-    }
-    const int sequences = (int16_t)Be16(seqTable);
-    const size_t usSeqFonts = SeqFontTableSize(seqFontTable, 0x10000, sequences);
-    const size_t langSeqFonts = SeqFontTableSize(rom + gLang->seqFontTable, 0x10000, sequences);
-    for (const auto& t : tables) {
-        memcpy(t.us, rom + t.lang, AudioTableSize(t.us));
-    }
-    if (usSeqFonts != 0 && usSeqFonts == langSeqFonts) {
-        memcpy(seqFontTable, rom + gLang->seqFontTable, usSeqFonts);
-    } else {
-        fprintf(stderr, "[language] sequence font tables differ in size (%zu, %zu): the US one stays\n", usSeqFonts,
-                langSeqFonts);
-    }
-}
-
-extern "C" uint32_t Port_LangRomAudioBase(int kind, uint32_t usBase) {
-    if (gLang == nullptr || !gLangAudio) {
-        return usBase;
-    }
-    switch (kind) {
-        case 0:
-            return PORT_LANGUAGE_ROM_BASE + gLang->seqBase;
-        case 1:
-            return PORT_LANGUAGE_ROM_BASE + gLang->fontBase;
-        case 2:
-            return PORT_LANGUAGE_ROM_BASE + gLang->sampleBase;
-        default:
-            return usBase;
     }
 }
 
@@ -1041,4 +970,360 @@ extern "C" uint32_t Port_TextWideCodepoint(uint8_t lead, uint8_t trail) {
     if (lead < kWideLead || lead >= 0x90 || trail < 0x80) return 0;
     const size_t index = (size_t)(lead - kWideLead) * 0x80 + (trail - 0x80);
     return index < gWide.size() ? gWide[index] : 0;
+}
+
+// ---- the announcer's language (the Options' VOICE row) ---------------------------------------------------------------
+//
+// The announcer is the voice sample banks 5, 6 and 8 and the sound fonts 5, 6 and 8 that play them, plus the lists the
+// game draws its comments from (290C0.c D_80091B90). Any European or Japanese ROM the player provided brings its
+// announcer. Its fonts and banks are copied into a cartridge window of their own (kAnnouncerWindow, two of them, so a
+// switch never overwrites bytes the sound driver may still be reading) and the US tables' entries for them point
+// there: the sequences, the other fonts and the music stay the US ones (the European ROMs' sequences are timed for
+// 50 Hz). The text and the announcer are chosen apart: the language ROM picks the text, the VOICE row the announcer
+// (by default the language ROM's, else English).
+//
+// "Provided": the launcher's language ROM and every European or Japanese Stadium 2 ROM in the folder of the US ROM or
+// of the language ROM (PORT_ANNOUNCER_ROMS=<path>[;<path>...] adds files). Each is checked by its SHA-1 when it is
+// first used.
+
+extern "C" const char* CVarGetString(const char* name, const char* defaultValue);
+
+namespace {
+
+constexpr uint32_t kUsFontBase = 0x4AD450;   // D_4AD450 (14640.c)
+constexpr uint32_t kUsSampleBase = 0x50F7E0; // D_50F7E0
+constexpr int kAnnouncerEntries[3] = { 5, 6, 8 };
+constexpr uint32_t kAnnouncerWindow[2] = { 0x08000000u, 0x0A000000u };
+constexpr uint32_t kAnnouncerWindowSize = 0x02000000u;
+constexpr uint32_t kRomSize = 0x04000000u;
+// Languages in the project's order (en, es, jp, pt, de, ko, fr, it) that have an announcer
+constexpr const char* kAnnouncerOrder[] = { "en", "es", "jp", "de", "fr", "it" };
+
+struct AnnouncerRom {
+    std::string code, path;
+};
+std::vector<AnnouncerRom> gAnnouncerRoms; // the choices; [0] is English (the US ROM)
+
+struct AnnouncerSlot {
+    std::string code;
+    std::vector<uint8_t> bytes;  // fonts then banks, seen at kAnnouncerWindow[slot]
+    uint32_t font[3], fontSize[3], bank[3], bankSize[3]; // cartridge addresses
+    std::vector<uint8_t> commentLists;
+};
+AnnouncerSlot gAnnouncerSlots[2];
+// Window in use by the sound driver (-1: the US announcer) and the one it is to switch to; the switch itself happens on
+// the audio thread (Port_AnnouncerTakeSwitch), the loading on the game thread
+std::atomic<int> gAnnouncerApplied{ -1 };
+std::atomic<int> gAnnouncerTarget{ -1 };
+std::atomic<int> gAnnouncerPending{ 0 };
+std::mutex gAnnouncerLock; // a switch being loaded vs the audio thread taking one
+std::string gAnnouncerCode = "en";
+bool gAnnouncerTablesSeen = false;
+uint32_t gUsFont[3], gUsFontSize[3], gUsBank[3], gUsBankSize[3];
+std::vector<uint8_t> gUsCommentLists;
+
+std::string PathUtf8(const std::filesystem::path& p) {
+    const auto u8 = p.u8string();
+    return std::string(u8.begin(), u8.end());
+}
+
+const LanguageRomInfo* AudioInfo(const std::string& code) {
+    for (const LanguageRomInfo& info : kLanguageRoms) {
+        if (code == info.code && info.fontTable != 0) return &info;
+    }
+    return nullptr;
+}
+
+// The language of a European or Japanese Stadium 2 ROM (big-endian .z64) by its header's game code, "" otherwise
+std::string HeaderLanguage(const std::filesystem::path& path) {
+    std::error_code ec;
+    if (!std::filesystem::is_regular_file(path, ec) || std::filesystem::file_size(path, ec) != kRomSize) return "";
+    FILE* f = Port::OpenFileUtf8(PathUtf8(path).c_str(), "rb");
+    if (f == nullptr) return "";
+    uint8_t head[0x40] = {};
+    const size_t got = fread(head, 1, sizeof head, f);
+    fclose(f);
+    if (got != sizeof head || Be32(head) != 0x80371240u || memcmp(head + 0x3B, "NP3", 3) != 0) return "";
+    switch (head[0x3E]) {
+        case 'S': return "es";
+        case 'J': return "jp";
+        case 'D': return "de";
+        case 'F': return "fr";
+        case 'I': return "it";
+        default: return "";
+    }
+}
+
+void FindAnnouncerRoms(const std::string& usRom) {
+    std::map<std::string, std::string> found;
+    auto consider = [&](const std::filesystem::path& p) {
+        const std::string code = HeaderLanguage(p);
+        if (!code.empty() && found.find(code) == found.end()) found[code] = PathUtf8(p);
+    };
+    std::vector<std::filesystem::path> dirs;
+    if (const char* lang = getenv("PORT_LANGUAGE_ROM"); lang != nullptr && lang[0] != '\0') {
+        consider(std::filesystem::u8path(lang)); // the launcher's language ROM first
+        dirs.push_back(std::filesystem::u8path(lang).parent_path());
+    }
+    if (const char* extra = getenv("PORT_ANNOUNCER_ROMS"); extra != nullptr) {
+        std::string list = extra;
+        for (size_t at = 0; at <= list.size();) {
+            const size_t end = std::min(list.find(';', at), list.size());
+            if (end > at) consider(std::filesystem::u8path(list.substr(at, end - at)));
+            at = end + 1;
+        }
+    }
+    if (!usRom.empty()) dirs.push_back(std::filesystem::u8path(usRom).parent_path());
+    for (const auto& dir : dirs) {
+        std::error_code ec;
+        for (auto it = std::filesystem::directory_iterator(dir.empty() ? "." : dir, ec);
+             !ec && it != std::filesystem::directory_iterator(); it.increment(ec)) {
+            consider(it->path());
+        }
+    }
+    gAnnouncerRoms = { { "en", usRom } };
+    for (const char* code : kAnnouncerOrder) {
+        if (auto it = found.find(code); it != found.end()) gAnnouncerRoms.push_back({ code, it->second });
+    }
+}
+
+// Copies `code`'s announcer into window `slot`; "" when done, else why not
+std::string LoadAnnouncerSlot(const AnnouncerRom& rom, int slot) {
+    const LanguageRomInfo* info = AudioInfo(rom.code);
+    if (info == nullptr) return "no announcer";
+    FILE* f = Port::OpenFileUtf8(rom.path.c_str(), "rb");
+    if (f == nullptr) return "cannot be read";
+    std::vector<uint8_t> data(kRomSize);
+    const size_t got = fread(data.data(), 1, data.size(), f);
+    fclose(f);
+    if (got != data.size() || Port::Sha1Hex(data.data(), data.size()) != info->sha1) return "is not a ROM the port knows";
+    AnnouncerSlot& s = gAnnouncerSlots[slot];
+    s.code = rom.code;
+    s.bytes.clear();
+    auto take = [&](uint32_t table, uint32_t base, int entry, uint32_t* addr, uint32_t* size) {
+        const uint8_t* e = data.data() + table + 16 + entry * 16;
+        const uint32_t at = base + Be32(e), n = Be32(e + 4);
+        if (at + n > data.size() || s.bytes.size() + n > kAnnouncerWindowSize) return false;
+        *addr = kAnnouncerWindow[slot] + (uint32_t)s.bytes.size();
+        *size = n;
+        s.bytes.insert(s.bytes.end(), data.begin() + at, data.begin() + at + n);
+        s.bytes.resize((s.bytes.size() + 15) & ~(size_t)15);
+        return true;
+    };
+    for (int i = 0; i < 3; i++) {
+        if (!take(info->fontTable, info->fontBase, kAnnouncerEntries[i], &s.font[i], &s.fontSize[i]) ||
+            !take(info->sampleTable, info->sampleBase, kAnnouncerEntries[i], &s.bank[i], &s.bankSize[i])) {
+            return "has an audio table the port does not expect";
+        }
+    }
+    s.commentLists.assign(data.begin() + info->commentLists, data.begin() + info->commentLists + kCommentListsSize);
+    return "";
+}
+
+// The comment lists for the announcer in use: the US ones, or the US lists given that language's lines
+void ApplyCommentLists() {
+    uint8_t* us = (uint8_t*)Lift_Resolve(kCommentLists);
+    if (us == nullptr || gUsCommentLists.empty()) return;
+    memcpy(us, gUsCommentLists.data(), kCommentListsSize);
+    const int target = gAnnouncerTarget.load();
+    if (target >= 0) RemapCommentLists(us, gAnnouncerSlots[target].commentLists.data(), gAnnouncerSlots[target].code.c_str());
+}
+
+void AnnouncerAfterLift() {
+    if (const uint8_t* us = (const uint8_t*)Lift_Resolve(kCommentLists); us != nullptr && gUsCommentLists.empty()) {
+        gUsCommentLists.assign(us, us + kCommentListsSize);
+    }
+    ApplyCommentLists();
+}
+
+int AnnouncerRead(uint32_t off, void* dst, size_t n) {
+    for (int slot = 0; slot < 2; slot++) {
+        const AnnouncerSlot& s = gAnnouncerSlots[slot];
+        if (off >= kAnnouncerWindow[slot] && off - kAnnouncerWindow[slot] < kAnnouncerWindowSize) {
+            const size_t at = off - kAnnouncerWindow[slot];
+            if (at < s.bytes.size()) memcpy(dst, s.bytes.data() + at, std::min(n, s.bytes.size() - at));
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// Switches to choice `code` (its bytes in the free window), "" when done
+std::string SwitchAnnouncer(const std::string& code) {
+    if (code == gAnnouncerCode) return "";
+    std::lock_guard<std::mutex> lock(gAnnouncerLock);
+    int target = -1;
+    if (code != "en") {
+        auto rom = std::find_if(gAnnouncerRoms.begin(), gAnnouncerRoms.end(), [&](const AnnouncerRom& r) { return r.code == code; });
+        if (rom == gAnnouncerRoms.end()) return "not provided";
+        target = gAnnouncerApplied.load() == 0 ? 1 : 0; // (the window the sound driver is not reading)
+        if (const std::string error = LoadAnnouncerSlot(*rom, target); !error.empty()) {
+            const std::string why = rom->path + " " + error;
+            gAnnouncerRoms.erase(rom);
+            return why;
+        }
+    }
+    gAnnouncerCode = code;
+    gAnnouncerTarget = target;
+    gAnnouncerPending = 1;
+    ApplyCommentLists();
+    fprintf(stderr, "[language] announcer: %s\n", code.c_str());
+    return "";
+}
+
+} // namespace
+
+void Port::LoadAnnouncer(const std::string& usRom) {
+    FindAnnouncerRoms(usRom);
+    // the choice kept from the VOICE row, else the language ROM's announcer, else English
+    std::string want = CVarGetString("gPort.Announcer", "");
+    if (const char* env = getenv("PORT_ANNOUNCER"); env != nullptr) want = env;
+    if (want.empty()) want = gLang != nullptr && AudioInfo(gLang->code) != nullptr ? gLang->code : "en";
+    if (const std::string error = SwitchAnnouncer(want); !error.empty()) {
+        fprintf(stderr, "[language] announcer %s: %s; English instead\n", want.c_str(), error.c_str());
+    }
+}
+
+// Before the audio tables are swapped to host order (14640.c): the US entries of the announcer's fonts and banks are
+// kept, and point at the chosen announcer's window
+extern "C" void Port_LangRomPatchAudioTables(uint8_t* fontTable, uint8_t* sampleTable) {
+    for (int i = 0; i < 3; i++) {
+        uint8_t* f = fontTable + 16 + kAnnouncerEntries[i] * 16;
+        uint8_t* b = sampleTable + 16 + kAnnouncerEntries[i] * 16;
+        gUsFont[i] = kUsFontBase + Be32(f);
+        gUsFontSize[i] = Be32(f + 4);
+        gUsBank[i] = kUsSampleBase + Be32(b);
+        gUsBankSize[i] = Be32(b + 4);
+    }
+    std::lock_guard<std::mutex> lock(gAnnouncerLock);
+    gAnnouncerTablesSeen = true;
+    const int target = gAnnouncerTarget.load();
+    gAnnouncerPending = 0;
+    gAnnouncerApplied = target;
+    if (target < 0) return;
+    const AnnouncerSlot& s = gAnnouncerSlots[target];
+    std::vector<uint8_t> v(4);
+    for (int i = 0; i < 3; i++) {
+        uint8_t* f = fontTable + 16 + kAnnouncerEntries[i] * 16;
+        uint8_t* b = sampleTable + 16 + kAnnouncerEntries[i] * 16;
+        if (s.fontSize[i] != gUsFontSize[i]) continue; // (the European and Japanese fonts all have the US sizes)
+        PutBe32(v, 0, s.font[i] - kUsFontBase); // (wraps: the table's base is added back when the driver starts)
+        memcpy(f, v.data(), 4);
+        PutBe32(v, 0, s.bank[i] - kUsSampleBase);
+        memcpy(b, v.data(), 4);
+        PutBe32(v, 0, s.bankSize[i]);
+        memcpy(b + 4, v.data(), 4);
+    }
+}
+
+// On the audio thread, once per audio frame (14640.c): when the VOICE row picked another announcer, its fonts' and
+// banks' cartridge addresses and sizes (fonts and banks 5, 6, 8; the tables are in host order then, addresses
+// absolute), and 1; else 0
+extern "C" int Port_AnnouncerTakeSwitch(uint32_t* font, uint32_t* fontSize, uint32_t* bank, uint32_t* bankSize) {
+    std::unique_lock<std::mutex> lock(gAnnouncerLock, std::try_to_lock);
+    if (!lock.owns_lock() || !gAnnouncerTablesSeen || !gAnnouncerPending.exchange(0)) return 0;
+    const int target = gAnnouncerTarget.load();
+    gAnnouncerApplied = target;
+    for (int i = 0; i < 3; i++) {
+        const AnnouncerSlot* s = target >= 0 ? &gAnnouncerSlots[target] : nullptr;
+        const bool use = s != nullptr && s->fontSize[i] == gUsFontSize[i];
+        font[i] = use ? s->font[i] : gUsFont[i];
+        fontSize[i] = gUsFontSize[i];
+        bank[i] = use ? s->bank[i] : gUsBank[i];
+        bankSize[i] = use ? s->bankSize[i] : gUsBankSize[i];
+    }
+    return 1;
+}
+
+extern "C" int Port_AnnouncerCount(void) {
+    return (int)gAnnouncerRoms.size();
+}
+
+extern "C" int Port_AnnouncerChoice(void) {
+    for (size_t i = 0; i < gAnnouncerRoms.size(); i++) {
+        if (gAnnouncerRoms[i].code == gAnnouncerCode) return (int)i;
+    }
+    return 0;
+}
+
+extern "C" const char* Port_AnnouncerCode(void) {
+    return gAnnouncerCode.c_str();
+}
+
+// Choice `choice`'s name in its own language (LANGUAGE_NATIVE_*), in capitals, as game text
+extern "C" const char* Port_AnnouncerName(int choice) {
+    static std::string names[8];
+    if (choice < 0 || choice >= (int)gAnnouncerRoms.size() || choice >= 8) return "";
+    std::string id = "LANGUAGE_NATIVE_";
+    for (char c : gAnnouncerRoms[choice].code) id += (char)toupper((unsigned char)c);
+    std::string name = Port::PortString(id.c_str(), "en");
+    if (JapaneseFont() && gAnnouncerRoms[choice].code == "jp") return "\xA4\xCB\xA4\xDB\xA4\xF3\xA4\xB4"; // にほんご
+    if (JapaneseFont()) { // (the Japanese font has no accented capitals: plain Latin letters)
+        std::string plain;
+        for (size_t i = 0; i < name.size();) {
+            const uint32_t cp = NextCodepoint(name, i);
+            plain += cp == 0xF1 ? 'n' : cp < 0x80 ? (char)cp : 'e';
+        }
+        name = plain;
+    }
+    names[choice] = GameCaps(name);
+    return names[choice].c_str();
+}
+
+// The VOICE row picked choice `choice`: the announcer switches at once and the choice is kept (gPort.Announcer)
+extern "C" void Port_AnnouncerSet(int choice) {
+    if (choice < 0 || choice >= (int)gAnnouncerRoms.size()) return;
+    const std::string code = gAnnouncerRoms[choice].code;
+    if (const std::string error = SwitchAnnouncer(code); !error.empty()) {
+        fprintf(stderr, "[language] announcer %s: %s\n", code.c_str(), error.c_str());
+        return;
+    }
+    CVarSetString("gPort.Announcer", code.c_str());
+    CVarSave();
+}
+
+// ---- the announcer's subtitles (hippodrome-utils docs/specs/SUBTITLES.md; drawn by enhancements/subtitles.c) --------
+
+// gPort.Subtitles: 0 off, 1 only when the announcer speaks another language than the text's (the default), 2 always
+extern "C" int CVarGetInteger(const char* name, int defaultValue);
+extern "C" void CVarSetInteger(const char* name, int value);
+
+extern "C" int Port_SubtitlesMode(void) {
+    const int mode = CVarGetInteger("gPort.Subtitles", 1);
+    return mode < 0 || mode > 2 ? 1 : mode;
+}
+
+extern "C" void Port_SubtitlesSetMode(int mode) {
+    CVarSetInteger("gPort.Subtitles", mode);
+    CVarSave();
+}
+
+// Line `id`'s subtitle (UTF-8) in the text's language, nullptr for none: the row SUBTITLE_ANNOUNCER_<code>_<id> when
+// that announcer says something else than the English one, else SUBTITLE_ANNOUNCER_<id> (id: four hex digits, the
+// sound id the game queues: 0x3xxx sound font 5's line xxx, 0x2xxx font 6's). nullptr too when the mode hides it.
+extern "C" const char* Port_SubtitleText(uint32_t id) {
+    const int mode = Port_SubtitlesMode();
+    const std::string text = CurrentTextLanguage();
+    if (mode == 0 || (mode == 1 && text == gAnnouncerCode)) return nullptr;
+    char row[48];
+    if (gAnnouncerCode != "en") {
+        snprintf(row, sizeof row, "SUBTITLE_ANNOUNCER_%s_%04X", gAnnouncerCode.c_str(), (unsigned)id);
+        for (char* c = row + 19; *c != '_'; c++) *c = (char)toupper((unsigned char)*c);
+        if (const char* s = Port::FindPortString(row, text.c_str())) return s;
+    }
+    snprintf(row, sizeof row, "SUBTITLE_ANNOUNCER_%04X", (unsigned)id);
+    return Port::FindPortString(row, text.c_str());
+}
+
+// The Options' Subtitles row: its label and the non-native value as game text in capitals
+extern "C" const char* Port_SubtitlesLabel(void) {
+    static std::string label;
+    label = GameCaps(Port::PortString("OPTIONS_TEXT_SUBTITLES", JapaneseFont() ? "en" : CurrentTextLanguage().c_str()));
+    return label.c_str();
+}
+
+extern "C" const char* Port_SubtitlesNonNativeName(void) {
+    static std::string name;
+    name = GameCaps(Port::PortString("OPTIONS_SUBTITLES_NON_NATIVE", JapaneseFont() ? "en" : CurrentTextLanguage().c_str()));
+    return name.c_str();
 }
