@@ -2534,6 +2534,11 @@ class LauncherWindow : public Ship::GuiWindow {
                 "learned about its trainers: their teams, the moves seen and Speed estimates. Kept beside the save.",
                 Port_Enh_TrainerMemoryEnabled() != 0);
         if (c >= 0) Port_Enh_SetTrainerMemoryEnabled(c == 0);
+        c = row("Stick as D-pad", "analog-to-digital",
+                "The analog stick also works as the D-pad in the menus, except where the game uses the stick\n"
+                "itself (mini-games, My Room's cursor) and on the hue choice card.",
+                Port_Enh_AnalogToDigitalEnabled() != 0);
+        if (c >= 0) Port_Enh_SetAnalogToDigitalEnabled(c == 0);
         {
             // three wider choices (CVar gEnhancements.HueChoice: 2 restricted, 1 unrestricted, 0 off; hue_choice.c)
             static const int kModes[3] = { 2, 1, 0 };
@@ -2547,7 +2552,7 @@ class LauncherWindow : public Ship::GuiWindow {
             // the hint beside the three wider choices (they reach past tx)
             Text(cx + 3 * 96 + 24, ry + 1,
                  "Pick each Pokémon's colour on its card in the team entry screens:\n"
-                 "L / R (15° steps) or the stick (smooth), Z for the game's own.\n"
+                 "L / R (15° steps), the stick (smooth) or the D-pad (1°), Z for the game's own.\n"
                  "Restricted: only the hues a nickname can give that species.\n"
                  "Kept in a file beside the save.",
                  gFonts.small, Theme::dim);

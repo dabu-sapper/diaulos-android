@@ -1,6 +1,7 @@
 // Settings and side files of the hippodrome-utils enhancements (enhancements.h). Stadion's enhancements.cpp, cut to
 // what Diaulos has so far.
 #include "enhancements.h"
+#include "DiaulosPort.h" // Port_StickClaim
 
 #include <libultraship/libultraship.h>
 
@@ -99,6 +100,36 @@ extern "C" int Port_Enh_SeededCupEnabled(void) {
 
 extern "C" void Port_Enh_SetSeededCupEnabled(int on) {
     SetSetting("gEnhancements.SeededChallengeCup", on);
+}
+
+extern "C" int Port_Enh_AnalogToDigitalEnabled(void) {
+    return Setting("PORT_ANALOG_TO_DIGITAL", "gEnhancements.AnalogToDigital"); // on by default
+}
+
+extern "C" void Port_Enh_SetAnalogToDigitalEnabled(int on) {
+    SetSetting("gEnhancements.AnalogToDigital", on);
+}
+
+// The stick as the D-pad (DiaulosPort.h): the axes claimed by code that reads the stick itself, for the next pad reads.
+namespace {
+int gStickClaim[2]; // pad reads left in which X (0) / Y (1) are the game's own
+} // namespace
+
+extern "C" void Port_StickClaim(int axes) {
+    // this frame's read was already taken: the next one, and one more in case a frame reads twice (as Port_LZClaim)
+    if (axes & PORT_STICK_X) gStickClaim[0] = 2;
+    if (axes & PORT_STICK_Y) gStickClaim[1] = 2;
+}
+
+extern "C" int Port_StickDpadAxes(void) {
+    int axes = PORT_STICK_X | PORT_STICK_Y;
+    for (int i = 0; i < 2; i++) {
+        if (gStickClaim[i] > 0) {
+            gStickClaim[i]--;
+            axes &= ~(i == 0 ? PORT_STICK_X : PORT_STICK_Y);
+        }
+    }
+    return Port_Enh_AnalogToDigitalEnabled() ? axes : 0;
 }
 
 // Stat Exp difficulty (STATEXP_DIFFICULTY): four bounds, each a mode CVar and its Custom value.
