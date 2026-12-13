@@ -45,8 +45,8 @@ static s32 Port_OptionsRowAt(s32 slot) {
     return slot < 2 ? slot : slot == 2 ? PORT_OPTIONS_LANGUAGE_ROW : slot - 1;
 }
 // PORT: the VOICE row (row 1, the announcer on or off) also picks the announcer's language when the player provided
-// European ROMs (language_rom.h): its values are then the languages (ENGLISH, ESPAÑOL, ...) and OFF last, instead of
-// ON and OFF. Port_VoiceRowOff is the OFF value's index.
+// European or Japanese ROMs (language_rom.h): its values are then the languages (ENGLISH, ESPAÑOL, 日本語, ...) and
+// OFF last, instead of ON and OFF. Port_VoiceRowOff is the OFF value's index.
 static s32 Port_VoiceRowLanguages(void) {
     return Port_AnnouncerCount() > 1;
 }

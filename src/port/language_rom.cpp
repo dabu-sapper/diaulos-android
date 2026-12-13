@@ -72,9 +72,11 @@ constexpr LanguageRomInfo kLanguageRoms[] = {
     // Pokemon Stadium 2 (Italy), NP3I
     { "it", "4926db649c76521f61ae51c13e452a2c8001354c", 0x4385C0, 0x86CA0, 0x87270, 0x87360, 0x87C00, 0x1366F60,
       0x4AE3F0, 0x510780, 0x80097580, 0x92AD0, 0xA07BF },
-    // Pokemon Stadium 2 (Japan), NP3J ("jp": translation/port.csv's column): text, worded pictures and fonts (its audio
-    // tables differ: the announcer stays English). The Game Boy character table stays the US one.
-    { "jp", "05682e60b13479ca1c54656e5a5b1ee6d099c1a4", 0x436470, 0, 0, 0, 0, 0, 0, 0, 0x80097380, 0, 0xA1C5F,
+    // Pokemon Stadium 2 (Japan), NP3J ("jp": translation/port.csv's column): text, worded pictures and fonts, and the
+    // announcer (its font and bank tables give fonts 5, 6, 8 the US offsets and sizes; its comment lists are the US
+    // ones but for one extra line; the sequence tables are not used). The Game Boy character table stays the US one.
+    { "jp", "05682e60b13479ca1c54656e5a5b1ee6d099c1a4", 0x436470, 0x88240, 0x88810, 0, 0, 0, 0x4C1C80, 0x5240A0,
+      0x80097380, 0x94070, 0xA1C5F,
       { 0xA2057, 0xA2157 }, 0x4364C0, 0x4365F0, 0x45B640 },
 };
 
@@ -972,15 +974,16 @@ extern "C" uint32_t Port_TextWideCodepoint(uint8_t lead, uint8_t trail) {
 // ---- the announcer's language (the Options' VOICE row) ---------------------------------------------------------------
 //
 // The announcer is the voice sample banks 5, 6 and 8 and the sound fonts 5, 6 and 8 that play them, plus the lists the
-// game draws its comments from (290C0.c D_80091B90). Any European ROM the player provided brings its announcer (the
-// Japanese ROM's audio is laid out differently, so it brings none). Its fonts and banks are copied into a cartridge
-// window of their own (kAnnouncerWindow, two of them, so a switch never overwrites bytes the sound driver may still be
-// reading) and the US tables' entries for them point there: the sequences, the other fonts and the music stay the US
-// ones (the European ROMs' sequences are timed for 50 Hz). The text and the announcer are chosen apart: the
-// language ROM picks the text, the VOICE row the announcer (by default the language ROM's, else English).
+// game draws its comments from (290C0.c D_80091B90). Any European or Japanese ROM the player provided brings its
+// announcer. Its fonts and banks are copied into a cartridge window of their own (kAnnouncerWindow, two of them, so a
+// switch never overwrites bytes the sound driver may still be reading) and the US tables' entries for them point
+// there: the sequences, the other fonts and the music stay the US ones (the European ROMs' sequences are timed for
+// 50 Hz). The text and the announcer are chosen apart: the language ROM picks the text, the VOICE row the announcer
+// (by default the language ROM's, else English).
 //
-// "Provided": the launcher's language ROM and every European Stadium 2 ROM in the folder of the US ROM or of the
-// language ROM (PORT_ANNOUNCER_ROMS=<path>[;<path>...] adds files). Each is checked by its SHA-1 when it is first used.
+// "Provided": the launcher's language ROM and every European or Japanese Stadium 2 ROM in the folder of the US ROM or
+// of the language ROM (PORT_ANNOUNCER_ROMS=<path>[;<path>...] adds files). Each is checked by its SHA-1 when it is
+// first used.
 
 extern "C" const char* CVarGetString(const char* name, const char* defaultValue);
 
@@ -993,7 +996,7 @@ constexpr uint32_t kAnnouncerWindow[2] = { 0x08000000u, 0x0A000000u };
 constexpr uint32_t kAnnouncerWindowSize = 0x02000000u;
 constexpr uint32_t kRomSize = 0x04000000u;
 // Languages in the project's order (en, es, jp, pt, de, ko, fr, it) that have an announcer
-constexpr const char* kAnnouncerOrder[] = { "en", "es", "de", "fr", "it" };
+constexpr const char* kAnnouncerOrder[] = { "en", "es", "jp", "de", "fr", "it" };
 
 struct AnnouncerRom {
     std::string code, path;
@@ -1030,7 +1033,7 @@ const LanguageRomInfo* AudioInfo(const std::string& code) {
     return nullptr;
 }
 
-// The language of a European Stadium 2 ROM (big-endian .z64) by its header's game code, "" for any other file
+// The language of a European or Japanese Stadium 2 ROM (big-endian .z64) by its header's game code, "" otherwise
 std::string HeaderLanguage(const std::filesystem::path& path) {
     std::error_code ec;
     if (!std::filesystem::is_regular_file(path, ec) || std::filesystem::file_size(path, ec) != kRomSize) return "";
@@ -1042,6 +1045,7 @@ std::string HeaderLanguage(const std::filesystem::path& path) {
     if (got != sizeof head || Be32(head) != 0x80371240u || memcmp(head + 0x3B, "NP3", 3) != 0) return "";
     switch (head[0x3E]) {
         case 'S': return "es";
+        case 'J': return "jp";
         case 'D': return "de";
         case 'F': return "fr";
         case 'I': return "it";
@@ -1201,7 +1205,7 @@ extern "C" void Port_LangRomPatchAudioTables(uint8_t* fontTable, uint8_t* sample
     for (int i = 0; i < 3; i++) {
         uint8_t* f = fontTable + 16 + kAnnouncerEntries[i] * 16;
         uint8_t* b = sampleTable + 16 + kAnnouncerEntries[i] * 16;
-        if (s.fontSize[i] != gUsFontSize[i]) continue; // (the European fonts all have the US sizes)
+        if (s.fontSize[i] != gUsFontSize[i]) continue; // (the European and Japanese fonts all have the US sizes)
         PutBe32(v, 0, s.font[i] - kUsFontBase); // (wraps: the table's base is added back when the driver starts)
         memcpy(f, v.data(), 4);
         PutBe32(v, 0, s.bank[i] - kUsSampleBase);
@@ -1252,6 +1256,7 @@ extern "C" const char* Port_AnnouncerName(int choice) {
     std::string id = "LANGUAGE_NATIVE_";
     for (char c : gAnnouncerRoms[choice].code) id += (char)toupper((unsigned char)c);
     std::string name = Port::PortString(id.c_str(), "en");
+    if (JapaneseFont() && gAnnouncerRoms[choice].code == "jp") return "\xA4\xCB\xA4\xDB\xA4\xF3\xA4\xB4"; // にほんご
     if (JapaneseFont()) { // (the Japanese font has no accented capitals: plain Latin letters)
         std::string plain;
         for (size_t i = 0; i < name.size();) {

@@ -3121,7 +3121,7 @@ class LauncherWindow : public Ship::GuiWindow {
                                     "Spanish, French, German, Italian or Japanese Stadium 2 dump (.z64)."
                                   : "ROM: the official text, signs and announcer from that country's Stadium 2 ROM "
                                     "(the game still runs from the US ROM). AI: an AI translation of the US text. "
-                                    "The game's Options > VOICE picks the announcer among the European ROMs next to "
+                                    "The game's Options > VOICE picks the announcer among the Stadium 2 ROMs next to "
                                     "the US ROM or this one.");
         }
         if (!s.languageRom.empty() && code.empty()) {
