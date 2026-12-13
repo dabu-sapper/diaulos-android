@@ -35,6 +35,7 @@
 #include "cheats.h"
 #include "save_editor/stadium2_progress.h"
 #include "save_editor/save_editor_ui.h"
+#include "hippodrome/language_prompt.h"
 
 #include <chrono>
 #include <libultraship/libultraship.h>
@@ -387,38 +388,35 @@ std::string GameLanguage(const State& s) {
 }
 
 // The port.csv column (en, es, jp, pt, de, ko, fr, it) of the system's first preferred language, "" when the port has
-// none for it. (SDL reads LANGUAGE / LC_ALL / LC_MESSAGES / LANG on Linux, so LANG=es_ES.UTF-8 tests the prompt.)
+// none for it (hippodrome/language_prompt.h). PORT_LOCALE=<code or locale such as ja_JP> overrides it, as in Stadion;
+// SDL also reads LANGUAGE / LC_ALL / LC_MESSAGES / LANG on Linux, so LANG=es_ES.UTF-8 tests the prompt.
 std::string SystemLanguage() {
     static std::string cached;
     static bool known = false;
     if (known) return cached;
     known = true;
+    if (const char* forced = getenv("PORT_LOCALE")) {
+        cached = hu_language_from_locale(forced);
+        return cached;
+    }
     int count = 0;
     SDL_Locale** locales = SDL_GetPreferredLocales(&count);
     if (locales == nullptr) return cached;
     if (count > 0 && locales[0] != nullptr && locales[0]->language != nullptr) {
-        std::string lang = locales[0]->language;
-        for (char& c : lang) c = (char)tolower((unsigned char)c);
-        if (lang == "ja") lang = "jp"; // (the tables' column for Japanese)
-        for (const char* known : { "en", "es", "jp", "pt", "de", "ko", "fr", "it" }) {
-            if (lang == known) cached = lang;
-        }
+        cached = hu_language_from_locale(locales[0]->language);
     }
     SDL_free(locales);
     return cached;
 }
 
 // The first-boot prompt (TRANSLATION.md, Language Selection Procedure) for the system language `locale` while the
-// game is in `game`: 0 none, 1 the official-language prompt (Spanish, French, German, Italian: an AI translation now,
-// the official script with that region's ROM), 2 the unofficial one (Portuguese, Korean), 3 Japanese: an AI
-// translation now, but no loading of the Japanese ROM yet (Stadion's LANGUAGE_PROMPT_OFFICIAL_UNSUPPORTED).
-enum { kPromptNone, kPromptOfficial, kPromptUnofficial, kPromptJapanese };
-int LanguagePromptKind(const std::string& locale, const std::string& game) {
-    if (locale.empty() || locale == game) return kPromptNone;
-    if (locale == "es" || locale == "fr" || locale == "de" || locale == "it") return kPromptOfficial;
-    if (locale == "pt" || locale == "ko") return kPromptUnofficial;
-    if (locale == "jp") return kPromptJapanese;
-    return kPromptNone;
+// game is in `game` (hippodrome/language_prompt.h): the official-language prompt for Spanish, French, German and
+// Italian (an AI translation now, the official script with that region's ROM: language_rom.h), the unofficial one for
+// Portuguese and Korean, and for Japanese the AI translation only (the Japanese ROM's text does not load yet). None for
+// an English system: the US ROM is English, and a language ROM beside it was chosen in the launcher.
+hu_language_prompt_kind LanguagePromptKind(const std::string& locale, const std::string& game) {
+    if (locale == "en") return HU_LANGUAGE_PROMPT_NONE;
+    return hu_language_prompt_kind_for(locale.c_str(), game.c_str(), locale != "jp");
 }
 
 // The language `code`'s name inside a sentence in the language of column `lang` (LANGUAGE_NAME_*)
@@ -430,16 +428,11 @@ std::string LanguageName(const std::string& code, const std::string& lang) {
 
 // Port string `id` in language `lang` with {locale}, {rom} and {a_rom} (the English "a"/"an" form) filled in
 std::string PromptText(const char* id, const std::string& lang, const std::string& locale, const std::string& game) {
-    std::string t = Port::PortString(id, lang.c_str());
-    const std::string rom = LanguageName(game, lang);
-    const std::string aRom = (std::string(strchr("AEIOU", rom.empty() ? 'x' : rom[0]) != nullptr ? "an " : "a ")) + rom;
-    for (auto [key, value] : { std::pair<std::string, std::string>{ "{locale}", LanguageName(locale, lang) },
-                               { "{a_rom}", aRom }, { "{rom}", rom } }) {
-        for (size_t at = t.find(key); at != std::string::npos; at = t.find(key, at + value.size())) {
-            t.replace(at, key.size(), value);
-        }
-    }
-    return t;
+    const std::string t = Port::PortString(id, lang.c_str());
+    const std::string rom = LanguageName(game, lang), loc = LanguageName(locale, lang);
+    std::string out(hu_language_prompt_format(t.c_str(), rom.c_str(), loc.c_str(), nullptr, 0) + 1, '\0');
+    out.resize(hu_language_prompt_format(t.c_str(), rom.c_str(), loc.c_str(), out.data(), out.size()));
+    return out;
 }
 
 // the label for a ROM CheckRom accepted
@@ -3169,7 +3162,7 @@ class LauncherWindow : public Ship::GuiWindow {
     int mPromptStage = -1; // -1 not worked out yet, 0 none
     bool LanguagePromptOpen(const State& s) {
         if (mPromptStage < 0 && !s.languagePrompted && CheckRom(s.rom).empty()) {
-            mPromptStage = LanguagePromptKind(SystemLanguage(), GameLanguage(s)) != 0 ? 1 : 0;
+            mPromptStage = LanguagePromptKind(SystemLanguage(), GameLanguage(s)) != HU_LANGUAGE_PROMPT_NONE ? 1 : 0;
         }
         return mPromptStage > 0;
     }
@@ -3182,8 +3175,8 @@ class LauncherWindow : public Ship::GuiWindow {
 
     void LanguagePrompt(State& s) {
         const std::string locale = SystemLanguage(), game = GameLanguage(s);
-        const int kind = mPromptStage == 2 ? mPromptKind : LanguagePromptKind(locale, game);
-        if (kind == kPromptNone) {
+        const hu_language_prompt_kind kind = mPromptStage == 2 ? mPromptKind : LanguagePromptKind(locale, game);
+        if (kind == HU_LANGUAGE_PROMPT_NONE) {
             mPromptStage = 0;
             return;
         }
@@ -3201,9 +3194,7 @@ class LauncherWindow : public Ship::GuiWindow {
             return first == second ? first : first + "\n" + second;
         };
         if (mPromptStage == 1) {
-            const char* id = kind == kPromptOfficial    ? "LANGUAGE_PROMPT_OFFICIAL"
-                             : kind == kPromptJapanese ? "LANGUAGE_PROMPT_OFFICIAL_UNSUPPORTED"
-                                                       : "LANGUAGE_PROMPT_UNOFFICIAL";
+            const char* id = hu_language_prompt_text_id(kind);
             for (const auto& lang : { locale, rom }) {
                 paragraphs.push_back(in(id, lang) + "\n" + in("LANGUAGE_PROMPT_QUESTION", lang));
             }
@@ -3238,7 +3229,7 @@ class LauncherWindow : public Ship::GuiWindow {
             ty += bh + 10;
         }
     }
-    int mPromptKind = 0;
+    hu_language_prompt_kind mPromptKind = HU_LANGUAGE_PROMPT_NONE;
     std::string mPromptRom;
 
     void BottomBar(float x, float y, float w, float h) {
