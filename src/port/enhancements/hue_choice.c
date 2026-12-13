@@ -4,7 +4,7 @@
 // replaces that hue wherever the game asks those two for it (the team entry card and lists, the order screen, battle,
 // the lab, the mini-games). The picker is on the Pokémon card of the team entry screen (fragment14: a rental, a Game
 // Boy Pokémon or a registered team's Pokémon before a cup, a castle or Free Battle): L / R step the hue round the
-// colour wheel by 15°, the stick turns it smoothly and Z goes back to the game's own hue. In Stadium 2 the card's LZ
+// colour wheel by 15°, the stick turns it smoothly, the D-pad's left / right by 1° and Z goes back to the game's own hue. In Stadium 2 the card's LZ
 // (the port's extra button, DiaulosPort.h PORT_BTN_LZ) also turns the Pokémon shiny, or back (Port_MonShiny).
 //
 // Restricted (the default, as the spec asks for Stadium 1 and 2) keeps the picker inside the species' own nickname
@@ -298,27 +298,47 @@ static s32 HueButtons(const u8* mon, u16 pressed) {
 
 // The stick turns the hue smoothly, for the hues between L / R's steps: its tilt left / right sets the speed, from
 // 1/64° an update at the edge of the dead zone to 3° an update at full tilt (squared, so a light touch is fine enough
-// to land on single degrees). Restricted stops at the ends of the species' range. The file is written once the stick
-// is let go. The game's own dead-zoned stick (stickXNorm, up to 64) drives it.
+// to land on single degrees). The D-pad's left / right move it by exactly 1° a press (and repeat while held, as the
+// game's menus do). Restricted stops at the ends of the species' range. The file is written once both are let go.
+// The game's own dead-zoned stick (stickXNorm, up to 64) drives it; the card claims the stick's X axis, so the analog to
+// digital enhancement leaves it to the hue there (Port_HuePickerClaim).
 #define HUE_STICK_FULL 64.0f
 #define HUE_STICK_MAX_UNITS 192.0f
 
-static s32 sStickDirty;
+static s32 sNudgeDirty;
 static f32 sStickCarry; // the part of a unit not applied yet
 
-static s32 HueStick(const u8* mon, f32 stick_x) {
+// Turns the hue by `units` (1/64°). 1 when it changed; at an end of the species' range 0 (and a buzz, if `buzz`).
+static s32 HueNudge(const u8* mon, s32 units, s32 buzz) {
     s32 species = MON_SPECIES(mon);
-    hu_hue_id id;
-    s16 now, next, lo, hi;
+    hu_hue_id id = HueId(mon);
+    s16 now = Resolve(id, species, GameShift(mon));
+    s16 next = (s16)(hu_hue_signed(now) + units);
+    s16 lo, hi;
+
+    if (HueRange(species, &lo, &hi)) {
+        next = hu_hue_clamp(next, lo, hi);
+    }
+    if (hu_hue_signed(next) == hu_hue_signed(now)) {
+        if (buzz) {
+            func_800226C0(SFX_BUZZ); // at an end of the species' range
+        }
+        return 0;
+    }
+    if (hu_hue_degrees(now) / 15 != hu_hue_degrees(next) / 15) {
+        func_800226C0(SFX_SCROLL); // a tick each time it crosses one of L / R's steps
+    }
+    hu_hue_set(Store(), id, next);
+    sNudgeDirty = 1;
+    return 1;
+}
+
+static s32 HueStick(const u8* mon, f32 stick_x) {
     f32 t, d;
     s32 units;
 
     if (stick_x == 0.0f) {
         sStickCarry = 0.0f;
-        if (sStickDirty) {
-            sStickDirty = 0;
-            Save();
-        }
         return 0;
     }
     t = stick_x / HUE_STICK_FULL;
@@ -332,30 +352,19 @@ static s32 HueStick(const u8* mon, f32 stick_x) {
     if (units == 0) {
         return 0;
     }
-    id = HueId(mon);
-    now = Resolve(id, species, GameShift(mon));
-    next = (s16)(hu_hue_signed(now) + units);
-    if (HueRange(species, &lo, &hi)) {
-        next = hu_hue_clamp(next, lo, hi);
-    }
-    if (hu_hue_signed(next) == hu_hue_signed(now)) {
-        return 0; // at an end of the species' range
-    }
-    if (hu_hue_degrees(now) / 15 != hu_hue_degrees(next) / 15) {
-        func_800226C0(SFX_SCROLL); // a tick each time it crosses one of L / R's steps
-    }
-    hu_hue_set(Store(), id, next);
-    sStickDirty = 1;
-    return 1;
+    return HueNudge(mon, units, 0);
 }
 
-void Port_HuePickerClaimLZ(void) {
+void Port_HuePickerClaim(void) {
     if (HueMode() != HUE_OFF) {
         Port_LZClaim();
+        Port_StickClaim(PORT_STICK_X); // left / right turn the hue; up / down stay the D-pad's (the card's menu)
     }
 }
 
 s32 Port_HuePickerInput(const u8* mon, const ControllerState* cont) {
+    s32 changed;
+
     if (mon == NULL || cont == NULL || !ValidSpecies(MON_SPECIES(mon)) || HueMode() == HUE_OFF) {
         return 0;
     }
@@ -365,7 +374,19 @@ s32 Port_HuePickerInput(const u8* mon, const ControllerState* cont) {
     if (cont->buttonsPressed & (L_TRIG | R_TRIG | Z_TRIG)) {
         return HueButtons(mon, cont->buttonsPressed);
     }
-    return HueStick(mon, cont->stickXNorm);
+    if (cont->buttonsRepeat & (L_JPAD | R_JPAD)) {
+        s32 dir = (cont->buttonsRepeat & R_JPAD) ? 1 : -1;
+        if ((cont->buttonsRepeat & (L_JPAD | R_JPAD)) == (L_JPAD | R_JPAD)) {
+            return 0;
+        }
+        return HueNudge(mon, dir * HU_HUE_UNITS_PER_DEGREE, (cont->buttonsPressed & (L_JPAD | R_JPAD)) != 0);
+    }
+    changed = HueStick(mon, cont->stickXNorm);
+    if (!changed && sNudgeDirty && cont->stickXNorm == 0.0f && !(cont->buttonsHeld & (L_JPAD | R_JPAD))) {
+        sNudgeDirty = 0;
+        Save(); // the stick and the D-pad were let go
+    }
+    return changed;
 }
 
 // ---- the hue bar ----

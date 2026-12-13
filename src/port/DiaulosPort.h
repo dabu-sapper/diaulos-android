@@ -110,6 +110,18 @@ int Port_ControllerBits(void);
 #define PORT_BTN_LZ 0x0040
 int Port_LZPressed(int pad);
 void Port_LZClaim(void);
+// Analog to digital (hippodrome-utils docs/specs/ANALOG_TO_DIGITAL.md, enhancements.h): the stick also works as the
+// D-pad. The game has this itself (ControllerState.flags bit 0: past half tilt the stick sets the D-pad bits, in
+// func_80005F0C) but turns it on only on some screens (the debug menu, My Room's menus, some mini-games); the port turns
+// it on everywhere else. Code that reads the stick itself (a mini-game, My Room's cursor, a camera, the hue choice's
+// card) claims its axes every frame it reads them (Port_StickClaim), and there the stick stays the game's own.
+// Port_StickDpadAxes: the axes to fold into the D-pad at this pad read (0 when the setting is off); func_80005F0C calls
+// it once per read.
+#define PORT_STICK_X 1
+#define PORT_STICK_Y 2
+#define PORT_STICK_XY (PORT_STICK_X | PORT_STICK_Y)
+void Port_StickClaim(int axes);
+int Port_StickDpadAxes(void);
 // Bracket a multi-page flash write (save_data.c): the save file is written once, at the end, if anything changed.
 void Port_BeginFlashBankWrite(void);
 void Port_EndFlashBankWrite(void);

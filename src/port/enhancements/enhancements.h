@@ -84,6 +84,12 @@ uint32_t Port_Enh_SeedCupCount(uint32_t count, uint32_t round, int trainer);
 void Port_Enh_SeedCupPublish(void);
 void Port_Enh_SeedCupRolled(const unsigned char* team);
 
+// Analog to digital (ANALOG_TO_DIGITAL): gEnhancements.AnalogToDigital, ON by default (PORT_ANALOG_TO_DIGITAL=0/1
+// overrides it). The stick also works as the D-pad wherever the game does not read the stick itself (DiaulosPort.h
+// Port_StickDpadAxes).
+int Port_Enh_AnalogToDigitalEnabled(void);
+void Port_Enh_SetAnalogToDigitalEnabled(int on);
+
 // Stat Exp difficulty (STATEXP_DIFFICULTY): a Minimum and a Maximum for rental Pokémon and for the opponents'
 // (hu_se_side), each Vanilla (the default), a preset or Custom. CVars gEnhancements.StatExp.<Rental|Opponent>.<Min|Max>
 // (the mode) and .<Min|Max>Custom (the Custom value). PORT_STATEXP=<rental min>,<rental max>,<opponent min>,<opponent
