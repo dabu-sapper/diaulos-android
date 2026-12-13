@@ -117,11 +117,15 @@ void Port_LZClaim(void);
 // card) claims its axes every frame it reads them (Port_StickClaim), and there the stick stays the game's own.
 // Port_StickDpadAxes: the axes to fold into the D-pad at this pad read (0 when the setting is off); func_80005F0C calls
 // it once per read.
-#define PORT_STICK_X 1
-#define PORT_STICK_Y 2
+// The claims are hippodrome/analog_dpad.h's (hu_input_claims, which keeps LZ's too): Port_InputClaimsRead is called
+// once per controller read (osContGetReadData) and returns 1 while LZ is claimed; Port_StickDpadAxes then gives that
+// read's axes, so func_80005F0C calls it after osContGetReadData.
+#define PORT_STICK_X 1  // HU_STICK_X
+#define PORT_STICK_Y 2  // HU_STICK_Y
 #define PORT_STICK_XY (PORT_STICK_X | PORT_STICK_Y)
 void Port_StickClaim(int axes);
 int Port_StickDpadAxes(void);
+int Port_InputClaimsRead(void);
 // Bracket a multi-page flash write (save_data.c): the save file is written once, at the end, if anything changed.
 void Port_BeginFlashBankWrite(void);
 void Port_EndFlashBankWrite(void);

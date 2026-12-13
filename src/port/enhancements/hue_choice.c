@@ -302,9 +302,7 @@ static s32 HueButtons(const u8* mon, u16 pressed) {
 // game's menus do). Restricted stops at the ends of the species' range. The file is written once both are let go.
 // The game's own dead-zoned stick (stickXNorm, up to 64) drives it; the card claims the stick's X axis, so the analog to
 // digital enhancement leaves it to the hue there (Port_HuePickerClaim).
-#define HUE_STICK_FULL 64.0f
-#define HUE_STICK_MAX_UNITS 192.0f
-
+// (The curve is hippodrome/hue_choice.h's hu_hue_stick_step, shared with Stadion and Plethron.)
 static s32 sNudgeDirty;
 static f32 sStickCarry; // the part of a unit not applied yet
 
@@ -313,19 +311,16 @@ static s32 HueNudge(const u8* mon, s32 units, s32 buzz) {
     s32 species = MON_SPECIES(mon);
     hu_hue_id id = HueId(mon);
     s16 now = Resolve(id, species, GameShift(mon));
-    s16 next = (s16)(hu_hue_signed(now) + units);
-    s16 lo, hi;
+    s16 next, lo, hi;
 
-    if (HueRange(species, &lo, &hi)) {
-        next = hu_hue_clamp(next, lo, hi);
-    }
+    next = HueRange(species, &lo, &hi) ? hu_hue_turn_in_range(now, units, lo, hi) : hu_hue_turn(now, units);
     if (hu_hue_signed(next) == hu_hue_signed(now)) {
         if (buzz) {
             func_800226C0(SFX_BUZZ); // at an end of the species' range
         }
         return 0;
     }
-    if (hu_hue_degrees(now) / 15 != hu_hue_degrees(next) / 15) {
+    if (hu_hue_crosses_step(now, next)) {
         func_800226C0(SFX_SCROLL); // a tick each time it crosses one of L / R's steps
     }
     hu_hue_set(Store(), id, next);
@@ -334,25 +329,8 @@ static s32 HueNudge(const u8* mon, s32 units, s32 buzz) {
 }
 
 static s32 HueStick(const u8* mon, f32 stick_x) {
-    f32 t, d;
-    s32 units;
-
-    if (stick_x == 0.0f) {
-        sStickCarry = 0.0f;
-        return 0;
-    }
-    t = stick_x / HUE_STICK_FULL;
-    if (t > 1.0f) t = 1.0f;
-    if (t < -1.0f) t = -1.0f;
-    d = t * (t < 0.0f ? -t : t) * HUE_STICK_MAX_UNITS;
-    if (d > -1.0f && d < 1.0f) d = (d < 0.0f) ? -1.0f : 1.0f; // never stalls inside the live range
-    sStickCarry += d;
-    units = (s32)sStickCarry;
-    sStickCarry -= (f32)units;
-    if (units == 0) {
-        return 0;
-    }
-    return HueNudge(mon, units, 0);
+    s32 units = hu_hue_stick_step(&sStickCarry, stick_x);
+    return units != 0 ? HueNudge(mon, units, 0) : 0;
 }
 
 void Port_HuePickerClaim(void) {
@@ -429,8 +407,8 @@ void Port_HuePickerDraw(s32 x, s32 y, s32 w, s32 h, const u8* mon) {
     if (restricted) {
         shift = hu_hue_clamp(shift, lo, hi);
         // compared as signed hues: the store keeps a choice modulo a full turn (-20 degrees comes back as 340)
-        dim_l = hu_hue_signed(hu_hue_step_in_range(shift, -1, lo, hi)) == hu_hue_signed(shift);
-        dim_r = hu_hue_signed(hu_hue_step_in_range(shift, 1, lo, hi)) == hu_hue_signed(shift);
+        dim_l = hu_hue_at_limit(shift, -1, lo, hi);
+        dim_r = hu_hue_at_limit(shift, 1, lo, hi);
     }
     if (restricted && hi - lo < 360) {
         snprintf(buf, sizeof buf, "%+d", hu_hue_signed(shift) / HU_HUE_UNITS_PER_DEGREE);

@@ -3,6 +3,8 @@
 #include "enhancements.h"
 #include "DiaulosPort.h" // Port_StickClaim
 
+#include <hippodrome/analog_dpad.h>
+
 #include <libultraship/libultraship.h>
 
 #include <chrono>
@@ -110,26 +112,28 @@ extern "C" void Port_Enh_SetAnalogToDigitalEnabled(int on) {
     SetSetting("gEnhancements.AnalogToDigital", on);
 }
 
-// The stick as the D-pad (DiaulosPort.h): the axes claimed by code that reads the stick itself, for the next pad reads.
+// The stick as the D-pad and LZ (DiaulosPort.h): the claims of the screens that read them themselves, kept by
+// hippodrome/analog_dpad.h. Read once per controller read (Port_InputClaimsRead, from osContGetReadData).
 namespace {
-int gStickClaim[2]; // pad reads left in which X (0) / Y (1) are the game's own
+hu_input_claims gClaims;
+hu_input_read gRead = { HU_STICK_XY, false };
 } // namespace
 
 extern "C" void Port_StickClaim(int axes) {
-    // this frame's read was already taken: the next one, and one more in case a frame reads twice (as Port_LZClaim)
-    if (axes & PORT_STICK_X) gStickClaim[0] = 2;
-    if (axes & PORT_STICK_Y) gStickClaim[1] = 2;
+    hu_stick_claim(&gClaims, axes);
+}
+
+extern "C" void Port_LZClaim(void) {
+    hu_lz_claim(&gClaims);
+}
+
+extern "C" int Port_InputClaimsRead(void) {
+    gRead = hu_input_claims_read(&gClaims);
+    return gRead.lz_claimed ? 1 : 0;
 }
 
 extern "C" int Port_StickDpadAxes(void) {
-    int axes = PORT_STICK_X | PORT_STICK_Y;
-    for (int i = 0; i < 2; i++) {
-        if (gStickClaim[i] > 0) {
-            gStickClaim[i]--;
-            axes &= ~(i == 0 ? PORT_STICK_X : PORT_STICK_Y);
-        }
-    }
-    return Port_Enh_AnalogToDigitalEnabled() ? axes : 0;
+    return Port_Enh_AnalogToDigitalEnabled() ? gRead.dpad_axes : 0;
 }
 
 // Stat Exp difficulty (STATEXP_DIFFICULTY): four bounds, each a mode CVar and its Custom value.
