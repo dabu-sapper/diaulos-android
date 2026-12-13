@@ -22,6 +22,7 @@
 #include "app_file.h"
 #include "launcher_files.h"
 #include "gb_cart_art.h"
+#include "enhancements/gsc_shiny.h"
 #include "launcher_reliability.h"
 #include "graphics_advisor.h"
 #include "port_platform.h"
@@ -2443,10 +2444,10 @@ class LauncherWindow : public Ship::GuiWindow {
         }
         if (getenv("PORT_LAUNCHER_ENHANCEMENTS_PAGE") != nullptr && !mEnhancementsPageTestSet) { // test hook
             mEnhancementsPageTestSet = true;
-            mEnhancementsPage = std::clamp(atoi(getenv("PORT_LAUNCHER_ENHANCEMENTS_PAGE")), 0, 2);
+            mEnhancementsPage = std::clamp(atoi(getenv("PORT_LAUNCHER_ENHANCEMENTS_PAGE")), 0, 3);
         }
         {
-            const int p = Choice("enh-page", { "Quality of Life", "Gameplay", "Stat Exp" }, mEnhancementsPage, lx, y + 56, 110);
+            const int p = Choice("enh-page", { "Quality of Life", "Gameplay", "Stat Exp", "Aesthetics" }, mEnhancementsPage, lx, y + 56, 110);
             if (p >= 0) mEnhancementsPage = p;
         }
         if (mEnhancementsPage == 2) {
@@ -2464,6 +2465,38 @@ class LauncherWindow : public Ship::GuiWindow {
             return c;
         };
         int c;
+        if (mEnhancementsPage == 3) { // Aesthetics: how the Pokémon look
+            {
+                // three wider choices (CVar gEnhancements.HueChoice: 2 restricted, 1 unrestricted, 0 off; hue_choice.c)
+                static const int kModes[3] = { 2, 1, 0 };
+                const int mode = CVarGetInteger("gEnhancements.HueChoice", 2);
+                int chosen = 2;
+                for (int i = 0; i < 3; i++) {
+                    if (kModes[i] == mode) chosen = i;
+                }
+                Text(lx, ry + 5, "Hue choice", gFonts.body);
+                c = Choice("hue", { "Restricted", "Unrestricted", "Off" }, chosen, cx, ry, 96);
+                // the hint beside the three wider choices (they reach past tx)
+                Text(cx + 3 * 96 + 24, ry + 1,
+                     "Pick each Pokémon's colour on its card in the team entry screens:\n"
+                     "L / R (15° steps), the stick (smooth) or the D-pad (1°), Z for the game's own.\n"
+                     "Restricted: only the hues a nickname can give that species.\n"
+                     "Kept in a file beside the save.",
+                     gFonts.small, Theme::dim);
+                if (c >= 0) {
+                    CVarSetInteger("gEnhancements.HueChoice", kModes[c]);
+                    CVarSave();
+                }
+                ry += 72; // its hint has four lines
+            }
+            c = row("GSC shiny colours\n(experimental)", "gsc-shiny",
+                    "EXPERIMENTAL: shinies are recoloured from their Gold, Silver and Crystal shiny palettes\n"
+                    "instead of Stadium 2's hue turn (a red Scyther). Some look wrong: a GB palette has two colours.\n"
+                    "Needs a Gold, Silver or Crystal cart in a Transfer Pak slot. Off by default.",
+                    Port_Enh_GscShinyEnabled() != 0);
+            if (c >= 0) Port_Enh_SetGscShinyEnabled(c == 0);
+            return;
+        }
         if (mEnhancementsPage == 1) {
             c = row("Continues glitch fix", "continues",
                     "In a Stadium cup, \"Continue w/o suspending\" uses up a continue as Continue does, so a\n"
@@ -2532,28 +2565,6 @@ class LauncherWindow : public Ship::GuiWindow {
                 "itself (mini-games, My Room's cursor) and on the hue choice card.",
                 Port_Enh_AnalogToDigitalEnabled() != 0);
         if (c >= 0) Port_Enh_SetAnalogToDigitalEnabled(c == 0);
-        {
-            // three wider choices (CVar gEnhancements.HueChoice: 2 restricted, 1 unrestricted, 0 off; hue_choice.c)
-            static const int kModes[3] = { 2, 1, 0 };
-            const int mode = CVarGetInteger("gEnhancements.HueChoice", 2);
-            int chosen = 2;
-            for (int i = 0; i < 3; i++) {
-                if (kModes[i] == mode) chosen = i;
-            }
-            Text(lx, ry + 5, "Hue choice", gFonts.body);
-            c = Choice("hue", { "Restricted", "Unrestricted", "Off" }, chosen, cx, ry, 96);
-            // the hint beside the three wider choices (they reach past tx)
-            Text(cx + 3 * 96 + 24, ry + 1,
-                 "Pick each Pokémon's colour on its card in the team entry screens:\n"
-                 "L / R (15° steps), the stick (smooth) or the D-pad (1°), Z for the game's own.\n"
-                 "Restricted: only the hues a nickname can give that species.\n"
-                 "Kept in a file beside the save.",
-                 gFonts.small, Theme::dim);
-            if (c >= 0) {
-                CVarSetInteger("gEnhancements.HueChoice", kModes[c]);
-                CVarSave();
-            }
-        }
     }
 
     // ---- Stat Exp difficulty (hippodrome-utils docs/specs/STATEXP_DIFFICULTY.md) ----
@@ -3705,7 +3716,7 @@ class LauncherWindow : public Ship::GuiWindow {
     bool mEnhancementsTestOpened = false;
     int mGraphicsTab = 0;                // the Graphics panel's tab: 0 Picture, 1 Font
     bool mGraphicsTabTestSet = false;
-    int mEnhancementsPage = 0;           // the Enhancements panel's page: 0 quality of life, 1 gameplay, 2 Stat Exp
+    int mEnhancementsPage = 0;           // the Enhancements panel's page: 0 quality of life, 1 gameplay, 2 Stat Exp, 3 aesthetics
     bool mEnhancementsPageTestSet = false;
     bool mContinueWarning = false;       // the continues glitch warning replaces the panel's rows
     bool mSoundTestOpened = false;
