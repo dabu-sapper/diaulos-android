@@ -1054,6 +1054,15 @@ std::string HeaderLanguage(const std::filesystem::path& path) {
     }
 }
 
+// Calls consider(path) for every file in `dir` ("" the current folder)
+template <typename F> void ScanFolder(const std::filesystem::path& dir, F&& consider) {
+    std::error_code ec;
+    for (auto it = std::filesystem::directory_iterator(dir.empty() ? "." : dir, ec);
+         !ec && it != std::filesystem::directory_iterator(); it.increment(ec)) {
+        consider(it->path());
+    }
+}
+
 void FindAnnouncerRoms(const std::string& usRom) {
     std::map<std::string, std::string> found;
     auto consider = [&](const std::filesystem::path& p) {
@@ -1075,11 +1084,7 @@ void FindAnnouncerRoms(const std::string& usRom) {
     }
     if (!usRom.empty()) dirs.push_back(std::filesystem::u8path(usRom).parent_path());
     for (const auto& dir : dirs) {
-        std::error_code ec;
-        for (auto it = std::filesystem::directory_iterator(dir.empty() ? "." : dir, ec);
-             !ec && it != std::filesystem::directory_iterator(); it.increment(ec)) {
-            consider(it->path());
-        }
+        ScanFolder(dir, consider);
     }
     gAnnouncerRoms = { { "en", usRom } };
     for (const char* code : kAnnouncerOrder) {
@@ -1172,6 +1177,21 @@ std::string SwitchAnnouncer(const std::string& code) {
 }
 
 } // namespace
+
+std::vector<std::pair<std::string, std::string>> Port::FindLanguageRomsBeside(const std::string& usRom) {
+    std::vector<std::pair<std::string, std::string>> roms;
+    if (usRom.empty()) return roms;
+    std::map<std::string, std::string> found;
+    ScanFolder(std::filesystem::u8path(usRom).parent_path(), [&](const std::filesystem::path& p) {
+        const std::string code = HeaderLanguage(p);
+        // (the first by name when a folder holds two dumps of one language)
+        if (!code.empty() && (found.find(code) == found.end() || PathUtf8(p) < found[code])) found[code] = PathUtf8(p);
+    });
+    for (const char* code : kAnnouncerOrder) { // (every language ROM the port knows has an announcer)
+        if (auto it = found.find(code); it != found.end()) roms.emplace_back(code, it->second);
+    }
+    return roms;
+}
 
 void Port::LoadAnnouncer(const std::string& usRom) {
     FindAnnouncerRoms(usRom);

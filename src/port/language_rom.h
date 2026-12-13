@@ -10,6 +10,8 @@
 
 #ifdef __cplusplus
 #include <string>
+#include <utility>
+#include <vector>
 
 namespace Port {
 // Loads `path` as the language ROM. "" when it is one the port knows (Spanish, French, German, Italian), else a short
@@ -24,6 +26,10 @@ const char* IdentifyLanguageRom(const std::string& path);
 // game reads it at PORT_TEXT_ARCHIVE_BASE. "" when done, else why not. Only without a language ROM (an official ROM
 // comes first).
 std::string LoadTextTranslation(const char* lang);
+// The European and Japanese Stadium 2 ROMs in the US ROM `usRom`'s folder, as (code, path) in the project's language
+// order (es, jp, de, fr, it): told apart by their headers' game codes, not hashed (LoadLanguageRom checks the SHA-1).
+// The launcher offers them as language ROMs, as the Options' VOICE row offers them as announcers.
+std::vector<std::pair<std::string, std::string>> FindLanguageRomsBeside(const std::string& usRom);
 // Finds the announcers the player provided (the language ROM, European ROMs beside it or the US ROM `usRom`) and
 // loads the chosen one (gPort.Announcer; PORT_ANNOUNCER=<en|es|de|fr|it>). After LoadLanguageRom.
 void LoadAnnouncer(const std::string& usRom);
