@@ -208,7 +208,6 @@ static struct {
     s32 card;
     u16 item;
 } sQuickClawSeen;
-static u16 sItem[2][6]; // each card's held item (the game's item id) once known, 0 otherwise
 static const u8* sTransformedInto[2][6]; // a transformed card's target (its party row), for its model
 
 // The stat exp range card `card` of side `s` is held in (Stat Exp difficulty, statexp_difficulty.c): the range its
@@ -272,7 +271,7 @@ static void InitSideOf(s32 s, s32 count, s32 brought) {
         for (k = 0; k < HU_CARD_MOVES; k++) moves[k] = row[ROW_MOVES + k];
         hu_side_set_mon(&sSides[s], i, row[ROW_SPECIES], row[ROW_LEVEL], Half(row + ROW_HP), Half(row + ROW_MAX_HP),
                         moves, BaseSpeed(row[ROW_SPECIES]), s == sViewer ? Half(row + ROW_SPEED) : 0);
-        sItem[s][i] = (s == sViewer) ? row[ROW_ITEM] : 0;
+        sSides[s].cards[i].item = (s == sViewer) ? row[ROW_ITEM] : 0; // (the held item once known)
         if (s != sViewer) {
             u16 lo, hi;
             SeRangeOf(s, i, &lo, &hi);
@@ -353,7 +352,7 @@ static void ApplyMemory(s32 h) {
         for (k = 0; k < HU_CARD_MOVES; k++) {
             if (hu_tm_move_seen(m, c->moves[k])) c->revealed |= (u8)(1 << k);
         }
-        if (m->item != 0) sItem[h][i] = m->item;
+        if (m->item != 0) c->item = m->item;
         EnhLog("memory: card %d (species %u) speed %u-%u, moves seen 0x%x, item %u", (int)i, c->species, c->speed.min,
                c->speed.max, c->revealed, m->item);
     }
@@ -421,7 +420,7 @@ static void QuickClawTurn(s32 h, s32 card, int order) {
     u8 item;
     if (order - 1 != h || func_8413202C() != 0) return; // the viewer moved first, or priority decided
     item = row[ROW_ITEM];
-    if (func_80063660(item) != ITEM_EFFECT_QUICK_CLAW || sItem[h][card] == item) return;
+    if (func_80063660(item) != ITEM_EFFECT_QUICK_CLAW || sSides[h].cards[card].item == item) return;
     shown = hu_speed_shown(hu_card_shown_speed(&sSides[h].cards[card]), &hu_gb_speed_rules, ModsOf(h));
     if (shown.max >= mySpeed) return; // (a tie is a coin flip)
     sQuickClawSeen.pending = 1;
@@ -436,7 +435,7 @@ static void ApplyQuickClawSeen(void) {
     if (!sQuickClawSeen.pending) return;
     sQuickClawSeen.pending = 0;
     c = &sSides[h].cards[sQuickClawSeen.card];
-    sItem[h][sQuickClawSeen.card] = sQuickClawSeen.item;
+    c->item = sQuickClawSeen.item;
     EnhLog("item: side %d card %d (species %u) holds item %u (Quick Claw went off)", h, (int)sQuickClawSeen.card,
            c->species, sQuickClawSeen.item);
     if (sHasKey) {
@@ -647,8 +646,8 @@ void Port_EnhBattleText(int side, int textId, const char* line) {
         return;
     }
     card = &sSides[side].cards[c];
-    if (sItem[side][c] != item) EnhLog("item: side %d card %d (species %u) holds item %u", side, (int)c, card->species, item);
-    sItem[side][c] = item;
+    if (card->item != item) EnhLog("item: side %d card %d (species %u) holds item %u", side, (int)c, card->species, item);
+    card->item = item;
     if (sHasKey && side != sViewer) {
         hu_tm_record_item(Port_Enh_Memory(), sKey, card->species, item);
         Port_Enh_SaveMemory(); // (a reset can end the battle at any time)
@@ -740,8 +739,8 @@ static void Publish(void) {
                 sr = hu_speed_shown(sr, &hu_gb_speed_rules, m);
             }
             v.speed[s][i] = sr;
-            if (sItem[s][i] != 0) {
-                Port_TextToUtf8((const char*)func_800635E0((u8)sItem[s][i]), v.items[s][i], PORT_ENH_TEXT);
+            if (c->item != 0) {
+                Port_TextToUtf8((const char*)func_800635E0((u8)c->item), v.items[s][i], PORT_ENH_TEXT);
             }
             v.modelReady[s][i] = (u8)PortEnh_CardModelReady(s, i);
             v.species[s][i] = c->model_species;
