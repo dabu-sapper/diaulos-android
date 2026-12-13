@@ -31,8 +31,7 @@ extern void func_8002A7E8(s32);
 extern u32 Port_ReadCartHalfLow(u32 offset); // src/port/os_devices.cpp
 
 // PORT: two rows of the port's: Language (the game's text: English, an AI translation or the language ROM's;
-// src/port/language_rom.cpp) and Subtitles (the announcer's: off, only for an announcer in another language than the
-// text, always; src/port/enhancements/subtitles.c). They are kind-2 rows 5 and 6, so the game's rows keep their
+// src/port/language_rom.cpp) and Subtitles (the announcer's, the game's ON and OFF; src/port/enhancements/subtitles.c). They are kind-2 rows 5 and 6, so the game's rows keep their
 // indices (0 SOUND, 1 VOICE, 2 RULE EDIT, 3 DELETE SAVED DATA, 4 QUIT), and are drawn third and fourth, under VOICE:
 // a row's slot on screen is Port_OptionsSlot(row). Seven rows 44 lines apart would push the dialogs that open below
 // the rows (kinds 3 and 4: NO / YES of DELETE SAVED DATA, and their message in QUIT's place) off the screen, so the
@@ -45,10 +44,9 @@ extern u32 Port_ReadCartHalfLow(u32 offset); // src/port/os_devices.cpp
 #define PORT_OPTIONS_TOP 120
 #define PORT_OPTIONS_STEP 38
 #define PORT_OPTIONS_QUIT_Y (PORT_OPTIONS_TOP + (PORT_OPTIONS_ROWS - 1) * PORT_OPTIONS_STEP)
-s32 Port_SubtitlesMode(void);           // language_rom.cpp: 0 off, 1 non-native only, 2 on
-void Port_SubtitlesSetMode(s32 mode);
+s32 Port_SubtitlesOn(void); // language_rom.cpp (gPort.Subtitles)
+void Port_SubtitlesSetOn(s32 on);
 const char *Port_SubtitlesLabel(void);
-const char *Port_SubtitlesNonNativeName(void);
 static const s32 sPortOptionsOrder[PORT_OPTIONS_ROWS] = { 0, 1, PORT_OPTIONS_LANGUAGE_ROW, PORT_OPTIONS_SUBTITLES_ROW,
                                                           2, 3, 4 };
 static s32 Port_OptionsSlot(s32 row) {
@@ -156,10 +154,10 @@ void func_82700EFC(Fragment22RowEntry *entry, s32 unused) {
         entry->payload = NULL;
         return;
     }
-    if (entry->row_index == PORT_OPTIONS_SUBTITLES_ROW) { // PORT: OFF, AUTO (non-native only), ON
+    if (entry->row_index == PORT_OPTIONS_SUBTITLES_ROW) { // PORT: ON, OFF (as the game's rows)
         entry->position = entry->layout_position;
-        entry->selection = Port_SubtitlesMode();
-        entry->option_count = 3;
+        entry->selection = Port_SubtitlesOn() ? 0 : 1;
+        entry->option_count = 2;
         entry->payload = NULL;
         return;
     }
@@ -558,7 +556,7 @@ void func_82701978(Fragment22Menu *menu) {
             func_800226C0(18);
             break;
         case PORT_OPTIONS_SUBTITLES_ROW: // PORT: kept at once (gPort.Subtitles)
-            Port_SubtitlesSetMode(choice->selection);
+            Port_SubtitlesSetOn(choice->selection == 0);
             func_800226C0(18);
             break;
         case 3:
@@ -1097,15 +1095,11 @@ void func_82702A2C(void *arg0, s32 arg1) {
         func_800499EC();
         return;
     }
-    if (panel->row_index == PORT_OPTIONS_SUBTITLES_ROW) { // PORT: the Subtitles row: the game's OFF and ON, and ours
+    if (panel->row_index == PORT_OPTIONS_SUBTITLES_ROW) { // PORT: the Subtitles row: the game's ON and OFF
         func_800496A4(0x10, 0);
         func_800495F8(panel->position.x + 0x40, panel->position.y + 4, 0, Port_SubtitlesLabel());
-        if (panel->selection == 1) { // AUTO: only when the announcer speaks another language than the text
-            func_800495F8(panel->position.x + 0x126, panel->position.y + 4, 2, Port_SubtitlesNonNativeName());
-        } else {
-            func_800495F8(panel->position.x + 0x126, panel->position.y + 4, 2,
-                          func_8004C874(0x1A, D_8270329C[1][panel->selection == 2 ? 0 : 1]));
-        }
+        func_800495F8(panel->position.x + 0x126, panel->position.y + 4, 2,
+                      func_8004C874(0x1A, D_8270329C[1][panel->selection]));
         func_800499EC();
         return;
     }

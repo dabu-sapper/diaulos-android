@@ -6,7 +6,7 @@
 //   of font 6. Port_Subtitles_OnLine records it there (the game thread).
 // - Still playing: func_80019230(4, 1, 0), what Audio_UpdateCommandQueue (290C0.c) waits on before the next line.
 // - Text: the rows SUBTITLE_ANNOUNCER_<id> of translation/port.csv (language_rom.cpp Port_SubtitleText, which also
-//   applies the Options' Subtitles row: off, only for an announcer in another language than the text, always).
+//   applies the Options' Subtitles row, ON or OFF).
 // - Drawn at the end of the frame's display list (8470.c StageLoader_SetupFrame, after the game's queued text) in the
 //   Unicode glyphs (text_glyphs.h: Unifont, or Pop with the Text font setting), so every language can be shown.
 //
