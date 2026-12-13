@@ -65,7 +65,10 @@ static int Subtitles_Advance(int index, uint32_t cp, void* user) {
     return advance;
 }
 
-static void Subtitles_DrawLine(Gfx** gfx, const char* text, const hu_subtitle_line* line, s32 x, s32 y, s32 height) {
+// x, y in 640x480 units; `shift` turns them into texture-rectangle coordinates (2 on the 640x480 screens, 1 on the
+// 320x240 ones, where a 640 unit is half a pixel) and `step` is the texture step per screen pixel to match (1.0, 2.0)
+static void Subtitles_DrawLine(Gfx** gfx, const char* text, const hu_subtitle_line* line, s32 x, s32 y, s32 height,
+                               s32 shift, s32 step) {
     const char* p = text + line->start;
     const char* end = text + line->end;
 
@@ -85,8 +88,8 @@ static void Subtitles_DrawLine(Gfx** gfx, const char* text, const hu_subtitle_li
             gDPLoadTextureBlock((*gfx)++, tex, G_IM_FMT_IA, G_IM_SIZ_8b, texWidth, height, 0,
                                 G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK,
                                 G_TX_NOLOD, G_TX_NOLOD);
-            gSPTextureRectangle((*gfx)++, x << 2, y << 2, (x + drawWidth) << 2, (y + height) << 2, G_TX_RENDERTILE, 0,
-                                0, 0x400, 0x400);
+            gSPTextureRectangle((*gfx)++, x << shift, y << shift, (x + drawWidth) << shift, (y + height) << shift,
+                                G_TX_RENDERTILE, 0, 0, step, step);
         }
         x += advance;
     }
@@ -98,7 +101,13 @@ void Port_Subtitles_Draw(Gfx** gfx, s32 highResolution) {
     static s32 sTestId = -1;
     hu_subtitle_line lines[SUBTITLE_MAX_LINES];
     const char* text;
-    s32 scale = highResolution ? 2 : 1;
+    // laid out in 640x480 units on every screen: the battle screens are 320x240 (the game's own text is drawn at that
+    // size there), but the port's picture has the window's resolution, so the glyphs are drawn at the 640 size and
+    // half-pixel steps there too, as sharp as on the 640x480 menus, instead of 12-pixel glyphs scaled up
+    const s32 scale = 2;
+    const s32 shift = highResolution ? 2 : 1;
+    const s32 step = highResolution ? 0x400 : 0x800;
+    const s32 div = highResolution ? 1 : 2;
     s32 height = SUBTITLE_GLYPH_HEIGHT * scale;
     s32 lineHeight = height + scale;
     s32 count, boxTop, boxBottom, i;
@@ -132,14 +141,15 @@ void Port_Subtitles_Draw(Gfx** gfx, s32 highResolution) {
     gDPSetRenderMode((*gfx)++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
     gDPSetCombineMode((*gfx)++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
     gDPSetPrimColor((*gfx)++, 0, 0, 0, 0, 0, 0xA0);
-    gDPFillRectangle((*gfx)++, SUBTITLE_BOX_X * scale, boxTop, (SUBTITLE_BOX_X + SUBTITLE_BOX_W) * scale, boxBottom);
+    gDPFillRectangle((*gfx)++, SUBTITLE_BOX_X * scale / div, boxTop / div, (SUBTITLE_BOX_X + SUBTITLE_BOX_W) * scale / div,
+                     boxBottom / div);
     gDPPipeSync((*gfx)++);
     gDPSetCombineMode((*gfx)++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
     gDPSetPrimColor((*gfx)++, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
     gSPTexture((*gfx)++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
     for (i = 0; i < count; i++) {
         Subtitles_DrawLine(gfx, text, &lines[i], (SUBTITLE_BOX_X + SUBTITLE_PAD) * scale,
-                           boxTop + (SUBTITLE_PAD / 2) * scale + i * lineHeight, height);
+                           boxTop + (SUBTITLE_PAD / 2) * scale + i * lineHeight, height, shift, step);
     }
     gDPPipeSync((*gfx)++);
 }
