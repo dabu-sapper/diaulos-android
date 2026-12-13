@@ -66,6 +66,13 @@ void Port_DebugMenu_RunExtra(int index);
 // (fragment20_1280F0.c), which serves the extra castle trainers' rows.
 int Port_BattleDebug_Active(void);
 void* Port_BattleDebug_LoadTable(void* archive, int file);
+// The debug menu's Move Debug (debug_move.c): one Pokémon and one move on both sides of a classroom battle, so the
+// move plays both ways (its user's animation, then the same Pokémon's hit reaction). While its battle runs, every
+// move hits, no HP or PP is lost and status is cured before each action (cheats_battle.c); L + R together ends it.
+int Port_MoveDebug_Active(void);
+void Port_MoveDebug_WriteTeam(unsigned char* row);
+int Port_MoveDebug_WantsExit(void);
+void Port_BattleDebug_PlayMoveDebug(void);
 int Port_BootSceneMinigame(int selectState);
 // The display worker's frame buffer for the task it submits (dp_intro.c DisplayTask_Submit), so a scene's new frame
 // buffer is known before its first swap.

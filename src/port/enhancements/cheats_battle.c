@@ -69,9 +69,15 @@ static s32 Cheat_SidePlayers(s32 side) {
     return players;
 }
 
-// the cheat is on for a player of this side
+// the cheat is on for a player of this side. The debug menu's Move Debug (debug_move.c) turns on every move hitting,
+// Infinite HP, Infinite PP and Status always good for both sides, the COM's too, so its battle goes on.
 static s32 Cheat_OnFor(s32 cheat, s32 side) {
     s32 players = Port_CheatPlayers(cheat);
+
+    if (Port_MoveDebug_Active() && (cheat == PORT_CHEAT_NEVER_MISS || cheat == PORT_CHEAT_INFINITE_HP ||
+                                    cheat == PORT_CHEAT_INFINITE_PP || cheat == PORT_CHEAT_NO_STATUS)) {
+        return 1;
+    }
 
     return players != 0 && (Cheat_SidePlayers(side) & players) != 0;
 }
