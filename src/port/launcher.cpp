@@ -27,6 +27,7 @@
 #include "port_platform.h"
 #include "save_file.h"
 #include "Engine.h"
+#include "DiaulosPort.h" // PORT_BTN_LZ
 #include "rom_check.h"
 #include "language_rom.h"
 #include "pad_assign.h"
@@ -947,8 +948,9 @@ struct Input {
 };
 const Input kInputs[] = {
     { "A", BTN_A, Ship::UP },           { "B", BTN_B, Ship::UP },
-    { "Z", BTN_Z, Ship::UP },           { "Start", BTN_START, Ship::UP },
-    { "L", BTN_L, Ship::UP },           { "R", BTN_R, Ship::UP },
+    { "Z", BTN_Z, Ship::UP },           { "LZ", PORT_BTN_LZ, Ship::UP }, // LZ: the port's extra button (Engine.cpp)
+    { "Start", BTN_START, Ship::UP },   { "L", BTN_L, Ship::UP },
+    { "R", BTN_R, Ship::UP },
     { "D-Pad Up", BTN_DUP, Ship::UP },  { "D-Pad Down", BTN_DDOWN, Ship::UP },
     { "D-Pad Left", BTN_DLEFT, Ship::UP }, { "D-Pad Right", BTN_DRIGHT, Ship::UP },
     { "C Up", BTN_CUP, Ship::UP },      { "C Down", BTN_CDOWN, Ship::UP },

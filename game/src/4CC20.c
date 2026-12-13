@@ -1,4 +1,5 @@
 #include "global.h"
+#include "enhancements/hue_choice.h" // PORT: hue choice / LZ shiny (an enhancement)
 #include "language_rom.h" // PORT
 #include "color_adjustment.h"
 #include <stdarg.h>
@@ -807,7 +808,7 @@ u8* func_8004D878(u8* destination, s32 id, u8* mon) {
             if (id == 0xEB) {
                 work.variant = func_8003F954(*(u16*)(mon + 0x16));
             }
-            if (func_8006456C(*(u16*)(mon + 0x16)) != 0) {
+            if (Port_MonShiny(mon) != 0) { // PORT: LZ's shiny choice (was func_8006456C of its DVs)
                 work.mode = func_8004B98C(id);
                 switch (work.mode) {
                 case 1:

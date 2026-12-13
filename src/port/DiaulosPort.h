@@ -102,6 +102,14 @@ uint32_t Port_GbAudioQueuedBytes(void);
 // The controllers plugged in, as osContInit's controller bits: 1 always, 2-4 as the launcher's Controls panel,
 // PORT_CONTROLLERS or a replayed recording say.
 int Port_ControllerBits(void);
+// LZ (hippodrome-utils docs/specs/LZ_BUTTON.md): a button the N64 pad does not have, on the left trigger (Z is on the
+// right one). libultraship sets it in the pad's spare bit 0x0040; osContGetReadData takes it out again, so the game never
+// sees it as LZ: it reads as a second Z everywhere, except where an enhancement claims it (Port_LZClaim, every frame
+// it wants it: the hue choice's Pokémon card, where LZ toggles shiny). Port_LZPressed: 1 when LZ went down on
+// controller `pad` (0-3) between the game's last two pad reads (the game's own "pressed" edge for its buttons).
+#define PORT_BTN_LZ 0x0040
+int Port_LZPressed(int pad);
+void Port_LZClaim(void);
 // Bracket a multi-page flash write (save_data.c): the save file is written once, at the end, if anything changed.
 void Port_BeginFlashBankWrite(void);
 void Port_EndFlashBankWrite(void);

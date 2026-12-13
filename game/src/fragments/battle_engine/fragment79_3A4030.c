@@ -4,6 +4,7 @@
 #include "fragment79.h"
 #include "enhancements/order_queue.h" // PORT: order queueing hooks
 #include "enhancements/cheats_battle.h" // PORT: the launcher's battle cheats
+#include "enhancements/hue_choice.h" // PORT: LZ's shiny choice rides beside the records' DVs
 #include "6AA80.h" // PORT: unk_D_8009DF70_1C, the battle block D_841951F0 points to
 
 // PORT: the four battle snapshot slots (the N64's D_84186160, D_84186164, D_84186168, D_8418616C, one pointer each).
@@ -88,6 +89,18 @@ s32 func_84134A10(u16 arg0, s16 *arg1, u16 *arg2) {
 
 /* The prefix used here; the full snapshot occupies 640 bytes. */
 
+// PORT: which presentation record `data` is, for LZ's shiny choice beside its DVs (hue_choice.c): 0-29 one of
+// D_84195280's, -1 the one the screen reads (D_84199D80), -2 neither.
+static s32 PortShinyRecord(const u8 *data) {
+    if (data == D_84199D80) {
+        return -1;
+    }
+    if (data >= D_84195280 && data < D_84195280 + 30 * 0x280) {
+        return (s32)((data - D_84195280) / 0x280);
+    }
+    return -2;
+}
+
 void BattleSnapshot_InitializeHeader(u8 *data, u8 arg1, u8 command) {
     s32 side;
     struct BattleHeaderDisplayView **display;
@@ -109,6 +122,7 @@ void BattleSnapshot_InitializeHeader(u8 *data, u8 arg1, u8 command) {
             snapshot->sides[side].hp = (*party)->hp;
         snapshot->sides[side].status = (*party)->status;
         snapshot->sides[side].dvs = *(u16 *)((u8 *)*party + 22);
+        Port_BattleRecordSide(PortShinyRecord(data), side, (const u8 *)*party); // PORT: LZ's shiny choice
         snapshot->sides[side].color = (*display)->color;
         snapshot->sides[side].flags = 0;
         if (((u8 *)*display)[15] & 0x40)
@@ -264,6 +278,9 @@ void BattleSnapshot_SetPartyMember(u8 *snapshot, u8 side, u8 index) {
         *(u16 *)(dst + 20) = *(u16 *)(party + 22);
         *(ColorAdjustment *)(dst + 24) = func_8003F5AC(party);
     }
+    // PORT: LZ's shiny choice for the DVs just written (hue_choice.c)
+    Port_BattleRecordSide(PortShinyRecord(snapshot), side,
+                          index == ((u8 *)D_841951F8[side])[10] ? D_84195200[side] : party);
     *(u16 *)(dst + 14) = *(u16 *)(party + 38);
     *(u16 *)(dst + 16) = party[36];
 }
@@ -278,6 +295,7 @@ void func_841351EC(void *arg0, u8 arg1) {
     *(u16 *)(dst + 0xC) = ((unk_D_84195208 *)D_84195208[arg1])->unk_2C;
     *(u16 *)(dst + 0x14) = ((unk_D_84195200 *)D_84195200[arg1])->unk_16;
     *(struct WordCopy *)(dst + 0x18) = *(struct WordCopy *)(D_84195208[arg1] + 0x50);
+    Port_BattleRecordSide(PortShinyRecord((const u8 *)arg0), arg1, D_84195200[arg1]); // PORT: LZ's shiny choice
 }
 
 void func_8413523C(u8 arg0, u8 arg1) {
@@ -319,7 +337,7 @@ void func_84135338(u8 arg0) {
 extern u16 D_84199D86;
 extern u8 D_8418615C, D_8419A006, D_8419A007, D_84199D82;
 extern void BattleSnapshot_InitializeHeader(u8 *, u8, u8);
-void func_8413543C(void){if(D_84199D86==0&&D_8418615C==0){_bzero(D_84199D80,0x280);if(D_8419A006==0&&(D_84195200[0][0x24]&0x27))D_8419A006++;if(D_8419A006==1&&(*(u8*)((u8*)D_84195204+0x24)&0x27))D_8419A006++;switch(D_8419A006){case 0:BattleSnapshot_InitializeHeader(D_84199D80,0,0x62);break;case 1:BattleSnapshot_InitializeHeader(D_84199D80,1,0x62);break;case 2:BattleSnapshot_InitializeHeader(D_84199D80,0,0x5C);break;case 3:BattleSnapshot_InitializeHeader(D_84199D80,0,0x5D);break;case 4:BattleSnapshot_InitializeHeader(D_84199D80,0,0x60);break;case 5:BattleSnapshot_InitializeHeader(D_84199D80,0,0x61);break;case 6:BattleSnapshot_InitializeHeader(D_84199D80,1,0x60);break;case 7:BattleSnapshot_InitializeHeader(D_84199D80,1,0x61);break;case 8:BattleSnapshot_InitializeHeader(D_84199D80,0,0x5E);break;case 9:BattleSnapshot_InitializeHeader(D_84199D80,0,0x64);break;case 10:BattleSnapshot_InitializeHeader(D_84199D80,0,D_8419A007?0x63:0x5F);break;case 11:BattleSnapshot_InitializeHeader(D_84199D80,1,D_8419A007?0x63:0x5F);break;}D_8419A006++;if(D_8419A006>=0xC){D_8419A007=0;D_8419A006=2;}D_84199D82=1;}D_8419A005=1;}
+void func_8413543C(void){if(D_84199D86==0&&D_8418615C==0){_bzero(D_84199D80,0x280);Port_BattleRecordShown(-1); /* PORT: LZ's shiny choice */if(D_8419A006==0&&(D_84195200[0][0x24]&0x27))D_8419A006++;if(D_8419A006==1&&(*(u8*)((u8*)D_84195204+0x24)&0x27))D_8419A006++;switch(D_8419A006){case 0:BattleSnapshot_InitializeHeader(D_84199D80,0,0x62);break;case 1:BattleSnapshot_InitializeHeader(D_84199D80,1,0x62);break;case 2:BattleSnapshot_InitializeHeader(D_84199D80,0,0x5C);break;case 3:BattleSnapshot_InitializeHeader(D_84199D80,0,0x5D);break;case 4:BattleSnapshot_InitializeHeader(D_84199D80,0,0x60);break;case 5:BattleSnapshot_InitializeHeader(D_84199D80,0,0x61);break;case 6:BattleSnapshot_InitializeHeader(D_84199D80,1,0x60);break;case 7:BattleSnapshot_InitializeHeader(D_84199D80,1,0x61);break;case 8:BattleSnapshot_InitializeHeader(D_84199D80,0,0x5E);break;case 9:BattleSnapshot_InitializeHeader(D_84199D80,0,0x64);break;case 10:BattleSnapshot_InitializeHeader(D_84199D80,0,D_8419A007?0x63:0x5F);break;case 11:BattleSnapshot_InitializeHeader(D_84199D80,1,D_8419A007?0x63:0x5F);break;}D_8419A006++;if(D_8419A006>=0xC){D_8419A007=0;D_8419A006=2;}D_84199D82=1;}D_8419A005=1;}
 
 s32 func_84135700(void) {
     if (*(u16 *)(D_84195280 + 0x4B36) != 0) {
@@ -385,6 +403,7 @@ void func_841358B0(void) {
     } else {
         *(unk_D_84195280 *)D_84199D80 = ((unk_D_84195280 *)D_84195280)[D_84195280[0x4D80]];
         Port_EnhRecordPresented(D_84195280[0x4D80]); // PORT: summary cards: which record D_84199D80 now holds
+        Port_BattleRecordShown(D_84195280[0x4D80]); // PORT: and LZ's shiny choice beside its DVs
         PortCheat_RecordPresented(D_84195280[0x4D80]); // PORT: cheat Status always good: the HUD drops a cured status
         func_84135808(D_84199D80);
         D_84195280[0x4D80]++;
@@ -861,6 +880,7 @@ void BattleRecord_AdvanceWriteSlot(void) {
         D_84195280[19841] = 0;
     }
     _bzero(&D_84195280[D_84195280[19841] * 640], 640);
+    Port_BattleRecordClear(D_84195280[19841]); // PORT: LZ's shiny choice beside the record's DVs
     Port_EnhMoveAnnounced(D_84195280[19841], 0, 0); // PORT: summary cards: the new record announces no move yet
 }
 
@@ -1160,6 +1180,7 @@ void func_84137BD4(void) {
             D_84195280[0x4D80] = 0;
         }
         *(Copy84137BD4 *)destination = *(Copy84137BD4 *)&D_84195280[D_84195280[0x4D80] * 0x280];
+        Port_BattleRecordShown(D_84195280[0x4D80]); // PORT: LZ's shiny choice beside its DVs
     }
     BattleSnapshot_ApplySideChanges(destination);
 }
@@ -2940,6 +2961,9 @@ void BattleSnapshot_InitializeBuffer(void) {
     s32 i;
 
     _bzero(D_84195280, 0x4D84);
+    for (i = 0; i < 30; i++) {
+        Port_BattleRecordClear(i); // PORT: LZ's shiny choice beside the records' DVs
+    }
     for (i = 0; i < 2; i++) {
         u8 **left = &D_84195208[i];
         u8 **right = &D_84195200[i];
@@ -2949,6 +2973,7 @@ void BattleSnapshot_InitializeBuffer(void) {
         *(u16 *)(fields + 0xE) = 1;
         *(u16 *)(fields + 0x10) = 0;
         *(u16 *)(fields + 0x14) = *(u16 *)(*(u8 **)right + 0x16);
+        Port_BattleRecordSide(-1, i, *right); // PORT: LZ's shiny choice
         *(ColorAdjustment *)(colors) = *((ColorAdjustment *)(*left + 0x50)); // PORT: no u32 round trip
     }
 }

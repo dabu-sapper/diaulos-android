@@ -1053,9 +1053,35 @@ void Port::PublishPads(const void* pads) {
     memcpy(gPadSnapshot, pads, sizeof(gPadSnapshot));
 }
 
+// LZ (Port_LZPressed): held at the game's last pad read, and went down at it. Only the game's thread reads the pads.
+// gLZClaim: pad reads left in which an enhancement uses LZ for itself (Port_LZClaim); otherwise LZ is a second Z.
+static bool gLZHeld[MAXCONTROLLERS];
+static bool gLZPressed[MAXCONTROLLERS];
+static int gLZClaim;
+
+extern "C" void Port_LZClaim(void) {
+    gLZClaim = 2; // this frame's read was already taken: the next one, and one more in case a frame reads twice
+}
+
 extern "C" void port_osContGetReadData(OSContPad* pad) {
     std::lock_guard<std::mutex> g(gPadLock);
     memcpy(pad, Port_Lockstep() ? gPadLatched : gPadSnapshot, sizeof(gPadSnapshot));
+    for (int i = 0; i < MAXCONTROLLERS; i++) {
+        const bool held = (pad[i].button & PORT_BTN_LZ) != 0;
+        gLZPressed[i] = held && !gLZHeld[i];
+        gLZHeld[i] = held;
+        pad[i].button &= ~PORT_BTN_LZ; // not an N64 button: the game never sees it as such
+        if (held && gLZClaim == 0) {
+            pad[i].button |= CONT_G; // Z (Julius: LZ is Z wherever nothing claims it)
+        }
+    }
+    if (gLZClaim > 0) {
+        gLZClaim--;
+    }
+}
+
+extern "C" int Port_LZPressed(int pad) {
+    return pad >= 0 && pad < MAXCONTROLLERS && gLZPressed[pad];
 }
 
 // ---- VI retrace -----------------------------------------------------------------------------------
