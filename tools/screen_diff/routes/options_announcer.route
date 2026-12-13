@@ -1,5 +1,6 @@
-# Options: the VOICE row with the announcer's languages (port). With the Spanish, German, French and Italian ROMs
-# beside the US one (or PORT_ANNOUNCER_ROMS) its values are ENGLISH, ESPAÑOL, DEUTSCH, FRANÇAIS, ITALIANO, OFF.
+# Options: the VOICE row with the announcer's languages (port). With the Spanish, Japanese, German, French and
+# Italian ROMs beside the US one (or PORT_ANNOUNCER_ROMS) its values are ENGLISH, ESPAÑOL, 日本語, DEUTSCH, FRANÇAIS,
+# ITALIANO, OFF.
 2050
 50 START
 350
@@ -9,6 +10,7 @@ LEFT 60 UP 60
 A 600 shot:options
 DOWN 60 shot:cursor_voice
 A 300 shot:voice_es
+A 300 shot:voice_jp
 A 300 shot:voice_de
 A 300 shot:voice_fr
 A 300 shot:voice_it
