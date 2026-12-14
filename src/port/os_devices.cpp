@@ -1069,7 +1069,7 @@ extern "C" void port_osContGetReadData(OSContPad* pad) {
         gLZHeld[i] = held;
         pad[i].button &= ~PORT_BTN_LZ; // not an N64 button: the game never sees it as such
         if (held && !lz_claimed) {
-            pad[i].button |= CONT_G; // Z (Julius: LZ is Z wherever nothing claims it)
+            pad[i].button |= CONT_G; // Z (bike: LZ is Z wherever nothing claims it)
         }
     }
 }
