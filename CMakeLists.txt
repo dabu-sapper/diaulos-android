@@ -60,6 +60,7 @@ find_package(Python3 REQUIRED COMPONENTS Interpreter)
 set(PORT_MAIN_SOURCES
   src/port/main.cpp
   src/port/Engine.cpp
+  src/port/touch_controls.cpp
   src/port/pacing.cpp
   src/port/interp.cpp
   src/port/rom_check.cpp
