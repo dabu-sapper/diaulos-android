@@ -3439,6 +3439,10 @@ class LauncherWindow : public Ship::GuiWindow {
     // while held. A presses the focused item (NavItem), B leaves the page.
     void NavBeginFrame() {
         NavInput in = ReadNavInput();
+        if (in.up || in.down || in.left || in.right || in.accept || in.back || ImGui::IsMouseDown(0) ||
+            ImGui::IsMouseClicked(0)) {
+            mAutoPlayDeadline = 0;
+        }
         auto edge = [](bool now, bool& was) {
             bool pressed = now && !was;
             was = now;
@@ -3532,8 +3536,21 @@ class LauncherWindow : public Ship::GuiWindow {
         mNavItems.clear();
     }
 
+    // Touch devices need a way back to settings without holding Shift at startup.
+    // A negative deadline marks the first launcher frame. Zero cancels this launch only.
+    double mAutoPlayDeadline = -1;
+
     void DrawHandheld() {
         NavBeginFrame();
+        if (mAutoPlayDeadline < 0) {
+            mAutoPlayDeadline = 0;
+            const State& s = *mState;
+            if (s.autoPlay && !getenv("PORT_FORCE_LAUNCHER") && !ImGui::GetIO().KeyShift && CheckRom(s.rom).empty()) {
+                const auto check = Port::CheckLauncherFiles(fs::u8path(Ship::Context::GetAppDirectoryPath()),
+                                                           s.save, PreflightSlots(s));
+                if (check.errors.empty() && check.warnings.empty()) mAutoPlayDeadline = ImGui::GetTime() + 3.0;
+            }
+        }
         Tools();
         if (mNavBack && mPage != kPageHome && mPage != kPageGbSaveEditor) {
             mTools = false;
@@ -3656,6 +3673,17 @@ class LauncherWindow : public Ship::GuiWindow {
         if (Check("Debug", &s.debug, 672, 14) && !s.debug) {
             Port::ClearCheats();
             mCheatsLoaded = false;
+        }
+        Check("Auto-play", &s.autoPlay, 534, 14);
+        if (mAutoPlayDeadline > 0) {
+            const double remaining = mAutoPlayDeadline - ImGui::GetTime();
+            if (remaining <= 0) {
+                mAutoPlayDeadline = 0;
+                RequestPlay(s);
+            } else {
+                Text(216, 16, "Play in " + std::to_string((int)std::ceil(remaining)) + "s  ·  Tap to cancel",
+                     gFonts.body, Theme::green);
+            }
         }
         const float cx = 24, cy = 66, cw = 440, ch = 426;
         dl->AddRectFilled(P(cx, cy), P(cx + cw, cy + ch), Hex(Theme::card), 10 * mScale);
