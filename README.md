@@ -13,7 +13,7 @@ To download the game, please see the [latest release](https://github.com/team-hi
 > **Note:** You must supply your own big-endian `.z64` ROM (64 MiB) US rom (md5: `1561c75d11cedf356a8ddb1a4a5f9d5d`) to play Diaulos. Non-US ROMs still require a US to play the port but can be sideloaded to use their localizations.
 
 - [**Join our Discord server**](https://discord.com/invite/8EvuQxbxu8)
-- [**Report an issue**](https://github.com/team-hippodrome/stadion/issues/new/choose)
+- [**Report an issue**](https://github.com/team-hippodrome/diaulos/issues/new/choose)
 - [**Building Instructions**](docs/BUILDING.md)
 - [**Setup, settings and troubleshooting**](docs/USAGE.md)
 
