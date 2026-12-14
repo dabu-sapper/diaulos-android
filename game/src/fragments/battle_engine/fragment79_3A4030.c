@@ -388,6 +388,7 @@ void func_8413584C(u8 arg0) {
 }
 
 extern s32 D_84186174;
+s32 Port_Announcer_HoldBattleExit(void); // PORT: 290C0.c
 
 // D_84195280 starts with 0x280-byte records. func_84134CBC and its siblings fill the record at
 // byte 0x4D81's index; this copies the record at byte 0x4D80's index to D_84199D80 and advances
@@ -396,7 +397,7 @@ void func_841358B0(void) {
     if (D_84195280[0x4D81] == D_84195280[0x4D80]) {
         if (D_84195278 != 6) {
             Display_QueueFramebufferRequest_fragment79((OSMesg)0x4D564544);
-        } else {
+        } else if (!Port_Announcer_HoldBattleExit()) { // PORT: let the announcer finish first (290C0.c)
             D_84186174 = 0;
             func_8413584C(20);
         }
