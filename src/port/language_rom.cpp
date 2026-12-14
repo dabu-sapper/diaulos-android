@@ -1304,13 +1304,14 @@ extern "C" void Port_AnnouncerSet(int choice) {
 
 // ---- the announcer's subtitles (hippodrome-utils docs/specs/SUBTITLES.md; drawn by enhancements/subtitles.c) --------
 
-// gPort.Subtitles: 0 off, else on (the default). Every announcer line has a subtitle when on, in whatever language
+// gPort.Subtitles: 0 off (the default), else on. PORT_SUBTITLE_TEST turns the default on so its pinned line shows. Every announcer line has a subtitle when on, in whatever language
 // the announcer speaks (no "non-native only" value, as SUBTITLES.md has: every dub has the same lines)
 extern "C" int CVarGetInteger(const char* name, int defaultValue);
 extern "C" void CVarSetInteger(const char* name, int value);
 
 extern "C" int Port_SubtitlesOn(void) {
-    return CVarGetInteger("gPort.Subtitles", 1) != 0;
+    const char* test = getenv("PORT_SUBTITLE_TEST");
+    return CVarGetInteger("gPort.Subtitles", (test != nullptr && test[0] != '\0') ? 1 : 0) != 0;
 }
 
 extern "C" void Port_SubtitlesSetOn(int on) {

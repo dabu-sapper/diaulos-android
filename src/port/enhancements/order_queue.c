@@ -436,7 +436,7 @@ static void AddBar(s32 s) {
 // The party list, under the side's own info card at 4:3. The game opens it at the top of the screen, where the other
 // side's card is hidden during the command phase; during the turn that card is up and, at 4:3, the list covered it.
 // In a widescreen picture the two sides' panels are anchored to opposite screen edges, so there is room: the list
-// keeps the game's place beside the card (Julius, 2026-12-12). At 4:3 the list goes
+// keeps the game's place beside the card (bike, 2026-12-12). At 4:3 the list goes
 // under the side's card as the HUD shows it now (the live panels D_84186188: during the turn the 1P plate and the
 // portrait are hidden and the card sits higher than its command-phase place) and lines up with the card's outer
 // edge, so in a widescreen picture it keeps to the card's screen edge (BattleHud_AnchorFor anchors both by side).

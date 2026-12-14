@@ -20,7 +20,7 @@
 //   the save's castle bits (fragment20 func_826036DC is skipped in the Cup format).
 // - The map reads its progress (which nodes show, which cutscenes still play) from a view of the cup progress
 //   (Port_GlcCup_MapBits), never from or into the real save: 1st cup cleared shows the 2nd cup's nodes, and so on.
-//   This is intentional design (Julius, Dec 11): Cup progress and the castle progress that Off and On use (the save)
+//   This is intentional design (bike, Dec 11): Cup progress and the castle progress that Off and On use (the save)
 //   are kept apart, so gyms unlocked in one never unlock in the other.
 //   The Rocket takeover plays when the 3rd cup's nodes appear, the Kanto map opens after the 3rd cup (with the
 //   Johto clear scene), and after the Kanto cup the player stays in the castle, where the Elite Four's intro plays on

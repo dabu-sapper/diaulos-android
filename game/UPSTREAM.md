@@ -6,10 +6,9 @@ place (marked `PORT` where they are port-only).
 
 Last synced with: `e35a843` (`master`, decomp PR #2824)
 
-Also taken ahead of the sync: decomp PR #2798 (merge `9ca4d700`, the GB Tower fragment
-`src/fragments/gb_tower_emulator/`), whose diff only adds files and applies cleanly on `78fd1791`. The Game Boy CPU,
-LCD and SGB core stays hand-written asm upstream; the port's native core replacing it is
-`src/fragments/gb_tower_emulator/gb_tower_emulator_core.c`. A later sync that reaches #2798 merges no-op there.
+The decomp's GB Tower fragment (`src/fragments/gb_tower_emulator/`, decomp PR #2798) keeps its Game Boy CPU, LCD and
+SGB core as hand-written asm; the port replaces it with a native core,
+`src/fragments/gb_tower_emulator/gb_tower_emulator_core.c`.
 
 `README.md` is the decomp's own README.
 

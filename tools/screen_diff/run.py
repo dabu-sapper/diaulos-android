@@ -265,10 +265,14 @@ def run_port(r, out, extra_env):
     # SCREEN_DIFF_PORT_WINDOW=1280x720: the window's size (the shots are the whole window: a 4:3 picture in a wide
     # window shows what is drawn beside it, e.g. the summary bars with PORT_RESOLUTION=window); SCREEN_DIFF_PORT_ASPECT=16:9
     # for a widescreen picture
+    # Announcer subtitles are off: ares has none, and their box covered part of the picture in every battle shot
+    cfg = {"CVars": {"gPort": {"Subtitles": 0}}}
     if os.environ.get("SCREEN_DIFF_PORT_WINDOW"):
         ww, wh = (int(v) for v in os.environ["SCREEN_DIFF_PORT_WINDOW"].split("x"))
-        with open(os.path.join(home, "diaulos.cfg.json"), "w") as f:
-            f.write('{"Window": {"Width": %d, "Height": %d}}\n' % (ww, wh))
+        cfg["Window"] = {"Width": ww, "Height": wh}
+    with open(os.path.join(home, "diaulos.cfg.json"), "w") as f:
+        json.dump(cfg, f)
+        f.write("\n")
     # Stadium 2 saves to the flash: a fresh (erased) one per run, or the port would read build/diaulos.flash, left by
     # earlier runs (White City showed Round 2)
     flash = os.path.join(out, "port.flash")
