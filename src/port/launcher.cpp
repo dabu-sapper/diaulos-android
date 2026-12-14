@@ -1256,7 +1256,15 @@ class LauncherWindow : public Ship::GuiWindow {
         mChanged = ApplyPick();
         ApplyFirstRunGraphics();
         if (Handheld()) {
-            DrawHandheld();
+            if (LanguagePromptOpen(s)) {
+                NavBeginFrame();
+                mDefaultFocus = 0;
+                LanguagePrompt(s);
+                NavEndFrame();
+            } else {
+                if (mChanged && mPage == kPageLanguage) mRomsBeside = Port::FindLanguageRomsBeside(s.rom);
+                DrawHandheld();
+            }
             if (mChanged) {
                 Store(s);
             }
@@ -3253,6 +3261,7 @@ class LauncherWindow : public Ship::GuiWindow {
                 s.languagePrompted = true;
                 mChanged = true;
                 mPromptStage = buttons[i].second == 2 ? 0 : 2;
+                mFocusReset = true;
             }
             ty += bh + 10;
         }
@@ -3526,7 +3535,7 @@ class LauncherWindow : public Ship::GuiWindow {
     void DrawHandheld() {
         NavBeginFrame();
         Tools();
-        if (mNavBack && mPage != kPageHome) {
+        if (mNavBack && mPage != kPageHome && mPage != kPageGbSaveEditor) {
             mTools = false;
             GoToPage(kPageHome);
             mNavBack = false;
@@ -3554,6 +3563,7 @@ class LauncherWindow : public Ship::GuiWindow {
                                : mPage == kPageGraphics ? "Graphics" : mPage == kPageSound ? "Sound"
                                : mPage == kPageEnhancements ? "Enhancements" : mPage == kPageCheats ? "Cheats"
                                : mPage == kPageSaveEditor ? "Save editor"
+                               : mPage == kPageLanguage ? "Language"
                                : mPage == kPageGbSaveEditor ? "Game Boy save"
                                : mPage == kPageTools ? "Files & help" : "";
         Text(220, 17, pageName, gFonts.body, Theme::dim);
@@ -3562,6 +3572,8 @@ class LauncherWindow : public Ship::GuiWindow {
         if (mPage == kPageGbSaveEditor) {
             mDefaultFocus = 0; // (the editor names its own: the current section)
             EditorPanel(16, 62, DesignW() - 32, 438);
+        } else if (mPage == kPageLanguage) {
+            HandheldLanguage();
         } else if (mPage == kPageTools) {
             ToolsPanel(16, 62, DesignW() - 32, 430);
             mDefaultFocus = 2; // Check again (0: the header's Files & help, 1: Done)
@@ -3601,10 +3613,50 @@ class LauncherWindow : public Ship::GuiWindow {
         NavEndFrame();
     }
 
+    void HandheldLanguage() {
+        State& s = *mState;
+        const std::string code = LanguageRomCode(s.languageRom);
+        const bool unknown = !s.languageRom.empty() && code.empty();
+        const std::string active = GameLanguage(s);
+        const std::string source = !code.empty() ? " (ROM)" : active == "en" ? "" : " (AI)";
+        Text(24, 76, unknown ? "Unknown language ROM. Select another file." :
+             "Current language: " + LanguageName(active, "en") + source, gFonts.body, unknown ? Theme::red : Theme::text);
+        Text(24, 114, "US ROM and built-in AI translations", gFonts.body, Theme::dim);
+        int i = 0;
+        for (const char* c : { "en", "es", "fr", "de", "it", "pt", "jp", "ko" }) {
+            const bool selected = s.languageRom.empty() && active == c;
+            if (selected) mDefaultFocus = (int)mNavItems.size();
+            if (ColorButton(LanguageName(c, "en").c_str(), 24 + (i % 4) * 230, 144 + (i / 4) * 62,
+                            218, 50, selected ? Theme::green : Theme::button, Theme::buttonHover)) {
+                s.languageRom.clear();
+                s.textLanguage = i == 0 ? "" : c;
+                mChanged = true;
+            }
+            ++i;
+        }
+        Text(24, 284, "Regional Stadium 2 ROMs supply official text, signs and commentary.", gFonts.body, Theme::dim);
+        i = 0;
+        for (const auto& [c, path] : mRomsBeside) {
+            const bool selected = s.languageRom == path;
+            if (selected) mDefaultFocus = (int)mNavItems.size();
+            if (ColorButton((LanguageName(c, "en") + "##" + path).c_str(), 24 + i * 184, 320, 172, 48,
+                            selected ? Theme::green : Theme::button, Theme::buttonHover)) {
+                s.languageRom = path;
+                mChanged = true;
+            }
+            ++i;
+        }
+        if (Button("Back", 24, 444, 160, 48, gFonts.game)) GoToPage(kPageHome);
+        if (Button("Load language ROM", 630, 444, 306, 48, gFonts.game)) Pick(&s.languageRom, false, kRomFilter, 2);
+    }
+
     void HandheldHome() {
         State& s = *mState;
         ImDrawList* dl = ImGui::GetWindowDrawList();
-        // the Stadium cartridge: picture, ROM and save
+        if (Check("Debug", &s.debug, 672, 14) && !s.debug) {
+            Port::ClearCheats();
+            mCheatsLoaded = false;
+        }
         const float cx = 24, cy = 66, cw = 440, ch = 426;
         dl->AddRectFilled(P(cx, cy), P(cx + cw, cy + ch), Hex(Theme::card), 10 * mScale);
         dl->AddRect(P(cx, cy), P(cx + cw, cy + ch), Hex(Theme::cardBorder), 10 * mScale);
@@ -3617,6 +3669,7 @@ class LauncherWindow : public Ship::GuiWindow {
         std::string saveName = "Save: " + FileName(s.save);
         if (saveName.size() > 40) saveName = saveName.substr(0, 37) + "...";
         Text(cx + 24, cy + 296, saveName, gFonts.body, Theme::dim);
+        const int romFocus = (int)mNavItems.size();
         if (Button(s.rom.empty() ? "Load ROM" : "Change ROM", cx + 24, cy + 340, 190, 56, gFonts.game)) {
             Pick(&s.rom, false, kRomFilter, 2);
         }
@@ -3665,8 +3718,12 @@ class LauncherWindow : public Ship::GuiWindow {
             GoToPage(kPageSound);
         }
         y += bh + 14;
-        if (Button("Enhancements", rx, y, rw, bh, gFonts.game)) {
+        if (Button("Enhancements", rx, y, bw, bh, gFonts.game)) {
             GoToPage(kPageEnhancements);
+        }
+        if (Button("Language", rx + bw + 14, y, bw, bh, gFonts.game)) {
+            mRomsBeside = Port::FindLanguageRomsBeside(s.rom);
+            GoToPage(kPageLanguage);
         }
         y += bh + 14;
         // what Graphics is set to, at a glance
@@ -3677,7 +3734,7 @@ class LauncherWindow : public Ship::GuiWindow {
                                 (s.smooth ? "on" : "off"), gFonts.small, Theme::dim);
         Text(rx + 4, y + 28, "Setup check and exports: Files & help.", gFonts.small, Theme::dim);
         if (mDefaultFocus < 0) {
-            mDefaultFocus = 0; // no valid ROM: the first item, Load ROM
+            mDefaultFocus = romFocus;
         }
     }
 
@@ -3686,7 +3743,7 @@ class LauncherWindow : public Ship::GuiWindow {
     };
     static constexpr int kPageHome = 0, kPageTransferPak = 1, kPageControls = 2, kPageTools = 3, kPageGraphics = 5,
                          kPageSound = 6, kPageEnhancements = 7, kPageCheats = 8, kPageSaveEditor = 9,
-                         kPageGbSaveEditor = 10;
+                         kPageGbSaveEditor = 10, kPageLanguage = 11;
     int mPage = kPageHome;
     std::vector<NavRect> mNavItems, mNavPrev; // this frame's and last frame's focus targets, in drawing order
     int mFocus = -1, mDefaultFocus = 0;
