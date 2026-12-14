@@ -10,7 +10,8 @@ body:
         open the launcher and use **Files & help → Export diagnostics**. The report is saved in the `diagnostics/`
         folder next to your settings.
 
-        Please check the [existing issues](https://github.com/team-hippodrome/diaulos/issues) first.
+        Please check [Setup, settings and troubleshooting](https://github.com/team-hippodrome/diaulos/blob/main/docs/USAGE.md)
+        and the [existing issues](https://github.com/team-hippodrome/diaulos/issues) first.
 
   - type: dropdown
     id: platform
