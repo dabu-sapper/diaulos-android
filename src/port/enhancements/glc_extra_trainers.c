@@ -14,7 +14,7 @@
 // Free Battle rows of battle-prep tables 5/6 have him. Only his teams are new.
 // EARL is new: a name past file 42's end (entry 199; the file has 106), a text group past the text archive's end
 // (0x4C + 0xFF = 331; the archive has 331 files) and a picture past archive 0xF's end (67; it has 67 files). The hooks
-// below answer for those numbers only and leave every real one alone. His lines (Julius's) and the battle moments
+// below answer for those numbers only and leave every real one alone. His lines (bike's) and the battle moments
 // they need are under "text" below.
 //
 // Teams (the spec): CAL's are Battle Now! Pokémon, all female; EARL's are Gen 2 OU sets. Every Pokémon is level 50
@@ -226,7 +226,7 @@ s32 Port_GlcExtra_Stage(s32 trainer) {
 // The announcer's opening lines (func_8002B1CC, 290C0.c) follow the battle's music category (D_80090B94, set by
 // Audio_SetModeBlocking(8, category, request)): CAL's FREE BATTLE music (category 17, custom rules) opens with "This
 // free battle is about to get under way" (sound 0x310C) and "...rules that have been created by the competitors"
-// (0x3114), as if the castle's rules could be edited. Julius (Dec 12) picked "A battle involving the hopeful gems of
+// (0x3114), as if the castle's rules could be edited. bike (Dec 12) picked "A battle involving the hopeful gems of
 // tomorrow has just started" (0x3115, the opening of category 16) then the PRIME CUP's rules line (0x3113) for him.
 // Set for each castle / Battle Debug battle; func_8002B1CC takes it once.
 static s32 sCalOpening;
@@ -301,7 +301,7 @@ s32 Port_GlcExtra_TestStage(s32 stage, s32 gym, s32 battle) {
 // - 25-27 after the match when the trainer won, 28-30 when the player won (one of three at random), 31 a draw, 32 the
 //   player gave up; 33-38 the six Pokémon's nicknames (empty = the species name).
 //
-// EARL's lines are Julius's (Dec 12). Some of his moments are not the game's slots: his engine hooks
+// EARL's lines are bike's (Dec 12). Some of his moments are not the game's slots: his engine hooks
 // (fragment79, Port_GlcExtra_*Comment*) give them free entries of his own file:
 // - 3: by the save's Academy progress (record 0x13: func_8005453C(class) = the class's medal: 0 TRAINER, 2 ELITE FOUR);
 // - 4-7: only right after he called a Pokémon back himself (or BATON PASS), not after a faint;

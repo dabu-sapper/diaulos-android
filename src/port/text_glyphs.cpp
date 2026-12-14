@@ -8,7 +8,7 @@
 //     (gPort.TextFont 1; PORT_TEXT_FONT=pop|unifont).
 // Text under 16 pixels (the game's 10 and 12 pixel fonts: the battle message box, the HUD names) is drawn plain white
 // with a dark one-pixel edge all round, as the game's own small letters are (HU_GLYPH_EDGED): plain white alone was
-// hard to read on the translucent boxes (Julius, 2026-12-11), an outline at that size ate the letters' fill and the
+// hard to read on the translucent boxes (bike, 2026-12-11), an outline at that size ate the letters' fill and the
 // bold style filled an m into a block.
 #include "text_glyphs.h"
 #include "app_file.h"
