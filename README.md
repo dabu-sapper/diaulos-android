@@ -8,7 +8,7 @@ Diaulos is a native PC and Android port of the sequel to an N64 game, built on a
 - Linux (x86_64 AppImage)
 - Android (ARM64, Android 10 or newer)
 
-To download the game, please see the [latest release](https://github.com/team-hippodrome/stadion/releases/latest).
+To download the game, please see the [latest release](https://github.com/team-hippodrome/diaulos/releases/latest).
 
 > **Note:** You must supply your own big-endian `.z64` ROM (64 MiB) US rom (md5: `1561c75d11cedf356a8ddb1a4a5f9d5d`) to play Diaulos. Non-US ROMs still require a US to play the port but can be sideloaded to use their localizations.
 
