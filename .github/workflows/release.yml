@@ -1,6 +1,6 @@
-# Manual release: builds Android, Linux, macOS and Windows (build.yml), tags the commit as v<version> and moves the
+# Manual release: builds Linux, macOS and Windows (build.yml), tags the commit as v<version> and moves the
 # "latest" tag to it, and publishes a GitHub release with the files of tools/package_release.sh. Run it from the Actions
-# tab on main. The builds carry the version (Info.plist, AppImage, the .exe's file version, the APK's versionName).
+# tab on main. The builds carry the version (Info.plist, AppImage, the .exe's file version).
 # Release notes come from docs/release-notes/v<version>.md when there is one.
 name: Release
 
@@ -58,11 +58,6 @@ jobs:
         with:
           path: artifacts
       - name: Package
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ vars.ANDROID_KEY_ALIAS }}
-          ANDROID_CERT_SHA256: ${{ vars.ANDROID_CERT_SHA256 }}
         run: bash tools/package_release.sh artifacts "v${{ needs.version.outputs.version }}"
       - name: Tag and publish
         env:
@@ -96,7 +91,7 @@ jobs:
           NOTES="docs/release-notes/v$VERSION.md"
           if [ ! -f "$NOTES" ]; then
             NOTES="$RUNNER_TEMP/notes.md"
-            echo "Builds for Windows (x64 and arm64), Linux (x86_64 AppImage), macOS (Apple Silicon) and Android (arm64, when signed). No game data included: you need your own Pokémon Stadium 2 (USA) ROM. See README.md." > "$NOTES"
+            echo "Builds for Windows (x64 and arm64), Linux (x86_64 AppImage), macOS (Apple Silicon). No game data included: you need your own Pokémon Stadium 2 (USA) ROM. See README.md." > "$NOTES"
           fi
           # the releases API sometimes answers HTTP 500 (Plethron v0.0.1's first run): try a few times; a release left
           # behind by a failed attempt gets its files (re)uploaded instead

@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 # Packs build.yml's artifacts (downloaded into <artifacts dir>) into the files of a GitHub release, in dist/:
 #   diaulos-linux-x86_64-<suffix>.AppImage, diaulos-macos-arm64-<suffix>.zip (Diaulos.app),
-#   diaulos-windows-{x64,arm64}-<suffix>.zip (diaulos.exe + README, LICENSE, docs, font licences),
-#   diaulos-android-arm64-<suffix>.apk (only when the signing secrets are set: tools/sign_android.sh)
+#   diaulos-windows-{x64,arm64}-<suffix>.zip (diaulos.exe + README, LICENSE, docs, font licences)
 # then checks that no ROM, save or anything with an N64/Game Boy header ended up in them.
 # Used by release.yml (suffix v<version>) and nightly.yml (suffix nightly). Run from the repository root, with the
 # hippodrome-utils submodule checked out (font licences).
@@ -31,13 +30,6 @@ for dir in "$artifacts"/diaulos-*/; do
     fi
 done
 
-apk="$artifacts/android-arm64-unsigned/app-release-unsigned.apk"
-if [ -n "${ANDROID_KEYSTORE_BASE64:-}" ] && [ -f "$apk" ]; then
-    "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;36.0.0' >/dev/null
-    bash tools/sign_android.sh "$apk" "dist/diaulos-android-arm64-${suffix}.apk"
-else
-    echo "::warning::no Android APK in this release: the signing secrets (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD) are not set"
-fi
 ls -l dist
 for want in "diaulos-windows-x64-${suffix}.zip" "diaulos-windows-arm64-${suffix}.zip" \
         "diaulos-linux-x86_64-${suffix}.AppImage" "diaulos-macos-arm64-${suffix}.zip"; do
@@ -49,7 +41,7 @@ done
 scan=$(mktemp -d)
 for f in dist/*; do
     case "$f" in
-        *.zip|*.apk) unzip -q -o "$f" -d "$scan/$(basename "$f")" ;;
+        *.zip) unzip -q -o "$f" -d "$scan/$(basename "$f")" ;;
         *.AppImage) chmod +x "$f"; (cd "$scan" && "$OLDPWD/$f" --appimage-extract >/dev/null && mv squashfs-root "$(basename "$f")") ;;
     esac
 done

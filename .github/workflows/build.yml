@@ -1,4 +1,5 @@
-# Builds the port for Android, Linux, macOS and Windows. Build only: running the game needs the user's own ROM.
+# Builds the port for Linux, macOS and Windows (Android has its own android.yml, not part of releases yet).
+# Build only: running the game needs the user's own ROM.
 # Run by release.yml and nightly.yml, by hand (Actions tab -> Build -> Run workflow), and on pull requests that change
 # the packaging (this file, the release workflows, the packaging scripts).
 name: Build
@@ -9,7 +10,6 @@ on:
       - .github/workflows/build.yml
       - .github/workflows/release.yml
       - .github/workflows/nightly.yml
-      - .github/workflows/android.yml
       - tools/make_appimage.py
       - tools/make_macos_bundle.py
       - tools/check_build_paths.py
@@ -43,12 +43,6 @@ env:
   INPUT_VERSION: ${{ inputs.version }}
 
 jobs:
-  android:
-    uses: ./.github/workflows/android.yml
-    with:
-      release: true
-      version: ${{ inputs.version }}
-
   linux:
     # An AppImage. Built on the oldest Ubuntu the runners offer (glibc 2.39), with SDL3 built from source and the other
     # libraries from vcpkg, all linked statically together with the C++ runtime: the executable needs only glibc and
