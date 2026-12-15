@@ -434,7 +434,7 @@ s32 GbSave_WriteGoldSilverMainSave(s32 port) {
     Arg1_80057F58 data;
     u8 backup_primary[0xBA0];
     u8 backup_secondary[0x1C0];
-    u8 backup_metadata[0x60];
+    u8 backup_metadata[0x60] = { 0 }; // PORT: bytes 0x50-0x5F are never filled but still written to cart RAM 0xBE70-0xBE7F (unused SRAM): zero, as on ares, not host stack
     data.p = gGbSavePorts[port].save_data;
     GbSave_ComputeChecksumRange(data.p + 9, data.p + 0xD68, data.p + 0xD69);
     gGbSavePorts[port].unk_06 = func_800579D0(data.p + 0xD69);
