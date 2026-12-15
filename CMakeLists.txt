@@ -182,10 +182,11 @@ list(APPEND PORT_GAME_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/port/generated/por
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/game_asm.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/bot_state_game.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/bot_state_minigames.c
-     # the debug menu's own rows (Battle Debug, Move Debug)
+     # the debug menu's own rows (Battle Debug, Move Debug, Credits)
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/debug_menu_extras.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/debug_battle.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/debug_move.c
+     ${CMAKE_CURRENT_SOURCE_DIR}/src/port/debug_credits.c
      # enhancements that read and draw the battle's own state (hippodrome-utils docs/specs)
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/order_queue.c
      ${CMAKE_CURRENT_SOURCE_DIR}/src/port/enhancements/subtitles.c
