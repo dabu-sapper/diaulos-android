@@ -826,6 +826,14 @@ bool RunFrameWith(void* gfxCommands, const void* mtxReplacements, bool subFrame,
             return true;
         }
     }
+    { // the picture's shape changed without the launcher (a scene forced 4:3 on or off): hand it to the renderer
+        static int shapeApplied = -1;
+        const int shape = AspectSetting();
+        if (shape != shapeApplied) {
+            if (shapeApplied != -1) ApplyAspect();
+            shapeApplied = shape;
+        }
+    }
     sWindow->StartFrame();
     // libultraship's frame limiter sleeps after a present until 1/60 s after the previous one; when retraces follow the
     // display's refresh (os_devices.cpp) it must not hold presents back (a display slightly faster than 60 Hz would
@@ -977,7 +985,14 @@ bool PumpFrame() {
 // black bars (libultraship's fixed-aspect resolution settings), so only these two shapes need to look right.
 // gPort.Aspect is the launcher's Screen option (0 = 4:3, 1 = 16:9; 16:9 by default on Android, whose screens are wide);
 // PORT_ASPECT=4:3 or 16:9 overrides it (tests).
+// Scenes made only for the 4:3 picture (the ending's Pokemon parade and credits, which pop models in at the 4:3 sides)
+// are always shown 4:3, with bars, whatever the setting (Port_ForceClassicAspect).
+static std::atomic<int> sForceClassicAspect{0};
+
 int AspectSetting() {
+    if (sForceClassicAspect.load(std::memory_order_relaxed) > 0) {
+        return 0;
+    }
     if (const char* e = getenv("PORT_ASPECT")) {
         return strcmp(e, "16:9") == 0 ? 1 : 0;
     }
@@ -989,6 +1004,11 @@ int AspectSetting() {
 }
 
 } // namespace Port
+
+// DiaulosPort.h. The renderer picks the shape up before the next frame it draws (RunFrameWith).
+extern "C" void Port_ForceClassicAspect(int on) {
+    Port::sForceClassicAspect.store(on ? 1 : 0, std::memory_order_relaxed);
+}
 
 // Port_WidenViewAngle (src/port/sdk/port_compat.h): the half-angle whose tangent is the 4:3 one's times the width ratio
 extern "C" s16 Port_WidenViewAngle(s16 angle) {
