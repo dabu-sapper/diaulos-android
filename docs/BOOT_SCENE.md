@@ -128,6 +128,8 @@ the menu shows.
 | 15 | Clock editor | 41 |
 | 16 | Item editor (pak) | 42 |
 | 17 | Battle Debug (the port's row: a battle against any castle trainer, Cal or Earl) | `src/port/debug_battle.c` |
+| 18 | Move Debug (the port's row: one species and one move on both sides) | `src/port/debug_move.c` |
+| 19 | Credits (the port's row: the ending scene, then the credits) | 67, 66 (`src/port/debug_credits.c`) |
 
 Verified: 1-3, 5-13, 15 loaded their fragment.
 
