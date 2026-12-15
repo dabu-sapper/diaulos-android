@@ -1,4 +1,5 @@
 #include "Engine.h"
+#include "touch_controls.h"
 #include "file_io.h"
 #include "save_file.h"
 #include "pacing.h"
@@ -941,6 +942,7 @@ bool PumpFrame() {
             deck->WriteToPad(pads);
         } catch (const std::runtime_error&) {
         }
+        Port_TouchControlsApply(&pads[0], sWindow->GetGui().get());
         // Debug aid: PORT_AUTOSTART=<period in ms> taps Start (A with PORT_AUTOA) every period, to skip intros without a keyboard.
         static const char* autoStart = getenv("PORT_AUTOSTART");
         if (autoStart && !Port_Lockstep()) { // in lockstep mode the clock applies it per frame (os_devices.cpp)
