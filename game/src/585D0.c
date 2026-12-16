@@ -1559,7 +1559,7 @@ s32 func_8005AEA0(void) {
     func_80054E48(3);
 
     if (D_8012874C != 0) {
-        GbTower_SetPollMask(((unk_D_80128748 *)&D_80128748)->unk_03);
+        GbTower_SetPollMask((u8)D_80128748); // PORT: the N64 read byte 3 of this word (big endian: the low byte, the ports whose cartridge was identified); on a little-endian host byte 3 is the high byte, always 0, so removal polling never ran
     }
 
     return D_80128748;
