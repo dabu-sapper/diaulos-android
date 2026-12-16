@@ -131,7 +131,8 @@ typedef struct {
     u8 reservedTail[0x44];
     s32 enabled[2];
     s32 position;
-    u8* selectedRecord;
+    u8 reservedAt0xBC[4];   // PORT: the N64 kept a record pointer here; as a host pointer it pushed lower/upper off 0xC0/0xC2,
+                            // where func_8820CCA8 and the raw reads of func_8820CF8C and func_8820E450 look
     s16 lower;
     s16 upper;
 } F31SelectionState;
