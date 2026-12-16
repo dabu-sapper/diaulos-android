@@ -269,20 +269,6 @@ typedef struct S1_unk_func_88316128 {
     /* 0x43 */ u8 unk_43;
 } S1_unk_func_88316128;
 
-typedef struct {
-    u8 pad_00[8];
-    u8 unk_08;
-} Func8821C924Leaf;
-
-typedef struct {
-    Func8821C924Leaf *unk_00;
-    u8 unk_04;
-} Func8821C924Inner;
-
-typedef struct {
-    Func8821C924Inner *unk_00;
-    s8 unk_04;
-} Func8821C924Item;
 
 typedef struct { u16 unknown_00; u16 flags; u32 unknown_04[3]; } Quad8821CE40;
 typedef struct {
@@ -683,7 +669,7 @@ s32 func_8821C730(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1);
 s32 func_8821C750(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1);
 s32 func_8821C770(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1);
 s32 func_8821C820(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1);
-s32 func_8821C924(Func8821C924Item *arg0, Func8821C924Item *arg1);
+s32 func_8821C924(BoxEntry58 *arg0, BoxEntry58 *arg1);
 s32 func_8821C970(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1);
 s32 func_8821CA24(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1);
 s32 func_8821CADC(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1);
