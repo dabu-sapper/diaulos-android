@@ -74,7 +74,6 @@ typedef struct ShownMon {
 } ShownMon;
 
 #define MOVE_TRANSFORM 144
-#define MOVE_CURSE 174
 #define MOVE_BATON_PASS 226
 #define SPECIES_MAX 251
 
@@ -220,7 +219,6 @@ static const u8* sTransformedInto[2][6]; // a transformed card's target (its par
 // the turn while it plays out (ICY WIND's drop, AGILITY's rise): the shown one moves when the message saying so comes
 // up (Port_EnhBattleText), and takes the engine's again when the next turn is ordered (both are then the same).
 static s8 sShownStage[2];
-static u8 sLastMove[2];  // the move last shown used by each side (CURSE lowers its own user's Speed)
 static u8 sBatonPass[2]; // BATON PASS shown used: the Pokémon it sends out keeps the stages
 
 // The stat exp range card `card` of side `s` is held in (Stat Exp difficulty, statexp_difficulty.c): the range its
@@ -406,7 +404,6 @@ void Port_EnhBattleBegin(void) {
     InitMemory();
     memset(sTransformedInto, 0, sizeof(sTransformedInto));
     memset(sShownStage, 0, sizeof(sShownStage));
-    memset(sLastMove, 0, sizeof(sLastMove));
     memset(sBatonPass, 0, sizeof(sBatonPass));
     PortEnh_CardModelsFree();
     sReady = 1;
@@ -599,7 +596,6 @@ void Port_EnhRecordPresented(int record) {
     if (side > 1) return;
     ApplySpeedSeen(); // (the turn has started on screen)
     ApplyQuickClawSeen();
-    sLastMove[side] = sRecordMove[record];
     if (sRecordMove[record] == MOVE_BATON_PASS) sBatonPass[side] = 1;
     c = CardOfRow(side, sShownRow[side]);
     if (c < 0 || (sSides[side].cards[c].flags & HU_CARD_F_TRANSFORMED)) return;
@@ -616,7 +612,6 @@ void Port_EnhMovePresented(int side, int move) {
     if (!sReady || side < 0 || side > 1) return;
     ApplySpeedSeen(); // (the turn has started on screen)
     ApplyQuickClawSeen();
-    sLastMove[side] = (u8)move;
     if (move == MOVE_BATON_PASS) sBatonPass[side] = 1;
     c = CardOfRow(side, sShownRow[side]);
     if (c < 0) return;
@@ -687,9 +682,9 @@ static u16 ItemNamedBy(s32 textId, const char* line) {
 }
 
 // The battle messages that change a Speed stage on screen (text file 16): #43 is "<Pokémon>'s <stat>" (stat names from
-// entry 13 on, SPEED being 13). "#43 fell!" / "sharply fell!" (141/142) are about the user's target, except after its
-// own CURSE; "#43 went up!" / "went way up!" (143/144) about the user (the record's side). HAZE: "All stat changes were
-// eliminated!" (104); PSYCH UP: "It copied the stat changes of #28!" (73).
+// entry 13 on, SPEED being 13): "#43 fell!" / "sharply fell!" / "went up!" / "went way up!" (141-144), each about the
+// Pokémon of the line's side (the one whose stat changes: ICY WIND's target, AGILITY's user). HAZE: "All stat changes
+// were eliminated!" (104); PSYCH UP: "It copied the stat changes of #28!" (73).
 #define TEXT_STAT_SPEED 13
 #define TEXT_STAGES_COPIED 73
 #define TEXT_STAGES_CLEARED 104
@@ -700,7 +695,7 @@ static u16 ItemNamedBy(s32 textId, const char* line) {
 
 static void SpeedStageText(s32 side, s32 textId, const char* line) {
     const char* speed;
-    s32 delta = 0, target = side;
+    s32 delta = 0;
     switch (textId) {
         case TEXT_STAGES_CLEARED:
             sShownStage[0] = sShownStage[1] = 0;
@@ -718,11 +713,10 @@ static void SpeedStageText(s32 side, s32 textId, const char* line) {
     }
     speed = (const char*)func_8004C874(TEXT_BATTLE, TEXT_STAT_SPEED);
     if (speed == NULL || line == NULL || strstr(line, speed) == NULL) return;
-    if (delta < 0 && sLastMove[side] != MOVE_CURSE) target = !side;
-    sShownStage[target] = (s8)(sShownStage[target] + delta);
-    if (sShownStage[target] < -6) sShownStage[target] = -6;
-    if (sShownStage[target] > 6) sShownStage[target] = 6;
-    EnhLog("speed stage: side %d now %d (\"%s\", record side %d)", (int)target, sShownStage[target], line, (int)side);
+    sShownStage[side] = (s8)(sShownStage[side] + delta);
+    if (sShownStage[side] < -6) sShownStage[side] = -6;
+    if (sShownStage[side] > 6) sShownStage[side] = 6;
+    EnhLog("speed stage: side %d now %d (\"%s\")", (int)side, sShownStage[side], line);
 }
 
 void Port_EnhBattleText(int side, int textId, const char* line) {
