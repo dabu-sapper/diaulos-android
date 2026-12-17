@@ -2538,6 +2538,18 @@ class LauncherWindow : public Ship::GuiWindow {
                 if (c >= 0) Port_Enh_SetGlcContinuesMode(c);
                 ry += step;
             }
+            if (Port_Enh_GlcContinuesMode() == 2) {
+                // only with Cup (CVar gEnhancements.GlcKantoBalanced: 0 Raw, 1 Balanced; CONTINUES_IN_GLC.md's text)
+                Text(lx, ry + 5, "Kanto Cup difficulty", gFonts.body);
+                c = Choice("glc-kanto", { "Raw", "Balanced" }, Port_Enh_GlcKantoBalanced() != 0 ? 1 : 0, cx, ry, 72);
+                Text(tx, ry + 1,
+                     "\"Raw\" keeps the Kanto Gym Leaders' teams as they are. \"Balanced\" makes the Kanto Gym Leaders use\n"
+                     "Pokémon of their own type and gives them Stat Exp. and DVs at Elite Four levels, so the 4th Cup is\n"
+                     "no harder than the 5th.",
+                     gFonts.small, Theme::dim);
+                if (c >= 0) Port_Enh_SetGlcKantoBalanced(c == 1);
+                ry += step;
+            }
             c = row("Harder vs Rival", "rival",
                     "The Rival brings six Pokémon instead of three: Gengar, Celebi and Magneton join him in round 1,\n"
                     "Mew, Snorlax and Tyranitar in round 2. Off by default.",

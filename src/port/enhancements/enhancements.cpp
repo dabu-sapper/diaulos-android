@@ -206,6 +206,16 @@ extern "C" void Port_Enh_SetGlcContinuesMode(int mode) {
     CVarSave();
 }
 
+// Kanto Cup difficulty (CONTINUES_IN_GLC, "Kanto Cup Difficulty"): gEnhancements.GlcKantoBalanced 0 Raw, 1 Balanced (the
+// default); only the Cup format reads it (glc_kanto_balance.c). PORT_GLC_KANTO_BALANCED=0/1 overrides it.
+extern "C" int Port_Enh_GlcKantoBalanced(void) {
+    return Setting("PORT_GLC_KANTO_BALANCED", "gEnhancements.GlcKantoBalanced", 1);
+}
+
+extern "C" void Port_Enh_SetGlcKantoBalanced(int on) {
+    SetSetting("gEnhancements.GlcKantoBalanced", on);
+}
+
 // Cup format progress of the Gym Leader Castle (glc_cups.c), per round: bits 0-4 = cups cleared, bits 8-15 = the
 // castle's cutscene-seen flags (the save's GYMLEADER-DEMO byte, kept apart from the real save in the Cup format).
 // It lives beside the save, in <flash save>.glccup ("round1 <n>" / "round2 <n>" lines), like trainer memory and the

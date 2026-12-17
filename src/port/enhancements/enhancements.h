@@ -41,6 +41,12 @@ void Port_Enh_SetContinueGlitchFixEnabled(int on);
 // is played as cups of eight; until that is in, Cup plays as On). gEnhancements.GlcContinues, PORT_GLC_CONTINUES.
 int Port_Enh_GlcContinuesMode(void);
 void Port_Enh_SetGlcContinuesMode(int mode);
+// Kanto Cup difficulty of the Cup format: 0 Raw, 1 Balanced (the default; glc_kanto_balance.c rewrites the 4th Cup's
+// rows: on-type teams in round 1, the Raw round 1 teams in round 2 but Blue's, Elite Four Stat Exp./DVs).
+// gEnhancements.GlcKantoBalanced.
+int Port_Enh_GlcKantoBalanced(void);
+void Port_Enh_SetGlcKantoBalanced(int on);
+void Port_GlcKanto_BalanceRow(void* archive, int32_t node, int32_t round2, uint8_t* row);
 
 // Harder vs Rival (game_specific/2/HARDER_VS_RIVAL): gEnhancements.HarderRival, OFF by default
 // (PORT_HARDER_RIVAL=0/1 overrides it). harder_rival.c gives the Rival six Pokémon.
