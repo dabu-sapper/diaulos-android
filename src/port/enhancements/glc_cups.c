@@ -209,18 +209,29 @@ s32 Port_GlcCup_Music(s32 gym, s32 battle, s32* bank, s32* track) {
     return 1;
 }
 
+static s32 CupsCleared(s32 round2);
+
+// The cutscenes (demo bits) that can have played with n cups cleared: the Rocket takeover (bit 0) plays during the 3rd
+// cup, the Kanto intro (bit 2) when the Kanto map opens after it, the Elite Four's intro (bit 1) after the 4th; bit 3
+// (the Kanto clear, which the Cup format never plays) is always kept.
+static u8 DemoSeenBy(s32 n) {
+    return 0x8 | (n >= 3 ? 0x1 : 0) | (n >= 4 ? 0x4 : 0) | (n >= 5 ? 0x2 : 0);
+}
+
+// The cups are cleared in order: winning the next cup marks it and drops any later cup's bit and any later scene's
+// "seen" bit (nothing later can have happened yet, so such bits are left over from elsewhere, and would open the later
+// cups' maps and skip their scenes); winning an earlier cup again changes nothing.
 s32 Port_GlcCup_Cleared(s32 gym, s32 round2) {
     s32 cup = Port_GlcCup_Active() ? CupOfGym(gym) : -1;
-    if (cup >= 0) {
-        Port_Enh_SetGlcCupState(round2, Port_Enh_GlcCupState(round2) | (1 << cup));
+    if (cup >= 0 && cup == CupsCleared(round2)) {
+        s32 demo = (Port_Enh_GlcCupState(round2) >> 8) & DemoSeenBy(cup + 1);
+        Port_Enh_SetGlcCupState(round2, (demo << 8) | ((2 << cup) - 1));
         if (Port_Enh_Log()) {
             fprintf(stderr, "[enh] glc cup: cup %d cleared (round %d)\n", cup + 1, round2 + 1);
         }
     }
     return cup;
 }
-
-static s32 CupsCleared(s32 round2);
 
 // The clear scene (fragment1) after a cup: the 5th cup has beaten the whole castle, so its banner names no region.
 static s32 sFinalClear;
