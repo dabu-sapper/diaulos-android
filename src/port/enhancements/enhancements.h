@@ -61,7 +61,7 @@ int Port_Enh_FocusBandFutureSightFixEnabled(void);
 void Port_Enh_SetFocusBandFutureSightFixEnabled(int on);
 
 // Mystery Gift roll fix (game_specific/2/MYSTERY_GIFT_ROLL_FIX): gEnhancements.MysteryGiftRollFix, ON by default
-// (PORT_MYSTERY_GIFT_ROLL_FIX=0/1 overrides it). The gift rolls (fragment88) read the top byte of the LCG instead of its
+// (PORT_MYSTERY_GIFT_ROLL_FIX=0/1 overrides it). The gift rolls (fragment88) read the LCG's top byte instead of its
 // low byte, whose period of 256 leaves only 256 outcomes per visit and makes the Tentacool Doll and the Pikachu Bed
 // unobtainable (a retail bug).
 int Port_Enh_MysteryGiftRollFixEnabled(void);
