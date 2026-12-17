@@ -4,8 +4,8 @@
 // - Round 1: every leader but Blue fields only Pokémon of their speciality type. The off-type ones are replaced in
 //   their slot by one from the leader's anime / manga / game appearances (the spec's table); the newcomer keeps the
 //   slot's held item (item clause permitting), PP Ups, happiness and Attack DV.
-// - Round 2: every leader but Blue fields their Balanced round 1 team (the row keeps its round 2 header: class, name,
-//   COM AI profile, text group); Blue keeps his round 2 team.
+// - Round 2: every leader but Blue fields their Raw round 1 team, newcomers left out (the row keeps its round 2 header:
+//   class, name, COM AI profile, text group); Blue keeps his round 2 team.
 // - Both rounds, all eight: Stat Exp. and DVs at Elite Four level, Lance's values (battle-prep tables 23 / 50):
 //   round 1 30720 (33280 for the first Pokémon), DVs Def 5 Spe 4 Spc 5; round 2 46080, DVs Def 10 Spe 9 Spc 10.
 //   The Attack DV stays each Pokémon's own (it sets gender and Hidden Power).
@@ -51,7 +51,7 @@ typedef struct Newcomer {
     u8 moves[4];
 } Newcomer;
 
-// Per leader (Surge, Sabrina, Misty, Erika, Janine, Brock, Blaine; Blue has none), in the round 1 rows' slot order.
+// Per leader (Surge, Sabrina, Misty, Erika, Janine, Brock, Blaine; Blue has none), round 1 only, in its rows' slot order.
 // The replaced Pokémon and where each newcomer comes from are listed in the spec.
 static const Newcomer kNewcomers[LEADER_COUNT - 1][3] = {
     { // Lt. Surge: Porygon -> Pikachu (Red/Blue); Light Ball, not Porygon's PRZCureBerry
@@ -104,7 +104,7 @@ void Port_GlcKanto_BalanceRow(void* archive, s32 node, s32 round2, u8* row) {
                 row[4] = r1[4 + 4];
             }
         }
-        for (i = 0; kNewcomers[leader][i].slot >= 0; i++) {
+        for (i = 0; !round2 && kNewcomers[leader][i].slot >= 0; i++) {
             const Newcomer* n = &kNewcomers[leader][i];
             u8* m = row + ROW_HEADER + n->slot * MON_SIZE;
             m[1] = n->species;

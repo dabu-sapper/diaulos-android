@@ -42,7 +42,8 @@ void Port_Enh_SetContinueGlitchFixEnabled(int on);
 int Port_Enh_GlcContinuesMode(void);
 void Port_Enh_SetGlcContinuesMode(int mode);
 // Kanto Cup difficulty of the Cup format: 0 Raw, 1 Balanced (the default; glc_kanto_balance.c rewrites the 4th Cup's
-// rows: on-type teams, round 1 teams in round 2 but Blue's, Elite Four Stat Exp./DVs). gEnhancements.GlcKantoBalanced.
+// rows: on-type teams in round 1, the Raw round 1 teams in round 2 but Blue's, Elite Four Stat Exp./DVs).
+// gEnhancements.GlcKantoBalanced.
 int Port_Enh_GlcKantoBalanced(void);
 void Port_Enh_SetGlcKantoBalanced(int on);
 void Port_GlcKanto_BalanceRow(void* archive, int32_t node, int32_t round2, uint8_t* row);
