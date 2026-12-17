@@ -88,6 +88,14 @@ extern "C" void Port_Enh_SetFocusBandFutureSightFixEnabled(int on) {
     SetSetting("gEnhancements.FocusBandFutureSightFix", on);
 }
 
+extern "C" int Port_Enh_MysteryGiftRollFixEnabled(void) {
+    return Setting("PORT_MYSTERY_GIFT_ROLL_FIX", "gEnhancements.MysteryGiftRollFix"); // on by default
+}
+
+extern "C" void Port_Enh_SetMysteryGiftRollFixEnabled(int on) {
+    SetSetting("gEnhancements.MysteryGiftRollFix", on);
+}
+
 extern "C" int Port_Enh_MobileStadiumEnabled(void) {
     return Setting("PORT_MOBILE_STADIUM", "gEnhancements.MobileStadium", 0); // off by default (the spec)
 }
