@@ -206,10 +206,10 @@ extern "C" void Port_Enh_SetGlcContinuesMode(int mode) {
     CVarSave();
 }
 
-// Kanto Cup difficulty (CONTINUES_IN_GLC, "Kanto Cup Difficulty"): gEnhancements.GlcKantoBalanced 0 Raw (the
-// default), 1 Balanced; only the Cup format reads it (glc_kanto_balance.c). PORT_GLC_KANTO_BALANCED=0/1 overrides it.
+// Kanto Cup difficulty (CONTINUES_IN_GLC, "Kanto Cup Difficulty"): gEnhancements.GlcKantoBalanced 0 Raw, 1 Balanced (the
+// default); only the Cup format reads it (glc_kanto_balance.c). PORT_GLC_KANTO_BALANCED=0/1 overrides it.
 extern "C" int Port_Enh_GlcKantoBalanced(void) {
-    return Setting("PORT_GLC_KANTO_BALANCED", "gEnhancements.GlcKantoBalanced", 0);
+    return Setting("PORT_GLC_KANTO_BALANCED", "gEnhancements.GlcKantoBalanced", 1);
 }
 
 extern "C" void Port_Enh_SetGlcKantoBalanced(int on) {
