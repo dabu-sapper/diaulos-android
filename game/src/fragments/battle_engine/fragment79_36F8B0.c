@@ -1131,8 +1131,8 @@ void func_841027B4(BattleParticle *arg0) {
         // Its y is widened as well, so the wall is taller: sized with a small attacker (Chinchou, Qwilfish, Mew,
         // Flareon, Umbreon, Exeggcute, Nidorina) its top edge shows below the top of the picture, at 4:3 on the N64 too
         // (a strip of arena above the water). bike chose to cover it at 16:9 only, so 4:3 still matches ares.
-        // The sky backdrops of Synthesis (model 327, a cloudy blue sky with a sun), Morning Sun (329, a sky with a rising
-        // sun), Moonlight (334, a starry night sky with a full moon) and Sunny Day (389, a clear blue sky with a sun) are
+        // The sky backdrops of Synthesis (model 327, a cloudy blue sky with a sun), Morning Sun (329, a dark dawn sky
+        // with a rising sun), Moonlight (334, a starry night sky with a full moon) and Sunny Day (389, a clear blue sky with a sun) are
         // placed on the camera ray too, but they are built facing the camera along another axis: their y runs across
         // the view, x up it and z away from the camera (checked by scaling each alone). Widened like the glows, the
         // moon and suns came out as tall ovals and the sky itself was pushed out of view, leaving the arena behind
