@@ -2641,6 +2641,12 @@ class LauncherWindow : public Ship::GuiWindow {
                     "and Crystal. The original checks the item of the last move's target that turn instead.",
                     Port_Enh_FocusBandFutureSightFixEnabled() != 0);
             if (c >= 0) Port_Enh_SetFocusBandFutureSightFixEnabled(c == 0);
+            c = row("Mystery Gift rare gifts fix", "mystery-gift-rolls",
+                    "Mystery Gift rolls its gifts with the full random number, so every gift can come up at its\n"
+                    "intended odds. The original only ever reaches 256 outcomes: the Tentacool Doll and the Pikachu\n"
+                    "Bed can never be received.",
+                    Port_Enh_MysteryGiftRollFixEnabled() != 0);
+            if (c >= 0) Port_Enh_SetMysteryGiftRollFixEnabled(c == 0);
             // last on the page: turning it off brings back the infinite continues glitch (ContinueGlitchWarning)
             c = row("Continues glitch fix", "continues",
                     "In a Stadium cup, \"Continue w/o suspending\" uses up a continue as Continue does, so a\n"
