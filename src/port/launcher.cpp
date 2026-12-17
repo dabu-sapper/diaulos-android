@@ -1598,7 +1598,87 @@ class LauncherWindow : public Ship::GuiWindow {
     // design coordinates -> screen
     ImVec2 P(float x, float y) const {
         return ImVec2(std::round((mOrigin.x + x * mScale) * mPixelDensity) / mPixelDensity,
-                      std::round((mOrigin.y + y * mScale) * mPixelDensity) / mPixelDensity);
+                      std::round((mOrigin.y + (y - mScrollOffset) * mScale) * mPixelDensity) / mPixelDensity);
+    }
+
+    // ---- scrolling: a panel's rows that outgrow it ----
+    // BeginScroll(id, x, y, w, h) ... EndScroll(bottom) draws what lies between them moved up by the area's offset and
+    // clipped to the area, in the same design coordinates as anywhere else. EndScroll takes the design y where the
+    // content ends (unscrolled); when it reaches past the area, a scroll bar shows at its right edge (drag it, click its
+    // track, or turn the mouse wheel over the area; the handheld focus scrolls its item into view, NavItem).
+    struct ScrollArea {
+        float offset = 0;  // design px scrolled
+        float content = 0; // the content's height, last frame
+        bool dragging = false;
+        float grab = 0; // where the thumb was taken, from its top (design px)
+    };
+    static constexpr float kScrollBarW = 6, kScrollWheelStep = 48;
+    std::map<std::string, ScrollArea> mScrollAreas;
+    ScrollArea* mScroll = nullptr; // the area being drawn
+    float mScrollX = 0, mScrollY = 0, mScrollW = 0, mScrollH = 0;
+    float mScrollOffset = 0; // design px P() moves everything up by (the area's offset while it is drawn)
+
+    void BeginScroll(const std::string& id, float x, float y, float w, float h) {
+        ScrollArea& a = mScrollAreas[id];
+        mScroll = &a;
+        mScrollX = x, mScrollY = y, mScrollW = w, mScrollH = h;
+        const float max = std::max(0.0f, a.content - h);
+        if (ImGui::IsMouseHoveringRect(P(x, y), P(x + w, y + h)) && ImGui::IsWindowHovered() && !ImGui::IsAnyItemActive()) {
+            a.offset -= ImGui::GetIO().MouseWheel * kScrollWheelStep;
+        }
+        a.offset = std::clamp(a.offset, 0.0f, max);
+        ImGui::PushClipRect(P(x, y), P(x + w, y + h), true);
+        mScrollOffset = a.offset;
+    }
+
+    void EndScroll(float bottom) {
+        ScrollArea& a = *mScroll;
+        mScrollOffset = 0;
+        ImGui::PopClipRect();
+        mScroll = nullptr;
+        a.content = bottom - mScrollY;
+        const float x = mScrollX + mScrollW - kScrollBarW - 4, y = mScrollY, h = mScrollH;
+        if (a.content <= h + 0.5f) {
+            a.offset = 0;
+            return;
+        }
+        const float max = a.content - h;
+        a.offset = std::min(a.offset, max);
+        const float thumbH = std::max(24.0f, h * h / a.content);
+        const float thumbY = y + (h - thumbH) * (a.offset / max);
+        // the track takes the mouse: drag the thumb, or click the track to jump there
+        ImGui::SetCursorScreenPos(P(x - 2, y));
+        ImGui::PushID(&a);
+        ImGui::InvisibleButton("##scroll", ImVec2((kScrollBarW + 4) * mScale, h * mScale));
+        ImGui::PopID();
+        const float mouseY = (ImGui::GetIO().MousePos.y - mOrigin.y) / mScale; // design y
+        if (ImGui::IsItemActivated()) {
+            a.dragging = true;
+            a.grab = (mouseY >= thumbY && mouseY <= thumbY + thumbH) ? mouseY - thumbY : thumbH / 2;
+        }
+        if (!ImGui::IsItemActive()) a.dragging = false;
+        if (a.dragging) {
+            a.offset = std::clamp((mouseY - a.grab - y) / (h - thumbH) * max, 0.0f, max);
+        }
+        const bool lit = a.dragging || ImGui::IsItemHovered();
+        ImDrawList* dl = ImGui::GetWindowDrawList();
+        dl->AddRectFilled(P(x, y), P(x + kScrollBarW, y + h), Hex(Theme::window), kScrollBarW / 2 * mScale);
+        const float ty = y + (h - thumbH) * (a.offset / max);
+        dl->AddRectFilled(P(x, ty), P(x + kScrollBarW, ty + thumbH), Hex(lit ? Theme::dim : Theme::buttonHover),
+                          kScrollBarW / 2 * mScale);
+    }
+
+    // (handheld) brings the focused item into the area being drawn, from next frame on
+    void ScrollToItem(ImVec2 min, ImVec2 max) {
+        if (mScroll == nullptr) return;
+        const float top = (min.y - mOrigin.y) / mScale + mScrollOffset, bottom = (max.y - mOrigin.y) / mScale + mScrollOffset;
+        const float pad = 8;
+        if (top - pad < mScrollY + mScroll->offset) {
+            mScroll->offset = top - pad - mScrollY;
+        } else if (bottom + pad > mScrollY + mScrollH + mScroll->offset) {
+            mScroll->offset = bottom + pad - mScrollY - mScrollH;
+        }
+        mScroll->offset = std::max(0.0f, mScroll->offset);
     }
 
     void Text(float x, float y, const std::string& t, ImFont* font = nullptr, uint32_t color = Theme::text) {
@@ -2466,13 +2546,15 @@ class LauncherWindow : public Ship::GuiWindow {
             const int p = Choice("enh-page", { "Quality of Life", "Gameplay", "Stat Exp", "Aesthetics" }, mEnhancementsPage, lx, y + 56, 110);
             if (p >= 0) mEnhancementsPage = p;
         }
-        if (mEnhancementsPage == 2) {
-            StatExpPanel(x, y + 86, w, h - 86);
-            return;
-        }
+        // the page's rows scroll under the page tabs once they outgrow the panel
+        BeginScroll("enhancements-" + std::to_string(mEnhancementsPage), x, y + 86, w, h - 90);
+        EndScroll(mEnhancementsPage == 2 ? StatExpPanel(x, y + 86, w, h - 86) : EnhancementRows(y, lx, cx, tx) + 4);
+    }
+
+    // the rows of the Enhancements panel's page (all but Stat Exp); returns the design y under the last row
+    float EnhancementRows(float y, float lx, float cx, float tx) {
         float ry = y + 98;
-        // the Gameplay page holds six rows: a closer step keeps them inside the panel (three hint lines still fit)
-        const float step = mEnhancementsPage == 1 ? 44 : 52;
+        const float step = 52;
         auto row = [&](const char* name, const char* id, const char* hint, bool on) {
             Text(lx, ry + 5, name, gFonts.body);
             Text(tx, ry + 1, hint, gFonts.small, Theme::dim);
@@ -2511,21 +2593,9 @@ class LauncherWindow : public Ship::GuiWindow {
                     "Needs a Gold, Silver or Crystal cart in a Transfer Pak slot. Off by default.",
                     Port_Enh_GscShinyEnabled() != 0);
             if (c >= 0) Port_Enh_SetGscShinyEnabled(c == 0);
-            return;
+            return ry;
         }
         if (mEnhancementsPage == 1) {
-            c = row("Continues glitch fix", "continues",
-                    "In a Stadium cup, \"Continue w/o suspending\" uses up a continue as Continue does, so a\n"
-                    "lost battle can no longer be retried for free (the infinite continues glitch).",
-                    Port_Enh_ContinueGlitchFixEnabled() != 0);
-            if (c == 0) Port_Enh_SetContinueGlitchFixEnabled(1);
-            if (c == 1 && Port_Enh_ContinueGlitchFixEnabled()) {
-                if (CVarGetInteger("gEnhancements.ContinueGlitchWarned", 0) != 0) {
-                    Port_Enh_SetContinueGlitchFixEnabled(0);
-                } else {
-                    mContinueWarning = true;
-                }
-            }
             {
                 // three choices (CVar gEnhancements.GlcContinues: 0 Off, 1 On, 2 Cup; CONTINUES_IN_GLC.md's text)
                 Text(lx, ry + 5, "Continues in castle", gFonts.body);
@@ -2571,7 +2641,20 @@ class LauncherWindow : public Ship::GuiWindow {
                     "and Crystal. The original checks the item of the last move's target that turn instead.",
                     Port_Enh_FocusBandFutureSightFixEnabled() != 0);
             if (c >= 0) Port_Enh_SetFocusBandFutureSightFixEnabled(c == 0);
-            return;
+            // last on the page: turning it off brings back the infinite continues glitch (ContinueGlitchWarning)
+            c = row("Continues glitch fix", "continues",
+                    "In a Stadium cup, \"Continue w/o suspending\" uses up a continue as Continue does, so a\n"
+                    "lost battle can no longer be retried for free (the infinite continues glitch).",
+                    Port_Enh_ContinueGlitchFixEnabled() != 0);
+            if (c == 0) Port_Enh_SetContinueGlitchFixEnabled(1);
+            if (c == 1 && Port_Enh_ContinueGlitchFixEnabled()) {
+                if (CVarGetInteger("gEnhancements.ContinueGlitchWarned", 0) != 0) {
+                    Port_Enh_SetContinueGlitchFixEnabled(0);
+                } else {
+                    mContinueWarning = true;
+                }
+            }
+            return ry;
         }
         c = row("Order queueing", "queue",
                     "Against the COM, press Z while the turn plays out to pick your next order (A / B, then its\n"
@@ -2593,6 +2676,7 @@ class LauncherWindow : public Ship::GuiWindow {
                 "itself (mini-games, My Room's cursor) and on the hue choice card.",
                 Port_Enh_AnalogToDigitalEnabled() != 0);
         if (c >= 0) Port_Enh_SetAnalogToDigitalEnabled(c == 0);
+        return ry;
     }
 
     // ---- Stat Exp difficulty (hippodrome-utils docs/specs/STATEXP_DIFFICULTY.md) ----
@@ -2676,7 +2760,8 @@ class LauncherWindow : public Ship::GuiWindow {
         return changed;
     }
 
-    void StatExpPanel(float x, float y, float w, float h) {
+    // returns the design y under its last control
+    float StatExpPanel(float x, float y, float w, float h) {
         const float lx = x + 14;
         float ty = y + 12;
         Text(lx, ty,
@@ -2714,6 +2799,7 @@ class LauncherWindow : public Ship::GuiWindow {
             Port_Enh_SetStatExpBounds(HU_SE_RENTAL, &v);
             Port_Enh_SetStatExpBounds(HU_SE_OPPONENT, &v);
         }
+        return ty + 26 + 12;
     }
 
     // Asked once before the infinite continues glitch fix is turned off (INFINITE_COUNTINUE_GLITCH_FIX.md's text);
@@ -3471,6 +3557,7 @@ class LauncherWindow : public Ship::GuiWindow {
         }
         if ((ImGui::GetCurrentWindow()->Flags & ImGuiWindowFlags_ChildWindow) && !ImGui::IsItemVisible())
             ImGui::SetScrollHereY(0.5f);
+        ScrollToItem(ImGui::GetItemRectMin(), ImGui::GetItemRectMax());
         const ImVec2 a = ImGui::GetItemRectMin(), b = ImGui::GetItemRectMax();
         const float pad = 3 * mScale;
         ImGui::GetWindowDrawList()->AddRect(ImVec2(a.x - pad, a.y - pad), ImVec2(b.x + pad, b.y + pad),
