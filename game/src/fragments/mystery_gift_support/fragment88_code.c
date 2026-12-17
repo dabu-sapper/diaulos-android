@@ -72,7 +72,23 @@ u8 MysteryGift_RollDecorationIndex_fragment88(u8 first_bits, u8 second_bits, u8 
         if (MysteryGift_Random8() < 72U) {
             if (MysteryGift_Random8() < 72U) {
                 result = MysteryGift_Random8();
-                if (result < 77) {
+                // PORT: with the roll fix, the very rare 4th draw also gives the Unown Doll (index 35, which retail
+                // never rolls): 0-49 Pikachu Bed (Round 2) or Tentacool Doll, 50-99 Tentacool Doll, 100-189 Unown
+                // Doll, 190-255 Big Lapras / Surf Pikachu Doll, so the Unown Doll comes up about 1 pick in 256 and the
+                // others keep their retail proportions (77 / 77 / 102)
+                if (Port_Enh_MysteryGiftRollFixEnabled()) {
+                    if (result < 50) {
+                        result = rare_choice ? 34 : 36;
+                    } else if (result < 100) {
+                        result = 36;
+                    } else if (result < 190) {
+                        result = 35;
+                    } else if (first_bits & 0x80) {
+                        result = 33;
+                    } else {
+                        result = 32;
+                    }
+                } else if (result < 77) {
                     if (rare_choice) {
                         result = 34;
                     } else {
@@ -183,7 +199,9 @@ u16 MysteryGift_SelectReward_fragment88(u8 *decoration_flags_addr) { // PORT: a 
     if (D_81C00976[0]) {
         if (D_81C00976[2] < 37) {
             index = MG_DECORATION_REWARD(D_81C008C4[D_81C00976[2]]) - 256;
-            if (*(index + (u8 *)decoration_flags_addr) == 0) {
+            // PORT: the flags (and the save's record of what the girl has) hold 36 decorations, 0x100-0x123. The
+            // Unown Doll (0x124, which only the roll fix rolls) has no slot there, so this pick gives its item instead
+            if (index < 36 && *(index + (u8 *)decoration_flags_addr) == 0) {
                 result = index + 256;
             }
         }
