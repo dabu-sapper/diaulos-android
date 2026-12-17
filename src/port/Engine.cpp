@@ -40,6 +40,7 @@
 #include <thread>
 #include <vector>
 #include "DiaulosPort.h"
+#include "pad_assign.h"
 #if defined(__EMSCRIPTEN__)
 #include <emscripten.h>
 #endif
@@ -935,6 +936,8 @@ bool PumpFrame() {
     }
     // Poll the controllers here, on the window thread.
     if (auto deck = ControllerGetControlDeck()) {
+        // each connected controller its own player, also one connected in game (cheap when nothing changed)
+        Port::UpdatePadAssignment();
         OSContPad pads[MAXCONTROLLERS] = {};
         // The game may not have requested controller initialization yet; polling an uninitialized deck throws
         // because its wheel handler has not been installed.
