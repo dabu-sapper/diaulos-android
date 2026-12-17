@@ -2596,18 +2596,6 @@ class LauncherWindow : public Ship::GuiWindow {
             return ry;
         }
         if (mEnhancementsPage == 1) {
-            c = row("Continues glitch fix", "continues",
-                    "In a Stadium cup, \"Continue w/o suspending\" uses up a continue as Continue does, so a\n"
-                    "lost battle can no longer be retried for free (the infinite continues glitch).",
-                    Port_Enh_ContinueGlitchFixEnabled() != 0);
-            if (c == 0) Port_Enh_SetContinueGlitchFixEnabled(1);
-            if (c == 1 && Port_Enh_ContinueGlitchFixEnabled()) {
-                if (CVarGetInteger("gEnhancements.ContinueGlitchWarned", 0) != 0) {
-                    Port_Enh_SetContinueGlitchFixEnabled(0);
-                } else {
-                    mContinueWarning = true;
-                }
-            }
             {
                 // three choices (CVar gEnhancements.GlcContinues: 0 Off, 1 On, 2 Cup; CONTINUES_IN_GLC.md's text)
                 Text(lx, ry + 5, "Continues in castle", gFonts.body);
@@ -2641,6 +2629,19 @@ class LauncherWindow : public Ship::GuiWindow {
                     "and Crystal. The original checks the item of the last move's target that turn instead.",
                     Port_Enh_FocusBandFutureSightFixEnabled() != 0);
             if (c >= 0) Port_Enh_SetFocusBandFutureSightFixEnabled(c == 0);
+            // last on the page: turning it off brings back the infinite continues glitch (ContinueGlitchWarning)
+            c = row("Continues glitch fix", "continues",
+                    "In a Stadium cup, \"Continue w/o suspending\" uses up a continue as Continue does, so a\n"
+                    "lost battle can no longer be retried for free (the infinite continues glitch).",
+                    Port_Enh_ContinueGlitchFixEnabled() != 0);
+            if (c == 0) Port_Enh_SetContinueGlitchFixEnabled(1);
+            if (c == 1 && Port_Enh_ContinueGlitchFixEnabled()) {
+                if (CVarGetInteger("gEnhancements.ContinueGlitchWarned", 0) != 0) {
+                    Port_Enh_SetContinueGlitchFixEnabled(0);
+                } else {
+                    mContinueWarning = true;
+                }
+            }
             return ry;
         }
         c = row("Order queueing", "queue",
