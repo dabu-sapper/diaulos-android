@@ -2758,7 +2758,8 @@ class LauncherWindow : public Ship::GuiWindow {
             const auto &x = a.rounds[i], &y = b.rounds[i];
             if (x.johto != y.johto || x.kanto != y.kanto || x.elite4 != y.elite4 || x.littleCup != y.littleCup ||
                 x.pokeCup != y.pokeCup || x.challengeCup != y.challengeCup || x.primeCup != y.primeCup ||
-                x.rivalDefeated != y.rivalDefeated || x.rivalArrives != y.rivalArrives || x.castleIntros != y.castleIntros) {
+                x.rivalDefeated != y.rivalDefeated || x.rivalArrives != y.rivalArrives || x.castleIntros != y.castleIntros ||
+                x.glcCup != y.glcCup) {
                 return false;
             }
         }
@@ -2816,12 +2817,17 @@ class LauncherWindow : public Ship::GuiWindow {
         for (int c = 0; c < 4; c++) {
             const float cx = x + (c % 2) * (w / 2), cy = ry + (c / 2) * 30;
             Text(cx, cy + 5, cups[c].label, gFonts.small);
-            for (int b = 0; b < 4; b++) {
+            // Little Cup and Prime Cup have one division: the game checks only bit 0 (func_800560F0)
+            const int divisions = (cups[c].value == &r.littleCup || cups[c].value == &r.primeCup) ? 1 : 4;
+            for (int b = 0; b < divisions; b++) {
                 bool on = (*cups[c].value >> b) & 1;
                 if (Check(("##cup" + n + std::to_string(c) + std::to_string(b)).c_str(), &on, cx + 80 + b * 19, cy)) {
                     *cups[c].value = (uint8_t)(on ? (*cups[c].value | (1 << b)) : (*cups[c].value & ~(1 << b)));
                 }
-                if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s: cleared bit %d (the Back Up Editor sets all four)", cups[c].label, b);
+                if (ImGui::IsItemHovered()) {
+                    if (divisions == 1) ImGui::SetTooltip("%s: cleared (one division)", cups[c].label);
+                    else ImGui::SetTooltip("%s: cleared bit %d, one per division", cups[c].label, b);
+                }
             }
         }
         ry += 64;
@@ -2830,19 +2836,36 @@ class LauncherWindow : public Ship::GuiWindow {
         if (Check(("Rival waiting##" + n).c_str(), &arrives, x + 136, ry)) r.rivalArrives = arrives ? 1 : 0;
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("RIVAL ARRIVES: the Rival waits in White City");
         ry += 28;
-        if (Check(("Castle intros seen##" + n).c_str(), &intros, x, ry)) r.castleIntros = intros ? 0xFF : 0;
+        if (Check(("Intros seen##" + n).c_str(), &intros, x, ry)) r.castleIntros = intros ? 0xFF : 0;
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("GYMLEADER-DEMO: the castle's Team Rocket and Elite Four intros are skipped");
+        // the castle's Cup format (Continues in the Gym Leader Castle = Cup): its own progress, beside the save; shown
+        // only while that format is chosen (the castle's Off / On formats use the save's own progress above)
+        if (CVarGetInteger("gEnhancements.GlcContinues", 1) == 2) {
+        Text(x + 118, ry + 5, "Cup format", gFonts.small);
+        ImGui::SetCursorScreenPos(P(x + 118, ry));
+        ImGui::InvisibleButton(("Cup format##tip" + n).c_str(), ImVec2(66 * mScale, 26 * mScale));
+        if (ImGui::IsItemHovered()) {
+            ImGui::SetTooltip("Continues in the Gym Leader Castle = Cup: the cups cleared in this round (kept in %s.glccup).\n"
+                              "The castle's scenes up to there count as seen. In the Cup format the Rival and Round 2 "
+                              "come only after all 5.", FileName(mState->save).c_str());
+        }
+        const int cupsNow = GlcCupCount(r.glcCup);
+        const int cupsPick = Choice(("cups" + n).c_str(), { "0", "1", "2", "3", "4", "5" }, cupsNow, x + 188, ry, 18);
+        if (cupsPick >= 0 && cupsPick != cupsNow) r.glcCup = GlcCupProgress(cupsPick);
+        }
         ry += 34;
         if (Button(("Clear the round##" + n).c_str(), x, ry, 130, 26)) {
             const uint8_t defeatedNow = r.rivalDefeated;
             r = full;
             r.rivalDefeated = defeatedNow;
+            r.glcCup = GlcCupProgress(5);
         }
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("Every castle room and cup cleared; the Rival comes on the next White City visit");
         if (Button(("Rival waiting##preset" + n).c_str(), x + 136, ry, 116, 26)) {
             r = full;
             r.rivalArrives = 1;
             r.rivalDefeated = 0;
+            r.glcCup = GlcCupProgress(5);
         }
         if (Button(("Reset##" + n).c_str(), x + 258, ry, 56, 26)) r = Round{};
     }
