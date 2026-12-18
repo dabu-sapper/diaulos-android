@@ -534,7 +534,8 @@ typedef struct SymSpan {
 } SymSpan;
 static SymSpan* sSymSpans;
 static uint32_t sSymSpanCount;
-static volatile int sSymIndexState; // 0: not built, 1: built, 2: ranges overlap (scan)
+static int sSymIndexState; // 0: not built, 1: built, 2: ranges overlap (scan); read and set with acquire/release:
+                            // the renderer's thread may see it before the game thread's build otherwise
 
 static int spanCmp(const void* a, const void* b) {
     const SymSpan* x = a;
@@ -568,21 +569,26 @@ static void buildSymIndex(void) {
         spans = NULL;
         n = 0;
     }
-    if (sSymIndexState == 0) { // (two threads may build at once: the first publication wins, both are equal)
+    static int sBuilding;
+    if (__atomic_exchange_n(&sBuilding, 1, __ATOMIC_ACQ_REL) == 0) { // (one builder publishes; a second one drops its copy)
         sSymSpans = spans;
         sSymSpanCount = n;
-        sSymIndexState = state;
+        __atomic_store_n(&sSymIndexState, state, __ATOMIC_RELEASE);
     } else {
         free(spans);
+        while (__atomic_load_n(&sSymIndexState, __ATOMIC_ACQUIRE) == 0) {
+        }
     }
 }
 
 // Index of the symbol whose host range holds h (the lowest if several do), or -1.
 static int findSymByHost(const uint8_t* h) {
-    if (sSymIndexState == 0) {
+    int state = __atomic_load_n(&sSymIndexState, __ATOMIC_ACQUIRE);
+    if (state == 0) {
         buildSymIndex();
+        state = __atomic_load_n(&sSymIndexState, __ATOMIC_ACQUIRE);
     }
-    if (sSymIndexState == 1) {
+    if (state == 1) {
         uint32_t lo = 0, hi = sSymSpanCount; // last span with lo <= h
         while (lo < hi) {
             uint32_t mid = (lo + hi) / 2;
