@@ -648,8 +648,10 @@ std::atomic<uint64_t> gPictureChangedTick{ 0 }; // last game frame whose present
 // window thread hashes every presented frame and reports changes here; the clock reports a freeze when the picture
 // has not changed for PORT_FREEZE_FRAMES game frames (default 300 = 5 s), whether frames are still drawn or not.
 extern "C" bool Port_FreezeCheckEnabled() {
-    static bool on = getenv("PORT_FREEZE_CHECK") ? atoi(getenv("PORT_FREEZE_CHECK")) != 0
-                                                 : (getenv("PORT_REPLAY") != nullptr || getenv("PORT_SCREENSHOT_DIR") != nullptr);
+    // (it compares the presented pictures, which PORT_NO_RENDER does not draw)
+    static bool on = Port::NoRender() ? false
+                     : getenv("PORT_FREEZE_CHECK") ? atoi(getenv("PORT_FREEZE_CHECK")) != 0
+                                                   : (getenv("PORT_REPLAY") != nullptr || getenv("PORT_SCREENSHOT_DIR") != nullptr);
     return on;
 }
 
@@ -2090,7 +2092,12 @@ void Port::PumpRspTasks() {
                     mustDraw = true;
                 }
             }
-            if ((regular && !catchUp) || stopFrame || shotFrame || mustDraw || Port_XcheckWantDraw()) {
+            if (Port::NoRender()) {
+                // no picture to show: RunFrame walks the frame for the state later ones need and draws it only if it
+                // renders into an off-screen target, which the game reads back (Engine.cpp, RunFrameWith)
+                Port::CancelInterpolation();
+                Port::RunFrame(t->t.data_ptr);
+            } else if ((regular && !catchUp) || stopFrame || shotFrame || mustDraw || Port_XcheckWantDraw()) {
                 Port::RunGameFrame(t->t.data_ptr, stopFrame || shotFrame); // (interp.cpp: in-between frames)
             } else if (Port::TrackFrame(t->t.data_ptr)) { // not drawn, but its state changes must still happen
                 Port::CancelInterpolation();
