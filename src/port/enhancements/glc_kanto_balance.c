@@ -34,13 +34,13 @@ enum {
     SP_VICTREEBEL = 71, SP_MUK = 89, SP_RHYDON = 112, SP_SEAKING = 119, SP_MAGMAR = 126, SP_LAPRAS = 131,
     SP_ESPEON = 196, SP_SUDOWOODO = 185, SP_PIKACHU = 25,
     MV_ICE_BEAM = 58, MV_THUNDERPUNCH = 9, MV_SWORDS_DANCE = 14, MV_STOMP = 23, MV_HORN_ATTACK = 30,
-    MV_BODY_SLAM = 34, MV_BITE = 44, MV_SUPERSONIC = 48, MV_ACID = 51, MV_FLAMETHROWER = 53, MV_SURF = 57,
+    MV_BODY_SLAM = 34, MV_BITE = 44, MV_SUPERSONIC = 48, MV_ACID = 51, MV_SURF = 57,
     MV_PSYBEAM = 60, MV_LOW_KICK = 67, MV_RAZOR_LEAF = 75, MV_STUN_SPORE = 78, MV_SLEEP_POWDER = 79,
     MV_PETAL_DANCE = 80, MV_THUNDERBOLT = 85, MV_THUNDER_WAVE = 86, MV_ROCK_THROW = 88, MV_EARTHQUAKE = 89,
     MV_TOXIC = 92, MV_PSYCHIC = 94, MV_AGILITY = 97, MV_QUICK_ATTACK = 98, MV_MIMIC = 102, MV_RECOVER = 105,
-    MV_CONFUSE_RAY = 109, MV_REFLECT = 115, MV_SELFDESTRUCT = 120, MV_FIRE_BLAST = 126, MV_WATERFALL = 127,
-    MV_SWIFT = 129, MV_ROCK_SLIDE = 157, MV_FIRE_PUNCH = 7, MV_SLUDGE_BOMB = 188, MV_ATTRACT = 213,
-    MV_MOONLIGHT = 236, MV_RAIN_DANCE = 240, MV_SUNNY_DAY = 241, MV_CRUNCH = 242, MV_EXTREMESPEED = 245,
+    MV_CONFUSE_RAY = 109, MV_REFLECT = 115, MV_SELFDESTRUCT = 120, MV_WATERFALL = 127,
+    MV_SWIFT = 129, MV_ROCK_SLIDE = 157, MV_FIRE_PUNCH = 7, MV_FLAME_WHEEL = 172, MV_SLUDGE_BOMB = 188,
+    MV_ATTRACT = 213, MV_MOONLIGHT = 236, MV_RAIN_DANCE = 240, MV_SUNNY_DAY = 241,
     IT_QUICK_CLAW = 73, IT_PRZ_CURE_BERRY = 78, IT_BITTER_BERRY = 83, IT_MINT_BERRY = 84, IT_MIRACLEBERRY = 109,
     IT_FOCUS_BAND = 119, IT_SCOPE_LENS = 140, IT_LIGHT_BALL = 163,
 };
@@ -51,7 +51,8 @@ typedef struct Newcomer {
     u8 moves[4];
 } Newcomer;
 
-// Per leader (Surge, Sabrina, Misty, Erika, Janine, Brock, Blaine; Blue has none), round 1 only, in its rows' slot order.
+// Per leader (Surge, Sabrina, Misty, Erika, Janine, Brock, Blaine; Blue has none), round 1 only, in the rows' slot
+// order.
 // The replaced Pokémon and where each newcomer comes from are listed in the spec.
 static const Newcomer kNewcomers[LEADER_COUNT - 1][3] = {
     { // Lt. Surge: Porygon -> Pikachu (Red/Blue); Light Ball, not Porygon's PRZCureBerry
@@ -78,9 +79,10 @@ static const Newcomer kNewcomers[LEADER_COUNT - 1][3] = {
       { 3, SP_RHYDON, IT_FOCUS_BAND, { MV_ROCK_SLIDE, MV_STOMP, MV_HORN_ATTACK, MV_EARTHQUAKE } },
       { 4, SP_SUDOWOODO, IT_MINT_BERRY, { MV_ROCK_THROW, MV_LOW_KICK, MV_MIMIC, MV_SELFDESTRUCT } },
       { -1 } },
-    { // Blaine: Parasect -> Magmar (Gold/Silver, anime), Octillery -> Arcanine (Red/Blue)
-      { 2, SP_MAGMAR, IT_QUICK_CLAW, { MV_FIRE_BLAST, MV_THUNDERPUNCH, MV_CONFUSE_RAY, MV_SUNNY_DAY } },
-      { 4, SP_ARCANINE, IT_FOCUS_BAND, { MV_FLAMETHROWER, MV_CRUNCH, MV_EXTREMESPEED, MV_SUNNY_DAY } },
+    { // Blaine: Parasect -> Magmar (Gold/Silver, anime), Octillery -> Arcanine (Red/Blue). bike's nerf (Dec 18): Magmar
+      // has Fire Punch over Fire Blast and Arcanine a slower set, so Blaine plays as a leader, not a second boss
+      { 2, SP_MAGMAR, IT_QUICK_CLAW, { MV_FIRE_PUNCH, MV_THUNDERPUNCH, MV_CONFUSE_RAY, MV_SUNNY_DAY } },
+      { 4, SP_ARCANINE, IT_FOCUS_BAND, { MV_FLAME_WHEEL, MV_BITE, MV_AGILITY, MV_SUNNY_DAY } },
       { -1 } },
 };
 
