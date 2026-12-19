@@ -1,0 +1,237 @@
+# Install as .github/workflows/diaulos-android-nightly.yml in your own fork.
+# Required Actions secret: DIAULOS_DEBUG_KEYSTORE_BASE64 (JKS; standard debug passwords/alias).
+name: Diaulos Android Nightly
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Build again even if this upstream nightly is already published'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: diaulos-android-nightly
+  cancel-in-progress: false
+
+env:
+  UPSTREAM_REPO: team-hippodrome/diaulos
+  UPSTREAM_TAG: nightly
+  RELEASE_TAG: android-nightly
+  APK_NAME: diaulos-android-arm64-nightly.apk
+  BUILD_TOOLS: '36.0.0'
+
+jobs:
+  check:
+    # Never publish an Android release in the official upstream repository.
+    if: github.repository != 'team-hippodrome/diaulos'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      sha: ${{ steps.check.outputs.sha }}
+      build: ${{ steps.check.outputs.build }}
+    steps:
+      - name: Check official published nightly
+        id: check
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.force || false }}
+        run: |
+          set -euo pipefail
+
+          upstream=$(gh api "repos/$UPSTREAM_REPO/releases/tags/$UPSTREAM_TAG")
+          sha=$(jq -er '.target_commitish' <<< "$upstream")
+          # The official nightly workflow puts its full source SHA here.
+          # Fail safely rather than accidentally building a newer main commit.
+          if [[ ! "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Upstream nightly no longer specifies a full commit SHA."
+            exit 1
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Upstream nightly: $sha"
+
+          releases=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -s '.')
+          marker="<!-- upstream-sha: $sha -->"
+          if [[ "$FORCE" != true ]] && jq -e \
+            --arg tag "$RELEASE_TAG" --arg marker "$marker" --arg apk "$APK_NAME" '
+              any(.[][]; .tag_name == $tag and (.draft | not)
+                and ((.body // "") | contains($marker))
+                and any(.assets[]?; .name == $apk and .state == "uploaded")
+                and any(.assets[]?; .name == "SHA256SUMS.txt" and .state == "uploaded"))
+            ' <<< "$releases" > /dev/null; then
+            echo "This upstream commit is already published."
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "New nightly or forced rebuild."
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: check
+    if: needs.check.outputs.build == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact official nightly commit
+        uses: actions/checkout@v4
+        with:
+          repository: team-hippodrome/diaulos
+          ref: ${{ needs.check.outputs.sha }}
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Android SDK, NDK and CMake
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            'platform-tools' \
+            'platforms;android-36' \
+            'build-tools;36.0.0' \
+            'ndk;29.0.14206865' \
+            'cmake;3.31.6'
+
+      - name: Build ARM64 debug APK
+        working-directory: android
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(grep -oE 'project\([A-Za-z]+ VERSION [0-9.]+' ../CMakeLists.txt | grep -oE '[0-9.]+$')
+          version_code=$(git log -1 --format=%ct)
+          sh gradlew --no-daemon \
+            -PportVersion="$version" \
+            -PportVersionCode="$version_code" \
+            assembleDebug
+
+      - name: Check native library and stage APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t apks < <(find android/app/build/outputs/apk/debug -type f -name '*.apk')
+          if [[ "${#apks[@]}" -ne 1 ]]; then
+            echo "::error::Expected exactly one debug APK."
+            exit 1
+          fi
+          apk="${apks[0]}"
+          unzip -Z1 "$apk" > "$RUNNER_TEMP/apk-entries.txt"
+          # Verify the packaged native ABIs really are ARM64 only.
+          abis=$(awk -F/ '/^lib\/[^/]+\/[^/]+\.so$/ {print $2}' "$RUNNER_TEMP/apk-entries.txt" | sort -u)
+          [[ "$abis" == arm64-v8a ]]
+          unzip -p "$apk" lib/arm64-v8a/libmain.so > "$RUNNER_TEMP/libmain.so"
+          strings "$RUNNER_TEMP/libmain.so" > "$RUNNER_TEMP/launcher-strings"
+          grep -F 'touch works too' "$RUNNER_TEMP/launcher-strings"
+          if grep -Fx 'PORT_LAUNCHER_HANDHELD' "$RUNNER_TEMP/launcher-strings"; then
+            echo "::error::Unexpected handheld launcher in Android APK."
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/diaulos-build"
+          cp "$apk" "$RUNNER_TEMP/diaulos-build/input.apk"
+
+      - name: Transfer APK to signing job
+        uses: actions/upload-artifact@v4
+        with:
+          name: diaulos-build
+          path: ${{ runner.temp }}/diaulos-build/input.apk
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: [check, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      # No source checkout or upstream build scripts in the signing/release job.
+      - name: Download built APK
+        uses: actions/download-artifact@v4
+        with:
+          name: diaulos-build
+          path: ${{ runner.temp }}/diaulos-build
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Android signing tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;$BUILD_TOOLS"
+
+      - name: Sign APK with permanent debug keystore
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.DIAULOS_DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$KEYSTORE_BASE64" ]]; then
+            echo "::error::Set the DIAULOS_DEBUG_KEYSTORE_BASE64 Actions secret before publishing."
+            exit 1
+          fi
+          umask 077
+          keystore=$(mktemp "$RUNNER_TEMP/diaulos-keystore.XXXXXX")
+          trap 'rm -f "$keystore"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keystore"
+
+          tools="$ANDROID_HOME/build-tools/$BUILD_TOOLS"
+          mkdir -p "$RUNNER_TEMP/diaulos-release"
+          cd "$RUNNER_TEMP/diaulos-release"
+
+          # Re-sign the Gradle-built APK, replacing its temporary debug signature.
+          "$tools/apksigner" sign \
+            --ks "$keystore" --ks-key-alias androiddebugkey \
+            --ks-pass pass:android --key-pass pass:android \
+            --out "$APK_NAME" "$RUNNER_TEMP/diaulos-build/input.apk"
+
+          "$tools/apksigner" verify --verbose --print-certs "$APK_NAME"
+          "$tools/zipalign" -c 4 "$APK_NAME"
+          sha256sum "$APK_NAME" > SHA256SUMS.txt
+
+      - name: Publish rolling Android nightly release in this fork
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ needs.check.outputs.sha }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/diaulos-release"
+          notes="$RUNNER_TEMP/diaulos-release-notes.md"
+          cat > "$notes" <<EOF
+          <!-- upstream-sha: $SOURCE_SHA -->
+          Unofficial Android ARM64 nightly build of Diaulos.
+
+          - Official nightly: https://github.com/$UPSTREAM_REPO/releases/tag/$UPSTREAM_TAG
+          - Exact source: https://github.com/$UPSTREAM_REPO/commit/$SOURCE_SHA
+          - ABI: arm64-v8a
+          - Signed with this fork's persistent debug keystore.
+          - Verify the download with SHA256SUMS.txt.
+          EOF
+          releases=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -s '.')
+          if jq -e --arg tag "$RELEASE_TAG" 'any(.[][]; .tag_name == $tag)' <<< "$releases" > /dev/null; then
+            gh release upload "$RELEASE_TAG" "$APK_NAME" SHA256SUMS.txt \
+              --repo "$GITHUB_REPOSITORY" --clobber
+            # Only mark this source SHA as published after the assets upload.
+            gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+              --title 'Diaulos Android Nightly (ARM64)' \
+              --notes-file "$notes" --prerelease --latest=false --draft=false
+          else
+            gh release create "$RELEASE_TAG" "$APK_NAME" SHA256SUMS.txt \
+              --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title 'Diaulos Android Nightly (ARM64)' \
+              --notes-file "$notes" --prerelease --latest=false
+          fi
